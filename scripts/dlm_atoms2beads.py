@@ -89,6 +89,7 @@ import sys
 
 # AB: The following imports only work upon installing Shapespyer:
 # pip3 install $PATH_TO_shapespyer
+from shapes.basics.defaults import NL_INDENT
 from shapes.basics.functions import timing
 from shapes.ioports import iogro, iopdb, ioconfig
 from shapes.basics.mendeleyev import Chemistry
@@ -125,10 +126,10 @@ def main():
     # here
     LogConfiguration()
 
-    logger.info("Coarse-graining bead mapping\n"
-                "============================\n"
+    logger.info(f"Coarse-graining bead mapping{NL_INDENT}"
+                f"============================{NL_INDENT}"
                 "Converts atoms in molecule configuration to beads using supplied "
-                "mapping and outputs coordinates of beads (for CG structure building)\n")
+                "mapping and outputs coordinates of beads (for CG structure building)")
 
     args = docopt(__doc__)
     map = args["--map"]
@@ -152,7 +153,7 @@ def main():
     com_xi = np.zeros(3)
     com_zeta = np.zeros(3)
 
-    logger.info("Information from mapping file ({0:s}):\n".format(map))
+    logger.info("Information from mapping file ({0:s}):".format(map))
     logger.info("Number of atoms in molecule = {0:d}".format(len(mapping)))
     logger.info("Number of CG beads in molecule = {0:d}".format(num_beads))
 
@@ -186,9 +187,9 @@ def main():
     molenum = int(args["--molenum"])
 
     if gro or pdb:
-        logger.info("Looking for molecule named {0:s}, molecule number {1:d}\n".format(mole, molenum))
+        logger.info("Looking for molecule named {0:s}, molecule number {1:d}".format(mole, molenum))
     else:
-        logger.info("Assuming configuration consists of one instance of molecule named {0:s}\n".format(mole))
+        logger.info("Assuming configuration consists of one instance of molecule named {0:s}".format(mole))
     
     rems_inp = []
     mols_in = []
@@ -295,7 +296,7 @@ def main():
             bead_positions[bead][1] = 0.5 * gbox[1] * (omega_y / np.pi - 1.0)
             bead_positions[bead][2] = 0.5 * gbox[2] * (omega_z / np.pi - 1.0)
 
-    logger.info("\nBead masses and positions (nm):\n")
+    logger.info("Bead masses and positions (nm):")
     for i in range(num_beads):
         logger.info("Bead {0:d}, name {1:s}, mass {2:f} u, position = ({3:f}, {4:f}, {5:f})".format(i+1, bead_list[i], bead_mass[i], bead_positions[i][0], bead_positions[i][1], bead_positions[i][2]))
 
@@ -340,7 +341,7 @@ def main():
             rrn = box @ Gn
             bead_positions[bead] = bead_positions[bead-1] + rrn
 
-        logger.info("\nBead masses and positions adjusted for centre-of-mass (nm):\n")
+        logger.info("Bead masses and positions adjusted for centre-of-mass (nm):")
         for i in range(num_beads):
             logger.info("Bead {0:d}, name {1:s}, mass {2:f} u, position = ({3:f}, {4:f}, {5:f})".format(i+1, bead_list[i], bead_mass[i], bead_positions[i][0], bead_positions[i][1], bead_positions[i][2]))
 
@@ -374,7 +375,7 @@ def main():
         logger.info("Mass of water bead (mass scale), m_w = {0:f} u".format(mscale))
 
     if lscale != 1.0:
-        logger.info("Bead masses and positions in requested length units ({0:f} nm):\n".format(lscale))
+        logger.info("Bead masses and positions in requested length units ({0:f} nm):".format(lscale))
         if mscale != 1.0:
             for i in range(num_beads):
                 logger.info("Bead {0:d}, name {1:s}, mass {2:f} m_w, position = ({3:f}, {4:f}, {5:f})".format(i+1, bead_list[i], bead_mass[i]/mscale, bead_positions[i][0]/lscale, bead_positions[i][1]/lscale, bead_positions[i][2]/lscale))

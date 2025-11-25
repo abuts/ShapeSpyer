@@ -31,6 +31,7 @@ from time import time
 
 from shapes.cgmap.coarse_grainer import CoarseGrainer
 from shapes.basics.globals import TINY
+from shapes.basics.defaults import NL_INDENT
 from shapes.basics.input import InputParser
 from shapes.basics.functions import sec2hms  # timing
 from shapes.basics.utils import LogConfiguration
@@ -142,9 +143,9 @@ def ana_traj(
                 den_names = scheme["dnames"]
         if den_names:
             if scheme["zbin"] > TINY:
-                logger.info(f"\nana_traj(): Will calculate Z-densities: {den_names} ...")
+                logger.info(f"Will calculate Z-densities: {den_names} ...")
             else:
-                logger.info(f"\nana_traj(): Will calculate R-densities: {den_names} ...")
+                logger.info(f"Will calculate R-densities: {den_names} ...")
             den_error = 'nerr' in den_names
             if den_error:
                 den_names.pop(den_names.index('nerr'))
@@ -191,8 +192,8 @@ def ana_traj(
             nframes += 1
             stime = time()
 
-            logger.info(f"\nProcessing frame {iframe} for {len(res_names)} "
-                  f"residues {res_names} ...\n")
+            logger.info(f"Processing frame {iframe} for {len(res_names)} "
+                  f"residues {res_names} ...")
 
             box_out = Vec3(cell_params.a, cell_params.b, cell_params.c)
             cg_molsys = None
@@ -237,9 +238,9 @@ def ana_traj(
                             solutes.addItem(mol)
 
             if origin:
-                logger.info(f"\nElapsed time before moving solutes of length {len(solutes.items)} "
+                logger.info(f"Elapsed time before moving solutes of length {len(solutes.items)} "
                       f"to the origin = {origin}: "
-                      f"{sec2hms(time()-stime)}\n")
+                      f"{sec2hms(time()-stime)}")
                 sstime = time()
                 rcom, rcog = solutes.getRvecs(isupdate=True,
                                               box=box_out,  # Vec3(*box_out[:3]), #*0.1,
@@ -249,11 +250,11 @@ def ana_traj(
                 logger.info(f"Solutes Rcom = {rcom}, Rcog = {rcog}")
                 shift = origin - rcom
                 molsys.moveBy(shift)
-                logger.info(f"\nElapsed time moving solutes to the origin = {origin}: "
-                      f"{sec2hms(time()-sstime)}\n")
+                logger.info(f"Elapsed time moving solutes to the origin = {origin}: "
+                      f"{sec2hms(time()-sstime)}")
 
-            logger.info(f"\nElapsed time preparing the frame for analysis: "
-                  f"{sec2hms(time()-stime)}\n")
+            logger.info(f"Elapsed time preparing the frame for analysis: "
+                  f"{sec2hms(time()-stime)}")
 
             area = 0.0
             if den_names:
@@ -295,8 +296,8 @@ def ana_traj(
                 frame = cgobj._create_frame(cg_molsys, cell_params)
                 frames.append(frame)
 
-            logger.info(f"\nTotal time working on the frame: "
-                        f"{sec2hms(time()-stime)}\n")
+            logger.debug(f"Total time working on the frame: "
+                        f"{sec2hms(time()-stime)}")
 
         dcd_inp.close()
 
@@ -320,9 +321,9 @@ def ana_traj(
                         else:
                             htotals[hkey] += hist[hkey]
                             hsquare[hkey] += hist[hkey]**2
-                    #print(f"\nHistograms {ih} '{hist.keys()}'")
+                    # logger.debug(f"Histograms {ih} '{hist.keys()}'")
                 else:
-                    logger.info(f"\nHistogram {ih} (None?) :{hist}")
+                    logger.info(f"Histogram {ih} (None?) :{hist}")
 
             rmin = grid[0]
             rmax = grid[1]
@@ -549,7 +550,7 @@ def main(argv: list[str]=sys.argv):
                      "nmax": int(args.wnmax),
                      "dmax": float(args.wdmax),
                     }
-            logger.info(f"{sname}:: Extra options for CG water:\n{wpars}\n")
+            logger.info(f"Extra options for CG water:{NL_INDENT}{wpars}")
                  # f" is_cg = {args.cg} / is_wnmap = {args.wnmap}")
 
     # Initialise CoarseGrainer
@@ -574,7 +575,7 @@ def main(argv: list[str]=sys.argv):
     grid = None
     dnames = None,
     if not args.dtypes:
-        logger.info(f"\n{sname}:: No density types specified: {dnames} - skipping ...\n")
+        logger.info(f"No density types specified: {dnames} - skipping ...")
         args.grid = None
         #args.zbin = 0.0
         # if args.zbin or args.grid:
@@ -583,7 +584,7 @@ def main(argv: list[str]=sys.argv):
         #                      f"or do not use --grid nor --zbin options.")
     else:
         dnames = InputParser.list_of_strings(args.dtypes)
-        logger.info(f"\n{sname}:: Specified density types: {dnames}\n")
+        logger.info(f"Specified density types: {dnames}")
 
         # grid = None
         if float(args.zbin) > TINY:
@@ -591,20 +592,21 @@ def main(argv: list[str]=sys.argv):
             # grid[0] = '-zmid'
             # grid[1] = '+zmid'
             # grid[2] = args.zbin
-            logger.info(f"\n{sname}:: Will use Z-grid: {grid}\n")
+            logger.info(f"Will use Z-grid: {grid}")
         elif args.grid:
             grid = InputParser.list_of_floats(args.grid)
             if grid[0] > grid[1]:
-                # print(f"\n{sname}:: Swapping grid bounds: {grid[0]} <-> {grid[1]} ")
+                # logger.debug(f"Swapping grid bounds: {grid[0]} <-> {grid[1]}")
                 grid1   = grid[0]
                 grid[0] = grid[1]
                 grid[1] = grid1
-            logger.info(f"\n{sname}:: Will use R-grid: {grid}\n")
+            logger.info(f"Will use R-grid: {grid}")
         elif dnames:  # and not args.zbin:
-            raise ValueError(f"\n{sname}:: "
-                             f"Need to specify --grid or --zbin for density calculations!")
+            raise ValueError(
+                "Need to specify --grid or --zbin for density calculations!"
+            )
         #     grid = [0.0,10.0,0.2]
-        #     print(f"\n{sname}:: Using default grid: {grid}")
+        #     logger.debug(f"Using default grid: {grid}")
 
     schema = dict(
         ifirst = int(args.begin),

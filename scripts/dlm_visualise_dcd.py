@@ -1067,20 +1067,20 @@ def main():
         logger.info("Volume of simulation box: {0:f} nm by {1:f} nm by {2:f} nm".format(0.1*dimx0*lscale, 0.1*dimy0*lscale, 0.1*dimz0*lscale))
 
     if args["--water"] != None:
-        logger.info("\nBasing DPD mass, length and time units on {0:f} water molecules per bead".format(water))
+        logger.info("Basing DPD mass, length and time units on {0:f} water molecules per bead".format(water))
         logger.info("DPD mass unit = {0:f} u".format(mscale))
         logger.info("DPD length unit = {0:f} nm ({1:f} angstroms)".format(0.1*lscale, lscale))
         logger.info("DPD time unit = {0:f} ps".format(tscale))
     else:
         if mscale == 1.0 and float(args["--lscale"])==0.1:
-            logger.info("\nUsing original DPD mass, length and time units\n")
+            logger.info("Using original DPD mass, length and time units")
             tscale = 1.0
         else:
-            logger.info("\nUsing DPD mass and length units set by user, calculating time unit accordingly")
+            logger.info("Using DPD mass and length units set by user, calculating time unit accordingly")
             logger.info("DPD mass unit = {0:f} u".format(mscale))
             logger.info("DPD length unit = {0:f} nm ({1:f} angstroms)".format(0.1*lscale, lscale))
             logger.info("DPD time unit = {0:f} ps".format(tscale))
-    logger.info("Assumed DPD simulation timestep = {0:f} ps\n".format(dt*tscale))
+    logger.info("Assumed DPD simulation timestep = {0:f} ps".format(dt*tscale))
     
     # start with PSF file: open and write first line and then headers for simulation
     

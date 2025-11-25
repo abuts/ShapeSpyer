@@ -88,6 +88,7 @@ import matplotlib.pyplot as plt
 
 # AB: The following import only works upon installing Shapespyer:
 # pip3 install $PATH_TO_shapespyer
+from shapes.basics.defaults import NL_INDENT
 from shapes.basics.functions import timing
 from shapes.basics.utils import LogConfiguration
 
@@ -736,9 +737,9 @@ def main():
     # here
     LogConfiguration()
 
-    logger.info("DL_MESO_DPD Radii of Gyration Analysis\n"
-                "======================================\n"
-                "Calculates radii of gyration from DL_MESO_DPD simulation results\n")
+    logger.info(f"DL_MESO_DPD Radii of Gyration Analysis{NL_INDENT}"
+                f"======================================{NL_INDENT}"
+                "Calculates radii of gyration from DL_MESO_DPD simulation results")
 
     args = docopt(__doc__)
     input = args["--in"]
@@ -1156,7 +1157,7 @@ def main():
     # output resulting radii of gyration to tab-delimited file
 
     open(output,"w").write(so)
-    logger.info("\nRadii of gyration written to {0:s}".format(output))
+    logger.info("Radii of gyration written to {0:s}".format(output))
 
     # optionally create PDF of radii of gyration plot
 
@@ -1180,7 +1181,7 @@ def main():
         plt.close()
         logger.info("Radii of gyration plotted in {0:s}".format(plotname))
 
-    logger.info("ALL DONE!\n")
+    logger.info("ALL DONE!")
 # end of main()
 
 if __name__ == "__main__":

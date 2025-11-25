@@ -1,0 +1,863 @@
+Verbose mode is ON
+DEBUG input.py.parseCLI:260::
+    Got inp_path = 'inp'; out_path = '.'
+User-provided input file name 'DTA.sml'
+DEBUG options.py.file:1517::
+    Input file extension: '.sml'
+DEBUG input.py.parseCLI:292::
+    User-provided output file name base 'CLI_DTA' (given separately)
+User-provided output file extension '.gro' (given separately or by default)
+DEBUG input.py.parseCLI:426::
+    (parse_args):
+Namespace(sname='/home/avb7119/.local/bin/smiles', yaml=None, verbose=True, dio='inp,.', inp='DTA.sml', out='CLI_DTA', xout='.gro', molids=None, rnames=None, resnames='NC15H34', dbkinks=None, dbcis=None, origin=None, offset=None, sbuff=None, alignz=False)
+
+Initial user-provided output name = None
+Suffixes to add to base file name = ['smiles']
+
+res-names suffix = 'NC15H34'  based on unique names '['NC15H34']' ...
+input-based output file name = './CLI_DTA_NC15H34_smiles.gro'
+DEBUG utils.py.__init__:359::
+    Created [] - empty input list of species
+Created [] - empty (output) list of species
+
+Ready for reading Smiles file 'inp/DTA.sml' ...
+Reading Smiles file 'inp/DTA.sml' from line # 0 (file is_open = True)...
+Smiles title: '#'
+
+reading in 1 SMILES strings ...
+Found a SMILES string for compound DTA with chemical formula C15H34N - not requested, skipping ... 
+Added new molecular species: 'NC15H34 DTA [N+](C)(C)(C)CCCCCCCCCCCC' - 1, mspec = 1, nmols = 1
+
+Read-in Mmols = 1, Msmiles = 1, MolNames = ['NC15H34']
+File 'inp/DTA.sml' successfully read: lines = 9 & Mmols = 1
+
+Will generate 3D molecular structure(s) from SMILES: [[('[N+](C)(C)(C)CCCCCCCCCCCC', 'DTA', 'NC15H34')]] without double bond 'kinks' (trans-bonds) for all atoms
+
+Processing SMILES: [('[N+](C)(C)(C)CCCCCCCCCCCC', 'DTA', 'NC15H34')] ...
+
+DEBUG utils.py.generate_smiles:1378::
+    
+Calling  Smiles().getMolecule('[N+](C)(C)(C)CCCCCCCCCCCC', 'DTA') ...
+
+DEBUG smiles.py.getTopology:1414::
+    SMILES molecule name (re)set to 'DTA'
+SMILES specs for molecule 'DTA' (re)set to '[N+](C)(C)(C)CCCCCCCCCCCC'
+DEBUG smiles.py.getTopology:1440::
+    Elements = [('[N+]', [0, 3])] ...1 in total
+
+DEBUG smiles.py.getTopology:1446::
+    Atoms = 
+(0, ['N+', {'bonds': [], 'branch': [], 'rings': [], 'runits': []}, 1])
+(1, ['C', {'bonds': [], 'branch': [], 'rings': [], 'runits': []}, 5])
+(2, ['C', {'bonds': [], 'branch': [], 'rings': [], 'runits': []}, 8])
+(3, ['C', {'bonds': [], 'branch': [], 'rings': [], 'runits': []}, 11])
+(4, ['C', {'bonds': [], 'branch': [], 'rings': [], 'runits': []}, 13])
+(5, ['C', {'bonds': [], 'branch': [], 'rings': [], 'runits': []}, 14])
+(6, ['C', {'bonds': [], 'branch': [], 'rings': [], 'runits': []}, 15])
+(7, ['C', {'bonds': [], 'branch': [], 'rings': [], 'runits': []}, 16])
+(8, ['C', {'bonds': [], 'branch': [], 'rings': [], 'runits': []}, 17])
+(9, ['C', {'bonds': [], 'branch': [], 'rings': [], 'runits': []}, 18])
+(10, ['C', {'bonds': [], 'branch': [], 'rings': [], 'runits': []}, 19])
+(11, ['C', {'bonds': [], 'branch': [], 'rings': [], 'runits': []}, 20])
+(12, ['C', {'bonds': [], 'branch': [], 'rings': [], 'runits': []}, 21])
+(13, ['C', {'bonds': [], 'branch': [], 'rings': [], 'runits': []}, 22])
+(14, ['C', {'bonds': [], 'branch': [], 'rings': [], 'runits': []}, 23])
+(15, ['C', {'bonds': [], 'branch': [], 'rings': [], 'runits': []}, 24])
+DEBUG smiles.py.getTopology:1448::
+    16 in total
+
+Added branch # 0 =  [1, [1], (4, 6, '(C)')]
+Added branch # 1 =  [1, [2], (7, 9, '(C)')]
+Added branch # 2 =  [1, [3], (10, 12, '(C)')]
+DEBUG smiles.py.getTopology:1452::
+    Branches = 
+[1, [1], (4, 6, '(C)')]
+[1, [2], (7, 9, '(C)')]
+[1, [3], (10, 12, '(C)')]
+DEBUG smiles.py.getTopology:1453::
+    3 in total
+
+
+Positions of numbers in '[N+](C)(C)(C)CCCCCCCCCCCC' =
+ [] 
+
+DEBUG smiles.py._parseBonds:661::
+    On branch [1, [1], (4, 6, '(C)')]
+Setting consecutive bonds ibeg = 0 ... iend = 0 
+Setting outmost(?) bonds iac = 0 ... iab = 1 ... ibegN = 2
+Setting consecutive bonds ib = 1 ... ie = 1 
+DEBUG smiles.py._parseBonds:661::
+    On branch [1, [2], (7, 9, '(C)')]
+Setting consecutive bonds ibeg = 2 ... iend = 0 
+Setting outmost(?) bonds iac = 0 ... iab = 2 ... ibegN = 3
+Setting consecutive bonds ib = 2 ... ie = 2 
+DEBUG smiles.py._parseBonds:661::
+    On branch [1, [3], (10, 12, '(C)')]
+Setting consecutive bonds ibeg = 3 ... iend = 0 
+Setting outmost(?) bonds iac = 0 ... iab = 3 ... ibegN = 4
+Setting consecutive bonds ib = 3 ... ie = 3 
+Setting consecutive bonds ibeg = 4 ... iend = 15 off branch
+DEBUG smiles.py.getTopology:1476::
+    Bonds = 
+[1.0, (0, 1), 1.47, 'NsC']
+[1.0, (0, 2), 1.47, 'NsC']
+[1.0, (0, 3), 1.47, 'NsC']
+[1.0, (0, 4), 1.47, 'NsC']
+[1.0, (4, 5), 1.54, 'CsC']
+[1.0, (5, 6), 1.54, 'CsC']
+[1.0, (6, 7), 1.54, 'CsC']
+[1.0, (7, 8), 1.54, 'CsC']
+[1.0, (8, 9), 1.54, 'CsC']
+[1.0, (9, 10), 1.54, 'CsC']
+[1.0, (10, 11), 1.54, 'CsC']
+[1.0, (11, 12), 1.54, 'CsC']
+[1.0, (12, 13), 1.54, 'CsC']
+[1.0, (13, 14), 1.54, 'CsC']
+[1.0, (14, 15), 1.54, 'CsC']
+DEBUG smiles.py.getTopology:1477::
+    15 in total
+
+DEBUG smiles.py.getTopology:1481::
+    Updated atoms = (0, ['N+', {'bonds': [(1, 1.0, 1.47), (2, 1.0, 1.47), (3, 1.0, 1.47), (4, 1.0, 1.47)], 'branch': [1, 2, 3], 'rings': [], 'runits': []}, 1])
+(1, ['C', {'bonds': [], 'branch': [], 'rings': [], 'runits': []}, 5])
+(2, ['C', {'bonds': [], 'branch': [], 'rings': [], 'runits': []}, 8])
+(3, ['C', {'bonds': [], 'branch': [], 'rings': [], 'runits': []}, 11])
+(4, ['C', {'bonds': [(5, 1.0, 1.54)], 'branch': [], 'rings': [], 'runits': []}, 13])
+(5, ['C', {'bonds': [(6, 1.0, 1.54)], 'branch': [], 'rings': [], 'runits': []}, 14])
+(6, ['C', {'bonds': [(7, 1.0, 1.54)], 'branch': [], 'rings': [], 'runits': []}, 15])
+(7, ['C', {'bonds': [(8, 1.0, 1.54)], 'branch': [], 'rings': [], 'runits': []}, 16])
+(8, ['C', {'bonds': [(9, 1.0, 1.54)], 'branch': [], 'rings': [], 'runits': []}, 17])
+(9, ['C', {'bonds': [(10, 1.0, 1.54)], 'branch': [], 'rings': [], 'runits': []}, 18])
+(10, ['C', {'bonds': [(11, 1.0, 1.54)], 'branch': [], 'rings': [], 'runits': []}, 19])
+(11, ['C', {'bonds': [(12, 1.0, 1.54)], 'branch': [], 'rings': [], 'runits': []}, 20])
+(12, ['C', {'bonds': [(13, 1.0, 1.54)], 'branch': [], 'rings': [], 'runits': []}, 21])
+(13, ['C', {'bonds': [(14, 1.0, 1.54)], 'branch': [], 'rings': [], 'runits': []}, 22])
+(14, ['C', {'bonds': [(15, 1.0, 1.54)], 'branch': [], 'rings': [], 'runits': []}, 23])
+(15, ['C', {'bonds': [], 'branch': [], 'rings': [], 'runits': []}, 24])
+DEBUG smiles.py.getTopology:1483::
+    16 in total
+
+DEBUG smiles.py.getTopology:1556::
+    
+Initial list of bonds for SMILES '[N+](C)(C)(C)CCCCCCCCCCCC' =
+[1.0, (0, 1), 1.47, 'NsC']
+[1.0, (0, 2), 1.47, 'NsC']
+[1.0, (0, 3), 1.47, 'NsC']
+[1.0, (0, 4), 1.47, 'NsC']
+[1.0, (4, 5), 1.54, 'CsC']
+[1.0, (5, 6), 1.54, 'CsC']
+[1.0, (6, 7), 1.54, 'CsC']
+[1.0, (7, 8), 1.54, 'CsC']
+[1.0, (8, 9), 1.54, 'CsC']
+[1.0, (9, 10), 1.54, 'CsC']
+[1.0, (10, 11), 1.54, 'CsC']
+[1.0, (11, 12), 1.54, 'CsC']
+[1.0, (12, 13), 1.54, 'CsC']
+[1.0, (13, 14), 1.54, 'CsC']
+[1.0, (14, 15), 1.54, 'CsC']
+DEBUG smiles.py.getTopology:1560::
+    with counts = [(1.0, 15)], 15 in total
+
+DEBUG smiles.py.getTopology:1610::
+    Check out number of bonds for atom 'N' (0) : cbonds + hatoms = 4 + 0 =?= 4 (its valency) ...
+Tetrahedral bonding for atom 'N' (0), mbonds / cbonds / hatoms = 4 / 4 / 0 ...
+DEBUG smiles.py.getTopology:1610::
+    Check out number of bonds for atom 'C' (1) : cbonds + hatoms = 1 + 3 =?= 4 (its valency) ...
+Tetrahedral bonding for atom 'C' (1), mbonds / cbonds / hatoms = 4 / 1 / 3 ...
+DEBUG smiles.py.getTopology:1610::
+    Check out number of bonds for atom 'C' (2) : cbonds + hatoms = 1 + 3 =?= 4 (its valency) ...
+Tetrahedral bonding for atom 'C' (2), mbonds / cbonds / hatoms = 4 / 1 / 3 ...
+DEBUG smiles.py.getTopology:1610::
+    Check out number of bonds for atom 'C' (3) : cbonds + hatoms = 1 + 3 =?= 4 (its valency) ...
+Tetrahedral bonding for atom 'C' (3), mbonds / cbonds / hatoms = 4 / 1 / 3 ...
+DEBUG smiles.py.getTopology:1610::
+    Check out number of bonds for atom 'C' (4) : cbonds + hatoms = 2 + 2 =?= 4 (its valency) ...
+Tetrahedral bonding for atom 'C' (4), mbonds / cbonds / hatoms = 4 / 2 / 2 ...
+DEBUG smiles.py.getTopology:1610::
+    Check out number of bonds for atom 'C' (5) : cbonds + hatoms = 2 + 2 =?= 4 (its valency) ...
+Tetrahedral bonding for atom 'C' (5), mbonds / cbonds / hatoms = 4 / 2 / 2 ...
+DEBUG smiles.py.getTopology:1610::
+    Check out number of bonds for atom 'C' (6) : cbonds + hatoms = 2 + 2 =?= 4 (its valency) ...
+Tetrahedral bonding for atom 'C' (6), mbonds / cbonds / hatoms = 4 / 2 / 2 ...
+DEBUG smiles.py.getTopology:1610::
+    Check out number of bonds for atom 'C' (7) : cbonds + hatoms = 2 + 2 =?= 4 (its valency) ...
+Tetrahedral bonding for atom 'C' (7), mbonds / cbonds / hatoms = 4 / 2 / 2 ...
+DEBUG smiles.py.getTopology:1610::
+    Check out number of bonds for atom 'C' (8) : cbonds + hatoms = 2 + 2 =?= 4 (its valency) ...
+Tetrahedral bonding for atom 'C' (8), mbonds / cbonds / hatoms = 4 / 2 / 2 ...
+DEBUG smiles.py.getTopology:1610::
+    Check out number of bonds for atom 'C' (9) : cbonds + hatoms = 2 + 2 =?= 4 (its valency) ...
+Tetrahedral bonding for atom 'C' (9), mbonds / cbonds / hatoms = 4 / 2 / 2 ...
+DEBUG smiles.py.getTopology:1610::
+    Check out number of bonds for atom 'C' (10) : cbonds + hatoms = 2 + 2 =?= 4 (its valency) ...
+Tetrahedral bonding for atom 'C' (10), mbonds / cbonds / hatoms = 4 / 2 / 2 ...
+DEBUG smiles.py.getTopology:1610::
+    Check out number of bonds for atom 'C' (11) : cbonds + hatoms = 2 + 2 =?= 4 (its valency) ...
+Tetrahedral bonding for atom 'C' (11), mbonds / cbonds / hatoms = 4 / 2 / 2 ...
+DEBUG smiles.py.getTopology:1610::
+    Check out number of bonds for atom 'C' (12) : cbonds + hatoms = 2 + 2 =?= 4 (its valency) ...
+Tetrahedral bonding for atom 'C' (12), mbonds / cbonds / hatoms = 4 / 2 / 2 ...
+DEBUG smiles.py.getTopology:1610::
+    Check out number of bonds for atom 'C' (13) : cbonds + hatoms = 2 + 2 =?= 4 (its valency) ...
+Tetrahedral bonding for atom 'C' (13), mbonds / cbonds / hatoms = 4 / 2 / 2 ...
+DEBUG smiles.py.getTopology:1610::
+    Check out number of bonds for atom 'C' (14) : cbonds + hatoms = 2 + 2 =?= 4 (its valency) ...
+Tetrahedral bonding for atom 'C' (14), mbonds / cbonds / hatoms = 4 / 2 / 2 ...
+DEBUG smiles.py.getTopology:1610::
+    Check out number of bonds for atom 'C' (15) : cbonds + hatoms = 1 + 3 =?= 4 (its valency) ...
+Tetrahedral bonding for atom 'C' (15), mbonds / cbonds / hatoms = 4 / 1 / 3 ...
+DEBUG smiles.py.getTopology:1682::
+    
+List of bone bonds for SMILES '[N+](C)(C)(C)CCCCCCCCCCCC' = 
+[1.0, (0, 1), 1.47, 'NsC']
+[1.0, (0, 2), 1.47, 'NsC']
+[1.0, (0, 3), 1.47, 'NsC']
+[1.0, (0, 4), 1.47, 'NsC']
+[1.0, (4, 5), 1.54, 'CsC']
+[1.0, (5, 6), 1.54, 'CsC']
+[1.0, (6, 7), 1.54, 'CsC']
+[1.0, (7, 8), 1.54, 'CsC']
+[1.0, (8, 9), 1.54, 'CsC']
+[1.0, (9, 10), 1.54, 'CsC']
+[1.0, (10, 11), 1.54, 'CsC']
+[1.0, (11, 12), 1.54, 'CsC']
+[1.0, (12, 13), 1.54, 'CsC']
+[1.0, (13, 14), 1.54, 'CsC']
+[1.0, (14, 15), 1.54, 'CsC']
+DEBUG smiles.py.getTopology:1686::
+    with counts = [(1.0, 15)], 15 in total
+DEBUG smiles.py.getTopology:1695::
+    
+Smiles.getTopology(): Partial topology for SMILES '[N+](C)(C)(C)CCCCCCCCCCCC' =
+['N', {'valency': -3, 'charge': 1.0, 'hatoms': 0, 'cbonds': 4, 'geometry': 4, 'isaroma': False, 'bonds': [(1, 1.0, 1.47), (2, 1.0, 1.47), (3, 1.0, 1.47), (4, 1.0, 1.47)], 'angles': [], 'branch': [1, 2, 3], 'rings': [], 'runits': []}]
+['C', {'valency': 4, 'charge': 0.0, 'hatoms': 3, 'cbonds': 1, 'geometry': 4, 'isaroma': False, 'bonds': [], 'angles': [], 'branch': [], 'rings': [], 'runits': []}]
+['C', {'valency': 4, 'charge': 0.0, 'hatoms': 3, 'cbonds': 1, 'geometry': 4, 'isaroma': False, 'bonds': [], 'angles': [], 'branch': [], 'rings': [], 'runits': []}]
+['C', {'valency': 4, 'charge': 0.0, 'hatoms': 3, 'cbonds': 1, 'geometry': 4, 'isaroma': False, 'bonds': [], 'angles': [], 'branch': [], 'rings': [], 'runits': []}]
+['C', {'valency': 4, 'charge': 0.0, 'hatoms': 2, 'cbonds': 2, 'geometry': 4, 'isaroma': False, 'bonds': [(5, 1.0, 1.54)], 'angles': [], 'branch': [], 'rings': [], 'runits': []}]
+['C', {'valency': 4, 'charge': 0.0, 'hatoms': 2, 'cbonds': 2, 'geometry': 4, 'isaroma': False, 'bonds': [(6, 1.0, 1.54)], 'angles': [], 'branch': [], 'rings': [], 'runits': []}]
+['C', {'valency': 4, 'charge': 0.0, 'hatoms': 2, 'cbonds': 2, 'geometry': 4, 'isaroma': False, 'bonds': [(7, 1.0, 1.54)], 'angles': [], 'branch': [], 'rings': [], 'runits': []}]
+['C', {'valency': 4, 'charge': 0.0, 'hatoms': 2, 'cbonds': 2, 'geometry': 4, 'isaroma': False, 'bonds': [(8, 1.0, 1.54)], 'angles': [], 'branch': [], 'rings': [], 'runits': []}]
+['C', {'valency': 4, 'charge': 0.0, 'hatoms': 2, 'cbonds': 2, 'geometry': 4, 'isaroma': False, 'bonds': [(9, 1.0, 1.54)], 'angles': [], 'branch': [], 'rings': [], 'runits': []}]
+['C', {'valency': 4, 'charge': 0.0, 'hatoms': 2, 'cbonds': 2, 'geometry': 4, 'isaroma': False, 'bonds': [(10, 1.0, 1.54)], 'angles': [], 'branch': [], 'rings': [], 'runits': []}]
+['C', {'valency': 4, 'charge': 0.0, 'hatoms': 2, 'cbonds': 2, 'geometry': 4, 'isaroma': False, 'bonds': [(11, 1.0, 1.54)], 'angles': [], 'branch': [], 'rings': [], 'runits': []}]
+['C', {'valency': 4, 'charge': 0.0, 'hatoms': 2, 'cbonds': 2, 'geometry': 4, 'isaroma': False, 'bonds': [(12, 1.0, 1.54)], 'angles': [], 'branch': [], 'rings': [], 'runits': []}]
+['C', {'valency': 4, 'charge': 0.0, 'hatoms': 2, 'cbonds': 2, 'geometry': 4, 'isaroma': False, 'bonds': [(13, 1.0, 1.54)], 'angles': [], 'branch': [], 'rings': [], 'runits': []}]
+['C', {'valency': 4, 'charge': 0.0, 'hatoms': 2, 'cbonds': 2, 'geometry': 4, 'isaroma': False, 'bonds': [(14, 1.0, 1.54)], 'angles': [], 'branch': [], 'rings': [], 'runits': []}]
+['C', {'valency': 4, 'charge': 0.0, 'hatoms': 2, 'cbonds': 2, 'geometry': 4, 'isaroma': False, 'bonds': [(15, 1.0, 1.54)], 'angles': [], 'branch': [], 'rings': [], 'runits': []}]
+['C', {'valency': 4, 'charge': 0.0, 'hatoms': 3, 'cbonds': 1, 'geometry': 4, 'isaroma': False, 'bonds': [], 'angles': [], 'branch': [], 'rings': [], 'runits': []}]
+DEBUG smiles.py.getTopology:1699::
+    with counts = [('N', 1), ('C', 15)], 16 in total
+DEBUG smiles.py.getTopology:1702::
+    and H-atoms = [(0, 1), (2, 11), (3, 4)], 34 in total
+
+Number of atoms to generate is matoms = 50 ...
+DEBUG smiles.py.genBranch:3025::
+    Looking at bond between atoms 0 & 1 ...
+DEBUG smiles.py.getBondFeatures:1933::
+    
+Found forward bonded atom pair '[N,C'] (0,1) as NsC with rank = 1.0 & dist = 1.47
+
+Setting coords for off-ring atom # 1 [mi] : name = N1, type = N, ibond = 0 rvecO = Vec3[0.0, 0.0, 0.0]
+DEBUG smiles.py.genBranch:3105::
+    
+Initial  rvecsT = [Vec3[-0.33333333, 0.0, 0.94280904], Vec3[-0.33333333, 0.81649658, -0.47140452], Vec3[-0.33333333, -0.81649658, -0.47140452], Vec3[1.0, 0.0, 0.0]]
+DEBUG smiles.py.genBranch:3178::
+    
+Final rvecsT = [Vec3[-0.33333333, 0.0, 0.94280904], Vec3[-0.33333333, 0.81649658, -0.47140452], Vec3[-0.33333333, -0.81649658, -0.47140452], Vec3[1.0, 0.0, 0.0]]
+
+Current branches = [[1, [1], (4, 6, '(C)')], [1, [2], (7, 9, '(C)')], [1, [3], (10, 12, '(C)')]] -  1 in [1, 1, 1] ?.. True; 0 < 4 ?..
+
+Getting onto branch # 0 -  between (1, 1), then 2 -> 
+
+Setting coords for off-ring atom # 2 [mi] : name = C2, type = C, ibond = 0 rvecO = Vec3[-0.49, 0.0, 1.38592929]
+DEBUG smiles.py.genBranch:3105::
+    
+Initial  rvecsT = [Vec3[-0.33333333, 0.0, -0.94280904], Vec3[-0.33333333, -0.81649658, 0.47140452], Vec3[-0.33333333, 0.81649658, 0.47140452], Vec3[1.0, 0.0, 0.0]]
+DEBUG smiles.py.genBranch:3178::
+    
+Final rvecsT = [Vec3[0.33333333, 0.0, -0.94280904], Vec3[0.77777778, 0.0, 0.62853936], Vec3[-0.55555556, -0.81649658, 0.15713484], Vec3[-0.55555556, 0.81649658, 0.15713484]]
+
+ Found bonded atom pair 'C, H' as H-C ... dist = 1.09
+
+Setting coords for atom # 3, name = H21, type = H, rvec = Vec3[0.35777778, 0.0, 2.07103719]
+
+Distance for atom pair (3, 2) 'C, H' = 1.0899999999999999
+
+Distance for atom pair '(C, H)' = 0.0 for irc = 1 < 3 (4 - 1) 
+
+ Found bonded atom pair 'C, H' as H-C ... dist = 1.09
+
+Setting coords for atom # 4, name = H22, type = H, rvec = Vec3[-1.09555556, -0.88998127, 1.55720627]
+
+Distance for atom pair (4, 2) 'C, H' = 1.0899999999999999
+
+Distance for atom pair '(C, H)' = 0.0 for irc = 2 < 3 (4 - 1) 
+
+ Found bonded atom pair 'C, H' as H-C ... dist = 1.09
+
+Setting coords for atom # 5, name = H23, type = H, rvec = Vec3[-1.09555556, 0.88998127, 1.55720627]
+
+Distance for atom pair (5, 2) 'C, H' = 1.0899999999999999
+
+Distance for atom pair '(C, H)' = 0.0 for irc = 3 < 3 (4 - 1) 
+
+Got back from branch # 0 - rooted on atom 0 -> next 2 (natoms = 5)
+
+Updated branches = [[-1, [1], (4, 6, '(C)')], [1, [2], (7, 9, '(C)')], [1, [3], (10, 12, '(C)')]] (0) ->  1 in [-1, 1, 1] ?.. True; 0 < 4 ?..
+
+Current branches = [[-1, [1], (4, 6, '(C)')], [1, [2], (7, 9, '(C)')], [1, [3], (10, 12, '(C)')]] -  1 in [-1, 1, 1] ?.. True; 1 < 4 ?..
+
+Getting onto branch # 1 -  between (2, 2), then 3 -> 
+
+Setting coords for off-ring atom # 6 [mi] : name = C3, type = C, ibond = 0 rvecO = Vec3[-0.49, 1.20024997, -0.69296465]
+DEBUG smiles.py.genBranch:3105::
+    
+Initial  rvecsT = [Vec3[-0.33333333, 0.0, -0.94280904], Vec3[-0.33333333, -0.81649658, 0.47140452], Vec3[-0.33333333, 0.81649658, 0.47140452], Vec3[1.0, 0.0, 0.0]]
+DEBUG smiles.py.genBranch:3178::
+    
+Final rvecsT = [Vec3[0.33333333, -0.81649658, 0.47140452], Vec3[-0.55555556, 0.54433105, 0.62853936], Vec3[-0.55555556, -0.27216553, -0.7856742], Vec3[0.77777778, 0.54433105, -0.31426968]]
+
+ Found bonded atom pair 'C, H' as H-C ... dist = 1.09
+
+Setting coords for atom # 7, name = H31, type = H, rvec = Vec3[-1.09555556, 1.79357082, -0.00785674]
+
+Distance for atom pair (7, 6) 'C, H' = 1.0900000000000003
+
+Distance for atom pair '(C, H)' = 0.0 for irc = 1 < 3 (4 - 1) 
+
+ Found bonded atom pair 'C, H' as H-C ... dist = 1.09
+
+Setting coords for atom # 8, name = H32, type = H, rvec = Vec3[-1.09555556, 0.90358955, -1.54934952]
+
+Distance for atom pair (8, 6) 'C, H' = 1.09
+
+Distance for atom pair '(C, H)' = 0.0 for irc = 2 < 3 (4 - 1) 
+
+ Found bonded atom pair 'C, H' as H-C ... dist = 1.09
+
+Setting coords for atom # 9, name = H33, type = H, rvec = Vec3[0.35777778, 1.79357082, -1.0355186]
+
+Distance for atom pair (9, 6) 'C, H' = 1.0900000000000003
+
+Distance for atom pair '(C, H)' = 0.0 for irc = 3 < 3 (4 - 1) 
+
+Got back from branch # 1 - rooted on atom 0 -> next 3 (natoms = 9)
+
+Updated branches = [[-1, [1], (4, 6, '(C)')], [-1, [2], (7, 9, '(C)')], [1, [3], (10, 12, '(C)')]] (1) ->  1 in [-1, -1, 1] ?.. True; 1 < 4 ?..
+
+Current branches = [[-1, [1], (4, 6, '(C)')], [-1, [2], (7, 9, '(C)')], [1, [3], (10, 12, '(C)')]] -  1 in [-1, -1, 1] ?.. True; 2 < 4 ?..
+
+Getting onto branch # 2 -  between (3, 3), then 4 -> 
+
+Setting coords for off-ring atom # 10 [mi] : name = C4, type = C, ibond = 0 rvecO = Vec3[-0.49, -1.20024997, -0.69296465]
+DEBUG smiles.py.genBranch:3105::
+    
+Initial  rvecsT = [Vec3[-0.33333333, 0.0, -0.94280904], Vec3[-0.33333333, -0.81649658, 0.47140452], Vec3[-0.33333333, 0.81649658, 0.47140452], Vec3[1.0, 0.0, 0.0]]
+DEBUG smiles.py.genBranch:3178::
+    
+Final rvecsT = [Vec3[0.33333333, 0.81649658, 0.47140452], Vec3[-0.55555556, 0.27216553, -0.7856742], Vec3[-0.55555556, -0.54433105, 0.62853936], Vec3[0.77777778, -0.54433105, -0.31426968]]
+
+ Found bonded atom pair 'C, H' as H-C ... dist = 1.09
+
+Setting coords for atom # 11, name = H41, type = H, rvec = Vec3[-1.09555556, -0.90358955, -1.54934952]
+
+Distance for atom pair (11, 10) 'C, H' = 1.09
+
+Distance for atom pair '(C, H)' = 0.0 for irc = 1 < 3 (4 - 1) 
+
+ Found bonded atom pair 'C, H' as H-C ... dist = 1.09
+
+Setting coords for atom # 12, name = H42, type = H, rvec = Vec3[-1.09555556, -1.79357082, -0.00785674]
+
+Distance for atom pair (12, 10) 'C, H' = 1.0900000000000003
+
+Distance for atom pair '(C, H)' = 0.0 for irc = 2 < 3 (4 - 1) 
+
+ Found bonded atom pair 'C, H' as H-C ... dist = 1.09
+
+Setting coords for atom # 13, name = H43, type = H, rvec = Vec3[0.35777778, -1.79357082, -1.0355186]
+
+Distance for atom pair (13, 10) 'C, H' = 1.0900000000000003
+
+Distance for atom pair '(C, H)' = 0.0 for irc = 3 < 3 (4 - 1) 
+
+Got back from branch # 2 - rooted on atom 0 -> next 4 (natoms = 13)
+
+Updated branches = [[-1, [1], (4, 6, '(C)')], [-1, [2], (7, 9, '(C)')], [-1, [3], (10, 12, '(C)')]] (2) ->  1 in [-1, -1, -1] ?.. False; 2 < 4 ?..
+
+Got back from branch # 2 -  connecting atoms 0 -> 4 (natoms = 13)
+DEBUG smiles.py.getBondFeatures:1933::
+    
+Found forward bonded atom pair '[N,C'] (0,4) as NsC with rank = 1.0 & dist = 1.47
+
+Current branches = [[-1, [1], (4, 6, '(C)')], [-1, [2], (7, 9, '(C)')], [-1, [3], (10, 12, '(C)')]] -  1 in [-1, -1, -1] ?.. False; 3 < 4 ?..
+DEBUG smiles.py.genBranch:3025::
+    Looking at bond between atoms 4 & 5 ...
+DEBUG smiles.py.getBondFeatures:1933::
+    
+Found forward bonded atom pair '[C,C'] (4,5) as CsC with rank = 1.0 & dist = 1.54
+
+Setting coords for off-ring atom # 14 [mi] : name = C5, type = C, ibond = 0 rvecO = Vec3[1.47, 0.0, 0.0]
+DEBUG smiles.py.genBranch:3105::
+    
+Initial  rvecsT = [Vec3[-0.33333333, 0.0, -0.94280904], Vec3[-0.33333333, -0.81649658, 0.47140452], Vec3[-0.33333333, 0.81649658, 0.47140452], Vec3[1.0, 0.0, 0.0]]
+DEBUG smiles.py.genBranch:3178::
+    
+Final rvecsT = [Vec3[-1.0, 0.0, -0.0], Vec3[0.33333333, 0.0, -0.94280904], Vec3[0.33333333, -0.81649658, 0.47140452], Vec3[0.33333333, 0.81649658, 0.47140452]]
+
+ Found bonded atom pair 'C, H' as H-C ... dist = 1.09
+
+Setting coords for atom # 15, name = H51, type = H, rvec = Vec3[1.83333333, 0.0, -1.02766186]
+
+Distance for atom pair (15, 14) 'C, H' = 1.09
+
+Distance for atom pair '(C, H)' = 0.0 for irc = 1 < 3 (4 - 1) 
+
+ Found bonded atom pair 'C, H' as H-C ... dist = 1.09
+
+Setting coords for atom # 16, name = H52, type = H, rvec = Vec3[1.83333333, -0.88998127, 0.51383093]
+
+Distance for atom pair (16, 14) 'C, H' = 1.09
+
+Distance for atom pair '(C, H)' = 0.0 for irc = 2 < 3 (4 - 1) 
+
+Current branches = [[-1, [1], (4, 6, '(C)')], [-1, [2], (7, 9, '(C)')], [-1, [3], (10, 12, '(C)')]] -  5 in [-1, -1, -1] ?.. False; 2 < 3 ?..
+
+ No valid branch found for atom # 4 (16), plus irc = 3 > 2 (hatoms = 2 + nbonds = 1 - ic = 1) - bond search done!..
+DEBUG smiles.py.genBranch:3025::
+    Looking at bond between atoms 5 & 6 ...
+DEBUG smiles.py.getBondFeatures:1933::
+    
+Found forward bonded atom pair '[C,C'] (5,6) as CsC with rank = 1.0 & dist = 1.54
+
+Setting coords for off-ring atom # 17 [mi] : name = C6, type = C, ibond = 0 rvecO = Vec3[1.98333333, 1.25740473, 0.72596296]
+DEBUG smiles.py.genBranch:3105::
+    
+Initial  rvecsT = [Vec3[-0.33333333, 0.0, 0.94280904], Vec3[-0.33333333, 0.81649658, -0.47140452], Vec3[-0.33333333, -0.81649658, -0.47140452], Vec3[1.0, 0.0, 0.0]]
+DEBUG smiles.py.genBranch:3178::
+    
+Final rvecsT = [Vec3[-0.33333333, -0.81649658, -0.47140452], Vec3[-0.77777778, 0.54433105, 0.31426968], Vec3[0.55555556, 0.54433105, -0.62853936], Vec3[0.55555556, -0.27216553, 0.7856742]]
+
+ Found bonded atom pair 'C, H' as H-C ... dist = 1.09
+
+Setting coords for atom # 18, name = H61, type = H, rvec = Vec3[1.13555556, 1.85072558, 1.06851691]
+
+Distance for atom pair (18, 17) 'C, H' = 1.0900000000000003
+
+Distance for atom pair '(C, H)' = 0.0 for irc = 1 < 3 (4 - 1) 
+
+ Found bonded atom pair 'C, H' as H-C ... dist = 1.09
+
+Setting coords for atom # 19, name = H62, type = H, rvec = Vec3[2.58888889, 1.85072558, 0.04085506]
+
+Distance for atom pair (19, 17) 'C, H' = 1.09
+
+Distance for atom pair '(C, H)' = 0.0 for irc = 2 < 3 (4 - 1) 
+
+Current branches = [[-1, [1], (4, 6, '(C)')], [-1, [2], (7, 9, '(C)')], [-1, [3], (10, 12, '(C)')]] -  6 in [-1, -1, -1] ?.. False; 2 < 3 ?..
+
+ No valid branch found for atom # 5 (19), plus irc = 3 > 2 (hatoms = 2 + nbonds = 1 - ic = 1) - bond search done!..
+DEBUG smiles.py.genBranch:3025::
+    Looking at bond between atoms 6 & 7 ...
+DEBUG smiles.py.getBondFeatures:1933::
+    
+Found forward bonded atom pair '[C,C'] (6,7) as CsC with rank = 1.0 & dist = 1.54
+
+Setting coords for off-ring atom # 20 [mi] : name = C7, type = C, ibond = 0 rvecO = Vec3[2.83888889, 0.83826982, 1.93590123]
+DEBUG smiles.py.genBranch:3105::
+    
+Initial  rvecsT = [Vec3[-0.33333333, 0.0, -0.94280904], Vec3[-0.33333333, -0.81649658, 0.47140452], Vec3[-0.33333333, 0.81649658, 0.47140452], Vec3[1.0, 0.0, 0.0]]
+DEBUG smiles.py.genBranch:3178::
+    
+Final rvecsT = [Vec3[-0.55555556, 0.27216553, -0.7856742], Vec3[-0.3048433, -0.89326122, 0.33038607], Vec3[-0.0997151, 0.67692452, 0.72926682], Vec3[0.96011396, -0.05582883, -0.2739787]]
+
+ Found bonded atom pair 'C, H' as H-C ... dist = 1.09
+
+Setting coords for atom # 21, name = H71, type = H, rvec = Vec3[2.50660969, -0.1353849, 2.29602205]
+
+Distance for atom pair (21, 20) 'C, H' = 1.0900000000000003
+
+Distance for atom pair '(C, H)' = 0.0 for irc = 1 < 3 (4 - 1) 
+
+ Found bonded atom pair 'C, H' as H-C ... dist = 1.09
+
+Setting coords for atom # 22, name = H72, type = H, rvec = Vec3[2.73019943, 1.57611755, 2.73080207]
+
+Distance for atom pair (22, 20) 'C, H' = 1.09
+
+Distance for atom pair '(C, H)' = 0.0 for irc = 2 < 3 (4 - 1) 
+
+Current branches = [[-1, [1], (4, 6, '(C)')], [-1, [2], (7, 9, '(C)')], [-1, [3], (10, 12, '(C)')]] -  7 in [-1, -1, -1] ?.. False; 2 < 3 ?..
+
+ No valid branch found for atom # 6 (22), plus irc = 3 > 2 (hatoms = 2 + nbonds = 1 - ic = 1) - bond search done!..
+DEBUG smiles.py.genBranch:3025::
+    Looking at bond between atoms 7 & 8 ...
+DEBUG smiles.py.getBondFeatures:1933::
+    
+Found forward bonded atom pair '[C,C'] (7,8) as CsC with rank = 1.0 & dist = 1.54
+
+Setting coords for off-ring atom # 23 [mi] : name = C8, type = C, ibond = 0 rvecO = Vec3[4.31746439, 0.75229343, 1.51397404]
+DEBUG smiles.py.genBranch:3105::
+    
+Initial  rvecsT = [Vec3[-0.33333333, 0.0, 0.94280904], Vec3[-0.33333333, 0.81649658, -0.47140452], Vec3[-0.33333333, -0.81649658, -0.47140452], Vec3[1.0, 0.0, 0.0]]
+DEBUG smiles.py.genBranch:3178::
+    
+Final rvecsT = [Vec3[-0.96011396, 0.05582883, 0.2739787], Vec3[0.2273614, 0.78270368, -0.57938048], Vec3[0.15264964, -0.84706471, -0.50909671], Vec3[0.58010292, 0.0085322, 0.8144985]]
+
+ Found bonded atom pair 'C, H' as H-C ... dist = 1.09
+
+Setting coords for atom # 24, name = H81, type = H, rvec = Vec3[4.56528831, 1.60544044, 0.88244932]
+
+Distance for atom pair (24, 23) 'C, H' = 1.09
+
+Distance for atom pair '(C, H)' = 0.0 for irc = 1 < 3 (4 - 1) 
+
+ Found bonded atom pair 'C, H' as H-C ... dist = 1.09
+
+Setting coords for atom # 25, name = H82, type = H, rvec = Vec3[4.4838525, -0.1710071, 0.95905862]
+
+Distance for atom pair (25, 23) 'C, H' = 1.09
+
+Distance for atom pair '(C, H)' = 0.0 for irc = 2 < 3 (4 - 1) 
+
+Current branches = [[-1, [1], (4, 6, '(C)')], [-1, [2], (7, 9, '(C)')], [-1, [3], (10, 12, '(C)')]] -  8 in [-1, -1, -1] ?.. False; 2 < 3 ?..
+
+ No valid branch found for atom # 7 (25), plus irc = 3 > 2 (hatoms = 2 + nbonds = 1 - ic = 1) - bond search done!..
+DEBUG smiles.py.genBranch:3025::
+    Looking at bond between atoms 8 & 9 ...
+DEBUG smiles.py.getBondFeatures:1933::
+    
+Found forward bonded atom pair '[C,C'] (8,9) as CsC with rank = 1.0 & dist = 1.54
+
+Setting coords for off-ring atom # 26 [mi] : name = C9, type = C, ibond = 0 rvecO = Vec3[5.21082289, 0.76543302, 2.76830173]
+DEBUG smiles.py.genBranch:3105::
+    
+Initial  rvecsT = [Vec3[-0.33333333, 0.0, -0.94280904], Vec3[-0.33333333, -0.81649658, 0.47140452], Vec3[-0.33333333, 0.81649658, 0.47140452], Vec3[1.0, 0.0, 0.0]]
+DEBUG smiles.py.genBranch:3178::
+    
+Final rvecsT = [Vec3[-0.58010292, -0.0085322, -0.8144985], Vec3[-0.18736259, -0.81305737, 0.55121046], Vec3[-0.19385167, 0.81987518, 0.53872648], Vec3[0.96131718, 0.0017144, -0.27543844]]
+
+ Found bonded atom pair 'C, H' as H-C ... dist = 1.09
+
+Setting coords for atom # 27, name = H91, type = H, rvec = Vec3[5.00659766, -0.12079951, 3.36912113]
+
+Distance for atom pair (27, 26) 'C, H' = 1.09
+
+Distance for atom pair '(C, H)' = 0.0 for irc = 1 < 3 (4 - 1) 
+
+ Found bonded atom pair 'C, H' as H-C ... dist = 1.09
+
+Setting coords for atom # 28, name = H92, type = H, rvec = Vec3[4.99952456, 1.65909697, 3.3555136]
+
+Distance for atom pair (28, 26) 'C, H' = 1.09
+
+Distance for atom pair '(C, H)' = 0.0 for irc = 2 < 3 (4 - 1) 
+
+Current branches = [[-1, [1], (4, 6, '(C)')], [-1, [2], (7, 9, '(C)')], [-1, [3], (10, 12, '(C)')]] -  9 in [-1, -1, -1] ?.. False; 2 < 3 ?..
+
+ No valid branch found for atom # 8 (28), plus irc = 3 > 2 (hatoms = 2 + nbonds = 1 - ic = 1) - bond search done!..
+DEBUG smiles.py.genBranch:3025::
+    Looking at bond between atoms 9 & 10 ...
+DEBUG smiles.py.getBondFeatures:1933::
+    
+Found forward bonded atom pair '[C,C'] (9,10) as CsC with rank = 1.0 & dist = 1.54
+
+Setting coords for off-ring atom # 29 [mi] : name = C10, type = C, ibond = 0 rvecO = Vec3[6.69125135, 0.7680732, 2.34412652]
+DEBUG smiles.py.genBranch:3105::
+    
+Initial  rvecsT = [Vec3[-0.33333333, 0.0, 0.94280904], Vec3[-0.33333333, 0.81649658, -0.47140452], Vec3[-0.33333333, -0.81649658, -0.47140452], Vec3[1.0, 0.0, 0.0]]
+DEBUG smiles.py.genBranch:3178::
+    
+Final rvecsT = [Vec3[-0.96131718, -0.0017144, 0.27543844], Vec3[0.1894484, 0.81748313, -0.54390315], Vec3[0.19174221, -0.815507, -0.54606159], Vec3[0.58012657, -0.00026173, 0.8145263]]
+
+ Found bonded atom pair 'C, H' as H-C ... dist = 1.09
+
+Setting coords for atom # 30, name = H101, type = H, rvec = Vec3[6.8977501, 1.65912981, 1.75127209]
+
+Distance for atom pair (30, 29) 'C, H' = 1.0900000000000003
+
+Distance for atom pair '(C, H)' = 0.0 for irc = 1 < 3 (4 - 1) 
+
+ Found bonded atom pair 'C, H' as H-C ... dist = 1.09
+
+Setting coords for atom # 31, name = H102, type = H, rvec = Vec3[6.90025036, -0.12082942, 1.74891938]
+
+Distance for atom pair (31, 29) 'C, H' = 1.0900000000000003
+
+Distance for atom pair '(C, H)' = 0.0 for irc = 2 < 3 (4 - 1) 
+
+Current branches = [[-1, [1], (4, 6, '(C)')], [-1, [2], (7, 9, '(C)')], [-1, [3], (10, 12, '(C)')]] -  10 in [-1, -1, -1] ?.. False; 2 < 3 ?..
+
+ No valid branch found for atom # 9 (31), plus irc = 3 > 2 (hatoms = 2 + nbonds = 1 - ic = 1) - bond search done!..
+DEBUG smiles.py.genBranch:3025::
+    Looking at bond between atoms 10 & 11 ...
+DEBUG smiles.py.getBondFeatures:1933::
+    
+Found forward bonded atom pair '[C,C'] (10,11) as CsC with rank = 1.0 & dist = 1.54
+
+Setting coords for off-ring atom # 32 [mi] : name = C11, type = C, ibond = 0 rvecO = Vec3[7.58464626, 0.76767013, 3.59849703]
+DEBUG smiles.py.genBranch:3105::
+    
+Initial  rvecsT = [Vec3[-0.33333333, 0.0, -0.94280904], Vec3[-0.33333333, -0.81649658, 0.47140452], Vec3[-0.33333333, 0.81649658, 0.47140452], Vec3[1.0, 0.0, 0.0]]
+DEBUG smiles.py.genBranch:3178::
+    
+Final rvecsT = [Vec3[-0.58012657, 0.00026173, -0.8145263], Vec3[-0.1906954, -0.81660112, 0.54479158], Vec3[-0.19049634, 0.81639198, 0.54517454], Vec3[0.96131832, -5.259e-05, -0.27543982]]
+
+ Found bonded atom pair 'C, H' as H-C ... dist = 1.09
+
+Setting coords for atom # 33, name = H111, type = H, rvec = Vec3[7.37678827, -0.12242509, 4.19231985]
+
+Distance for atom pair (33, 32) 'C, H' = 1.09
+
+Distance for atom pair '(C, H)' = 0.0 for irc = 1 < 3 (4 - 1) 
+
+ Found bonded atom pair 'C, H' as H-C ... dist = 1.09
+
+Setting coords for atom # 34, name = H112, type = H, rvec = Vec3[7.37700525, 1.65753739, 4.19273727]
+
+Distance for atom pair (34, 32) 'C, H' = 1.09
+
+Distance for atom pair '(C, H)' = 0.0 for irc = 2 < 3 (4 - 1) 
+
+Current branches = [[-1, [1], (4, 6, '(C)')], [-1, [2], (7, 9, '(C)')], [-1, [3], (10, 12, '(C)')]] -  11 in [-1, -1, -1] ?.. False; 2 < 3 ?..
+
+ No valid branch found for atom # 10 (34), plus irc = 3 > 2 (hatoms = 2 + nbonds = 1 - ic = 1) - bond search done!..
+DEBUG smiles.py.genBranch:3025::
+    Looking at bond between atoms 11 & 12 ...
+DEBUG smiles.py.getBondFeatures:1933::
+    
+Found forward bonded atom pair '[C,C'] (11,12) as CsC with rank = 1.0 & dist = 1.54
+
+Setting coords for off-ring atom # 35 [mi] : name = C12, type = C, ibond = 0 rvecO = Vec3[9.06507647, 0.76758914, 3.1743197]
+DEBUG smiles.py.genBranch:3105::
+    
+Initial  rvecsT = [Vec3[-0.33333333, 0.0, 0.94280904], Vec3[-0.33333333, 0.81649658, -0.47140452], Vec3[-0.33333333, -0.81649658, -0.47140452], Vec3[1.0, 0.0, 0.0]]
+DEBUG smiles.py.genBranch:3178::
+    
+Final rvecsT = [Vec3[-0.96131832, 5.259e-05, 0.27543982], Vec3[0.19063104, 0.81646627, -0.54501618], Vec3[0.19056068, -0.81652689, -0.54494997], Vec3[0.58012659, 8.03e-06, 0.81452633]]
+
+ Found bonded atom pair 'C, H' as H-C ... dist = 1.09
+
+Setting coords for atom # 36, name = H121, type = H, rvec = Vec3[9.27286431, 1.65753738, 2.58025207]
+
+Distance for atom pair (36, 35) 'C, H' = 1.0900000000000003
+
+Distance for atom pair '(C, H)' = 0.0 for irc = 1 < 3 (4 - 1) 
+
+ Found bonded atom pair 'C, H' as H-C ... dist = 1.09
+
+Setting coords for atom # 37, name = H122, type = H, rvec = Vec3[9.27278761, -0.12242517, 2.58032424]
+
+Distance for atom pair (37, 35) 'C, H' = 1.09
+
+Distance for atom pair '(C, H)' = 0.0 for irc = 2 < 3 (4 - 1) 
+
+Current branches = [[-1, [1], (4, 6, '(C)')], [-1, [2], (7, 9, '(C)')], [-1, [3], (10, 12, '(C)')]] -  12 in [-1, -1, -1] ?.. False; 2 < 3 ?..
+
+ No valid branch found for atom # 11 (37), plus irc = 3 > 2 (hatoms = 2 + nbonds = 1 - ic = 1) - bond search done!..
+DEBUG smiles.py.genBranch:3025::
+    Looking at bond between atoms 12 & 13 ...
+DEBUG smiles.py.getBondFeatures:1933::
+    
+Found forward bonded atom pair '[C,C'] (12,13) as CsC with rank = 1.0 & dist = 1.54
+
+Setting coords for off-ring atom # 38 [mi] : name = C13, type = C, ibond = 0 rvecO = Vec3[9.95847142, 0.76760151, 4.42869025]
+DEBUG smiles.py.genBranch:3105::
+    
+Initial  rvecsT = [Vec3[-0.33333333, 0.0, -0.94280904], Vec3[-0.33333333, -0.81649658, 0.47140452], Vec3[-0.33333333, 0.81649658, 0.47140452], Vec3[1.0, 0.0, 0.0]]
+DEBUG smiles.py.genBranch:3178::
+    
+Final rvecsT = [Vec3[-0.58012659, -8.03e-06, -0.81452633], Vec3[-0.19059281, -0.81649337, 0.54498895], Vec3[-0.19059892, 0.81649979, 0.5449772], Vec3[0.96131832, 1.61e-06, -0.27543982]]
+
+ Found bonded atom pair 'C, H' as H-C ... dist = 1.09
+
+Setting coords for atom # 39, name = H131, type = H, rvec = Vec3[9.75072526, -0.12237627, 5.0227282]
+
+Distance for atom pair (39, 38) 'C, H' = 1.0900000000000003
+
+Distance for atom pair '(C, H)' = 0.0 for irc = 1 < 3 (4 - 1) 
+
+ Found bonded atom pair 'C, H' as H-C ... dist = 1.09
+
+Setting coords for atom # 40, name = H132, type = H, rvec = Vec3[9.7507186, 1.65758628, 5.0227154]
+
+Distance for atom pair (40, 38) 'C, H' = 1.09
+
+Distance for atom pair '(C, H)' = 0.0 for irc = 2 < 3 (4 - 1) 
+
+Current branches = [[-1, [1], (4, 6, '(C)')], [-1, [2], (7, 9, '(C)')], [-1, [3], (10, 12, '(C)')]] -  13 in [-1, -1, -1] ?.. False; 2 < 3 ?..
+
+ No valid branch found for atom # 12 (40), plus irc = 3 > 2 (hatoms = 2 + nbonds = 1 - ic = 1) - bond search done!..
+DEBUG smiles.py.genBranch:3025::
+    Looking at bond between atoms 13 & 14 ...
+DEBUG smiles.py.getBondFeatures:1933::
+    
+Found forward bonded atom pair '[C,C'] (13,14) as CsC with rank = 1.0 & dist = 1.54
+
+Setting coords for off-ring atom # 41 [mi] : name = C14, type = C, ibond = 0 rvecO = Vec3[11.43890163, 0.76760399, 4.00451292]
+DEBUG smiles.py.genBranch:3105::
+    
+Initial  rvecsT = [Vec3[-0.33333333, 0.0, 0.94280904], Vec3[-0.33333333, 0.81649658, -0.47140452], Vec3[-0.33333333, -0.81649658, -0.47140452], Vec3[1.0, 0.0, 0.0]]
+DEBUG smiles.py.genBranch:3178::
+    
+Final rvecsT = [Vec3[-0.96131832, -1.61e-06, 0.27543982], Vec3[0.19059478, 0.81649751, -0.54498206], Vec3[0.19059694, -0.81649565, -0.54498409], Vec3[0.58012659, -2.5e-07, 0.81452633]]
+
+ Found bonded atom pair 'C, H' as H-C ... dist = 1.09
+
+Setting coords for atom # 42, name = H141, type = H, rvec = Vec3[11.64664994, 1.65758628, 3.41048248]
+
+Distance for atom pair (42, 41) 'C, H' = 1.09
+
+Distance for atom pair '(C, H)' = 0.0 for irc = 1 < 3 (4 - 1) 
+
+ Found bonded atom pair 'C, H' as H-C ... dist = 1.09
+
+Setting coords for atom # 43, name = H142, type = H, rvec = Vec3[11.64665229, -0.12237627, 3.41048027]
+
+Distance for atom pair (43, 41) 'C, H' = 1.09
+
+Distance for atom pair '(C, H)' = 0.0 for irc = 2 < 3 (4 - 1) 
+
+Current branches = [[-1, [1], (4, 6, '(C)')], [-1, [2], (7, 9, '(C)')], [-1, [3], (10, 12, '(C)')]] -  14 in [-1, -1, -1] ?.. False; 2 < 3 ?..
+
+ No valid branch found for atom # 13 (43), plus irc = 3 > 2 (hatoms = 2 + nbonds = 1 - ic = 1) - bond search done!..
+DEBUG smiles.py.genBranch:3025::
+    Looking at bond between atoms 14 & 15 ...
+DEBUG smiles.py.getBondFeatures:1933::
+    
+Found forward bonded atom pair '[C,C'] (14,15) as CsC with rank = 1.0 & dist = 1.54
+
+Setting coords for off-ring atom # 44 [mi] : name = C15, type = C, ibond = 0 rvecO = Vec3[12.33229658, 0.76760361, 5.25888347]
+DEBUG smiles.py.genBranch:3105::
+    
+Initial  rvecsT = [Vec3[-0.33333333, 0.0, -0.94280904], Vec3[-0.33333333, -0.81649658, 0.47140452], Vec3[-0.33333333, 0.81649658, 0.47140452], Vec3[1.0, 0.0, 0.0]]
+DEBUG smiles.py.genBranch:3178::
+    
+Final rvecsT = [Vec3[-0.58012659, 2.5e-07, -0.81452633], Vec3[-0.19059596, -0.81649668, 0.54498289], Vec3[-0.19059577, 0.81649648, 0.54498325], Vec3[0.96131832, -5e-08, -0.27543982]]
+
+ Found bonded atom pair 'C, H' as H-C ... dist = 1.09
+
+Setting coords for atom # 45, name = H151, type = H, rvec = Vec3[12.12454699, -0.12237777, 5.85291482]
+
+Distance for atom pair (45, 44) 'C, H' = 1.09
+
+Distance for atom pair '(C, H)' = 0.0 for irc = 1 < 3 (4 - 1) 
+
+ Found bonded atom pair 'C, H' as H-C ... dist = 1.09
+
+Setting coords for atom # 46, name = H152, type = H, rvec = Vec3[12.12454719, 1.65758478, 5.85291521]
+
+Distance for atom pair (46, 44) 'C, H' = 1.09
+
+Distance for atom pair '(C, H)' = 0.0 for irc = 2 < 3 (4 - 1) 
+
+Current branches = [[-1, [1], (4, 6, '(C)')], [-1, [2], (7, 9, '(C)')], [-1, [3], (10, 12, '(C)')]] -  15 in [-1, -1, -1] ?.. False; 2 < 3 ?..
+
+ No valid branch found for atom # 14 (46), plus irc = 3 > 2 (hatoms = 2 + nbonds = 1 - ic = 1) - bond search done!..
+
+Setting coords for off-ring atom # 47 [mi] : name = C16, type = C, ibond = 0 rvecO = Vec3[13.81272679, 0.76760354, 4.83470614]
+DEBUG smiles.py.genBranch:3105::
+    
+Initial  rvecsT = [Vec3[-0.33333333, 0.0, 0.94280904], Vec3[-0.33333333, 0.81649658, -0.47140452], Vec3[-0.33333333, -0.81649658, -0.47140452], Vec3[1.0, 0.0, 0.0]]
+DEBUG smiles.py.genBranch:3178::
+    
+Final rvecsT = [Vec3[-0.96131832, 5e-08, 0.27543982], Vec3[0.1905959, 0.81649655, -0.5449831], Vec3[0.19059583, -0.81649661, -0.54498304], Vec3[0.58012659, 1e-08, 0.81452633]]
+
+ Found bonded atom pair 'C, H' as H-C ... dist = 1.09
+
+Setting coords for atom # 48, name = H161, type = H, rvec = Vec3[14.02047631, 1.65758478, 4.24067456]
+
+Distance for atom pair (48, 47) 'C, H' = 1.0900000000000005
+
+Distance for atom pair '(C, H)' = 0.0 for irc = 1 < 3 (4 - 1) 
+
+ Found bonded atom pair 'C, H' as H-C ... dist = 1.09
+
+Setting coords for atom # 49, name = H162, type = H, rvec = Vec3[14.02047624, -0.12237777, 4.24067463]
+
+Distance for atom pair (49, 47) 'C, H' = 1.0900000000000003
+
+Distance for atom pair '(C, H)' = 0.0 for irc = 2 < 3 (4 - 1) 
+
+ Found bonded atom pair 'C, H' as H-C ... dist = 1.09
+
+Setting coords for atom # 50, name = H163, type = H, rvec = Vec3[14.44506477, 0.76760354, 5.72253984]
+
+Distance for atom pair (50, 47) 'C, H' = 1.0900000000000005
+
+Distance for atom pair '(C, H)' = 0.0 for irc = 3 < 3 (4 - 1) 
+
+Obtained molecule 'DTA' coords ...
+DEBUG utils.py.generate_smiles:1392::
+    
+ Added new molecule 0 based on SMILES '[N+](C)(C)(C)CCCCCCCCCCCC' 
+ Molecule => { index: 0, name: 'DTA', type: 'smiles', mass: 228.43720000000005, charge: 0.0, nitems: 50;
+ rvec: Vec3[6.92479322, 1.04536711, 3.36414212];
+ rcog: Vec3[5.36088733, 0.55458084, 2.17196668] }', chemf = 'NC15H34', natoms = 50 ...
+
+DEBUG functions.py.wrap:71::
+    function refresh() took: 0.00028 seconds
+
+Input <bound method CellParameters.dims_vec of 
+CellParameters(a = 2.0, b = 2.0, c = 2.0; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = False)> for box does not qualify as Vec3() - skipping (box not set)!
+MolSys resetting mass (a.u.) of all 228 atoms -> 228.43720000000005 (isMassElems = True)
+DEBUG functions.py.wrap:71::
+    function refreshScaled() took: 0.00033 seconds
+
+
+MolSys initial Rcom = Vec3[0.52880203, 0.05552191, 0.21451091]
+MolSys initial Rcog = Vec3[0.53608873, 0.05545808, 0.21719667]
+DEBUG protomolecularsystem.py.getDims:355::
+    min_xyz, min_ids = [-0.10955555555555559, -0.17935708227712382, -0.1549349524999858] @ (6, 11, 7)
+DEBUG protomolecularsystem.py.getDims:356::
+    max_xyz, max_ids = [1.4445064771259128, 0.1850725583436179, 0.585291521388532] @ (49, 17, 45)
+MolSys cbox before solvbuffer = [1.55406203 0.36442964 0.74022647]
+
+MolSys cbox after solvbuffer = [2.55406203 2.55406203 2.55406203]
+
+MolSys rcob = [0.6674754607851786, 0.0028577380332470426, 0.21517828444427312]
+MolSys hbox = [1.27703102 1.27703102 1.27703102]
+MolSys orig = [1.27703102 1.27703102 1.27703102] + [0.0, 0.0, 0.0]
+Skipping 'undo PBC' for molecules in set 'DTA': box = None & isMolSetPBC = False & isMolPBC = False
+
+DEBUG functions.py.wrap:71::
+    function updateRvecs() took: 0.00018 seconds
+
+DEBUG functions.py.wrap:71::
+    function updateRvecs() took: 0.00023 seconds
+
+MolSys placing structure COG at [1.27703102 1.27703102 1.27703102] ...
+Skipping 'undo PBC' for molecules in set 'DTA': box = None & isMolSetPBC = False & isMolPBC = False
+
+DEBUG functions.py.wrap:71::
+    function updateRvecs() took: 0.00016 seconds
+
+DEBUG functions.py.wrap:71::
+    function updateRvecs() took: 0.00021 seconds
+
+DEBUG utils.py._move_structure:688::
+    MolSys *PBC* Rcom = Vec3[-0.00728671, 6.383e-05, -0.00268576]
+DEBUG utils.py._move_structure:689::
+    MolSys *PBC* Rcog = Vec3[-0.0, 0.0, -0.0]
+DEBUG utils.py._move_structure:691::
+    MolSys final Rcob = Vec3[1.94450648, 1.27988875, 1.4922093]
+DEBUG utils.py._move_structure:692::
+    MolSys final Rcom = Vec3[1.26974431, 1.27709484, 1.27434526]
+DEBUG utils.py._move_structure:693::
+    MolSys final Rcog = Vec3[1.27703102, 1.27703102, 1.27703102]
+
+DEBUG utils.py._move_structure:697::
+    MolSys cell after solvbuffer = 
+CellParameters(a = 2.554, b = 2.554, c = 2.554; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = False)
+
+DEBUG iogro.py.writeOutMols:653::
+    Ready for writing GRO file './CLI_DTA_NC15H34_smiles.gro' ...
+Writing GRO file './CLI_DTA_NC15H34_smiles.gro' from line # 0 with 50 atoms in total ...
+DEBUG iogro.py.writeOutMols:703::
+    Writing molecule '1DTA' into GRO file './CLI_DTA_NC15H34_smiles.gro' ...
+DEBUG iogro.py.writeOutMols:742::
+    File './CLI_DTA_NC15H34_smiles.gro' successfully written: lines = 53, nmols = 1, natms = 50 / 50
+
+DEBUG functions.py.wrap:71::
+    function writeOutMols() took: 0.00107 seconds
+

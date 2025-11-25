@@ -38,6 +38,20 @@ fi
 # echo "PATH=$PATH"
 # echo
 
+if [ ! -d inp ]; then
+  echo
+  echo "Input directory './inp/' not found - cannot proceed without it!"
+  echo
+  exit 1
+fi
+
+if [ ! -d ref ]; then
+  echo
+  echo "Reference directory './ref/' not found - new tests will be created!"
+  mkdir -v ref
+  echo
+fi
+
 echo
 echo "> ${OTIME}convert-aa2cg --map inp/DPPC_martini.map --itp inp/DPPC_martini.itp --inp inp/DPPC_AA_conf.pdb --out ./DPPC_CG_conf_pdb2.pdb 2>&1 > convert-aa2cg_pdb2pdb.log"
 

@@ -131,7 +131,9 @@ class FileManager:
         structure_file_path = None
         topology_file_path = None
 
-        type_path = self.type_path_map[component_type]
+        type_path = self.type_path_map.get(component_type)
+        if type_path is None:
+            return None, None
         entries_path = os.path.join(type_path, component_name)
         entries = os.listdir(entries_path)
         if len(entries) == 0:

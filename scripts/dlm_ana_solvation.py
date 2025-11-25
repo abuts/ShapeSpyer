@@ -101,6 +101,7 @@ import matplotlib.pyplot as plt
 
 # AB: The following import only works upon installing Shapespyer:
 # pip3 install $PATH_TO_shapespyer
+from shapes.basics.defaults import NL_INDENT
 from shapes.basics.functions import timing
 from shapes.basics.utils import LogConfiguration
 
@@ -751,9 +752,9 @@ def main():
     # here
     LogConfiguration()
 
-    logger.info("DL_MESO_DPD Solvation Analysis\n"
-                "==============================\n"
-                "Calculates solvation profile from DL_MESO_DPD simulation results\n")
+    logger.info(f"DL_MESO_DPD Solvation Analysis{NL_INDENT}"
+                f"=============================={NL_INDENT}"
+                "Calculates solvation profile from DL_MESO_DPD simulation results")
 
     args = docopt(__doc__)
     input = args["--in"]
@@ -1123,7 +1124,7 @@ def main():
     for i in range(numbins):
         so += "{0:14.7f}{1:14.7f}\n".format(r[i], rdfall[i])
     open(output,"w").write(so)
-    logger.info("\nSolvation profile written to {0:s}".format(output))
+    logger.info("Solvation profile written to {0:s}".format(output))
 
     # optionally create PDF of density profile plot
 
@@ -1140,7 +1141,7 @@ def main():
         plt.close()
         logger.info("Solvation profile plotted in {0:s}".format(plotname))
 
-    logger.info("ALL DONE!\n")
+    logger.info("ALL DONE!")
 # end of main()
 
 if __name__ == "__main__":

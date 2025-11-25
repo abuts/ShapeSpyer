@@ -148,7 +148,7 @@ class pdbFile(ioFile):
                 self._remark += line[9:].lstrip() + " "
                 self._lnum += 1
                 nrems += 1
-                logger.debug(f"PDB title: '{self._remark}'\n")
+                logger.debug(f"PDB title: '{self._remark}'")
                 rems.append(line[9:].lstrip())
                 line = self._fio.readline().rstrip()
                 isread = False
@@ -156,7 +156,7 @@ class pdbFile(ioFile):
                 nrems += 1
                 self._lnum += 1
                 ldims = line[6:].split()
-                #print(f"\nReading CRYST1: {ldims}")
+                #logger.debug(f"Reading CRYST1: {ldims}")
                 # AB: make sure the dims is an empty list
                 #dims = []
                 # MS: convert dims size (unit cube) from Angstroems to nm,
@@ -172,7 +172,7 @@ class pdbFile(ioFile):
                 # if len(ldims) > 6:
                 #     lb = line.rfind(str(ldims[5])) + len(str(ldims[5]))
                 #     dims.append(line[lb:])
-                logger.info(f"PDB CRYST (dims): '{dims}'\n")
+                logger.info(f"PDB CRYST (dims): '{dims}'")
                 line = self._fio.readline().rstrip()
                 isread = False
 
@@ -231,8 +231,8 @@ class pdbFile(ioFile):
                 resnm = line[16:21].strip()
                 is_another = resnm != resnp  # another molecular species
 
-                # logger.debug(f"{self.__class__.__name__}.readInMols(): Read-in resix = {resix} "
-                #      f", resnm = {resnm} at line # {self._lnum}\n")
+                # logger.debug(f"Read-in resix = {resix} "
+                #      f", resnm = {resnm} at line # {self._lnum}")
 
                 if is_another or resix != resip:
                     # if resnm != resnp or resix != resip:
@@ -288,10 +288,8 @@ class pdbFile(ioFile):
 
                     # if is_another and natms > 0:
                     #     # AB: assuming that the species is finished when resname changes
-                    #     print(f"{self.__class__.__name__}.readInMols(): "
-                    #           f"In total {nmols + 1} '{resnp}' "
-                    #           f"molecule(s) of {int(natms/(nmols + 1))} atom(s) found ... ",
-                    #           flush=True)
+                    #     logger.debug(f"In total {nmols + 1} '{resnp}' "
+                    #           f"molecule(s) of {int(natms/(nmols + 1))} atom(s) found ... "
                     #     mnatm.append(natms)
                     #     natms = 0
 
@@ -299,8 +297,8 @@ class pdbFile(ioFile):
                     natms += 1
                     # atmix = int(line[6:11].lstrip().rstrip())
                     # aindx = int(line[6:11].lstrip().rstrip())
-                    # logger.debug(f"{self.__class__.__name__}.readInMols(): Read-in resix = "+str(resix)+", resnm = "+resnm+", atnm = "+atms[i]+ \
-                    #      ", atmid = "+str(atmix)+"\n")
+                    # logger.debug(f"Read-in resix = "+str(resix)+", resnm = "+resnm+", atnm = "+atms[i]+ \
+                    #      ", atmid = "+str(atmix))
 
                     # AB: PDB format expects atom names of only 4 characters [13-16]
                     # AB: but we allow for an extra character in atom names [12-16]
@@ -311,8 +309,8 @@ class pdbFile(ioFile):
 
                     # AB: atom coordinates in format Real(8:3) [31-54]
                     latm = line[30:54].split()
-                    # logger.debug(f"{self.__class__.__name__}.readInMols(): Read-in resix = "+str(resix)+", resnm = "+resnm+", atnm = "+atms[i]+ \
-                    #      ", coords = "+'({:>8.3f},{:>8.3f},{:>8.3f})'.format(*axyz[i])+"\n")
+                    # logger.debug(f"Read-in resix = "+str(resix)+", resnm = "+resnm+", atnm = "+atms[i]+ \
+                    #      ", coords = "+'({:>8.3f},{:>8.3f},{:>8.3f})'.format(*axyz[i]))
 
                     # MS: convert atom coordinates from angstroms to nm for assignment
                     mols[mspec - 1].items[mlast].addItem(
@@ -329,11 +327,9 @@ class pdbFile(ioFile):
 
                     # AB: the outputs below were mostly for testing purposes
                     # if nmols <= nout:
-                    #     print(f"{self.__class__.__name__}.readInMols(): "
-                    #           f"{mols[mspec-1].items[mlast].items[len(mols[mspec-1].items[mlast].items)-1]}")
+                    #     logger.debug(f"{mols[mspec-1].items[mlast].items[len(mols[mspec-1].items[mlast].items)-1]}")
                     # elif nmols == nout+1 and natms < 2:
-                    #     print(f"{self.__class__.__name__}.readInMols(): "
-                    #           f"More than {nout} '{resnm}' molecule(s) ... ")
+                    #     logger.debug(f"More than {nout} '{resnm}' molecule(s) ... ")
             if mmols > 0:
                 mnmol[0] = sum(mnmol[1:])
                 if natms > 0:
@@ -345,15 +341,11 @@ class pdbFile(ioFile):
                 natms = sum(mnatm)
 
                 logger.debug(
-                    f"\n Read-in Mmols = {mmols}, "
-                    f"Matms = {mnatm}, MolNames = {molnm}"
+                    f"Read-in Mmols = {mmols}, Matms = {mnatm}, MolNames = {molnm}"
                 )
             else:
-                logger.error(
-                    f"\n Read-in Mmols = {mmols}, "
-                    f"no molecule '{resname}' with resid in {resids} found "
-                    "- FULL STOP!!!"
-                )
+                logger.error(f"Read-in Mmols = {mmols}, no molecule '{resname}' with "
+                             f"resid in {resids} found - FULL STOP!!!")
                 sys.exit(2)
 
         natms = len(
@@ -361,31 +353,28 @@ class pdbFile(ioFile):
         )
         if matms != natms:
             logger.debug(
-                f"\n Total number of atoms: {matms} =/= {natms} number of "
-                "atoms kept..."
+                f"Total number of atoms: {matms} =/= {natms} number of atoms kept..."
             )
-            # logger.debug(f"\n{self.__class__.__name__}.readInMols(): Oops! Inconsistent number of atoms: {matms} =/= {natms}"
-            #      f" - FULL STOP!!!")
+            # logger.debug(f"Oops! Inconsistent number of atoms: {matms} =/= {natms}"
+            #      " - FULL STOP!!!")
             # sys.exit(4)
 
         if ierr == 0:
             logger.info(
                 f"File '{self._fname}' successfully read: "
-                f"lines = {str(self._lnum)} & natms = {str(natms)}\n"
+                f"lines = {str(self._lnum)} & natms = {str(natms)}"
             )
 
         cell.dims_from_vec(dims)
         cell.angs_from_vec(angs)
-        # print(f"\n{self.__class__.__name__}.readInMols(): {cell} "
-        #       f"-> proper: {cell.is_proper()}; "
+        # logger.debug(f"{cell} -> proper: {cell.is_proper()}; "
         #       f"ortho: {cell.is_orthorhombic()}")
         if not cell.is_proper():
             cell.angs_from_vec(Vec3(90.0,90.0,90.0))
-            # print(f"\n{self.__class__.__name__}.readInMols(): {cell}"
-            #       f"-> proper: {cell.is_proper()}; "
+            # logger.debug(f"{cell} -> proper: {cell.is_proper()}; "
             #       f"ortho: {cell.is_orthorhombic()}")
 
-        # print(f"\n{self.__class__.__name__}.readInMols():\n{inp_data}")
+        # logger.debug(f"{inp_data}")
 
         if is_close:
             self.close()
@@ -409,9 +398,9 @@ class pdbFile(ioFile):
         #dims = cell.dims_vec()
         dims = list(cell.dims())
         dims.extend(list(cell.angles()))
-        logger.info(f"\noutput cell: {cell}")
+        logger.info(f"output cell: {cell}")
 
-        logger.info(f"\noutput dims: {dims}")
+        logger.info(f"output dims: {dims}")
 
         if rems is None:
             rems = []
@@ -538,11 +527,11 @@ class pdbFile(ioFile):
                     self._fio.write(line + "\n")
 
                     # logger.debug("File '"+self._fname+"' : successfully written n_lines = "+str(nlines)+ \
-                    #      " : n_mols = " + str(resid) + " & n_atms = "+str(natms)+" / "+str(nout)+"\n")
+                    #      " : n_mols = " + str(resid) + " & n_atms = "+str(natms)+" / "+str(nout))
 
         if ierr == 0: #and is_fin:
             logger.info(f"File '{self._fname}' successfully written: lines = {nlines} : "
-                        f"n_mols = {resid} & n_atms = {natms} / {nout}\n")
+                        f"n_mols = {resid} & n_atms = {natms} / {nout}")
         self.close()
         return (ierr == 0)
     # end of writeOutMols()

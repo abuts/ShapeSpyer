@@ -178,9 +178,9 @@ class MartiniMapConverter:
         self.sort_beads_as_martini()
 
         # Debugging: Print bead map for verification
-        # print(f"\nparse_map_str(): Beads from mapping file:")
+        # logger.debug(f"Beads from mapping file:")
         # for item in bead_map.items():
-        #     print(item)
+        #     logger.debug(item)
     # end of parse_map_str()
 
     def sort_beads_as_martini(self):

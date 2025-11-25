@@ -43,6 +43,7 @@ from dataclasses import dataclass, fields, asdict #, InitVar #, field, Field
 from pathlib import Path
 from math import fmod
 
+from shapes.basics.defaults import NL_INDENT
 from shapes.ioports.iofiles import ioFile
 
 import logging
@@ -84,8 +85,8 @@ def is_valid_dict_for_cls(cls: type[dataclass],
                           prop_dict: dict = None,
                           optional: list[str] = None) -> bool:
     """Check for the correspondence between the given dictionary and dataclass fields"""
-    if not isinstance(prop_dict, Dict):
-        logger.info(f"Not a dictionary:\n{prop_dict}\n")
+    if not isinstance(prop_dict, dict):
+        logger.info(f"Not a dictionary:{NL_INDENT}{prop_dict}")
         # raise ValueError(f"Invalid input for dictionary: {prop_dict}\n")
         # let errors be processed outside
         return False
@@ -99,18 +100,18 @@ def is_valid_dict_for_cls(cls: type[dataclass],
             if not isinstance(prop_dict[fld.name], fld.type):
                 # if type(prop_dict[fld.name]) != fld.type:
                 # if type(prop_dict[fld.name]) != type(fld):
-                # print(f"{cls.__name__}:: Invalid type for key '{fld.name}' in dictionary:\n{prop_dict}\n")
-                logger.info(f"\nInvalid type {type(prop_dict[fld.name])} =/= {fld.type} "
-                      f"for key '{fld.name}' in dictionary:\n{prop_dict}\n")
+                # logger.debug(f"Invalid type for key '{fld.name}' in dictionary:{NL_INDENT}{prop_dict}")
+                logger.info(f"Invalid type {type(prop_dict[fld.name])} =/= {fld.type} "
+                      f"for key '{fld.name}' in dictionary:{NL_INDENT}{prop_dict}")
                 dict_valid = False
                 break
         elif skip_optional and fld.name not in optional:
             # else:
-            logger.info(f"\nKey '{fld.name}' not found in dictionary:\n{prop_dict}\n")
+            logger.info(f"Key '{fld.name}' not found in dictionary:{NL_INDENT}{prop_dict}")
             dict_valid = False
             break
     if not dict_valid:
-        logger.info(f"\nInvalid dictionary:\n{prop_dict}\n")
+        logger.info(f"Invalid dictionary:{NL_INDENT}{prop_dict}")
         # raise ValueError(f"Invalid dictionary: {prop_dict}\n")
         # let errors be processed outside
     return dict_valid

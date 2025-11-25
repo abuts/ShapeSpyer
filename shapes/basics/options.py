@@ -1648,7 +1648,7 @@ class OutputOptions:
         self.must_add_shape_sfx = False
 
         logger.info(
-            f"User-provided output file name '{self.file}' => extension '{self._ext}'\n"
+            f"User-provided output file name '{self.file}' => extension '{self._ext}'"
         )
 
     @property
@@ -2017,7 +2017,7 @@ class OptionsSerDes:
         # AB: To read 'dmin'/'cavr' as lists and not trigger errors in Layer.__init__()
         # AB: we need to set opts.shape.dmin and opts.shape.cavr before opts.shape.layers
         other = options.get(keys.BASE, {})
-        #print(f"\nDEBUG: Yaml read options.other = {other} ...\n" )
+        logger.debug(f"Yaml read options.other = {other} ...")
 
         shape = options.get(keys.SHAPE, {})
         if shape.get(keys.Shape.STYPE):
@@ -2028,7 +2028,7 @@ class OptionsSerDes:
         layers = shape.get(keys.Shape.LAYERS, Defaults.Shape.LAYERS)
         layers[1] = float(layers[1])
         layers[2] = float(layers[2])
-        # print(f"\nDEBUG: Yaml read options.shape.layers = {layers} ...\n" )
+        # logger.debug(f"Yaml read options.shape.layers = {layers} ...")
         opts.shape.layers = layers
 
         # AB: when reading YAML input it's important to set layers before fracs!

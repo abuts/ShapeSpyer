@@ -423,6 +423,6 @@ class InputParser(object):
             options.smiles.dbcis = self.list_of_strings(args.dbcis)
             logger.info(f"Smiles' dbcis = {options.smiles.dbcis}")
 
-        logger.debug(f"(parse_args):\n{args}\n")
+        logger.debug(f"{args}")
 
         return options

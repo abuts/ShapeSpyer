@@ -42,7 +42,7 @@ __version__ = "0.2.3 (Beta)"
 import os
 import sys
 
-from shapes.basics.defaults import Fill
+from shapes.basics.defaults import Fill, NL_INDENT
 from shapes.basics.globals import HUGE, TINY, Pi, TwoPi
 from shapes.basics.input import InputParser
 from shapes.basics.options import Options, OptionsSerDes
@@ -77,7 +77,7 @@ def main(argv: list[str] = sys.argv):
     except Exception as e:
         logger.exception(e)
         logger.error("FULL STOP!!!")
-        logger.error(f"Try '{os.path.basename(argv[0])} --help'\n")
+        logger.error(f"Try '{os.path.basename(argv[0])} --help'")
         sys.exit(1)
     logger.info("Parsing input parameters - DONE")
     ##### - COMMAND-LINE / YAML INPUT / HELP - END
@@ -109,19 +109,19 @@ def main(argv: list[str] = sys.argv):
                 f" < 0.5 nm ..."
             )
     logger.info(
-        f"Check globals & defaults:\n"
-        f"Pi = {Pi}, 2*pi = {TwoPi}, TINY = {TINY}, HUGE = {HUGE}\n"
+        f"Check globals & defaults:{NL_INDENT}"
+        f"Pi = {Pi}, 2*pi = {TwoPi}, TINY = {TINY}, HUGE = {HUGE}{NL_INDENT}"
         f"BUFF = {options.base.abs_slv_buff}, DMIN = {options.shape.dmin}, "
-        f"RMIN = {options.shape.rmin},\n"
+        f"RMIN = {options.shape.rmin}"
     )
     logger.info(
         f"Requested molecule names and ids: { options.molecule.resnames} -> "
         f"{options.molecule.resnm} & {options.molecule.molids} -> "
-        f"{options.molecule.molid}\n"
+        f"{options.molecule.molid}"
     )
     logger.info(
         f"Requested shape 'bone' indices: {options.molecule.mint} ... "
-        f"{options.molecule.mext}\n"
+        f"{options.molecule.mext}"
     )
     logger.info(
         f"Using Nmol = {max(options.shape.lring, options.shape.nmols)}"
@@ -138,14 +138,15 @@ def main(argv: list[str] = sys.argv):
         f"Using Rmin = {options.shape.rmin} for target internal radius (if applicable)"
     )
     logger.info(
-        f"Using Rbuf = {options.base.sbuff} for solvation buffer\n"
+        f"Using Rbuf = {options.base.sbuff} for solvation buffer"
     )
     logger.info(
-        f"Doing: input '{options.input.file}' => output '{options.output.file}'\n"
+        f"Doing: input '{options.input.file}' => output '{options.output.file}'"
     )
 
     # AB: dump the input for reference and to comply with the acceptance tests
-    OptionsSerDes.dump_validated_yaml(options)
+    inp_dump_file = ".inp.yaml"
+    OptionsSerDes.dump_validated_yaml(options, inp_dump_file)
 
     ##### - ARGUMENTS ANALYSIS - DONE
 
@@ -164,6 +165,7 @@ def main(argv: list[str] = sys.argv):
         sys.exit(2)
 
     os.rename(log_file, f"{gen.writer_handler.dfout}.log")
+    os.rename(inp_dump_file, f"{gen.writer_handler.dfout}.inp.yaml")
 # end of main(argv)
 
 

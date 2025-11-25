@@ -1,0 +1,67 @@
+forcefields:
+- name: CHARMM36
+  remote:
+  - fname: CHARMM36.itp
+    hash: 62f594492237d62efa7026fc748e2e5c8c472a5ade0713d2d556fee6cd82070e
+    url: https://gitlab.com/simnavi/shapespyer/-/raw/main/assets/forcefields/CHARMM36.itp
+ions:
+- name: CLA
+  remote:
+  - fname: CLA.gro
+    hash: 11b80ced7f477f3b48624dff40d504f36143636b2ae9c052a17e3d1b8765eb2d
+    url: https://gitlab.com/simnavi/shapespyer/-/raw/main/assets/components/ions/CLA/CLA.gro
+  - fname: CLA.itp
+    hash: 5838b6f08c5f5d19d750f7c097beca243bdf52da86b739845ad4d95b538eb0ae
+    url: https://gitlab.com/simnavi/shapespyer/-/raw/main/assets/components/ions/CLA/CLA.itp
+- name: BRA
+  remote:
+  - fname: BRA.itp
+    hash: e85d274de5d57eec8be4fad3d5f3e5e3e3b821654e1286789156a439a0581365
+    url: https://gitlab.com/simnavi/shapespyer/-/raw/main/assets/components/ions/BRA/BRA.itp
+  - fname: BRA.gro
+    hash: 7e02cf1d6f1b05293b052878ffb6b6e6c6d16ef518ed258f20f1df8c55bbbd8e
+    url: https://gitlab.com/simnavi/shapespyer/-/raw/main/assets/components/ions/BRA/BRA.gro
+- name: NAT
+  remote:
+  - fname: NAT.gro
+    hash: 754b67a0e268dce290e2fad340c8cc06dff0f72ced9acd52d4c3c80ec78dee1c
+    url: https://gitlab.com/simnavi/shapespyer/-/raw/main/assets/components/ions/NAT/NAT.gro
+  - fname: NAT.itp
+    hash: 6065efdce3d2e4a2a165ce3f0af802ebb6cca5f74670393b323eb850b0f08c7d
+    url: https://gitlab.com/simnavi/shapespyer/-/raw/main/assets/components/ions/NAT/NAT.itp
+lipids:
+- name: DOPC
+  remote:
+  - fname: DOPC.gro
+    hash: 34568a73797d45da505cf518cd3c4881d55a615452b4941b1b5ce6e9af6eff1f
+    url: https://gitlab.com/simnavi/shapespyer/-/raw/main/assets/components/lipids/DOPC/DOPC.gro
+- name: CHO
+  remote:
+  - fname: chol.gro
+    hash: 0ae671848089c1d759981da303ab55ae017853b3a7a7e021b7df25a497a81c91
+    url: https://gitlab.com/simnavi/shapespyer/-/raw/main/assets/components/lipids/CHO/chol.gro
+- name: POPC
+  remote:
+  - fname: POPC.pdb
+    hash: 5629f365d153ce12bdcb6bac55c3789cb8e05fd33cdcfabe9b5fc86ba783702a
+    url: https://gitlab.com/simnavi/shapespyer/-/raw/main/assets/components/lipids/POPC/POPC.pdb
+solvents:
+- name: TIP3
+  remote:
+  - fname: TIP3.itp
+    hash: fbd05fc5a1c1d9400197a8e846cf3ea1fd5ff002e69d32561ef3ea23a26dfd65
+    url: https://gitlab.com/simnavi/shapespyer/-/raw/main/assets/components/solvents/TIP3/TIP3.itp
+surfactants:
+- name: SDS
+  remote:
+  - fname: SDS.gro
+    hash: d2f9ca11147f6aa8c7cb0eac8245a79e62aa9ada95d476f3ef620a899f6aa7c2
+    url: https://gitlab.com/simnavi/shapespyer/-/raw/main/assets/components/surfactants/SDS/SDS.gro
+  - fname: SDS.itp
+    hash: c2641a77754218c4314e3f1a18e1bfae76b90919a6feb2a8b71c18c65b4d37c2
+    url: https://gitlab.com/simnavi/shapespyer/-/raw/main/assets/components/surfactants/SDS/SDS.itp
+- name: CTA
+  remote:
+  - fname: CTA.gro
+    hash: 990f817e2c7f5106e4ea4288aac61d84ab895ec4183ef4924e0e309fc5fce155
+    url: https://gitlab.com/simnavi/shapespyer/-/raw/main/assets/components/surfactants/CTA/CTA.gro

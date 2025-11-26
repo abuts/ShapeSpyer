@@ -1808,13 +1808,17 @@ class LogConfiguration:
         self.console_handlers = []
 
         debug_console_handler = logging.StreamHandler(sys.stdout)
-        debug_console_handler.setFormatter(self.debug_formatter)
+        debug_console_handler.setFormatter(logging.Formatter(
+            "{message}", style="{"
+        ))
         debug_console_handler.setLevel(logging.DEBUG)
         debug_console_handler.addFilter(self.DebugFilter())
         self.console_handlers.append(debug_console_handler)
 
         info_console_handler = logging.StreamHandler(sys.stdout)
-        info_console_handler.setFormatter(self.info_formatter)
+        info_console_handler.setFormatter(logging.Formatter(
+            "{message}", style="{"
+        ))
         info_console_handler.setLevel(logging.INFO)
         info_console_handler.addFilter(self.InfoFilter())
         self.console_handlers.append(info_console_handler)

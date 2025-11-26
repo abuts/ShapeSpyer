@@ -1,7 +1,7 @@
 """This Module holds entry points for Shapespyer bash scripts.
 """
 import os
-from subprocess import PIPE, Popen
+from subprocess import PIPE, Popen, STDOUT
 import sys
 
 from shapes.basics.utils import LogConfiguration
@@ -22,15 +22,14 @@ def call_script(script_name: str, *args):
         all_args.pop(1)
     all_args.extend(args)
 
-    with Popen(all_args, stdout=PIPE, stderr=PIPE, text=True) as process:
+    with Popen(all_args, stdout=PIPE, stderr=STDOUT, text=True) as process:
         while process.poll() is None:
             stdout = process.stdout
             if stdout is not None:
                 logger.info(stdout.readline().strip())
-
-        stderr = process.stderr
-        if stderr is not None:
-            logger.info("".join(stderr.readlines()))
+        stdout = process.stdout
+        if stdout is not None:
+            logger.info("".join(stdout.readlines()))
 
 
 def gmx_add_ions_solv(*args):

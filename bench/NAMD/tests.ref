@@ -12,16 +12,27 @@
 ##################################################
 
 Parsing input parameters (from CLI or YAML) ...
- WARNING! The number of mint indices 0 < 1 (number of species read in) - resetting ...
- WARNING! The number of mext indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 1 (number of species read in) - resetting ...
 
 Looking for pattern: 'CLI_GRO_SO4C12_smiles_az_SDS*.gro' =?= CLI_GRO_SO4C12_smiles_az_SDS*.gro ...
 CONFOUT = CLI_GRO_SO4C12_smiles_az_SDS_bilayer_ns10_zs0A.gro
-SUFFIX = SDS_bilayer_ns10_zs0A
-renamed 'input-dump.yaml' -> 'dumpC_GRO_SO4C12_smiles_az_SDS_bilayer_ns10_zs0A.yaml'
-'inp/GRO_SO4C12_smiles_az_SDS_bilayer_ns10_zs0A.inp.yaml' -> './GRO_SO4C12_smiles_az_SDS_bilayer_ns10_zs0A.inp.yaml'
+SUFFIX = SDS_bilayer_ns10_zs0A.gro
 
-> shape -v -y GRO_SO4C12_smiles_az_SDS_bilayer_ns10_zs0A.inp.yaml # > YAML_GRO_SO4C12_smiles_az_SDS_bilayer_ns10_zs0A.log
+Input file 'GRO_SO4C12_smiles_az_SDS_bilayer_ns10_zs0A.gro.inp.yaml' not found in ./ nor './inp'!
+Input file 'GRO_SO4C12_smiles_az_SDS_bilayer.inp.yaml'  not found in ./ neither!
+
+
+Will use 'CLI_GRO_SO4C12_smiles_az_SDS_bilayer_ns10_zs0A.gro.inp.yaml' found in ./' ...
+
+'./CLI_GRO_SO4C12_smiles_az_SDS_bilayer_ns10_zs0A.gro.inp.yaml' -> 'GRO_SO4C12_smiles_az_SDS_bilayer_ns10_zs0A.gro.inp.yaml'
+'GRO_SO4C12_smiles_az_SDS_bilayer_ns10_zs0A.gro.inp.yaml' -> 'inp/GRO_SO4C12_smiles_az_SDS_bilayer_ns10_zs0A.gro.inp.yaml'
+
+> shape -v -y GRO_SO4C12_smiles_az_SDS_bilayer_ns10_zs0A.gro.inp.yaml # > YAML_GRO_SO4C12_smiles_az_SDS_bilayer_ns10_zs0A.gro.log
 
 ##################################################
 #                                                #
@@ -34,18 +45,21 @@ renamed 'input-dump.yaml' -> 'dumpC_GRO_SO4C12_smiles_az_SDS_bilayer_ns10_zs0A.y
 ##################################################
 
 Parsing input parameters (from CLI or YAML) ...
- WARNING! The number of mint indices 0 < 1 (number of species read in) - resetting ...
- WARNING! The number of mext indices 0 < 1 (number of species read in) - resetting ...
-renamed 'input-dump.yaml' -> 'dumpY_GRO_SO4C12_smiles_az_SDS_bilayer_ns10_zs0A.yaml'
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 1 (number of species read in) - resetting ...
+renamed 'GRO_SO4C12_smiles_az_SDS_bilayer_ns10_zs0A.gro.inp.yaml' -> 'YAML_GRO_SO4C12_smiles_az_SDS_bilayer_ns10_zs0A.gro.inp.yaml'
 
 TEST PASSED
 removed 'CLI_GRO_SO4C12_smiles_az_SDS_bilayer_ns10_zs0A.gro'
+removed 'CLI_GRO_SO4C12_smiles_az_SDS_bilayer_ns10_zs0A.gro.inp.yaml'
 removed 'CLI_GRO_SO4C12_smiles_az_SDS_bilayer_ns10_zs0A.gro.log'
 removed 'CLI_GRO_SO4C12_smiles_az_SDS_bilayer_ns10_zs0A.gro.yaml'
-removed 'dumpC_GRO_SO4C12_smiles_az_SDS_bilayer_ns10_zs0A.yaml'
-removed 'dumpY_GRO_SO4C12_smiles_az_SDS_bilayer_ns10_zs0A.yaml'
-removed 'GRO_SO4C12_smiles_az_SDS_bilayer_ns10_zs0A.inp.yaml'
 removed 'YAML_GRO_SO4C12_smiles_az_SDS_bilayer_ns10_zs0A.gro'
+removed 'YAML_GRO_SO4C12_smiles_az_SDS_bilayer_ns10_zs0A.gro.inp.yaml'
 removed 'YAML_GRO_SO4C12_smiles_az_SDS_bilayer_ns10_zs0A.gro.log'
 removed 'YAML_GRO_SO4C12_smiles_az_SDS_bilayer_ns10_zs0A.gro.yaml'
 removed 'CLI_YAML.diff'
@@ -63,16 +77,27 @@ removed 'CLI_YAML.diff'
 ##################################################
 
 Parsing input parameters (from CLI or YAML) ...
- WARNING! The number of mint indices 0 < 1 (number of species read in) - resetting ...
- WARNING! The number of mext indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 1 (number of species read in) - resetting ...
 
 Looking for pattern: 'CLI_GRO_SO4C12_smiles_az_SDS*.pdb' =?= CLI_GRO_SO4C12_smiles_az_SDS*.pdb ...
 CONFOUT = CLI_GRO_SO4C12_smiles_az_SDS_monolayer_ns10_zs0A.pdb
-SUFFIX = SDS_monolayer_ns10_zs0A
-renamed 'input-dump.yaml' -> 'dumpC_GRO_SO4C12_smiles_az_SDS_monolayer_ns10_zs0A.yaml'
-'inp/GRO_SO4C12_smiles_az_SDS_monolayer_ns10_zs0A.inp.yaml' -> './GRO_SO4C12_smiles_az_SDS_monolayer_ns10_zs0A.inp.yaml'
+SUFFIX = SDS_monolayer_ns10_zs0A.pdb
 
-> shape -v -y GRO_SO4C12_smiles_az_SDS_monolayer_ns10_zs0A.inp.yaml # > YAML_GRO_SO4C12_smiles_az_SDS_monolayer_ns10_zs0A.log
+Input file 'GRO_SO4C12_smiles_az_SDS_monolayer_ns10_zs0A.pdb.inp.yaml' not found in ./ nor './inp'!
+Input file 'GRO_SO4C12_smiles_az_SDS_monolayer.inp.yaml'  not found in ./ neither!
+
+
+Will use 'CLI_GRO_SO4C12_smiles_az_SDS_monolayer_ns10_zs0A.pdb.inp.yaml' found in ./' ...
+
+'./CLI_GRO_SO4C12_smiles_az_SDS_monolayer_ns10_zs0A.pdb.inp.yaml' -> 'GRO_SO4C12_smiles_az_SDS_monolayer_ns10_zs0A.pdb.inp.yaml'
+'GRO_SO4C12_smiles_az_SDS_monolayer_ns10_zs0A.pdb.inp.yaml' -> 'inp/GRO_SO4C12_smiles_az_SDS_monolayer_ns10_zs0A.pdb.inp.yaml'
+
+> shape -v -y GRO_SO4C12_smiles_az_SDS_monolayer_ns10_zs0A.pdb.inp.yaml # > YAML_GRO_SO4C12_smiles_az_SDS_monolayer_ns10_zs0A.pdb.log
 
 ##################################################
 #                                                #
@@ -85,18 +110,21 @@ renamed 'input-dump.yaml' -> 'dumpC_GRO_SO4C12_smiles_az_SDS_monolayer_ns10_zs0A
 ##################################################
 
 Parsing input parameters (from CLI or YAML) ...
- WARNING! The number of mint indices 0 < 1 (number of species read in) - resetting ...
- WARNING! The number of mext indices 0 < 1 (number of species read in) - resetting ...
-renamed 'input-dump.yaml' -> 'dumpY_GRO_SO4C12_smiles_az_SDS_monolayer_ns10_zs0A.yaml'
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 1 (number of species read in) - resetting ...
+renamed 'GRO_SO4C12_smiles_az_SDS_monolayer_ns10_zs0A.pdb.inp.yaml' -> 'YAML_GRO_SO4C12_smiles_az_SDS_monolayer_ns10_zs0A.pdb.inp.yaml'
 
 TEST PASSED
 removed 'CLI_GRO_SO4C12_smiles_az_SDS_monolayer_ns10_zs0A.pdb'
+removed 'CLI_GRO_SO4C12_smiles_az_SDS_monolayer_ns10_zs0A.pdb.inp.yaml'
 removed 'CLI_GRO_SO4C12_smiles_az_SDS_monolayer_ns10_zs0A.pdb.log'
 removed 'CLI_GRO_SO4C12_smiles_az_SDS_monolayer_ns10_zs0A.pdb.yaml'
-removed 'dumpC_GRO_SO4C12_smiles_az_SDS_monolayer_ns10_zs0A.yaml'
-removed 'dumpY_GRO_SO4C12_smiles_az_SDS_monolayer_ns10_zs0A.yaml'
-removed 'GRO_SO4C12_smiles_az_SDS_monolayer_ns10_zs0A.inp.yaml'
 removed 'YAML_GRO_SO4C12_smiles_az_SDS_monolayer_ns10_zs0A.pdb'
+removed 'YAML_GRO_SO4C12_smiles_az_SDS_monolayer_ns10_zs0A.pdb.inp.yaml'
 removed 'YAML_GRO_SO4C12_smiles_az_SDS_monolayer_ns10_zs0A.pdb.log'
 removed 'YAML_GRO_SO4C12_smiles_az_SDS_monolayer_ns10_zs0A.pdb.yaml'
 removed 'CLI_YAML.diff'
@@ -114,19 +142,36 @@ removed 'CLI_YAML.diff'
 ##################################################
 
 Parsing input parameters (from CLI or YAML) ...
- WARNING! Attribute dmin was auto-updated to 0.6 due to the changes in one of it's prime attributes
- WARNING! Attribute lring was auto-updated to 3 due to the changes in one of it's prime attributes
- WARNING! Attribute rmin was auto-updated to 0.3 due to the changes in one of it's prime attributes
- WARNING! The number of mint indices 0 < 1 (number of species read in) - resetting ...
- WARNING! The number of mext indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py.update::
+    Attribute dmin was auto-updated to 0.6 due to the changes in one of it's prime attributes
+
+WARNING! utils.py.update::
+    Attribute lring was auto-updated to 3 due to the changes in one of it's prime attributes
+
+WARNING! utils.py.update::
+    Attribute rmin was auto-updated to 0.3 due to the changes in one of it's prime attributes
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 1 (number of species read in) - resetting ...
 
 Looking for pattern: 'CLI_POPC_single_POPC*.gro' =?= CLI_POPC_single_POPC*.gro ...
 CONFOUT = CLI_POPC_single_POPC_bilayer_ns10_zs40A_dm6A.gro
-SUFFIX = POPC_bilayer_ns10_zs40A_dm6A
-renamed 'input-dump.yaml' -> 'dumpC_POPC_single_POPC_bilayer_ns10_zs40A_dm6A.yaml'
-'inp/POPC_single_POPC_bilayer_ns10_zs40A_dm6A.inp.yaml' -> './POPC_single_POPC_bilayer_ns10_zs40A_dm6A.inp.yaml'
+SUFFIX = POPC_bilayer_ns10_zs40A_dm6A.gro
 
-> shape -v -y POPC_single_POPC_bilayer_ns10_zs40A_dm6A.inp.yaml # > YAML_POPC_single_POPC_bilayer_ns10_zs40A_dm6A.log
+Input file 'POPC_single_POPC_bilayer_ns10_zs40A_dm6A.gro.inp.yaml' not found in ./ nor './inp'!
+Input file 'POPC_single_POPC_bilayer.inp.yaml'  not found in ./ neither!
+
+
+Will use 'CLI_POPC_single_POPC_bilayer_ns10_zs40A_dm6A.gro.inp.yaml' found in ./' ...
+
+'./CLI_POPC_single_POPC_bilayer_ns10_zs40A_dm6A.gro.inp.yaml' -> 'POPC_single_POPC_bilayer_ns10_zs40A_dm6A.gro.inp.yaml'
+'POPC_single_POPC_bilayer_ns10_zs40A_dm6A.gro.inp.yaml' -> 'inp/POPC_single_POPC_bilayer_ns10_zs40A_dm6A.gro.inp.yaml'
+
+> shape -v -y POPC_single_POPC_bilayer_ns10_zs40A_dm6A.gro.inp.yaml # > YAML_POPC_single_POPC_bilayer_ns10_zs40A_dm6A.gro.log
 
 ##################################################
 #                                                #
@@ -139,18 +184,21 @@ renamed 'input-dump.yaml' -> 'dumpC_POPC_single_POPC_bilayer_ns10_zs40A_dm6A.yam
 ##################################################
 
 Parsing input parameters (from CLI or YAML) ...
- WARNING! The number of mint indices 0 < 1 (number of species read in) - resetting ...
- WARNING! The number of mext indices 0 < 1 (number of species read in) - resetting ...
-renamed 'input-dump.yaml' -> 'dumpY_POPC_single_POPC_bilayer_ns10_zs40A_dm6A.yaml'
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 1 (number of species read in) - resetting ...
+renamed 'POPC_single_POPC_bilayer_ns10_zs40A_dm6A.gro.inp.yaml' -> 'YAML_POPC_single_POPC_bilayer_ns10_zs40A_dm6A.gro.inp.yaml'
 
 TEST PASSED
 removed 'CLI_POPC_single_POPC_bilayer_ns10_zs40A_dm6A.gro'
+removed 'CLI_POPC_single_POPC_bilayer_ns10_zs40A_dm6A.gro.inp.yaml'
 removed 'CLI_POPC_single_POPC_bilayer_ns10_zs40A_dm6A.gro.log'
 removed 'CLI_POPC_single_POPC_bilayer_ns10_zs40A_dm6A.gro.yaml'
-removed 'dumpC_POPC_single_POPC_bilayer_ns10_zs40A_dm6A.yaml'
-removed 'dumpY_POPC_single_POPC_bilayer_ns10_zs40A_dm6A.yaml'
-removed 'POPC_single_POPC_bilayer_ns10_zs40A_dm6A.inp.yaml'
 removed 'YAML_POPC_single_POPC_bilayer_ns10_zs40A_dm6A.gro'
+removed 'YAML_POPC_single_POPC_bilayer_ns10_zs40A_dm6A.gro.inp.yaml'
 removed 'YAML_POPC_single_POPC_bilayer_ns10_zs40A_dm6A.gro.log'
 removed 'YAML_POPC_single_POPC_bilayer_ns10_zs40A_dm6A.gro.yaml'
 removed 'CLI_YAML.diff'
@@ -168,16 +216,27 @@ removed 'CLI_YAML.diff'
 ##################################################
 
 Parsing input parameters (from CLI or YAML) ...
- WARNING! The number of mint indices 0 < 1 (number of species read in) - resetting ...
- WARNING! The number of mext indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 1 (number of species read in) - resetting ...
 
 Looking for pattern: 'CLI_POPC_single_POPC*.pdb' =?= CLI_POPC_single_POPC*.pdb ...
 CONFOUT = CLI_POPC_single_POPC_bilayer_ns10_zs0A.pdb
-SUFFIX = POPC_bilayer_ns10_zs0A
-renamed 'input-dump.yaml' -> 'dumpC_POPC_single_POPC_bilayer_ns10_zs0A.yaml'
-'inp/POPC_single_POPC_bilayer_ns10_zs0A.inp.yaml' -> './POPC_single_POPC_bilayer_ns10_zs0A.inp.yaml'
+SUFFIX = POPC_bilayer_ns10_zs0A.pdb
 
-> shape -v -y POPC_single_POPC_bilayer_ns10_zs0A.inp.yaml # > YAML_POPC_single_POPC_bilayer_ns10_zs0A.log
+Input file 'POPC_single_POPC_bilayer_ns10_zs0A.pdb.inp.yaml' not found in ./ nor './inp'!
+Input file 'POPC_single_POPC_bilayer.inp.yaml'  not found in ./ neither!
+
+
+Will use 'CLI_POPC_single_POPC_bilayer_ns10_zs0A.pdb.inp.yaml' found in ./' ...
+
+'./CLI_POPC_single_POPC_bilayer_ns10_zs0A.pdb.inp.yaml' -> 'POPC_single_POPC_bilayer_ns10_zs0A.pdb.inp.yaml'
+'POPC_single_POPC_bilayer_ns10_zs0A.pdb.inp.yaml' -> 'inp/POPC_single_POPC_bilayer_ns10_zs0A.pdb.inp.yaml'
+
+> shape -v -y POPC_single_POPC_bilayer_ns10_zs0A.pdb.inp.yaml # > YAML_POPC_single_POPC_bilayer_ns10_zs0A.pdb.log
 
 ##################################################
 #                                                #
@@ -190,35 +249,30 @@ renamed 'input-dump.yaml' -> 'dumpC_POPC_single_POPC_bilayer_ns10_zs0A.yaml'
 ##################################################
 
 Parsing input parameters (from CLI or YAML) ...
- WARNING! The number of mint indices 0 < 1 (number of species read in) - resetting ...
- WARNING! The number of mext indices 0 < 1 (number of species read in) - resetting ...
-renamed 'input-dump.yaml' -> 'dumpY_POPC_single_POPC_bilayer_ns10_zs0A.yaml'
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 1 (number of species read in) - resetting ...
+renamed 'POPC_single_POPC_bilayer_ns10_zs0A.pdb.inp.yaml' -> 'YAML_POPC_single_POPC_bilayer_ns10_zs0A.pdb.inp.yaml'
 
 TEST PASSED
 removed 'CLI_POPC_single_POPC_bilayer_ns10_zs0A.pdb'
+removed 'CLI_POPC_single_POPC_bilayer_ns10_zs0A.pdb.inp.yaml'
 removed 'CLI_POPC_single_POPC_bilayer_ns10_zs0A.pdb.log'
 removed 'CLI_POPC_single_POPC_bilayer_ns10_zs0A.pdb.yaml'
-removed 'dumpC_POPC_single_POPC_bilayer_ns10_zs0A.yaml'
-removed 'dumpY_POPC_single_POPC_bilayer_ns10_zs0A.yaml'
-removed 'POPC_single_POPC_bilayer_ns10_zs0A.inp.yaml'
 removed 'YAML_POPC_single_POPC_bilayer_ns10_zs0A.pdb'
+removed 'YAML_POPC_single_POPC_bilayer_ns10_zs0A.pdb.inp.yaml'
 removed 'YAML_POPC_single_POPC_bilayer_ns10_zs0A.pdb.log'
 removed 'YAML_POPC_single_POPC_bilayer_ns10_zs0A.pdb.yaml'
 removed 'CLI_YAML.diff'
 
 > namd-setup-psf --inp ref/YAML_POPC_single_POPC_bilayer_ns10_zs0A.pdb --out YAML_POPC_single_POPC_bilayer_ns10_zs0A.psf
-DEBUG functions.py.wrap:71::
-    function parse_pdb() took: 0.05239 seconds
-
-DEBUG functions.py.wrap:71::
-    function parse_rtf() took: 0.04993 seconds
-
-DEBUG functions.py.wrap:71::
-    function write_psf() took: 0.96272 seconds
-
-DEBUG functions.py.wrap:71::
-    function main() took: 1.07234 seconds
-
+function parse_pdb() took: 0.05177 seconds
+function parse_rtf() took: 0.05442 seconds
+function write_psf() took: 1.21710 seconds
+function main() took: 1.33454 seconds
 
 Checking output file 'YAML_POPC_single_POPC_bilayer_ns10_zs0A.psf' ...
 TEST PASSED for output file 'YAML_POPC_single_POPC_bilayer_ns10_zs0A.psf'
@@ -227,12 +281,8 @@ removed 'YAML_POPC_single_POPC_bilayer_ns10_zs0A.psf'
 TEST PASSED
 
 > namd-solvate --inp ref/YAML_POPC_single_POPC_bilayer_ns10_zs0A.pdb,ref/YAML_POPC_single_POPC_bilayer_ns10_zs0A.psf --layer_type bilayer --out YAML_POPC_single_POPC_bilayer_ns10_zs0A_solvated.pdb --zlayer 20 --saltconc 0.15
-DEBUG functions.py.wrap:71::
-    function replace_water_with_ions() took: 0.36342 seconds
-
-DEBUG functions.py.wrap:71::
-    function main() took: 2.06557 seconds
-
+function replace_water_with_ions() took: 0.20989 seconds
+function main() took: 2.49394 seconds
 
 Checking output file 'YAML_POPC_single_POPC_bilayer_ns10_zs0A_solvated.pdb' ...
 TEST PASSED for output file 'YAML_POPC_single_POPC_bilayer_ns10_zs0A_solvated.pdb'
@@ -567,16 +617,27 @@ removed 'namd-bilayer-calculate-ndens-sld_POPC_bilayer_ionized.log'
 ##################################################
 
 Parsing input parameters (from CLI or YAML) ...
- WARNING! The number of mint indices 0 < 1 (number of species read in) - resetting ...
- WARNING! The number of mext indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 1 (number of species read in) - resetting ...
 
 Looking for pattern: 'CLI_POPC_single_POPC*.pdb' =?= CLI_POPC_single_POPC*.pdb ...
 CONFOUT = CLI_POPC_single_POPC_monolayer_ns10_zs20A.pdb
-SUFFIX = POPC_monolayer_ns10_zs20A
-renamed 'input-dump.yaml' -> 'dumpC_POPC_single_POPC_monolayer_ns10_zs20A.yaml'
-'inp/POPC_single_POPC_monolayer_ns10_zs20A.inp.yaml' -> './POPC_single_POPC_monolayer_ns10_zs20A.inp.yaml'
+SUFFIX = POPC_monolayer_ns10_zs20A.pdb
 
-> shape -v -y POPC_single_POPC_monolayer_ns10_zs20A.inp.yaml # > YAML_POPC_single_POPC_monolayer_ns10_zs20A.log
+Input file 'POPC_single_POPC_monolayer_ns10_zs20A.pdb.inp.yaml' not found in ./ nor './inp'!
+Input file 'POPC_single_POPC_monolayer.inp.yaml'  not found in ./ neither!
+
+
+Will use 'CLI_POPC_single_POPC_monolayer_ns10_zs20A.pdb.inp.yaml' found in ./' ...
+
+'./CLI_POPC_single_POPC_monolayer_ns10_zs20A.pdb.inp.yaml' -> 'POPC_single_POPC_monolayer_ns10_zs20A.pdb.inp.yaml'
+'POPC_single_POPC_monolayer_ns10_zs20A.pdb.inp.yaml' -> 'inp/POPC_single_POPC_monolayer_ns10_zs20A.pdb.inp.yaml'
+
+> shape -v -y POPC_single_POPC_monolayer_ns10_zs20A.pdb.inp.yaml # > YAML_POPC_single_POPC_monolayer_ns10_zs20A.pdb.log
 
 ##################################################
 #                                                #
@@ -589,35 +650,30 @@ renamed 'input-dump.yaml' -> 'dumpC_POPC_single_POPC_monolayer_ns10_zs20A.yaml'
 ##################################################
 
 Parsing input parameters (from CLI or YAML) ...
- WARNING! The number of mint indices 0 < 1 (number of species read in) - resetting ...
- WARNING! The number of mext indices 0 < 1 (number of species read in) - resetting ...
-renamed 'input-dump.yaml' -> 'dumpY_POPC_single_POPC_monolayer_ns10_zs20A.yaml'
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 1 (number of species read in) - resetting ...
+renamed 'POPC_single_POPC_monolayer_ns10_zs20A.pdb.inp.yaml' -> 'YAML_POPC_single_POPC_monolayer_ns10_zs20A.pdb.inp.yaml'
 
 TEST PASSED
 removed 'CLI_POPC_single_POPC_monolayer_ns10_zs20A.pdb'
+removed 'CLI_POPC_single_POPC_monolayer_ns10_zs20A.pdb.inp.yaml'
 removed 'CLI_POPC_single_POPC_monolayer_ns10_zs20A.pdb.log'
 removed 'CLI_POPC_single_POPC_monolayer_ns10_zs20A.pdb.yaml'
-removed 'dumpC_POPC_single_POPC_monolayer_ns10_zs20A.yaml'
-removed 'dumpY_POPC_single_POPC_monolayer_ns10_zs20A.yaml'
-removed 'POPC_single_POPC_monolayer_ns10_zs20A.inp.yaml'
 removed 'YAML_POPC_single_POPC_monolayer_ns10_zs20A.pdb'
+removed 'YAML_POPC_single_POPC_monolayer_ns10_zs20A.pdb.inp.yaml'
 removed 'YAML_POPC_single_POPC_monolayer_ns10_zs20A.pdb.log'
 removed 'YAML_POPC_single_POPC_monolayer_ns10_zs20A.pdb.yaml'
 removed 'CLI_YAML.diff'
 
 > namd-setup-psf --inp ref/YAML_POPC_single_POPC_monolayer_ns10_zs20A.pdb --out YAML_POPC_single_POPC_monolayer_ns10_zs20A.psf
-DEBUG functions.py.wrap:71::
-    function parse_pdb() took: 0.05201 seconds
-
-DEBUG functions.py.wrap:71::
-    function parse_rtf() took: 0.05792 seconds
-
-DEBUG functions.py.wrap:71::
-    function write_psf() took: 0.97988 seconds
-
-DEBUG functions.py.wrap:71::
-    function main() took: 1.09716 seconds
-
+function parse_pdb() took: 0.05133 seconds
+function parse_rtf() took: 0.05522 seconds
+function write_psf() took: 1.04742 seconds
+function main() took: 1.16380 seconds
 
 Checking output file 'YAML_POPC_single_POPC_monolayer_ns10_zs20A.psf' ...
 TEST PASSED for output file 'YAML_POPC_single_POPC_monolayer_ns10_zs20A.psf'
@@ -638,17 +694,30 @@ TEST PASSED
 ##################################################
 
 Parsing input parameters (from CLI or YAML) ...
- WARNING! Attribute msurf was auto-updated to 1 due to the changes in one of it's prime attributes
- WARNING! The number of mint indices 0 < 2 (number of species read in) - resetting ...
- WARNING! The number of mext indices 0 < 2 (number of species read in) - resetting ...
+
+WARNING! utils.py.update::
+    Attribute msurf was auto-updated to 1 due to the changes in one of it's prime attributes
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 2 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 2 (number of species read in) - resetting ...
 
 Looking for pattern: 'CLI_POPC-DMPC_singles_POPC,DMPC*.pdb' =?= CLI_POPC-DMPC_singles_POPC-DMPC*.pdb ...
 CONFOUT = CLI_POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.pdb
-SUFFIX = POPC-DMPC_frc70x30_monolayer_ns10_zs20A
-renamed 'input-dump.yaml' -> 'dumpC_POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.yaml'
-'inp/POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.inp.yaml' -> './POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.inp.yaml'
+SUFFIX = POPC-DMPC_frc70x30_monolayer_ns10_zs20A.pdb
 
-> shape -v -y POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.inp.yaml # > YAML_POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.log
+Input file 'POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.pdb.inp.yaml' not found in ./ nor './inp'!
+Input file 'POPC-DMPC_singles_POPC,DMPC_monolayer.inp.yaml'  not found in ./ neither!
+
+
+Will use 'CLI_POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.pdb.inp.yaml' found in ./' ...
+
+'./CLI_POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.pdb.inp.yaml' -> 'POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.pdb.inp.yaml'
+'POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.pdb.inp.yaml' -> 'inp/POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.pdb.inp.yaml'
+
+> shape -v -y POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.pdb.inp.yaml # > YAML_POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.pdb.log
 
 ##################################################
 #                                                #
@@ -661,35 +730,30 @@ renamed 'input-dump.yaml' -> 'dumpC_POPC-DMPC_singles_POPC-DMPC_frc70x30_monolay
 ##################################################
 
 Parsing input parameters (from CLI or YAML) ...
- WARNING! The number of mint indices 0 < 2 (number of species read in) - resetting ...
- WARNING! The number of mext indices 0 < 2 (number of species read in) - resetting ...
-renamed 'input-dump.yaml' -> 'dumpY_POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.yaml'
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 2 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 2 (number of species read in) - resetting ...
+renamed 'POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.pdb.inp.yaml' -> 'YAML_POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.pdb.inp.yaml'
 
 TEST PASSED
 removed 'CLI_POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.pdb'
+removed 'CLI_POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.pdb.inp.yaml'
 removed 'CLI_POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.pdb.log'
 removed 'CLI_POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.pdb.yaml'
-removed 'dumpC_POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.yaml'
-removed 'dumpY_POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.yaml'
-removed 'POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.inp.yaml'
 removed 'YAML_POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.pdb'
+removed 'YAML_POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.pdb.inp.yaml'
 removed 'YAML_POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.pdb.log'
 removed 'YAML_POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.pdb.yaml'
 removed 'CLI_YAML.diff'
 
 > namd-setup-psf --inp ref/YAML_POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.pdb --out YAML_POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.psf
-DEBUG functions.py.wrap:71::
-    function parse_pdb() took: 0.04979 seconds
-
-DEBUG functions.py.wrap:71::
-    function parse_rtf() took: 0.04619 seconds
-
-DEBUG functions.py.wrap:71::
-    function write_psf() took: 0.86273 seconds
-
-DEBUG functions.py.wrap:71::
-    function main() took: 0.96653 seconds
-
+function parse_pdb() took: 0.09856 seconds
+function parse_rtf() took: 0.05895 seconds
+function write_psf() took: 0.92422 seconds
+function main() took: 1.09784 seconds
 
 Checking output file 'YAML_POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.psf' ...
 TEST PASSED for output file 'YAML_POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.psf'
@@ -710,17 +774,30 @@ TEST PASSED
 ##################################################
 
 Parsing input parameters (from CLI or YAML) ...
- WARNING! Attribute msurf was auto-updated to 1 due to the changes in one of it's prime attributes
- WARNING! The number of mint indices 0 < 2 (number of species read in) - resetting ...
- WARNING! The number of mext indices 0 < 2 (number of species read in) - resetting ...
+
+WARNING! utils.py.update::
+    Attribute msurf was auto-updated to 1 due to the changes in one of it's prime attributes
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 2 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 2 (number of species read in) - resetting ...
 
 Looking for pattern: 'CLI_POPC-POPG_singles_[POPC,POPG]*.pdb' =?= CLI_POPC-POPG_singles_POPC-POPG*.pdb ...
 CONFOUT = CLI_POPC-POPG_singles_POPC-POPG_frc75x25_monolayer_ns10_zs20A.pdb
-SUFFIX = POPC-POPG_frc75x25_monolayer_ns10_zs20A
-renamed 'input-dump.yaml' -> 'dumpC_POPC-POPG_singles_POPC-POPG_frc75x25_monolayer_ns10_zs20A.yaml'
-'inp/POPC-POPG_singles_POPC-POPG_frc75x25_monolayer_ns10_zs20A.inp.yaml' -> './POPC-POPG_singles_POPC-POPG_frc75x25_monolayer_ns10_zs20A.inp.yaml'
+SUFFIX = POPC-POPG_frc75x25_monolayer_ns10_zs20A.pdb
 
-> shape -v -y POPC-POPG_singles_POPC-POPG_frc75x25_monolayer_ns10_zs20A.inp.yaml # > YAML_POPC-POPG_singles_POPC-POPG_frc75x25_monolayer_ns10_zs20A.log
+Input file 'POPC-POPG_singles_POPC-POPG_frc75x25_monolayer_ns10_zs20A.pdb.inp.yaml' not found in ./ nor './inp'!
+Input file 'POPC-POPG_singles_[POPC,POPG]_monolayer.inp.yaml'  not found in ./ neither!
+
+
+Will use 'CLI_POPC-POPG_singles_POPC-POPG_frc75x25_monolayer_ns10_zs20A.pdb.inp.yaml' found in ./' ...
+
+'./CLI_POPC-POPG_singles_POPC-POPG_frc75x25_monolayer_ns10_zs20A.pdb.inp.yaml' -> 'POPC-POPG_singles_POPC-POPG_frc75x25_monolayer_ns10_zs20A.pdb.inp.yaml'
+'POPC-POPG_singles_POPC-POPG_frc75x25_monolayer_ns10_zs20A.pdb.inp.yaml' -> 'inp/POPC-POPG_singles_POPC-POPG_frc75x25_monolayer_ns10_zs20A.pdb.inp.yaml'
+
+> shape -v -y POPC-POPG_singles_POPC-POPG_frc75x25_monolayer_ns10_zs20A.pdb.inp.yaml # > YAML_POPC-POPG_singles_POPC-POPG_frc75x25_monolayer_ns10_zs20A.pdb.log
 
 ##################################################
 #                                                #
@@ -733,18 +810,21 @@ renamed 'input-dump.yaml' -> 'dumpC_POPC-POPG_singles_POPC-POPG_frc75x25_monolay
 ##################################################
 
 Parsing input parameters (from CLI or YAML) ...
- WARNING! The number of mint indices 0 < 2 (number of species read in) - resetting ...
- WARNING! The number of mext indices 0 < 2 (number of species read in) - resetting ...
-renamed 'input-dump.yaml' -> 'dumpY_POPC-POPG_singles_POPC-POPG_frc75x25_monolayer_ns10_zs20A.yaml'
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 2 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 2 (number of species read in) - resetting ...
+renamed 'POPC-POPG_singles_POPC-POPG_frc75x25_monolayer_ns10_zs20A.pdb.inp.yaml' -> 'YAML_POPC-POPG_singles_POPC-POPG_frc75x25_monolayer_ns10_zs20A.pdb.inp.yaml'
 
 TEST PASSED
 removed 'CLI_POPC-POPG_singles_POPC-POPG_frc75x25_monolayer_ns10_zs20A.pdb'
+removed 'CLI_POPC-POPG_singles_POPC-POPG_frc75x25_monolayer_ns10_zs20A.pdb.inp.yaml'
 removed 'CLI_POPC-POPG_singles_POPC-POPG_frc75x25_monolayer_ns10_zs20A.pdb.log'
 removed 'CLI_POPC-POPG_singles_POPC-POPG_frc75x25_monolayer_ns10_zs20A.pdb.yaml'
-removed 'dumpC_POPC-POPG_singles_POPC-POPG_frc75x25_monolayer_ns10_zs20A.yaml'
-removed 'dumpY_POPC-POPG_singles_POPC-POPG_frc75x25_monolayer_ns10_zs20A.yaml'
-removed 'POPC-POPG_singles_POPC-POPG_frc75x25_monolayer_ns10_zs20A.inp.yaml'
 removed 'YAML_POPC-POPG_singles_POPC-POPG_frc75x25_monolayer_ns10_zs20A.pdb'
+removed 'YAML_POPC-POPG_singles_POPC-POPG_frc75x25_monolayer_ns10_zs20A.pdb.inp.yaml'
 removed 'YAML_POPC-POPG_singles_POPC-POPG_frc75x25_monolayer_ns10_zs20A.pdb.log'
 removed 'YAML_POPC-POPG_singles_POPC-POPG_frc75x25_monolayer_ns10_zs20A.pdb.yaml'
 removed 'CLI_YAML.diff'
@@ -762,17 +842,30 @@ removed 'CLI_YAML.diff'
 ##################################################
 
 Parsing input parameters (from CLI or YAML) ...
- WARNING! Attribute msurf was auto-updated to 1 due to the changes in one of it's prime attributes
- WARNING! The number of mint indices 0 < 2 (number of species read in) - resetting ...
- WARNING! The number of mext indices 0 < 2 (number of species read in) - resetting ...
+
+WARNING! utils.py.update::
+    Attribute msurf was auto-updated to 1 due to the changes in one of it's prime attributes
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 2 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 2 (number of species read in) - resetting ...
 
 Looking for pattern: 'CLI_POPE-POPG_singles_POPE,POPG*.pdb' =?= CLI_POPE-POPG_singles_POPE-POPG*.pdb ...
 CONFOUT = CLI_POPE-POPG_singles_POPE-POPG_frc75x25_bilayer_ns10_zs30A.pdb
-SUFFIX = POPE-POPG_frc75x25_bilayer_ns10_zs30A
-renamed 'input-dump.yaml' -> 'dumpC_POPE-POPG_singles_POPE-POPG_frc75x25_bilayer_ns10_zs30A.yaml'
-'inp/POPE-POPG_singles_POPE-POPG_frc75x25_bilayer_ns10_zs30A.inp.yaml' -> './POPE-POPG_singles_POPE-POPG_frc75x25_bilayer_ns10_zs30A.inp.yaml'
+SUFFIX = POPE-POPG_frc75x25_bilayer_ns10_zs30A.pdb
 
-> shape -v -y POPE-POPG_singles_POPE-POPG_frc75x25_bilayer_ns10_zs30A.inp.yaml # > YAML_POPE-POPG_singles_POPE-POPG_frc75x25_bilayer_ns10_zs30A.log
+Input file 'POPE-POPG_singles_POPE-POPG_frc75x25_bilayer_ns10_zs30A.pdb.inp.yaml' not found in ./ nor './inp'!
+Input file 'POPE-POPG_singles_POPE,POPG_bilayer.inp.yaml'  not found in ./ neither!
+
+
+Will use 'CLI_POPE-POPG_singles_POPE-POPG_frc75x25_bilayer_ns10_zs30A.pdb.inp.yaml' found in ./' ...
+
+'./CLI_POPE-POPG_singles_POPE-POPG_frc75x25_bilayer_ns10_zs30A.pdb.inp.yaml' -> 'POPE-POPG_singles_POPE-POPG_frc75x25_bilayer_ns10_zs30A.pdb.inp.yaml'
+'POPE-POPG_singles_POPE-POPG_frc75x25_bilayer_ns10_zs30A.pdb.inp.yaml' -> 'inp/POPE-POPG_singles_POPE-POPG_frc75x25_bilayer_ns10_zs30A.pdb.inp.yaml'
+
+> shape -v -y POPE-POPG_singles_POPE-POPG_frc75x25_bilayer_ns10_zs30A.pdb.inp.yaml # > YAML_POPE-POPG_singles_POPE-POPG_frc75x25_bilayer_ns10_zs30A.pdb.log
 
 ##################################################
 #                                                #
@@ -785,18 +878,21 @@ renamed 'input-dump.yaml' -> 'dumpC_POPE-POPG_singles_POPE-POPG_frc75x25_bilayer
 ##################################################
 
 Parsing input parameters (from CLI or YAML) ...
- WARNING! The number of mint indices 0 < 2 (number of species read in) - resetting ...
- WARNING! The number of mext indices 0 < 2 (number of species read in) - resetting ...
-renamed 'input-dump.yaml' -> 'dumpY_POPE-POPG_singles_POPE-POPG_frc75x25_bilayer_ns10_zs30A.yaml'
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 2 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 2 (number of species read in) - resetting ...
+renamed 'POPE-POPG_singles_POPE-POPG_frc75x25_bilayer_ns10_zs30A.pdb.inp.yaml' -> 'YAML_POPE-POPG_singles_POPE-POPG_frc75x25_bilayer_ns10_zs30A.pdb.inp.yaml'
 
 TEST PASSED
 removed 'CLI_POPE-POPG_singles_POPE-POPG_frc75x25_bilayer_ns10_zs30A.pdb'
+removed 'CLI_POPE-POPG_singles_POPE-POPG_frc75x25_bilayer_ns10_zs30A.pdb.inp.yaml'
 removed 'CLI_POPE-POPG_singles_POPE-POPG_frc75x25_bilayer_ns10_zs30A.pdb.log'
 removed 'CLI_POPE-POPG_singles_POPE-POPG_frc75x25_bilayer_ns10_zs30A.pdb.yaml'
-removed 'dumpC_POPE-POPG_singles_POPE-POPG_frc75x25_bilayer_ns10_zs30A.yaml'
-removed 'dumpY_POPE-POPG_singles_POPE-POPG_frc75x25_bilayer_ns10_zs30A.yaml'
-removed 'POPE-POPG_singles_POPE-POPG_frc75x25_bilayer_ns10_zs30A.inp.yaml'
 removed 'YAML_POPE-POPG_singles_POPE-POPG_frc75x25_bilayer_ns10_zs30A.pdb'
+removed 'YAML_POPE-POPG_singles_POPE-POPG_frc75x25_bilayer_ns10_zs30A.pdb.inp.yaml'
 removed 'YAML_POPE-POPG_singles_POPE-POPG_frc75x25_bilayer_ns10_zs30A.pdb.log'
 removed 'YAML_POPE-POPG_singles_POPE-POPG_frc75x25_bilayer_ns10_zs30A.pdb.yaml'
 removed 'CLI_YAML.diff'
@@ -814,17 +910,30 @@ removed 'CLI_YAML.diff'
 ##################################################
 
 Parsing input parameters (from CLI or YAML) ...
- WARNING! Attribute msurf was auto-updated to 1 due to the changes in one of it's prime attributes
- WARNING! The number of mint indices 0 < 3 (number of species read in) - resetting ...
- WARNING! The number of mext indices 0 < 3 (number of species read in) - resetting ...
+
+WARNING! utils.py.update::
+    Attribute msurf was auto-updated to 1 due to the changes in one of it's prime attributes
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 3 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 3 (number of species read in) - resetting ...
 
 Looking for pattern: 'CLI_POPC-CHOL-PSM_singles_POPC,CHL1,PSM*.pdb' =?= CLI_POPC-CHOL-PSM_singles_POPC-CHL1-PSM*.pdb ...
 CONFOUT = CLI_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_frc34x33x33_bilayer_ns10_zs30A.pdb
-SUFFIX = POPC-CHL1-PSM_frc34x33x33_bilayer_ns10_zs30A
-renamed 'input-dump.yaml' -> 'dumpC_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_frc34x33x33_bilayer_ns10_zs30A.yaml'
-'inp/POPC-CHOL-PSM_singles_POPC-CHL1-PSM_frc34x33x33_bilayer_ns10_zs30A.inp.yaml' -> './POPC-CHOL-PSM_singles_POPC-CHL1-PSM_frc34x33x33_bilayer_ns10_zs30A.inp.yaml'
+SUFFIX = POPC-CHL1-PSM_frc34x33x33_bilayer_ns10_zs30A.pdb
 
-> shape -v -y POPC-CHOL-PSM_singles_POPC-CHL1-PSM_frc34x33x33_bilayer_ns10_zs30A.inp.yaml # > YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_frc34x33x33_bilayer_ns10_zs30A.log
+Input file 'POPC-CHOL-PSM_singles_POPC-CHL1-PSM_frc34x33x33_bilayer_ns10_zs30A.pdb.inp.yaml' not found in ./ nor './inp'!
+Input file 'POPC-CHOL-PSM_singles_POPC,CHL1,PSM_bilayer.inp.yaml'  not found in ./ neither!
+
+
+Will use 'CLI_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_frc34x33x33_bilayer_ns10_zs30A.pdb.inp.yaml' found in ./' ...
+
+'./CLI_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_frc34x33x33_bilayer_ns10_zs30A.pdb.inp.yaml' -> 'POPC-CHOL-PSM_singles_POPC-CHL1-PSM_frc34x33x33_bilayer_ns10_zs30A.pdb.inp.yaml'
+'POPC-CHOL-PSM_singles_POPC-CHL1-PSM_frc34x33x33_bilayer_ns10_zs30A.pdb.inp.yaml' -> 'inp/POPC-CHOL-PSM_singles_POPC-CHL1-PSM_frc34x33x33_bilayer_ns10_zs30A.pdb.inp.yaml'
+
+> shape -v -y POPC-CHOL-PSM_singles_POPC-CHL1-PSM_frc34x33x33_bilayer_ns10_zs30A.pdb.inp.yaml # > YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_frc34x33x33_bilayer_ns10_zs30A.pdb.log
 
 ##################################################
 #                                                #
@@ -837,18 +946,21 @@ renamed 'input-dump.yaml' -> 'dumpC_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_frc34x33
 ##################################################
 
 Parsing input parameters (from CLI or YAML) ...
- WARNING! The number of mint indices 0 < 3 (number of species read in) - resetting ...
- WARNING! The number of mext indices 0 < 3 (number of species read in) - resetting ...
-renamed 'input-dump.yaml' -> 'dumpY_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_frc34x33x33_bilayer_ns10_zs30A.yaml'
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 3 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 3 (number of species read in) - resetting ...
+renamed 'POPC-CHOL-PSM_singles_POPC-CHL1-PSM_frc34x33x33_bilayer_ns10_zs30A.pdb.inp.yaml' -> 'YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_frc34x33x33_bilayer_ns10_zs30A.pdb.inp.yaml'
 
 TEST PASSED
 removed 'CLI_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_frc34x33x33_bilayer_ns10_zs30A.pdb'
+removed 'CLI_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_frc34x33x33_bilayer_ns10_zs30A.pdb.inp.yaml'
 removed 'CLI_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_frc34x33x33_bilayer_ns10_zs30A.pdb.log'
 removed 'CLI_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_frc34x33x33_bilayer_ns10_zs30A.pdb.yaml'
-removed 'dumpC_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_frc34x33x33_bilayer_ns10_zs30A.yaml'
-removed 'dumpY_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_frc34x33x33_bilayer_ns10_zs30A.yaml'
-removed 'POPC-CHOL-PSM_singles_POPC-CHL1-PSM_frc34x33x33_bilayer_ns10_zs30A.inp.yaml'
 removed 'YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_frc34x33x33_bilayer_ns10_zs30A.pdb'
+removed 'YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_frc34x33x33_bilayer_ns10_zs30A.pdb.inp.yaml'
 removed 'YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_frc34x33x33_bilayer_ns10_zs30A.pdb.log'
 removed 'YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_frc34x33x33_bilayer_ns10_zs30A.pdb.yaml'
 removed 'CLI_YAML.diff'
@@ -866,17 +978,30 @@ removed 'CLI_YAML.diff'
 ##################################################
 
 Parsing input parameters (from CLI or YAML) ...
- WARNING! Attribute msurf was auto-updated to 2 due to the changes in one of it's prime attributes
- WARNING! The number of mint indices 0 < 5 (number of species read in) - resetting ...
- WARNING! The number of mext indices 0 < 5 (number of species read in) - resetting ...
+
+WARNING! utils.py.update::
+    Attribute msurf was auto-updated to 2 due to the changes in one of it's prime attributes
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 5 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 5 (number of species read in) - resetting ...
 
 Looking for pattern: 'CLI_POPC-PSM-CHL1-POPE-POPG_singles_POPC,PSM,CHL1,POPE,POPG*.pdb' =?= CLI_POPC-PSM-CHL1-POPE-POPG_singles_POPC-PSM-CHL1-POPE-POPG*.pdb ...
 CONFOUT = CLI_POPC-PSM-CHL1-POPE-POPG_singles_POPC-PSM-CHL1-POPE-POPG_frc34x33x33x0x0-0x0x17x66x17_bilayer_ns10_zs30A.pdb
-SUFFIX = POPC-PSM-CHL1-POPE-POPG_frc34x33x33x0x0-0x0x17x66x17_bilayer_ns10_zs30A
-renamed 'input-dump.yaml' -> 'dumpC_POPC-PSM-CHL1-POPE-POPG_singles_POPC-PSM-CHL1-POPE-POPG_frc34x33x33x0x0-0x0x17x66x17_bilayer_ns10_zs30A.yaml'
-'inp/POPC-PSM-CHL1-POPE-POPG_singles_POPC-PSM-CHL1-POPE-POPG_frc34x33x33x0x0-0x0x17x66x17_bilayer_ns10_zs30A.inp.yaml' -> './POPC-PSM-CHL1-POPE-POPG_singles_POPC-PSM-CHL1-POPE-POPG_frc34x33x33x0x0-0x0x17x66x17_bilayer_ns10_zs30A.inp.yaml'
+SUFFIX = POPC-PSM-CHL1-POPE-POPG_frc34x33x33x0x0-0x0x17x66x17_bilayer_ns10_zs30A.pdb
 
-> shape -v -y POPC-PSM-CHL1-POPE-POPG_singles_POPC-PSM-CHL1-POPE-POPG_frc34x33x33x0x0-0x0x17x66x17_bilayer_ns10_zs30A.inp.yaml # > YAML_POPC-PSM-CHL1-POPE-POPG_singles_POPC-PSM-CHL1-POPE-POPG_frc34x33x33x0x0-0x0x17x66x17_bilayer_ns10_zs30A.log
+Input file 'POPC-PSM-CHL1-POPE-POPG_singles_POPC-PSM-CHL1-POPE-POPG_frc34x33x33x0x0-0x0x17x66x17_bilayer_ns10_zs30A.pdb.inp.yaml' not found in ./ nor './inp'!
+Input file 'POPC-PSM-CHL1-POPE-POPG_singles_POPC,PSM,CHL1,POPE,POPG_bilayer.inp.yaml'  not found in ./ neither!
+
+
+Will use 'CLI_POPC-PSM-CHL1-POPE-POPG_singles_POPC-PSM-CHL1-POPE-POPG_frc34x33x33x0x0-0x0x17x66x17_bilayer_ns10_zs30A.pdb.inp.yaml' found in ./' ...
+
+'./CLI_POPC-PSM-CHL1-POPE-POPG_singles_POPC-PSM-CHL1-POPE-POPG_frc34x33x33x0x0-0x0x17x66x17_bilayer_ns10_zs30A.pdb.inp.yaml' -> 'POPC-PSM-CHL1-POPE-POPG_singles_POPC-PSM-CHL1-POPE-POPG_frc34x33x33x0x0-0x0x17x66x17_bilayer_ns10_zs30A.pdb.inp.yaml'
+'POPC-PSM-CHL1-POPE-POPG_singles_POPC-PSM-CHL1-POPE-POPG_frc34x33x33x0x0-0x0x17x66x17_bilayer_ns10_zs30A.pdb.inp.yaml' -> 'inp/POPC-PSM-CHL1-POPE-POPG_singles_POPC-PSM-CHL1-POPE-POPG_frc34x33x33x0x0-0x0x17x66x17_bilayer_ns10_zs30A.pdb.inp.yaml'
+
+> shape -v -y POPC-PSM-CHL1-POPE-POPG_singles_POPC-PSM-CHL1-POPE-POPG_frc34x33x33x0x0-0x0x17x66x17_bilayer_ns10_zs30A.pdb.inp.yaml # > YAML_POPC-PSM-CHL1-POPE-POPG_singles_POPC-PSM-CHL1-POPE-POPG_frc34x33x33x0x0-0x0x17x66x17_bilayer_ns10_zs30A.pdb.log
 
 ##################################################
 #                                                #
@@ -889,18 +1014,21 @@ renamed 'input-dump.yaml' -> 'dumpC_POPC-PSM-CHL1-POPE-POPG_singles_POPC-PSM-CHL
 ##################################################
 
 Parsing input parameters (from CLI or YAML) ...
- WARNING! The number of mint indices 0 < 5 (number of species read in) - resetting ...
- WARNING! The number of mext indices 0 < 5 (number of species read in) - resetting ...
-renamed 'input-dump.yaml' -> 'dumpY_POPC-PSM-CHL1-POPE-POPG_singles_POPC-PSM-CHL1-POPE-POPG_frc34x33x33x0x0-0x0x17x66x17_bilayer_ns10_zs30A.yaml'
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 5 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 5 (number of species read in) - resetting ...
+renamed 'POPC-PSM-CHL1-POPE-POPG_singles_POPC-PSM-CHL1-POPE-POPG_frc34x33x33x0x0-0x0x17x66x17_bilayer_ns10_zs30A.pdb.inp.yaml' -> 'YAML_POPC-PSM-CHL1-POPE-POPG_singles_POPC-PSM-CHL1-POPE-POPG_frc34x33x33x0x0-0x0x17x66x17_bilayer_ns10_zs30A.pdb.inp.yaml'
 
 TEST PASSED
 removed 'CLI_POPC-PSM-CHL1-POPE-POPG_singles_POPC-PSM-CHL1-POPE-POPG_frc34x33x33x0x0-0x0x17x66x17_bilayer_ns10_zs30A.pdb'
+removed 'CLI_POPC-PSM-CHL1-POPE-POPG_singles_POPC-PSM-CHL1-POPE-POPG_frc34x33x33x0x0-0x0x17x66x17_bilayer_ns10_zs30A.pdb.inp.yaml'
 removed 'CLI_POPC-PSM-CHL1-POPE-POPG_singles_POPC-PSM-CHL1-POPE-POPG_frc34x33x33x0x0-0x0x17x66x17_bilayer_ns10_zs30A.pdb.log'
 removed 'CLI_POPC-PSM-CHL1-POPE-POPG_singles_POPC-PSM-CHL1-POPE-POPG_frc34x33x33x0x0-0x0x17x66x17_bilayer_ns10_zs30A.pdb.yaml'
-removed 'dumpC_POPC-PSM-CHL1-POPE-POPG_singles_POPC-PSM-CHL1-POPE-POPG_frc34x33x33x0x0-0x0x17x66x17_bilayer_ns10_zs30A.yaml'
-removed 'dumpY_POPC-PSM-CHL1-POPE-POPG_singles_POPC-PSM-CHL1-POPE-POPG_frc34x33x33x0x0-0x0x17x66x17_bilayer_ns10_zs30A.yaml'
-removed 'POPC-PSM-CHL1-POPE-POPG_singles_POPC-PSM-CHL1-POPE-POPG_frc34x33x33x0x0-0x0x17x66x17_bilayer_ns10_zs30A.inp.yaml'
 removed 'YAML_POPC-PSM-CHL1-POPE-POPG_singles_POPC-PSM-CHL1-POPE-POPG_frc34x33x33x0x0-0x0x17x66x17_bilayer_ns10_zs30A.pdb'
+removed 'YAML_POPC-PSM-CHL1-POPE-POPG_singles_POPC-PSM-CHL1-POPE-POPG_frc34x33x33x0x0-0x0x17x66x17_bilayer_ns10_zs30A.pdb.inp.yaml'
 removed 'YAML_POPC-PSM-CHL1-POPE-POPG_singles_POPC-PSM-CHL1-POPE-POPG_frc34x33x33x0x0-0x0x17x66x17_bilayer_ns10_zs30A.pdb.log'
 removed 'YAML_POPC-PSM-CHL1-POPE-POPG_singles_POPC-PSM-CHL1-POPE-POPG_frc34x33x33x0x0-0x0x17x66x17_bilayer_ns10_zs30A.pdb.yaml'
 removed 'CLI_YAML.diff'

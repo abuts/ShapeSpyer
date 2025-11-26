@@ -27,8 +27,8 @@ Options:
 #                                                #
 #  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
-#  Contrib: Dr Valeria Losasso (c) 2024          #
-#           BSc Saul Beck (c) 2024               #
+#  Contrib: Dr Valeria Losasso (c) 2024 - 2025   #
+#           BSc Saul Beck (c) 2024 - 2025        #
 #                                                #
 ##################################################
 
@@ -46,7 +46,7 @@ from collections import defaultdict
 # from shapes.ioports.iogro import groFile
 # from shapes.ioports.iopdb import pdbFile
 from shapes.basics.globals import TINY
-from shapes.basics.functions import pbc_dim, nint
+from shapes.basics.functions import pbc_dim #, nint
 from shapes.basics.utils import LogConfiguration
 from shapes.stage.protovector import Vec3
 from shapes.ioports.iotop import ITPTopology, PSFTopology
@@ -71,8 +71,8 @@ class NumberDensityCalculator:
     
     def __init__(self,
                  ref_file: str = None,
-                 dcd_file: str or DCDTrajectory = None,
-                 top_file: str or PSFTopology or ITPTopology = None,
+                 dcd_file: str | DCDTrajectory = None,
+                 top_file: str | PSFTopology | ITPTopology = None,
                  bin_size=0.5):
         """
         Initialise a NumberDensityCalculator object.

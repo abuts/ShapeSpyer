@@ -269,7 +269,7 @@ def replace_water_with_ions(n_cations, n_anions, input, output_filename, neutral
 @timing
 def main(pdb_file=None, topology=None):
     configure_logging()
-
+    temp_outfile = "solvated.pdb"
     # main routine
     rcut = 2.5
     curr_dir = os.getcwd()
@@ -303,8 +303,8 @@ def main(pdb_file=None, topology=None):
     Ncell = (L // rcut).astype(int)
     lc = {}
     # remove previous "solvated.pdb"
-    if os.path.exists(outfile):
-        os.remove(outfile)
+    if os.path.exists(temp_outfile):
+        os.remove(temp_outfile)
     #  create initial grid
     for i in range(Ncell[0]*Ncell[1]*Ncell[2]):
         lc[i] = []
@@ -313,7 +313,7 @@ def main(pdb_file=None, topology=None):
     with open (pdb_file, 'r') as f:
         for line in f:
             tmp_line = line.strip('\n')
-            with open (outfile, 'a') as g:
+            with open (temp_outfile, 'a') as g:
                 g.write(tmp_line + "  0.00  0.00      M   " + "\n" )
 
     # solvate top layer or monolayer
@@ -349,16 +349,16 @@ def main(pdb_file=None, topology=None):
     if saltconc > 0:
         n_cations, n_anions = calculate_n_ions(saltconc, volume)
         if charge == 0:
-            replace_water_with_ions(n_cations, n_anions, 'solvated.pdb', outfile, neutralise=False, cation=cation, anion=anion)
+            replace_water_with_ions(n_cations, n_anions, temp_outfile, outfile, neutralise=False, cation=cation, anion=anion)
         elif charge < 0:
             cations_to_add_first = -charge
-            replace_water_with_ions(cations_to_add_first, 0, 'solvated.pdb', outfile, neutralise=True, cation=cation, anion=anion)
-            replace_water_with_ions(n_cations, n_anions, 'solvated.pdb', outfile, neutralise=False, cation=cation, anion=anion)
+            replace_water_with_ions(cations_to_add_first, 0, temp_outfile, outfile, neutralise=True, cation=cation, anion=anion)
+            replace_water_with_ions(n_cations, n_anions, temp_outfile, outfile, neutralise=False, cation=cation, anion=anion)
         elif charge > 0:
             anions_to_add_first = charge
-            replace_water_with_ions(0, anions_to_add_first, 'solvated.pdb', outfile, neutralise=True, cation=cation, anion=anion)
-            replace_water_with_ions(n_cations, n_anions, 'solvated.pdb', outfile, neutralise=False, cation=cation, anion=anion)
-
+            replace_water_with_ions(0, anions_to_add_first, temp_outfile, outfile, neutralise=True, cation=cation, anion=anion)
+            replace_water_with_ions(n_cations, n_anions, temp_outfile, outfile, neutralise=False, cation=cation, anion=anion)
+    os.remove(temp_outfile) 
 # end of main()
 
 if __name__ == '__main__':

@@ -158,7 +158,7 @@ Total number of molecules = 200
 INFO! utils.py._calc_mols_num:823::
     Molecule distribution = [200]
 DEBUG! functions.py.wrap:71::
-    function refresh() took: 0.06557 seconds
+    function refresh() took: 0.05958 seconds
 
 INFO! protomolecularsystem.py.__init__:86::
     Input <bound method CellParameters.dims_vec of 
@@ -169,10 +169,10 @@ INFO! protomoleculeset.py.updateRvecs:970::
     Skipping 'undo PBC' for molecules in set 'POPC': box = None & isMolSetPBC = False & isMolPBC = False
 
 DEBUG! functions.py.wrap:71::
-    function updateRvecs() took: 0.06196 seconds
+    function updateRvecs() took: 0.04733 seconds
 
 DEBUG! functions.py.wrap:71::
-    function updateRvecs() took: 0.06202 seconds
+    function updateRvecs() took: 0.04738 seconds
 
 INFO! utils.py.place:571::
     
@@ -197,10 +197,10 @@ INFO! protomoleculeset.py.updateRvecs:966::
     Undoing PBC for molecules in set 'POPC': box = [6.         6.         5.41753302] & isMolSetPBC = False & isMolPBC = True
 
 DEBUG! functions.py.wrap:71::
-    function updateRvecs() took: 0.24302 seconds
+    function updateRvecs() took: 0.18247 seconds
 
 DEBUG! functions.py.wrap:71::
-    function updateRvecs() took: 0.24308 seconds
+    function updateRvecs() took: 0.18252 seconds
 
 INFO! utils.py._move_structure:661::
     
@@ -215,10 +215,10 @@ INFO! protomoleculeset.py.updateRvecs:966::
     Undoing PBC for molecules in set 'POPC': box = [6.         6.         5.41753302] & isMolSetPBC = False & isMolPBC = True
 
 DEBUG! functions.py.wrap:71::
-    function updateRvecs() took: 0.24247 seconds
+    function updateRvecs() took: 0.18299 seconds
 
 DEBUG! functions.py.wrap:71::
-    function updateRvecs() took: 0.24253 seconds
+    function updateRvecs() took: 0.18303 seconds
 
 DEBUG! utils.py._move_structure:688::
     MolSys *PBC* Rcom = Vec3[-0.0, -0.0, 0.0]
@@ -283,5 +283,5 @@ DEBUG! iogro.py.writeOutMols:742::
     File './CLI_POPC_single_POPC_bilayer_ns10_zs40A_dm6A.gro' successfully written: lines = 26803, nmols = 200, natms = 26800 / 26800
 
 DEBUG! functions.py.wrap:71::
-    function writeOutMols() took: 0.54465 seconds
+    function writeOutMols() took: 0.42442 seconds
 

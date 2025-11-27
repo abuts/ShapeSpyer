@@ -96,14 +96,17 @@ ${OTIME}./test_namd.bsh "namd-setup-psf --inp ref/YAML_POPC_single_POPC_bilayer_
 ${OTIME}./test_namd.bsh "namd-solvate --inp ref/YAML_POPC_single_POPC_bilayer_ns10_zs0A.pdb,ref/YAML_POPC_single_POPC_bilayer_ns10_zs0A.psf \
 --layer_type bilayer --out YAML_POPC_single_POPC_bilayer_ns10_zs0A_solvated.pdb --zlayer 20 --saltconc 0.15" YAML_POPC_single_POPC_bilayer_ns10_zs0A_solvated.pdb
 
+# PSF generation test of the solvated/ionised structure
+${OTIME}./test_namd.bsh "namd-setup-psf --inp ref/YAML_POPC_single_POPC_bilayer_ns10_zs0A_solvated.pdb --out YAML_POPC_single_POPC_bilayer_ns10_zs0A_solvated.psf" YAML_POPC_single_POPC_bilayer_ns10_zs0A_solvated.psf
+
 # NAMD Input generation test
-${OTIME}./test_namd.bsh "namd-setup-equil   --struct inp/POPC-NA-CL-TIP3_system   --temp 300   --steps_min 10   --steps_equil 10   --steps_prod 10 > equil_setup.log"
-./check_output.bsh "min.conf equil.conf prod_1.conf" 
+./test_namd.bsh "namd-setup-equil   --struct inp/POPC-NA-CL-TIP3_bilayer --temp 300 --steps_min 10   --steps_equil 10   --steps_prod 10 --out_min POPC-NA-CL-TIP3_bilayer_min.conf --out_equil POPC-NA-CL-TIP3_bilayer_equil.conf --out_prod POPC-NA-CL-TIP3_bilayer_prod.conf > equil_setup.log"
+./check_output.bsh "POPC-NA-CL-TIP3_bilayer_min.conf POPC-NA-CL-TIP3_bilayer_equil.conf  POPC-NA-CL-TIP3_bilayer_prod.conf" 
 
 # test on ND and SLD calculation
-namd-bilayer-calculate-ndens-sld -r ${INPDIR}/POPC_bilayer_POPC-NA-CL-TIP3_system.pdb -d ${REFDIR}/runs/prod.dcd -o . --sld > namd-bilayer-calculate-ndens-sld_POPC_bilayer_ionized.log
+namd-bilayer-calculate-ndens-sld -r ${INPDIR}/POPC-NA-CL-TIP3_bilayer.pdb -d ${REFDIR}/runs/POPC-NA-CL-TIP3_bilayer_prod.dcd -o . --sld > namd-bilayer-calculate-ndens-sld_POPC-NA-CL-TIP3_bilayer.log
 
-./check_output.bsh '*.dat' "namd-bilayer-calculate-ndens-sld_POPC_bilayer_ionized.log"
+./check_output.bsh '*.dat' "namd-bilayer-calculate-ndens-sld_POPC-NA-CL-TIP3_bilayer_equil.log"
 ret=$?
 [[ $ret -ne 0 ]] && exit $re
 

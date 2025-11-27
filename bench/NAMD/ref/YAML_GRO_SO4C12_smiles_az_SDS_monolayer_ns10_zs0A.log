@@ -96,7 +96,7 @@ INFO! iogro.py.readInMols:607::
     File 'inp/GRO_SO4C12_smiles_az.gro' successfully read: lines = 44, natms = 42 / 42, frame = 1
 
 DEBUG! functions.py.wrap:71::
-    function readInMols() took: 0.00097 seconds
+    function readInMols() took: 0.00078 seconds
 
 DEBUG! utils.py._read_sgro:407::
     Read-in GRO box:
@@ -154,7 +154,7 @@ Total number of molecules = 200
 INFO! utils.py._calc_mols_num:823::
     Molecule distribution = [200]
 DEBUG! functions.py.wrap:71::
-    function refresh() took: 0.02082 seconds
+    function refresh() took: 0.01590 seconds
 
 INFO! protomolecularsystem.py.__init__:86::
     Input <bound method CellParameters.dims_vec of 
@@ -162,7 +162,7 @@ CellParameters(a = 0.0, b = 0.0, c = 0.0; alpha = 90.0, beta  = 90.0, gamma = 90
 INFO! utils.py.__init__:527::
     MolSys resetting mass (a.u.) of all 8400 atoms -> 53077.59999999989 (isMassElems = True)
 DEBUG! functions.py.wrap:71::
-    function refreshScaled() took: 0.03356 seconds
+    function refreshScaled() took: 0.02588 seconds
 
 INFO! utils.py.place:571::
     
@@ -187,10 +187,10 @@ INFO! protomoleculeset.py.updateRvecs:966::
     Undoing PBC for molecules in set 'SDS': box = [50.         50.         49.29267776] & isMolSetPBC = False & isMolPBC = True
 
 DEBUG! functions.py.wrap:71::
-    function updateRvecs() took: 0.07728 seconds
+    function updateRvecs() took: 0.05848 seconds
 
 DEBUG! functions.py.wrap:71::
-    function updateRvecs() took: 0.07733 seconds
+    function updateRvecs() took: 0.05851 seconds
 
 INFO! utils.py._move_structure:661::
     
@@ -205,10 +205,10 @@ INFO! protomoleculeset.py.updateRvecs:966::
     Undoing PBC for molecules in set 'SDS': box = [50.         50.         49.29267776] & isMolSetPBC = False & isMolPBC = True
 
 DEBUG! functions.py.wrap:71::
-    function updateRvecs() took: 0.07665 seconds
+    function updateRvecs() took: 0.06019 seconds
 
 DEBUG! functions.py.wrap:71::
-    function updateRvecs() took: 0.07672 seconds
+    function updateRvecs() took: 0.06027 seconds
 
 DEBUG! utils.py._move_structure:688::
     MolSys *PBC* Rcom = Vec3[0.0, 0.0, 0.0]

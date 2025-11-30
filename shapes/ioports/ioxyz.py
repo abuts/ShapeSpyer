@@ -74,7 +74,7 @@ def read_mol_xyz(fname: str, atms, axyz, lenscale=0.1):
                 if not line:
                     break
                 nlines += 1
-                logger.debug(f"Remark {i + 1}: '{line}'\n")
+                logger.debug(f"Remark {i + 1}: '{line}'")
                 rems.append(line)
 
             # arrange for abnormal EOF handling
@@ -94,28 +94,28 @@ def read_mol_xyz(fname: str, atms, axyz, lenscale=0.1):
                 if nlines != nrems + natms + 1:
                     ierr = 1
                     logger.error(f"Oops! Unexpected EOF or format in '{fname}' (line "
-                                 f"{nlines + 1}) - FULL STOP!!!\n")
+                                 f"{nlines + 1}) - FULL STOP!!!")
                     # sys.exit(4)
 
             else:  # nlines != nrems+1
                 ierr = 1
                 logger.error(f"Oops! Unexpected EOF or empty line in '{fname}' (line "
-                             f"{nlines + 1}) - FULL STOP!!!\n")
+                             f"{nlines + 1}) - FULL STOP!!!")
                 # sys.exit(4)
 
     except (IOError, ValueError, EOFError) as err:
-        logger.error("Oops! Could not open or read file '{fname}' - FULL STOP!!!\n")
+        logger.error(f"Oops! Could not open or read file '{fname}' - FULL STOP!!!")
         sys.exit(4)
 
     except:
         ierr = 2
-        logger.error("Oops! Unknown error while reading file '{fname}' - FULL STOP!!!\n")
+        logger.error(f"Oops! Unknown error while reading file '{fname}' - FULL STOP!!!")
         sys.exit(4)
 
     finally:
         if ierr == 0:
             logger.error(f"File '{fname}' successfully read: nlines = {nlines}"
-                         f" & natms = {natms}\n")
+                         f" & natms = {natms}")
 
     return (ierr == 0)
 
@@ -160,7 +160,7 @@ def write_mol_xyz(fname: str, remarks, atms, axyz, resname='MOL', resid=1, start
             for i in range(len(atms)):
                 if len(atms[i]) > 4:
                     logger.warning("More than 4 characters in the atom name: "
-                                   f"'{atms[i]}' -> '{atms[i][:5]}'\n")
+                                   f"'{atms[i]}' -> '{atms[i][:5]}'")
                 line = '{:>4}'.format(atms[i][:5]) + ''.join('{:>14.5f}{:>15.5f}{:>15.5f}'.format(*axyz[i]))
                 # fout.write(line+"\n")
                 lres = '{:>10}{:<5}{:>5}'.format(resid, resname, i + start + 1)
@@ -169,14 +169,14 @@ def write_mol_xyz(fname: str, remarks, atms, axyz, resname='MOL', resid=1, start
                 natms += 1
 
     except (IOError, ValueError, EOFError) as err:
-        logger.error(f"Oops! Could not open or write file '{fname}' - FULL STOP!!!\n")
+        logger.error(f"Oops! Could not open or write file '{fname}' - FULL STOP!!!")
         logger.exception(err)
         sys.exit(4)
 
     except Exception as e:
         ierr = 2
         logger.error(
-            f"Oops! Unknown error while writing file '{fname}' - FULL STOP!!!\n"
+            f"Oops! Unknown error while writing file '{fname}' - FULL STOP!!!"
         )
         logger.exception(e)
         sys.exit(4)
@@ -184,7 +184,7 @@ def write_mol_xyz(fname: str, remarks, atms, axyz, resname='MOL', resid=1, start
     finally:
         if ierr == 0:
             logger.info(f"File '{fname}' successfully written: nlines = {nlines}"
-                        f" & natms = {natms} / {natms + start}\n")
+                        f" & natms = {natms} / {natms + start}")
 
     return (ierr == 0)
 

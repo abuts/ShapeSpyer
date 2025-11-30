@@ -1,3 +1,4 @@
+from collections.abc import Iterable
 import logging
 import os
 import random
@@ -11,6 +12,7 @@ from shapes.basics.defaults import (
     SPDB,
     Defaults,
     Fill,
+    NL_INDENT,
     Origin,
 )
 from shapes.basics.functions import sfx_rval
@@ -265,7 +267,7 @@ class WriterHandler:
         self.dfout = self.dfout.replace(sub, sub + "_" + sfx)  # )
 
         logger.info(
-            f"\nReplacing '{sub}' -> '{sub + '_' + sfx}' in the output file name ..."
+            f"Replacing '{sub}' -> '{sub + '_' + sfx}' in the output file name ..."
         )
 
     def update_cavr_suffix(self, new_rmin: float, rmin0: float):
@@ -290,7 +292,7 @@ class WriterHandler:
                 subr = self.dfout[idx1:idx2]
                 subn = "_cr" + srm + "A"
                 logger.info(
-                    f"\nReplacing '{subr}' -> '{subn}' in the output file name ..."
+                    f"Replacing '{subr}' -> '{subn}' in the output file name ..."
                 )
                 self.dfout = self.dfout.replace(subr, subn)
 
@@ -320,7 +322,7 @@ class WriterHandler:
         else:
             raise RuntimeError(
                 f"Unrecognised output format: '{self.opts.output.file}' "
-                "[no extension => DL_POLY/DL_MESO CONFIG]\n"
+                "[no extension => DL_POLY/DL_MESO CONFIG]"
             )
 
         # Remark / comment lines from the input file if any
@@ -386,7 +388,7 @@ class ReaderHandler:
         axyz_inp.append([] * 3)
         logger.info(
             f"Created atms_inp of {len(atms_inp)} item(s) & axyz_inp of "
-            "{len(axyz_inp)} item(s) x {axyz_inp[len(axyz_inp) - 1]}\n"
+            "{len(axyz_inp)} item(s) x {axyz_inp[len(axyz_inp) - 1]}"
         )
         read_mol_xyz(dfinp, atms_inp, axyz_inp)
 
@@ -403,8 +405,8 @@ class ReaderHandler:
         # self.input_data["lscale"]   = 1.0  # lenscale
 
         fgro.readInMols(self.input_data)
-        # print(f"NOTE: The data read in:\n{self.input_data}\n")
-        logger.debug(f"Read-in GRO box:{self.input_data['simcell']}\n")
+        # logger.debug(f"NOTE: The data read in:{NL_INDENT}{self.input_data}")
+        logger.debug(f"Read-in GRO box:{self.input_data['simcell']}")
 
     def _read_spdb(
         self,
@@ -420,8 +422,8 @@ class ReaderHandler:
         self.input_data["lscale"] = lenscale
 
         fpdb.readInMols(self.input_data)
-        # print(f"NOTE: The data read in:\n{self.input_data}\n")
-        logger.debug(f"Read-in PDB box:{self.input_data['simcell']}\n")
+        # logger.debug(f"NOTE: The data read in:{NL_INDENT}{self.input_data}")
+        logger.debug(f"Read-in PDB box:{self.input_data['simcell']}")
 
     def _read_config(
         self, dfinp: str, mol_names: tuple[str, ...], lenscale: float
@@ -442,8 +444,8 @@ class ReaderHandler:
         self.input_data["lscale"] = lenscale
 
         fconf.readInMols(self.input_data)
-        # print(f"NOTE: The data read in:\n{self.input_data}\n")
-        logger.debug(f"Read-in CONFIG box:{self.input_data['simcell']}\n")
+        # logger.debug(f"NOTE: The data read in:{NL_INDENT}{self.input_data}")
+        logger.debug(f"Read-in CONFIG box:{self.input_data['simcell']}")
 
     def _read_field(
         self, dfinp: str, mol_names: tuple[str, ...], lenscale: float
@@ -461,8 +463,8 @@ class ReaderHandler:
         self.input_data["lscale"] = lenscale
 
         ffld.readInMols(self.input_data)
-        # print(f"NOTE: The data read in:\n{self.input_data}\n")
-        logger.debug(f"Read-in FIELD box:{self.input_data['simcell']}\n")
+        # logger.debug(f"NOTE: The data read in:{NL_INDENT}{self.input_data}")
+        logger.debug(f"Read-in FIELD box:{self.input_data['simcell']}")
 
     def read_input(
         self,
@@ -490,7 +492,7 @@ class ReaderHandler:
         else:
             logger.error(
                 f"Unrecongnised input format: '{input_options.file}"
-                f"' [no extension => DL_POLY/DL_MESO CONFIG]\n"
+                f"' [no extension => DL_POLY/DL_MESO CONFIG]"
             )
             raise RuntimeError
 
@@ -519,7 +521,7 @@ class StructurePlacer:
         isElemMass = molsys.setMassElems()
         if not isElemMass:
             logger.warning(
-                f"\nMolSys failed to reset mass (a.u.) of all "
+                f"MolSys failed to reset mass (a.u.) of all "
                 f"{int(mtot)} atoms -> {molsys.getMass()} "
                 f"(isMassElems = {molsys.isMassElems})"
             )
@@ -557,18 +559,18 @@ class StructurePlacer:
             #     but still calculate Rcom and Rcog for entire system
             # rcom = molsys.items[0].getRcom(isupdate=True)
             # rcog = molsys.items[0].getRcog(isupdate=True)
-            # logger.info(f"\n{sname}::main(): MolSys initial Rcom[0] = {rcom}")
-            # logger.info(f"{sname}::main(): MolSys initial Rcog[0] = {rcog}")
+            # logger.info(f"MolSys initial Rcom[0] = {rcom}")
+            # logger.info(f"MolSys initial Rcog[0] = {rcog}")
             # if len(molsys) > 1:
             #     rcom = molsys.items[1].getRcom(isupdate=True)
             #     rcog = molsys.items[1].getRcog(isupdate=True)
-            #     logger.info(f"\n{sname}::main(): MolSys initial Rcom[1] = {rcom}")
-            #     logger.info(f"{sname}::main(): MolSys initial Rcog[1] = {rcog}")
+            #     logger.info(f"MolSys initial Rcom[1] = {rcom}")
+            #     logger.info(f"MolSys initial Rcog[1] = {rcog}")
             rcom, rcog = self.molsys.getRvecs(isupdate=True)
 
         # MS: all distances and box sizes from this point onwards using and reporting
         # in correct units for output file
-        logger.info(f"\nMolSys initial Rcom = {rcom}")
+        logger.info(f"MolSys initial Rcom = {rcom}")
         logger.info(f"MolSys initial Rcog = {rcog}")
 
         self._move_structure(rcom, rcog)
@@ -579,7 +581,7 @@ class StructurePlacer:
 
         cbox: np.ndarray = np.array(bmax) - np.array(bmin)
 
-        logger.info(f"MolSys cbox before solvbuffer = {cbox}\n")
+        logger.info(f"MolSys cbox before solvbuffer = {cbox}")
 
         borg = (np.array(bmax) + np.array(bmin)) * 0.5
         rcob = Vec3(*list(borg))
@@ -629,7 +631,7 @@ class StructurePlacer:
                     if maxb / cbox[2] < maxr:
                         cbox[2] = maxb
 
-        logger.info(f"MolSys cbox after solvbuffer = {cbox}\n")
+        logger.info(f"MolSys cbox after solvbuffer = {cbox}")
 
         hbox = cbox * 0.5
         obox = hbox  # set to [0.,0.,0.] in non-Gromacs cases
@@ -642,14 +644,14 @@ class StructurePlacer:
                 shift = -Vec3(*list(obox))
             else:
                 shift = Vec3(*rvoff)
-            # logger.info(f"\n{sname}::main(): MolSys will move structure "
+            # logger.info("MolSys will move structure "
             #       f"by offset {np.array(shift)} ...")
         else:
             shift = Vec3()
 
         logger.info(
-            f"MolSys rcob = {list(rcob)}\n"
-            f"MolSys hbox = {hbox}\n"
+            f"MolSys rcob = {list(rcob)}{NL_INDENT}"
+            f"MolSys hbox = {hbox}{NL_INDENT}"
             f"MolSys orig = {obox} + {list(shift)}"
         )
 
@@ -658,7 +660,7 @@ class StructurePlacer:
             rcom_pbc, rcog_pbc = self.molsys.getRvecs(
                 isupdate=True, box=cbox, isMolPBC=True
             )
-            logger.info(f"\nMolSys *PBC* Rcom = {rcom_pbc}")
+            logger.info(f"MolSys *PBC* Rcom = {rcom_pbc}")
             logger.info(f"MolSys *PBC* Rcog = {rcog_pbc}")
         else:
             rcom, rcog = self.molsys.getRvecs(isupdate=True)
@@ -690,11 +692,11 @@ class StructurePlacer:
 
         logger.debug(f"MolSys final Rcob = {rcob + obox}")
         logger.debug(f"MolSys final Rcom = {rcom + obox}")
-        logger.debug(f"MolSys final Rcog = {rcog + obox}\n")
+        logger.debug(f"MolSys final Rcog = {rcog + obox}")
 
         # self.cell.cbox = cbox
         self.cell.dims_from_vec(Vec3(*list(cbox)))
-        logger.debug(f"MolSys cell after solvbuffer = {self.cell}\n")
+        logger.debug(f"MolSys cell after solvbuffer = {self.cell}")
 
 
 class Generator:
@@ -709,13 +711,13 @@ class Generator:
         self.opts = options
         self.mols_out: list[MoleculeSet] = []
         self.mols_in: list[MoleculeSet] = []
-        logger.info(f"Created {self.mols_out} - empty (output) list of species\n")
+        logger.info(f"Created {self.mols_out} - empty (output) list of species")
 
     def _guess_bonds(self) -> None:
         raise NotImplementedError
         ##### - Figuring out bonding connections within molecule(s) - experimental!
         # logger.info(
-        #     "\n*** Topology guessing based on .gro file (experimental) - START ***"
+        #     "*** Topology guessing based on .gro file (experimental) - START ***"
         # )
         #
         self.mols_in[0][0].assignBonds()
@@ -723,7 +725,7 @@ class Generator:
         self.mols_in[0][0].guessBondsFromAtomNames()
         #
         logger.info(
-            "\n*** Topology guessing based on .gro file (experimental) - END ***\n"
+            "*** Topology guessing based on .gro file (experimental) - END ***\n"
         )
         ##### - Figuring out bonding connections within molecule(s) - DONE
 
@@ -790,7 +792,7 @@ class Generator:
                     stype="output",
                 )
                 self.mols_out.append(new_set)
-                logger.info(f"Added {new_set} to the output list of species\n")
+                logger.info(f"Added {new_set} to the output list of species")
 
         if len(self.mols_in) != len(mols_inp):
             names_inp = [mol.name for mol in self.mols_in]
@@ -813,13 +815,13 @@ class Generator:
                 f"Mol_Names = {[mol.name for mol in self.mols_in[:]]}, "
                 f"N_mols = {[len(molset) for molset in self.mols_in]}, "
                 f"N_atms = {[len(molset[0]) for molset in self.mols_in]}, "
-                f"M_atms = {sum(len(mols) for molset in self.mols_in for mols in molset)}\n"
+                f"M_atms = {sum(len(mols) for molset in self.mols_in for mols in molset)}"
             )
 
     def _calc_mols_num(self):
         self.mols_distr = [len(mols) for mols in self.mols_out]
         self.mols_total = sum(self.mols_distr)
-        logger.info(f"\nTotal number of molecules = {self.mols_total}")
+        logger.info(f"Total number of molecules = {self.mols_total}")
         logger.info(f"Molecule distribution = {self.mols_distr}")
 
     def _gen_waves(self) -> None:
@@ -856,7 +858,7 @@ class Generator:
         axyz_inc = []
         mmols = len(self.mols_in)
         logger.info(
-            f"\nTotal # mols = {mmols}  with # atoms = {len(self.mols_in[0][0].items)} "
+            f"Total # mols = {mmols}  with # atoms = {len(self.mols_in[0][0].items)} "
             f"read-in from input"
         )
 
@@ -868,7 +870,7 @@ class Generator:
         zmax = -HUGE
 
         logger.info(
-            f"\nNumber of layers to generate msurf = {self.opts.molecule.msurf} ..."
+            f"Number of layers to generate msurf = {self.opts.molecule.msurf} ..."
         )
 
         natms = 0
@@ -894,7 +896,7 @@ class Generator:
                         mplace = len(self.opts.molecule.cumulative_fracs[isf])
                     if latms == 1:
                         logger.info(
-                            f"\n... generating layer {isf} with mplace = {mplace} ..."
+                            f"... generating layer {isf} with mplace = {mplace} ..."
                         )
                     iam = ia
                     iap = ia + isf + 1
@@ -984,12 +986,12 @@ class Generator:
         matms = len(atms_inc)
 
         logger.info(
-            f"\nTotal number of mesh points = {len(axyz_inc)} included from '{dfinp}'\n"
+            f"Total number of mesh points = {len(axyz_inc)} included from '{dfinp}'"
         )
         logger.info(
-            f"Total number of mesh atoms  = {len(atms_inc)} included from '{dfinp}'\n"
+            f"Total number of mesh atoms  = {len(atms_inc)} included from '{dfinp}'"
         )
-        logger.info(f"Total number of mols atoms  = {natms} generated for '{dfinp}'\n")
+        logger.info(f"Total number of mols atoms  = {natms} generated for '{dfinp}'")
 
         fname = "config-waves_n" + str(natms) + ".xyz"
         fmode = "w"
@@ -998,13 +1000,13 @@ class Generator:
             fio = open(fname, fmode, encoding=fcode)
         except (IOError, EOFError) as err:
             logger.error(
-                f"Oops! Could not open file '{fname}' in mode '{fmode}' - FULL STOP!!!\n"
+                f"Oops! Could not open file '{fname}' in mode '{fmode}' - FULL STOP!!!"
             )
             raise err
         except Exception as e:
             logger.error(
                 f"Oops! Unknown error while opening file '{fname}' "
-                f"in mode '{fmode}' - FULL STOP!!!\n"
+                f"in mode '{fmode}' - FULL STOP!!!"
             )
             raise e
         ntot = matms
@@ -1020,7 +1022,7 @@ class Generator:
 
         self.opts.base.sbuff = 0.0
         self.cell.dims_from_vec(Vec3(xmax - xmin, ymax - ymin, zmax - zmin))
-        logger.debug(f"MolSys cell upon setup = {self.cell}\n")
+        logger.debug(f"MolSys cell upon setup = {self.cell}")
 
     def _gen_ball(self, ovec: Vec3) -> None:
         shape = Ball(
@@ -1062,7 +1064,7 @@ class Generator:
 
         if shape.getNmols() != self.mols_total:
             logger.info(
-                f"\nInconsistent Nmols = {shape.getNmols()} != {self.mols_total} !.."
+                f"Inconsistent Nmols = {shape.getNmols()} != {self.mols_total} !.."
             )
 
         # self.cell.expand_gbox()
@@ -1236,7 +1238,7 @@ class Generator:
             logger.debug(
                 f"Setting molecule 'bone' indices: {mol_opts.mint} ... {mol_opts.mext} ->  "
                 f"{str([mol.getBoneInt() for mols in self.mols_in for mol in mols])} ... "
-                f"{str([mol.getBoneExt() for mols in self.mols_in for mol in mols])} \n"
+                f"{str([mol.getBoneExt() for mols in self.mols_in for mol in mols])}"
             )
 
     def _generate_from_molset(
@@ -1345,16 +1347,16 @@ class Generator:
             logger.info(
                 f"Will generate 3D molecular structure(s) from SMILES: {smiles} "
                 "with double bond 'kinks' (cis-bonds) for atoms: "
-                f" {self.opts.smiles.dbcis}\n"
+                f" {self.opts.smiles.dbcis}"
             )
         else:
             logger.info(
                 f"Will generate 3D molecular structure(s) from SMILES: {smiles} "
-                f"without double bond 'kinks' (trans-bonds) for all atoms\n"
+                f"without double bond 'kinks' (trans-bonds) for all atoms"
             )
 
         for i in range(len(smiles)):
-            logger.info(f"Processing SMILES: {smiles[i]} ...\n")
+            logger.info(f"Processing SMILES: {smiles[i]} ...")
 
             smile = ""
             if isinstance(smiles[i], list):
@@ -1376,7 +1378,7 @@ class Generator:
                         # )
 
                     logger.debug(
-                        f"\nCalling  Smiles().getMolecule('{smile}', '{smlnm}') ...\n"
+                        f"Calling  Smiles().getMolecule('{smile}', '{smlnm}') ..."
                     )
                     self.mols_out[i].addItem(
                         Smiles(smile=smile, name=smlnm).getMolecule(
@@ -1390,12 +1392,12 @@ class Generator:
                         )
                     )
                     logger.debug(
-                        f"\n Added new molecule {i} based on SMILES '{smile}' \n"
-                        f" {self.mols_out[i][-1]}', chemf = '{chemf}', natoms = {len(self.mols_out[i][-1])} ...\n"
+                        f"Added new molecule {i} based on SMILES '{smile}' {NL_INDENT}"
+                        f" {self.mols_out[i][-1]}', chemf = '{chemf}', natoms = {len(self.mols_out[i][-1])} ..."
                     )
                     # self.mols_out[i][-1].refresh() #updateRvecs()
-                    # logger.info(f"\n{sname}::main(): Refreshed molecule {i} based on SMILES '{smile}' \n"
-                    #      f" {self.mols_out[i][-1]}', chemf = '{chemf}', natoms = {len(self.mols_out[i][-1])} ...\n")
+                    # logger.info(f"Refreshed molecule {i} based on SMILES '{smile}'"
+                    #      f" {self.mols_out[i][-1]}', chemf = '{chemf}', natoms = {len(self.mols_out[i][-1])} ...")
                     # sys.exit(0)
             else:
                 # AB: in case of only one SMILES string (seems to be deprecated)
@@ -1407,7 +1409,7 @@ class Generator:
                 logger.info(f"Added {self.mols_out[i]} to the output list of species")
 
                 logger.debug(
-                    f"\n Calling  Smiles().getMolecule('{smile}', '{smlnm}') ...\n"
+                    f"Calling  Smiles().getMolecule('{smile}', '{smlnm}') ..."
                 )
                 self.mols_out[i].addItem(
                     Smiles(smile=smile, name=smlnm).getMolecule(
@@ -1419,8 +1421,8 @@ class Generator:
                     )
                 )
                 logger.debug(
-                    f"\n Added new molecule {i} based on SMILES '{smile}' - \n"
-                    f" name = '{self.mols_out[i][-1].name}', chemf = '{chemf}', natoms = {len(self.mols_out[i][-1])} ...\n"
+                    f"Added new molecule {i} based on SMILES '{smile}' - {NL_INDENT}"
+                    f" name = '{self.mols_out[i][-1].name}', chemf = '{chemf}', natoms = {len(self.mols_out[i][-1])} ..."
                 )
         placer = StructurePlacer(self.mols_out, self.cell, self.opts)
         placer.place()
@@ -1434,7 +1436,7 @@ class Generator:
                 stype="output",
             )
             self.mols_out.append(new_set)
-            logger.info(f"Added {new_set} to the output list of species\n")
+            logger.info(f"Added {new_set} to the output list of species")
         self.order_species()
         self._generate_from_molset()
 
@@ -1445,7 +1447,7 @@ class Generator:
         # and len(options.shape.density_names) > 0:
 
         logger.debug(
-            f"\nDensNames = {self.opts.density.names} - doing density calcs ..."
+            f"DensNames = {self.opts.density.names} - doing density calcs ..."
         )
 
         rgrid = self.opts.shape.dens_range
@@ -1461,13 +1463,13 @@ class Generator:
         isElemMass = molsys.setMassElems()
         if not isElemMass:
             logger.info(
-                f"\nMolSys failed to reset mass (a.u.) of all "
+                f"MolSys failed to reset mass (a.u.) of all "
                 f"{int(mtot)} atoms -> {molsys.getMass()} "
                 f"(isMassElems = {molsys.isMassElems})"
             )
         else:
             logger.info(
-                f"\nMolSys resetting mass (a.u.) of all "
+                f"MolSys resetting mass (a.u.) of all "
                 f"{int(mtot)} atoms -> {molsys.getMass()} "
                 f"(isMassElems = {molsys.isMassElems})"
             )
@@ -1476,11 +1478,11 @@ class Generator:
         # rcom, rcog = molsys.getRvecs(isupdate=True)
         rcom = molsys.items[0].getRcom(isupdate=True)
         rcog = molsys.items[0].getRcog(isupdate=True)
-        logger.debug(f"\nMolSys(inp) initial Rcom[0] (mset sep.calc) = {rcom}")
+        logger.debug(f"MolSys(inp) initial Rcom[0] (mset sep.calc) = {rcom}")
         logger.debug(f"MolSys(inp) initial Rcog[0] (mset sep.calc) = {rcog}")
 
         rcom, rcog = molsys.getRvecs(isupdate=True)
-        logger.debug(f"\nMolSys(inp) initial Rcom[:] (msys all.calc) = {rcom}")
+        logger.debug(f"MolSys(inp) initial Rcom[:] (msys all.calc) = {rcom}")
         logger.debug(f"MolSys(inp) initial Rcog[:] (msys all.calc) = {rcog}")
 
         # AB: center the system at the origin
@@ -1490,15 +1492,15 @@ class Generator:
         # rcob = Vec3(*borg)
 
         molsys.moveBy(-self.cell.hbox_vec)
-        logger.info("\nMoved the box to the origin ...\n")
+        logger.info("Moved the box to the origin ...")
 
         rcom = molsys.items[0].getRcom(isupdate=True)
         rcog = molsys.items[0].getRcog(isupdate=True)
-        logger.debug(f"\nMolSys(inp) initial R'com[0] (mset sep.calc) = {rcom}")
+        logger.debug(f"MolSys(inp) initial R'com[0] (mset sep.calc) = {rcom}")
         logger.debug(f"MolSys(inp) initial R'cog[0] (mset sep.calc) = {rcog}")
 
         rcom, rcog = molsys.getRvecs(isupdate=True)
-        logger.debug(f"\nMolSys(inp) initial R'com[:] (msys all.calc) = {rcom}")
+        logger.debug(f"MolSys(inp) initial R'com[:] (msys all.calc) = {rcom}")
         logger.debug(f"MolSys(inp) initial R'cog[:] (msys all.calc) = {rcog}")
 
         if self.opts.molecule.resnames[-1] == "TIP3":
@@ -1532,13 +1534,13 @@ class Generator:
             rcom_pbc /= mass_mset
             rcog_pbc /= float(len(molsys.items[:-1]))
             logger.debug(
-                f"\nMolSet *PBC* Rcom[0] (msys tst.calc) = {rcom_pbc} - initial"
+                f"MolSet *PBC* Rcom[0] (msys tst.calc) = {rcom_pbc} - initial"
             )
             logger.debug(f"MolSet *PBC* Rcog[0] (msys tst.calc) = {rcog_pbc} - initial")
             rcom_pbc1 /= mass_mset1
             rcog_pbc1 /= float(len(molsys.items[-1]))
             logger.debug(
-                f"\nMolSet *PBC* Rcom[:] (msys tst.calc) = {rcom_pbc1} - initial"
+                f"MolSet *PBC* Rcom[:] (msys tst.calc) = {rcom_pbc1} - initial"
             )
             logger.debug(f"MolSet *PBC* Rcog[:] (msys tst.calc) = {rcog_pbc1} - initial")
         else:
@@ -1546,7 +1548,7 @@ class Generator:
                 isupdate=True, box=self.cell.dims_vec
             )  # , isMolPBC=True)
             logger.debug(
-                f"\nMolSys *PBC* Rcom[1] (no water all.calc) = {rcom_pbc} - initial"
+                f"MolSys *PBC* Rcom[1] (no water all.calc) = {rcom_pbc} - initial"
             )
             logger.debug(
                 f"MolSys *PBC* Rcog[1] (no water all.calc) = {rcog_pbc} - initial"
@@ -1555,7 +1557,7 @@ class Generator:
         # AB: just a test
         rpbc = molsys.getRcomPBC(self.cell.dims_vec)
         logger.info(
-            f"\nMolSys *PBC* RcomPBC (msys) = {rpbc} "
+            f"MolSys *PBC* RcomPBC (msys) = {rpbc} "
             f"<-> Rcom[0] = {molsys.items[0].getRcomPBC(self.cell.dims_vec)} "
         )
         rpbc = molsys.getRcogPBC(self.cell.dims_vec)
@@ -1572,13 +1574,13 @@ class Generator:
             org = rcog_pbc
 
         molsys.moveBy(-org)
-        logger.info(f"\nMoved COM/COG to the origin by {org} ...\n")
+        logger.info(f"Moved COM/COG to the origin by {org} ...")
         org = Vec3()
 
         # AB: just a test
         rpbc = molsys.getRcomPBC(self.cell.dims_vec)
         logger.info(
-            f"\nMolSys *PBC* Rcom = {rpbc} "
+            f"MolSys *PBC* Rcom = {rpbc} "
             f"<-> Rcom[0] = {molsys.items[0].getRcomPBC(self.cell.dims_vec)} "
         )
         rpbc = molsys.getRcogPBC(self.cell.dims_vec)
@@ -1596,7 +1598,7 @@ class Generator:
                     isupdate=True, box=self.cell.dims_vec, isMolPBC=True
                 )
                 logger.debug(
-                    f"\nMolSet *PBC* Rcom[{im}] (mset tst.calc) = {rcom_mset} "
+                    f"MolSet *PBC* Rcom[{im}] (mset tst.calc) = {rcom_mset} "
                     f"for {molset.name} of {molset.getMass()} m.a.u.- final"
                 )
                 logger.debug(
@@ -1608,18 +1610,18 @@ class Generator:
                 rcog_pbc += rcog_mset
             rcom_pbc /= mass_mset
             rcog_pbc /= float(len(molsys.items))
-            logger.info(f"\nMolSet *PBC* R'com[:] (msys tst.calc) = {rcom_pbc} - final")
+            logger.info(f"MolSet *PBC* R'com[:] (msys tst.calc) = {rcom_pbc} - final")
             logger.info(f"MolSet *PBC* R'cog[:] (msys tst.calc) = {rcog_pbc} - final")
         else:
             rcom_pbc, rcog_pbc = molsys.getRvecs(
                 isupdate=True, box=self.cell.dims_vec, isMolPBC=True
             )
-            logger.info(f"\nMolSys *PBC* R'com (no water all.calc) = {rcom_pbc} - final")
+            logger.info(f"MolSys *PBC* R'com (no water all.calc) = {rcom_pbc} - final")
             logger.info(f"MolSys *PBC* R'cog (no water all.calc) = {rcog_pbc} - final")
 
         # AB: just a test
         rpbc = molsys.getRcomPBC(self.cell.dims_vec)
-        logger.info(f"\nMolSys *PBC* RcomPBC (msys) = {rpbc} - total")
+        logger.info(f"MolSys *PBC* RcomPBC (msys) = {rpbc} - total")
         rpbc = molsys.getRcogPBC(self.cell.dims_vec)
         logger.info(f"MolSys *PBC* RcogPBC (msys) = {rpbc} - total")
 
@@ -1676,26 +1678,245 @@ class Generator:
         self.writer_handler.write_output(self.mols_out, self.cell)
 
 
-def configure_logging(level=None):
-    logger = logging.getLogger("__main__")
+class LogConfiguration:
+    """A singleton class that manages granular logging configuration
 
-    if logger.hasHandlers() and level is None:
-        logger.debug(f"Logger was already configured: {logger}, {logger.handlers}")
-        return logger
+    This class implements the singleton pattern to ensure only one logger configuration
+    instance exists. It provides functionality to configure both console and file
+    handlers with level-specific formatting and filtering.
 
-    if not logger.hasHandlers():
-        formatter = logging.Formatter(
-            "{levelname}! {filename}.{funcName}:{lineno}::\n    {message}", style="{"
+    Attributes
+    ----------
+    logger : logging.Logger
+        The logger instance being configured. "__main__" by default.
+    debug_formatter : logging.Formatter
+        Formatter for DEBUG level logs.
+    info_formatter : logging.Formatter
+        Formatter for INFO level logs.
+    warning_formatter : logging.Formatter
+        Formatter for WARNING level logs.
+    error_formatter : logging.Formatter
+        Formatter for ERROR and CRITICAL level logs.
+    console_handlers : list[logging.StreamHandler]
+        List of StreamHandler instances for console output.
+    file_handlers : list[logging.FileHandler]
+        List of FileHandler instances for file output.
+    """
+
+    class DebugFilter(logging.Filter):
+        """Nested filter class to be used in Debug level only Handlers."""
+
+        def filter(self, record):
+            """Filters log records to pass only DEBUG level messages."""
+            return record.levelname == "DEBUG"
+
+    class InfoFilter(logging.Filter):
+        """Nested filter class to be used in Info level only Handlers."""
+
+        def filter(self, record):
+            """Filters log records to pass only INFO level messages."""
+            return record.levelname == "INFO"
+
+    class WarningFilter(logging.Filter):
+        """Nested filter class to be used in Warning level only Handlers."""
+
+        def filter(self, record):
+            """Filters log records to pass only WARNING level messages."""
+            return record.levelname == "WARNING"
+
+    class ErrorFilter(logging.Filter):
+        """Nested filter class to be used in Error level and higher Handlers."""
+
+        def filter(self, record):
+            """Filters log records to pass only ERROR & CRITICAL level messages."""
+            return record.levelname in ("ERROR", "CRITICAL")
+
+    def __new__(cls, *args, **kwargs):
+        """Implements singleton pattern, ensuring only one instance exists.
+
+        Returns
+        -------
+        Self
+            singleton instance of LogConfiguration
+        """
+        # AK: need to have these parameters for a proper __init__, but they're not used
+        # in __new__, so for lints sake have to delete them.
+        del args
+        del kwargs
+        if not hasattr(cls, "_instance"):
+            cls._instance = object.__new__(cls)
+            cls._instance._initialized = False
+        return cls._instance
+
+    def __init__(
+        self,
+        level: int | str = logging.DEBUG,
+        logger: logging.Logger | None = None,
+        file_name: str | None = None,
+    ) -> None:
+        """Initializes the logger with console handlers and optional file handlers.
+
+        Parameters
+        ----------
+        level : int | str
+            Minimum logging level to use in any log output
+        logger : logging.Logger, optional
+            the logger to configure, by default None
+        file_name : str | None, optional
+            _description_, by default None
+        """
+        if self._initialized:
+            return
+        if logger is None:
+            logger = logging.getLogger("__main__")
+        self.logger = logger
+
+        while self.logger.handlers:
+            self.logger.removeHandler(self.logger.handlers[0])
+
+        self.debug_formatter = logging.Formatter(
+            "\n{levelname}: {filename}.{funcName}::\n    {message}", style="{"
         )
-        console_handler = logging.StreamHandler(sys.stdout)
-        console_handler.setFormatter(formatter)
-        console_handler.setLevel(logging.DEBUG)
-        logger.addHandler(console_handler)
+        self.info_formatter = logging.Formatter(
+            "\n{levelname}: {filename}.{funcName}::\n    {message}", style="{"
+        )
+        self.warning_formatter = logging.Formatter(
+            "\n{levelname}! {filename}.{funcName}::\n    {message}", style="{"
+        )
+        self.error_formatter = logging.Formatter(
+            "\n{levelname}!! {filename}.{funcName}::\n    {message}", style="{"
+        )
 
-    if level is None:
-        level = logging.WARNING
+        self.console_handlers = []
+        self.file_handlers = []
 
-    logger.setLevel(level)
-    logger.debug(f"Logger {logger} was configured with {logger.handlers}")
+        self.set_console_handlers()
+        self.set_console_level(level)
+        if file_name is not None:
+            self.set_file_handlers(file_name)
+            self.set_file_level(level)
+        self.logger.setLevel(logging.DEBUG)
 
-    return logger
+        self._initialized = True
+
+    def set_console_handlers(
+        self,
+    ) -> None:
+        """Configures and registers console handlers for each log level."""
+        for handler in self.console_handlers:
+            self.logger.removeHandler(handler)
+        self.console_handlers = []
+
+        debug_console_handler = logging.StreamHandler(sys.stdout)
+        debug_console_handler.setFormatter(logging.Formatter(
+            "{message}", style="{"
+        ))
+        debug_console_handler.setLevel(logging.DEBUG)
+        debug_console_handler.addFilter(self.DebugFilter())
+        self.console_handlers.append(debug_console_handler)
+
+        info_console_handler = logging.StreamHandler(sys.stdout)
+        info_console_handler.setFormatter(logging.Formatter(
+            "{message}", style="{"
+        ))
+        info_console_handler.setLevel(logging.INFO)
+        info_console_handler.addFilter(self.InfoFilter())
+        self.console_handlers.append(info_console_handler)
+
+        warning_console_handler = logging.StreamHandler(sys.stdout)
+        warning_console_handler.setFormatter(self.warning_formatter)
+        warning_console_handler.setLevel(logging.WARNING)
+        warning_console_handler.addFilter(self.WarningFilter())
+        self.console_handlers.append(warning_console_handler)
+
+        error_console_handler = logging.StreamHandler(sys.stdout)
+        error_console_handler.setFormatter(self.error_formatter)
+        error_console_handler.setLevel(logging.ERROR)
+        error_console_handler.addFilter(self.ErrorFilter())
+        self.console_handlers.append(error_console_handler)
+
+        for handler in self.console_handlers:
+            logger.addHandler(handler)
+
+    def set_file_handlers(self, file_name: str) -> None:
+        """Configures and registers file handlers for each log level.
+
+        Parameters
+        ----------
+        file_name : str
+            The full path to the log file.
+        """
+        for handler in self.file_handlers:
+            self.logger.removeHandler(handler)
+        self.file_handlers = []
+
+        debug_file_handler = logging.FileHandler(file_name, mode="a", encoding="utf-8")
+        debug_file_handler.setFormatter(self.debug_formatter)
+        debug_file_handler.setLevel(logging.DEBUG)
+        debug_file_handler.addFilter(self.DebugFilter())
+        self.file_handlers.append(debug_file_handler)
+
+        info_file_handler = logging.FileHandler(file_name, mode="a", encoding="utf-8")
+        info_file_handler.setFormatter(self.info_formatter)
+        info_file_handler.setLevel(logging.INFO)
+        info_file_handler.addFilter(self.InfoFilter())
+        self.file_handlers.append(info_file_handler)
+
+        warning_file_handler = logging.FileHandler(file_name, mode="a", encoding="utf-8")
+        warning_file_handler.setFormatter(self.warning_formatter)
+        warning_file_handler.setLevel(logging.WARNING)
+        warning_file_handler.addFilter(self.WarningFilter())
+        self.file_handlers.append(warning_file_handler)
+
+        error_file_handler = logging.FileHandler(file_name, mode="a", encoding="utf-8")
+        error_file_handler.setFormatter(self.error_formatter)
+        error_file_handler.setLevel(logging.ERROR)
+        error_file_handler.addFilter(self.ErrorFilter())
+        self.file_handlers.append(error_file_handler)
+
+        for handler in self.file_handlers:
+            logger.addHandler(handler)
+
+    def set_console_level(self, level: int | str) -> None:
+        """Sets the logging level for all console handlers.
+
+        Parameters
+        ----------
+        level : int | str
+            Minimum logging level to use in console log output
+        """
+        for handler in self.console_handlers:
+            handler.setLevel(level)
+
+    def set_file_level(self, level: int | str) -> None:
+        """Sets the logging level for all file handlers.
+
+        Parameters
+        ----------
+        level : int | str
+            Minimum logging level to use in file log output
+        """
+        for handler in self.file_handlers:
+            handler.setLevel(level)
+
+    def set_debug_formatting_for_files(self) -> None:
+        """Applies debug-level formatting to all file handlers.
+
+        In order to reset the debug formatting of file handlers,
+        call `set_file_handlers` method.
+        """
+        for handler in self.file_handlers:
+            handler.setFormatter(self.debug_formatter)
+
+    @staticmethod
+    def formatted_iterable(iterable: Iterable):
+        """Helper method to reformat an iterable into a string for logging.
+
+        Creates a str from iterable with one item per row using the default identation.
+
+        Parameters
+        ----------
+        iterable : Iterable
+            An object to log one item per row
+        """
+        return f"{NL_INDENT}".join(map(str, iterable))

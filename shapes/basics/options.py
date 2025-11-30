@@ -458,6 +458,10 @@ class Layers(ValidatedAttrs):
                 and self.cavr_scaling == other.cavr_scaling
             )
 
+    def __repr__(self) -> None:
+        return f"[{self.quantity}, {self.dmin_scaling}, {self.cavr_scaling}]"
+        #return f"Layers(quantity={self.quantity}, dmin_scaling={self.dmin_scaling}, cavr_scaling={self.cavr_scaling})"
+
     @property
     def as_list(self) -> list[float | int]:
         """Provides `Layers` attributes as a list for compatibility.
@@ -1245,29 +1249,6 @@ class ShapeOptions(ValidatedAttrs):
         else:
             return [self._rmin[0], 0.0, 0.1]
 
-    # @property
-    # def origin(self) -> list[float]:
-    #     return self._origin
-
-    # @property
-    # def offset(self) -> list[float]:
-    #     return self._offset
-
-    # @origin.setter
-    # def origin(self, value: str) -> ShapeOrigin:
-    #     self._origin = value.lower()
-
-    # @offset.setter
-    # def offset(self, value: list[float]) -> None:
-    #     if value:
-    #         while len(value) < 3:
-    #             value.append(0.0)
-    #     self._offset: list[float] = value[:3]
-
-    # @property
-    # def abs_slv_buff(self) -> float:
-    #     return abs(self.sbuff)
-
 
 class MoleculeOptions(ValidatedAttrs):
     def __init__(self, shape: ShapeOptions):
@@ -1671,7 +1652,7 @@ class OutputOptions:
         self.must_add_shape_sfx = False
 
         logger.info(
-            f"User-provided output file name '{self.file}' => extension '{self._ext}'\n"
+            f"User-provided output file name '{self.file}' => extension '{self._ext}'"
         )
 
     @property
@@ -1834,6 +1815,7 @@ class Options:
         base: BaseOptions | None = None,
         smiles: SmilesOptions | None = None,
     ) -> None:
+        super().__init__()
         self.shape = ShapeOptions() if shape is None else shape
         self.molecule = MoleculeOptions(self.shape) if mol is None else mol
         self.lattice = LatticeOptions() if lat is None else lat
@@ -1967,7 +1949,9 @@ class OptionsSerDes:
 
         # AB: ensure the last dot in the file name is not a floating point in a number
         file_name, ext = os.path.splitext(file_name)
-        if len(ext) > 1 and ext[1].isdigit():
+        # if len(ext) > 1 and ext[1].isdigit():
+        #     file_name += ext
+        if len(ext) > 1 and ext != ".yaml":
             file_name += ext
         file_name = f"{file_name}.yaml"
 
@@ -2038,7 +2022,7 @@ class OptionsSerDes:
         # AB: To read 'dmin'/'cavr' as lists and not trigger errors in Layer.__init__()
         # AB: we need to set opts.shape.dmin and opts.shape.cavr before opts.shape.layers
         other = options.get(keys.BASE, {})
-        print(f"\nDEBUG: Yaml read options.other = {other} ...\n" )
+        logger.debug(f"Yaml read options.other = {other} ...")
 
         shape = options.get(keys.SHAPE, {})
         if shape.get(keys.Shape.STYPE):
@@ -2049,7 +2033,7 @@ class OptionsSerDes:
         layers = shape.get(keys.Shape.LAYERS, Defaults.Shape.LAYERS)
         layers[1] = float(layers[1])
         layers[2] = float(layers[2])
-        # print(f"\nDEBUG: Yaml read options.shape.layers = {layers} ...\n" )
+        # logger.debug(f"Yaml read options.shape.layers = {layers} ...")
         opts.shape.layers = layers
 
         # AB: when reading YAML input it's important to set layers before fracs!

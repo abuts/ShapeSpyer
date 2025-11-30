@@ -104,8 +104,9 @@ import itertools
 
 # AB: The following import only works upon installing Shapespyer:
 # pip3 install $PATH_TO_shapespyer
+from shapes.basics.defaults import NL_INDENT
 from shapes.basics.functions import timing
-from shapes.basics.utils import configure_logging
+from shapes.basics.utils import LogConfiguration
 
 logger = logging.getLogger("__main__")
 
@@ -565,12 +566,12 @@ def main():
     # equilibration and production run: some other options (e.g.
     # mass/length/time scales and configuration key) are hard-coded
     # here
-    configure_logging()
+    LogConfiguration()
 
-    logger.info("DL_MESO_DPD System Solvation\n"
-                "============================\n"
-                "Solvating simulation box with molecular structure\n"
-                "created using Shapespyer for DPD simulation using DL_MESO\n")
+    logger.info(f"DL_MESO_DPD System Solvation{NL_INDENT}"
+                f"============================{NL_INDENT}"
+                f"Solvating simulation box with molecular structure{NL_INDENT}"
+                "created using Shapespyer for DPD simulation using DL_MESO")
     
     args = docopt(__doc__)
     yamlfile = args["--yaml"]
@@ -666,9 +667,9 @@ def main():
         speciesname.append(speciesprop[i][0])
         
     #print("Total number of beads needed in simulation box = {0:d}".format(nbeads))
-    logger.info("\nNumber of beads provided in structure = {0:d}".format(len(particledata)))
+    logger.info("Number of beads provided in structure = {0:d}".format(len(particledata)))
     logger.info("Original volume of simulation box = {0:f} ({1:f} nm^3)".format(volume0, volume0*dpdlen*dpdlen*dpdlen))
-    logger.info("Minimum possible volume for structure = {0:f} ({1:f} nm^3)\n".format(minvolume, minvolume*dpdlen*dpdlen*dpdlen))
+    logger.info("Minimum possible volume for structure = {0:f} ({1:f} nm^3)".format(minvolume, minvolume*dpdlen*dpdlen*dpdlen))
 
     # work out which molecule is in use in CONFIG file compared
     # with FIELD file, how many there are and whether or not
@@ -676,7 +677,7 @@ def main():
     
     conc0 = 0.0
     conctype = ''
-    logger.info("Contents of structure\n---------------------")
+    logger.info(f"Contents of structure{NL_INDENT}---------------------")
     molbead = 0
     moltypes = np.zeros(len(particledata), dtype=int)
     molepop = np.zeros(len(moleculeprop), dtype=int)
@@ -769,7 +770,7 @@ def main():
     # added
     
     beadpop = np.zeros(len(speciesprop), dtype=int)
-    logger.info("Adding salt to system\n---------------------")
+    logger.info(f"Adding salt to system{NL_INDENT}---------------------")
 
     if not (cation in speciesname) or not(anion in speciesname):
         logger.info("Salt species not specified: no salt to be added")
@@ -800,7 +801,7 @@ def main():
     
     # work out how many counterion beads needed to balance out charges
 
-    logger.info("Adding solvent (and counterion) beads to system\n"
+    logger.info(f"Adding solvent (and counterion) beads to system{NL_INDENT}"
                 "-----------------------------------------------")
 
     if syscharge != 0.0:
@@ -838,7 +839,7 @@ def main():
     if speciesprop[spec][2] != 0.0:
         sys.exit("ERROR: cannot add charged bead species {0:s} as solvent!".format(speciesname[spec]))
     else:
-        logger.info("Going to add {0:d} beads of solvent {1:s} to system\n".format(nsbeads, speciesname[spec]))
+        logger.info("Going to add {0:d} beads of solvent {1:s} to system".format(nsbeads, speciesname[spec]))
         beadpop[spec] += nsbeads
 
     # use system volume and cutoff distance to work out
@@ -976,7 +977,7 @@ def main():
     open(out+"/FIELD", "w").write(sf)
     logger.info("Created interaction data for solvated system in {0:s}".format(out+"/FIELD"))
     
-    logger.info("ALL DONE!\n")
+    logger.info("ALL DONE!")
 # end of main()
 
 if __name__ == "__main__":

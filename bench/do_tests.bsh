@@ -138,7 +138,14 @@ else
       if [ -d ref ]; then
         echo "In $d : backing-up ref -> ref-bkp (will be renewed!)"
         mv ref ref-bkp
+        cp -rf ref-bkp ref
+        # keep only subdirs but not files!
+        rm ref/*
         mv tests.ref tests.ref-bkp
+      fi
+      if [ -f tests.new ]; then
+        echo "In $d : tests.new -> tests.new-bkp"
+        mv tests.new tests.new-bkp
       fi
       if [ -f tests.ref ]; then
         echo "In $d : tests.ref -> tests.ref-bkp"

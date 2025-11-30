@@ -48,6 +48,7 @@ from math import cos, sin, sqrt  # , acos
 from numpy import array, dot, sum  # , cross, random, double
 from numpy.linalg import norm
 
+from shapes.basics.defaults import NL_INDENT
 from shapes.basics.globals import TINY, Pi #, InvM1
 from shapes.basics.functions import pbc_rect, pbc, arr3pbc #, pbc_cube
 from shapes.basics.mendeleyev import Chemistry
@@ -381,12 +382,12 @@ class Molecule(AtomSet):
                 self.bone_int
             ].getRvec(be_verbose)
             logger.debug(
-                f"\n({self.bone_int} -> {self.bone_ext}): Rvec[{self.indx}] "
+                f"({self.bone_int} -> {self.bone_ext}): Rvec[{self.indx}] "
                 f"= {rvec}"
             )
         else:
             logger.debug(
-                f"\n({self.bone_int} -> {self.bone_ext}): no items set yet"
+                f"({self.bone_int} -> {self.bone_ext}): no items set yet"
                 " - skipping ..."
             )
         return rvec
@@ -399,12 +400,12 @@ class Molecule(AtomSet):
             ].getRvec(be_verbose)
 
             logger.debug(
-                f"\n({self.bone_ext} <- {self.bone_int}): "
+                f"({self.bone_ext} <- {self.bone_int}): "
                 f"Rvec[{self.indx}] = {rvec}"
             )
         else:
             logger.debug(
-                f"\n({self.bone_ext} <- {self.bone_int}): no items set "
+                f"({self.bone_ext} <- {self.bone_int}): no items set "
                 "yet - skipping ..."
             )
         return rvec
@@ -438,7 +439,7 @@ class Molecule(AtomSet):
                 diff = norm(vec1) - norm(vec2)
                 if diff * diff > TINY:
                     logger.warning(
-                        f"\nVector diff upon rotation ({i}) = {diff}\n"
+                        f"Vector diff upon rotation ({i}) = {diff}"
                     )
             # find the max deviation from the OX axis
             pox2 = vec2[1] ** 2 + vec2[2] ** 2
@@ -446,7 +447,7 @@ class Molecule(AtomSet):
                 pmax = pox2
                 vmax[1] = vec2[1]
                 vmax[2] = vec2[2]
-        logger.debug(f"\nVmax = {vmax}; Pmax = {sqrt(pmax)}")
+        logger.debug(f"Vmax = {vmax}; Pmax = {sqrt(pmax)}")
         if is_flatxz:
             # cos & sin of rotation angle towards OZ, to reorient the molecule as flat in the XZ plane as possible
             cmax = dot(vmax, [0.0, 0.0, 1.0]) / norm(vmax)
@@ -463,8 +464,8 @@ class Molecule(AtomSet):
                     diff = norm(vec1) - norm(vec2)
                     if diff * diff > TINY:
                         logger.warning(
-                            f"\nVector diff upon rotation about Z: ({i}) "
-                            f"= {diff}\n"
+                            f"Vector diff upon rotation about Z: ({i}) "
+                            f"= {diff}"
                         )
                 self.items[i].setRvec(list(vec2))
         # place the first molecule in correct orientation
@@ -482,7 +483,7 @@ class Molecule(AtomSet):
                 diff = norm(vec1) - norm(vec2)
                 if diff * diff > TINY:
                     logger.warning(
-                        f"\nVector diff upon rotation ({i}) = {diff}\n"
+                        f"Vector diff upon rotation ({i}) = {diff}"
                     )
             self.items[i].setRvec(list(vec2))
 
@@ -541,12 +542,9 @@ class Molecule(AtomSet):
         )
         distMax = max([adist[1] for adist in listAtomDist])
 
-        # logger.info(f"\n{class_method}: "
-        #      f"listAtomDist ({len(listAtomDist)}) = {distMax} ", *listAtomDist, sep='\n')
-        # logger.info(f"\n{class_method}: "
-        #      f"dictValences ({len(dictValences)}) =\n", array(dictValences))
-        # logger.info(f"\n{class_method}: "
-        #      f"atomGroup ({len(atomGroup)}) = ", *atomGroup, sep='\n')
+        # logger.info(f"listAtomDist ({len(listAtomDist)}) = {distMax} {listAtomDist}")
+        # logger.info(f"dictValences ({len(dictValences)}) ={NL_INDENT}{dictValences}")
+        # logger.info(f"atomGroup ({len(atomGroup)}) = {atomGroup}")
         # sys.exit(0)
 
         for atom in self.items:
@@ -561,7 +559,7 @@ class Molecule(AtomSet):
                     bondElem = atomName[1:]
                     if atomElem not in dictValences:
                         logger.warning(
-                            f"\nAtom element '{atomElem}' "
+                            f"Atom element '{atomElem}' "
                             f"(in atom name '{atomName}') "
                             f"is not recognised (not based on chemical element?) "
                             f"- bond assignment failed!"
@@ -569,7 +567,7 @@ class Molecule(AtomSet):
                         return
                 if len(bondElem) > 1 and bondElem not in dictValences:
                     logger.warning(
-                        f"\nBond element '{bondElem}' "
+                        f"Bond element '{bondElem}' "
                         f"(in atom name '{atomName}') "
                         f"is not recognised (not based on chemical element?) "
                         f"- bond assignment failed!"
@@ -652,8 +650,7 @@ class Molecule(AtomSet):
                             ]
                         )
 
-        # logger.info(f"\n{class_method}: "
-        #       f"atomGroups ({len(atomGroup)}) = ", *atomGroup, sep='\n')
+        # logger.info(f"atomGroups ({len(atomGroup)}) = {atomGroup}")
 
         for iagrp0 in range(len(atomGroup)):
             agrp0 = atomGroup[iagrp0]
@@ -668,8 +665,8 @@ class Molecule(AtomSet):
                 ) + " {:>5}".format(bsum)
                 logger.info(msg)
 
-        logger.info(f"\n\nFound bonds ({len(molBonds)}) = ")
-        logger.info("\n".join(map(str, molBonds)))
+        logger.info(f"Found bonds ({len(molBonds)}) = ")
+        logger.info(f"{NL_INDENT}".join(map(str, molBonds)))
 
     # end of guessBondsFromDistances()
 
@@ -698,12 +695,9 @@ class Molecule(AtomSet):
         )
         distMax = max([adist[1] for adist in listAtomDist])
 
-        # logger.info(f"\n{class_method}: "
-        #      f"listAtomDist ({len(listAtomDist)}) = {distMax} ", *listAtomDist, sep='\n')
-        # logger.info(f"\n{class_method}: "
-        #      f"dictValences ({len(dictValences)}) =\n", array(dictValences))
-        # logger.info(f"\n{class_method}: "
-        #      f"atomGroup ({len(atomGroup)}) = ", *atomGroup, sep='\n')
+        # logger.info(f"listAtomDist ({len(listAtomDist)}) = {distMax} {listAtomDist}")
+        # logger.info(f"dictValences ({len(dictValences)}) ={NL_INDENT} {dictValences}")
+        # logger.info(f"atomGroup ({len(atomGroup)}) = {atomGroup}")
         # sys.exit(0)
 
         # AB: collecting atoms' details
@@ -720,7 +714,7 @@ class Molecule(AtomSet):
                     bondElem = atomName[1:]
                     if atomElem not in dictValences:
                         logger.warning(
-                            f"\nAtom element '{atomElem}' "
+                            f"Atom element '{atomElem}' "
                             f"(in atom name '{atomName}') "
                             f"is not recognised (not based on chemical element?) "
                             f"- bond assignment failed!"
@@ -728,7 +722,7 @@ class Molecule(AtomSet):
                         return
                 if len(bondElem) > 1 and bondElem not in dictValences:
                     logger.warning(
-                        f"\nBond element '{bondElem}' "
+                        f"Bond element '{bondElem}' "
                         f"(in atom name '{atomName}') "
                         f"is not recognised (not based on chemical element?) "
                         f"- bond assignment failed!"
@@ -790,7 +784,7 @@ class Molecule(AtomSet):
                         bondElem = atomName[1:]
                         if atomElem not in dictValences:
                             logger.warning(
-                                f"\nAtom element '{atomElem}' "
+                                f"Atom element '{atomElem}' "
                                 f"(in atom name '{atomName}') "
                                 f"is not recognised (not based on chemical element?) "
                                 f"- bond assignment failed!"
@@ -798,7 +792,7 @@ class Molecule(AtomSet):
                             return
                     if bondElem not in dictValences:
                         logger.warning(
-                            f"\nBond element '{bondElem}' "
+                            f"Bond element '{bondElem}' "
                             f"(in atom name '{atomName}') "
                             f"is not recognised (not based on chemical element?) "
                             f"- bond assignment failed!"
@@ -809,7 +803,7 @@ class Molecule(AtomSet):
                         aprvNums = int(str(aprvNums)[:-1])
                     if atomElem == "H":
                         atomNums = int(str(atomNums)[:-1])
-                    # logger.info(f"\n{class_method}: Recognised "
+                    # logger.info(f"Recognised "
                     #       f"atom {iatm} '{atomName}' -> '{atomElem}' + '{bondElem}' + '{str(atomNums)}' "
                     #       f"('{prevElem}' + '{str(aprvNums)}') ...")
                     if atomElem != "H":
@@ -830,7 +824,7 @@ class Molecule(AtomSet):
                             # prevElem = atomElem
                             # if len(molGroups[-1]) > 0:
                             if len(molGroups) > 0:
-                                # logger.info(f"Looking for bondElem '{bondElem}' in molGroup = \n{molGroups}")
+                                # logger.info(f"Looking for bondElem '{bondElem}' in molGroup = {NL_INDENT}{molGroups}")
                                 ielem = len(molGroups) - 1
                                 isFound = False
                                 for igr in range(len(molGroups)):
@@ -861,8 +855,7 @@ class Molecule(AtomSet):
                             break
                     # prevElem = atomElem
 
-        # logger.info(f"\n{class_method}: "
-        #      f"Found atom groups 0 ({len(molGroups)}) = ",*molGroups, sep='\n')
+        # logger.info(f"Found atom groups 0 ({len(molGroups)}) = {molGroups}")
 
         distMax = 2.7
         distVar = 0.1
@@ -929,23 +922,23 @@ class Molecule(AtomSet):
                             ]
                         )
                         logger.info(
-                            f"\n for atoms "
+                            f"for atoms "
                             f"{ia1} '{atomElems[ia1]}' & {ia2} '{atomElems[ia2]}' "
                             f"distance = {dist12} is out of expected range: ({distMin},{distMax}) "
                             f"- assuming single bond (perhaps, check/ammend atom names etc!)"
                         )
                 else:
                     logger.info(
-                        f"\n for atoms "
+                        f"for atoms "
                         f"{ia1} '{atomElems[ia1]}' & {ia2} '{atomElems[ia2]}' the putative bond list "
                         f"(pairDist2) = {pairDist2} is empty(?)"
                     )
 
-        logger.info(f"\nFound atom groups ({len(molGroups)}) = ")
-        logger.info("\n".join(map(str, molGroups)))
+        logger.info(f"Found atom groups ({len(molGroups)}) = ")
+        logger.info(f"{NL_INDENT}".join(map(str, molGroups)))
 
-        logger.info(f"\nFound bonds ({len(molBonds)}) =")
-        logger.info("\n".join(map(str, molBonds)))
+        logger.info(f"Found bonds ({len(molBonds)}) =")
+        logger.info(f"{NL_INDENT}".join(map(str, molBonds)))
 
     # end of guessBondsFromAtomNames()
 
@@ -970,7 +963,7 @@ class Molecule(AtomSet):
             ((eb)[0], (eb)[1]["valency"][0])
             for eb in list(Chemistry.etable.items())
         )
-        # logger.info(f"\n{class_method}: listAtomDist = ", listAtomDist)
+        # logger.debug(f"listAtomDist = {listAtomDist}")
         # sys.exit(0)
 
         for i in self.items:
@@ -1018,7 +1011,7 @@ class Molecule(AtomSet):
             if grp < len(molChain) - 1:
                 group.append(molChain[grp + 1][0])
 
-            # logger.info(f"\n{class_method}: Atom group, len(group), grp = ", group, len(group), grp)
+            # logger.debug(f"Atom group, len(group), grp = {group}, {len(group)}, {grp}")
 
             for indx1 in [0, len(group) - 1]:
                 for indx2 in range(1, len(group)):
@@ -1030,8 +1023,8 @@ class Molecule(AtomSet):
                     valency1 = molValence[aindx1][2]
                     valency2 = molValence[aindx2][2]
 
-                    # logger.info(f"\n{class_method}: valency1, valency2 = ", valency1, valency2)
-                    # logger.info(f"\n{class_method}: Now looking at indx1, indx2 = ", indx1, indx2)
+                    # logger.debug(f"valency1, valency2 = {valency1}, {valency2}")
+                    # logger.debug(f"Now looking at indx1, indx2 = {indx1}, {indx2}")
 
                     for eb in listAtomDist:
                         if apair == list(
@@ -1085,7 +1078,7 @@ class Molecule(AtomSet):
                 minRank = 0
 
                 # MD: iterate through to see if they're in eb
-                # logger.info(f"\n{class_method}: Valencies = \n", valency1, valency2)
+                # logger.debug(f"Valencies = {NL_INDENT}{valency1}, {valency2}")
 
                 for eb in listAtomDist:
                     minRank = eb[2]
@@ -1104,9 +1097,8 @@ class Molecule(AtomSet):
                                 if list(x[0]) == apair
                             ]  # All for this pair
 
-                            logger.info(
-                                f"\n{class_method}: apair, minRank, molValence[aindx1][2], molValence[aindx2][2] = \n"
-                            )
+                            logger.info("Apair, minRank, molValence[aindx1][2], "
+                                        "molValence[aindx2][2] =")
                             logger.info(apair)
                             logger.info(minRank)
                             logger.info(molValence[aindx1][2])
@@ -1134,14 +1126,14 @@ class Molecule(AtomSet):
                                 molValence[aindx2][2] -= minRank
                             else:
                                 continue
-                                # logger.info(f"{class_method}: Min Rank for atom pair = \n", apair, aindx1, aindx2, minRank)
+                                # logger.debug(f"Min Rank for atom pair = {NL_INDENT}{apair}, {aindx1}, {aindx2}, {minRank}")
                         else:
                             continue
                     else:
                         continue
-                # logger.info(f"\n{class_method}: Min Rank for atom pair = \n", aindx1, aindx2, molValence[aindx1][2], molValence[aindx2][2])
-        logger.info(f"\nFound bonds ({len(bonds)}) = ")
-        logger.info("\n".join(map(str, bonds)))
+                # logger.debug(f"Min Rank for atom pair = {NL_INDENT}, {aindx1}, {aindx2}, {molValence[aindx1][2]}, {molValence[aindx2][2]}")
+        logger.info(f"Found bonds ({len(bonds)}) = ")
+        logger.info(f"{NL_INDENT}".join(map(str, bonds)))
 
     # end of assignBonds()
 
@@ -1216,8 +1208,8 @@ class Molecule(AtomSet):
         self.smileTop = topology
         self.setBonds(bondsTot)  # , True)
 
-        logger.info(f"\nFound bonds ({len(self.totalBnd)}) =")
-        logger.info("\n".join(map(str, self.totalBnd)))
+        logger.info(f"Found bonds ({len(self.totalBnd)}) =")
+        logger.info(f"{NL_INDENT}".join(map(str, self.totalBnd)))
 
     # end of setSmlBonds()
 
@@ -1332,12 +1324,12 @@ class Molecule(AtomSet):
                 #             angTriplet.append([(bondsForwd[i][0], mindex, bondsForwd[j][0]),
                 #                                atomElem1 + atomElem2 + atomElem3])
 
-                # logger.info(f"\n{class_method}: Angle Triplets for atom '{me[0]}' ({mi}): {angTriplet}")
+                # logger.debug(f"Angle Triplets for atom '{me[0]}' ({mi}): {angTriplet}")
 
                 # MD: Determining mean bond angles:
                 if me[1]["isaroma"] and mbonds > 3:
                     logger.info(
-                        f"{class_method}: Incorrect bond number {mbonds} for atom '{me[0]}' "
+                        f"Incorrect bond number {mbonds} for atom '{me[0]}' "
                         f"({mi}) that seems to belong to an 'aromatic' ring (isAroma = True)!.."
                     )
                 if mbonds == 4 or (
@@ -1382,10 +1374,10 @@ class Molecule(AtomSet):
                     logger.info(f"No bonding for atom '{me[0]}'")
 
         else:
-            logger.info("\nNo bonds set for molecule")
+            logger.info("No bonds set for molecule")
 
-        logger.debug(f"\nFound angles ({len(self.totalAng)}) =")
-        logger.debug("\n".join(map(str, self.totalAng)))
+        logger.debug(f"Found angles ({len(self.totalAng)}) =")
+        logger.debug(f"{NL_INDENT}".join(map(str, self.totalAng)))
 
     # end of setSmlAngles()
 
@@ -1395,8 +1387,8 @@ class Molecule(AtomSet):
 
     def setBonds(self, bondList: list, verbose=False):
         self.totalBnd = bondList
-        logger.debug(f"\nFound bonds ({len(self.totalBnd)}) =")
-        logger.debug("\n".join(map(str, self.totalBnd)))
+        logger.debug(f"Found bonds ({len(self.totalBnd)}) =")
+        logger.debug(f"{NL_INDENT}".join(map(str, self.totalBnd)))
 
     def getBonds(self):
         # if self.totalBnd is not None:
@@ -1404,8 +1396,8 @@ class Molecule(AtomSet):
 
     def setTopBonds(self, bndDictList: list, verbose=False):
         self.topBonds = bndDictList
-        logger.debug(f"\nFound TopBonds ({len(self.topBonds)}) =")
-        logger.debug("\n".join(map(str, self.topBonds)))
+        logger.debug(f"Found TopBonds ({len(self.topBonds)}) =")
+        logger.debug(f"{NL_INDENT}".join(map(str, self.topBonds)))
 
     def getTopBonds(self):
         # if self.totalAng is not None:
@@ -1413,8 +1405,8 @@ class Molecule(AtomSet):
 
     def setAngles(self, angleList: list, verbose=False):
         self.totalAng = angleList
-        logger.debug(f"\nFound Angles ({len(self.totalAng)}) =")
-        logger.debug("\n".join(map(str, self.totalAng)))
+        logger.debug(f"Found Angles ({len(self.totalAng)}) =")
+        logger.debug(f"{NL_INDENT}".join(map(str, self.totalAng)))
 
     def getAngles(self):
         # if self.totalAng is not None:
@@ -1422,8 +1414,8 @@ class Molecule(AtomSet):
 
     def setTopAngles(self, angDictList: list, verbose=False):
         self.topAngls = angDictList
-        logger.debug(f"\nFound TopAngles ({len(self.topAngls)}) =")
-        logger.debug("\n".join(map(str, self.topAngls)))
+        logger.debug(f"Found TopAngles ({len(self.topAngls)}) =")
+        logger.debug(f"{NL_INDENT}".join(map(str, self.topAngls)))
 
     def getTopAngles(self):
         # if self.totalAng is not None:
@@ -1435,19 +1427,19 @@ class Molecule(AtomSet):
         # class_method = f"{self.__class__.__name__}.setBonesFromSmiles()"
         # class_method = f"{self.setBonesFromSmiles.__qualname__}()"
         if smilesTopology is None:
-            logger.info("\nInput SMILES topology is None! - skipping ...\n")
+            logger.info("Input SMILES topology is None! - skipping ...")
             return
         else:
             if self.smileTop is not None and verbose:
                 logger.info(
-                    "\nNew SMILES topology for molecule "
+                    "New SMILES topology for molecule "
                     f"'{self.getName()}' # {self.getIndex()} ..."
                 )
             self.smileTop = smilesTopology
-            logger.debug(f"\nSetting SMILES topology ({len(self.smileTop)}) =")
-            logger.debug("\n".join(map(str, self.smileTop)))
+            logger.debug(f"Setting SMILES topology ({len(self.smileTop)}) =")
+            logger.debug(f"{NL_INDENT}".join(map(str, self.smileTop)))
 
-        # logger.info(f"\n{class_method}: Working out bonds, angles, etc ...")
+        # logger.info(f"Working out bonds, angles, etc ...")
 
         # AB: The input for this method is the backbone topology generated upon
         # parsing molecule's SMILES string, i.e. a list of heavy (non-hydrogen) atoms:
@@ -1487,9 +1479,9 @@ class Molecule(AtomSet):
         ]
 
         logger.debug(
-            f"\nInitial list of backbone atoms ({len(self.bonesTop)}) ="
+            f"Initial list of backbone atoms ({len(self.bonesTop)}) ="
         )
-        logger.debug("\n".join(map(str, self.bonesTop)))
+        logger.debug(f"{NL_INDENT}".join(map(str, self.bonesTop)))
 
     # end of setBonesFromSmiles
 
@@ -1498,8 +1490,8 @@ class Molecule(AtomSet):
         # class_method = f"{self.setBonesBnd.__qualname__}()"
         if self.bonesTop is None:
             logger.info(
-                "\nBackbone topology has not been set yet, "
-                "so no bonding info! - skipping ...\n"
+                "Backbone topology has not been set yet, "
+                "so no bonding info! - skipping ..."
             )
             return
         if self.bonesBnd is not None and len(self.bonesBnd) > 0:
@@ -1531,8 +1523,8 @@ class Molecule(AtomSet):
                 )
                 # atop['bonds'][ib-1]=(tbond[0], tbond[1], bondDist)
 
-        logger.debug(f"\nBackbone bonds ({len(self.bonesBnd)}) =")
-        logger.debug("\n".join(map(str, self.bonesBnd)))
+        logger.debug(f"Backbone bonds ({len(self.bonesBnd)}) =")
+        logger.debug(f"{NL_INDENT}".join(map(str, self.bonesBnd)))
 
     # end of setBonesBnd
 
@@ -1578,20 +1570,20 @@ class Molecule(AtomSet):
         # class_method = f"{self.setBonesAng.__qualname__}()"
         if self.bonesTop is None:
             logger.info(
-                "\nBackbone topology has not been set yet, "
-                "so no bonding info! - skipping ...\n"
+                "Backbone topology has not been set yet, "
+                "so no bonding info! - skipping ..."
             )
             return
         if self.bonesBnd is None:
             logger.info(
-                "\nBackbone bonds have not been set yet, "
-                "so no bonding nor angles info! - skipping ...\n"
+                "Backbone bonds have not been set yet, "
+                "so no bonding nor angles info! - skipping ..."
             )
             return
         elif len(self.bonesBnd) < 1:
             logger.info(
-                "\nBackbone bonds have not been set yet, "
-                "so no bonding nor angles info! - skipping ...\n"
+                "Backbone bonds have not been set yet, "
+                "so no bonding nor angles info! - skipping ..."
             )
             return
         if self.bonesAng is not None and len(self.bonesAng) > 0:
@@ -1602,7 +1594,7 @@ class Molecule(AtomSet):
         bondList = [bond[0] for bond in self.bonesBnd]
         for ia, atom in enumerate(self.bonesTop):
             atype = atom["element"]
-            # mbonds, angMean = self._AtomGeometry(ia)
+            mbonds, angMean = self._AtomGeometry(ia)
 
             bondsT = []
             for ib in range(ia):
@@ -1641,8 +1633,8 @@ class Molecule(AtomSet):
                         (ia1, ia, ia2, angMean)
                     )  # , angName))
 
-        logger.debug(f"\nBackbone angles ({len(self.bonesAng)}) =")
-        logger.debug("\n".join(map(str, self.bonesAng)))
+        logger.debug(f"Backbone angles ({len(self.bonesAng)}) =")
+        logger.debug(f"{NL_INDENT}".join(map(str, self.bonesAng)))
 
     # end of setBonesAng
 
@@ -1662,17 +1654,17 @@ class Molecule(AtomSet):
         # but skipping details of 'branch', 'rings' and 'runits'.
 
         if smilesTopology is None:
-            logger.info("\nInput SMILES topology is None! - skipping ...\n")
+            logger.info("Input SMILES topology is None! - skipping ...")
             return
         else:
             self.setBonesFromSmiles(smilesTopology, verbose)
             self.setBonesBnd(verbose)
             self.setBonesAng(verbose)
 
-            logger.debug(f"\nBackbone atoms ({len(self.bonesTop)}) =")
-            logger.debug("\n".join(map(str, self.bonesTop)))
+            logger.debug(f"Backbone atoms ({len(self.bonesTop)}) =")
+            logger.debug(f"{NL_INDENT}".join(map(str, self.bonesTop)))
 
-        logger.debug("\nWorking out bonds, angles, etc ...")
+        logger.debug("Working out bonds, angles, etc ...")
 
         if self.totalBnd is not None and len(self.totalBnd) > 0:
             self.totalBnd = []
@@ -1913,14 +1905,14 @@ class Molecule(AtomSet):
                 atom["type"] += bndEnv.replace("^", "")
                 molAtoms[-hbonds - 1]["type"] += bndEnv.replace("^", "")
 
-        # logger.debug(f"\nList of bone atoms ({len(bonesAtm)}) =")
-        # logger.debug("\n".join(map(str, bonesAtm)))
+        # logger.debug(f"List of bone atoms ({len(bonesAtm)}) =")
+        # logger.debug(f"{NL_INDENT}".join(map(str, bonesAtm)))
 
-        logger.debug(f"\nTotal list of atoms ({len(molAtoms)}) =")
-        logger.debug("\n".join(map(str, molAtoms)))
+        logger.debug(f"Total list of atoms ({len(molAtoms)}) =")
+        logger.debug(f"{NL_INDENT}".join(map(str, molAtoms)))
 
-        logger.debug(f"\nTotal list of bonds({len(bondsTot)}) =")
-        logger.debug("\n".join(map(str, bondsTot)))
+        logger.debug(f"Total list of bonds({len(bondsTot)}) =")
+        logger.debug(f"{NL_INDENT}".join(map(str, bondsTot)))
         # sys.exit(0)
 
         topol = self.smileTop
@@ -2002,8 +1994,8 @@ class Molecule(AtomSet):
                             (ab1, ab0, ab2, angMean)
                         )  # , angName))
 
-        logger.debug(f"\nTotal list of angles({len(anglesTot)}) =")
-        logger.debug("\n".join(map(str, anglesTot)))
+        logger.debug(f"Total list of angles({len(anglesTot)}) =")
+        logger.debug(f"{NL_INDENT}".join(map(str, anglesTot)))
 
         self.totalBnd = bondsTot
         self.totalAng = anglesTot
@@ -2011,20 +2003,15 @@ class Molecule(AtomSet):
         self.topBonds = molBonds
         self.topAngls = molAngls
 
-        logger.debug(f"\nFinal list of bonds ({len(self.topBonds)}) =")
-        logger.debug("\n".join(map(str, self.topBonds)))
-        # *molBonds, sep='\n')
-        # *self.topBonds, sep = '\n')  # *molBonds, sep='\n')
+        logger.debug(f"Final list of bonds ({len(self.topBonds)}) =")
+        logger.debug(f"{NL_INDENT}".join(map(str, self.topBonds)))
 
-        logger.debug(f"\nFinal list of angles ({len(self.topAngls)}) =")
-        logger.debug("\n".join(map(str, self.topAngls)))
-        # *molAngls, sep='\n')
+        logger.debug(f"Final list of angles ({len(self.topAngls)}) =")
+        logger.debug(f"{NL_INDENT}".join(map(str, self.topAngls)))
 
-        logger.debug(f"\nFinal molecule topology ({len(self.topology)}) =")
-        logger.debug("\n".join(map(str, self.topology)))
-        # *molAtoms, sep='\n')
-        # logger.info(f"\n{class_method}: Final SMILES topology ({len(self.smileTop)}) =",
-        #         *self.smileTop, sep='\n')
+        logger.debug(f"Final molecule topology ({len(self.topology)}) =")
+        logger.debug(f"{NL_INDENT}".join(map(str, self.topology)))
+        # logger.debug(f"Final SMILES topology ({len(self.smileTop)}) ={NL_INDENT}{self.smileTop}")
         # sys.exit(0)
 
         if atomStyle > 0:
@@ -2042,12 +2029,12 @@ class Molecule(AtomSet):
         # class_method = f"{self.resetAtomNamesFromTop.__qualname__}()"
         if self.topology is None:
             logger.info(
-                "\nMolecule topology has not been set yet! - skipping ...\n"
+                "Molecule topology has not been set yet! - skipping ..."
             )
             return
         if len(self.items) != len(self.topology):
             logger.info(
-                "\nNumber of atoms in molecule is different from topology! - skipping ...\n"
+                "Number of atoms in molecule is different from topology! - skipping ..."
             )
             return
 
@@ -2081,7 +2068,7 @@ class Molecule(AtomSet):
         if len(fname) > 0:
             tplName = fname  # self.molecule.getName()+".tpl"
         if os.path.isfile(tplName):
-            logger.info(f"\n File '{tplName}' exists - overwriting!..")
+            logger.info(f"File '{tplName}' exists - overwriting!..")
         with open(tplName, "w") as tplFile:
             tplFile.write(";\n; GROMACS style topology file\n;")
             tplFile.write("\n\n[ moleculetype ]")
@@ -2212,7 +2199,7 @@ class Molecule(AtomSet):
             if fname != "":
                 yamlName = fname
             if os.path.isfile(yamlName):
-                logger.info(f"\nFile '{yamlName}' exists - overwriting!..")
+                logger.info(f"File '{yamlName}' exists - overwriting!..")
 
             with open(yamlName, "w") as yamlFile:
                 # topol = [ dict(atom=atop['name'], props=atop) for atop in self.topology ]
@@ -2243,8 +2230,8 @@ class Molecule(AtomSet):
                 # yaml.dump(yamlTop, yamlFile)
                 # yaml.dump(yamlTop['bonds'], yamlFile)
                 # yaml.dump(yamlTop['angles'], yamlFile)
-                # logger.info(f"\n YAML bonds = {yaml_bonds}")
-                # logger.info(f"\n YAML angles = {yaml_angles}")
+                # logger.info(f"YAML bonds = {yaml_bonds}")
+                # logger.info(f"YAML angles = {yaml_angles}")
 
     # end of writeTop2YAML()
 

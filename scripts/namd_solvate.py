@@ -23,21 +23,21 @@ Options:
 # This software is provided under The Modified BSD-3-Clause License (Consistent with Python 3 licenses).
 # Refer to and abide by the Copyright detailed in LICENSE file found in the root directory of the library!
 
-##################################################
-#                                                #
-#  Shapespyer - soft matter structure generator  #
-#                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
-#          Daresbury Laboratory, SCD, STFC/UKRI  #
-#  Contrib: Dr Valeria Losasso (c) 2024          #
-#           BSc Saul Beck (c) 2024               #
-#                                                #
-##################################################
+###################################################
+#                                                 #
+#  Shapespyer - soft matter structure generator   #
+#                                                 #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025      #
+#          Daresbury Laboratory, SCD, STFC/UKRI   #
+#  Contrib: Dr Valeria Losasso (c) 2024 - 2025    #
+#          BSc Saul Beck (c) Sep 2024 - Mar 2025  #
+#                                                 #
+###################################################
 
 ##from __future__ import absolute_import
 
 __author__ = "Andrey Brukhno"
-__version__ = "0.2.2 (Beta)"
+__version__ = "0.2.3 (Beta)"
 
 import math, os
 import logging
@@ -48,7 +48,7 @@ import random
 # AB: The following import only works upon installing Shapespyer:
 # pip3 install $PATH_TO_shapespyer
 from shapes.basics.functions import timing
-from shapes.basics.utils import configure_logging
+from shapes.basics.utils import LogConfiguration
 
 logger = logging.getLogger("__main__")
 
@@ -268,9 +268,10 @@ def replace_water_with_ions(n_cations, n_anions, input, output_filename, neutral
 
 @timing
 def main(pdb_file=None, topology=None):
-    configure_logging()
-    temp_outfile = "solvated.pdb"
+    LogConfiguration()
+
     # main routine
+    temp_outfile = "solvated.pdb"
     rcut = 2.5
     curr_dir = os.getcwd()
     args = docopt(__doc__, version='Naval Fate 2.0')

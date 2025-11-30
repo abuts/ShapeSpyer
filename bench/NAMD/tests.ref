@@ -1,117 +1,292 @@
 
-> shape -v --dio=inp,. -i GRO_SO4C12_smiles_az.gro -o CLI_GRO_SO4C12_smiles_az -x .gro -r SDS -s bilayer --nside=10 > GRO_SO4C12_smiles_az.log
-Looking for pattern: 'CLI_GRO_SO4C12_smiles_az_SDS*.gro' -> CLI_GRO_SO4C12_smiles_az_SDS*.gro ...
-CONFOUT = CLI_GRO_SO4C12_smiles_az_SDS_bilayer_ns10_zs0A.gro
-SUFFIX = SDS_bilayer_ns10_zs0A
-renamed 'GRO_SO4C12_smiles_az.log' -> 'CLI_GRO_SO4C12_smiles_az_SDS_bilayer_ns10_zs0A.log'
-renamed 'input-dump.yaml' -> 'dumpC_GRO_SO4C12_smiles_az_SDS_bilayer_ns10_zs0A.yaml'
-'inp/input_GRO_SO4C12_smiles_az_SDS_bilayer_ns10_zs0A.yaml' -> './input_GRO_SO4C12_smiles_az_SDS_bilayer_ns10_zs0A.yaml'
+> shape -v --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -r SDS -s bilayer --nside=10 # > SO4C12_smiles_az.log
 
-> shape -v -y input_GRO_SO4C12_smiles_az_SDS_bilayer_ns10_zs0A.yaml > YAML_GRO_SO4C12_smiles_az_SDS_bilayer_ns10_zs0A.log
-renamed 'input-dump.yaml' -> 'dumpY_GRO_SO4C12_smiles_az_SDS_bilayer_ns10_zs0A.yaml'
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.3 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+Parsing input parameters (from CLI or YAML) ...
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 1 (number of species read in) - resetting ...
+
+Looking for pattern: 'CLI_SO4C12_smiles_az_SDS*.gro' =?= CLI_SO4C12_smiles_az_SDS*.gro ...
+CONFOUT = CLI_SO4C12_smiles_az_SDS_bilayer_ns10_zs0A.gro
+SUFFIX = SDS_bilayer_ns10_zs0A.gro
+'inp/SO4C12_smiles_az_SDS_bilayer_ns10_zs0A.gro.inp.yaml' -> './SO4C12_smiles_az_SDS_bilayer_ns10_zs0A.gro.inp.yaml'
+
+> shape -v -y SO4C12_smiles_az_SDS_bilayer_ns10_zs0A.gro.inp.yaml # > YAML_SO4C12_smiles_az_SDS_bilayer_ns10_zs0A.gro.log
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.3 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+Parsing input parameters (from CLI or YAML) ...
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 1 (number of species read in) - resetting ...
+renamed 'SO4C12_smiles_az_SDS_bilayer_ns10_zs0A.gro.inp.yaml' -> 'YAML_SO4C12_smiles_az_SDS_bilayer_ns10_zs0A.gro.inp.yaml'
 
 TEST PASSED
-removed 'CLI_GRO_SO4C12_smiles_az_SDS_bilayer_ns10_zs0A.gro'
-removed 'CLI_GRO_SO4C12_smiles_az_SDS_bilayer_ns10_zs0A.log'
-removed 'CLI_GRO_SO4C12_smiles_az_SDS_bilayer_ns10_zs0A.yaml'
-removed 'dumpC_GRO_SO4C12_smiles_az_SDS_bilayer_ns10_zs0A.yaml'
-removed 'dumpY_GRO_SO4C12_smiles_az_SDS_bilayer_ns10_zs0A.yaml'
-removed 'input_GRO_SO4C12_smiles_az_SDS_bilayer_ns10_zs0A.yaml'
-removed 'YAML_GRO_SO4C12_smiles_az_SDS_bilayer_ns10_zs0A.gro'
-removed 'YAML_GRO_SO4C12_smiles_az_SDS_bilayer_ns10_zs0A.log'
-removed 'YAML_GRO_SO4C12_smiles_az_SDS_bilayer_ns10_zs0A.yaml'
+removed 'CLI_SO4C12_smiles_az_SDS_bilayer_ns10_zs0A.gro'
+removed 'CLI_SO4C12_smiles_az_SDS_bilayer_ns10_zs0A.gro.inp.yaml'
+removed 'CLI_SO4C12_smiles_az_SDS_bilayer_ns10_zs0A.gro.log'
+removed 'CLI_SO4C12_smiles_az_SDS_bilayer_ns10_zs0A.gro.yaml'
+removed 'YAML_SO4C12_smiles_az_SDS_bilayer_ns10_zs0A.gro'
+removed 'YAML_SO4C12_smiles_az_SDS_bilayer_ns10_zs0A.gro.inp.yaml'
+removed 'YAML_SO4C12_smiles_az_SDS_bilayer_ns10_zs0A.gro.log'
+removed 'YAML_SO4C12_smiles_az_SDS_bilayer_ns10_zs0A.gro.yaml'
 removed 'CLI_YAML.diff'
 
-> shape -v --dio=inp,. -i GRO_SO4C12_smiles_az.gro -o CLI_GRO_SO4C12_smiles_az -x .pdb -r SDS -s monolayer --nside=10 > GRO_SO4C12_smiles_az.log
-Looking for pattern: 'CLI_GRO_SO4C12_smiles_az_SDS*.pdb' -> CLI_GRO_SO4C12_smiles_az_SDS*.pdb ...
-CONFOUT = CLI_GRO_SO4C12_smiles_az_SDS_monolayer_ns10_zs0A.pdb
-SUFFIX = SDS_monolayer_ns10_zs0A
-renamed 'GRO_SO4C12_smiles_az.log' -> 'CLI_GRO_SO4C12_smiles_az_SDS_monolayer_ns10_zs0A.log'
-renamed 'input-dump.yaml' -> 'dumpC_GRO_SO4C12_smiles_az_SDS_monolayer_ns10_zs0A.yaml'
-'inp/input_GRO_SO4C12_smiles_az_SDS_monolayer_ns10_zs0A.yaml' -> './input_GRO_SO4C12_smiles_az_SDS_monolayer_ns10_zs0A.yaml'
+> shape -v --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .pdb -r SDS -s monolayer --nside=10 # > SO4C12_smiles_az.log
 
-> shape -v -y input_GRO_SO4C12_smiles_az_SDS_monolayer_ns10_zs0A.yaml > YAML_GRO_SO4C12_smiles_az_SDS_monolayer_ns10_zs0A.log
-renamed 'input-dump.yaml' -> 'dumpY_GRO_SO4C12_smiles_az_SDS_monolayer_ns10_zs0A.yaml'
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.3 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+Parsing input parameters (from CLI or YAML) ...
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 1 (number of species read in) - resetting ...
+
+Looking for pattern: 'CLI_SO4C12_smiles_az_SDS*.pdb' =?= CLI_SO4C12_smiles_az_SDS*.pdb ...
+CONFOUT = CLI_SO4C12_smiles_az_SDS_monolayer_ns10_zs0A.pdb
+SUFFIX = SDS_monolayer_ns10_zs0A.pdb
+'inp/SO4C12_smiles_az_SDS_monolayer_ns10_zs0A.pdb.inp.yaml' -> './SO4C12_smiles_az_SDS_monolayer_ns10_zs0A.pdb.inp.yaml'
+
+> shape -v -y SO4C12_smiles_az_SDS_monolayer_ns10_zs0A.pdb.inp.yaml # > YAML_SO4C12_smiles_az_SDS_monolayer_ns10_zs0A.pdb.log
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.3 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+Parsing input parameters (from CLI or YAML) ...
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 1 (number of species read in) - resetting ...
+renamed 'SO4C12_smiles_az_SDS_monolayer_ns10_zs0A.pdb.inp.yaml' -> 'YAML_SO4C12_smiles_az_SDS_monolayer_ns10_zs0A.pdb.inp.yaml'
 
 TEST PASSED
-removed 'CLI_GRO_SO4C12_smiles_az_SDS_monolayer_ns10_zs0A.log'
-removed 'CLI_GRO_SO4C12_smiles_az_SDS_monolayer_ns10_zs0A.pdb'
-removed 'CLI_GRO_SO4C12_smiles_az_SDS_monolayer_ns10_zs0A.yaml'
-removed 'dumpC_GRO_SO4C12_smiles_az_SDS_monolayer_ns10_zs0A.yaml'
-removed 'dumpY_GRO_SO4C12_smiles_az_SDS_monolayer_ns10_zs0A.yaml'
-removed 'input_GRO_SO4C12_smiles_az_SDS_monolayer_ns10_zs0A.yaml'
-removed 'YAML_GRO_SO4C12_smiles_az_SDS_monolayer_ns10_zs0A.log'
-removed 'YAML_GRO_SO4C12_smiles_az_SDS_monolayer_ns10_zs0A.pdb'
-removed 'YAML_GRO_SO4C12_smiles_az_SDS_monolayer_ns10_zs0A.yaml'
+removed 'CLI_SO4C12_smiles_az_SDS_monolayer_ns10_zs0A.pdb'
+removed 'CLI_SO4C12_smiles_az_SDS_monolayer_ns10_zs0A.pdb.inp.yaml'
+removed 'CLI_SO4C12_smiles_az_SDS_monolayer_ns10_zs0A.pdb.log'
+removed 'CLI_SO4C12_smiles_az_SDS_monolayer_ns10_zs0A.pdb.yaml'
+removed 'YAML_SO4C12_smiles_az_SDS_monolayer_ns10_zs0A.pdb'
+removed 'YAML_SO4C12_smiles_az_SDS_monolayer_ns10_zs0A.pdb.inp.yaml'
+removed 'YAML_SO4C12_smiles_az_SDS_monolayer_ns10_zs0A.pdb.log'
+removed 'YAML_SO4C12_smiles_az_SDS_monolayer_ns10_zs0A.pdb.yaml'
 removed 'CLI_YAML.diff'
 
-> shape -v --dio=inp,. -i POPC_single.pdb -o CLI_POPC_single -x .gro -r POPC -s bilayer --nside=10 --dmin=0.6 --zsep=4.0 > POPC_single.log
-Looking for pattern: 'CLI_POPC_single_POPC*.gro' -> CLI_POPC_single_POPC*.gro ...
+> shape -v --dio=inp,. -i POPC_single.pdb -o CLI_POPC_single -x .gro -r POPC -s bilayer --nside=10 --dmin=0.6 --zsep=4.0 # > POPC_single.log
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.3 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+Parsing input parameters (from CLI or YAML) ...
+
+WARNING! utils.py.update::
+    Attribute dmin was auto-updated to 0.6 due to the changes in one of it's prime attributes
+
+WARNING! utils.py.update::
+    Attribute lring was auto-updated to 3 due to the changes in one of it's prime attributes
+
+WARNING! utils.py.update::
+    Attribute rmin was auto-updated to 0.3 due to the changes in one of it's prime attributes
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 1 (number of species read in) - resetting ...
+
+Looking for pattern: 'CLI_POPC_single_POPC*.gro' =?= CLI_POPC_single_POPC*.gro ...
 CONFOUT = CLI_POPC_single_POPC_bilayer_ns10_zs40A_dm6A.gro
-SUFFIX = POPC_bilayer_ns10_zs40A_dm6A
-renamed 'POPC_single.log' -> 'CLI_POPC_single_POPC_bilayer_ns10_zs40A_dm6A.log'
-renamed 'input-dump.yaml' -> 'dumpC_POPC_single_POPC_bilayer_ns10_zs40A_dm6A.yaml'
-'inp/input_POPC_single_POPC_bilayer_ns10_zs40A_dm6A.yaml' -> './input_POPC_single_POPC_bilayer_ns10_zs40A_dm6A.yaml'
+SUFFIX = POPC_bilayer_ns10_zs40A_dm6A.gro
+'inp/POPC_single_POPC_bilayer_ns10_zs40A_dm6A.gro.inp.yaml' -> './POPC_single_POPC_bilayer_ns10_zs40A_dm6A.gro.inp.yaml'
 
-> shape -v -y input_POPC_single_POPC_bilayer_ns10_zs40A_dm6A.yaml > YAML_POPC_single_POPC_bilayer_ns10_zs40A_dm6A.log
-renamed 'input-dump.yaml' -> 'dumpY_POPC_single_POPC_bilayer_ns10_zs40A_dm6A.yaml'
+> shape -v -y POPC_single_POPC_bilayer_ns10_zs40A_dm6A.gro.inp.yaml # > YAML_POPC_single_POPC_bilayer_ns10_zs40A_dm6A.gro.log
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.3 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+Parsing input parameters (from CLI or YAML) ...
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 1 (number of species read in) - resetting ...
+renamed 'POPC_single_POPC_bilayer_ns10_zs40A_dm6A.gro.inp.yaml' -> 'YAML_POPC_single_POPC_bilayer_ns10_zs40A_dm6A.gro.inp.yaml'
 
 TEST PASSED
 removed 'CLI_POPC_single_POPC_bilayer_ns10_zs40A_dm6A.gro'
-removed 'CLI_POPC_single_POPC_bilayer_ns10_zs40A_dm6A.log'
-removed 'CLI_POPC_single_POPC_bilayer_ns10_zs40A_dm6A.yaml'
-removed 'dumpC_POPC_single_POPC_bilayer_ns10_zs40A_dm6A.yaml'
-removed 'dumpY_POPC_single_POPC_bilayer_ns10_zs40A_dm6A.yaml'
-removed 'input_POPC_single_POPC_bilayer_ns10_zs40A_dm6A.yaml'
+removed 'CLI_POPC_single_POPC_bilayer_ns10_zs40A_dm6A.gro.inp.yaml'
+removed 'CLI_POPC_single_POPC_bilayer_ns10_zs40A_dm6A.gro.log'
+removed 'CLI_POPC_single_POPC_bilayer_ns10_zs40A_dm6A.gro.yaml'
 removed 'YAML_POPC_single_POPC_bilayer_ns10_zs40A_dm6A.gro'
-removed 'YAML_POPC_single_POPC_bilayer_ns10_zs40A_dm6A.log'
-removed 'YAML_POPC_single_POPC_bilayer_ns10_zs40A_dm6A.yaml'
+removed 'YAML_POPC_single_POPC_bilayer_ns10_zs40A_dm6A.gro.inp.yaml'
+removed 'YAML_POPC_single_POPC_bilayer_ns10_zs40A_dm6A.gro.log'
+removed 'YAML_POPC_single_POPC_bilayer_ns10_zs40A_dm6A.gro.yaml'
 removed 'CLI_YAML.diff'
 
-> shape -v --dio=inp,. -i POPC_single.pdb -o CLI_POPC_single -x .pdb -r POPC -s bilayer --nside=10 > POPC_single.log
-Looking for pattern: 'CLI_POPC_single_POPC*.pdb' -> CLI_POPC_single_POPC*.pdb ...
+> shape -v --dio=inp,. -i POPC_single.pdb -o CLI_POPC_single -x .pdb -r POPC -s bilayer --nside=10 # > POPC_single.log
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.3 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+Parsing input parameters (from CLI or YAML) ...
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 1 (number of species read in) - resetting ...
+
+Looking for pattern: 'CLI_POPC_single_POPC*.pdb' =?= CLI_POPC_single_POPC*.pdb ...
 CONFOUT = CLI_POPC_single_POPC_bilayer_ns10_zs0A.pdb
-SUFFIX = POPC_bilayer_ns10_zs0A
-renamed 'POPC_single.log' -> 'CLI_POPC_single_POPC_bilayer_ns10_zs0A.log'
-renamed 'input-dump.yaml' -> 'dumpC_POPC_single_POPC_bilayer_ns10_zs0A.yaml'
-'inp/input_POPC_single_POPC_bilayer_ns10_zs0A.yaml' -> './input_POPC_single_POPC_bilayer_ns10_zs0A.yaml'
+SUFFIX = POPC_bilayer_ns10_zs0A.pdb
+'inp/POPC_single_POPC_bilayer_ns10_zs0A.pdb.inp.yaml' -> './POPC_single_POPC_bilayer_ns10_zs0A.pdb.inp.yaml'
 
-> shape -v -y input_POPC_single_POPC_bilayer_ns10_zs0A.yaml > YAML_POPC_single_POPC_bilayer_ns10_zs0A.log
-renamed 'input-dump.yaml' -> 'dumpY_POPC_single_POPC_bilayer_ns10_zs0A.yaml'
+> shape -v -y POPC_single_POPC_bilayer_ns10_zs0A.pdb.inp.yaml # > YAML_POPC_single_POPC_bilayer_ns10_zs0A.pdb.log
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.3 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+Parsing input parameters (from CLI or YAML) ...
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 1 (number of species read in) - resetting ...
+renamed 'POPC_single_POPC_bilayer_ns10_zs0A.pdb.inp.yaml' -> 'YAML_POPC_single_POPC_bilayer_ns10_zs0A.pdb.inp.yaml'
 
 TEST PASSED
-removed 'CLI_POPC_single_POPC_bilayer_ns10_zs0A.log'
 removed 'CLI_POPC_single_POPC_bilayer_ns10_zs0A.pdb'
-removed 'CLI_POPC_single_POPC_bilayer_ns10_zs0A.yaml'
-removed 'dumpC_POPC_single_POPC_bilayer_ns10_zs0A.yaml'
-removed 'dumpY_POPC_single_POPC_bilayer_ns10_zs0A.yaml'
-removed 'input_POPC_single_POPC_bilayer_ns10_zs0A.yaml'
-removed 'YAML_POPC_single_POPC_bilayer_ns10_zs0A.log'
+removed 'CLI_POPC_single_POPC_bilayer_ns10_zs0A.pdb.inp.yaml'
+removed 'CLI_POPC_single_POPC_bilayer_ns10_zs0A.pdb.log'
+removed 'CLI_POPC_single_POPC_bilayer_ns10_zs0A.pdb.yaml'
 removed 'YAML_POPC_single_POPC_bilayer_ns10_zs0A.pdb'
-removed 'YAML_POPC_single_POPC_bilayer_ns10_zs0A.yaml'
+removed 'YAML_POPC_single_POPC_bilayer_ns10_zs0A.pdb.inp.yaml'
+removed 'YAML_POPC_single_POPC_bilayer_ns10_zs0A.pdb.log'
+removed 'YAML_POPC_single_POPC_bilayer_ns10_zs0A.pdb.yaml'
 removed 'CLI_YAML.diff'
 
-> namd-setup-psf --inp ref/YAML_POPC_single_POPC_bilayer_ns10_zs0A.pdb --out POPC_bilayer.psf
+> namd-setup-psf --inp ref/YAML_POPC_single_POPC_bilayer_ns10_zs0A.pdb --out YAML_POPC_single_POPC_bilayer_ns10_zs0A.psf
+function parse_pdb() took: 0.04841 seconds
+function parse_rtf() took: 0.04609 seconds
+function write_psf() took: 0.87804 seconds
+function main() took: 0.97949 seconds
 
+Checking output file 'YAML_POPC_single_POPC_bilayer_ns10_zs0A.psf' ...
+TEST PASSED for output file 'YAML_POPC_single_POPC_bilayer_ns10_zs0A.psf'
+removed 'YAML_POPC_single_POPC_bilayer_ns10_zs0A.psf'
 
 TEST PASSED
-removed 'POPC_bilayer.psf'
 
-> namd-setup-equil --struct inp/POPC-NA-CL-TIP3_system --temp 300 --steps_min 10 --steps_equil 10 --steps_prod 10
+> namd-solvate --inp ref/YAML_POPC_single_POPC_bilayer_ns10_zs0A.pdb,ref/YAML_POPC_single_POPC_bilayer_ns10_zs0A.psf --layer_type bilayer --out YAML_POPC_single_POPC_bilayer_ns10_zs0A_solvated.pdb --zlayer 20 --saltconc 0.15
+function replace_water_with_ions() took: 0.20612 seconds
+function main() took: 1.53293 seconds
 
-TEST 1 PASSED - min.conf
-removed 'min.conf'
+Checking output file 'YAML_POPC_single_POPC_bilayer_ns10_zs0A_solvated.pdb' ...
+TEST PASSED for output file 'YAML_POPC_single_POPC_bilayer_ns10_zs0A_solvated.pdb'
+removed 'YAML_POPC_single_POPC_bilayer_ns10_zs0A_solvated.pdb'
 
-TEST 2 PASSED - equil.conf
-removed 'equil.conf'
+TEST PASSED
 
-TEST 3 PASSED - prod_1.conf
-removed 'prod_1.conf'
+> namd-setup-psf --inp ref/YAML_POPC_single_POPC_bilayer_ns10_zs0A_solvated.pdb --out YAML_POPC_single_POPC_bilayer_ns10_zs0A_solvated.psf
+function parse_pdb() took: 0.08875 seconds
+function parse_rtf() took: 0.04759 seconds
+function write_psf() took: 0.94713 seconds
+function main() took: 1.09302 seconds
 
-> namd-bilayer-calculate-ndens-sld -r inp/POPC_bilayer_POPC-NA-CL-TIP3_system.pdb -d  ref/runs/prod.dcd --sld > namd-bilayer-calculate-ndens-sld_POPC_bilayer_ionized.log --sld
+Checking output file 'YAML_POPC_single_POPC_bilayer_ns10_zs0A_solvated.psf' ...
+TEST PASSED for output file 'YAML_POPC_single_POPC_bilayer_ns10_zs0A_solvated.psf'
+removed 'YAML_POPC_single_POPC_bilayer_ns10_zs0A_solvated.psf'
+
+TEST PASSED
+
+> namd-setup-equil --struct inp/POPC-NA-CL-TIP3_bilayer --temp 300 --steps_min 10   --steps_equil 10   --steps_prod 10 --out_min POPC-NA-CL-TIP3_bilayer_min.conf --out_equil POPC-NA-CL-TIP3_bilayer_equil.conf --out_prod POPC-NA-CL-TIP3_bilayer_prod.conf > equil_setup.log
+
+TEST PASSED
+removed 'equil_setup.log'
+
+Out-files to check: POPC-NA-CL-TIP3_bilayer_min.conf POPC-NA-CL-TIP3_bilayer_equil.conf POPC-NA-CL-TIP3_bilayer_prod.conf
+Log-file  to check: 
+
+TEST PASSED for output file 'POPC-NA-CL-TIP3_bilayer_min.conf'
+removed 'POPC-NA-CL-TIP3_bilayer_min.conf'
+TEST PASSED for output file 'POPC-NA-CL-TIP3_bilayer_equil.conf'
+removed 'POPC-NA-CL-TIP3_bilayer_equil.conf'
+TEST PASSED for output file 'POPC-NA-CL-TIP3_bilayer_prod.conf'
+removed 'POPC-NA-CL-TIP3_bilayer_prod.conf'
 
 Out-files to check: C11_POPC.dat C12_POPC.dat C13_POPC.dat C14_POPC.dat C15_POPC.dat C1_POPC.dat C210_POPC.dat C211_POPC.dat C212_POPC.dat C213_POPC.dat C214_POPC.dat C215_POPC.dat C216_POPC.dat C217_POPC.dat C218_POPC.dat C21_POPC.dat C22_POPC.dat C23_POPC.dat C24_POPC.dat C25_POPC.dat C26_POPC.dat C27_POPC.dat C28_POPC.dat C29_POPC.dat C2_POPC.dat C310_POPC.dat C311_POPC.dat C312_POPC.dat C313_POPC.dat C314_POPC.dat C315_POPC.dat C316_POPC.dat C31_POPC.dat C32_POPC.dat C33_POPC.dat C34_POPC.dat C35_POPC.dat C36_POPC.dat C37_POPC.dat C38_POPC.dat C39_POPC.dat C3_POPC.dat CLA_CLA.dat H101_POPC.dat H10X_POPC.dat H10Y_POPC.dat H11A_POPC.dat H11B_POPC.dat H11R_POPC.dat H11S_POPC.dat H11X_POPC.dat H11Y_POPC.dat H12A_POPC.dat H12B_POPC.dat H12R_POPC.dat H12S_POPC.dat H12X_POPC.dat H12Y_POPC.dat H13A_POPC.dat H13B_POPC.dat H13C_POPC.dat H13R_POPC.dat H13S_POPC.dat H13X_POPC.dat H13Y_POPC.dat H14A_POPC.dat H14B_POPC.dat H14C_POPC.dat H14R_POPC.dat H14S_POPC.dat H14X_POPC.dat H14Y_POPC.dat H15A_POPC.dat H15B_POPC.dat H15C_POPC.dat H15R_POPC.dat H15S_POPC.dat H15X_POPC.dat H15Y_POPC.dat H16R_POPC.dat H16S_POPC.dat H16X_POPC.dat H16Y_POPC.dat H16Z_POPC.dat H17R_POPC.dat H17S_POPC.dat H18R_POPC.dat H18S_POPC.dat H18T_POPC.dat H1_TIP3.dat H2R_POPC.dat H2S_POPC.dat H2_TIP3.dat H2X_POPC.dat H2Y_POPC.dat H3R_POPC.dat H3S_POPC.dat H3X_POPC.dat H3Y_POPC.dat H4R_POPC.dat H4S_POPC.dat H4X_POPC.dat H4Y_POPC.dat H5R_POPC.dat H5S_POPC.dat H5X_POPC.dat H5Y_POPC.dat H6R_POPC.dat H6S_POPC.dat H6X_POPC.dat H6Y_POPC.dat H7R_POPC.dat H7S_POPC.dat H7X_POPC.dat H7Y_POPC.dat H8R_POPC.dat H8S_POPC.dat H8X_POPC.dat H8Y_POPC.dat H91_POPC.dat H9X_POPC.dat H9Y_POPC.dat HA_POPC.dat HB_POPC.dat HS_POPC.dat HX_POPC.dat HY_POPC.dat N_POPC.dat O11_POPC.dat O12_POPC.dat O13_POPC.dat O14_POPC.dat O21_POPC.dat O22_POPC.dat O31_POPC.dat O32_POPC.dat OH2_TIP3.dat P_POPC.dat SLD_C.dat SLD_H.dat SLD_H_water.dat SLD_N.dat SLD_O.dat SLD_O_water.dat SLD_P.dat SLD_S.dat SOD_SOD.dat
-Log-file  to check: namd-bilayer-calculate-ndens-sld_POPC_bilayer_ionized.log
+Log-file  to check: namd-bilayer-calculate-ndens-sld_POPC-NA-CL-TIP3_bilayer_equil.log
 
 TEST PASSED for output file 'C11_POPC.dat'
 removed 'C11_POPC.dat'
@@ -407,157 +582,385 @@ TEST PASSED for output file 'SLD_S.dat'
 removed 'SLD_S.dat'
 TEST PASSED for output file 'SOD_SOD.dat'
 removed 'SOD_SOD.dat'
-removed 'namd-bilayer-calculate-ndens-sld_POPC_bilayer_ionized.log'
 
-> shape -v --dio=inp,. -i POPC_single.pdb -o CLI_POPC_single -x .pdb -r POPC -s monolayer --nside=10 --zsep=2 > POPC_single.log
-Looking for pattern: 'CLI_POPC_single_POPC*.pdb' -> CLI_POPC_single_POPC*.pdb ...
+> shape -v --dio=inp,. -i POPC_single.pdb -o CLI_POPC_single -x .pdb -r POPC -s monolayer --nside=10 --zsep 2 # > POPC_single.log
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.3 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+Parsing input parameters (from CLI or YAML) ...
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 1 (number of species read in) - resetting ...
+
+Looking for pattern: 'CLI_POPC_single_POPC*.pdb' =?= CLI_POPC_single_POPC*.pdb ...
 CONFOUT = CLI_POPC_single_POPC_monolayer_ns10_zs20A.pdb
-SUFFIX = POPC_monolayer_ns10_zs20A
-renamed 'POPC_single.log' -> 'CLI_POPC_single_POPC_monolayer_ns10_zs20A.log'
-renamed 'input-dump.yaml' -> 'dumpC_POPC_single_POPC_monolayer_ns10_zs20A.yaml'
-'inp/input_POPC_single_POPC_monolayer_ns10_zs20A.yaml' -> './input_POPC_single_POPC_monolayer_ns10_zs20A.yaml'
+SUFFIX = POPC_monolayer_ns10_zs20A.pdb
+'inp/POPC_single_POPC_monolayer_ns10_zs20A.pdb.inp.yaml' -> './POPC_single_POPC_monolayer_ns10_zs20A.pdb.inp.yaml'
 
-> shape -v -y input_POPC_single_POPC_monolayer_ns10_zs20A.yaml > YAML_POPC_single_POPC_monolayer_ns10_zs20A.log
-renamed 'input-dump.yaml' -> 'dumpY_POPC_single_POPC_monolayer_ns10_zs20A.yaml'
+> shape -v -y POPC_single_POPC_monolayer_ns10_zs20A.pdb.inp.yaml # > YAML_POPC_single_POPC_monolayer_ns10_zs20A.pdb.log
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.3 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+Parsing input parameters (from CLI or YAML) ...
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 1 (number of species read in) - resetting ...
+renamed 'POPC_single_POPC_monolayer_ns10_zs20A.pdb.inp.yaml' -> 'YAML_POPC_single_POPC_monolayer_ns10_zs20A.pdb.inp.yaml'
 
 TEST PASSED
-removed 'CLI_POPC_single_POPC_monolayer_ns10_zs20A.log'
 removed 'CLI_POPC_single_POPC_monolayer_ns10_zs20A.pdb'
-removed 'CLI_POPC_single_POPC_monolayer_ns10_zs20A.yaml'
-removed 'dumpC_POPC_single_POPC_monolayer_ns10_zs20A.yaml'
-removed 'dumpY_POPC_single_POPC_monolayer_ns10_zs20A.yaml'
-removed 'input_POPC_single_POPC_monolayer_ns10_zs20A.yaml'
-removed 'YAML_POPC_single_POPC_monolayer_ns10_zs20A.log'
+removed 'CLI_POPC_single_POPC_monolayer_ns10_zs20A.pdb.inp.yaml'
+removed 'CLI_POPC_single_POPC_monolayer_ns10_zs20A.pdb.log'
+removed 'CLI_POPC_single_POPC_monolayer_ns10_zs20A.pdb.yaml'
 removed 'YAML_POPC_single_POPC_monolayer_ns10_zs20A.pdb'
-removed 'YAML_POPC_single_POPC_monolayer_ns10_zs20A.yaml'
+removed 'YAML_POPC_single_POPC_monolayer_ns10_zs20A.pdb.inp.yaml'
+removed 'YAML_POPC_single_POPC_monolayer_ns10_zs20A.pdb.log'
+removed 'YAML_POPC_single_POPC_monolayer_ns10_zs20A.pdb.yaml'
+removed 'namd-bilayer-calculate-ndens-sld_POPC-NA-CL-TIP3_bilayer.log'
 removed 'CLI_YAML.diff'
 
-> namd-setup-psf --inp ref/YAML_POPC_single_POPC_monolayer_ns10_zs20A.pdb --out POPC_monolayer.psf
+> namd-setup-psf --inp ref/YAML_POPC_single_POPC_monolayer_ns10_zs20A.pdb --out YAML_POPC_single_POPC_monolayer_ns10_zs20A.psf
+function parse_pdb() took: 0.04820 seconds
+function parse_rtf() took: 0.04670 seconds
+function write_psf() took: 0.83019 seconds
+function main() took: 0.93189 seconds
+
+Checking output file 'YAML_POPC_single_POPC_monolayer_ns10_zs20A.psf' ...
+TEST PASSED for output file 'YAML_POPC_single_POPC_monolayer_ns10_zs20A.psf'
+removed 'YAML_POPC_single_POPC_monolayer_ns10_zs20A.psf'
 
 TEST PASSED
-removed 'POPC_monolayer.psf'
 
-> shape -v --dio=inp,. -i POPC-DMPC_singles.pdb -o CLI_POPC-DMPC_singles -x .pdb -r POPC,DMPC -s monolayer --nside 10 --zsep 2 --fracs [0.7,0.3] > POPC-DMPC_singles.log
-Looking for pattern: 'CLI_POPC-DMPC_singles_POPC,DMPC*.pdb' -> CLI_POPC-DMPC_singles_POPC-DMPC*.pdb ...
+> shape -v --dio=inp,. -i POPC-DMPC_singles.pdb -o CLI_POPC-DMPC_singles -x .pdb -r POPC,DMPC -s monolayer --nside 10 --zsep 2 --fracs [0.7,0.3] # > POPC-DMPC_singles.log
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.3 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+Parsing input parameters (from CLI or YAML) ...
+
+WARNING! utils.py.update::
+    Attribute msurf was auto-updated to 1 due to the changes in one of it's prime attributes
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 2 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 2 (number of species read in) - resetting ...
+
+Looking for pattern: 'CLI_POPC-DMPC_singles_POPC,DMPC*.pdb' =?= CLI_POPC-DMPC_singles_POPC-DMPC*.pdb ...
 CONFOUT = CLI_POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.pdb
-SUFFIX = POPC-DMPC_frc70x30_monolayer_ns10_zs20A
-renamed 'POPC-DMPC_singles.log' -> 'CLI_POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.log'
-renamed 'input-dump.yaml' -> 'dumpC_POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.yaml'
-'inp/input_POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.yaml' -> './input_POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.yaml'
+SUFFIX = POPC-DMPC_frc70x30_monolayer_ns10_zs20A.pdb
+'inp/POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.pdb.inp.yaml' -> './POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.pdb.inp.yaml'
 
-> shape -v -y input_POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.yaml > YAML_POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.log
-renamed 'input-dump.yaml' -> 'dumpY_POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.yaml'
+> shape -v -y POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.pdb.inp.yaml # > YAML_POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.pdb.log
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.3 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+Parsing input parameters (from CLI or YAML) ...
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 2 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 2 (number of species read in) - resetting ...
+renamed 'POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.pdb.inp.yaml' -> 'YAML_POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.pdb.inp.yaml'
 
 TEST PASSED
-removed 'CLI_POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.log'
 removed 'CLI_POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.pdb'
-removed 'CLI_POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.yaml'
-removed 'dumpC_POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.yaml'
-removed 'dumpY_POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.yaml'
-removed 'input_POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.yaml'
-removed 'YAML_POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.log'
+removed 'CLI_POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.pdb.inp.yaml'
+removed 'CLI_POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.pdb.log'
+removed 'CLI_POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.pdb.yaml'
 removed 'YAML_POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.pdb'
-removed 'YAML_POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.yaml'
+removed 'YAML_POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.pdb.inp.yaml'
+removed 'YAML_POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.pdb.log'
+removed 'YAML_POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.pdb.yaml'
 removed 'CLI_YAML.diff'
 
-Counting species in ref/CLI_POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.pdb ...
+> namd-setup-psf --inp ref/YAML_POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.pdb --out YAML_POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.psf
+function parse_pdb() took: 0.04736 seconds
+function parse_rtf() took: 0.04519 seconds
+function write_psf() took: 0.75291 seconds
+function main() took: 0.85215 seconds
 
-POPC count: 140, DMPC count: 60
-
-TEST PASSED: Molecule numbers are correct
-
-> namd-setup-psf --inp ref/CLI_POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.pdb --out POPC-DMPC_monolayer.psf
+Checking output file 'YAML_POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.psf' ...
+TEST PASSED for output file 'YAML_POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.psf'
+removed 'YAML_POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.psf'
 
 TEST PASSED
 
-> shape -v --dio=inp,. -i POPC-POPG_singles.pdb -o CLI_POPC-POPG_singles -x .pdb -r [POPC,POPG] -s monolayer --zsep 2 --fracs [0.75,0.25] > POPC-POPG_singles.log
-Looking for pattern: 'CLI_POPC-POPG_singles_[POPC,POPG]*.pdb' -> CLI_POPC-POPG_singles_POPC-POPG*.pdb ...
+> shape -v --dio=inp,. -i POPC-POPG_singles.pdb -o CLI_POPC-POPG_singles -x .pdb -r [POPC,POPG] -s monolayer --zsep 2 --fracs [0.75,0.25] # > POPC-POPG_singles.log
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.3 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+Parsing input parameters (from CLI or YAML) ...
+
+WARNING! utils.py.update::
+    Attribute msurf was auto-updated to 1 due to the changes in one of it's prime attributes
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 2 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 2 (number of species read in) - resetting ...
+
+Looking for pattern: 'CLI_POPC-POPG_singles_[POPC,POPG]*.pdb' =?= CLI_POPC-POPG_singles_POPC-POPG*.pdb ...
 CONFOUT = CLI_POPC-POPG_singles_POPC-POPG_frc75x25_monolayer_ns10_zs20A.pdb
-SUFFIX = POPC-POPG_frc75x25_monolayer_ns10_zs20A
-renamed 'POPC-POPG_singles.log' -> 'CLI_POPC-POPG_singles_POPC-POPG_frc75x25_monolayer_ns10_zs20A.log'
-renamed 'input-dump.yaml' -> 'dumpC_POPC-POPG_singles_POPC-POPG_frc75x25_monolayer_ns10_zs20A.yaml'
-'inp/input_POPC-POPG_singles_POPC-POPG_frc75x25_monolayer_ns10_zs20A.yaml' -> './input_POPC-POPG_singles_POPC-POPG_frc75x25_monolayer_ns10_zs20A.yaml'
+SUFFIX = POPC-POPG_frc75x25_monolayer_ns10_zs20A.pdb
+'inp/POPC-POPG_singles_POPC-POPG_frc75x25_monolayer_ns10_zs20A.pdb.inp.yaml' -> './POPC-POPG_singles_POPC-POPG_frc75x25_monolayer_ns10_zs20A.pdb.inp.yaml'
 
-> shape -v -y input_POPC-POPG_singles_POPC-POPG_frc75x25_monolayer_ns10_zs20A.yaml > YAML_POPC-POPG_singles_POPC-POPG_frc75x25_monolayer_ns10_zs20A.log
-renamed 'input-dump.yaml' -> 'dumpY_POPC-POPG_singles_POPC-POPG_frc75x25_monolayer_ns10_zs20A.yaml'
+> shape -v -y POPC-POPG_singles_POPC-POPG_frc75x25_monolayer_ns10_zs20A.pdb.inp.yaml # > YAML_POPC-POPG_singles_POPC-POPG_frc75x25_monolayer_ns10_zs20A.pdb.log
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.3 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+Parsing input parameters (from CLI or YAML) ...
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 2 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 2 (number of species read in) - resetting ...
+renamed 'POPC-POPG_singles_POPC-POPG_frc75x25_monolayer_ns10_zs20A.pdb.inp.yaml' -> 'YAML_POPC-POPG_singles_POPC-POPG_frc75x25_monolayer_ns10_zs20A.pdb.inp.yaml'
 
 TEST PASSED
-removed 'CLI_POPC-POPG_singles_POPC-POPG_frc75x25_monolayer_ns10_zs20A.log'
 removed 'CLI_POPC-POPG_singles_POPC-POPG_frc75x25_monolayer_ns10_zs20A.pdb'
-removed 'CLI_POPC-POPG_singles_POPC-POPG_frc75x25_monolayer_ns10_zs20A.yaml'
-removed 'dumpC_POPC-POPG_singles_POPC-POPG_frc75x25_monolayer_ns10_zs20A.yaml'
-removed 'dumpY_POPC-POPG_singles_POPC-POPG_frc75x25_monolayer_ns10_zs20A.yaml'
-removed 'input_POPC-POPG_singles_POPC-POPG_frc75x25_monolayer_ns10_zs20A.yaml'
-removed 'YAML_POPC-POPG_singles_POPC-POPG_frc75x25_monolayer_ns10_zs20A.log'
+removed 'CLI_POPC-POPG_singles_POPC-POPG_frc75x25_monolayer_ns10_zs20A.pdb.inp.yaml'
+removed 'CLI_POPC-POPG_singles_POPC-POPG_frc75x25_monolayer_ns10_zs20A.pdb.log'
+removed 'CLI_POPC-POPG_singles_POPC-POPG_frc75x25_monolayer_ns10_zs20A.pdb.yaml'
 removed 'YAML_POPC-POPG_singles_POPC-POPG_frc75x25_monolayer_ns10_zs20A.pdb'
-removed 'YAML_POPC-POPG_singles_POPC-POPG_frc75x25_monolayer_ns10_zs20A.yaml'
+removed 'YAML_POPC-POPG_singles_POPC-POPG_frc75x25_monolayer_ns10_zs20A.pdb.inp.yaml'
+removed 'YAML_POPC-POPG_singles_POPC-POPG_frc75x25_monolayer_ns10_zs20A.pdb.log'
+removed 'YAML_POPC-POPG_singles_POPC-POPG_frc75x25_monolayer_ns10_zs20A.pdb.yaml'
 removed 'CLI_YAML.diff'
 
-> shape -v --dio=inp,. -i POPE-POPG_singles.pdb -o CLI_POPE-POPG_singles -x .pdb -r [POPE,POPG] -s bilayer --zsep 3 --fracs [0.75,0.25] > POPE-POPG_singles.log
-Looking for pattern: 'CLI_POPE-POPG_singles_[POPE,POPG]*.pdb' -> CLI_POPE-POPG_singles_POPE-POPG*.pdb ...
+> shape -v --dio=inp,. -i POPE-POPG_singles.pdb -o CLI_POPE-POPG_singles -x .pdb -r POPE,POPG -s bilayer --zsep 3 --fracs [0.75,0.25] # > POPE-POPG_singles.log
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.3 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+Parsing input parameters (from CLI or YAML) ...
+
+WARNING! utils.py.update::
+    Attribute msurf was auto-updated to 1 due to the changes in one of it's prime attributes
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 2 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 2 (number of species read in) - resetting ...
+
+Looking for pattern: 'CLI_POPE-POPG_singles_POPE,POPG*.pdb' =?= CLI_POPE-POPG_singles_POPE-POPG*.pdb ...
 CONFOUT = CLI_POPE-POPG_singles_POPE-POPG_frc75x25_bilayer_ns10_zs30A.pdb
-SUFFIX = POPE-POPG_frc75x25_bilayer_ns10_zs30A
-renamed 'POPE-POPG_singles.log' -> 'CLI_POPE-POPG_singles_POPE-POPG_frc75x25_bilayer_ns10_zs30A.log'
-renamed 'input-dump.yaml' -> 'dumpC_POPE-POPG_singles_POPE-POPG_frc75x25_bilayer_ns10_zs30A.yaml'
-'inp/input_POPE-POPG_singles_POPE-POPG_frc75x25_bilayer_ns10_zs30A.yaml' -> './input_POPE-POPG_singles_POPE-POPG_frc75x25_bilayer_ns10_zs30A.yaml'
+SUFFIX = POPE-POPG_frc75x25_bilayer_ns10_zs30A.pdb
+'inp/POPE-POPG_singles_POPE-POPG_frc75x25_bilayer_ns10_zs30A.pdb.inp.yaml' -> './POPE-POPG_singles_POPE-POPG_frc75x25_bilayer_ns10_zs30A.pdb.inp.yaml'
 
-> shape -v -y input_POPE-POPG_singles_POPE-POPG_frc75x25_bilayer_ns10_zs30A.yaml > YAML_POPE-POPG_singles_POPE-POPG_frc75x25_bilayer_ns10_zs30A.log
-renamed 'input-dump.yaml' -> 'dumpY_POPE-POPG_singles_POPE-POPG_frc75x25_bilayer_ns10_zs30A.yaml'
+> shape -v -y POPE-POPG_singles_POPE-POPG_frc75x25_bilayer_ns10_zs30A.pdb.inp.yaml # > YAML_POPE-POPG_singles_POPE-POPG_frc75x25_bilayer_ns10_zs30A.pdb.log
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.3 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+Parsing input parameters (from CLI or YAML) ...
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 2 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 2 (number of species read in) - resetting ...
+renamed 'POPE-POPG_singles_POPE-POPG_frc75x25_bilayer_ns10_zs30A.pdb.inp.yaml' -> 'YAML_POPE-POPG_singles_POPE-POPG_frc75x25_bilayer_ns10_zs30A.pdb.inp.yaml'
 
 TEST PASSED
-removed 'CLI_POPE-POPG_singles_POPE-POPG_frc75x25_bilayer_ns10_zs30A.log'
 removed 'CLI_POPE-POPG_singles_POPE-POPG_frc75x25_bilayer_ns10_zs30A.pdb'
-removed 'CLI_POPE-POPG_singles_POPE-POPG_frc75x25_bilayer_ns10_zs30A.yaml'
-removed 'dumpC_POPE-POPG_singles_POPE-POPG_frc75x25_bilayer_ns10_zs30A.yaml'
-removed 'dumpY_POPE-POPG_singles_POPE-POPG_frc75x25_bilayer_ns10_zs30A.yaml'
-removed 'input_POPE-POPG_singles_POPE-POPG_frc75x25_bilayer_ns10_zs30A.yaml'
-removed 'YAML_POPE-POPG_singles_POPE-POPG_frc75x25_bilayer_ns10_zs30A.log'
+removed 'CLI_POPE-POPG_singles_POPE-POPG_frc75x25_bilayer_ns10_zs30A.pdb.inp.yaml'
+removed 'CLI_POPE-POPG_singles_POPE-POPG_frc75x25_bilayer_ns10_zs30A.pdb.log'
+removed 'CLI_POPE-POPG_singles_POPE-POPG_frc75x25_bilayer_ns10_zs30A.pdb.yaml'
 removed 'YAML_POPE-POPG_singles_POPE-POPG_frc75x25_bilayer_ns10_zs30A.pdb'
-removed 'YAML_POPE-POPG_singles_POPE-POPG_frc75x25_bilayer_ns10_zs30A.yaml'
+removed 'YAML_POPE-POPG_singles_POPE-POPG_frc75x25_bilayer_ns10_zs30A.pdb.inp.yaml'
+removed 'YAML_POPE-POPG_singles_POPE-POPG_frc75x25_bilayer_ns10_zs30A.pdb.log'
+removed 'YAML_POPE-POPG_singles_POPE-POPG_frc75x25_bilayer_ns10_zs30A.pdb.yaml'
 removed 'CLI_YAML.diff'
 
-> shape -v --dio=inp,. -i POPC-CHOL-PSM_singles.pdb -o CLI_POPC-CHOL-PSM_singles -x .pdb -r [POPC,CHL1,PSM] -s bilayer --zsep 3 --fracs [0.34,0.33,0.33] > POPC-CHOL-PSM_singles.log
-Looking for pattern: 'CLI_POPC-CHOL-PSM_singles_[POPC,CHL1,PSM]*.pdb' -> CLI_POPC-CHOL-PSM_singles_POPC-CHL1-PSM*.pdb ...
+> shape -v --dio=inp,. -i POPC-CHOL-PSM_singles.pdb -o CLI_POPC-CHOL-PSM_singles -x .pdb -r POPC,CHL1,PSM -s bilayer --zsep 3 --fracs [0.34,0.33,0.33] # > POPC-CHOL-PSM_singles.log
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.3 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+Parsing input parameters (from CLI or YAML) ...
+
+WARNING! utils.py.update::
+    Attribute msurf was auto-updated to 1 due to the changes in one of it's prime attributes
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 3 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 3 (number of species read in) - resetting ...
+
+Looking for pattern: 'CLI_POPC-CHOL-PSM_singles_POPC,CHL1,PSM*.pdb' =?= CLI_POPC-CHOL-PSM_singles_POPC-CHL1-PSM*.pdb ...
 CONFOUT = CLI_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_frc34x33x33_bilayer_ns10_zs30A.pdb
-SUFFIX = POPC-CHL1-PSM_frc34x33x33_bilayer_ns10_zs30A
-renamed 'POPC-CHOL-PSM_singles.log' -> 'CLI_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_frc34x33x33_bilayer_ns10_zs30A.log'
-renamed 'input-dump.yaml' -> 'dumpC_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_frc34x33x33_bilayer_ns10_zs30A.yaml'
-'inp/input_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_frc34x33x33_bilayer_ns10_zs30A.yaml' -> './input_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_frc34x33x33_bilayer_ns10_zs30A.yaml'
+SUFFIX = POPC-CHL1-PSM_frc34x33x33_bilayer_ns10_zs30A.pdb
+'inp/POPC-CHOL-PSM_singles_POPC-CHL1-PSM_frc34x33x33_bilayer_ns10_zs30A.pdb.inp.yaml' -> './POPC-CHOL-PSM_singles_POPC-CHL1-PSM_frc34x33x33_bilayer_ns10_zs30A.pdb.inp.yaml'
 
-> shape -v -y input_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_frc34x33x33_bilayer_ns10_zs30A.yaml > YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_frc34x33x33_bilayer_ns10_zs30A.log
-renamed 'input-dump.yaml' -> 'dumpY_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_frc34x33x33_bilayer_ns10_zs30A.yaml'
+> shape -v -y POPC-CHOL-PSM_singles_POPC-CHL1-PSM_frc34x33x33_bilayer_ns10_zs30A.pdb.inp.yaml # > YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_frc34x33x33_bilayer_ns10_zs30A.pdb.log
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.3 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+Parsing input parameters (from CLI or YAML) ...
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 3 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 3 (number of species read in) - resetting ...
+renamed 'POPC-CHOL-PSM_singles_POPC-CHL1-PSM_frc34x33x33_bilayer_ns10_zs30A.pdb.inp.yaml' -> 'YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_frc34x33x33_bilayer_ns10_zs30A.pdb.inp.yaml'
 
 TEST PASSED
-removed 'CLI_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_frc34x33x33_bilayer_ns10_zs30A.log'
 removed 'CLI_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_frc34x33x33_bilayer_ns10_zs30A.pdb'
-removed 'CLI_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_frc34x33x33_bilayer_ns10_zs30A.yaml'
-removed 'dumpC_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_frc34x33x33_bilayer_ns10_zs30A.yaml'
-removed 'dumpY_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_frc34x33x33_bilayer_ns10_zs30A.yaml'
-removed 'input_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_frc34x33x33_bilayer_ns10_zs30A.yaml'
-removed 'YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_frc34x33x33_bilayer_ns10_zs30A.log'
+removed 'CLI_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_frc34x33x33_bilayer_ns10_zs30A.pdb.inp.yaml'
+removed 'CLI_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_frc34x33x33_bilayer_ns10_zs30A.pdb.log'
+removed 'CLI_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_frc34x33x33_bilayer_ns10_zs30A.pdb.yaml'
 removed 'YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_frc34x33x33_bilayer_ns10_zs30A.pdb'
-removed 'YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_frc34x33x33_bilayer_ns10_zs30A.yaml'
+removed 'YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_frc34x33x33_bilayer_ns10_zs30A.pdb.inp.yaml'
+removed 'YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_frc34x33x33_bilayer_ns10_zs30A.pdb.log'
+removed 'YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_frc34x33x33_bilayer_ns10_zs30A.pdb.yaml'
 removed 'CLI_YAML.diff'
 
-> shape -v --dio=inp,. -i POPC-PSM-CHL1-POPE-POPG_singles.pdb -o CLI_POPC-PSM-CHL1-POPE-POPG_singles -x .pdb -r [POPC,PSM,CHL1,POPE,POPG] -s bilayer --zsep 3 --fracs [[0.34,0.33,0.33,0.0,0.0],[0.0,0.0,0.17,0.66,0.17]] > POPC-PSM-CHL1-POPE-POPG_singles.log
-Looking for pattern: 'CLI_POPC-PSM-CHL1-POPE-POPG_singles_[POPC,PSM,CHL1,POPE,POPG]*.pdb' -> CLI_POPC-PSM-CHL1-POPE-POPG_singles_POPC-PSM-CHL1-POPE-POPG*.pdb ...
-CONFOUT = CLI_POPC-PSM-CHL1-POPE-POPG_singles_POPC-PSM-CHL1-POPE-POPG_frc34x33x33x0x0-0x0x17x66x17_bilayer_ns10_zs30A.pdb
-SUFFIX = POPC-PSM-CHL1-POPE-POPG_frc34x33x33x0x0-0x0x17x66x17_bilayer_ns10_zs30A
-renamed 'POPC-PSM-CHL1-POPE-POPG_singles.log' -> 'CLI_POPC-PSM-CHL1-POPE-POPG_singles_POPC-PSM-CHL1-POPE-POPG_frc34x33x33x0x0-0x0x17x66x17_bilayer_ns10_zs30A.log'
-renamed 'input-dump.yaml' -> 'dumpC_POPC-PSM-CHL1-POPE-POPG_singles_POPC-PSM-CHL1-POPE-POPG_frc34x33x33x0x0-0x0x17x66x17_bilayer_ns10_zs30A.yaml'
-'inp/input_POPC-PSM-CHL1-POPE-POPG_singles_POPC-PSM-CHL1-POPE-POPG_frc34x33x33x0x0-0x0x17x66x17_bilayer_ns10_zs30A.yaml' -> './input_POPC-PSM-CHL1-POPE-POPG_singles_POPC-PSM-CHL1-POPE-POPG_frc34x33x33x0x0-0x0x17x66x17_bilayer_ns10_zs30A.yaml'
+> shape -v --dio=inp,. -i POPC-PSM-CHL1-POPE-POPG_singles.pdb -o CLI_POPC-PSM-CHL1-POPE-POPG_singles -x .pdb -r POPC,PSM,CHL1,POPE,POPG -s bilayer --zsep 3 --fracs [[0.34,0.33,0.33,0.0,0.0],[0.0,0.0,0.17,0.66,0.17]] # > POPC-PSM-CHL1-POPE-POPG_singles.log
 
-> shape -v -y input_POPC-PSM-CHL1-POPE-POPG_singles_POPC-PSM-CHL1-POPE-POPG_frc34x33x33x0x0-0x0x17x66x17_bilayer_ns10_zs30A.yaml > YAML_POPC-PSM-CHL1-POPE-POPG_singles_POPC-PSM-CHL1-POPE-POPG_frc34x33x33x0x0-0x0x17x66x17_bilayer_ns10_zs30A.log
-renamed 'input-dump.yaml' -> 'dumpY_POPC-PSM-CHL1-POPE-POPG_singles_POPC-PSM-CHL1-POPE-POPG_frc34x33x33x0x0-0x0x17x66x17_bilayer_ns10_zs30A.yaml'
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.3 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+Parsing input parameters (from CLI or YAML) ...
+
+WARNING! utils.py.update::
+    Attribute msurf was auto-updated to 2 due to the changes in one of it's prime attributes
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 5 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 5 (number of species read in) - resetting ...
+
+Looking for pattern: 'CLI_POPC-PSM-CHL1-POPE-POPG_singles_POPC,PSM,CHL1,POPE,POPG*.pdb' =?= CLI_POPC-PSM-CHL1-POPE-POPG_singles_POPC-PSM-CHL1-POPE-POPG*.pdb ...
+CONFOUT = CLI_POPC-PSM-CHL1-POPE-POPG_singles_POPC-PSM-CHL1-POPE-POPG_frc34x33x33x0x0-0x0x17x66x17_bilayer_ns10_zs30A.pdb
+SUFFIX = POPC-PSM-CHL1-POPE-POPG_frc34x33x33x0x0-0x0x17x66x17_bilayer_ns10_zs30A.pdb
+'inp/POPC-PSM-CHL1-POPE-POPG_singles_POPC-PSM-CHL1-POPE-POPG_frc34x33x33x0x0-0x0x17x66x17_bilayer_ns10_zs30A.pdb.inp.yaml' -> './POPC-PSM-CHL1-POPE-POPG_singles_POPC-PSM-CHL1-POPE-POPG_frc34x33x33x0x0-0x0x17x66x17_bilayer_ns10_zs30A.pdb.inp.yaml'
+
+> shape -v -y POPC-PSM-CHL1-POPE-POPG_singles_POPC-PSM-CHL1-POPE-POPG_frc34x33x33x0x0-0x0x17x66x17_bilayer_ns10_zs30A.pdb.inp.yaml # > YAML_POPC-PSM-CHL1-POPE-POPG_singles_POPC-PSM-CHL1-POPE-POPG_frc34x33x33x0x0-0x0x17x66x17_bilayer_ns10_zs30A.pdb.log
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.3 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+Parsing input parameters (from CLI or YAML) ...
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 5 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 5 (number of species read in) - resetting ...
+renamed 'POPC-PSM-CHL1-POPE-POPG_singles_POPC-PSM-CHL1-POPE-POPG_frc34x33x33x0x0-0x0x17x66x17_bilayer_ns10_zs30A.pdb.inp.yaml' -> 'YAML_POPC-PSM-CHL1-POPE-POPG_singles_POPC-PSM-CHL1-POPE-POPG_frc34x33x33x0x0-0x0x17x66x17_bilayer_ns10_zs30A.pdb.inp.yaml'
 
 TEST PASSED
-removed 'CLI_POPC-PSM-CHL1-POPE-POPG_singles_POPC-PSM-CHL1-POPE-POPG_frc34x33x33x0x0-0x0x17x66x17_bilayer_ns10_zs30A.log'
 removed 'CLI_POPC-PSM-CHL1-POPE-POPG_singles_POPC-PSM-CHL1-POPE-POPG_frc34x33x33x0x0-0x0x17x66x17_bilayer_ns10_zs30A.pdb'
-removed 'CLI_POPC-PSM-CHL1-POPE-POPG_singles_POPC-PSM-CHL1-POPE-POPG_frc34x33x33x0x0-0x0x17x66x17_bilayer_ns10_zs30A.yaml'
-removed 'dumpC_POPC-PSM-CHL1-POPE-POPG_singles_POPC-PSM-CHL1-POPE-POPG_frc34x33x33x0x0-0x0x17x66x17_bilayer_ns10_zs30A.yaml'
-removed 'dumpY_POPC-PSM-CHL1-POPE-POPG_singles_POPC-PSM-CHL1-POPE-POPG_frc34x33x33x0x0-0x0x17x66x17_bilayer_ns10_zs30A.yaml'
-removed 'input_POPC-PSM-CHL1-POPE-POPG_singles_POPC-PSM-CHL1-POPE-POPG_frc34x33x33x0x0-0x0x17x66x17_bilayer_ns10_zs30A.yaml'
-removed 'YAML_POPC-PSM-CHL1-POPE-POPG_singles_POPC-PSM-CHL1-POPE-POPG_frc34x33x33x0x0-0x0x17x66x17_bilayer_ns10_zs30A.log'
+removed 'CLI_POPC-PSM-CHL1-POPE-POPG_singles_POPC-PSM-CHL1-POPE-POPG_frc34x33x33x0x0-0x0x17x66x17_bilayer_ns10_zs30A.pdb.inp.yaml'
+removed 'CLI_POPC-PSM-CHL1-POPE-POPG_singles_POPC-PSM-CHL1-POPE-POPG_frc34x33x33x0x0-0x0x17x66x17_bilayer_ns10_zs30A.pdb.log'
+removed 'CLI_POPC-PSM-CHL1-POPE-POPG_singles_POPC-PSM-CHL1-POPE-POPG_frc34x33x33x0x0-0x0x17x66x17_bilayer_ns10_zs30A.pdb.yaml'
 removed 'YAML_POPC-PSM-CHL1-POPE-POPG_singles_POPC-PSM-CHL1-POPE-POPG_frc34x33x33x0x0-0x0x17x66x17_bilayer_ns10_zs30A.pdb'
-removed 'YAML_POPC-PSM-CHL1-POPE-POPG_singles_POPC-PSM-CHL1-POPE-POPG_frc34x33x33x0x0-0x0x17x66x17_bilayer_ns10_zs30A.yaml'
+removed 'YAML_POPC-PSM-CHL1-POPE-POPG_singles_POPC-PSM-CHL1-POPE-POPG_frc34x33x33x0x0-0x0x17x66x17_bilayer_ns10_zs30A.pdb.inp.yaml'
+removed 'YAML_POPC-PSM-CHL1-POPE-POPG_singles_POPC-PSM-CHL1-POPE-POPG_frc34x33x33x0x0-0x0x17x66x17_bilayer_ns10_zs30A.pdb.log'
+removed 'YAML_POPC-PSM-CHL1-POPE-POPG_singles_POPC-PSM-CHL1-POPE-POPG_frc34x33x33x0x0-0x0x17x66x17_bilayer_ns10_zs30A.pdb.yaml'
 removed 'CLI_YAML.diff'

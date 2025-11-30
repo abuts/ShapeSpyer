@@ -26,16 +26,34 @@ Options:
 ###################################################
 #                                                 #
 #  Shapespyer - soft matter structure generator   #
+#               ver. 0.2.3 (beta)                 #
 #                                                 #
 #  Author: Dr Andrey Brukhno (c) 2020 - 2025      #
 #          Daresbury Laboratory, SCD, STFC/UKRI   #
+#                                                 #
+#  Contrib: MSc Mariam Demir (c) Sep2023 - Feb24  #
+#          Daresbury Laboratory, SCD, STFC/UKRI   #
+#      (YAML IO, InputParser, topology analyses)  #
+#                                                 #
+#  Contrib: Dr Michael Seaton (c) 2024            #
+#          Daresbury Laboratory, SCD, STFC/UKRI   #
+#          (DL_POLY/DL_MESO DPD w-flows, tests)   #
+#                                                 #
 #  Contrib: Dr Valeria Losasso (c) 2024 - 2025    #
-#          BSc Saul Beck (c) Sep 2024 - Mar 2025  #
+#          Daresbury Laboratory, SCD, STFC/UKRI   #
+#        (PDB IO, Bilayer, NAMD w-flows, tests)   #
+#                                                 #
+#  Contrib: BSc Saul Beck (c) Sep 2024 - Feb 2025 #
+#          Daresbury Laboratory, SCD, STFC/UKRI   #
+#        (DCD/Martini IO, CG w-flows, examples)   #
+#                                                 #
+#  Contrib: Dr Ales Kutsepau (c) 2025             #
+#          DMSC Postdoc, ESS, DTU, Denmark        #
+#         (Options and interfaces, GUI backend)   #
 #                                                 #
 ###################################################
 
 ##from __future__ import absolute_import
-
 __author__ = "Andrey Brukhno"
 __version__ = "0.2.3 (Beta)"
 

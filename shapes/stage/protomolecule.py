@@ -410,14 +410,11 @@ class Molecule(AtomSet):
             )
         return rvec
 
-    def alignBoneToVec(
+    def alignBoneToOX(
         self,
-        avec=(1.0, 0.0, 0.0),
         is_flatxz=False,
-        is_invert=False,
         be_verbose=False,
     ):
-        # avec must be (cosa * cost, sina * cost, sint), i.e. it is supposed to be normalised!
         mint = self.bone_int
         # mext = self.bone_ext
         vorg = self.items[mint].getRvec()
@@ -468,7 +465,21 @@ class Molecule(AtomSet):
                             f"= {diff}"
                         )
                 self.items[i].setRvec(list(vec2))
-        # place the first molecule in correct orientation
+    
+    # end of alignBoneToOX()
+
+    def alignBoneToVec(
+        self,
+        avec=Vec3(1.0, 0.0, 0.0),
+        is_flatxz=False,
+        is_invert=False,
+        be_verbose=False,
+    ):
+        self.alignBoneToOX(is_flatxz=is_flatxz, be_verbose=be_verbose)
+
+        mint  = self.bone_int
+        matms = len(self.items)
+        # place the molecule in correct orientation
         vorg = self.items[mint].getRvec()
         vec0 = self.getBoneRvecIntToExt()
         vec2 = array(avec)  # the alignment vector (director)
@@ -486,6 +497,8 @@ class Molecule(AtomSet):
                         f"Vector diff upon rotation ({i}) = {diff}"
                     )
             self.items[i].setRvec(list(vec2))
+    
+    # end of alignBoneToVec()
 
     def rotateBoneTo(
         self,
@@ -511,6 +524,8 @@ class Molecule(AtomSet):
             sint,
         )  # the alignment vector (director) as tuple
         self.alignBoneToVec(rvec, is_flatxz, is_invert, be_verbose)
+
+    #end of rotateBoneTo()
 
     def __repr__(self):
         return (

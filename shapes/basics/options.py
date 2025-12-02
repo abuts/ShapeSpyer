@@ -458,6 +458,10 @@ class Layers(ValidatedAttrs):
                 and self.cavr_scaling == other.cavr_scaling
             )
 
+    def __repr__(self) -> None:
+        return f"[{self.quantity}, {self.dmin_scaling}, {self.cavr_scaling}]"
+        #return f"Layers(quantity={self.quantity}, dmin_scaling={self.dmin_scaling}, cavr_scaling={self.cavr_scaling})"
+
     @property
     def as_list(self) -> list[float | int]:
         """Provides `Layers` attributes as a list for compatibility.

@@ -3855,6 +3855,7 @@ class Smiles(object):
         putHatoms=False,
         withTopology=False,
         alignZ=False,
+        is_flatxz=False,
         verbose=False,
     ):
         # class_method = f"{self.__class__.__name__}.getMolecule()"
@@ -3945,14 +3946,21 @@ class Smiles(object):
 
         if alignZ:
             # Align molecule to OZ axis
-            ovec = self.molecule[-1].getRvec()
-            bvec = self.molecule[0].getRvec() - ovec
-            rotM = bvec.getMatrixAligningTo(
-                Vec3(0.0, 0.0, 1.0)
-            )  # rotation matrix to align bvec || zvec
-            for ia in range(len(self.molecule.items)):
-                vec2 = rotM.dot((self.molecule[ia].getRvec() - ovec).arr3())
-                self.molecule[ia].setRvec(list(vec2))
+            # ovec = self.molecule[-1].getRvec()
+            # bvec = self.molecule[0].getRvec() - ovec
+            # rotM = bvec.getMatrixAligningTo(
+            #     Vec3(0.0, 0.0, 1.0)
+            # )  # rotation matrix to align bvec || zvec
+            # for ia in range(len(self.molecule.items)):
+            #     vec2 = rotM.dot((self.molecule[ia].getRvec() - ovec).arr3())
+            #     self.molecule[ia].setRvec(list(vec2))
+            #tvec = (0.0, 0.0, 1.0)
+            self.molecule.alignBoneToVec(
+                    avec=Vec3(0.0, 0.0, 1.0),
+                    is_flatxz=is_flatxz,
+                    is_invert=False,
+                    be_verbose=verbose,
+                    )
             self.molecule.refresh()
             # self.molecule.moveBy(Vec3(0.5,0.,0.), True)
             # self.molecule.moveBy(Vec3(-0.5, 0., 0.), True)

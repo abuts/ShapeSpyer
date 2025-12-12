@@ -37,7 +37,6 @@
 
 ##from __future__ import absolute_import
 __author__ = "Andrey Brukhno"
-__version__ = "0.2.3 (Beta)"
 
 import os
 import sys
@@ -47,16 +46,6 @@ from shapes.basics.globals import HUGE, TINY, Pi, TwoPi
 from shapes.basics.input import InputParser
 from shapes.basics.options import Options, OptionsSerDes
 from shapes.basics.utils import Generator, LogListener, LogConfiguration
-
-print("\n##################################################")
-print("#                                                #")
-print("#  Shapespyer - soft matter structure generator  #")
-print("#               ver. 0.2.3 (beta)                #")
-print("#                                                #")
-print("#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #")
-print("#          Daresbury Laboratory, SCD, STFC/UKRI  #")
-print("#                                                #")
-print("##################################################\n")
 
 ### MAIN ###
 def main(argv: list[str] = sys.argv):
@@ -71,7 +60,8 @@ def main(argv: list[str] = sys.argv):
     options.shape.add_listener(listener)
     options.molecule.add_listener(listener)
 
-    logger.info("Parsing input parameters (from CLI or YAML) ...")
+    # AB: does not make sense to output this to terminal every time the script is called
+    # logger.debug("Parsing input parameters (from CLI or YAML) ...")
     try:
         options = inpPars.parseCLI(argv, options)
     except Exception as e:
@@ -79,10 +69,12 @@ def main(argv: list[str] = sys.argv):
         logger.error("FULL STOP!!!")
         logger.error(f"Try '{os.path.basename(argv[0])} --help'")
         sys.exit(1)
-    logger.info("Parsing input parameters - DONE")
+    # logger.debug("Parsing input parameters - DONE")
+    
     ##### - COMMAND-LINE / YAML INPUT / HELP - END
 
     ##### - ARGUMENTS ANALYSIS - START
+    
     # AB: retain the sign only in options.shape.slv_buff
     # options.base.abs_slv_buff = abs(options.shape.slv_buff) 
     # nm - rescale for Angstroems!

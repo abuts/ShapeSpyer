@@ -64,7 +64,7 @@
 </li>
 <li class="toctree-l1"><a class="reference internal" href="example3.html"><strong>Example 3: GROMACS Workflow for SDS-CTAB mix</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="example4-namd.html"><strong>Example 4: NAMD Workflow for POPC bilayer</strong></a></li>
-<li class="toctree-l1"><a class="reference internal" href="example1-dpd.html"><strong>Example 1: DL_MESO DPD Workflow for SDS micelle</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example5-dpd.html"><strong>Example 5: DL_MESO DPD Workflow for SDS micelle</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="modules.html"><strong>Library / API</strong></a></li>
 </ul>
 
@@ -96,9 +96,9 @@
            <div itemprop="articleBody">
              
   <section id="example-2-gromacs-workflow-for-ctab-micelles">
-<span id="gro-ctab-ball"></span><h1><strong>Example 2: GROMACS Workflow for CTAB micelles</strong><a class="headerlink" href="#example-2-gromacs-workflow-for-ctab-micelles" title="Link to this heading"></a></h1>
-<p>First, change to <code class="docutils literal notranslate"><span class="pre">shapespyer/examples/GRO_CTAB_Ball</span></code>. If starting from <code class="docutils literal notranslate"><span class="pre">shapespyer</span></code> directory:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ cd examples/GRO_CTAB_Ball
+<span id="gmx-ctab-ball"></span><h1><strong>Example 2: GROMACS Workflow for CTAB micelles</strong><a class="headerlink" href="#example-2-gromacs-workflow-for-ctab-micelles" title="Link to this heading"></a></h1>
+<p>First, change to <code class="docutils literal notranslate"><span class="pre">shapespyer/examples/GMX_CTAB_Ball</span></code>. If starting from <code class="docutils literal notranslate"><span class="pre">shapespyer</span></code> directory:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ cd examples/GMX_CTAB_Ball
 $ ls inp
 config_smiles_CTA.gro  config_smiles_NC13H30.gro  CTA10-single.gro  smiles_CTA10.sml
 </pre></div>
@@ -232,12 +232,12 @@ MD visualisation software like <strong>VMD</strong>. Below we show its two views
 <ol class="loweralpha simple">
 <li><p>In the XY plane (from above):</p></li>
 </ol>
-<a class="reference internal image-reference" href="_images/CTAB10-ring-N102.png"><img alt="CTAB ring configuration - XY in plane view" src="_images/CTAB10-ring-N102.png" style="width: 300px;" />
+<a class="reference internal image-reference" href="_images/CTAB10-ring-N10.png"><img alt="CTAB ring configuration - XY in plane view" src="_images/CTAB10-ring-N10.png" style="width: 300px;" />
 </a>
 <ol class="loweralpha simple" start="2">
 <li><p>Along the Z axiz:</p></li>
 </ol>
-<a class="reference internal image-reference" href="_images/CTAB10-ring-N10-z2.png"><img alt="CTAB ring configuration viewed along Z axiz" src="_images/CTAB10-ring-N10-z2.png" style="width: 300px;" />
+<a class="reference internal image-reference" href="_images/CTAB10-ring-N10-z.png"><img alt="CTAB ring configuration viewed along Z axiz" src="_images/CTAB10-ring-N10-z.png" style="width: 300px;" />
 </a>
 <p>To reduce the minimum distance between molecules on the inner radius from 0.5 (default) to 0.4 nm:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ shape --dio=inp,out -i CTA10-single.gro -o config_dmin04 -x .gro --shape=&#39;ring&#39; -r &#39;CTA&#39; -l 10 --dmin=0.4  &gt; out/shape_CTA10_ring_n10-dmin04.log
@@ -246,7 +246,7 @@ MD visualisation software like <strong>VMD</strong>. Below we show its two views
 <ol class="loweralpha simple">
 <li><p>In the XY plane (from above):</p></li>
 </ol>
-<a class="reference internal image-reference" href="_images/CTAB10-ring-N10-dmin042.png"><img alt="CTAB ring configuration 2 - XY in plane view" src="_images/CTAB10-ring-N10-dmin042.png" style="width: 300px;" />
+<a class="reference internal image-reference" href="_images/CTAB10-ring-N10-dmin04.png"><img alt="CTAB ring configuration 2 - XY in plane view" src="_images/CTAB10-ring-N10-dmin04.png" style="width: 300px;" />
 </a>
 <p>Generate a 15-membered ring of C(10)TAB:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ shape --dio=inp,out -i CTA10-single.gro -o config -x .gro --shape=&#39;ring&#39; -r &#39;CTA&#39; -l 15  &gt; out/shape_CTA10_ring_n15.log
@@ -255,12 +255,12 @@ MD visualisation software like <strong>VMD</strong>. Below we show its two views
 <ol class="loweralpha simple">
 <li><p>In the XY plane (from above):</p></li>
 </ol>
-<a class="reference internal image-reference" href="_images/CTAB10-ring-N152.png"><img alt="CTAB ring configuration - XY in plane view" src="_images/CTAB10-ring-N152.png" style="width: 300px;" />
+<a class="reference internal image-reference" href="_images/CTAB10-ring-N15.png"><img alt="CTAB ring configuration - XY in plane view" src="_images/CTAB10-ring-N15.png" style="width: 300px;" />
 </a>
 <ol class="loweralpha simple" start="2">
 <li><p>Along the Z axiz:</p></li>
 </ol>
-<a class="reference internal image-reference" href="_images/CTAB10-ring-N15-z2.png"><img alt="CTAB ring configuration viewed along Z axiz" src="_images/CTAB10-ring-N15-z2.png" style="width: 300px;" />
+<a class="reference internal image-reference" href="_images/CTAB10-ring-N15-z.png"><img alt="CTAB ring configuration viewed along Z axiz" src="_images/CTAB10-ring-N15-z.png" style="width: 300px;" />
 </a>
 <p>To flatten the ring and reduce the minimum distance between molecules on the inner radius from 0.5 (default) to 0.4 nm:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ shape --dio=inp,out -i CTA10-single.gro -o config_dmin04 -x .gro --shape=&#39;ring&#39; -r &#39;CTA&#39; -l 15 --dmin=0.4 --fxz  &gt; out/shape_CTA10_ring_n15-fxz-dmin=04.log
@@ -269,12 +269,12 @@ MD visualisation software like <strong>VMD</strong>. Below we show its two views
 <ol class="loweralpha simple">
 <li><p>In the XY plane (from above):</p></li>
 </ol>
-<a class="reference internal image-reference" href="_images/CTAB10-ring-N15-fxz2.png"><img alt="CTAB ring configuration 2 - XY in plane view" src="_images/CTAB10-ring-N15-fxz2.png" style="width: 300px;" />
+<a class="reference internal image-reference" href="_images/CTAB10-ring-N15-fxz.png"><img alt="CTAB ring configuration 2 - XY in plane view" src="_images/CTAB10-ring-N15-fxz.png" style="width: 300px;" />
 </a>
 <ol class="loweralpha simple" start="2">
 <li><p>Along the Z axiz:</p></li>
 </ol>
-<a class="reference internal image-reference" href="_images/CTAB10-ring-N15-fxz-z02.png"><img alt="CTAB ring configuration 2 viewed along Z axiz" src="_images/CTAB10-ring-N15-fxz-z02.png" style="width: 300px;" />
+<a class="reference internal image-reference" href="_images/CTAB10-ring-N15-fxz-z0.png"><img alt="CTAB ring configuration 2 viewed along Z axiz" src="_images/CTAB10-ring-N15-fxz-z0.png" style="width: 300px;" />
 </a>
 <p>Generate a 15-membered ring with ‘idealised’ (stretched out) CTAB molecules:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ shape --dio=inp,out -i config_smiles_NC13H30.gro -o configS -x .gro --shape=&#39;ring&#39; -r &#39;CTA&#39; -l 15 --dmin=0.4  &gt; out/shape_CTA10_ringS_n15-dmin04.log
@@ -283,12 +283,12 @@ MD visualisation software like <strong>VMD</strong>. Below we show its two views
 <ol class="loweralpha simple">
 <li><p>In the XY plane (from above):</p></li>
 </ol>
-<a class="reference internal image-reference" href="_images/CTAB10-ringS-N15-dmin042.png"><img alt="CTAB ring configuration 3 - XY in plane view" src="_images/CTAB10-ringS-N15-dmin042.png" style="width: 300px;" />
+<a class="reference internal image-reference" href="_images/CTAB10-ringS-N15-dmin04.png"><img alt="CTAB ring configuration 3 - XY in plane view" src="_images/CTAB10-ringS-N15-dmin04.png" style="width: 300px;" />
 </a>
 <ol class="loweralpha simple" start="2">
 <li><p>Along the Z axiz:</p></li>
 </ol>
-<a class="reference internal image-reference" href="_images/CTAB10-ringS-N15-dmin04-z2.png"><img alt="CTAB ring configuration 3 viewed along Z axiz" src="_images/CTAB10-ringS-N15-dmin04-z2.png" style="width: 300px;" />
+<a class="reference internal image-reference" href="_images/CTAB10-ringS-N15-dmin04-z.png"><img alt="CTAB ring configuration 3 viewed along Z axiz" src="_images/CTAB10-ringS-N15-dmin04-z.png" style="width: 300px;" />
 </a>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
@@ -314,7 +314,7 @@ so some trial and error might be necessary to obtain the micelle size close to t
 </pre></div>
 </div>
 <p>Upon checking the output file ‘out/configS_rod_CTA-15_ndte-8.gro’ (look for the index of the last molecule), the resulting structure contains 62 molecules.</p>
-<a class="reference internal image-reference" href="_images/CTAB10-ballS-N16-T62-z02.png"><img alt="CTAB ball configuration" src="_images/CTAB10-ballS-N16-T62-z02.png" style="width: 300px;" />
+<a class="reference internal image-reference" href="_images/CTAB10-ballS-N16-T62-z0.png"><img alt="CTAB ball configuration" src="_images/CTAB10-ballS-N16-T62-z0.png" style="width: 300px;" />
 </a>
 <p>…</p>
 </section>
@@ -328,7 +328,7 @@ to form the caps is automatically adjusted to fit the arrangement.</p>
 </div>
 <p>Upon checking the output file <code class="docutils literal notranslate"><span class="pre">out/configS_rod_CTA-15_ndte-8.gro</span></code> (look for the index of the last molecule), the resulting structure contains 168 molecules.</p>
 <p>The resulting molecular structure is illustrated below.</p>
-<a class="reference internal image-reference" href="_images/CTAB10-rodS-N15-T168-z02.png"><img alt="CTAB rod configuration" src="_images/CTAB10-rodS-N15-T168-z02.png" style="width: 300px;" />
+<a class="reference internal image-reference" href="_images/CTAB10-rodS-N15-T168-z0.png"><img alt="CTAB rod configuration" src="_images/CTAB10-rodS-N15-T168-z0.png" style="width: 300px;" />
 </a>
 <p>…</p>
 </section>
@@ -576,7 +576,7 @@ find the following two files generated in each of the subdirectories:</p>
 </div></blockquote>
 <p>Both files can be directly opened and processed in Grace (xmgrace) plotting software.</p>
 <p>The radius of gyration evolution through the final configurations from each of the equilibration stages is illustrated below.</p>
-<a class="reference internal image-reference" href="_images/CTA178-BRA178-wTIP3-eq05-GyrRXYZ2.png"><img alt="Rg equilibration for SDS micelle" src="_images/CTA178-BRA178-wTIP3-eq05-GyrRXYZ2.png" style="width: 600px;" />
+<a class="reference internal image-reference" href="_images/CTA178-BRA178-wTIP3-eq05-GyrRXYZ.png"><img alt="Rg equilibration for SDS micelle" src="_images/CTA178-BRA178-wTIP3-eq05-GyrRXYZ.png" style="width: 600px;" />
 </a>
 <p>We see that the size of the micelle appears to converge rather quickly within just under one nanosecond of equilibration.
 We also notice how the radius of gyration around the OX axis drops revealing the assymetry of the rod.</p>

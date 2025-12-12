@@ -7312,6 +7312,7 @@ a.anchor-link {
                     processEnvironments: true
                 },
                 displayAlign: 'center',
+                messageStyle: 'none',
                 CommonHTML: {
                     linebreaks: {
                     automatic: true
@@ -7516,7 +7517,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>In this tutorial, we will expand on the previous POPC bilayer tutorial, to show how with Shapespyer it is possible to create biologically relevant mixture of different lipids in various fractions, in a bilayer and also a monolayer shape. Lipid monolayers serve as simplified models of biological membranes, providing a controlled environment to study lipid packing, molecular interactions, and interfacial behavior relevant to cell membranes and pulmonary surfactants. Simulating such monolayers allows us to link molecular-level structure and dynamics with experimentally measurable surface properties.</p>
+<h1 id="NAMD-tutorial-for-mixed-bi--and-mono-layers">NAMD tutorial for mixed bi- and mono-layers<a class="anchor-link" href="#NAMD-tutorial-for-mixed-bi--and-mono-layers">¶</a></h1><p>In this tutorial, we will expand on the previous POPC bilayer tutorial, to show how with Shapespyer it is possible to create biologically relevant mixture of different lipids in various fractions, in a bilayer and also a monolayer shape. Lipid monolayers serve as simplified models of biological membranes, providing a controlled environment to study lipid packing, molecular interactions, and interfacial behavior relevant to cell membranes and pulmonary surfactants. Simulating such monolayers allows us to link molecular-level structure and dynamics with experimentally measurable surface properties.</p>
 <p>We will provide a few examples. We assume that you have already completed the Prerequisites section from the POPC bilayer tutorial. We will import the necessary modules again.</p>
 </div>
 </div>
@@ -7529,16 +7530,16 @@ a.anchor-link {
 <div class="jp-InputPrompt jp-InputArea-prompt">In [1]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="kn">import</span> <span class="nn">os</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 <span class="c1"># visualisation</span>
-<span class="kn">import</span> <span class="nn">nglview</span> <span class="k">as</span> <span class="nn">nv</span>
-<span class="kn">from</span> <span class="nn">nglview</span> <span class="kn">import</span> <span class="n">NGLWidget</span>
-<span class="kn">from</span> <span class="nn">nglview.datafiles</span> <span class="kn">import</span> <span class="n">PDB</span><span class="p">,</span> <span class="n">XTC</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">nglview</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nv</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">nglview</span><span class="w"> </span><span class="kn">import</span> <span class="n">NGLWidget</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">nglview.datafiles</span><span class="w"> </span><span class="kn">import</span> <span class="n">PDB</span><span class="p">,</span> <span class="n">XTC</span>
 <span class="c1"># math and plotting tools</span>
-<span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
-<span class="kn">import</span> <span class="nn">matplotlib.pyplot</span> <span class="k">as</span> <span class="nn">plt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
 <span class="c1"># layout control</span>
-<span class="kn">from</span> <span class="nn">ipywidgets</span> <span class="kn">import</span> <span class="n">Layout</span><span class="p">,</span> <span class="n">Box</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ipywidgets</span><span class="w"> </span><span class="kn">import</span> <span class="n">Layout</span><span class="p">,</span> <span class="n">Box</span>
 
 <span class="n">box_layout</span> <span class="o">=</span> <span class="n">Layout</span><span class="p">(</span><span class="n">display</span><span class="o">=</span><span class="s1">'flex'</span><span class="p">,</span>
                     <span class="n">flex_flow</span><span class="o">=</span><span class="s1">'column'</span><span class="p">,</span>
@@ -7942,7 +7943,7 @@ ATOM    127 H16Z POPGX   2     -55.556 -55.219   3.075  1.00  0.00      MEMB
 <div class="jp-InputPrompt jp-InputArea-prompt">In [4]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>shape<span class="w"> </span>--help
+<div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>shape<span class="w"> </span>-h
 </pre></div>
 </div>
 </div>
@@ -7955,50 +7956,7 @@ ATOM    127 H16Z POPGX   2     -55.556 -55.219   3.075  1.00  0.00      MEMB
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>
-##################################################
-#                                                #
-#  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.2 (beta)                #
-#                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
-#          Daresbury Laboratory, SCD, STFC/UKRI  #
-#                                                #
-##################################################
-
-&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;
-&gt;                                                               &lt;
-&gt;  This software is provided under the BSD-3-Clause License     &lt;
-&gt;  consistent with Python 3 licensing conventions, please see:  &lt;
-&gt;  https://docs.python.org/3/license.html#bsd0.                 &lt;
-&gt;                                                               &lt;
-&gt;  For details, refer to the licensing terms set out in         &lt;
-&gt;  file LICENSE found in the root directory of the package.     &lt;
-&gt;                                                               &lt;
-&gt;    Thank you for your interest!                               &lt;
-&gt;    Hope you find the Shapespyer package useful.               &lt;
-&gt;                                                               &lt;
-&gt;    Author: Dr Andrey Brukhno (c) 2020 - 2025                  &lt;
-&gt;            Daresbury Laboratory, SCD, STFC/UKRI               &lt;
-&gt;                                                               &lt;
-&gt;    Contrib: Dr Michael Seaton (c) 2024 - 2025                 &lt;
-&gt;            Daresbury Laboratory, SCD, STFC/UKRI               &lt;
-&gt;                                                               &lt;
-&gt;    Contrib: Dr Valeria Losasso (c) 2024 - 2025                &lt;
-&gt;            Daresbury Laboratory, SCD, STFC/UKRI               &lt;
-&gt;                                                               &lt;
-&gt;    Contrib: MSci Mariam Demir (c) 2023 - 2024                 &lt;
-&gt;            Daresbury Laboratory, SCD, STFC/UKRI               &lt;
-&gt;                                                               &lt;
-&gt;    Contrib: MSci Saul Beck (c) 2024 - 2025                    &lt;
-&gt;            Daresbury Laboratory, SCD, STFC/UKRI               &lt;
-&gt;                                                               &lt;
-&gt;    Contrib: Dr Ales Kutsepau (c) 2025                         &lt;
-&gt;            Technical Univeristy of Denmark, ESS               &lt;
-&gt;                                                               &lt;
-&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;
-
-============
+<pre>============
  Notation :
 ------------
 [option]    - an optional command-line parameter (excluding [] brackets if any)
@@ -8011,9 +7969,6 @@ VAL1?/VAL2? - values that are planned to be added (i.e. not supported yet)
 ============
 
 usage: <span class="ansi-bold">shape -i &lt;INP&gt; -o &lt;OUT&gt; -s &lt;SHAPE&gt; [options]</span>
-
-positional arguments:
-  sname
 
 options:
   -h, --help            show this help message and exit
@@ -8122,9 +8077,9 @@ End of help (nothing done)
 <ul>
 <li><strong>dio</strong>  :  The option specifies two directories (folders) where to (i) find input configuration files and (o) store output configuration files; in this case, it will look for input and output in the same directory</li>
 <li><strong>-i</strong> : provides the name of the input file with the template coordinates of POPE and POPG molecules;</li>
-<li>**-o ** : base-name of the output file that will contain the coordinates of all the generated molecules placed in the requested (bilayer) configuration;</li>
-<li><strong>--shape</strong> stands for the shape specification, which takes bilayer as an argument in this case;</li>
+<li><strong>-o</strong> : base-name of the output file that will contain the coordinates of all the generated molecules placed in the requested (bilayer) configuration;</li>
 <li><strong>-x</strong> : extension (format) of the output file</li>
+<li><strong>-s</strong> stands for the shape specification, which takes bilayer as an argument in this case;</li>
 <li><strong>-r</strong> stands for the residue name(s) to be found and matched in the input configuration file (POPE and POPG in this case);</li>
 <li><strong>--nside</strong> : number of POPC molecules to be repeated on each side of the membrane</li>
 <li><strong>--origin cog</strong> : the center of geometry of the bilayer will be placed at the origin (0, 0, 0)</li>
@@ -8142,7 +8097,8 @@ End of help (nothing done)
 <div class="jp-InputPrompt jp-InputArea-prompt">In [5]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>shape<span class="w"> </span>--dio<span class="o">=</span>.,.<span class="w"> </span>-i<span class="w"> </span>POPE1-POPG1.pdb<span class="w"> </span>-o<span class="w"> </span>config<span class="w"> </span>-x<span class="w"> </span>.pdb<span class="w"> </span>--shape<span class="o">=</span><span class="s2">"bilayer"</span><span class="w"> </span>-r<span class="w"> </span><span class="s1">'POPE,POPG'</span><span class="w"> </span>--nside<span class="w"> </span><span class="m">10</span><span class="w"> </span>--origin<span class="w"> </span>cog<span class="w">  </span>--frc<span class="w"> </span><span class="o">[</span><span class="m">0</span>.75,0.25<span class="o">]</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>shape<span class="w"> </span>--dio<span class="o">=</span>.,.<span class="w"> </span>-i<span class="w"> </span>POPE1-POPG1.pdb<span class="w"> </span>-o<span class="w"> </span>config<span class="w"> </span>-x<span class="w"> </span>.pdb<span class="w"> </span>--shape<span class="o">=</span><span class="s2">"bilayer"</span><span class="w"> </span>-r<span class="w"> </span><span class="s1">'POPE,POPG'</span><span class="w"> </span>--nside<span class="w"> </span><span class="m">10</span><span class="w"> </span>--origin<span class="w"> </span>cog<span class="w">  </span>--frc<span class="w"> </span><span class="o">[</span><span class="m">0</span>.75,0.25
+<span class="o">!</span>ls<span class="w"> </span>-rt<span class="w"> </span>*log
 </pre></div>
 </div>
 </div>
@@ -8155,25 +8111,7 @@ End of help (nothing done)
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>
-##################################################
-#                                                #
-#  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.2 (beta)                #
-#                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
-#          Daresbury Laboratory, SCD, STFC/UKRI  #
-#                                                #
-##################################################
-
-WARNING! utils.py.update:44::
-    Attribute msurf was auto-updated to 1 due to the changes in one of it's prime attributes
-WARNING! input.py.parseCLI:391::
-    DEPRECATED flag '--frc' used. Next time use '--fracs' instead.
-WARNING! utils.py._backbone_director:1161::
-    The number of mint indices 0 &lt; 2 (number of species read in) - resetting ...
-WARNING! utils.py._backbone_director:1169::
-    The number of mext indices 0 &lt; 2 (number of species read in) - resetting ...
+<pre>config_POPE-POPG_frc75x25_bilayer_ns10_zs0A.pdb.log
 </pre>
 </div>
 </div>
@@ -8186,7 +8124,7 @@ WARNING! utils.py._backbone_director:1169::
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>NOTE:</strong> By default, the command given above will throw some information on the screen (as above) -- the output is related to the progress made by the script (plus error messages if any), which might clutter the terminal view. However, it is easy to redirect all the output into a log file by appending the command with &amp;&gt; shape.log instruction, in which case both stdout and stderr outputs will be flushed into shape.log file.</p>
+<p><strong>NOTE:</strong> The command given above will output information about the progress made by the script into a log file with the same base name as the main output (i.e. <strong>.pdb</strong> configuration file) appended by extension <strong>.log</strong>.</p>
 </div>
 </div>
 </div>
@@ -8209,7 +8147,8 @@ WARNING! utils.py._backbone_director:1169::
 <div class="jp-InputPrompt jp-InputArea-prompt">In [6]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">view</span> <span class="o">=</span> <span class="n">nv</span><span class="o">.</span><span class="n">show_structure_file</span><span class="p">(</span><span class="s1">'config_POPE-POPG_frc75x25_bilayer_ns10_zsep0A.pdb'</span><span class="p">,</span> <span class="n">gui</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">view</span> <span class="o">=</span> <span class="n">nv</span><span class="o">.</span><span class="n">show_structure_file</span><span class="p">(</span><span class="s1">'config_POPE-POPG_frc75x25_bilayer_ns10_zs0A.pdb'</span><span class="p">,</span> <span class="n">gui</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="c1"># view.gui_style = "NGL"</span>
 <span class="n">view</span>
 </pre></div>
 </div>
@@ -8226,12 +8165,6 @@ WARNING! utils.py._backbone_director:1169::
 <pre>NGLWidget()</pre>
 </div>
 </div>
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>Tab(children=(Box(children=(Box(children=(Box(children=(Label(value='step'), IntSlider(value=1, min=-100)), la…</pre>
-</div>
-</div>
 </div>
 </div>
 </div>
@@ -8241,10 +8174,7 @@ WARNING! utils.py._backbone_director:1169::
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>NOTE:</strong> With the parameter <code>gui=True</code> in the <code>view</code> API
-(add it as the second argument in <code>nv.show_structure_file()</code> call),
-the <strong>NGL Viewer GUI</strong> pops up, providing the user with handy controls
-to manipulate the visualisation properties!</p>
+<p><strong>NOTE:</strong> With the parameter <code>gui=True</code> in the <code>view</code> API as the second argument for <code>nv.show_structure_file()</code> call, the default (demo) <strong>IPyWidgets GUI</strong> should pop up, providing the user with handy controls to manipulate the visualisation properties. If this does not work on your system, uncomment the next line by removing the hash symbol <code>#</code>, in which case the native <strong>NGL GUI</strong> will be loaded.</p>
 <p>For the generation of the bilayer topology, solvation, ionization and simulation steps please refer to the POPC bilayer tutorial.</p>
 </div>
 </div>
@@ -8269,6 +8199,7 @@ to manipulate the visualisation properties!</p>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>shape<span class="w"> </span>--dio<span class="o">=</span>.,.<span class="w"> </span>-i<span class="w"> </span>POPC1-CHOL1-PSM1.pdb<span class="w"> </span>-o<span class="w"> </span>config<span class="w"> </span>-x<span class="w"> </span>.pdb<span class="w"> </span>--shape<span class="o">=</span><span class="s2">"bilayer"</span><span class="w"> </span>-r<span class="w"> </span><span class="s1">'POPC,CHL1,PSM'</span><span class="w"> </span>--nside<span class="w"> </span><span class="m">10</span><span class="w"> </span>--origin<span class="w"> </span>cog<span class="w">  </span>--frc<span class="w"> </span><span class="o">[</span><span class="m">0</span>.33,0.33,0.33<span class="o">]</span>
+<span class="o">!</span>ls<span class="w"> </span>-rt<span class="w"> </span>*log
 </pre></div>
 </div>
 </div>
@@ -8281,27 +8212,8 @@ to manipulate the visualisation properties!</p>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>
-##################################################
-#                                                #
-#  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.2 (beta)                #
-#                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
-#          Daresbury Laboratory, SCD, STFC/UKRI  #
-#                                                #
-##################################################
-
-WARNING! utils.py.update:44::
-    Attribute msurf was auto-updated to 1 due to the changes in one of it's prime attributes
-WARNING! input.py.parseCLI:391::
-    DEPRECATED flag '--frc' used. Next time use '--fracs' instead.
-WARNING! options.py.dump_validated_yaml:1975::
-    dump Yaml file input-dump.yaml exists, overwriting!
-WARNING! utils.py._backbone_director:1161::
-    The number of mint indices 0 &lt; 3 (number of species read in) - resetting ...
-WARNING! utils.py._backbone_director:1169::
-    The number of mext indices 0 &lt; 3 (number of species read in) - resetting ...
+<pre>config_POPE-POPG_frc75x25_bilayer_ns10_zs0A.pdb.log
+config_POPC-CHL1-PSM_frc33x33x33_bilayer_ns10_zs0A.pdb.log
 </pre>
 </div>
 </div>
@@ -8339,7 +8251,7 @@ WARNING! utils.py._backbone_director:1169::
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [9]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [8]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>cat<span class="w"> </span>POPC1-PSM1-CHOL1-POPE1-POPG1.pdb
@@ -8975,10 +8887,11 @@ The command will therefore be</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [10]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [9]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>shape<span class="w"> </span>--dio<span class="o">=</span>.,.<span class="w"> </span>-i<span class="w"> </span>POPC1-PSM1-CHOL1-POPE1-POPG1.pdb<span class="w"> </span>-o<span class="w"> </span>config<span class="w"> </span>-x<span class="w"> </span>.pdb<span class="w"> </span>--shape<span class="o">=</span><span class="s2">"bilayer"</span><span class="w"> </span>-r<span class="w"> </span>POPC,PSM,CHL1,POPE,POPG<span class="w">  </span>--frc<span class="w"> </span><span class="o">[[</span><span class="m">0</span>.33,0.33,0.33,0.0,0.0<span class="o">][</span><span class="m">0</span>.0,0.0,0.17,0.66,0.17<span class="o">]]</span>
+<span class="o">!</span>ls<span class="w"> </span>-rt<span class="w"> </span>*log
 </pre></div>
 </div>
 </div>
@@ -8991,27 +8904,9 @@ The command will therefore be</p>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>
-##################################################
-#                                                #
-#  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.2 (beta)                #
-#                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
-#          Daresbury Laboratory, SCD, STFC/UKRI  #
-#                                                #
-##################################################
-
-WARNING! utils.py.update:44::
-    Attribute msurf was auto-updated to 2 due to the changes in one of it's prime attributes
-WARNING! input.py.parseCLI:391::
-    DEPRECATED flag '--frc' used. Next time use '--fracs' instead.
-WARNING! options.py.dump_validated_yaml:1975::
-    dump Yaml file input-dump.yaml exists, overwriting!
-WARNING! utils.py._backbone_director:1161::
-    The number of mint indices 0 &lt; 5 (number of species read in) - resetting ...
-WARNING! utils.py._backbone_director:1169::
-    The number of mext indices 0 &lt; 5 (number of species read in) - resetting ...
+<pre>config_POPE-POPG_frc75x25_bilayer_ns10_zs0A.pdb.log
+config_POPC-CHL1-PSM_frc33x33x33_bilayer_ns10_zs0A.pdb.log
+config_POPC-PSM-CHL1-POPE-POPG_frc33x33x33x0x0-0x0x17x66x17_bilayer_ns10_zs0A.pdb.log
 </pre>
 </div>
 </div>
@@ -9048,10 +8943,11 @@ From a bacterial membrane perspective, the POPC:POPG mixture captures the charge
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [11]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [10]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>shape<span class="w"> </span>--dio<span class="o">=</span>.,.<span class="w"> </span>-i<span class="w"> </span>POPC1-POPG1.pdb<span class="w"> </span>-o<span class="w"> </span>config<span class="w"> </span>-x<span class="w"> </span>.pdb<span class="w"> </span>--shape<span class="o">=</span><span class="s2">"monolayer"</span><span class="w"> </span>-r<span class="w"> </span><span class="s1">'POPC,POPG'</span><span class="w"> </span>--nside<span class="w"> </span><span class="m">10</span><span class="w"> </span>--origin<span class="w"> </span>cog<span class="w">  </span>--frc<span class="w"> </span><span class="o">[</span><span class="m">0</span>.75,0.25<span class="o">]</span><span class="w"> </span>--zsep<span class="w"> </span><span class="m">2</span>
+<span class="o">!</span>ls<span class="w"> </span>-rt<span class="w"> </span>*log
 </pre></div>
 </div>
 </div>
@@ -9064,25 +8960,10 @@ From a bacterial membrane perspective, the POPC:POPG mixture captures the charge
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>
-##################################################
-#                                                #
-#  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.2 (beta)                #
-#                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
-#          Daresbury Laboratory, SCD, STFC/UKRI  #
-#                                                #
-##################################################
-
-WARNING! utils.py.update:44::
-    Attribute msurf was auto-updated to 1 due to the changes in one of it's prime attributes
-WARNING! input.py.parseCLI:391::
-    DEPRECATED flag '--frc' used. Next time use '--fracs' instead.
-WARNING! utils.py._backbone_director:1161::
-    The number of mint indices 0 &lt; 2 (number of species read in) - resetting ...
-WARNING! utils.py._backbone_director:1169::
-    The number of mext indices 0 &lt; 2 (number of species read in) - resetting ...
+<pre>config_POPE-POPG_frc75x25_bilayer_ns10_zs0A.pdb.log
+config_POPC-CHL1-PSM_frc33x33x33_bilayer_ns10_zs0A.pdb.log
+config_POPC-PSM-CHL1-POPE-POPG_frc33x33x33x0x0-0x0x17x66x17_bilayer_ns10_zs0A.pdb.log
+config_POPC-POPG_frc75x25_monolayer_ns10_zs20A.pdb.log
 </pre>
 </div>
 </div>
@@ -9104,10 +8985,11 @@ WARNING! utils.py._backbone_director:1169::
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [12]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [11]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">view</span> <span class="o">=</span> <span class="n">nv</span><span class="o">.</span><span class="n">show_structure_file</span><span class="p">(</span><span class="s1">'config_POPC-POPG_frc75x25_monolayer_ns10_zsep20A.pdb'</span><span class="p">,</span> <span class="n">gui</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">view</span> <span class="o">=</span> <span class="n">nv</span><span class="o">.</span><span class="n">show_structure_file</span><span class="p">(</span><span class="s1">'config_POPC-POPG_frc75x25_monolayer_ns10_zs20A.pdb'</span><span class="p">,</span> <span class="n">gui</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="c1"># view.gui_style = "NGL"</span>
 <span class="n">view</span>
 </pre></div>
 </div>
@@ -9122,12 +9004,6 @@ WARNING! utils.py._backbone_director:1169::
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>NGLWidget()</pre>
-</div>
-</div>
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>Tab(children=(Box(children=(Box(children=(Box(children=(Label(value='step'), IntSlider(value=1, min=-100)), la…</pre>
 </div>
 </div>
 </div>

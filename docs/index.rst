@@ -22,7 +22,7 @@
    example2
    example3
    example4-namd
-   example1-dpd
+   example5-dpd
    modules
 
 ..

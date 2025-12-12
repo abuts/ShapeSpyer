@@ -1,6 +1,6 @@
 .. _DPD_SDS_Ball:
 
-**Example 1: DL_MESO DPD Workflow for SDS micelle**
+**Example 5: DL_MESO DPD Workflow for SDS micelle**
 ===================================================
 
 .. note::

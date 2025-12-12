@@ -1,10 +1,11 @@
 """
 .. module:: input
    :platform: Linux - tested, Windows (WSL Ubuntu) - tested
-   :synopsis: abstraction class for reading in input options and arguments in YAML
-   format (for shape)
+   :synopsis: abstraction class for reading input arguments in YAML format
 
-.. moduleauthor:: MSc Mariam Demir <mariam.demir[@]stfc.ac.uk>
+.. moduleauthor:: Dr Andrey Brukhno <andrey.brukhno[@]stfc.ac.uk>,
+                  MSc Mariam Demir <mariam.demir[@]stfc.ac.uk>,
+                  Dr Ales Kutsepau <ales.kutsepau[@]dtu.dk>
 
 The module contains class InputParser(object)
 """
@@ -12,7 +13,7 @@ The module contains class InputParser(object)
 # This software is provided under The Modified BSD-3-Clause License
 # (Consistent with Python 3 licenses).
 # Refer to and abide by the Copyright detailed in LICENSE file found in the root
-# directory of the library!
+# directory of the library.
 
 ##################################################
 #                                                #
@@ -24,24 +25,15 @@ The module contains class InputParser(object)
 #  Contrib: MSc Mariam Demir (c) Oct - Dec 2023  #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
 #                                                #
+#  Refactor: Dr Ales Kutsepau (c) 2025           #
+#            DMSC Postdoc, ESS, DTU, Denmark     #
+#         (Options and interfaces, GUI backend)  #
+#                                                #
 ##################################################
 
+##from __future__ import absolute_import
 __author__ = "Andrey Brukhno"
 
-# TODO: unify the coding style:
-# TODO: CamelNames for Classes, camelNames for functions/methods & variables
-# (where meaningful)
-# TODO: hint on method/function return data type(s), same for the interface arguments
-# TODO: one empty line between functions/methods & groups of interrelated imports
-# TODO: two empty lines between Classes & after all the imports done
-# TODO: classes and (lengthy) methods/functions must finish with a closing comment:
-# '# end of <its name>'
-# TODO: meaningful DocStrings right after the definition (def) of
-# Class/method/function/module
-# TODO: comments must be meaningful and start with '# ' (hash symbol followed by a space)
-# TODO: insightful, especially lengthy, comments must be prefixed by developer's
-# initials as follows:
-# AB: TODO - reading the box/cell specs from a separate file?
 
 import argparse
 import logging
@@ -57,6 +49,7 @@ from shapes.basics.defaults import (
     Fill,
     Origin,
 )
+
 from shapes.basics.help import beauty, help
 from shapes.basics.options import Options, OptionsSerDes, ShapeType
 from shapes.basics.utils import LogConfiguration
@@ -133,6 +126,12 @@ class InputParser(object):
 
     @staticmethod
     def list_of_strings(arg: str) -> list[str]:
+        """
+        Converts a string representation of a list of strings into an actual list of strings.
+
+        :param arg: A string representing a list of strings, e.g. "[a,b,c]"
+        :return: A list of strings
+        """
         split = re.sub(r"[\[\]\(\)]", "", arg.strip()).split(",")
         value = None
         if len(split) > 0:
@@ -155,6 +154,14 @@ class InputParser(object):
 
     @classmethod
     def list_of_list_of_floats(cls, arg: str) -> list[list[float]]:
+        """
+        Converts a string representation of a list of lists of floats into 
+        an actual list of lists of floats.
+
+        :param arg: A string representing a list of lists of floats, 
+                    e.g. "[[1.0,2.0],[3.0,4.0]]"
+        :return: A list of lists of floats
+        """
         arg = arg.strip()
         if ":" in arg:
             flist = arg.split(":")
@@ -170,9 +177,16 @@ class InputParser(object):
         return top_list
 
     def _make_parser(self, argv: list[str]) -> argparse.ArgumentParser:
+        """
+        Creates the argument parser object, with arguments relevant to the
+        script being run (shape_structure.py, smiles.py, densities.py).
+        
+        :param argv: a list of user-specified CLI arguments (ref ``shape --help``)
+        :return: argparse.ArgumentParser object
+        """
         sname = os.path.basename(argv[0])
 
-        if len(argv) - 1 < 1:
+        if len(argv) == 1:
             # AB: print help page if no arguments are given
             argv.append("-h")
         #     raise ValueError("At least one option is expected!\n")
@@ -180,8 +194,10 @@ class InputParser(object):
         hlp = help()
         tb = beauty()
 
-        if argv[1] in ("-h", "--help"):
+        if argv[1] == "-h":
             hlp.header()
+        elif argv[1] == "--help":
+            hlp.header_long()
 
         parser = argparse.ArgumentParser(
             prog=sname,
@@ -190,7 +206,8 @@ class InputParser(object):
             epilog="End of help (nothing done)",
         )
 
-        parser.add_argument("sname")
+        # AB: this is not necessary and can be avoided - see parseCLI()
+        #parser.add_argument("sname")
 
         selected_args = {}
         if sname == "shape_structure.py" or sname == "shape":
@@ -213,12 +230,13 @@ class InputParser(object):
         Takes a set of command-line arguments, and updates the options dictionary
         with parameters accordingly (see ``self._options``).
 
-        :param argv: a list of user-specified command-line arguments
-        (ref ``shape --help``)
+        :param argv: a list of user-specified CLI arguments (ref ``<script> --help``)
         :return: None
         """
+
         parser = self._make_parser(argv)
-        args = parser.parse_args(argv)
+        args = parser.parse_args(argv[1:])
+        
         # AK: args may contain different sets of attributes depending on the script that
         # was called, so we have to check args via getattr(obj, attr_name, default)
         # instead of the usual obj.attr_name to ensure parseCLI working if the attribute
@@ -228,7 +246,8 @@ class InputParser(object):
         if args.verbose:
             log_config.set_console_level(logging.WARNING)
             log_config.set_file_level(logging.DEBUG)
-            # log_config.set_debug_formatting_for_files() # AB: uncomment to convert INFO into DEBUG
+            # AB: uncomment to convert INFO into DEBUG:
+            # log_config.set_debug_formatting_for_files() 
             logger.info("Verbose mode is ON")
         else:
             log_config.set_console_level(logging.ERROR)
@@ -365,7 +384,7 @@ class InputParser(object):
                 logger.info(f"Given origin = {value.upper()} ({options.base.origin})")
             except KeyError:
                 logger.warning(
-                    f"Unknown input value ('{value}') for '--origin' (algo for the "
+                    f"Unknown input value ('{value}') for '--origin' (algorithm for the "
                     f"structure origin) - using default: '{Defaults.Base.ORIGIN}' ..."
                 )
 

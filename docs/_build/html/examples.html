@@ -55,7 +55,7 @@
 <li class="toctree-l2"><a class="reference internal" href="#usage-patterns">Usage patterns</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#file-naming-convention">File naming convention</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#examples-sub-directory-structure">Examples’ (sub)directory structure</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#gromacs-md-workflow">GROMACS (MD) workflow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#gromacs-workflow">GROMACS workflow</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#namd-workflow">NAMD workflow</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#dl-meso-dpd-workflow">DL_MESO (DPD) workflow</a></li>
 </ul>
@@ -64,7 +64,7 @@
 <li class="toctree-l1"><a class="reference internal" href="example2.html"><strong>Example 2: GROMACS Workflow for CTAB micelles</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="example3.html"><strong>Example 3: GROMACS Workflow for SDS-CTAB mix</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="example4-namd.html"><strong>Example 4: NAMD Workflow for POPC bilayer</strong></a></li>
-<li class="toctree-l1"><a class="reference internal" href="example1-dpd.html"><strong>Example 1: DL_MESO DPD Workflow for SDS micelle</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example5-dpd.html"><strong>Example 5: DL_MESO DPD Workflow for SDS micelle</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="modules.html"><strong>Library / API</strong></a></li>
 </ul>
 
@@ -150,8 +150,8 @@ experimental). The available output formats are as above.</p></li>
 </section>
 <section id="file-naming-convention">
 <h2>File naming convention<a class="headerlink" href="#file-naming-convention" title="Link to this heading"></a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">shape</span></code> provides default values for most of its options and input parameters which
-are designated by the asterisk (*) symbol next to the default values in the output of
+<p><code class="docutils literal notranslate"><span class="pre">shape</span></code> provides default values for most of its arguments which are designated by
+the asterisk (*) symbol next to the default values in the output of
 <code class="docutils literal notranslate"><span class="pre">shape</span> <span class="pre">--help</span></code>. In relation to the non-default parameter values, <code class="docutils literal notranslate"><span class="pre">shape</span></code> adopts
 the following file naming convention:</p>
 <ul class="simple">
@@ -183,13 +183,13 @@ find the following (or similar) subdirectories:</p>
 force-fields (<code class="docutils literal notranslate"><span class="pre">forcefield.itp</span></code>) and MD simulation parameters (<code class="docutils literal notranslate"><span class="pre">equil*.mdp</span></code>),
 but also seeding coordinate files for ionic species (<code class="docutils literal notranslate"><span class="pre">single_ion*.gro</span></code>).</p>
 </section>
-<section id="gromacs-md-workflow">
-<h2>GROMACS (MD) workflow<a class="headerlink" href="#gromacs-md-workflow" title="Link to this heading"></a></h2>
+<section id="gromacs-workflow">
+<h2>GROMACS workflow<a class="headerlink" href="#gromacs-workflow" title="Link to this heading"></a></h2>
 <p>Test-bed case studies are provided for surfactants in aqueous solution:</p>
 <ul class="simple">
-<li><p><strong>Example 1:</strong> <a class="reference internal" href="example1.html"><span class="doc">GRO_SDS_Ball</span></a></p></li>
-<li><p><strong>Example 2:</strong> <a class="reference internal" href="example2.html"><span class="doc">GRO_CTAB_Ball</span></a></p></li>
-<li><p><strong>Example 3:</strong> <a class="reference internal" href="example3.html"><span class="doc">GRO_SDS-CTAB_Mix</span></a></p></li>
+<li><p><strong>Example 1:</strong> <a class="reference internal" href="example1.html"><span class="doc">GMX_SDS_Ball</span></a></p></li>
+<li><p><strong>Example 2:</strong> <a class="reference internal" href="example2.html"><span class="doc">GMX_CTAB_Ball</span></a></p></li>
+<li><p><strong>Example 3:</strong> <a class="reference internal" href="example3.html"><span class="doc">GMX_SDS-CTAB_Mix</span></a></p></li>
 </ul>
 </section>
 <section id="namd-workflow">
@@ -203,7 +203,7 @@ but also seeding coordinate files for ionic species (<code class="docutils liter
 <h2>DL_MESO (DPD) workflow<a class="headerlink" href="#dl-meso-dpd-workflow" title="Link to this heading"></a></h2>
 <p>Test-bed case study is provided for DPD (coarse-grained) surfactants in aqueous solution:</p>
 <ul class="simple">
-<li><p><strong>Example1:</strong> <a class="reference internal" href="example1-dpd.html"><span class="doc">DPD_SDS_Ball</span></a></p></li>
+<li><p><strong>Example5:</strong> <a class="reference internal" href="example5-dpd.html"><span class="doc">DPD_SDS_Ball</span></a></p></li>
 </ul>
 </section>
 </section>

@@ -1,0 +1,172 @@
+
+INFO: input.py.parseCLI::
+    Verbose mode is OFF
+
+INFO: options.py.file::
+    User-provided input file name 'config_SO4C12_smiles.gro'
+
+INFO: options.py.ext::
+    User-provided output file extension '.gro' (given separately or by default)
+
+WARNING! utils.py.update::
+    Attribute dmin was auto-updated to 0.4 due to the changes in one of it's prime attributes
+
+WARNING! utils.py.update::
+    Attribute rmin was auto-updated to 1.0185916357881302 due to the changes in one of it's prime attributes
+
+INFO: shape_structure.py.main::
+    Check globals & defaults:
+    Pi = 3.141592653589793, 2*pi = 6.283185307179586, TINY = 1e-12, HUGE = 1e+100
+    BUFF = 1.0, DMIN = 0.4, RMIN = 1.0185916357881302
+
+INFO: shape_structure.py.main::
+    Requested molecule names and ids: ['SDS'] -> SDS & [1] -> 1
+
+INFO: shape_structure.py.main::
+    Requested shape 'bone' indices: [41] ... []
+
+INFO: shape_structure.py.main::
+    Using Nmol = 16
+
+INFO: shape_structure.py.main::
+    Using Nlay = 1
+
+INFO: shape_structure.py.main::
+    Using Nlay = 1
+
+INFO: shape_structure.py.main::
+    Using Dmin = 0.4 for min separation between heavy atoms
+
+INFO: shape_structure.py.main::
+    Using Rmin = 1.0185916357881302 for target internal radius (if applicable)
+
+INFO: shape_structure.py.main::
+    Using Rbuf = 1.0 for solvation buffer
+
+INFO: shape_structure.py.main::
+    Doing: input 'config_SO4C12_smiles.gro' => output 'None'
+
+INFO: utils.py.__init__::
+    Initial user-provided output name = None
+
+INFO: utils.py._construct_shape_suffixes::
+    Suffixes to add to base file name = ['ball', 'lr16', 'cr10.19A', 'dm4A']
+
+
+INFO: utils.py._construct_mol_suffixes::
+    res-names suffix = 'SDS'  based on unique names '['SDS']' ...
+
+INFO: utils.py.__init__::
+    input-based output file name = 'usr-out/configS_SDS_mi41_ball_lr16_cr10.19A_dm4A.gro'
+
+INFO: utils.py.__init__::
+    Created [] - empty (output) list of species
+
+INFO: iogro.py.readInMols::
+    Reading GRO file 'inp/config_SO4C12_smiles.gro' from line # 0 (file is_open = True)...
+
+INFO: iogro.py.readInMols::
+    Adding new molecular species - 1, mspec = 1, nmols = 0
+
+INFO: iogro.py.readInMols::
+    File 'inp/config_SO4C12_smiles.gro' successfully read: lines = 44, natms = 42 / 42, frame = 1
+
+INFO: utils.py.generate_shape::
+    Added MoleculeSet => { index: 0, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: None;
+ rcog: None } to the output list of species
+
+INFO: utils.py.order_species::
+    Read-in M_mols = 1, Mol_Names = ['SDS'], N_mols = [1], N_atms = [42], M_atms = 42
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 1 (number of species read in) - resetting ...
+
+INFO: protoshape.py.makeRings::
+    Number of molecules on 'equator':  lring = 16 <-> Rmin = 1.0185916357881302
+
+INFO: protoshape.py.makeRings::
+    Number of rings (turns) in a ball: turns = 9
+
+INFO: protoshape.py.makeRings::
+    Number of (mono-)layers in a ball: layers = 0 / 1
+
+INFO: protoshape.py.makeRings::
+    Estimated molecule number = 80
+
+INFO: protoshape.py.makeRings::
+    Placing 0-th ring of 1 mols at zorg = -1.0185916357881302, theta = -90.0, rmin = 6.237074932031002e-17
+
+INFO: protoshape.py.makeRings::
+    Placing 1-th ring of 6 mols at zorg = -0.9410559642918446, theta = -67.5, rmin = 0.38979814336177315
+
+INFO: protoshape.py.makeRings::
+    Placing 2-th ring of 11 mols at zorg = -0.7202530529256848, theta = -45.0, rmin = 0.7202530529256849
+
+INFO: protoshape.py.makeRings::
+    Placing 3-th ring of 14 mols at zorg = -0.3897981433617731, theta = -22.5, rmin = 0.9410559642918446
+
+INFO: protoshape.py.makeRings::
+    Placing 4-th ring of 16 mols at zorg = 0.0, theta = 0.0, rmin = 1.0185916357881302
+
+INFO: protoshape.py.makeRings::
+    Placing 5-th ring of 14 mols at zorg = 0.3897981433617731, theta = 22.5, rmin = 0.9410559642918446
+
+INFO: protoshape.py.makeRings::
+    Placing 6-th ring of 11 mols at zorg = 0.7202530529256848, theta = 45.0, rmin = 0.7202530529256849
+
+INFO: protoshape.py.makeRings::
+    Placing 7-th ring of 6 mols at zorg = 0.9410559642918446, theta = 67.5, rmin = 0.38979814336177315
+
+INFO: protoshape.py.makeRings::
+    Placing 8-th ring of 1 mols at zorg = 1.0185916357881302, theta = 90.0, rmin = 6.237074932031002e-17
+
+INFO: utils.py._calc_mols_num::
+    Total number of molecules = 80
+
+INFO: utils.py._calc_mols_num::
+    Molecule distribution = [80]
+
+INFO: utils.py.update_nmr_suffix::
+    Replacing '_ball' -> '_ball_nmr80' in the output file name ...
+
+INFO: utils.py.__init__::
+    MolSys resetting mass (a.u.) of all 3360 atoms -> 21231.040000000005 (isMassElems = True)
+
+INFO: protomoleculeset.py.updateRvecs::
+    Skipping 'undo PBC' for molecules in set 'SDS': box = None & isMolSetPBC = False & isMolPBC = False
+
+INFO: utils.py.place::
+    MolSys initial Rcom = Vec3[-0.0, 1.51e-06, -0.01690153]
+
+INFO: utils.py.place::
+    MolSys initial Rcog = Vec3[-0.0, 6e-07, -0.02231999]
+
+INFO: utils.py._move_structure::
+    MolSys cbox before solvbuffer = [5.71863172 5.71863172 5.71863172]
+
+INFO: utils.py._move_structure::
+    MolSys cbox after solvbuffer = [6.71863172 6.71863172 6.71863172]
+
+INFO: utils.py._move_structure::
+    MolSys rcob = [0.0, 0.0, -2.220446049250313e-16]
+    MolSys hbox = [3.35931586 3.35931586 3.35931586]
+    MolSys orig = [3.35931586 3.35931586 3.35931586] + [0.0, 0.0, 0.0]
+
+INFO: protomoleculeset.py.updateRvecs::
+    Undoing PBC for molecules in set 'SDS': box = [6.71863172 6.71863172 6.71863172] & isMolSetPBC = False & isMolPBC = True
+
+INFO: utils.py._move_structure::
+    MolSys *PBC* Rcom = Vec3[-0.0, 1.51e-06, -0.01690153]
+
+INFO: utils.py._move_structure::
+    MolSys *PBC* Rcog = Vec3[-0.0, 6e-07, -0.02231999]
+
+INFO: utils.py._move_structure::
+    MolSys placing structure COG at [3.35931586 3.35931586 3.35931586] ...
+
+INFO: protomoleculeset.py.updateRvecs::
+    Undoing PBC for molecules in set 'SDS': box = [6.71863172 6.71863172 6.71863172] & isMolSetPBC = False & isMolPBC = True
+
+INFO: iogro.py.writeOutMols::
+    Writing GRO file 'usr-out/configS_SDS_mi41_ball_nmr80_lr16_cr10.19A_dm4A.gro' from line # 0 with 3360 atoms in total ...

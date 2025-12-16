@@ -3,7 +3,7 @@
 <html lang="en">
 <head><meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>SDS_DPD_Tutorial_1w</title><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
+<title>DPD_SDS_Ball_Tutorial_1wN</title><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
 <style type="text/css">
     pre { line-height: 125%; }
 td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
@@ -7517,9 +7517,10 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Example-1:-SDS---SodiumDodecylSulphate">Example 1: SDS - SodiumDodecylSulphate<a class="anchor-link" href="#Example-1:-SDS---SodiumDodecylSulphate">¶</a></h2><hr/>
+<h1 id="DPD-Workflow-for-SDS---SodiumDodecylSulphate-micelle">DPD Workflow for SDS - SodiumDodecylSulphate micelle<a class="anchor-link" href="#DPD-Workflow-for-SDS---SodiumDodecylSulphate-micelle">¶</a></h1><hr/>
+<p>If necessary, follow the Shapespyer installation instructions: <a href="https://simnavi.gitlab.io/shapespyer.io/installation.html">https://simnavi.gitlab.io/shapespyer.io/installation.html</a></p>
 <p>SDS has a positively charged headgroup (SO$_{4}^{-}$) and a hydrophobic tail of 12 hydrocarbon groups, i.e. it is an anionic 'surfactant' (<em>surface active agent</em>). SDS is commonly used as a detergent and emulsifier in cleaning products, personal care products, and in protein electrophoresis.</p>
-<p><img alt="SDS molecule" src="inp/SDS_VMD_CPK_SOminus.png"/></p>
+<p><img alt="SDS molecule" src="_images/SDS_VMD_CPK_SOminus.png"/></p>
 </div>
 </div>
 </div>
@@ -7530,7 +7531,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>The directory (<code>shapespyer/examples/SDS-DPD</code>) contains exemplar inputs and outputs for a DPD workflow
+<p>The directory (<code>shapespyer/examples/DPD_SDS_Ball</code>) contains exemplar inputs and outputs for a DPD workflow
 in the case of pure SDS systems using a coarse-grained (CG) representation of SDS molecules. The basis for
 this CG representation follows <a href="https://pubs.acs.org/doi/full/10.1021/acs.jctc.8b00075">this article</a>,
 generally putting two 'heavy atoms' or water molecules into a 'bead' (CG particle) with the following
@@ -7574,7 +7575,7 @@ types available to us.</p>
 <p>Using these bead types, our SDS molecule consists of a SO3OCH2 bead, five CH2CH2 beads and one (smaller)
 CH3 bead: by applying this coarse-graining scheme to the above atomistic representation,
 it looks like this.</p>
-<p><img alt="SDS CG molecule" src="inp/SDS_VMD_CG.png"/></p>
+<p><img alt="SDS CG molecule" src="_images/SDS_VMD_CG.png"/></p>
 </div>
 </div>
 </div>
@@ -7622,12 +7623,12 @@ it looks like this.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=412a3fe4-cc85-4ae0-8929-709695c131a7">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=412a3fe4-cc85-4ae0-8929-709695c131a7">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [1]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
@@ -7649,18 +7650,6 @@ it looks like this.</p>
 </div>
 </div>
 </div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre></pre>
-</div>
-</div>
-</div>
-</div>
 </div>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=48fa3d69-a82a-48dc-8d7a-344cfdcb9926">
 <div class="jp-Cell-inputWrapper" tabindex="0">
@@ -7672,12 +7661,12 @@ it looks like this.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=83aba503-3bbe-4c6f-926f-79c0c5d125c2">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=83aba503-3bbe-4c6f-926f-79c0c5d125c2">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [2]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>pwd
@@ -7698,26 +7687,6 @@ it looks like this.</p>
 </div>
 </div>
 </div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>/home/an666560/Desktop/examples/SDS-DPD
-
-/mnt/ceph-training/home/an666560/Desktop/shenv/bin:/home/an666560/.local/bin:/home/an666560/bin:/usr/lib64/openmpi/bin:/usr/share/Modules/bin:/opt/rh/gcc-toolset-14/root/usr/bin:/opt/miniforge/condabin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/home/an666560/Desktop/shapespyer/scripts
-
-CONFIG_SDS_DPD	       config_SDS_DPD_SMILES.dcd  mapping_SDS
-config_SDS_DPD.dcd     config_SO4C12_smiles.gro   SDS_VMD_CG.png
-config_SDS_DPD.psf     FIELD_SDS_DPD		  SDS_VMD_CPK_SOminus.png
-CONFIG_SDS_DPD_SMILES  FIELD_SDS_DPD_SMILES
-</pre>
-</div>
-</div>
-</div>
-</div>
 </div>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=889ad520-7d8c-43d7-980d-2d737361a4a0">
 <div class="jp-Cell-inputWrapper" tabindex="0">
@@ -7730,81 +7699,16 @@ CONFIG_SDS_DPD_SMILES  FIELD_SDS_DPD_SMILES
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=5a2d069a-cdc0-4eea-803c-508ddd3d6eb6">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=5a2d069a-cdc0-4eea-803c-508ddd3d6eb6">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [3]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>cat<span class="w"> </span>inp/FIELD_SDS_DPD
 </pre></div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>Alkyl sulphate simulation (SDS)
-
-SPECIES 5
-H2O      1.000  0.0 22200 0
-CH2CH2   0.779  0.0     0 0
-CH3      0.417  0.0     0 0
-SO3OCH2  3.055 -1.0     0 0
-NA       1.638  1.0   360 0
-
-INTERACTIONS 15
-H2O      H2O      dpd  25.0 1.0 4.5
-H2O      CH2CH2   dpd  45.0 1.037 4.5
-H2O      CH3      dpd  45.0 0.9775 4.5
-H2O      SO3OCH2  dpd  17.9 1.117 4.5
-H2O      NA       dpd  25.0 1.0 4.5
-CH2CH2   CH2CH2   dpd  22.0 1.074 4.5
-CH2CH2   CH3      dpd  23.0 1.0145 4.5
-CH2CH2   SO3OCH2  dpd  28.5 1.154 4.5
-CH2CH2   NA       dpd  45.0 1.037 4.5
-CH3      CH3      dpd  24.0 0.955 4.5
-CH3      SO3OCH2  dpd  28.5 1.0945 4.5
-CH3      NA       dpd  45.0 0.9775 4.5
-SO3OCH2  SO3OCH2  dpd  13.3 1.234 4.5
-SO3OCH2  NA       dpd  17.9 1.117 4.5
-NA       NA       dpd  25.0 1.0 4.5
-
-MOLECULES 1
-SDS     
-nummols 360
-beads 7
-SO3OCH2     -0.8246867  -0.9941237  -0.2400186
-CH2CH2      -0.5639216  -0.3585659  -0.0506617
-CH2CH2      -0.3380732  -0.0588725   0.1659037
-CH2CH2      -0.1354933   0.3661836   0.2860417
-CH2CH2       0.2396695   0.4818133   0.1265462
-CH2CH2       0.6128948   0.3578936  -0.1347614
-CH3          1.0096105   0.2056717  -0.1530499
-bonds 6
-harm  1 2 150.0 0.59
-harm  2 3 150.0 0.39
-harm  3 4 150.0 0.39
-harm  4 5 150.0 0.39
-harm  5 6 150.0 0.39
-harm  6 7 150.0 0.39
-angles 5
-harm  1 2 3 5.0 180.0
-harm  2 3 4 5.0 180.0
-harm  3 4 5 5.0 180.0
-harm  4 5 6 5.0 180.0
-harm  5 6 7 5.0 180.0
-finish
-
-close
-</pre>
 </div>
 </div>
 </div>
@@ -7827,12 +7731,12 @@ and bead properties. These files can be loaded by NGL Viewer using the code bloc
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=62c9b6be-bfee-4f43-a7e8-31d2ceb9e8f5">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=62c9b6be-bfee-4f43-a7e8-31d2ceb9e8f5">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [4]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1">#traj = md.load('inp/config_SDS_DPD.dcd', top='inp/config_SDS_DPD.psf')</span>
@@ -7844,18 +7748,6 @@ and bead properties. These files can be loaded by NGL Viewer using the code bloc
 <span class="n">view</span><span class="o">.</span><span class="n">add_representation</span><span class="p">(</span><span class="s1">'spacefill'</span><span class="p">,</span> <span class="n">selection</span><span class="o">=</span><span class="s1">'.CH3'</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'cyan'</span><span class="p">,</span> <span class="n">radius</span><span class="o">=</span><span class="mf">0.5</span><span class="o">*</span><span class="mf">0.955</span><span class="p">)</span>
 <span class="n">view</span>
 </pre></div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>NGLWidget()</pre>
 </div>
 </div>
 </div>
@@ -7898,98 +7790,17 @@ structure and store the output file with the coordinates in the subdirectory <co
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=a1299447-bde7-409c-9070-d8f66c8c51a5">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=a1299447-bde7-409c-9070-d8f66c8c51a5">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [5]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>mkdir<span class="w"> </span>usr-out
 <span class="o">!</span>shape<span class="w"> </span>--dio<span class="o">=</span>inp,usr-out<span class="w"> </span>-i<span class="w"> </span>FIELD_SDS_DPD<span class="w"> </span>-o<span class="w"> </span>config1<span class="w"> </span>-x<span class="w"> </span>.dlm<span class="w"> </span>-s<span class="w"> </span>ring<span class="w"> </span>-r<span class="w"> </span>SDS<span class="w"> </span>-l<span class="w"> </span><span class="m">15</span><span class="w"> </span>--ldpd<span class="o">=</span><span class="m">0</span>.564622
 </pre></div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>mkdir: cannot create directory ‘usr-out’: File exists
-
-##################################################
-#                                                #
-#  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.0 (beta)                #
-#                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2024     #
-#          Daresbury Laboratory, SCD, STFC/UKRI  #
-#                                                #
-##################################################
-
-INFO! shape.main:78:: Parsing input parameters (from CLI or YAML) ...
-WARNING! utils.py.update:44:: Attribute cavr was auto-updated to 1.1936620731892151 due to the changes in one of it's prime attributes
-WARNING! options.py.dump_validated_yaml:1892:: dump Yaml file input-dump.yaml exists, overwriting!
-FIELDFile.readInMols(): Ready for reading FIELD file 'inp/FIELD_SDS_DPD' ...
-FIELDFile.readInMols(): Reading FIELD file 'inp/FIELD_SDS_DPD' from line # 0 (file is_open = True)...
-FIELDFile.readInMols(): FIELD title: 'Alkyl sulphate simulation (SDS)
-'
-
-FIELDFile.readInMols(): FIELD file formatted for DL_MESO - using molecular coordinates supplied
-FIELDFile.readInMols(): Adding new molecular species - 0, mspec = 0
-FIELDFile.readInMols(): Atom =&gt; { index: 1, name: 'SO3OCH2', type: 'SDS', mass: 3.055, charge: -1.0;
- rvec: Vec3[-0.46563625, -0.56130412, -0.13551978] }
-FIELDFile.readInMols(): Atom =&gt; { index: 2, name: 'CH2CH2', type: 'SDS', mass: 0.779, charge: 0.0;
- rvec: Vec3[-0.31840254, -0.2024542, -0.02860471] }
-FIELDFile.readInMols(): Atom =&gt; { index: 3, name: 'CH2CH2', type: 'SDS', mass: 0.779, charge: 0.0;
- rvec: Vec3[-0.19088357, -0.03324072, 0.09367288] }
-FIELDFile.readInMols(): Atom =&gt; { index: 4, name: 'CH2CH2', type: 'SDS', mass: 0.779, charge: 0.0;
- rvec: Vec3[-0.0765025, 0.20675531, 0.16150544] }
-FIELDFile.readInMols(): Atom =&gt; { index: 5, name: 'CH2CH2', type: 'SDS', mass: 0.779, charge: 0.0;
- rvec: Vec3[0.13532267, 0.27204238, 0.07145077] }
-FIELDFile.readInMols(): Atom =&gt; { index: 6, name: 'CH2CH2', type: 'SDS', mass: 0.779, charge: 0.0;
- rvec: Vec3[0.34605389, 0.20207459, -0.07608925] }
-FIELDFile.readInMols(): Atom =&gt; { index: 7, name: 'CH3', type: 'SDS', mass: 0.417, charge: 0.0;
- rvec: Vec3[0.5700483, 0.11612676, -0.08641534] }
-FIELDFile.readInMols(): Molecule type 'SDS' with 7 particle(s) found ... 
-FIELDFile.readInMols(): File 'inp/FIELD_SDS_DPD' successfully read: lines = 53 &amp; mspec = 1
-
-WARNING! utils.py._backbone_director:1039:: The number of mint indices 0 &lt; 1 (number of species read in) - resetting ...
-WARNING! utils.py._backbone_director:1047:: The number of mext indices 0 &lt; 1 (number of species read in) - resetting ...
-
-MolecularSystem.getDims(): min_xyz, min_ids = [np.float64(-4.213521082836584), np.float64(-4.284055872889892), np.float64(-0.017770632702369994)] @ (np.int64(56), np.int64(77), np.int64(5))
-MolecularSystem.getDims(): min_xyz, min_ids = [np.float64(4.307653650303494), np.float64(4.284055872889893), np.float64(0.36822464016612566)] @ (np.int64(0), np.int64(28), np.int64(3))
-
-MoleculeSet.updateRvecs(): Applying PBC to molecules in set 'SDS': box = [10.29227115 10.33920816  2.15709169] &amp; isMolSetPBC = False &amp; isMolPBC = True
-
-function:updateRvecs() took: 0.0014164447784423828 sec
-
-
-MoleculeSet.updateRvecs(): Applying PBC to molecules in set 'SDS': box = [10.29227115 10.33920816  2.15709169] &amp; isMolSetPBC = False &amp; isMolPBC = True
-
-function:updateRvecs() took: 0.0013396739959716797 sec
-
-CONFIGFile.writeOutMols(): Ready for writing CONFIG file 'usr-out/CONFIG_config1_SDS_ring_lr15' ...
-CONFIGFile.writeOutMols(): Writing CONFIG file 'usr-out/CONFIG_config1_SDS_ring_lr15' ...
-CONFIGFile.writeOutMols(): Writing molecule 1 ('SDS') into CONFIG file 'usr-out/CONFIG_config1_SDS_ring_lr15' ...
-CONFIGFile.writeOutMols(): Appending molecule 2 ('SDS') to file 'usr-out/CONFIG_config1_SDS_ring_lr15' ...
-CONFIGFile.writeOutMols(): Appending molecule 3 ('SDS') to file 'usr-out/CONFIG_config1_SDS_ring_lr15' ...
-CONFIGFile.writeOutMols(): Appending molecule 4 ('SDS') to file 'usr-out/CONFIG_config1_SDS_ring_lr15' ...
-CONFIGFile.writeOutMols(): Appending molecule 5 ('SDS') to file 'usr-out/CONFIG_config1_SDS_ring_lr15' ...
-CONFIGFile.writeOutMols(): Appending molecule 6 ('SDS') to file 'usr-out/CONFIG_config1_SDS_ring_lr15' ...
-CONFIGFile.writeOutMols(): Appending molecule 7 ('SDS') to file 'usr-out/CONFIG_config1_SDS_ring_lr15' ...
-CONFIGFile.writeOutMols(): Appending molecule 8 ('SDS') to file 'usr-out/CONFIG_config1_SDS_ring_lr15' ...
-CONFIGFile.writeOutMols(): Appending molecule 9 ('SDS') to file 'usr-out/CONFIG_config1_SDS_ring_lr15' ...
-CONFIGFile.writeOutMols(): Appending molecule 10 ('SDS') to file 'usr-out/CONFIG_config1_SDS_ring_lr15' ...
-CONFIGFile.writeOutMols(): Appending molecule 15 ('SDS') to file 'usr-out/CONFIG_config1_SDS_ring_lr15' ...
-CONFIGFile.writeOutMols(): File 'usr-out/CONFIG_config1_SDS_ring_lr15' successfully written: lines = 215 : n_mols = 15 &amp; n_atms = 105 / 105
-
-</pre>
 </div>
 </div>
 </div>
@@ -8040,12 +7851,12 @@ appending the command with <code>&amp;&gt; shape.log</code> instruction, in whic
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=af1fa602-ce31-4b1f-b1db-8813bece59e6">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=af1fa602-ce31-4b1f-b1db-8813bece59e6">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [7]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>dlm-visualise-dcd<span class="w"> </span>--in<span class="w"> </span>usr-out/CONFIG_config1_SDS_ring_lr15<span class="w"> </span>--field<span class="w"> </span>inp/FIELD_SDS_DPD<span class="w"> </span>--out<span class="w"> </span>usr-out/config1_SDS_ring_lr15<span class="w"> </span>--mscale<span class="w"> </span><span class="m">36</span>.030560<span class="w"> </span>--lscale<span class="w"> </span><span class="m">0</span>.564622
@@ -8058,42 +7869,6 @@ appending the command with <code>&amp;&gt; shape.log</code> instruction, in whic
 <span class="n">view</span><span class="o">.</span><span class="n">control</span><span class="o">.</span><span class="n">spin</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">)</span>
 <span class="n">view</span>
 </pre></div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>function:read_config() took: 0.0019443035125732422 sec
-
-function:read_field() took: 0.00027942657470703125 sec
-
-Converting usr-out/CONFIG_config1_SDS_ring_lr15 to usr-out/config1_SDS_ring_lr15.dcd and usr-out/config1_SDS_ring_lr15.psf
-CONFIG file includes 105 beads
-Volume of simulation box: 5.811243 nm by 5.837744 nm by 1.217941 nm
-
-Using DPD mass and length units set by user, calculating time unit accordingly
-DPD mass unit = 36.030560 u
-DPD length unit = 0.564622 nm (5.646220 angstroms)
-DPD time unit = 2.152578 ps
-Assumed DPD simulation timestep = 0.021526 ps
-
-function:read_config() took: 0.0004923343658447266 sec
-
-function:main() took: 0.007513284683227539 sec
-
-</pre>
-</div>
-</div>
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>NGLWidget()</pre>
 </div>
 </div>
 </div>
@@ -8127,12 +7902,12 @@ Z dimension:</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=b524efd8-2208-47a6-a1e6-18c23574baf4">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=b524efd8-2208-47a6-a1e6-18c23574baf4">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [8]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>shape<span class="w"> </span>--dio<span class="o">=</span>inp,usr-out<span class="w"> </span>-i<span class="w"> </span>FIELD_SDS_DPD<span class="w"> </span>-o<span class="w"> </span>config1<span class="w"> </span>-x<span class="w"> </span>.dlm<span class="w"> </span>--shape<span class="o">=</span><span class="s1">'ring'</span><span class="w"> </span>-r<span class="w"> </span><span class="s1">'SDS'</span><span class="w"> </span>-l<span class="w"> </span><span class="m">15</span><span class="w"> </span>--fxz<span class="w"> </span>--ldpd<span class="o">=</span><span class="m">0</span>.564622<span class="w"> </span>&gt;<span class="w"> </span>usr-out/shape1_SDS_ring_lr15_fxz.log
@@ -8146,42 +7921,6 @@ Z dimension:</p>
 <span class="n">view</span><span class="o">.</span><span class="n">control</span><span class="o">.</span><span class="n">spin</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">)</span>
 <span class="n">view</span>
 </pre></div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>function:read_config() took: 0.00052642822265625 sec
-
-function:read_field() took: 0.0001685619354248047 sec
-
-Converting usr-out/CONFIG_config1_SDS_ring_lr15_fxz to usr-out/config1_SDS_ring_lr15_fxz.dcd and usr-out/config1_SDS_ring_lr15_fxz.psf
-CONFIG file includes 105 beads
-Volume of simulation box: 5.811243 nm by 5.837744 nm by 1.506060 nm
-
-Using DPD mass and length units set by user, calculating time unit accordingly
-DPD mass unit = 36.030560 u
-DPD length unit = 0.564622 nm (5.646220 angstroms)
-DPD time unit = 2.152578 ps
-Assumed DPD simulation timestep = 0.021526 ps
-
-function:read_config() took: 0.0004973411560058594 sec
-
-function:main() took: 0.03297781944274902 sec
-
-</pre>
-</div>
-</div>
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>NGLWidget()</pre>
 </div>
 </div>
 </div>
@@ -8202,12 +7941,12 @@ to an almost perfectly linear molecule.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=37f9a3f4-aee1-4a7b-bd44-0e43f1c43c0f">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=37f9a3f4-aee1-4a7b-bd44-0e43f1c43c0f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [9]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>shape<span class="w"> </span>--dio<span class="o">=</span>inp,usr-out<span class="w"> </span>-i<span class="w"> </span>FIELD_SDS_DPD_SMILES<span class="w"> </span>-o<span class="w"> </span>configS<span class="w"> </span>-x<span class="w"> </span>.dlm<span class="w"> </span>--shape<span class="o">=</span><span class="s1">'ring'</span><span class="w"> </span>-r<span class="w"> </span><span class="s1">'SDS'</span><span class="w"> </span>-l<span class="w"> </span><span class="m">15</span><span class="w"> </span>--ldpd<span class="o">=</span><span class="m">0</span>.564622<span class="w"> </span>&gt;<span class="w"> </span>usr-out/shape_SDS_ring_lr15.log
@@ -8225,42 +7964,6 @@ to an almost perfectly linear molecule.</p>
 </div>
 </div>
 </div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>function:read_config() took: 0.0005371570587158203 sec
-
-function:read_field() took: 0.00017595291137695312 sec
-
-Converting usr-out/CONFIG_configS_SDS_ring_lr15 to usr-out/configS_SDS_ring_lr15.dcd and usr-out/configS_SDS_ring_lr15.psf
-CONFIG file includes 105 beads
-Volume of simulation box: 6.534788 nm by 6.565275 nm by 1.061685 nm
-
-Using DPD mass and length units set by user, calculating time unit accordingly
-DPD mass unit = 36.030560 u
-DPD length unit = 0.564622 nm (5.646220 angstroms)
-DPD time unit = 2.152578 ps
-Assumed DPD simulation timestep = 0.021526 ps
-
-function:read_config() took: 0.0005085468292236328 sec
-
-function:main() took: 0.005757570266723633 sec
-
-</pre>
-</div>
-</div>
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>NGLWidget()</pre>
-</div>
-</div>
-</div>
-</div>
 </div>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c2a20eef-c160-4345-90b6-a237f2afac8a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
@@ -8274,12 +7977,12 @@ function:main() took: 0.005757570266723633 sec
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=3570508c-daf7-44e0-961e-2a0e49c15fbb">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=3570508c-daf7-44e0-961e-2a0e49c15fbb">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [10]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>shape<span class="w"> </span>--dio<span class="o">=</span>inp,usr-out<span class="w"> </span>-i<span class="w"> </span>FIELD_SDS_DPD_SMILES<span class="w"> </span>-o<span class="w"> </span>configS<span class="w"> </span>-x<span class="w"> </span>.dlm<span class="w"> </span>--shape<span class="o">=</span><span class="s1">'ring'</span><span class="w"> </span>-r<span class="w"> </span><span class="s1">'SDS'</span><span class="w"> </span>-l<span class="w"> </span><span class="m">15</span><span class="w"> </span>--rev<span class="w"> </span>--ldpd<span class="o">=</span><span class="m">0</span>.564622<span class="w"> </span>&gt;<span class="w"> </span>usr-out/shape_SDS_ring_lr15_rev.log
@@ -8297,42 +8000,6 @@ function:main() took: 0.005757570266723633 sec
 </div>
 </div>
 </div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>function:read_config() took: 0.0005242824554443359 sec
-
-function:read_field() took: 0.00016689300537109375 sec
-
-Converting usr-out/CONFIG_configS_SDS_ring_lr15_rev to usr-out/configS_SDS_ring_lr15_rev.dcd and usr-out/configS_SDS_ring_lr15_rev.psf
-CONFIG file includes 105 beads
-Volume of simulation box: 6.534788 nm by 6.565275 nm by 1.061685 nm
-
-Using DPD mass and length units set by user, calculating time unit accordingly
-DPD mass unit = 36.030560 u
-DPD length unit = 0.564622 nm (5.646220 angstroms)
-DPD time unit = 2.152578 ps
-Assumed DPD simulation timestep = 0.021526 ps
-
-function:read_config() took: 0.0004558563232421875 sec
-
-function:main() took: 0.005001068115234375 sec
-
-</pre>
-</div>
-</div>
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>NGLWidget()</pre>
-</div>
-</div>
-</div>
-</div>
 </div>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9b76f054-4a03-4418-afb5-a40b5d791bb2">
 <div class="jp-Cell-inputWrapper" tabindex="0">
@@ -8345,12 +8012,12 @@ function:main() took: 0.005001068115234375 sec
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=ad85bb3c-4fdc-429c-9e01-b17e50e63841">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=ad85bb3c-4fdc-429c-9e01-b17e50e63841">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [11]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>shape<span class="w"> </span>--dio<span class="o">=</span>inp,usr-out<span class="w"> </span>-i<span class="w"> </span>FIELD_SDS_DPD_SMILES<span class="w"> </span>-o<span class="w"> </span>configS<span class="w"> </span>-x<span class="w"> </span>.dlm<span class="w"> </span>-s<span class="w"> </span>ball<span class="w"> </span>-r<span class="w"> </span>SDS<span class="w"> </span>-l<span class="w"> </span><span class="m">16</span><span class="w"> </span>--dmin<span class="o">=</span><span class="m">0</span>.4<span class="w"> </span>--ldpd<span class="o">=</span><span class="m">0</span>.564622<span class="w"> </span>&gt;<span class="w"> </span>usr-out/shape_SDS_ball_l16_dm4A.log
@@ -8368,42 +8035,6 @@ function:main() took: 0.005001068115234375 sec
 </div>
 </div>
 </div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>function:read_config() took: 0.0023736953735351562 sec
-
-function:read_field() took: 0.00017118453979492188 sec
-
-Converting usr-out/CONFIG_configS_SDS_ball_nmr80_lr16_dm4A to usr-out/configS_SDS_ball_nmr80_lr16_dm4A.dcd and usr-out/configS_SDS_ball_nmr80_lr16_dm4A.psf
-CONFIG file includes 560 beads
-Volume of simulation box: 6.245789 nm by 6.245789 nm by 6.245789 nm
-
-Using DPD mass and length units set by user, calculating time unit accordingly
-DPD mass unit = 36.030560 u
-DPD length unit = 0.564622 nm (5.646220 angstroms)
-DPD time unit = 2.152578 ps
-Assumed DPD simulation timestep = 0.021526 ps
-
-function:read_config() took: 0.002386808395385742 sec
-
-function:main() took: 0.015795469284057617 sec
-
-</pre>
-</div>
-</div>
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>NGLWidget()</pre>
-</div>
-</div>
-</div>
-</div>
 </div>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a9366088-b39d-49ca-92fd-3197bef2e097">
 <div class="jp-Cell-inputWrapper" tabindex="0">
@@ -8416,12 +8047,12 @@ function:main() took: 0.015795469284057617 sec
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=ea71f739-7d70-405f-8d07-3af83d56c206">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=ea71f739-7d70-405f-8d07-3af83d56c206">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [12]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>shape<span class="w"> </span>--dio<span class="o">=</span>inp,usr-out<span class="w"> </span>-i<span class="w"> </span>FIELD_SDS_DPD_SMILES<span class="w"> </span>-o<span class="w"> </span>configS<span class="w"> </span>-x<span class="w"> </span>.dlm<span class="w"> </span>-s<span class="w"> </span>ball<span class="w"> </span>--fill<span class="o">=</span>fibo<span class="w"> </span>-n90<span class="w"> </span>-r<span class="w"> </span>SDS<span class="w"> </span>--dmin<span class="o">=</span><span class="m">0</span>.4<span class="w"> </span>--ldpd<span class="o">=</span><span class="m">0</span>.564622<span class="w"> </span>&gt;<span class="w"> </span>usr-out/shape_SDS_ball_n90_dm4A.log
@@ -8435,42 +8066,6 @@ function:main() took: 0.015795469284057617 sec
 <span class="n">view</span><span class="o">.</span><span class="n">control</span><span class="o">.</span><span class="n">spin</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">)</span>
 <span class="n">view</span>
 </pre></div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>function:read_config() took: 0.002814769744873047 sec
-
-function:read_field() took: 0.00023484230041503906 sec
-
-Converting usr-out/CONFIG_configS_SDS_ball_nmf90_dm4A to usr-out/configS_SDS_ball_nmf90_dm4A.dcd and usr-out/configS_SDS_ball_nmf90_dm4A.psf
-CONFIG file includes 630 beads
-Volume of simulation box: 6.619589 nm by 6.636130 nm by 6.601504 nm
-
-Using DPD mass and length units set by user, calculating time unit accordingly
-DPD mass unit = 36.030560 u
-DPD length unit = 0.564622 nm (5.646220 angstroms)
-DPD time unit = 2.152578 ps
-Assumed DPD simulation timestep = 0.021526 ps
-
-function:read_config() took: 0.00261688232421875 sec
-
-function:main() took: 0.017629384994506836 sec
-
-</pre>
-</div>
-</div>
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>NGLWidget()</pre>
 </div>
 </div>
 </div>
@@ -8499,12 +8094,12 @@ function:main() took: 0.017629384994506836 sec
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=47895360-b192-4b5a-b7f6-c2e019f0cba8">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=47895360-b192-4b5a-b7f6-c2e019f0cba8">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [13]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>shape<span class="w"> </span>--dio<span class="o">=</span>inp,usr-out<span class="w"> </span>-i<span class="w"> </span>FIELD_SDS_DPD_SMILES<span class="w"> </span>-o<span class="w"> </span>configS<span class="w"> </span>-x<span class="w"> </span>.dlm<span class="w"> </span>-s<span class="w"> </span>ves<span class="w"> </span>-l<span class="w"> </span><span class="m">16</span><span class="w"> </span>-r<span class="w"> </span>SDS<span class="w"> </span>--ldpd<span class="o">=</span><span class="m">0</span>.564622<span class="w"> </span>&gt;<span class="w"> </span>usr-out/shape_SDS_ves_nmr540_lr16.log
@@ -8517,42 +8112,6 @@ function:main() took: 0.017629384994506836 sec
 <span class="n">view</span><span class="o">.</span><span class="n">add_representation</span><span class="p">(</span><span class="s1">'spacefill'</span><span class="p">,</span> <span class="n">selection</span><span class="o">=</span><span class="s1">'.CH3'</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'cyan'</span><span class="p">,</span> <span class="n">radius</span><span class="o">=</span><span class="mf">0.955</span><span class="p">)</span>
 <span class="n">view</span>
 </pre></div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>function:read_config() took: 0.0183870792388916 sec
-
-function:read_field() took: 0.00023484230041503906 sec
-
-Converting usr-out/CONFIG_configS_SDS_ves_nmr638_lr16 to usr-out/configS_SDS_ves_nmr638_lr16.dcd and usr-out/configS_SDS_ves_nmr638_lr16.psf
-CONFIG file includes 4466 beads
-Volume of simulation box: 10.935830 nm by 10.908047 nm by 10.963691 nm
-
-Using DPD mass and length units set by user, calculating time unit accordingly
-DPD mass unit = 36.030560 u
-DPD length unit = 0.564622 nm (5.646220 angstroms)
-DPD time unit = 2.152578 ps
-Assumed DPD simulation timestep = 0.021526 ps
-
-function:read_config() took: 0.015869855880737305 sec
-
-function:main() took: 0.09343242645263672 sec
-
-</pre>
-</div>
-</div>
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>NGLWidget()</pre>
 </div>
 </div>
 </div>
@@ -8581,12 +8140,12 @@ This time we use keyword <code>rod</code> (instead of <code>ring</code> or <code
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=b38853c1-8412-4ce6-89bc-a1802c81e8c9">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=b38853c1-8412-4ce6-89bc-a1802c81e8c9">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [14]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>shape<span class="w"> </span>--dio<span class="o">=</span>inp,usr-out<span class="w"> </span>-i<span class="w"> </span>FIELD_SDS_DPD_SMILES<span class="w"> </span>-o<span class="w"> </span>configS<span class="w"> </span>-x<span class="w"> </span>.dlm<span class="w"> </span>-s<span class="w"> </span>rod<span class="w"> </span>-r<span class="w"> </span>SDS<span class="w"> </span>-l<span class="w"> </span><span class="m">15</span><span class="w"> </span>-t<span class="w"> </span><span class="m">10</span><span class="w"> </span>--ldpd<span class="o">=</span><span class="m">0</span>.564622<span class="w"> </span>&gt;<span class="w"> </span>usr-out/shape_SDS_rod_l15_nt10.log
@@ -8603,42 +8162,6 @@ This time we use keyword <code>rod</code> (instead of <code>ring</code> or <code
 </div>
 </div>
 </div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>function:read_config() took: 0.0060460567474365234 sec
-
-function:read_field() took: 0.00026726722717285156 sec
-
-Converting usr-out/CONFIG_configS_SDS_rod_nmr208_lr15_nt10 to usr-out/configS_SDS_rod_nmr208_lr15_nt10.dcd and usr-out/configS_SDS_rod_nmr208_lr15_nt10.psf
-CONFIG file includes 1456 beads
-Volume of simulation box: 6.534788 nm by 6.565275 nm by 11.095930 nm
-
-Using DPD mass and length units set by user, calculating time unit accordingly
-DPD mass unit = 36.030560 u
-DPD length unit = 0.564622 nm (5.646220 angstroms)
-DPD time unit = 2.152578 ps
-Assumed DPD simulation timestep = 0.021526 ps
-
-function:read_config() took: 0.00592803955078125 sec
-
-function:main() took: 0.03882622718811035 sec
-
-</pre>
-</div>
-</div>
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>NGLWidget()</pre>
-</div>
-</div>
-</div>
-</div>
 </div>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=025ae094-9045-4b4e-adfa-0b13e266e208">
 <div class="jp-Cell-inputWrapper" tabindex="0">
@@ -8651,44 +8174,16 @@ function:main() took: 0.03882622718811035 sec
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=6bf4fa3f-9a89-452d-940b-de50f2cc133c">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=6bf4fa3f-9a89-452d-940b-de50f2cc133c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [15]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>ls<span class="w"> </span>usr-out
 </pre></div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>config1_SDS_ring_lr15.dcd		 configS_SDS_ring_lr15.dcd
-config1_SDS_ring_lr15_fxz.dcd		 configS_SDS_ring_lr15.psf
-config1_SDS_ring_lr15_fxz.psf		 configS_SDS_ring_lr15_rev.dcd
-config1_SDS_ring_lr15.psf		 configS_SDS_ring_lr15_rev.psf
-CONFIG_config1_SDS_ring_lr15		 configS_SDS_rod_nmr208_lr15_nt10.dcd
-CONFIG_config1_SDS_ring_lr15_fxz	 configS_SDS_rod_nmr208_lr15_nt10.psf
-CONFIG_configS_SDS_ball_nmf90_dm4A	 configS_SDS_ves_nmr638_lr16.dcd
-CONFIG_configS_SDS_ball_nmr80_lr16_dm4A  configS_SDS_ves_nmr638_lr16.psf
-CONFIG_configS_SDS_ring_lr15		 shape1_SDS_ring_lr15_fxz.log
-CONFIG_configS_SDS_ring_lr15_rev	 shape_SDS_ball_l16_dm4A.log
-CONFIG_configS_SDS_rod_nmr208_lr15_nt10  shape_SDS_ball_n90_dm4A.log
-CONFIG_configS_SDS_ves_nmr638_lr16	 shape_SDS_ring_lr15.log
-configS_SDS_ball_nmf90_dm4A.dcd		 shape_SDS_ring_lr15_rev.log
-configS_SDS_ball_nmf90_dm4A.psf		 shape_SDS_rod_l15_nt10.log
-configS_SDS_ball_nmr80_lr16_dm4A.dcd	 shape_SDS_ves_nmr540_lr16.log
-configS_SDS_ball_nmr80_lr16_dm4A.psf
-</pre>
 </div>
 </div>
 </div>

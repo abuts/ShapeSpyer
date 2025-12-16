@@ -424,6 +424,7 @@ class MolecularSystem(object):
         atoms_ecsl = {}
         sys_anames = []
         sys_mnames = []
+        sys_mcoms = dict()
         for mset in self.items:
             for mol in mset.items:
                 if not is_cg:
@@ -433,6 +434,8 @@ class MolecularSystem(object):
                         mol.setMassElems()
                 if mol.getName() not in sys_mnames:
                     sys_mnames.append(mol.getName())
+                    if mol.getName() in clist:
+                        sys_mcoms.update({mol.getName() : [mol.getRcom()]})
                     for atm in mol.items:
                         sys_anames.append(atm.getName())
                         if is_cg:
@@ -452,6 +455,8 @@ class MolecularSystem(object):
                         else:
                             atoms_mass.update({atm.getElems()[0] : atm.getMass()})
                             atoms_ecsl.update({atm.getElems()[0] : atm.getElemCSL()})
+                elif mol.getName() in clist:
+                    sys_mcoms[mol.getName()].append(mol.getRcom())
 
         if (len(atoms_mass.values()) > 0 and
             all( [ abs(em) > 1.0+TINY for em in atoms_mass.values() ] )):
@@ -526,12 +531,12 @@ class MolecularSystem(object):
 
         mol_not_found = [ mname for mname in clist if mname not in sys_mnames ]
         if len(mol_not_found) > 0:
-            clist = sys_mnames
-            # print(f"{self.__class__.__name__}.Densities(): "
-            #       f"Unrecognised molecules "
-            #       f"{mol_not_found} in requested molecule list {clist} / {sys_mnames}"
-            #       f"- skipping calculation ...")
-            # return None
+            #clist = sys_mnames
+            raise RuntimeError(f"{self.__class__.__name__}.Densities(): "
+                  f"Unrecognised molecules "
+                  f"{mol_not_found} in requested molecule list {clist} / {sys_mnames}"
+                  f"- skipping calculation ...")
+            return None
 
         # AB: refactor in a better way! - For now just go for 'all'
         # if is_cg:
@@ -571,7 +576,7 @@ class MolecularSystem(object):
 
         logger.info(f"Collecting histograms for {len(atms)} atoms on species {clist}")
               #f"{axyz[:10]}")
-
+        
         halst = []
         hlist = []
         rxyz = np.array([0.0, 0.0, 0.0])
@@ -668,6 +673,23 @@ class MolecularSystem(object):
                         if -1 < ibin < nbins:
                             hlist[la][0][1] = agrp
                             hlist[la][1][ibin] += 1.0
+            
+            #print(f"\nFinal halst = {halst}\n")
+            # finally add the COM histograms
+            # for im, mname in enumerate(sys_mnames):
+                # if mname in clist:
+            for mname in sys_mcoms.keys():
+                logger.info(f"Seeding COM histogram for molecule type {mname} ...")
+                hlist.append([[mname,mname], np.zeros(nbins)])
+                for rcom in sys_mcoms[mname]:
+                    # ibin = i_bin(rcom - rorg, dbin, is_zden)
+                    ibin = i_bin(rcom, dbin, is_zden)
+                    if -1 < ibin < nbins:
+                        hlist[-1][1][ibin] += 1.0
+            atomset = set([hatm[0][1] for hatm in hlist])
+            print(f"\nFinal atomset = {atomset}\n")
+
+        print(f"\nFinal [hatm[0] <- hlist] = {[hatm[0] for hatm in hlist]}\n")
 
         etime = time.time()
         logger.debug(f"Elapsed time after atom binning: {etime - stime}")
@@ -693,11 +715,19 @@ class MolecularSystem(object):
                     gntot.append(hist[0][1])
                     hgtot.append(hist[1])
                 ntot += sum(hist[1])
-                logger.info(
-                    f"Histogram for group '{hist[0][1]}' @ atom {hist[0][0]} "
-                    f"of {sum(hist[1])} counts:{NL_INDENT}"
-                    f"{hist[1].T}"
-                )
+
+                if hist[0][1] in clist:
+                    logger.debug(
+                        f"Histogram for molecule COMs  '{hist[0][1]}' of type {hist[0][0]} "
+                        f"of {sum(hist[1])} counts:{NL_INDENT}"
+                        f"{hist[1].T}"
+                    )
+                else:
+                    logger.debug(
+                        f"Histogram for group '{hist[0][1]}' @ atom {hist[0][0]} "
+                        f"of {sum(hist[1])} counts:{NL_INDENT}"
+                        f"{hist[1].T}"
+                    )
             etime = time.time()
             logger.debug(f"Elapsed time after groups binning: {etime - stime}")
             stime = etime
@@ -739,6 +769,22 @@ class MolecularSystem(object):
 
         if any(checkG):  # AB: Group contributions
             for ih, hist in enumerate(hgtot):
+
+                # Special treatment for molecule COM histograms
+                gname = gntot[ih]
+                if gname in clist:
+                    if is_all or gname in dlist:
+                        if accumH: histALL.update({ sz + 'hist_' + gname : hist})
+                        if printH:
+                            np.savetxt(bname+'_' + sz + 'hist_' + gname + '.dat',
+                                        np.column_stack((drange, hist+0.0)), fmt='%-0.3f %10.7f')
+                        histN = hist / dbinV
+                        if accumN: histALL.update({sz + 'nden_' + gname : histN})
+                        if printN:
+                            np.savetxt(bname + '_' + sz +'nden_' + gname + '.dat',
+                                        np.column_stack((drange, histN+0.0)), fmt='%-0.3f %10.7f')
+                    continue
+
                 gchsl = 0.0
                 chsl  = 0.0
                 gmass = 0.0
@@ -813,10 +859,10 @@ class MolecularSystem(object):
             histMA = np.zeros(nbins)
             for ih, hist in enumerate(halst):
                 natot += sum(hist[1])
-                logger.debug(
-                    f"Histogram for atoms '{hist[0]}' of {sum(hist[1])} "
-                    f"counts:{NL_INDENT}{np.column_stack((drange, hist[1]+0.0))}"
-                )
+                # logger.debug(
+                #     f"Histogram for atoms '{hist[0]}' of {sum(hist[1])} "
+                #     f"counts:{NL_INDENT}{np.column_stack((drange, hist[1]+0.0))}"
+                # )
                 aname = hist[0][0]
                 if is_all or aname in dlist:
                     if accumH: histALL.update({ sz+'hist_' + hist[0][0] : hist })
@@ -1033,7 +1079,7 @@ class MolecularSystem(object):
                 gntot.append(hist[0][1])
                 hgtot.append(hist[1])
             ntot += sum(hist[1])
-            logger.info(
+            logger.debug(
                 f"Histogram for group '{hist[0][1]}' @ atom {hist[0][0]} "
                 f"of {sum(hist[1])} counts:{NL_INDENT}{hist[1].T}"
             )

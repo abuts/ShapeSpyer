@@ -21,6 +21,7 @@ dependencies = [
     "scipy>=1.15.3",
     "tqdm>=4.67.1",
     "typeguard>=4.4.4",
+    "mdtraj"
 ]
 classifiers = [
   "Development Status :: 4 - Beta",

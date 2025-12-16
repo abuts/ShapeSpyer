@@ -20,7 +20,7 @@ Analyse and/or coarse-grain trajectory (.dcd) frame by frame.
 ##from __future__ import absolute_import
 
 __author__ = "Andrey Brukhno"
-__version__ = "0.2.0 (Beta)"
+__version__ = "0.2.4 (Beta)"
 
 import sys, os
 import argparse
@@ -52,6 +52,7 @@ from shapes.ioports.iotraj import DCDTrajectory
 from shapes.basics.help import beauty #, help
 
 logger = logging.getLogger("__main__")
+# logger = LogConfiguration(level=logging.INFO, file_name="ana-trajectory.log").logger
 
 def ana_traj(
         fpath_ref: str,
@@ -376,8 +377,11 @@ def main(argv: list[str]=sys.argv):
     Main function to handle command-line arguments and execute coarse-graining.
     """
 
-    LogConfiguration(level=logging.INFO, logger=logger)
-    # logger = LogConfiguration(level=logging.INFO).logger
+    log_file = "ana-trajectory.log"
+    logger = LogConfiguration(file_name=log_file).logger
+
+    #LogConfiguration(level=logging.INFO, logger=logger)
+    #logger = LogConfiguration(level=logging.INFO, file_name="ana-trajectory.log").logger
 
     sname = os.path.basename(argv[0])
 
@@ -488,14 +492,27 @@ def main(argv: list[str]=sys.argv):
 
     args = parser.parse_args()
 
+    log_config = LogConfiguration()
     if args.verbose:
-        # logger = LogConfiguration(level=logging.DEBUG).logger
-        LogConfiguration(level=logging.DEBUG, logger=logger)
-        logger.debug("Verbose (debug) output\n")
+        log_config.set_console_level(logging.WARNING)
+        log_config.set_file_level(logging.DEBUG)
+        # log_config.set_debug_formatting_for_files() # AB: uncomment to convert INFO into DEBUG
+        logger.info("Verbose mode is ON (DEBUG level)")
     else:
-        # logger = LogConfiguration(level=logging.INFO).logger
-        LogConfiguration(level=logging.INFO, logger=logger)
-        logger.info("Standard (info) output\n")
+        log_config.set_console_level(logging.ERROR)
+        log_config.set_file_level(logging.INFO)
+        logger.info("Verbose mode is OFF (INFO level)")
+
+    # if args.verbose:
+    #     logger = LogConfiguration(level=logging.DEBUG).logger
+    #     #LogConfiguration(level=logging.DEBUG, logger=logger)
+    #     logger.debug("Verbose (debug) output\n")
+    #     print(f"\n Verbose (debug) output enabled.\n")
+    # else:
+    #     logger = LogConfiguration(level=logging.INFO).logger
+    #     #LogConfiguration(level=logging.INFO, logger=logger)
+    #     logger.info("Standard (info) output\n")
+    #     print(f"\n Standard (info) output enabled.\n")
 
     if not args.inp or not args.ref:
         sys.exit(f"\nYou need to provide both input and reference structure files - "

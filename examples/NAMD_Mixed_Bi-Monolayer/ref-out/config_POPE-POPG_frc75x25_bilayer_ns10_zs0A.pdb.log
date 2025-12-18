@@ -84,10 +84,10 @@ INFO: utils.py.__init__::
     Created [] - empty (output) list of species
 
 INFO: iopdb.py.readInMols::
-    Reading PDB file './POPE1-POPG1.pdb' from line # 0 (file is_open = True)...
+    Reading PDB file 'inp/POPE1-POPG1.pdb' from line # 0 (file is_open = True)...
 
 INFO: iopdb.py.readInMols::
-    File './POPE1-POPG1.pdb' successfully read: lines = 254 & natms = 252
+    File 'inp/POPE1-POPG1.pdb' successfully read: lines = 254 & natms = 252
 
 INFO: utils.py.generate_shape::
     Added MoleculeSet => { index: 0, name: 'POPE', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;

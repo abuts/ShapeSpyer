@@ -14,10 +14,10 @@ flags:
   fxz: false
   rev: false
 input:
-  base: POPE1-POPG1
+  base: POPC1-PSM1-CHOL1-POPE1-POPG1
   ext: .pdb
-  file: POPE1-POPG1.pdb
-  path: .
+  file: POPC1-PSM1-CHOL1-POPE1-POPG1.pdb
+  path: inp
 lattice:
   nlatt:
   - 0
@@ -28,17 +28,34 @@ membrane:
   zsep: 0.0
 molecule:
   fracs:
-  - - 0.75
-    - 0.25
+  - - 0.33
+    - 0.33
+    - 0.33
+    - 0.0
+    - 0.0
+  - - 0.0
+    - 0.0
+    - 0.17
+    - 0.66
+    - 0.17
   mext:
   - 0
   - 0
+  - 0
+  - 0
+  - 0
   mint:
+  - 130
+  - 123
+  - 70
   - 121
   - 123
   molids:
   - 1
   resnames:
+  - POPC
+  - PSM
+  - CHL1
   - POPE
   - POPG
 output:

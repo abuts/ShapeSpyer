@@ -3,7 +3,7 @@
 <html lang="en">
 <head><meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>NAMD_POPC_bilayer_Tutorial</title><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
+<title>NAMD_POPC_Bilayer_Tutorial</title><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
 <style type="text/css">
     pre { line-height: 125%; }
 td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
@@ -7511,23 +7511,14 @@ a.anchor-link {
 <!-- End of mermaid configuration --></head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9937e9f9-4fd7-4aa6-9e3e-8713eca5e83c">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Example:-POPC-bilayer">Example: POPC bilayer<a class="anchor-link" href="#Example:-POPC-bilayer">¶</a></h2>
-</div>
-</div>
-</div>
-</div>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0da7432a-9b5b-4329-9557-d78f6ce527f9">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="NAMD-workflow-for-POPC-bilayer">NAMD workflow for POPC bilayer<a class="anchor-link" href="#NAMD-workflow-for-POPC-bilayer">¶</a></h2><hr/>
+<p><strong>NOTE:</strong> Before attempting to follow this tutorial, please make sure that the necessary packages are installed in their environment: <code>numpy</code>, <code>matplotlib</code>, <code>nglview</code>, <code>ipywidgets</code>. The Shapespyer installation instructions can be found here: <a href="https://simnavi.gitlab.io/shapespyer.io/installation.html">https://simnavi.gitlab.io/shapespyer.io/installation.html</a></p>
 <p>POPC is a zwitterionic phospholipid used commonly as the main component of a mammalian bilayer membrane.</p>
 <p><img alt="POPC molecule" src="_images/POPC.png"/></p>
 <p>In this tutorial, we will generate a POPC bilayer with Shapespyer. We will then:</p>
@@ -7538,50 +7529,6 @@ a.anchor-link {
 <li>Generate input files for minimisation, equilibration and production runs</li>
 <li>Run the simulations!</li>
 </ol>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=69bf42ea-0556-4e57-9538-730b74f939e3">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Prerequisites-and-necessary-imports:">Prerequisites and necessary imports:<a class="anchor-link" href="#Prerequisites-and-necessary-imports:">¶</a></h3><hr/>
-<h4 id="Installation-of-Shapespyer-from-the-Gitlab-repository:">Installation of Shapespyer from the Gitlab repository:<a class="anchor-link" href="#Installation-of-Shapespyer-from-the-Gitlab-repository:">¶</a></h4><p>In the browser navigate to <a href="https://gitlab.com/simnavi/shapespyer">https://gitlab.com/simnavi/shapespyer</a> and click on the <span style="background-color: #0070CC;"><font color="white">  Code ▼  </font></span> button.</p>
-<p>Under the drop-down menu <strong>Download source code</strong> select the preferred format (e.g. <code>zip</code> or <code>tar.gz</code>). Upon downloading, unpack the archive somewhere conventient, e.g. in your user <code>$HOME</code> or into the <code>Desktop</code> folder (use <code>'unzip'</code> or <code>'tar -xvf'</code> in a terminal).</p>
-<ul>
-<li>Alternatively, you can clone the entire <code>git</code> repository by typing in the command line (in a terminal):
-<code>git clone https://gitlab.com/simnavi/shapespyer.git</code></li>
-<li>Do the cloning from within the folder where you want the source code to reside (<code>$HOME</code> or <code>Desktop</code>)!</li>
-</ul>
-<p>Either way you should have obtained (created) the directory <code>'shapespyer'</code> with the entire codebase in it.</p>
-<p>We recommend using Shapespyer via <a href="https://docs.astral.sh/uv/">uv</a>. Read about <a href="https://docs.astral.sh/uv/getting-started/installation/">the uv installation here</a>.
-You can install Shapespyer scripts for the entire system by running:</p>
-<div class="highlight"><pre><span></span><span class="go">uv tool install git+https://gitlab.com/simnavi/shapespyer.git@main</span>
-</pre></div>
-<p>If you have a cloned repo run the following comand to start using the Shapespyer library:</p>
-<div class="highlight"><pre><span></span><span class="go">uv sync</span>
-</pre></div>
-<p>Run this command to use Shapespyer CLI tools from the local repo (where <code>.</code> is the path to the shapespyer repo):</p>
-<div class="highlight"><pre><span></span><span class="go">uv tool install . -e --force</span>
-</pre></div>
-<p>If you want to install the project environment with optional dependencies (like <code>mdtraj</code>), use the following command:</p>
-<div class="highlight"><pre><span></span><span class="go">uv sync --extra cg</span>
-</pre></div>
-<ul>
-<li><p>Wait for the installation to comlete... it may take a few minutes due to downloading and installing all the dependences (additional packages).</p>
-</li>
-<li><p>When the command line becomes available again, check if the package has been installed correctly by entering:</p>
-<p><code>shape -h</code></p>
-</li>
-</ul>
-<p>The full help screen for the script should appear.</p>
-<ul>
-<li>The documentation is located in <code>shapespyer/docs/_build/hmtl</code> (start browsing with <code>index.html</code>), but also in <code>Shapespyer_html.zip</code> which can be extracted and unpacked externally (recommended).</li>
-</ul>
-<p>Before attempting to follow this tutorial, user has to make sure that the necessary packages are installed in their environment: <code>numpy</code>, <code>matplotlib</code>, <code>nglview</code>, <code>ipywidgets</code>.</p>
 </div>
 </div>
 </div>
@@ -7632,8 +7579,9 @@ You can install Shapespyer scripts for the entire system by running:</p>
 <div class="jp-InputPrompt jp-InputArea-prompt">In [2]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># list the contents of dir</span>
-<span class="o">!</span>ls<span class="w"> </span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># list the contents of the 'inp' dir</span>
+<span class="c1"># !ls</span>
+<span class="o">!</span>ls<span class="w"> </span>inp
 </pre></div>
 </div>
 </div>
@@ -7646,19 +7594,8 @@ You can install Shapespyer scripts for the entire system by running:</p>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>config_POPC_bilayer_ns10_zs0A.pdb	    POPC-TIP3P-NA-CL_bilayer_equil.conf
-config_POPC_bilayer_ns10_zs0A.pdb.inp.yaml  POPC-TIP3P-NA-CL_bilayer.fix
-config_POPC_bilayer_ns10_zs0A.pdb.log	    POPC-TIP3P-NA-CL_bilayer_min.conf
-config_POPC_bilayer_ns10_zs0A.pdb.yaml	    POPC-TIP3P-NA-CL_bilayer.pdb
-config_POPC_bilayer_ns10_zs0A.psf	    POPC-TIP3P-NA-CL_bilayer_prod.conf
-equil_template.conf			    POPC-TIP3P-NA-CL_bilayer.psf
-min_template.conf			    prod_template.conf
-namd-bilayer-calculate-ndens-sld.log	    ref_files
-NAMD_POPC_Bilayer_Tutorial.html		    runs
-NAMD_POPC_bilayer_Tutorial.ipynb	    runs_AB
-ND_SLD					    shape.log
-POPC.pdb				    singlewat.pdb
-POPC.png				    toppar
+<pre>equil_template.conf  POPC.pdb		 singlewat.pdb
+min_template.conf    prod_template.conf
 </pre>
 </div>
 </div>
@@ -7684,7 +7621,8 @@ POPC.png				    toppar
 <div class="jp-InputPrompt jp-InputArea-prompt">In [3]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>cat<span class="w"> </span>POPC.pdb
+<div class="highlight hl-ipython3"><pre><span></span><span class="ch">#!cat inp/POPC.pdb</span>
+<span class="o">!</span>head<span class="w"> </span>inp/POPC.pdb
 </pre></div>
 </div>
 </div>
@@ -7707,132 +7645,6 @@ ATOM      5  C13 POPCA   1      -0.222  -2.018  11.969  1.00  0.00      A    C
 ATOM      6 H13A POPCA   1      -0.225  -2.752  12.761  1.00  0.00      A    H
 ATOM      7 H13B POPCA   1       0.347  -2.478  11.174  1.00  0.00      A    H
 ATOM      8 H13C POPCA   1       0.321  -1.190  12.400  1.00  0.00      A    H
-ATOM      9  C14 POPCA   1      -1.612  -0.790  10.423  1.00  0.00      A    C
-ATOM     10 H14A POPCA   1      -2.639  -0.829  10.093  1.00  0.00      A    H
-ATOM     11 H14B POPCA   1      -1.360   0.231  10.669  1.00  0.00      A    H
-ATOM     12 H14C POPCA   1      -0.912  -1.102   9.662  1.00  0.00      A    H
-ATOM     13  C15 POPCA   1      -2.242  -1.134  12.850  1.00  0.00      A    C
-ATOM     14 H15A POPCA   1      -1.837  -0.154  13.056  1.00  0.00      A    H
-ATOM     15 H15B POPCA   1      -2.091  -1.742  13.730  1.00  0.00      A    H
-ATOM     16 H15C POPCA   1      -3.302  -0.980  12.715  1.00  0.00      A    H
-ATOM     17  C11 POPCA   1      -3.887  -2.848  11.003  1.00  0.00      A    C
-ATOM     18 H11A POPCA   1      -4.232  -2.484  11.995  1.00  0.00      A    H
-ATOM     19 H11B POPCA   1      -4.385  -3.812  10.768  1.00  0.00      A    H
-ATOM     20  P   POPCA   1      -5.348  -1.753   9.168  1.00  0.00      A    P
-ATOM     21  O13 POPCA   1      -5.595  -0.383   9.566  1.00  0.00      A    O
-ATOM     22  O14 POPCA   1      -6.302  -2.795   9.531  1.00  0.00      A    O
-ATOM     23  O12 POPCA   1      -3.970  -1.995   9.851  1.00  0.00      A    O
-ATOM     24  O11 POPCA   1      -4.981  -1.795   7.640  1.00  0.00      A    O
-ATOM     25  C1  POPCA   1      -3.932  -2.520   7.052  1.00  0.00      A    C
-ATOM     26  HA  POPCA   1      -4.285  -2.725   6.018  1.00  0.00      A    H
-ATOM     27  HB  POPCA   1      -3.682  -3.511   7.486  1.00  0.00      A    H
-ATOM     28  C2  POPCA   1      -2.623  -1.763   6.939  1.00  0.00      A    C
-ATOM     29  HS  POPCA   1      -2.582  -1.208   7.900  1.00  0.00      A    H
-ATOM     30  O21 POPCA   1      -2.777  -0.772   5.947  1.00  0.00      A    O
-ATOM     31  C21 POPCA   1      -1.865   0.197   5.973  1.00  0.00      A    C
-ATOM     32  O22 POPCA   1      -0.973   0.362   6.813  1.00  0.00      A    O
-ATOM     33  C22 POPCA   1      -2.267   1.169   4.884  1.00  0.00      A    C
-ATOM     34  H2R POPCA   1      -3.173   1.730   5.200  1.00  0.00      A    H
-ATOM     35  H2S POPCA   1      -2.425   0.490   4.019  1.00  0.00      A    H
-ATOM     36  C3  POPCA   1      -1.452  -2.658   6.753  1.00  0.00      A    C
-ATOM     37  HX  POPCA   1      -1.422  -3.386   7.592  1.00  0.00      A    H
-ATOM     38  HY  POPCA   1      -0.496  -2.096   6.829  1.00  0.00      A    H
-ATOM     39  O31 POPCA   1      -1.540  -3.417   5.530  1.00  0.00      A    O
-ATOM     40  C31 POPCA   1      -0.769  -3.071   4.532  1.00  0.00      A    C
-ATOM     41  O32 POPCA   1       0.140  -2.241   4.567  1.00  0.00      A    O
-ATOM     42  C32 POPCA   1      -1.120  -3.860   3.307  1.00  0.00      A    C
-ATOM     43  H2X POPCA   1      -2.149  -4.280   3.317  1.00  0.00      A    H
-ATOM     44  H2Y POPCA   1      -0.534  -4.803   3.256  1.00  0.00      A    H
-ATOM     45  C23 POPCA   1      -1.275   2.333   4.574  1.00  0.00      A    C
-ATOM     46  H3R POPCA   1      -0.955   2.762   5.548  1.00  0.00      A    H
-ATOM     47  H3S POPCA   1      -1.895   3.064   4.013  1.00  0.00      A    H
-ATOM     48  C24 POPCA   1      -0.124   1.785   3.712  1.00  0.00      A    C
-ATOM     49  H4R POPCA   1      -0.559   1.116   2.939  1.00  0.00      A    H
-ATOM     50  H4S POPCA   1       0.599   1.205   4.325  1.00  0.00      A    H
-ATOM     51  C25 POPCA   1       0.703   2.846   3.019  1.00  0.00      A    C
-ATOM     52  H5R POPCA   1       0.961   3.668   3.721  1.00  0.00      A    H
-ATOM     53  H5S POPCA   1       0.098   3.364   2.245  1.00  0.00      A    H
-ATOM     54  C26 POPCA   1       2.011   2.311   2.397  1.00  0.00      A    C
-ATOM     55  H6R POPCA   1       1.861   1.508   1.645  1.00  0.00      A    H
-ATOM     56  H6S POPCA   1       2.727   1.959   3.171  1.00  0.00      A    H
-ATOM     57  C27 POPCA   1       2.556   3.461   1.488  1.00  0.00      A    C
-ATOM     58  H7R POPCA   1       2.957   4.238   2.174  1.00  0.00      A    H
-ATOM     59  H7S POPCA   1       1.730   3.855   0.859  1.00  0.00      A    H
-ATOM     60  C28 POPCA   1       3.645   2.891   0.549  1.00  0.00      A    C
-ATOM     61  H8R POPCA   1       3.113   2.216  -0.156  1.00  0.00      A    H
-ATOM     62  H8S POPCA   1       4.359   2.309   1.169  1.00  0.00      A    H
-ATOM     63  C29 POPCA   1       4.225   4.177  -0.063  1.00  0.00      A    C
-ATOM     64  H91 POPCA   1       4.684   4.845   0.680  1.00  0.00      A    H
-ATOM     65 C210 POPCA   1       4.285   4.458  -1.342  1.00  0.00      A    C
-ATOM     66 H101 POPCA   1       4.674   5.455  -1.597  1.00  0.00      A    H
-ATOM     67 C211 POPCA   1       3.750   3.728  -2.495  1.00  0.00      A    C
-ATOM     68 H11R POPCA   1       2.722   4.144  -2.563  1.00  0.00      A    H
-ATOM     69 H11S POPCA   1       3.712   2.629  -2.337  1.00  0.00      A    H
-ATOM     70 C212 POPCA   1       4.281   4.069  -3.940  1.00  0.00      A    C
-ATOM     71 H12R POPCA   1       4.220   5.160  -4.141  1.00  0.00      A    H
-ATOM     72 H12S POPCA   1       3.663   3.642  -4.758  1.00  0.00      A    H
-ATOM     73 C213 POPCA   1       5.721   3.534  -4.003  1.00  0.00      A    C
-ATOM     74 H13R POPCA   1       5.766   2.477  -3.665  1.00  0.00      A    H
-ATOM     75 H13S POPCA   1       6.405   4.132  -3.363  1.00  0.00      A    H
-ATOM     76 C214 POPCA   1       6.377   3.519  -5.402  1.00  0.00      A    C
-ATOM     77 H14R POPCA   1       6.042   2.618  -5.957  1.00  0.00      A    H
-ATOM     78 H14S POPCA   1       7.451   3.467  -5.120  1.00  0.00      A    H
-ATOM     79 C215 POPCA   1       6.143   4.755  -6.334  1.00  0.00      A    C
-ATOM     80 H15R POPCA   1       6.438   5.637  -5.726  1.00  0.00      A    H
-ATOM     81 H15S POPCA   1       5.058   4.771  -6.571  1.00  0.00      A    H
-ATOM     82 C216 POPCA   1       6.921   4.780  -7.565  1.00  0.00      A    C
-ATOM     83 H16R POPCA   1       7.960   4.556  -7.241  1.00  0.00      A    H
-ATOM     84 H16S POPCA   1       6.924   5.793  -8.021  1.00  0.00      A    H
-ATOM     85 C217 POPCA   1       6.396   3.829  -8.671  1.00  0.00      A    C
-ATOM     86 H17R POPCA   1       5.405   4.090  -9.100  1.00  0.00      A    H
-ATOM     87 H17S POPCA   1       6.183   2.845  -8.201  1.00  0.00      A    H
-ATOM     88 C218 POPCA   1       7.419   3.731  -9.870  1.00  0.00      A    C
-ATOM     89 H18R POPCA   1       7.080   2.929 -10.560  1.00  0.00      A    H
-ATOM     90 H18S POPCA   1       8.445   3.522  -9.496  1.00  0.00      A    H
-ATOM     91 H18T POPCA   1       7.406   4.715 -10.385  1.00  0.00      A    H
-ATOM     92  C33 POPCA   1      -0.830  -3.000   2.040  1.00  0.00      A    C
-ATOM     93  H3X POPCA   1       0.278  -2.920   2.035  1.00  0.00      A    H
-ATOM     94  H3Y POPCA   1      -1.222  -1.972   2.193  1.00  0.00      A    H
-ATOM     95  C34 POPCA   1      -1.345  -3.608   0.766  1.00  0.00      A    C
-ATOM     96  H4X POPCA   1      -2.431  -3.840   0.797  1.00  0.00      A    H
-ATOM     97  H4Y POPCA   1      -0.831  -4.573   0.570  1.00  0.00      A    H
-ATOM     98  C35 POPCA   1      -1.032  -2.798  -0.575  1.00  0.00      A    C
-ATOM     99  H5X POPCA   1       0.045  -2.530  -0.533  1.00  0.00      A    H
-ATOM    100  H5Y POPCA   1      -1.525  -1.802  -0.574  1.00  0.00      A    H
-ATOM    101  C36 POPCA   1      -1.505  -3.426  -1.911  1.00  0.00      A    C
-ATOM    102  H6X POPCA   1      -2.602  -3.530  -1.765  1.00  0.00      A    H
-ATOM    103  H6Y POPCA   1      -1.091  -4.447  -2.047  1.00  0.00      A    H
-ATOM    104  C37 POPCA   1      -1.115  -2.553  -3.161  1.00  0.00      A    C
-ATOM    105  H7X POPCA   1      -0.009  -2.544  -3.264  1.00  0.00      A    H
-ATOM    106  H7Y POPCA   1      -1.622  -1.566  -3.122  1.00  0.00      A    H
-ATOM    107  C38 POPCA   1      -1.761  -3.094  -4.443  1.00  0.00      A    C
-ATOM    108  H8X POPCA   1      -2.855  -3.216  -4.296  1.00  0.00      A    H
-ATOM    109  H8Y POPCA   1      -1.491  -4.163  -4.579  1.00  0.00      A    H
-ATOM    110  C39 POPCA   1      -1.349  -2.188  -5.648  1.00  0.00      A    C
-ATOM    111  H9X POPCA   1      -0.264  -2.213  -5.886  1.00  0.00      A    H
-ATOM    112  H9Y POPCA   1      -1.654  -1.168  -5.331  1.00  0.00      A    H
-ATOM    113 C310 POPCA   1      -2.148  -2.523  -6.913  1.00  0.00      A    C
-ATOM    114 H10X POPCA   1      -3.214  -2.565  -6.604  1.00  0.00      A    H
-ATOM    115 H10Y POPCA   1      -1.739  -3.469  -7.329  1.00  0.00      A    H
-ATOM    116 C311 POPCA   1      -1.814  -1.420  -7.906  1.00  0.00      A    C
-ATOM    117 H11X POPCA   1      -0.721  -1.244  -8.005  1.00  0.00      A    H
-ATOM    118 H11Y POPCA   1      -2.343  -0.478  -7.646  1.00  0.00      A    H
-ATOM    119 C312 POPCA   1      -2.433  -1.707  -9.284  1.00  0.00      A    C
-ATOM    120 H12X POPCA   1      -3.373  -2.283  -9.151  1.00  0.00      A    H
-ATOM    121 H12Y POPCA   1      -1.656  -2.272  -9.842  1.00  0.00      A    H
-ATOM    122 C313 POPCA   1      -2.615  -0.439 -10.124  1.00  0.00      A    C
-ATOM    123 H13X POPCA   1      -1.617   0.048 -10.151  1.00  0.00      A    H
-ATOM    124 H13Y POPCA   1      -3.499   0.070  -9.684  1.00  0.00      A    H
-ATOM    125 C314 POPCA   1      -2.874  -0.832 -11.560  1.00  0.00      A    C
-ATOM    126 H14X POPCA   1      -3.760  -1.477 -11.742  1.00  0.00      A    H
-ATOM    127 H14Y POPCA   1      -2.004  -1.385 -11.976  1.00  0.00      A    H
-ATOM    128 C315 POPCA   1      -3.135   0.378 -12.459  1.00  0.00      A    C
-ATOM    129 H15X POPCA   1      -2.252   1.042 -12.333  1.00  0.00      A    H
-ATOM    130 H15Y POPCA   1      -4.060   0.876 -12.098  1.00  0.00      A    H
-ATOM    131 C316 POPCA   1      -3.480  -0.027 -13.887  1.00  0.00      A    C
-ATOM    132 H16X POPCA   1      -4.277  -0.802 -13.882  1.00  0.00      A    H
-ATOM    133 H16Y POPCA   1      -2.605  -0.568 -14.306  1.00  0.00      A    H
-ATOM    134 H16Z POPCA   1      -3.860   0.816 -14.503  1.00  0.00      A    H
 </pre>
 </div>
 </div>
@@ -7858,7 +7670,7 @@ ATOM    134 H16Z POPCA   1      -3.860   0.816 -14.503  1.00  0.00      A    H
 <div class="jp-InputPrompt jp-InputArea-prompt">In [4]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">view</span> <span class="o">=</span> <span class="n">nv</span><span class="o">.</span><span class="n">show_structure_file</span><span class="p">(</span><span class="s1">'POPC.pdb'</span><span class="p">)</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">view</span> <span class="o">=</span> <span class="n">nv</span><span class="o">.</span><span class="n">show_structure_file</span><span class="p">(</span><span class="s1">'inp/POPC.pdb'</span><span class="p">)</span>
 <span class="n">view</span>
 </pre></div>
 </div>
@@ -7893,7 +7705,7 @@ ATOM    134 H16Z POPCA   1      -3.860   0.816 -14.503  1.00  0.00      A    H
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [4]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [5]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>shape<span class="w"> </span>-h
@@ -8042,16 +7854,33 @@ End of help (nothing done)
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=968b7861-dcb3-4f3a-b01c-ad2e71d5080f">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=968b7861-dcb3-4f3a-b01c-ad2e71d5080f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [5]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [6]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>shape<span class="w"> </span>--dio<span class="o">=</span>.,.<span class="w"> </span>-i<span class="w"> </span>POPC.pdb<span class="w"> </span>-o<span class="w"> </span>config<span class="w"> </span>-x<span class="w"> </span>.pdb<span class="w"> </span>--shape<span class="o">=</span><span class="s2">"bilayer"</span><span class="w"> </span>-r<span class="w"> </span><span class="s1">'POPC'</span><span class="w"> </span>--nside<span class="w"> </span><span class="m">10</span><span class="w"> </span>--origin<span class="w"> </span>cog
+<div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>shape<span class="w"> </span>--dio<span class="o">=</span>inp,.<span class="w"> </span>-i<span class="w"> </span>POPC.pdb<span class="w"> </span>-o<span class="w"> </span>config<span class="w"> </span>-x<span class="w"> </span>.pdb<span class="w"> </span>--shape<span class="o">=</span><span class="s2">"bilayer"</span><span class="w"> </span>-r<span class="w"> </span><span class="s1">'POPC'</span><span class="w"> </span>--nside<span class="w"> </span><span class="m">10</span><span class="w"> </span>--origin<span class="w"> </span>cog<span class="w"> </span>&gt;<span class="w"> </span>shape.log
+<span class="o">!</span><span class="w"> </span>ls<span class="w"> </span>-rt<span class="w"> </span>conf*
 </pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>config_POPC_bilayer_ns10_zs0A.pdb.inp.yaml
+config_POPC_bilayer_ns10_zs0A.pdb.yaml
+config_POPC_bilayer_ns10_zs0A.pdb.log
+config_POPC_bilayer_ns10_zs0A.pdb
+</pre>
 </div>
 </div>
 </div>
@@ -8083,11 +7912,12 @@ End of help (nothing done)
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [6]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [7]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">view</span> <span class="o">=</span> <span class="n">nv</span><span class="o">.</span><span class="n">show_structure_file</span><span class="p">(</span><span class="s1">'config_POPC_bilayer_ns10_zs0A.pdb'</span><span class="p">,</span> <span class="n">gui</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="c1"># view.gui_style = "NGL"</span>
+<span class="n">view</span><span class="o">.</span><span class="n">control</span><span class="o">.</span><span class="n">spin</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mf">0.7071</span><span class="p">,</span> <span class="mf">0.7071</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">)</span>
 <span class="n">view</span>
 </pre></div>
 </div>
@@ -8133,7 +7963,7 @@ End of help (nothing done)
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [7]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [8]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>namd-setup-psf<span class="w"> </span>--help
@@ -8183,7 +8013,7 @@ The script needs an input file (if not specified, it will be taken from the YAML
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [8]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [9]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>namd-setup-psf<span class="w"> </span>--inp<span class="w"> </span>config_POPC_bilayer_ns10_zs0A.pdb<span class="w"> </span>--out<span class="w"> </span>config_POPC_bilayer_ns10_zs0A.psf
@@ -8199,10 +8029,10 @@ The script needs an input file (if not specified, it will be taken from the YAML
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>function parse_pdb() took: 0.04468 seconds
-function parse_rtf() took: 0.04533 seconds
-function write_psf() took: 0.73338 seconds
-function main() took: 0.82980 seconds
+<pre>function parse_pdb() took: 0.04367 seconds
+function parse_rtf() took: 0.04288 seconds
+function write_psf() took: 0.71267 seconds
+function main() took: 0.80628 seconds
 </pre>
 </div>
 </div>
@@ -8225,7 +8055,7 @@ Let's look at the relevant options in <code>solvate.py</code> by running its hel
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [9]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [10]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>namd-solvate<span class="w"> </span>--help
@@ -8289,7 +8119,7 @@ Options:
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [10]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [11]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>namd-solvate<span class="w"> </span>--inp<span class="w"> </span>config_POPC_bilayer_ns10_zs0A.pdb,config_POPC_bilayer_ns10_zs0A.psf<span class="w">  </span>--out<span class="w"> </span>POPC-TIP3P-NA-CL_bilayer.pdb<span class="w"> </span>--zlayer<span class="w"> </span><span class="m">20</span><span class="w"> </span>--saltconc<span class="w"> </span><span class="m">0</span>.15<span class="w"> </span>--layer_type<span class="w"> </span>bilayer
@@ -8305,8 +8135,8 @@ Options:
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>function replace_water_with_ions() took: 0.16644 seconds
-function main() took: 1.16269 seconds
+<pre>function replace_water_with_ions() took: 0.17591 seconds
+function main() took: 1.64553 seconds
 </pre>
 </div>
 </div>
@@ -8328,7 +8158,7 @@ function main() took: 1.16269 seconds
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [11]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [12]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>tail<span class="w"> </span>-n<span class="w"> </span><span class="m">20</span><span class="w"> </span>POPC-TIP3P-NA-CL_bilayer.pdb
@@ -8385,11 +8215,12 @@ ATOM  41292  CLA CLA     7      29.499   1.756  40.218  1.00  0.00      CL
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [12]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [13]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">view</span> <span class="o">=</span> <span class="n">nv</span><span class="o">.</span><span class="n">show_structure_file</span><span class="p">(</span><span class="s1">'POPC-TIP3P-NA-CL_bilayer.pdb'</span><span class="p">,</span> <span class="n">gui</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="c1"># view.gui_style = "NGL"</span>
+<span class="n">view</span><span class="o">.</span><span class="n">control</span><span class="o">.</span><span class="n">spin</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mf">0.7071</span><span class="p">,</span> <span class="mf">0.7071</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">)</span>
 <span class="n">view</span>
 </pre></div>
 </div>
@@ -8424,7 +8255,7 @@ ATOM  41292  CLA CLA     7      29.499   1.756  40.218  1.00  0.00      CL
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [13]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [14]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>namd-setup-psf<span class="w"> </span>--in<span class="w"> </span>POPC-TIP3P-NA-CL_bilayer.pdb<span class="w"> </span>--out<span class="w"> </span>POPC-TIP3P-NA-CL_bilayer.psf
@@ -8440,10 +8271,10 @@ ATOM  41292  CLA CLA     7      29.499   1.756  40.218  1.00  0.00      CL
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>function parse_pdb() took: 0.06250 seconds
-function parse_rtf() took: 0.04364 seconds
-function write_psf() took: 0.80572 seconds
-function main() took: 0.92009 seconds
+<pre>function parse_pdb() took: 0.06302 seconds
+function parse_rtf() took: 0.04316 seconds
+function write_psf() took: 0.82797 seconds
+function main() took: 0.94230 seconds
 </pre>
 </div>
 </div>
@@ -8471,10 +8302,10 @@ function main() took: 0.92009 seconds
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [14]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [15]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>ls
+<div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>ls<span class="w"> </span>inp
 </pre></div>
 </div>
 </div>
@@ -8487,19 +8318,8 @@ function main() took: 0.92009 seconds
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>config_POPC_bilayer_ns10_zs0A.pdb	    POPC-TIP3P-NA-CL_bilayer_equil.conf
-config_POPC_bilayer_ns10_zs0A.pdb.inp.yaml  POPC-TIP3P-NA-CL_bilayer.fix
-config_POPC_bilayer_ns10_zs0A.pdb.log	    POPC-TIP3P-NA-CL_bilayer_min.conf
-config_POPC_bilayer_ns10_zs0A.pdb.yaml	    POPC-TIP3P-NA-CL_bilayer.pdb
-config_POPC_bilayer_ns10_zs0A.psf	    POPC-TIP3P-NA-CL_bilayer_prod.conf
-equil_template.conf			    POPC-TIP3P-NA-CL_bilayer.psf
-min_template.conf			    prod_template.conf
-namd-bilayer-calculate-ndens-sld.log	    ref_files
-NAMD_POPC_Bilayer_Tutorial.html		    runs
-NAMD_POPC_bilayer_Tutorial.ipynb	    runs_AB
-ND_SLD					    singlewat.pdb
-POPC.pdb				    toppar
-_images/POPC.png
+<pre>equil_template.conf  POPC.pdb		 singlewat.pdb
+min_template.conf    prod_template.conf
 </pre>
 </div>
 </div>
@@ -8527,7 +8347,7 @@ The help function of the script <code>namd-write-files.py</code> suggests us the
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [15]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [16]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>namd-setup-equil<span class="w"> </span>--help
@@ -8588,7 +8408,7 @@ Options:
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [16]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [17]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>namd-setup-equil<span class="w">  </span>--struct<span class="w"> </span>POPC-TIP3P-NA-CL_bilayer<span class="w"> </span>--out_min<span class="w"> </span>POPC-TIP3P-NA-CL_bilayer_min.conf<span class="w"> </span>--out_equil<span class="w"> </span>POPC-TIP3P-NA-CL_bilayer_equil.conf<span class="w"> </span>--out_prod<span class="w"> </span>POPC-TIP3P-NA-CL_bilayer_prod.conf<span class="w"> </span>--temp<span class="w"> </span><span class="m">300</span><span class="w"> </span>--steps_min<span class="w"> </span><span class="m">100</span><span class="w"> </span>--steps_equil<span class="w"> </span><span class="m">1000</span><span class="w"> </span>--steps_prod<span class="w"> </span><span class="m">1000</span>
@@ -8613,7 +8433,7 @@ Options:
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [17]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [18]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>ls<span class="w"> </span>-nrt
@@ -8629,32 +8449,28 @@ Options:
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>total 26444
--rw-rw-r-- 1 1000 1000 1579924 Dec  3 19:15 NAMD_POPC_Bilayer_Tutorial.html
--rw-rw-r-- 1 1000 1000   10636 Dec  3 19:15 POPC.pdb
--rw-rw-r-- 1 1000 1000    1393 Dec  3 19:15 prod_template.conf
--rw-rw-r-- 1 1000 1000    5654 Dec  3 19:15 POPC.png
--rw-rw-r-- 1 1000 1000    1608 Dec  3 19:15 min_template.conf
--rw-rw-r-- 1 1000 1000    1561 Dec  3 19:15 equil_template.conf
-drwxrwxr-x 2 1000 1000    4096 Dec  3 19:15 ref_files
+<pre>total 26752
+-rw-rw-r-- 1 1000 1000 1579924 Dec  3 19:15 NAMD_POPC_Bilayer_Tutorial0.html
 drwxrwxr-x 2 1000 1000    4096 Dec  3 19:15 runs
--rw-rw-r-- 1 1000 1000     312 Dec  3 19:15 singlewat.pdb
 drwxrwxr-x 2 1000 1000    4096 Dec  3 19:15 toppar
 drwxrwxr-x 2 1000 1000    4096 Dec  5 11:30 ND_SLD
-drwxrwxr-x 6 1000 1000    4096 Dec  6 01:23 runs_AB
--rw-rw-r-- 1 1000 1000  750199 Dec 10 17:21 namd-bilayer-calculate-ndens-sld.log
--rw-rw-r-- 1 1000 1000     592 Dec 10 17:48 config_POPC_bilayer_ns10_zs0A.pdb.inp.yaml
--rw-rw-r-- 1 1000 1000     600 Dec 10 17:48 config_POPC_bilayer_ns10_zs0A.pdb.yaml
--rw-rw-r-- 1 1000 1000    4805 Dec 10 17:48 config_POPC_bilayer_ns10_zs0A.pdb.log
--rw-rw-r-- 1 1000 1000 1474114 Dec 10 17:48 config_POPC_bilayer_ns10_zs0A.pdb
--rw-rw-r-- 1 1000 1000  124418 Dec 10 17:55 NAMD_POPC_bilayer_Tutorial.ipynb
--rw-rw-r-- 1 1000 1000 7820167 Dec 10 17:55 config_POPC_bilayer_ns10_zs0A.psf
--rw-rw-r-- 1 1000 1000 3179614 Dec 10 17:55 POPC-TIP3P-NA-CL_bilayer.pdb
--rw-rw-r-- 1 1000 1000 8866987 Dec 10 17:56 POPC-TIP3P-NA-CL_bilayer.psf
--rw-rw-r-- 1 1000 1000 3179614 Dec 10 17:56 POPC-TIP3P-NA-CL_bilayer.fix
--rw-rw-r-- 1 1000 1000    1700 Dec 10 17:56 POPC-TIP3P-NA-CL_bilayer_min.conf
--rw-rw-r-- 1 1000 1000    1743 Dec 10 17:56 POPC-TIP3P-NA-CL_bilayer_equil.conf
--rw-rw-r-- 1 1000 1000    1550 Dec 10 17:56 POPC-TIP3P-NA-CL_bilayer_prod.conf
+-rw-rw-r-- 1 1000 1000  473096 Dec 10 17:57 NAMD_POPC_Bilayer_TutorialN.html
+-rw-rw-r-- 1 1000 1000  473096 Dec 18 19:11 NAMD_POPC_Bilayer_Tutorial.html
+drwxrwxr-x 2 1000 1000    4096 Dec 18 19:13 _images
+drwxrwxr-x 2 1000 1000    4096 Dec 18 19:18 ref-out
+drwxrwxr-x 2 1000 1000    4096 Dec 18 19:18 inp
+-rw-rw-r-- 1 1000 1000  156645 Dec 18 19:30 NAMD_POPC_Bilayer_Tutorial.ipynb
+-rw-rw-r-- 1 1000 1000     594 Dec 18 19:31 config_POPC_bilayer_ns10_zs0A.pdb.inp.yaml
+-rw-rw-r-- 1 1000 1000     602 Dec 18 19:31 config_POPC_bilayer_ns10_zs0A.pdb.yaml
+-rw-rw-r-- 1 1000 1000    4685 Dec 18 19:31 config_POPC_bilayer_ns10_zs0A.pdb.log
+-rw-rw-r-- 1 1000 1000 1474114 Dec 18 19:31 config_POPC_bilayer_ns10_zs0A.pdb
+-rw-rw-r-- 1 1000 1000 7820167 Dec 18 19:31 config_POPC_bilayer_ns10_zs0A.psf
+-rw-rw-r-- 1 1000 1000 3179614 Dec 18 19:31 POPC-TIP3P-NA-CL_bilayer.pdb
+-rw-rw-r-- 1 1000 1000 8984420 Dec 18 19:31 POPC-TIP3P-NA-CL_bilayer.psf
+-rw-rw-r-- 1 1000 1000 3179614 Dec 18 19:31 POPC-TIP3P-NA-CL_bilayer.fix
+-rw-rw-r-- 1 1000 1000    1700 Dec 18 19:31 POPC-TIP3P-NA-CL_bilayer_min.conf
+-rw-rw-r-- 1 1000 1000    1743 Dec 18 19:31 POPC-TIP3P-NA-CL_bilayer_equil.conf
+-rw-rw-r-- 1 1000 1000    1550 Dec 18 19:31 POPC-TIP3P-NA-CL_bilayer_prod.conf
 </pre>
 </div>
 </div>
@@ -8676,7 +8492,7 @@ drwxrwxr-x 6 1000 1000    4096 Dec  6 01:23 runs_AB
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [18]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [19]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>head<span class="w"> </span>-22<span class="w"> </span>POPC-TIP3P-NA-CL_bilayer.fix
@@ -8746,7 +8562,7 @@ ATOM     20    P POPC    1     -27.285 -23.915  25.423  1.00  1.00      M
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [19]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [20]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>cat<span class="w"> </span>POPC-TIP3P-NA-CL_bilayer_min.conf
@@ -8866,7 +8682,7 @@ minimize              100
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [20]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [21]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>diff<span class="w"> </span>POPC-TIP3P-NA-CL_bilayer_min.conf<span class="w"> </span>POPC-TIP3P-NA-CL_bilayer_equil.conf
@@ -8944,7 +8760,7 @@ minimize              100
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [21]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [22]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>diff<span class="w"> </span>POPC-TIP3P-NA-CL_bilayer_equil.conf<span class="w"> </span>POPC-TIP3P-NA-CL_bilayer_prod.conf
@@ -9013,7 +8829,7 @@ minimize              100
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [22]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [23]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>ls<span class="w"> </span>-nrt<span class="w"> </span>runs
@@ -9085,7 +8901,7 @@ minimize              100
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [23]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [24]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>namd-bilayer-calculate-ndens-sld<span class="w"> </span>--help
@@ -9144,7 +8960,7 @@ Options:
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [24]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [25]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>namd-bilayer-calculate-ndens-sld<span class="w"> </span>-r<span class="w"> </span>runs/POPC-NA-CL-TIP3_bilayer.pdb<span class="w"> </span>-d<span class="w"> </span>runs/POPC-NA-CL-TIP3_bilayer_prod.dcd<span class="w"> </span>-t<span class="w"> </span>runs/POPC-NA-CL-TIP3_bilayer.psf<span class="w"> </span>-b<span class="w"> </span><span class="m">0</span>.5<span class="w"> </span>--sld<span class="w"> </span>&gt;<span class="w"> </span>namd-bilayer-calculate-ndens-sld.log
@@ -9169,7 +8985,7 @@ Options:
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [25]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [26]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>ls<span class="w"> </span>-nrt<span class="w"> </span>ND_SLD
@@ -9186,153 +9002,153 @@ Options:
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>total 620
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 N_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 H12B_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 H12A_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 C12_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 H13C_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 H13B_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 H13A_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 C13_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 C14_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 H14C_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 H14B_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 H14A_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 H15C_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 H15B_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 H15A_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 C15_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 H11B_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 H11A_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 C11_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 P_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 O14_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 O13_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 O12_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 O11_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 HA_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 C1_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 HS_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 HB_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 C2_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 O22_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 O21_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 C22_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 C21_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 H2S_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 H2R_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 C3_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 O31_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 HY_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 HX_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 C31_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 O32_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 H2X_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 C32_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 H3S_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 H3R_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 H2Y_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 C23_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 H4S_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 H4R_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 C24_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 H5S_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 H5R_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 C26_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 C25_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 H6S_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 H6R_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 C27_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 H8R_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 H7S_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 H7R_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 C28_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 H91_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 H8S_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 C29_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 H11R_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 H101_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 C211_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 C210_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 H12R_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 H11S_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 C212_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 H13S_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 H13R_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 H12S_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 C213_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 H14S_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 H14R_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 C214_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 H15S_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 H15R_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 C216_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 C215_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 H16S_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 H16R_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 C217_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 H18R_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 H17S_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 H17R_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 C218_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 H18T_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 H18S_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 C33_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 H4X_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 H3Y_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 H3X_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 C34_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 H5X_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 H4Y_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 C35_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 H6Y_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 H6X_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 H5Y_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 C36_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 H7Y_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 H7X_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 C37_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 H8Y_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 H8X_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 C39_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 C38_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 H9Y_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 H9X_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 C310_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 H10Y_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 H10X_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 C311_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 H11Y_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 H11X_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 C312_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 H13X_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 H12Y_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 H12X_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 C313_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 H14X_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 H13Y_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 C314_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 H15Y_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 H15X_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 H14Y_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 C315_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 H16Y_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 H16X_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 C316_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 OH2_TIP3.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 H2_TIP3.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 H1_TIP3.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 H16Z_POPC.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 SOD_SOD.dat
--rw-rw-r-- 1 1000 1000 3908 Dec 10 17:56 CLA_CLA.dat
--rw-rw-r-- 1 1000 1000 4244 Dec 10 17:56 SLD_N.dat
--rw-rw-r-- 1 1000 1000 4412 Dec 10 17:56 SLD_H.dat
--rw-rw-r-- 1 1000 1000 4244 Dec 10 17:56 SLD_C.dat
--rw-rw-r-- 1 1000 1000 4244 Dec 10 17:56 SLD_P.dat
--rw-rw-r-- 1 1000 1000 4244 Dec 10 17:56 SLD_O.dat
--rw-rw-r-- 1 1000 1000 4244 Dec 10 17:56 SLD_S.dat
--rw-rw-r-- 1 1000 1000 4244 Dec 10 17:56 SLD_O_water.dat
--rw-rw-r-- 1 1000 1000 4412 Dec 10 17:56 SLD_H_water.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 N_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 C12_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 H13A_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 H12B_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 H12A_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 C13_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 H13C_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 H13B_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 C14_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 H14A_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 H14C_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 H14B_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 C15_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 H15C_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 H15B_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 H15A_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 C11_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 P_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 H11B_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 H11A_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 O14_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 O13_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 O12_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 O11_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 HB_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 HA_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 C1_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 O21_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 HS_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 C2_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 O22_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 C22_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 C21_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 HX_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 H2S_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 H2R_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 C3_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 O31_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 HY_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 C31_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 O32_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 H2Y_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 H2X_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 C32_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 H3S_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 H3R_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 C23_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 H4S_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 H4R_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 C25_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 C24_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 H6R_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 H5S_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 H5R_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 C26_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 H7R_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 H6S_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 C27_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 H8S_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 H8R_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 H7S_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 C28_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 H91_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 H101_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 C29_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 C210_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 H11S_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 H11R_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 C211_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 H12S_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 H12R_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 C213_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 C212_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 H14R_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 H13S_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 H13R_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 C214_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 H15R_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 H14S_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 C215_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 H16S_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 H16R_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 H15S_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 C216_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 H17S_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 H17R_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 C218_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 C217_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 H18T_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 H18S_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 H18R_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 C33_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 H3Y_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 H3X_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 C34_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 H5X_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 H4Y_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 H4X_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 C35_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 H6Y_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 H6X_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 H5Y_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 C36_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 H7Y_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 H7X_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 C37_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 H8Y_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 H8X_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 C39_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 C38_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 H9Y_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 H9X_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 H10X_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 C310_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 H11Y_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 H11X_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 H10Y_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 C311_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 H12Y_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 H12X_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 C312_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 H13Y_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 H13X_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 C314_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 C313_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 H14Y_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 H14X_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 C315_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 H16X_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 H15Y_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 H15X_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 C316_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 OH2_TIP3.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 H1_TIP3.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 H16Z_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 H16Y_POPC.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 SOD_SOD.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 H2_TIP3.dat
+-rw-rw-r-- 1 1000 1000 3908 Dec 18 19:32 CLA_CLA.dat
+-rw-rw-r-- 1 1000 1000 4244 Dec 18 19:32 SLD_N.dat
+-rw-rw-r-- 1 1000 1000 4412 Dec 18 19:32 SLD_H.dat
+-rw-rw-r-- 1 1000 1000 4244 Dec 18 19:32 SLD_C.dat
+-rw-rw-r-- 1 1000 1000 4244 Dec 18 19:32 SLD_P.dat
+-rw-rw-r-- 1 1000 1000 4244 Dec 18 19:32 SLD_O.dat
+-rw-rw-r-- 1 1000 1000 4244 Dec 18 19:32 SLD_S.dat
+-rw-rw-r-- 1 1000 1000 4244 Dec 18 19:32 SLD_O_water.dat
+-rw-rw-r-- 1 1000 1000 4412 Dec 18 19:32 SLD_H_water.dat
 </pre>
 </div>
 </div>
@@ -9354,7 +9170,7 @@ Options:
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [26]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [27]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">filename</span> <span class="o">=</span> <span class="s1">'ND_SLD/P_POPC.dat'</span>
@@ -9396,7 +9212,7 @@ Options:
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [27]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [28]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">filename</span> <span class="o">=</span> <span class="s1">'ND_SLD/SLD_P.dat'</span>

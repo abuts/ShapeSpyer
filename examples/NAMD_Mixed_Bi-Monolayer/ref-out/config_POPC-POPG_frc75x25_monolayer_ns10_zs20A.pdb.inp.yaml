@@ -17,7 +17,7 @@ input:
   base: POPC1-POPG1
   ext: .pdb
   file: POPC1-POPG1.pdb
-  path: .
+  path: inp
 lattice:
   nlatt:
   - 0
@@ -30,12 +30,8 @@ molecule:
   fracs:
   - - 0.75
     - 0.25
-  mext:
-  - 0
-  - 0
-  mint:
-  - 130
-  - 123
+  mext: []
+  mint: []
   molids:
   - 1
   resnames:

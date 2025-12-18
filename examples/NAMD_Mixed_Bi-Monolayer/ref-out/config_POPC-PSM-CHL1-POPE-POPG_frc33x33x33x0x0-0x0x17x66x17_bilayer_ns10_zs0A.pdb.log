@@ -64,6 +64,9 @@ INFO: shape_structure.py.main::
 INFO: shape_structure.py.main::
     Doing: input 'POPC1-PSM1-CHOL1-POPE1-POPG1.pdb' => output 'None'
 
+WARNING! options.py.dump_validated_yaml::
+    dump Yaml file .inp.yaml exists, overwriting!
+
 INFO: utils.py.__init__::
     Initial user-provided output name = None
 
@@ -81,10 +84,10 @@ INFO: utils.py.__init__::
     Created [] - empty (output) list of species
 
 INFO: iopdb.py.readInMols::
-    Reading PDB file './POPC1-PSM1-CHOL1-POPE1-POPG1.pdb' from line # 0 (file is_open = True)...
+    Reading PDB file 'inp/POPC1-PSM1-CHOL1-POPE1-POPG1.pdb' from line # 0 (file is_open = True)...
 
 INFO: iopdb.py.readInMols::
-    File './POPC1-PSM1-CHOL1-POPE1-POPG1.pdb' successfully read: lines = 589 & natms = 587
+    File 'inp/POPC1-PSM1-CHOL1-POPE1-POPG1.pdb' successfully read: lines = 589 & natms = 587
 
 INFO: utils.py.generate_shape::
     Added MoleculeSet => { index: 0, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;

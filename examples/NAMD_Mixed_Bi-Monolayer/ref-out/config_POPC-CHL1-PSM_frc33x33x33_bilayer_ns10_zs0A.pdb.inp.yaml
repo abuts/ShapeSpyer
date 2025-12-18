@@ -17,7 +17,7 @@ input:
   base: POPC1-CHOL1-PSM1
   ext: .pdb
   file: POPC1-CHOL1-PSM1.pdb
-  path: .
+  path: inp
 lattice:
   nlatt:
   - 0

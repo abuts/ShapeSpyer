@@ -14,10 +14,10 @@ flags:
   fxz: false
   rev: false
 input:
-  base: POPE1-POPG1
+  base: POPC1-POPG1
   ext: .pdb
-  file: POPE1-POPG1.pdb
-  path: .
+  file: POPC1-POPG1.pdb
+  path: inp
 lattice:
   nlatt:
   - 0
@@ -25,17 +25,21 @@ lattice:
   - 0
 membrane:
   nside: 10
-  zsep: 0.0
+  zsep: 2.0
 molecule:
   fracs:
   - - 0.75
     - 0.25
-  mext: []
-  mint: []
+  mext:
+  - 0
+  - 0
+  mint:
+  - 130
+  - 123
   molids:
   - 1
   resnames:
-  - POPE
+  - POPC
   - POPG
 output:
   base: config
@@ -54,7 +58,7 @@ shape:
   nmols: 0
   rmin:
   - 0.25
-  stype: bilayer
+  stype: monolayer
   turns: 0
 smiles:
   dbcis: []

@@ -181,14 +181,16 @@ class TestShape:
             if ishape == 5 or ishape == -5:  # after 242 change
                 assert shape.is_vesicle
 
-    def test_is_full_vesicle(self, ishapes: dict[ShapeType, int]):
-        for shape, _ in ishapes.items():
-            # TODO potential bug, why vesp is not assessed as well?
-            # 188, 190 inpPars.getShapeType()=='ves'
-            if shape.name == "VES":
-                assert shape.is_vesicle and not shape.is_pinned
-            else:
-                assert not shape.is_vesicle or shape.is_pinned
+    # AB: there is no functionality associated with shape.is_pinned
+    # AB: so I removed everything related to 'pinned' shapes
+    # def test_is_full_vesicle(self, ishapes: dict[ShapeType, int]):
+    #     for shape, _ in ishapes.items():
+    #         # TODO potential bug, why vesp is not assessed as well?
+    #         # 188, 190 inpPars.getShapeType()=='ves'
+    #         if shape.name == "VES":
+    #             assert shape.is_vesicle and not shape.is_pinned
+    #         else:
+    #             assert not shape.is_vesicle or shape.is_pinned
 
     def test_can_have_fracs(self, ishapes: dict[ShapeType, int]):
         for shape, ishape in ishapes.items():
@@ -236,14 +238,16 @@ class TestShape:
             else:
                 assert not shape.is_monolayer
 
-    def test_is_pinned(self, ishapes: dict[ShapeType, int]):
-        for shape, ishape in ishapes.items():
-            # 242 inpPars.setFlagPin(ishape < 0)
-            # removed 'smiles' and 'monolayer' from pinned, doesn't make sense
-            if ishape < 0 and not ishape == -8: #-1:
-                assert shape.is_pinned
-            else:
-                assert not shape.is_pinned
+    # AB: there is no functionality associated with shape.is_pinned
+    # AB: so I removed everything related to 'pinned' shapes
+    # def test_is_pinned(self, ishapes: dict[ShapeType, int]):
+    #     for shape, ishape in ishapes.items():
+    #         # 242 inpPars.setFlagPin(ishape < 0)
+    #         # removed 'smiles' and 'monolayer' from pinned, doesn't make sense
+    #         if ishape < 0 and not ishape == -8: #-1:
+    #             assert shape.is_pinned
+    #         else:
+    #             assert not shape.is_pinned
 
 
     def test_is_lattice(self, ishapes: dict[ShapeType, int]):

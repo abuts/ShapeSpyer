@@ -157,19 +157,6 @@ class TestAssets:
 
         assets.sync()
 
-        for key in starting_index.keys():
-            vals1 = local_index._index[key]
-            vals2 = starting_index[key]
-            if vals1 == vals2:
-                continue
-            print(key)
-            print(vals1)
-            print("---------")
-            print(vals2)
-            print("xxxx")
-            print(vals1 == vals2)
-            break
-
         assert local_index._index == starting_index
 
     def test_registry(self, remote_index, local_index):

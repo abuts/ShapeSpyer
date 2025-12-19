@@ -4,22 +4,30 @@ build-backend = "hatchling.build"
 
 [project]
 name = "Shapespyer"
-authors = [{name = "Andrey Brukhno", email = "andrey.brukhno@stfc.ac.uk"}]
+authors = [
+  {name = "Andrey Brukhno", email = "andrey.brukhno@stfc.ac.uk"},
+  {name = "Michael Seatom", email = "michael.seaton@stfc.ac.uk"},
+  {name = "Valeria Losasso", email = "valeria.losasso@stfc.ac.uk"},
+  {name = "Mariam Demir", email = "mariam.demir@stfc.ac.uk"},
+  {name = "Saul Beck", email = "saul.beck@stfc.ac.uk"},
+  {name = "Ales Kutsepau", email = "ales.kutsepau@ess.eu"},
+]
 description = "Python toolkit for generation and equilibration of complex soft matter systems"
 version = "0.2.3"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
     "docopt>=0.6.2",
-    "jupyter>=1.1.1",
     "matplotlib>=3.8",
     "numpy>=2.0.2",
     "pandas>=2.3.0",
+    "platformdirs>=4.3.8",
     "pooch>=1.8.2",
     "psutil>=7.0.0",
     "pyyaml>=6.0.2",
     "scipy>=1.15.3",
     "tqdm>=4.67.1",
+    "typeguard>=4.4.4",
 ]
 classifiers = [
   "Development Status :: 4 - Beta",
@@ -31,7 +39,10 @@ classifiers = [
 license-files = ["LICENSE"]
 
 [project.optional-dependencies]
-cg = [
+extras = [
+  "jupyter>=1.1.1",
+  "ipywidgets>=8.1.7",
+  "nglview>3.1.4",
   "mdtraj"
 ]
 
@@ -42,6 +53,7 @@ Repository="https://gitlab.com/simnavi/shapespyer.git"
 [project.scripts]
 ana-solution = "scripts.ana_solution:main"
 ana-solvent = "scripts.ana_solvent:main"
+ana-trajectory = "scripts.ana_trajectory:main"
 convert-aa2cg = "scripts.convert_aa2cg:main"
 dlm-ana-density = "scripts.dlm_ana_density:main"
 dlm-ana-gyration = "scripts.dlm_ana_gyration:main"
@@ -67,8 +79,7 @@ gmx-posres-gro = "scripts.bash_cli:gmx_posres_gro"
 gmx-run-for = "scripts.bash_cli:gmx_equilibrate"
 gmx-setup-equil = "scripts.bash_cli:gmx_setup_equil"
 gmx-setup-multi = "scripts.bash_cli:gmx_setup_multi"
-namd-bilayer-calculate-ndens = "scripts.namd_bilayer_calculate_ndens:main"
-namd-bilayer-calculate-sld = "scripts.namd_bilayer_calculate_sld:main"
+namd-bilayer-calculate-ndens-sld = "scripts.namd_bilayer_calculate_ndens_sld:main"
 namd-bilayer-postprocessing = "scripts.namd_bilayer_postprocessing:main"
 namd-setup-equil = "scripts.namd_setup_equil:main"
 namd-setup-psf = "scripts.namd_setup_psf:main"
@@ -87,7 +98,6 @@ include = [
   "CITATION"
 ]
 
-
 [tool.ruff]
 target-version = "py310"
 line-length = 89
@@ -97,10 +107,8 @@ extend-select = ["E501", "UP006", "F401"]
 
 [dependency-groups]
 dev = [
-    "ipywidgets>=8.1.7",
-    "jupyter>=1.1.1",
-    "nglview>=3.1.4",
     "pytest>=8.4.1",
+    "pytest-cov>=7.0.0",
     "pytest-mock>=3.14.1",
     "ruff>=0.12.9",
 ]

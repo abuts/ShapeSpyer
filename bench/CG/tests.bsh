@@ -38,6 +38,20 @@ fi
 # echo "PATH=$PATH"
 # echo
 
+if [ ! -d inp ]; then
+  echo
+  echo "Input directory './inp/' not found - cannot proceed without it!"
+  echo
+  exit 1
+fi
+
+if [ ! -d ref ]; then
+  echo
+  echo "Reference directory './ref/' not found - new tests will be created!"
+  mkdir -v ref
+  echo
+fi
+
 echo
 echo "> ${OTIME}convert-aa2cg --map inp/DPPC_martini.map --itp inp/DPPC_martini.itp --inp inp/DPPC_AA_conf.pdb --out ./DPPC_CG_conf_pdb2.pdb 2>&1 > convert-aa2cg_pdb2pdb.log"
 
@@ -99,15 +113,19 @@ ret=$?
 [[ $ret -ne 0 ]] && exit $ret
 
 echo
-echo "> ${OTIME}namd-bilayer-calculate-ndens -r ref/DPPC-wTIP3_3frames_cg4-dmax3.5.pdb -d ref/DPPC-wTIP3_3frames_cg4-dmax3.5.dcd -s DPPC-wTIP3_3frames_cg4-dmax3.5_cell.dat > namd-bilayer-calculate-ndens_DPPC-wTIP3_3frames_cg4-dmax3.5.log"
+echo "> ${OTIME}namd-bilayer-calculate-ndens-sld -r ref/DPPC-wTIP3_3frames_cg4-dmax3.5.pdb -d ref/DPPC-wTIP3_3frames_cg4-dmax3.5.dcd -s DPPC-wTIP3_3frames_cg4-dmax3.5_cell.dat -o . > namd-bilayer-calculate-ndens_DPPC-wTIP3_3frames_cg4-dmax3.5.log"
 
-${OTIME}namd-bilayer-calculate-ndens -r ref/DPPC-wTIP3_3frames_cg4-dmax3.5.pdb -d ref/DPPC-wTIP3_3frames_cg4-dmax3.5.dcd -s DPPC-wTIP3_3frames_cg4-dmax3.5_cell.dat > namd-bilayer-calculate-ndens_DPPC-wTIP3_3frames_cg4-dmax3.5.log
+${OTIME}namd-bilayer-calculate-ndens-sld -r ref/DPPC-wTIP3_3frames_cg4-dmax3.5.pdb -d ref/DPPC-wTIP3_3frames_cg4-dmax3.5.dcd -s DPPC-wTIP3_3frames_cg4-dmax3.5_cell.dat -o . > namd-bilayer-calculate-ndens_DPPC-wTIP3_3frames_cg4-dmax3.5.log
 
 ./check_output.bsh '*.dat' "namd-bilayer-calculate-ndens_DPPC-wTIP3_3frames_cg4-dmax3.5.log"
 
 ret=$?
 [[ $ret -ne 0 ]] && exit $re
 #|| exit 0
+
+# remove (default) output directory
+#rm -r ND_SLD
+
 
 # Comment out the below tests as too time-consuming (not to overflow GitLab runner's quota)
 

@@ -7,8 +7,10 @@
 
 """
 
-# This software is provided under The Modified BSD-3-Clause License (Consistent with Python 3 licenses).
-# Refer to and abide by the Copyright detailed in LICENSE file found in the root directory of the library!
+# This software is provided under The Modified BSD-3-Clause License 
+# (Consistent with Python 3 licenses).
+# Refer to and abide by the Copyright detailed in LICENSE file found 
+# in the root directory of the library.
 
 ##################################################
 #                                                #
@@ -21,17 +23,7 @@
 
 ##from __future__ import absolute_import
 __author__ = "Andrey Brukhno"
-__version__ = "0.2.0 (Beta)"
 
-# TODO: unify the coding style:
-# TODO: CamelNames for Classes, camelNames for functions/methods & variables (where meaningful)
-# TODO: hint on method/function return data type(s), same for the interface arguments
-# TODO: one empty line between functions/methods & groups of interrelated imports
-# TODO: two empty lines between Classes & after all the imports done
-# TODO: classes and (lengthy) methods/functions must finish with a closing comment: '# end of <its name>'
-# TODO: meaningful DocStrings right after the definition (def) of Class/method/function/module
-# TODO: comments must be meaningful and start with '# ' (hash symbol followed by a space)
-# TODO: insightful, especially lengthy, comments must be prefixed by develoer's initials as follows:
 
 import logging
 import sys
@@ -68,7 +60,7 @@ def timing(func):
         ts = time()
         result = func(*args, **kwargs)
         te = time()
-        logger.debug(f"function {func.__name__}() took: {sec2hms(te-ts)}\n")
+        logger.debug(f"function {func.__name__}() took: {sec2hms(te-ts)}")
 
         return result
 
@@ -178,19 +170,18 @@ def get_mins(axyz):
         mini = []
         vmin[0] = min(axyz, key=lambda x: x[0])[0]
         mini.append([i for i, xxx in enumerate(axyz) if vmin[0] == xxx[0]])
-        logger.debug(f"\nget_mins(0): Min(x) = {vmin[0]} @ {mini[0]}")
-        # +"\n")
-        # " @ " +str( [(i, xxx.index(xmin)) for i, xxx in enumerate(axyz) if xmin in xxx] )+"\n")
+        logger.debug(f"get_mins(0): Min(x) = {vmin[0]} @ {mini[0]}")
+        # " @ " +str( [(i, xxx.index(xmin)) for i, xxx in enumerate(axyz) if xmin in xxx] ))
 
         vmin[1] = min(axyz, key=lambda y: y[1])[1]
         mini.append([i for i, yyy in enumerate(axyz) if vmin[1] == yyy[1]])
-        logger.debug(f"get_mins(1): Min(y) = {vmin[1]} @ {mini[1]}")  # +"\n")
-        # " @ " +str( [(i, yyy.index(ymin)) for i, yyy in enumerate(axyz) if ymin in yyy] )+"\n")
+        logger.debug(f"get_mins(1): Min(y) = {vmin[1]} @ {mini[1]}")
+        # " @ " +str( [(i, yyy.index(ymin)) for i, yyy in enumerate(axyz) if ymin in yyy] ))
 
         vmin[2] = min(axyz, key=lambda z: z[2])[2]
         mini.append([i for i, zzz in enumerate(axyz) if vmin[2] == zzz[2]])
-        logger.debug(f"get_mins(2): Min(z) = {vmin[2]} @ {mini[2]}\n")
-        # " @ " +str( [(i, zzz.index(zmin)) for i, zzz in enumerate(axyz) if zmin in zzz] )+"\n")
+        logger.debug(f"get_mins(2): Min(z) = {vmin[2]} @ {mini[2]}")
+        # " @ " +str( [(i, zzz.index(zmin)) for i, zzz in enumerate(axyz) if zmin in zzz] ))
 
         for k in range(len(mini)):
             imin[k] = mini[k][int(len(mini[k]) / 2)]
@@ -210,20 +201,18 @@ def get_maxs(axyz):
         maxi = []
         vmax[0] = max(axyz, key=lambda x: x[0])[0]
         maxi.append([i for i, xxx in enumerate(axyz) if vmax[0] == xxx[0]])
-        logger.debug(f"\nget_maxs(0): Max(x) = {vmax[0]} @ {maxi[0]}")
-        # +"\n")
-        # " @ " +str( [(i, xxx.index(xmax)) for i, xxx in enumerate(axyz) if xmax in xxx] )+"\n")
+        logger.debug(f"get_maxs(0): Max(x) = {vmax[0]} @ {maxi[0]}")
+        # " @ " +str( [(i, xxx.index(xmax)) for i, xxx in enumerate(axyz) if xmax in xxx] ))
 
         vmax[1] = max(axyz, key=lambda y: y[1])[1]
         maxi.append([i for i, yyy in enumerate(axyz) if vmax[1] == yyy[1]])
         logger.debug(f"get_maxs(1): Max(y) = {vmax[1]} @ {maxi[1]}")
-        # +"\n")
-        # " @ " +str( [(i, yyy.index(ymax)) for i, yyy in enumerate(axyz) if ymax in yyy] )+"\n")
+        # " @ " +str( [(i, yyy.index(ymax)) for i, yyy in enumerate(axyz) if ymax in yyy] ))
 
         vmax[2] = max(axyz, key=lambda z: z[2])[2]
         maxi.append([i for i, zzz in enumerate(axyz) if vmax[2] == zzz[2]])
-        logger.debug(f"get_maxs(2): Max(z) = {vmax[2]} @ {maxi[2]}\n")
-        # " @ " +str( [(i, zzz.index(zmax)) for i, zzz in enumerate(axyz) if zmax in zzz] )+"\n")
+        logger.debug(f"get_maxs(2): Max(z) = {vmax[2]} @ {maxi[2]}")
+        # " @ " +str( [(i, zzz.index(zmax)) for i, zzz in enumerate(axyz) if zmax in zzz] ))
 
         for k in range(len(maxi)):
             imax[k] = maxi[k][int(len(maxi[k]) / 2)]

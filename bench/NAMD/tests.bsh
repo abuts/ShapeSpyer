@@ -3,6 +3,8 @@
 SNAME="${0##*/}"
 OTIME=''
 BENCH=''
+INPDIR="inp"
+REFDIR="ref"
 
 if [ "$1" == "-h" ] || [ "$1" == "--help" ]; then
 cat <<EOF
@@ -10,9 +12,9 @@ cat <<EOF
 ///////////////////////////////////////////////////////////////////////////////////
 //                                                                               //
 //   Workflow for running Gromacs MD jobs for complex multi-component systems    //
-//   by Dr Andrey Brukhno (c) 2020-2024, Daresbury Laboratory, SCD, STFC, UKRI   //
+//   by Dr Andrey Brukhno (c) 2020-2025, Daresbury Laboratory, SCD, STFC, UKRI   //
 //                                                                               //
-//   Aggregator for CI/CD testing of shape - structure generation script      //
+//   Aggregator for CI/CD testing of shape - structure generation script         //
 //                                                                               //
 ///////////////////////////////////////////////////////////////////////////////////
 
@@ -59,402 +61,94 @@ else
   fi
 fi
 
+if [ ! -d ${INPDIR} ]; then
+  echo
+  echo "Input directory './${INPDIR}/' not found - cannot proceed without it!"
+  echo
+  exit 1
+fi
+
+if [ ! -d ${REFDIR} ]; then
+  echo
+  echo "Reference directory './${REFDIR}/' not found - new tests will be created!"
+  mkdir -v ${REFDIR}
+  echo
+fi
+
 ###########################
 
-#./test_shape.bsh POPC-single.pdb ".pdb" POPC bilayer "--nside=10 --origin=cob"
-${OTIME}./test_shape.bsh GRO_SO4C12_smiles_az.gro ".gro" SDS bilayer "--nside=10"
+# SDS bilayer generation
+${OTIME}./test_shape.bsh SO4C12_smiles_az.gro ".gro" SDS bilayer "--nside=10"
 
-#[[ $? -gt 0 ]] && exit 1
+# SDS monolayer generation
+${OTIME}./test_shape.bsh SO4C12_smiles_az.gro ".pdb" SDS monolayer "--nside=10"
 
-#./test_shape.bsh POPC-single.pdb ".pdb" POPC bilayer "--nside=10 --origin=cob"
-#${OTIME}./test_shape.bsh GRO_SO4C12_smiles_az.gro ".pdb" SDS bilayer "--nside=10"
+# POPC bilayer generation with dmin and zsep
+${OTIME}./test_shape.bsh POPC_single.pdb ".gro" POPC bilayer "--nside=10 --dmin=0.6 --zsep=4.0"
 
-#[[ $? -gt 0 ]] && exit 1
+# POPC bilayer generation
+${OTIME}./test_shape.bsh POPC_single.pdb ".pdb" POPC bilayer "--nside=10"
 
-#./test_shape.bsh POPC-single.pdb ".pdb" POPC bilayer "--nside=10 --origin=cob"
-#${OTIME}./test_shape.bsh GRO_SO4C12_smiles_az.gro ".gro" SDS monolayer "--nside=10"
+# PSF generation test
+${OTIME}./test_namd.bsh "namd-setup-psf --inp ${REFDIR}/YAML_POPC_single_POPC_bilayer_ns10_zs0A.pdb --out YAML_POPC_single_POPC_bilayer_ns10_zs0A.psf" YAML_POPC_single_POPC_bilayer_ns10_zs0A.psf
 
-#[[ $? -gt 0 ]] && exit 1
+# Solvation/ionisation test
+${OTIME}./test_namd.bsh "namd-solvate --inp ${REFDIR}/YAML_POPC_single_POPC_bilayer_ns10_zs0A.pdb,${REFDIR}/YAML_POPC_single_POPC_bilayer_ns10_zs0A.psf \
+--layer_type bilayer --out YAML_POPC_single_POPC_bilayer_ns10_zs0A_solvated.pdb --zlayer 20 --saltconc 0.15" YAML_POPC_single_POPC_bilayer_ns10_zs0A_solvated.pdb
 
-#./test_shape.bsh POPC-single.pdb ".pdb" POPC bilayer "--nside=10 --origin=cob"
-${OTIME}./test_shape.bsh GRO_SO4C12_smiles_az.gro ".pdb" SDS monolayer "--nside=10"
+# PSF generation test of the solvated/ionised structure
+${OTIME}./test_namd.bsh "namd-setup-psf --inp ${REFDIR}/YAML_POPC_single_POPC_bilayer_ns10_zs0A_solvated.pdb --out YAML_POPC_single_POPC_bilayer_ns10_zs0A_solvated.psf" YAML_POPC_single_POPC_bilayer_ns10_zs0A_solvated.psf
 
-#[[ $? -gt 0 ]] && exit 1
+# NAMD Input generation test
+./test_namd.bsh "namd-setup-equil --struct ${INPDIR}/POPC-NA-CL-TIP3_bilayer --temp 300 --steps_min 10   --steps_equil 10   --steps_prod 10 --out_min POPC-NA-CL-TIP3_bilayer_min.conf --out_equil POPC-NA-CL-TIP3_bilayer_equil.conf --out_prod POPC-NA-CL-TIP3_bilayer_prod.conf > equil_setup.log"
 
-#./test_shape.bsh POPC-single.pdb ".pdb" POPC bilayer "--nside=10 --origin=cob"
-${OTIME}./test_shape.bsh POPC-single.pdb ".gro" POPC bilayer "--nside=10 --dmin=0.6 --zsep=4.0"
+./check_output.bsh "POPC-NA-CL-TIP3_bilayer_min.conf POPC-NA-CL-TIP3_bilayer_equil.conf POPC-NA-CL-TIP3_bilayer_prod.conf" 
 
-#[[ $? -gt 0 ]] && exit 1
+# test on ND and SLD calculation
+namd-bilayer-calculate-ndens-sld -r ${INPDIR}/POPC-NA-CL-TIP3_bilayer.pdb -d ${REFDIR}/runs/POPC-NA-CL-TIP3_bilayer_prod.dcd -o . --sld > namd-bilayer-calculate-ndens-sld_POPC-NA-CL-TIP3_bilayer.log
 
-#./test_shape.bsh POPC-single.pdb ".pdb" POPC bilayer "--nside=10 --origin=cob"
-#${OTIME}./test_shape.bsh POPC-single.pdb ".pdb" POPC bilayer "--nside=10 --dmin=0.6 --zsep=4.0"
+./check_output.bsh '*.dat' "namd-bilayer-calculate-ndens-sld_POPC-NA-CL-TIP3_bilayer_equil.log"
 
-#[[ $? -gt 0 ]] && exit 1
+ret=$?
+[[ $ret -ne 0 ]] && exit $ret
 
-#./test_shape.bsh POPC-single.pdb ".pdb" POPC bilayer "--nside=10 --origin=cob"
-${OTIME}./test_shape.bsh POPC-single.pdb ".pdb" POPC bilayer "--nside=10"
+# POPC monolayer structure generation
+${OTIME}./test_shape.bsh POPC_single.pdb ".pdb" POPC monolayer "--nside=10 --zsep 2"
 
-#[[ $? -gt 0 ]] && exit 1
+# PSF generation test
+${OTIME}./test_namd.bsh "namd-setup-psf --inp ${REFDIR}/YAML_POPC_single_POPC_monolayer_ns10_zs20A.pdb --out YAML_POPC_single_POPC_monolayer_ns10_zs20A.psf" YAML_POPC_single_POPC_monolayer_ns10_zs20A.psf
 
-#./test_shape.bsh POPC-single.pdb ".pdb" POPC bilayer "--nside=10 --origin=cob"
-#${OTIME}./test_shape.bsh POPC-single.pdb ".gro" POPC bilayer "--nside=10"
+# Test on multicomponent monolayer structure generation 
+input_pdb="POPC-DMPC_singles.pdb"
+output_prefix="CLI_POPC-DMPC_singles"
+output_file="${output_prefix}_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.pdb"
+REFOUT="${REFDIR}/${output_file}"
+${OTIME}./test_shape.bsh ${input_pdb} ".pdb" POPC,DMPC monolayer "--nside 10 --zsep 2 --fracs [0.7,0.3]"
 
-#[[ $? -gt 0 ]] && exit 1
+ret=$?
+[[ $ret -ne 0 ]] && exit $ret
 
-REF="YAML_POPC-single_POPC_bilayer_ns10_zsep0A.pdb"
+# PSF topology generation
+${OTIME}./test_namd.bsh "namd-setup-psf --inp ${REFDIR}/YAML_POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.pdb --out YAML_POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.psf" YAML_POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.psf
 
-if [ -f "ref/${REF}" ]; then
-
-  #echo
-  #cp -v ref/YAML_POPC-single_POPC_bilayer_ns10_zsep0_cob.pdb ref/YAML_POPC-single_POPC_bilayer_ns10_zsep0.pdb
-  [[ ! -f "inp/${REF}" ]] && cp -v "ref/${REF}" "inp/${REF}"
-
-  echo
-  echo "> namd-setup-psf --inp "inp/${REF}" --out POPC_bilayer.psf"
-  #echo "> namd-setup-psf --yaml inp/input_POPC-single_POPC_bilayer_ns10_zsep0.yaml --out POPC_bilayer.psf"
-  #echo
-
-  #${OTIME}namd-setup-psf --yaml inp/input_POPC-single_POPC_bilayer_ns10_zsep0.yaml --out POPC_bilayer.psf
-  ${OTIME}namd-setup-psf --inp "inp/${REF}" --out POPC_bilayer.psf
-
-  if [ -f POPC_bilayer.psf ] ; then
-    if [ -f ref/POPC-single_POPC_bilayer_ns10_zsep0A.psf ]; then
-
-      DIFF="$(diff -q ref/POPC-single_POPC_bilayer_ns10_zsep0A.psf POPC_bilayer.psf)"
-
-      if [ "$DIFF" != "" ]; then
-        echo
-        echo "TEST FAILED - Files must not differ: "
-        echo "ref/POPC-single_POPC_bilayer_ns10_zsep0A.psf"
-        echo "./POPC_bilayer.psf"
-        echo
-        [[ ! -d ./fails ]] && mkdir ./fails
-        mv -fv *psf *diff ./fails/
-        exit 1
-      else
-        echo
-        echo "TEST PASSED"
-      fi
-      rm -v POPC_bilayer.psf
-    else
-      echo
-      echo "Output file 'ref/POPC-single_POPC_bilayer_ns10_zsep0A.psf' not found! - NEW TEST CASE CREATED"
-      echo
-      mv -v ./POPC_bilayer.psf ref/POPC-single_POPC_bilayer_ns10_zsep0A.psf
-    fi
-  else
-    echo
-    echo "Output file './POPC_bilayer.psf' not found! - TEST FAILED"
-    echo
-    exit 1
-  fi
-else
-  echo
-  echo "Reference file ref/${REF} not found - TEST FAILED"
-  echo
-  exit 1
-fi
-
-###########
-if [ -f inp/ionized.pdb ]; then
-
-  echo
-  echo "> namd-setup-equil --struct inp/ionized --temp 300 --steps_min 10 --steps_equil 10 --steps_prod 10"
-  ${OTIME} namd-setup-equil --struct inp/ionized --temp 300 --steps_min 10 --steps_equil 10 --steps_prod 10
-
-  if [ -f min.conf ]; then
-    if [ -f ref/min.conf ]; then
-      DIFF="$(diff -q ref/min.conf min.conf)"
-
-      if [ "$DIFF" != "" ]; then
-        echo
-        echo "TEST FAILED - Files must not differ: "
-        echo "ref/min.conf"
-        echo "./min.conf"
-        echo
-        [[ ! -d ./fails ]] && mkdir ./fails
-        mv -fv *conf *diff ./fails/
-        exit 1
-      else
-        echo
-        echo "TEST 1 PASSED - min.conf"
-      fi
-      rm -v min.conf
-    else
-      echo
-      echo "Output file 'ref/min.conf' not found! - NEW TEST CASE CREATED"
-      echo
-      mv -v ./min.conf ref/min.conf
-    fi
-  else
-    echo
-    echo "Output file './min.conf' not found! - TEST FAILED"
-    echo
-    exit 1
-  fi
-  if [ -f equil.conf ]; then
-    if [ -f ref/equil.conf ]; then
-      DIFF="$(diff -q ref/equil.conf equil.conf)"
-
-      if [ "$DIFF" != "" ]; then
-        echo
-        echo "TEST FAILED - Files must not differ: "
-        echo "ref/equil.conf"
-        echo "./equil.conf"
-        echo
-        [[ ! -d ./fails ]] && mkdir ./fails
-        mv -fv *conf *diff ./fails/
-        exit 1
-      else
-        echo
-        echo "TEST 2 PASSED - equil.conf"
-      fi
-      rm -v equil.conf
-    else
-      echo
-      echo "Output file 'ref/equil.conf' not found! - NEW TEST CASE CREATED"
-      echo
-      mv -v ./equil.conf ref/equil.conf
-    fi
-  else
-    echo
-    echo "Output file './equil.conf' not found! - TEST FAILED"
-    echo
-    exit 1
-  fi
-  if [ -f prod_1.conf ]; then
-    if [ -f ref/prod_1.conf ]; then
-      DIFF="$(diff -q ref/prod_1.conf prod_1.conf)"
-
-      if [ "$DIFF" != "" ]; then
-        echo
-        echo "TEST FAILED - Files must not differ: "
-        echo "ref/prod_1.conf"
-        echo "./prod_1.conf"
-        echo
-        [[ ! -d ./fails ]] && mkdir ./fails
-        mv -fv *conf *diff ./fails/
-        exit 1
-      else
-        echo
-        echo "TEST 3 PASSED - prod_1.conf"
-      fi
-      rm -v prod_1.conf
-    else
-      echo
-      echo "Output file 'ref/prod_1.conf' not found! - NEW TEST CASE CREATED"
-      echo
-      mv -v ./prod_1.conf ref/prod_1.conf
-    fi
-  else
-    echo
-    echo "Output file './prod_1.conf' not found! - TEST FAILED"
-    echo
-    exit 1
-  fi
-fi
-############################################
-# TESTS MONOLAYER #
-
-#./test_shape.bsh POPC-single.pdb ".pdb" POPC bilayer "--nside=10 --origin=cob"
-#${OTIME}./test_shape.bsh POPC-single.pdb ".gro" POPC monolayer "--nside=10 --zsep=2"
-
-#[[ $? -gt 0 ]] && exit 1
-
-${OTIME}./test_shape.bsh POPC-single.pdb ".pdb" POPC monolayer "--nside=10 --zsep 2"
-
-REF="YAML_POPC-single_POPC_monolayer_ns10_zsep20A.pdb"
-
-if [ -f "ref/${REF}" ]; then
-
-  [[ ! -f "inp/${REF}" ]] && cp -v "ref/${REF}" "inp/${REF}"
-
-  echo
-  echo "> namd-setup-psf --inp inp/${REF} --out POPC_monolayer.psf"
-
-  ${OTIME}namd-setup-psf --inp "inp/${REF}" --out POPC_monolayer.psf
-
-  if [ -f POPC_monolayer.psf ] ; then
-    if [ -f ref/POPC-single_POPC_monolayer_ns10_zsep20A.psf ]; then
-
-      DIFF="$(diff -q ref/POPC-single_POPC_monolayer_ns10_zsep20A.psf POPC_monolayer.psf)"
-
-      if [ "$DIFF" != "" ]; then
-        echo
-        echo "TEST FAILED - Files must not differ: "
-        echo "ref/POPC-single_POPC_monolayer_ns10_zsep20A.psf"
-        echo "./POPC_monolayer.psf"
-        echo
-        [[ ! -d ./fails ]] && mkdir ./fails
-        mv -fv *psf *diff ./fails/
-        exit 1
-      else
-        echo
-        echo "TEST PASSED"
-      fi
-      rm -v POPC_monolayer.psf
-    else
-      echo
-      echo "Output file 'ref/POPC-single_POPC_monolayer_ns10_zsep20A.psf' not found! - NEW TEST CASE CREATED"
-      echo
-      mv -v ./POPC_monolayer.psf ref/POPC-single_POPC_monolayer_ns10_zsep20A.psf
-    fi
-  else
-    echo
-    echo "Output file './POPC_monolayer.psf' not found! - TEST FAILED"
-    echo
-    exit 1
-  fi
-else
-  echo
-  #echo "Reference file ref/config_POPC_monolayer_ns10_zsep20A.pdb not found - TEST FAILED"
-  echo "Reference file ref/${REF} not found - TEST FAILED"
-  echo
-  exit 1
-fi
-
-# Test on multicomponent (mono)layer
-# AB: commenting it out to be able to finish the merge/rebase for 'packaging' branch
-
-# Define input
-input_pdb="input.pdb"
-output_prefix="random_mix"
-output_file="${output_prefix}_POPC-DMPC_frc70x30_monolayer_ns10_zsep20A.pdb"
-
-REF="ref/${output_file}"
-
-# Run shape with randomised fractions
-echo
-echo "> shape -v --dio=inp,. -i "$input_pdb" -o "$output_prefix" -x .pdb -s monolayer -r POPC,DMPC --nside 10 --zsep 2 --frc 0.7,0.3 > shape.log"
-
-shape -v --dio=inp,. -i "$input_pdb" -o "$output_prefix" -x .pdb -s monolayer -r POPC,DMPC --nside 10 --zsep 2 --frc 0.7,0.3 > shape.log
-
-# Check that PDB exists
-if [ ! -f "$output_file" ]; then
-    echo "TEST FAILED: Output PDB file not found: $output_file"
-    [[ ! -d ./fails ]] && mkdir ./fails
-    mv -fv *pdb *psf *diff *log *yaml ./fails/
-    exit 1
-fi
-
-# Count POPC/DMPC
-n_popc=$(grep -c 'N POPC' "$output_file")
-n_dmpc=$(grep -c 'N DMPC' "$output_file")
-total=$((n_popc + n_dmpc))
-
-if [ "$total" -eq 0 ]; then
-    echo "TEST FAILED: No POPC or DMPC found in $output_file"
-    [[ ! -d ./fails ]] && mkdir ./fails
-    mv -fv *psf *pdb *diff *log *yaml ./fails/
-    exit 1
-fi
-
-if [ ! -f "ref/$output_file" ]; then
-    echo "NEW REFERENCE (TEST?) ADDED: Reference PDB file not found: ref/$output_file"
-    # [[ ! -d ./ref ]] && mkdir ./ref
-    mv -fv *pdb *psf *diff *log *yaml ./ref/
-    # exit 1
-else
-    DIFF="$(diff -q ref/${output_file} ./${output_file})"
-    if [ "$DIFF" != "" ]; then
-      echo
-      echo "TEST FAILED - Files must not differ: "
-      echo "ref/${output_file}"
-      echo "./${output_file}"
-      echo
-      [[ ! -d ./fails ]] && mkdir ./fails
-      mv -fv *psf *diff ./fails/
-      exit 1
-    else
-      echo
-      echo "TEST PASSED"
-    fi
-#    rm -v ${output_file}
-fi
-
-#actual_ratio=$(echo "$n_popc / $total" | bc -l)
-#target_ratio=0.7
-#tolerance=0.05
-#
-#abs_diff=$(awk -v a="$actual_ratio" -v b="$target_ratio" 'BEGIN { print (a > b) ? (a - b) : (b - a) }')
-#echo "> POPC count: $n_popc, DMPC count: $n_dmpc, POPC ratio: $actual_ratio"
-
-echo "POPC count: $n_popc, DMPC count: $n_dmpc"
-
-if [ "$n_popc" -eq 140 ] && [ "$n_dmpc" -eq 60 ]; then
-#if (( $(echo "$abs_diff <= $tolerance" | bc -l) )); then
-  echo
-  #echo "TEST PASSED: Molecule ratio within tolerance"
-  echo "TEST PASSED: Molecule numbers are correct"
-  echo
-  echo "> namd-setup-psf --inp ${REF} --out POPC-DMPC_monolayer.psf"
-
-  ${OTIME}namd-setup-psf --inp ${REF} --out POPC-DMPC_monolayer.psf
-
-  if [ -f POPC-DMPC_monolayer.psf ] ; then
-
-    if [ -f ref/POPC-DMPC_monolayer.psf ]; then
-
-      DIFF="$(diff -q ref/POPC-DMPC_monolayer.psf POPC-DMPC_monolayer.psf)"
-
-      if [ "$DIFF" != "" ]; then
-        echo
-        echo "TEST FAILED - Files must not differ: "
-        echo "ref/POPC-DMPC_monolayer.psf"
-        echo "./POPC-DMPC_monolayer.psf"
-        echo
-        [[ ! -d ./fails ]] && mkdir ./fails
-        mv -fv *pdb *psf *diff *log *yaml ./fails/
-        exit 1
-      else
-        echo
-        echo "TEST PASSED"
-        rm ${output_file}
-        rm input-dump.yaml
-        rm shape.log
-        rm POPC-DMPC_monolayer.psf
-      fi
-    else
-      echo
-      echo "Output file 'ref/POPC-DMPC_monolayer.psf' not found! - NEW TEST CASE CREATED"
-      echo
-      mv -v ./POPC-DMPC_monolayer.psf ref/POPC-DMPC_monolayer.psf
-    fi
-  else
-    echo
-    echo "Output file 'POPC-DMPC_monolayer.psf' not found! - TEST FAILED"
-    echo
-    [[ ! -d ./fails ]] && mkdir ./fails
-    mv -fv *pdb *psf *diff *log *yaml ./fails/
-    exit 1
-  fi
-else
-  echo
-  echo "POPC count: $n_popc =?= 140, DMPC count: $n_dmpc =?= 60 - TEST FAILED "
-  #echo "FAIL: Molecule ratio ($actual_ratio) not within ±$tolerance of $target_ratio"
-  [[ ! -d ./fails ]] && mkdir ./fails
-  mv -fv *pdb *psf *diff *log *yaml ./fails/
-  exit 1
-fi
 
 ########### TESTS ON BIOLOGICALLY RELEVANT MIXTURES ###################
 #
 # POPC-POPG 3:1 monolayer (pulmonary surfactant mimic, bacterial membrane mimic)
 #
-${OTIME}./test_shape.bsh inp_POPC-POPG.pdb ".pdb" POPC,POPG monolayer "--zsep 2 --frc [0.75,0.25]"
+${OTIME}./test_shape.bsh POPC-POPG_singles.pdb ".pdb" [POPC,POPG] monolayer "--zsep 2 --fracs [0.75,0.25]"
 
 # POPC-POPG 3:1 bilayer (bacterial membrane mimic)
 #
-${OTIME}./test_shape.bsh inp_POPE-POPG.pdb ".pdb" POPE,POPG bilayer "--zsep 3 --frc [0.75,0.25]"
+${OTIME}./test_shape.bsh POPE-POPG_singles.pdb ".pdb" POPE,POPG bilayer "--zsep 3 --fracs [0.75,0.25]"
 
 # POPC-Sphingomyelin-Cholesterol 1:1:1 (canonical raft mixture, mammalian)
 #
-${OTIME}./test_shape.bsh inp_POPC-CHOL-PSM.pdb ".pdb" POPC,CHL1,PSM bilayer "--zsep 3 --frc [0.34,0.33,0.33]"
+${OTIME}./test_shape.bsh POPC-CHOL-PSM_singles.pdb ".pdb" POPC,CHL1,PSM bilayer "--zsep 3 --fracs [0.34,0.33,0.33]"
 
 # Asymmetric bilayer as mimic of plasma membrane: outer leaflet = POPC:Sphingomyelin:Cholesterol 1:1:1, inner leaflet = POPE:POPG:Cholesterol 4:1:1
 #
-${OTIME}./test_shape.bsh inp_asymmetric.pdb ".pdb" POPC,PSM,CHL1,POPE,POPG bilayer "--zsep 3 --frc [[0.34,0.33,0.33,0.0,0.0][0.0,0.0,0.17,0.66,0.17]]"
-
+${OTIME}./test_shape.bsh POPC-PSM-CHL1-POPE-POPG_singles.pdb ".pdb" POPC,PSM,CHL1,POPE,POPG bilayer "--zsep 3 --fracs [[0.34,0.33,0.33,0.0,0.0],[0.0,0.0,0.17,0.66,0.17]]"
 
 exit 0
 #

@@ -1,0 +1,59 @@
+angle:
+  alpha: 0.0
+  theta: 0.0
+base:
+  ldpd: 0.1
+  offset: []
+  origin: cob
+  sbuff: 1.0
+density:
+  names:
+  - NONE
+flags:
+  alignz: false
+  fxz: false
+  rev: false
+input:
+  base: POPC-single
+  ext: .pdb
+  file: POPC-single.pdb
+  path: inp
+lattice:
+  nlatt:
+  - 0
+  - 0
+  - 0
+membrane:
+  nside: 10
+  zsep: 0.0
+molecule:
+  fracs: []
+  mext:
+  - 0
+  mint:
+  - 130
+  molids:
+  - 1
+  resnames:
+  - POPC
+output:
+  base: CLI_POPC-single
+  ext: .pdb
+  file: null
+  path: .
+shape:
+  dmin:
+  - 0.5
+  fill: rings0
+  layers:
+  - 2
+  - 1.0
+  - 1.0
+  lring: 3
+  nmols: 0
+  rmin:
+  - 0.25
+  stype: bilayer
+  turns: 0
+smiles:
+  dbcis: []

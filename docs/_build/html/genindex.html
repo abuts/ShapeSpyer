@@ -47,11 +47,12 @@
 <li class="toctree-l1"><a class="reference internal" href="workflow.html"><strong>Workflow</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="shape.html"><strong>shape</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="examples.html"><strong>Examples</strong></a></li>
-<li class="toctree-l1"><a class="reference internal" href="example1.html"><strong>Example 1: GROMACS Workflow for SDS micelles</strong></a></li>
-<li class="toctree-l1"><a class="reference internal" href="example2.html"><strong>Example 2: GROMACS Workflow for CTAB micelles</strong></a></li>
-<li class="toctree-l1"><a class="reference internal" href="example3.html"><strong>Example 3: GROMACS Workflow for SDS-CTAB mix</strong></a></li>
-<li class="toctree-l1"><a class="reference internal" href="example4-namd.html"><strong>Example 4: NAMD Workflow for POPC bilayer</strong></a></li>
-<li class="toctree-l1"><a class="reference internal" href="example1-dpd.html"><strong>Example 1: DL_MESO DPD Workflow for SDS micelles</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-sds-gmx.html"><strong>GROMACS Workflow for SDS micelle</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-cta-gmx.html"><strong>GROMACS Workflow for CTAB micelles</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-sds-cta-gmx.html"><strong>GROMACS Workflow for SDS-CTAB mix</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-dppc-tails.html"><strong>GROMACS Workflow for Lipid Tails</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-sds-dpd.html"><strong>DL_MESO DPD Workflow for SDS micelle</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-popc-namd.html"><strong>NAMD Workflow for Lipid Bilayers</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="modules.html"><strong>Library / API</strong></a></li>
 </ul>
 
@@ -112,7 +113,7 @@
 </li>
       <li><a href="stage.html#shapes.stage.protovector.Vec3.abs">abs() (shapes.stage.protovector.Vec3 method)</a>
 </li>
-      <li><a href="basics.html#shapes.basics.options.ShapeOptions.abs_slv_buff">abs_slv_buff (shapes.basics.options.ShapeOptions property)</a>
+      <li><a href="basics.html#shapes.basics.options.BaseOptions.abs_slv_buff">abs_slv_buff (shapes.basics.options.BaseOptions property)</a>
 </li>
       <li><a href="ioports.html#shapes.ioports.iotraj.DCDTrajectory.add_frame">add_frame() (shapes.ioports.iotraj.DCDTrajectory method)</a>
 
@@ -132,6 +133,8 @@
         <li><a href="stage.html#shapes.stage.protomoleculeset.MoleculeSet.addItem">(shapes.stage.protomoleculeset.MoleculeSet method)</a>
 </li>
       </ul></li>
+      <li><a href="stage.html#shapes.stage.protomolecule.Molecule.alignBoneToOX">alignBoneToOX() (shapes.stage.protomolecule.Molecule method)</a>
+</li>
       <li><a href="stage.html#shapes.stage.protomolecule.Molecule.alignBoneToVec">alignBoneToVec() (shapes.stage.protomolecule.Molecule method)</a>
 </li>
       <li><a href="designs.html#shapes.designs.protoshape.Ring.alignMolsTo">alignMolsTo() (shapes.designs.protoshape.Ring method)</a>
@@ -160,10 +163,10 @@
 </li>
       <li><a href="basics.html#shapes.basics.options.AngleOptions">AngleOptions (class in shapes.basics.options)</a>
 </li>
-      <li><a href="ioports.html#shapes.ioports.ioframe.CellParameters.angles">angles() (shapes.ioports.ioframe.CellParameters method)</a>
-</li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="ioports.html#shapes.ioports.ioframe.CellParameters.angles">angles() (shapes.ioports.ioframe.CellParameters method)</a>
+</li>
       <li><a href="ioports.html#shapes.ioports.ioframe.CellParameters.angles_nda">angles_nda() (shapes.ioports.ioframe.CellParameters method)</a>
 </li>
       <li><a href="ioports.html#shapes.ioports.ioframe.CellParameters.angles_vec">angles_vec() (shapes.ioports.ioframe.CellParameters method)</a>
@@ -226,14 +229,16 @@
 </li>
       <li><a href="designs.html#shapes.designs.protoshape.Ball">Ball (class in shapes.designs.protoshape)</a>
 </li>
-      <li><a href="basics.html#shapes.basics.defaults.ShapeName.BALL">BALL (shapes.basics.defaults.ShapeName attribute)</a>
+      <li><a href="basics.html#shapes.basics.options.ShapeType.BALL">BALL (shapes.basics.options.ShapeType attribute)</a>
 </li>
-      <li><a href="basics.html#shapes.basics.defaults.ShapeName.BALP">BALP (shapes.basics.defaults.ShapeName attribute)</a>
+      <li><a href="basics.html#shapes.basics.options.ShapeType.BALP">BALP (shapes.basics.options.ShapeType attribute)</a>
 </li>
       <li><a href="basics.html#shapes.basics.defaults.Defaults.Input.BASE">BASE (shapes.basics.defaults.Defaults.Input attribute)</a>
 
       <ul>
         <li><a href="basics.html#shapes.basics.defaults.Defaults.Output.BASE">(shapes.basics.defaults.Defaults.Output attribute)</a>
+</li>
+        <li><a href="basics.html#shapes.basics.defaults.SerDesKeys.BASE">(shapes.basics.defaults.SerDesKeys attribute)</a>
 </li>
         <li><a href="basics.html#shapes.basics.defaults.SerDesKeys.Input.BASE">(shapes.basics.defaults.SerDesKeys.Input attribute)</a>
 </li>
@@ -246,17 +251,19 @@
         <li><a href="basics.html#shapes.basics.options.OutputOptions.base">(shapes.basics.options.OutputOptions property)</a>
 </li>
       </ul></li>
-      <li><a href="ioports.html#shapes.ioports.ioframe.CellParameters.beta">beta (shapes.ioports.ioframe.CellParameters attribute)</a>
+      <li><a href="basics.html#shapes.basics.options.BaseOptions">BaseOptions (class in shapes.basics.options)</a>
 </li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="ioports.html#shapes.ioports.ioframe.CellParameters.beta">beta (shapes.ioports.ioframe.CellParameters attribute)</a>
+</li>
       <li><a href="ioports.html#shapes.ioports.iotraj.DCDTrajectory.BIG_ENDIAN_PREFIX">BIG_ENDIAN_PREFIX (shapes.ioports.iotraj.DCDTrajectory attribute)</a>
 
       <ul>
         <li><a href="ioports.html#shapes.ioports.iotraj.DLMHISTORYTrajectory.BIG_ENDIAN_PREFIX">(shapes.ioports.iotraj.DLMHISTORYTrajectory attribute)</a>
 </li>
       </ul></li>
-      <li><a href="basics.html#shapes.basics.defaults.ShapeName.BILAYER">BILAYER (shapes.basics.defaults.ShapeName attribute)</a>
+      <li><a href="basics.html#shapes.basics.options.ShapeType.BILAYER">BILAYER (shapes.basics.options.ShapeType attribute)</a>
 </li>
       <li><a href="ioports.html#shapes.ioports.iotraj.DLMHISTORYTrajectory.bonds">bonds (shapes.ioports.iotraj.DLMHISTORYTrajectory property)</a>
 </li>
@@ -285,18 +292,6 @@
       <li><a href="ioports.html#shapes.ioports.ioframe.CellParameters.c">c (shapes.ioports.ioframe.CellParameters attribute)</a>
 </li>
       <li><a href="basics.html#shapes.basics.options.ShapeType.can_have_fracs">can_have_fracs (shapes.basics.options.ShapeType property)</a>
-</li>
-      <li><a href="basics.html#shapes.basics.defaults.Defaults.Shape.CAVR">CAVR (shapes.basics.defaults.Defaults.Shape attribute)</a>
-
-      <ul>
-        <li><a href="basics.html#shapes.basics.defaults.SerDesKeys.Shape.CAVR">(shapes.basics.defaults.SerDesKeys.Shape attribute)</a>
-</li>
-      </ul></li>
-      <li><a href="basics.html#shapes.basics.options.ShapeOptions.cavr">cavr (shapes.basics.options.ShapeOptions property)</a>
-</li>
-      <li><a href="basics.html#shapes.basics.options.ShapeOptions.cavr_item">cavr_item (shapes.basics.options.ShapeOptions property)</a>
-</li>
-      <li><a href="basics.html#shapes.basics.options.ShapeOptions.cavr_list">cavr_list (shapes.basics.options.ShapeOptions property)</a>
 </li>
       <li><a href="ioports.html#shapes.ioports.iotraj.DCDTrajectory.CELL_PARAMETER_COUNT">CELL_PARAMETER_COUNT (shapes.ioports.iotraj.DCDTrajectory attribute)</a>
 </li>
@@ -340,8 +335,6 @@
       </ul></li>
       <li><a href="cgmap.html#shapes.cgmap.coarse_grainer.CoarseGrainer.coarse_grain_structure">coarse_grain_structure() (shapes.cgmap.coarse_grainer.CoarseGrainer method)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="cgmap.html#shapes.cgmap.coarse_grainer.CoarseGrainer.coarse_grain_trajectory">coarse_grain_trajectory() (shapes.cgmap.coarse_grainer.CoarseGrainer method)</a>
 </li>
       <li>
@@ -351,13 +344,15 @@
         <li><a href="cgmap.html#module-coarse_grainer">module</a>
 </li>
       </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="cgmap.html#shapes.cgmap.coarse_grainer.CoarseGrainer">CoarseGrainer (class in shapes.cgmap.coarse_grainer)</a>
 </li>
-      <li><a href="basics.html#shapes.basics.defaults.ShapeOrigin.COB">COB (shapes.basics.defaults.ShapeOrigin attribute)</a>
+      <li><a href="basics.html#shapes.basics.defaults.Origin.COB">COB (shapes.basics.defaults.Origin attribute)</a>
 </li>
-      <li><a href="basics.html#shapes.basics.defaults.ShapeOrigin.COG">COG (shapes.basics.defaults.ShapeOrigin attribute)</a>
+      <li><a href="basics.html#shapes.basics.defaults.Origin.COG">COG (shapes.basics.defaults.Origin attribute)</a>
 </li>
-      <li><a href="basics.html#shapes.basics.defaults.ShapeOrigin.COM">COM (shapes.basics.defaults.ShapeOrigin attribute)</a>
+      <li><a href="basics.html#shapes.basics.defaults.Origin.COM">COM (shapes.basics.defaults.Origin attribute)</a>
 </li>
       <li><a href="ioports.html#shapes.ioports.ioconfig.CONFIGFile">CONFIGFile (class in shapes.ioports.ioconfig)</a>
 </li>
@@ -410,6 +405,12 @@
 <h2 id="D">D</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="basics.html#shapes.basics.defaults.Defaults.Smiles.DBCIS">DBCIS (shapes.basics.defaults.Defaults.Smiles attribute)</a>
+
+      <ul>
+        <li><a href="basics.html#shapes.basics.defaults.SerDesKeys.Smiles.DBCIS">(shapes.basics.defaults.SerDesKeys.Smiles attribute)</a>
+</li>
+      </ul></li>
       <li><a href="ioports.html#shapes.ioports.ioframe.DCDFrame">DCDFrame (class in shapes.ioports.ioframe)</a>
 </li>
       <li><a href="ioports.html#shapes.ioports.iotraj.DCDTrajectory">DCDTrajectory (class in shapes.ioports.iotraj)</a>
@@ -418,21 +419,25 @@
 </li>
       <li><a href="basics.html#shapes.basics.defaults.Defaults.Angle">Defaults.Angle (class in shapes.basics.defaults)</a>
 </li>
+      <li><a href="basics.html#shapes.basics.defaults.Defaults.Base">Defaults.Base (class in shapes.basics.defaults)</a>
+</li>
       <li><a href="basics.html#shapes.basics.defaults.Defaults.Density">Defaults.Density (class in shapes.basics.defaults)</a>
 </li>
       <li><a href="basics.html#shapes.basics.defaults.Defaults.Flags">Defaults.Flags (class in shapes.basics.defaults)</a>
 </li>
       <li><a href="basics.html#shapes.basics.defaults.Defaults.Input">Defaults.Input (class in shapes.basics.defaults)</a>
 </li>
+      <li><a href="basics.html#shapes.basics.defaults.Defaults.Lattice">Defaults.Lattice (class in shapes.basics.defaults)</a>
+</li>
       <li><a href="basics.html#shapes.basics.defaults.Defaults.Membrane">Defaults.Membrane (class in shapes.basics.defaults)</a>
 </li>
       <li><a href="basics.html#shapes.basics.defaults.Defaults.Molecule">Defaults.Molecule (class in shapes.basics.defaults)</a>
 </li>
-      <li><a href="basics.html#shapes.basics.defaults.Defaults.Other">Defaults.Other (class in shapes.basics.defaults)</a>
-</li>
       <li><a href="basics.html#shapes.basics.defaults.Defaults.Output">Defaults.Output (class in shapes.basics.defaults)</a>
 </li>
       <li><a href="basics.html#shapes.basics.defaults.Defaults.Shape">Defaults.Shape (class in shapes.basics.defaults)</a>
+</li>
+      <li><a href="basics.html#shapes.basics.defaults.Defaults.Smiles">Defaults.Smiles (class in shapes.basics.defaults)</a>
 </li>
       <li><a href="basics.html#shapes.basics.options.ShapeOptions.dens_range">dens_range (shapes.basics.options.ShapeOptions property)</a>
 </li>
@@ -442,10 +447,10 @@
 </li>
       <li><a href="basics.html#shapes.basics.defaults.SerDesKeys.DENSITY">DENSITY (shapes.basics.defaults.SerDesKeys attribute)</a>
 </li>
-      <li><a href="basics.html#shapes.basics.options.ShapeOptions.density_names">density_names (shapes.basics.options.ShapeOptions property)</a>
-</li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="basics.html#shapes.basics.options.DensityOptions">DensityOptions (class in shapes.basics.options)</a>
+</li>
       <li><a href="basics.html#shapes.basics.options.OptionsSerDes.deserialize">deserialize() (shapes.basics.options.OptionsSerDes static method)</a>
 </li>
       <li><a href="ioports.html#shapes.ioports.ioframe.CellParameters.dims">dims() (shapes.ioports.ioframe.CellParameters method)</a>
@@ -470,6 +475,12 @@
 </li>
       <li><a href="ioports.html#shapes.ioports.iotraj.DLPHISTORYTrajectory">DLPHISTORYTrajectory (class in shapes.ioports.iotraj)</a>
 </li>
+      <li><a href="basics.html#shapes.basics.defaults.Defaults.Shape.DMIN">DMIN (shapes.basics.defaults.Defaults.Shape attribute)</a>
+
+      <ul>
+        <li><a href="basics.html#shapes.basics.defaults.SerDesKeys.Shape.DMIN">(shapes.basics.defaults.SerDesKeys.Shape attribute)</a>
+</li>
+      </ul></li>
       <li><a href="basics.html#shapes.basics.options.ShapeOptions.dmin">dmin (shapes.basics.options.ShapeOptions property)</a>
 </li>
       <li><a href="basics.html#shapes.basics.options.ShapeOptions.dmin_item">dmin_item (shapes.basics.options.ShapeOptions property)</a>
@@ -548,6 +559,16 @@
       </ul></li>
       <li><a href="basics.html#shapes.basics.options.ShapeOptions.fill">fill (shapes.basics.options.ShapeOptions property)</a>
 </li>
+      <li><a href="basics.html#shapes.basics.utils.LogConfiguration.DebugFilter.filter">filter() (shapes.basics.utils.LogConfiguration.DebugFilter method)</a>
+
+      <ul>
+        <li><a href="basics.html#shapes.basics.utils.LogConfiguration.ErrorFilter.filter">(shapes.basics.utils.LogConfiguration.ErrorFilter method)</a>
+</li>
+        <li><a href="basics.html#shapes.basics.utils.LogConfiguration.InfoFilter.filter">(shapes.basics.utils.LogConfiguration.InfoFilter method)</a>
+</li>
+        <li><a href="basics.html#shapes.basics.utils.LogConfiguration.WarningFilter.filter">(shapes.basics.utils.LogConfiguration.WarningFilter method)</a>
+</li>
+      </ul></li>
       <li><a href="stage.html#shapes.stage.protomoleculeset.MoleculeSet.findClusters">findClusters() (shapes.stage.protomoleculeset.MoleculeSet method)</a>
 </li>
       <li><a href="stage.html#shapes.stage.protomoleculeset.MoleculeSet.findNeighbours">findNeighbours() (shapes.stage.protomoleculeset.MoleculeSet method)</a>
@@ -558,9 +579,13 @@
 </li>
       <li><a href="ioports.html#shapes.ioports.iotraj.DCDTrajectory.fixed_coords_size">fixed_coords_size (shapes.ioports.iotraj.DCDTrajectory property)</a>
 </li>
-      <li><a href="basics.html#shapes.basics.options.FlagOptions">FlagOptions (class in shapes.basics.options)</a>
-</li>
       <li><a href="basics.html#shapes.basics.defaults.SerDesKeys.FLAGS">FLAGS (shapes.basics.defaults.SerDesKeys attribute)</a>
+</li>
+      <li><a href="basics.html#shapes.basics.options.FlagsOptions">FlagsOptions (class in shapes.basics.options)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="basics.html#shapes.basics.utils.LogConfiguration.formatted_iterable">formatted_iterable() (shapes.basics.utils.LogConfiguration static method)</a>
 </li>
       <li><a href="basics.html#shapes.basics.defaults.Defaults.Molecule.FRACS">FRACS (shapes.basics.defaults.Defaults.Molecule attribute)</a>
 
@@ -568,8 +593,6 @@
         <li><a href="basics.html#shapes.basics.defaults.SerDesKeys.Molecule.FRACS">(shapes.basics.defaults.SerDesKeys.Molecule attribute)</a>
 </li>
       </ul></li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="basics.html#shapes.basics.options.MoleculeOptions.fracs">fracs (shapes.basics.options.MoleculeOptions property)</a>
 </li>
       <li><a href="ioports.html#shapes.ioports.ioframe.Frame">Frame (class in shapes.ioports.ioframe)</a>
@@ -928,11 +951,7 @@
 <h2 id="I">I</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="basics.html#shapes.basics.options.MoleculeOptions.id">id (shapes.basics.options.MoleculeOptions property)</a>
-</li>
       <li><a href="designs.html#shapes.designs.smiles.Smiles.idBondPair">idBondPair() (shapes.designs.smiles.Smiles method)</a>
-</li>
-      <li><a href="basics.html#shapes.basics.options.MoleculeOptions.ids">ids (shapes.basics.options.MoleculeOptions property)</a>
 </li>
       <li><a href="stage.html#shapes.stage.protomoleculeset.MoleculeSet.imagesVec3">imagesVec3() (shapes.stage.protomoleculeset.MoleculeSet method)</a>
 </li>
@@ -946,12 +965,8 @@
         <li><a href="ioports.html#shapes.ioports.iotraj.DLPHISTORYTrajectory.INITIAL_HEADER_SIZE">(shapes.ioports.iotraj.DLPHISTORYTrajectory attribute)</a>
 </li>
       </ul></li>
-      <li><a href="basics.html#shapes.basics.defaults.Defaults.Flags.INPBOX">INPBOX (shapes.basics.defaults.Defaults.Flags attribute)</a>
-
-      <ul>
-        <li><a href="basics.html#shapes.basics.defaults.SerDesKeys.Flags.INPBOX">(shapes.basics.defaults.SerDesKeys.Flags attribute)</a>
+      <li><a href="basics.html#shapes.basics.defaults.SerDesKeys.Flags.INPBOX">INPBOX (shapes.basics.defaults.SerDesKeys.Flags attribute)</a>
 </li>
-      </ul></li>
       <li>
     input
 
@@ -1026,8 +1041,6 @@
 </li>
       <li><a href="basics.html#shapes.basics.options.ShapeType.is_ball">is_ball (shapes.basics.options.ShapeType property)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="basics.html#shapes.basics.defaults.Defaults.Input.IS_BASE">IS_BASE (shapes.basics.defaults.Defaults.Input attribute)</a>
 
       <ul>
@@ -1035,10 +1048,12 @@
 </li>
         <li><a href="basics.html#shapes.basics.defaults.SerDesKeys.Input.IS_BASE">(shapes.basics.defaults.SerDesKeys.Input attribute)</a>
 </li>
-        <li><a href="basics.html#shapes.basics.defaults.SerDesKeys.Output.IS_BASE">(shapes.basics.defaults.SerDesKeys.Output attribute)</a>
-</li>
       </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="basics.html#shapes.basics.options.ShapeType.is_bilayer">is_bilayer (shapes.basics.options.ShapeType property)</a>
+</li>
+      <li><a href="basics.html#shapes.basics.defaults.Defaults.Input.IS_CELL">IS_CELL (shapes.basics.defaults.Defaults.Input attribute)</a>
 </li>
       <li><a href="ioports.html#shapes.ioports.iotraj.DCDTrajectory.is_cell_var">is_cell_var (shapes.ioports.iotraj.DCDTrajectory property)</a>
 </li>
@@ -1072,8 +1087,6 @@
         <li><a href="basics.html#shapes.basics.options.OutputOptions.is_pdb">(shapes.basics.options.OutputOptions property)</a>
 </li>
       </ul></li>
-      <li><a href="basics.html#shapes.basics.options.ShapeType.is_pinned">is_pinned (shapes.basics.options.ShapeType property)</a>
-</li>
       <li><a href="ioports.html#shapes.ioports.ioframe.CellParameters.is_proper">is_proper() (shapes.ioports.ioframe.CellParameters method)</a>
 </li>
       <li><a href="basics.html#shapes.basics.options.ShapeType.is_ring">is_ring (shapes.basics.options.ShapeType property)</a>
@@ -1093,6 +1106,8 @@
       <li><a href="cgmap.html#shapes.cgmap.molecule_mapper.MoleculeMapper.is_valid_residue">is_valid_residue() (shapes.cgmap.molecule_mapper.MoleculeMapper method)</a>
 </li>
       <li><a href="basics.html#shapes.basics.options.ShapeType.is_vesicle">is_vesicle (shapes.basics.options.ShapeType property)</a>
+</li>
+      <li><a href="basics.html#shapes.basics.defaults.Defaults.Input.IS_WAVES">IS_WAVES (shapes.basics.defaults.Defaults.Input attribute)</a>
 </li>
       <li><a href="basics.html#shapes.basics.options.ShapeType.is_waves">is_waves (shapes.basics.options.ShapeType property)</a>
 </li>
@@ -1114,13 +1129,15 @@
 <h2 id="L">L</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="basics.html#shapes.basics.defaults.ShapeName.LAT">LAT (shapes.basics.defaults.ShapeName attribute)</a>
+      <li><a href="basics.html#shapes.basics.options.ShapeType.LAT">LAT (shapes.basics.options.ShapeType attribute)</a>
 </li>
-      <li><a href="basics.html#shapes.basics.defaults.ShapeName.LAT2">LAT2 (shapes.basics.defaults.ShapeName attribute)</a>
+      <li><a href="basics.html#shapes.basics.options.ShapeType.LAT2">LAT2 (shapes.basics.options.ShapeType attribute)</a>
 </li>
-      <li><a href="basics.html#shapes.basics.defaults.ShapeName.LAT3">LAT3 (shapes.basics.defaults.ShapeName attribute)</a>
+      <li><a href="basics.html#shapes.basics.options.ShapeType.LAT3">LAT3 (shapes.basics.options.ShapeType attribute)</a>
 </li>
       <li><a href="designs.html#shapes.designs.protolattice.Lattice">Lattice (class in shapes.designs.protolattice)</a>
+</li>
+      <li><a href="basics.html#shapes.basics.defaults.SerDesKeys.LATTICE">LATTICE (shapes.basics.defaults.SerDesKeys attribute)</a>
 </li>
       <li><a href="basics.html#shapes.basics.options.LatticeOptions">LatticeOptions (class in shapes.basics.options)</a>
 </li>
@@ -1136,18 +1153,18 @@
       </ul></li>
       <li><a href="basics.html#shapes.basics.options.ShapeOptions.layers">layers (shapes.basics.options.ShapeOptions property)</a>
 </li>
-      <li><a href="basics.html#shapes.basics.defaults.Defaults.Other.LDPD">LDPD (shapes.basics.defaults.Defaults.Other attribute)</a>
+      <li><a href="basics.html#shapes.basics.defaults.Defaults.Base.LDPD">LDPD (shapes.basics.defaults.Defaults.Base attribute)</a>
 
       <ul>
-        <li><a href="basics.html#shapes.basics.defaults.SerDesKeys.Other.LDPD">(shapes.basics.defaults.SerDesKeys.Other attribute)</a>
+        <li><a href="basics.html#shapes.basics.defaults.SerDesKeys.Base.LDPD">(shapes.basics.defaults.SerDesKeys.Base attribute)</a>
 </li>
       </ul></li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="basics.html#shapes.basics.input.InputParser.list_of_abs_ints">list_of_abs_ints() (shapes.basics.input.InputParser class method)</a>
 </li>
       <li><a href="basics.html#shapes.basics.input.InputParser.list_of_floats">list_of_floats() (shapes.basics.input.InputParser class method)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="basics.html#shapes.basics.input.InputParser.list_of_ints">list_of_ints() (shapes.basics.input.InputParser class method)</a>
 </li>
       <li><a href="basics.html#shapes.basics.input.InputParser.list_of_list_of_floats">list_of_list_of_floats() (shapes.basics.input.InputParser class method)</a>
@@ -1162,6 +1179,16 @@
         <li><a href="ioports.html#shapes.ioports.iotraj.DLMHISTORYTrajectory.LITTLE_ENDIAN_PREFIX">(shapes.ioports.iotraj.DLMHISTORYTrajectory attribute)</a>
 </li>
       </ul></li>
+      <li><a href="basics.html#shapes.basics.utils.LogConfiguration">LogConfiguration (class in shapes.basics.utils)</a>
+</li>
+      <li><a href="basics.html#shapes.basics.utils.LogConfiguration.DebugFilter">LogConfiguration.DebugFilter (class in shapes.basics.utils)</a>
+</li>
+      <li><a href="basics.html#shapes.basics.utils.LogConfiguration.ErrorFilter">LogConfiguration.ErrorFilter (class in shapes.basics.utils)</a>
+</li>
+      <li><a href="basics.html#shapes.basics.utils.LogConfiguration.InfoFilter">LogConfiguration.InfoFilter (class in shapes.basics.utils)</a>
+</li>
+      <li><a href="basics.html#shapes.basics.utils.LogConfiguration.WarningFilter">LogConfiguration.WarningFilter (class in shapes.basics.utils)</a>
+</li>
       <li><a href="basics.html#shapes.basics.utils.LogListener">LogListener (class in shapes.basics.utils)</a>
 </li>
       <li><a href="basics.html#shapes.basics.defaults.Defaults.Shape.LRING">LRING (shapes.basics.defaults.Defaults.Shape attribute)</a>
@@ -1183,8 +1210,6 @@
       <ul>
         <li><a href="designs.html#shapes.designs.protolayer.Layer.make">(shapes.designs.protolayer.Layer method)</a>
 </li>
-        <li><a href="designs.html#shapes.designs.protoshape.Ball.make">(shapes.designs.protoshape.Ball method)</a>
-</li>
         <li><a href="designs.html#shapes.designs.protoshape.Ring.make">(shapes.designs.protoshape.Ring method)</a>
 </li>
         <li><a href="designs.html#shapes.designs.protoshape.Rod.make">(shapes.designs.protoshape.Rod method)</a>
@@ -1192,12 +1217,8 @@
       </ul></li>
       <li><a href="designs.html#shapes.designs.protoshape.Ball.makeFibo">makeFibo() (shapes.designs.protoshape.Ball method)</a>
 </li>
-      <li><a href="designs.html#shapes.designs.protoshape.Ring.makeNew">makeNew() (shapes.designs.protoshape.Ring method)</a>
-
-      <ul>
-        <li><a href="designs.html#shapes.designs.protoshape.Rod.makeNew">(shapes.designs.protoshape.Rod method)</a>
+      <li><a href="designs.html#shapes.designs.protolattice.Lattice.makeNew">makeNew() (shapes.designs.protolattice.Lattice method)</a>
 </li>
-      </ul></li>
       <li><a href="designs.html#shapes.designs.protoshape.Ball.makeRings">makeRings() (shapes.designs.protoshape.Ball method)</a>
 </li>
       <li><a href="stage.html#shapes.stage.protomolecule.Molecule.makeWhole">makeWhole() (shapes.stage.protomolecule.Molecule method)</a>
@@ -1224,12 +1245,6 @@
         <li><a href="basics.html#shapes.basics.defaults.SerDesKeys.Molecule.MEXT">(shapes.basics.defaults.SerDesKeys.Molecule attribute)</a>
 </li>
       </ul></li>
-      <li><a href="basics.html#shapes.basics.defaults.Defaults.Other.MIN_DIST">MIN_DIST (shapes.basics.defaults.Defaults.Other attribute)</a>
-
-      <ul>
-        <li><a href="basics.html#shapes.basics.defaults.SerDesKeys.Other.MIN_DIST">(shapes.basics.defaults.SerDesKeys.Other attribute)</a>
-</li>
-      </ul></li>
       <li><a href="ioports.html#shapes.ioports.ioframe.Frame.min_max_dims">min_max_dims() (shapes.ioports.ioframe.Frame static method)</a>
 </li>
       <li><a href="ioports.html#shapes.ioports.ioframe.Frame.min_max_zdim">min_max_zdim() (shapes.ioports.ioframe.Frame static method)</a>
@@ -1244,7 +1259,7 @@
         <li><a href="basics.html#shapes.basics.defaults.SerDesKeys.Molecule.MINT">(shapes.basics.defaults.SerDesKeys.Molecule attribute)</a>
 </li>
       </ul></li>
-      <li><a href="basics.html#shapes.basics.defaults.ShapeName.MIX">MIX (shapes.basics.defaults.ShapeName attribute)</a>
+      <li><a href="basics.html#shapes.basics.options.ShapeType.MIX">MIX (shapes.basics.options.ShapeType attribute)</a>
 </li>
       <li>
     module
@@ -1271,6 +1286,8 @@
         <li><a href="ioports.html#module-iotraj">iotraj</a>
 </li>
         <li><a href="cgmap.html#module-MoleculeMapper">MoleculeMapper</a>
+</li>
+        <li><a href="basics.html#module-options">options</a>
 </li>
         <li><a href="stage.html#module-protoatom">protoatom</a>
 </li>
@@ -1340,6 +1357,8 @@
 </li>
         <li><a href="designs.html#module-smiles">smiles</a>
 </li>
+        <li><a href="basics.html#module-utils">utils</a>
+</li>
       </ul></li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
@@ -1374,12 +1393,16 @@
         <li><a href="basics.html#shapes.basics.defaults.SerDesKeys.Molecule.MOLID">(shapes.basics.defaults.SerDesKeys.Molecule attribute)</a>
 </li>
       </ul></li>
+      <li><a href="basics.html#shapes.basics.options.MoleculeOptions.molid">molid (shapes.basics.options.MoleculeOptions property)</a>
+</li>
       <li><a href="basics.html#shapes.basics.defaults.Defaults.Molecule.MOLIDS">MOLIDS (shapes.basics.defaults.Defaults.Molecule attribute)</a>
 
       <ul>
         <li><a href="basics.html#shapes.basics.defaults.SerDesKeys.Molecule.MOLIDS">(shapes.basics.defaults.SerDesKeys.Molecule attribute)</a>
 </li>
       </ul></li>
+      <li><a href="basics.html#shapes.basics.options.MoleculeOptions.molids">molids (shapes.basics.options.MoleculeOptions property)</a>
+</li>
       <li><a href="ioports.html#shapes.ioports.ioframe.FrameMolSys.molsys">molsys (shapes.ioports.ioframe.FrameMolSys property)</a>
 
       <ul>
@@ -1392,7 +1415,7 @@
         <li><a href="ioports.html#shapes.ioports.iotraj.DCDTrajectory.molsys_shift_flag">(shapes.ioports.iotraj.DCDTrajectory property)</a>
 </li>
       </ul></li>
-      <li><a href="basics.html#shapes.basics.defaults.ShapeName.MONOLAYER">MONOLAYER (shapes.basics.defaults.ShapeName attribute)</a>
+      <li><a href="basics.html#shapes.basics.options.ShapeType.MONOLAYER">MONOLAYER (shapes.basics.options.ShapeType attribute)</a>
 </li>
       <li><a href="stage.html#shapes.stage.protoatomset.AtomSet.moveBy">moveBy() (shapes.stage.protoatomset.AtomSet method)</a>
 
@@ -1416,8 +1439,6 @@
 <h2 id="N">N</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="basics.html#shapes.basics.options.ShapeType.name">name (shapes.basics.options.ShapeType property)</a>
-</li>
       <li><a href="basics.html#shapes.basics.defaults.Defaults.Density.NAMES">NAMES (shapes.basics.defaults.Defaults.Density attribute)</a>
 
       <ul>
@@ -1425,37 +1446,23 @@
 </li>
         <li><a href="basics.html#shapes.basics.defaults.SerDesKeys.Density.NAMES">(shapes.basics.defaults.SerDesKeys.Density attribute)</a>
 </li>
-        <li><a href="basics.html#shapes.basics.defaults.SerDesKeys.Molecule.NAMES">(shapes.basics.defaults.SerDesKeys.Molecule attribute)</a>
-</li>
       </ul></li>
-      <li><a href="basics.html#shapes.basics.options.MoleculeOptions.names">names (shapes.basics.options.MoleculeOptions property)</a>
+      <li><a href="basics.html#shapes.basics.options.DensityOptions.names">names (shapes.basics.options.DensityOptions property)</a>
 </li>
-      <li><a href="basics.html#shapes.basics.defaults.Defaults.Other.NLATT">NLATT (shapes.basics.defaults.Defaults.Other attribute)</a>
+      <li><a href="basics.html#shapes.basics.defaults.Defaults.Lattice.NLATT">NLATT (shapes.basics.defaults.Defaults.Lattice attribute)</a>
 
       <ul>
-        <li><a href="basics.html#shapes.basics.defaults.SerDesKeys.Other.NLATT">(shapes.basics.defaults.SerDesKeys.Other attribute)</a>
+        <li><a href="basics.html#shapes.basics.defaults.SerDesKeys.Lattice.NLATT">(shapes.basics.defaults.SerDesKeys.Lattice attribute)</a>
 </li>
       </ul></li>
       <li><a href="basics.html#shapes.basics.options.LatticeOptions.nlatt">nlatt (shapes.basics.options.LatticeOptions property)</a>
 </li>
-      <li><a href="basics.html#shapes.basics.defaults.Defaults.Other.NLATX">NLATX (shapes.basics.defaults.Defaults.Other attribute)</a>
-
-      <ul>
-        <li><a href="basics.html#shapes.basics.defaults.SerDesKeys.Other.NLATX">(shapes.basics.defaults.SerDesKeys.Other attribute)</a>
+      <li><a href="basics.html#shapes.basics.options.LatticeOptions.nlatx">nlatx (shapes.basics.options.LatticeOptions property)</a>
 </li>
-      </ul></li>
-      <li><a href="basics.html#shapes.basics.defaults.Defaults.Other.NLATY">NLATY (shapes.basics.defaults.Defaults.Other attribute)</a>
-
-      <ul>
-        <li><a href="basics.html#shapes.basics.defaults.SerDesKeys.Other.NLATY">(shapes.basics.defaults.SerDesKeys.Other attribute)</a>
+      <li><a href="basics.html#shapes.basics.options.LatticeOptions.nlaty">nlaty (shapes.basics.options.LatticeOptions property)</a>
 </li>
-      </ul></li>
-      <li><a href="basics.html#shapes.basics.defaults.Defaults.Other.NLATZ">NLATZ (shapes.basics.defaults.Defaults.Other attribute)</a>
-
-      <ul>
-        <li><a href="basics.html#shapes.basics.defaults.SerDesKeys.Other.NLATZ">(shapes.basics.defaults.SerDesKeys.Other attribute)</a>
+      <li><a href="basics.html#shapes.basics.options.LatticeOptions.nlatz">nlatz (shapes.basics.options.LatticeOptions property)</a>
 </li>
-      </ul></li>
       <li><a href="basics.html#shapes.basics.defaults.Defaults.Shape.NMOLS">NMOLS (shapes.basics.defaults.Defaults.Shape attribute)</a>
 
       <ul>
@@ -1466,12 +1473,12 @@
 </li>
       <li><a href="stage.html#shapes.stage.protovector.Vec3.norm">norm() (shapes.stage.protovector.Vec3 method)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="basics.html#shapes.basics.options.MoleculeOptions.norm_fracs">norm_fracs (shapes.basics.options.MoleculeOptions property)</a>
 </li>
       <li><a href="basics.html#shapes.basics.defaults.Defaults.Molecule.NPICK">NPICK (shapes.basics.defaults.Defaults.Molecule attribute)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="basics.html#shapes.basics.defaults.Defaults.Membrane.NSIDE">NSIDE (shapes.basics.defaults.Defaults.Membrane attribute)</a>
 
       <ul>
@@ -1518,32 +1525,39 @@
 <h2 id="O">O</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="basics.html#shapes.basics.defaults.Defaults.Shape.OFFSET">OFFSET (shapes.basics.defaults.Defaults.Shape attribute)</a>
+      <li><a href="basics.html#shapes.basics.defaults.Defaults.Base.OFFSET">OFFSET (shapes.basics.defaults.Defaults.Base attribute)</a>
 
       <ul>
-        <li><a href="basics.html#shapes.basics.defaults.SerDesKeys.Shape.OFFSET">(shapes.basics.defaults.SerDesKeys.Shape attribute)</a>
+        <li><a href="basics.html#shapes.basics.defaults.SerDesKeys.Base.OFFSET">(shapes.basics.defaults.SerDesKeys.Base attribute)</a>
 </li>
       </ul></li>
-      <li><a href="basics.html#shapes.basics.options.ShapeOptions.offset">offset (shapes.basics.options.ShapeOptions property)</a>
+      <li><a href="basics.html#shapes.basics.options.BaseOptions.offset">offset (shapes.basics.options.BaseOptions property)</a>
 </li>
       <li><a href="ioports.html#shapes.ioports.iofiles.ioFile.open">open() (shapes.ioports.iofiles.ioFile method)</a>
 </li>
-      <li><a href="basics.html#shapes.basics.options.Options">Options (class in shapes.basics.options)</a>
+      <li>
+    options
+
+      <ul>
+        <li><a href="basics.html#module-options">module</a>
 </li>
-      <li><a href="basics.html#shapes.basics.options.OptionsSerDes">OptionsSerDes (class in shapes.basics.options)</a>
+      </ul></li>
+      <li><a href="basics.html#shapes.basics.options.Options">Options (class in shapes.basics.options)</a>
 </li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="basics.html#shapes.basics.options.OptionsSerDes">OptionsSerDes (class in shapes.basics.options)</a>
+</li>
       <li><a href="basics.html#shapes.basics.utils.Generator.order_species">order_species() (shapes.basics.utils.Generator method)</a>
 </li>
-      <li><a href="basics.html#shapes.basics.defaults.Defaults.Shape.ORIGIN">ORIGIN (shapes.basics.defaults.Defaults.Shape attribute)</a>
+      <li><a href="basics.html#shapes.basics.defaults.Origin">Origin (class in shapes.basics.defaults)</a>
+</li>
+      <li><a href="basics.html#shapes.basics.defaults.Defaults.Base.ORIGIN">ORIGIN (shapes.basics.defaults.Defaults.Base attribute)</a>
 
       <ul>
-        <li><a href="basics.html#shapes.basics.defaults.SerDesKeys.Shape.ORIGIN">(shapes.basics.defaults.SerDesKeys.Shape attribute)</a>
+        <li><a href="basics.html#shapes.basics.defaults.SerDesKeys.Base.ORIGIN">(shapes.basics.defaults.SerDesKeys.Base attribute)</a>
 </li>
       </ul></li>
-      <li><a href="basics.html#shapes.basics.defaults.SerDesKeys.OTHER">OTHER (shapes.basics.defaults.SerDesKeys attribute)</a>
-</li>
       <li><a href="basics.html#shapes.basics.defaults.SerDesKeys.OUTPUT">OUTPUT (shapes.basics.defaults.SerDesKeys attribute)</a>
 </li>
       <li><a href="basics.html#shapes.basics.options.OutputOptions">OutputOptions (class in shapes.basics.options)</a>
@@ -1582,12 +1596,8 @@
       </ul></li>
       <li><a href="ioports.html#shapes.ioports.iopdb.pdbFile">pdbFile (class in shapes.ioports.iopdb)</a>
 </li>
-      <li><a href="basics.html#shapes.basics.defaults.Defaults.Flags.PIN">PIN (shapes.basics.defaults.Defaults.Flags attribute)</a>
-
-      <ul>
-        <li><a href="basics.html#shapes.basics.defaults.SerDesKeys.Flags.PIN">(shapes.basics.defaults.SerDesKeys.Flags attribute)</a>
+      <li><a href="basics.html#shapes.basics.defaults.SerDesKeys.Flags.PIN">PIN (shapes.basics.defaults.SerDesKeys.Flags attribute)</a>
 </li>
-      </ul></li>
       <li><a href="basics.html#shapes.basics.utils.StructurePlacer.place">place() (shapes.basics.utils.StructurePlacer method)</a>
 </li>
       <li><a href="stage.html#shapes.stage.protovector.Vec3.pop">pop() (shapes.stage.protovector.Vec3 method)</a>
@@ -1604,8 +1614,6 @@
         <li><a href="ioports.html#shapes.ioports.ioframe.Frame.print_frame_details">(shapes.ioports.ioframe.Frame method)</a>
 </li>
       </ul></li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="ioports.html#shapes.ioports.iotraj.DCDTrajectory.print_statistics">print_statistics() (shapes.ioports.iotraj.DCDTrajectory method)</a>
 
       <ul>
@@ -1616,6 +1624,8 @@
         <li><a href="ioports.html#shapes.ioports.iotraj.Trajectory.print_statistics">(shapes.ioports.iotraj.Trajectory method)</a>
 </li>
       </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li>
     protoatom
 
@@ -1691,12 +1701,8 @@
         <li><a href="stage.html#shapes.stage.protomoleculeset.MoleculeSet.radialDensities">(shapes.stage.protomoleculeset.MoleculeSet method)</a>
 </li>
       </ul></li>
-      <li><a href="basics.html#shapes.basics.defaults.Defaults.Flags.RANDOM">RANDOM (shapes.basics.defaults.Defaults.Flags attribute)</a>
-
-      <ul>
-        <li><a href="basics.html#shapes.basics.defaults.SerDesKeys.Flags.RANDOM">(shapes.basics.defaults.SerDesKeys.Flags attribute)</a>
+      <li><a href="basics.html#shapes.basics.defaults.SerDesKeys.Flags.RANDOM">RANDOM (shapes.basics.defaults.SerDesKeys.Flags attribute)</a>
 </li>
-      </ul></li>
       <li><a href="ioports.html#shapes.ioports.iotraj.DCDTrajectory.read">read() (shapes.ioports.iotraj.DCDTrajectory method)</a>
 
       <ul>
@@ -1747,12 +1753,12 @@
         <li><a href="stage.html#shapes.stage.protomoleculeset.MoleculeSet.refresh">(shapes.stage.protomoleculeset.MoleculeSet method)</a>
 </li>
       </ul></li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="stage.html#shapes.stage.protomolecularsystem.MolecularSystem.refreshScaled">refreshScaled() (shapes.stage.protomolecularsystem.MolecularSystem method)</a>
 </li>
       <li><a href="ioports.html#shapes.ioports.ioframe.Frame.register_frame_type">register_frame_type() (shapes.ioports.ioframe.Frame class method)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="basics.html#shapes.basics.options.ValidatedAttrs.register_invalid_attributes">register_invalid_attributes() (shapes.basics.options.ValidatedAttrs method)</a>
 </li>
       <li><a href="ioports.html#shapes.ioports.iotraj.Trajectory.register_trajectory_type">register_trajectory_type() (shapes.ioports.iotraj.Trajectory class method)</a>
@@ -1762,6 +1768,10 @@
       <li><a href="stage.html#shapes.stage.protovector.Vec3.renorm">renorm() (shapes.stage.protovector.Vec3 method)</a>
 </li>
       <li><a href="stage.html#shapes.stage.protomolecule.Molecule.resetAtomNamesFromTop">resetAtomNamesFromTop() (shapes.stage.protomolecule.Molecule method)</a>
+</li>
+      <li><a href="basics.html#shapes.basics.defaults.SerDesKeys.Molecule.RESNAMES">RESNAMES (shapes.basics.defaults.SerDesKeys.Molecule attribute)</a>
+</li>
+      <li><a href="basics.html#shapes.basics.options.MoleculeOptions.resnames">resnames (shapes.basics.options.MoleculeOptions property)</a>
 </li>
       <li><a href="basics.html#shapes.basics.defaults.Defaults.Molecule.RESNM">RESNM (shapes.basics.defaults.Defaults.Molecule attribute)</a>
 
@@ -1781,17 +1791,29 @@
 </li>
       <li><a href="designs.html#shapes.designs.protoshape.Ring">Ring (class in shapes.designs.protoshape)</a>
 </li>
-      <li><a href="basics.html#shapes.basics.defaults.ShapeName.RING">RING (shapes.basics.defaults.ShapeName attribute)</a>
+      <li><a href="basics.html#shapes.basics.options.ShapeType.RING">RING (shapes.basics.options.ShapeType attribute)</a>
 </li>
       <li><a href="basics.html#shapes.basics.defaults.Fill.RINGS">RINGS (shapes.basics.defaults.Fill attribute)</a>
 </li>
       <li><a href="basics.html#shapes.basics.defaults.Fill.RINGS0">RINGS0 (shapes.basics.defaults.Fill attribute)</a>
 </li>
+      <li><a href="basics.html#shapes.basics.defaults.Defaults.Shape.RMIN">RMIN (shapes.basics.defaults.Defaults.Shape attribute)</a>
+
+      <ul>
+        <li><a href="basics.html#shapes.basics.defaults.SerDesKeys.Shape.RMIN">(shapes.basics.defaults.SerDesKeys.Shape attribute)</a>
+</li>
+      </ul></li>
+      <li><a href="basics.html#shapes.basics.options.ShapeOptions.rmin">rmin (shapes.basics.options.ShapeOptions property)</a>
+</li>
+      <li><a href="basics.html#shapes.basics.options.ShapeOptions.rmin_item">rmin_item (shapes.basics.options.ShapeOptions property)</a>
+</li>
+      <li><a href="basics.html#shapes.basics.options.ShapeOptions.rmin_list">rmin_list (shapes.basics.options.ShapeOptions property)</a>
+</li>
       <li><a href="ioports.html#shapes.ioports.ioframe.FrameMolSys.rnames">rnames (shapes.ioports.ioframe.FrameMolSys property)</a>
 </li>
       <li><a href="designs.html#shapes.designs.protoshape.Rod">Rod (class in shapes.designs.protoshape)</a>
 </li>
-      <li><a href="basics.html#shapes.basics.defaults.ShapeName.ROD">ROD (shapes.basics.defaults.ShapeName attribute)</a>
+      <li><a href="basics.html#shapes.basics.options.ShapeType.ROD">ROD (shapes.basics.options.ShapeType attribute)</a>
 </li>
       <li><a href="stage.html#shapes.stage.protomolecule.Molecule.rotateBoneTo">rotateBoneTo() (shapes.stage.protomolecule.Molecule method)</a>
 </li>
@@ -1805,9 +1827,17 @@
 </li>
       <li><a href="cgmap.html#shapes.cgmap.molecule_mapper.MoleculeMapper.save_to_file">save_to_file() (shapes.cgmap.molecule_mapper.MoleculeMapper method)</a>
 </li>
+      <li><a href="basics.html#shapes.basics.defaults.Defaults.Base.SBUFF">SBUFF (shapes.basics.defaults.Defaults.Base attribute)</a>
+
+      <ul>
+        <li><a href="basics.html#shapes.basics.defaults.SerDesKeys.Base.SBUFF">(shapes.basics.defaults.SerDesKeys.Base attribute)</a>
+</li>
+      </ul></li>
       <li><a href="basics.html#shapes.basics.defaults.SerDesKeys">SerDesKeys (class in shapes.basics.defaults)</a>
 </li>
       <li><a href="basics.html#shapes.basics.defaults.SerDesKeys.Angle">SerDesKeys.Angle (class in shapes.basics.defaults)</a>
+</li>
+      <li><a href="basics.html#shapes.basics.defaults.SerDesKeys.Base">SerDesKeys.Base (class in shapes.basics.defaults)</a>
 </li>
       <li><a href="basics.html#shapes.basics.defaults.SerDesKeys.Density">SerDesKeys.Density (class in shapes.basics.defaults)</a>
 </li>
@@ -1815,21 +1845,33 @@
 </li>
       <li><a href="basics.html#shapes.basics.defaults.SerDesKeys.Input">SerDesKeys.Input (class in shapes.basics.defaults)</a>
 </li>
+      <li><a href="basics.html#shapes.basics.defaults.SerDesKeys.Lattice">SerDesKeys.Lattice (class in shapes.basics.defaults)</a>
+</li>
       <li><a href="basics.html#shapes.basics.defaults.SerDesKeys.Membrane">SerDesKeys.Membrane (class in shapes.basics.defaults)</a>
 </li>
       <li><a href="basics.html#shapes.basics.defaults.SerDesKeys.Molecule">SerDesKeys.Molecule (class in shapes.basics.defaults)</a>
-</li>
-      <li><a href="basics.html#shapes.basics.defaults.SerDesKeys.Other">SerDesKeys.Other (class in shapes.basics.defaults)</a>
 </li>
       <li><a href="basics.html#shapes.basics.defaults.SerDesKeys.Output">SerDesKeys.Output (class in shapes.basics.defaults)</a>
 </li>
       <li><a href="basics.html#shapes.basics.defaults.SerDesKeys.Shape">SerDesKeys.Shape (class in shapes.basics.defaults)</a>
 </li>
+      <li><a href="basics.html#shapes.basics.defaults.SerDesKeys.Smiles">SerDesKeys.Smiles (class in shapes.basics.defaults)</a>
+</li>
       <li><a href="basics.html#shapes.basics.options.OptionsSerDes.serialize">serialize() (shapes.basics.options.OptionsSerDes static method)</a>
 </li>
       <li><a href="cgmap.html#shapes.cgmap.coarse_grainer.CoarseGrainer.set_cgmol_elems">set_cgmol_elems() (shapes.cgmap.coarse_grainer.CoarseGrainer method)</a>
 </li>
+      <li><a href="basics.html#shapes.basics.utils.LogConfiguration.set_console_handlers">set_console_handlers() (shapes.basics.utils.LogConfiguration method)</a>
+</li>
+      <li><a href="basics.html#shapes.basics.utils.LogConfiguration.set_console_level">set_console_level() (shapes.basics.utils.LogConfiguration method)</a>
+</li>
+      <li><a href="basics.html#shapes.basics.utils.LogConfiguration.set_debug_formatting_for_files">set_debug_formatting_for_files() (shapes.basics.utils.LogConfiguration method)</a>
+</li>
       <li><a href="basics.html#shapes.basics.options.Validator.set_dependency">set_dependency() (shapes.basics.options.Validator method)</a>
+</li>
+      <li><a href="basics.html#shapes.basics.utils.LogConfiguration.set_file_handlers">set_file_handlers() (shapes.basics.utils.LogConfiguration method)</a>
+</li>
+      <li><a href="basics.html#shapes.basics.utils.LogConfiguration.set_file_level">set_file_level() (shapes.basics.utils.LogConfiguration method)</a>
 </li>
       <li><a href="ioports.html#shapes.ioports.iotraj.DCDTrajectory.set_frames">set_frames() (shapes.ioports.iotraj.DCDTrajectory method)</a>
 </li>
@@ -1919,11 +1961,7 @@
 </li>
       <li><a href="basics.html#shapes.basics.input.InputParser.SHAPE_ARGS">SHAPE_ARGS (shapes.basics.input.InputParser attribute)</a>
 </li>
-      <li><a href="basics.html#shapes.basics.defaults.ShapeName">ShapeName (class in shapes.basics.defaults)</a>
-</li>
       <li><a href="basics.html#shapes.basics.options.ShapeOptions">ShapeOptions (class in shapes.basics.options)</a>
-</li>
-      <li><a href="basics.html#shapes.basics.defaults.ShapeOrigin">ShapeOrigin (class in shapes.basics.defaults)</a>
 </li>
       <li>
     shapes.basics.defaults
@@ -1932,6 +1970,8 @@
         <li><a href="basics.html#module-shapes.basics.defaults">module</a>
 </li>
       </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li>
     shapes.basics.input
 
@@ -1939,8 +1979,6 @@
         <li><a href="basics.html#module-shapes.basics.input">module</a>
 </li>
       </ul></li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li>
     shapes.basics.options
 
@@ -2101,12 +2139,6 @@
 </li>
       <li><a href="ioports.html#shapes.ioports.iotraj.DCDTrajectory.single_frame_size">single_frame_size (shapes.ioports.iotraj.DCDTrajectory property)</a>
 </li>
-      <li><a href="basics.html#shapes.basics.defaults.Defaults.Other.SLV_BUFF">SLV_BUFF (shapes.basics.defaults.Defaults.Other attribute)</a>
-
-      <ul>
-        <li><a href="basics.html#shapes.basics.defaults.SerDesKeys.Other.SLV_BUFF">(shapes.basics.defaults.SerDesKeys.Other attribute)</a>
-</li>
-      </ul></li>
       <li>
     smiles
 
@@ -2116,15 +2148,17 @@
       </ul></li>
       <li><a href="designs.html#shapes.designs.smiles.Smiles">Smiles (class in shapes.designs.smiles)</a>
 </li>
-      <li><a href="basics.html#shapes.basics.defaults.Defaults.Flags.SMILES">SMILES (shapes.basics.defaults.Defaults.Flags attribute)</a>
+      <li><a href="basics.html#shapes.basics.defaults.SerDesKeys.SMILES">SMILES (shapes.basics.defaults.SerDesKeys attribute)</a>
 
       <ul>
         <li><a href="basics.html#shapes.basics.defaults.SerDesKeys.Flags.SMILES">(shapes.basics.defaults.SerDesKeys.Flags attribute)</a>
 </li>
-        <li><a href="basics.html#shapes.basics.defaults.ShapeName.SMILES">(shapes.basics.defaults.ShapeName attribute)</a>
+        <li><a href="basics.html#shapes.basics.options.ShapeType.SMILES">(shapes.basics.options.ShapeType attribute)</a>
 </li>
       </ul></li>
       <li><a href="basics.html#shapes.basics.input.InputParser.SMILES_ARGS">SMILES_ARGS (shapes.basics.input.InputParser attribute)</a>
+</li>
+      <li><a href="basics.html#shapes.basics.options.SmilesOptions">SmilesOptions (class in shapes.basics.options)</a>
 </li>
       <li><a href="designs.html#shapes.designs.smiles.smlFile">smlFile (class in shapes.designs.smiles)</a>
 </li>
@@ -2137,6 +2171,14 @@
       <li><a href="ioports.html#shapes.ioports.ioframe.CellParameters.stime">stime (shapes.ioports.ioframe.CellParameters attribute)</a>
 </li>
       <li><a href="basics.html#shapes.basics.utils.StructurePlacer">StructurePlacer (class in shapes.basics.utils)</a>
+</li>
+      <li><a href="basics.html#shapes.basics.defaults.Defaults.Shape.STYPE">STYPE (shapes.basics.defaults.Defaults.Shape attribute)</a>
+
+      <ul>
+        <li><a href="basics.html#shapes.basics.defaults.SerDesKeys.Shape.STYPE">(shapes.basics.defaults.SerDesKeys.Shape attribute)</a>
+</li>
+      </ul></li>
+      <li><a href="basics.html#shapes.basics.options.ShapeOptions.stype">stype (shapes.basics.options.ShapeOptions property)</a>
 </li>
   </ul></td>
 </tr></table>
@@ -2189,14 +2231,6 @@
 </li>
       </ul></li>
       <li><a href="basics.html#shapes.basics.options.ShapeOptions.turns">turns (shapes.basics.options.ShapeOptions property)</a>
-</li>
-      <li><a href="basics.html#shapes.basics.defaults.Defaults.Shape.TYPE">TYPE (shapes.basics.defaults.Defaults.Shape attribute)</a>
-
-      <ul>
-        <li><a href="basics.html#shapes.basics.defaults.SerDesKeys.Shape.TYPE">(shapes.basics.defaults.SerDesKeys.Shape attribute)</a>
-</li>
-      </ul></li>
-      <li><a href="basics.html#shapes.basics.options.ShapeOptions.type">type (shapes.basics.options.ShapeOptions property)</a>
 </li>
   </ul></td>
 </tr></table>
@@ -2262,6 +2296,13 @@
         <li><a href="stage.html#shapes.stage.protomoleculeset.MoleculeSet.updateRvecs">(shapes.stage.protomoleculeset.MoleculeSet method)</a>
 </li>
       </ul></li>
+      <li>
+    utils
+
+      <ul>
+        <li><a href="basics.html#module-utils">module</a>
+</li>
+      </ul></li>
   </ul></td>
 </tr></table>
 
@@ -2284,9 +2325,9 @@
 </li>
       <li><a href="stage.html#shapes.stage.protovector.Vec3.vecProd">vecProd() (shapes.stage.protovector.Vec3 method)</a>
 </li>
-      <li><a href="basics.html#shapes.basics.defaults.ShapeName.VES">VES (shapes.basics.defaults.ShapeName attribute)</a>
+      <li><a href="basics.html#shapes.basics.options.ShapeType.VES">VES (shapes.basics.options.ShapeType attribute)</a>
 </li>
-      <li><a href="basics.html#shapes.basics.defaults.ShapeName.VESP">VESP (shapes.basics.defaults.ShapeName attribute)</a>
+      <li><a href="basics.html#shapes.basics.options.ShapeType.VESP">VESP (shapes.basics.options.ShapeType attribute)</a>
 </li>
       <li><a href="ioports.html#shapes.ioports.ioframe.CellParameters.volume">volume() (shapes.ioports.ioframe.CellParameters method)</a>
 </li>
@@ -2298,13 +2339,9 @@
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="cgmap.html#shapes.cgmap.coarse_grainer.CoarseGrainer.water_cg_molset">water_cg_molset() (shapes.cgmap.coarse_grainer.CoarseGrainer method)</a>
 </li>
-      <li><a href="basics.html#shapes.basics.defaults.Defaults.Flags.WAV">WAV (shapes.basics.defaults.Defaults.Flags attribute)</a>
-
-      <ul>
-        <li><a href="basics.html#shapes.basics.defaults.SerDesKeys.Flags.WAV">(shapes.basics.defaults.SerDesKeys.Flags attribute)</a>
+      <li><a href="basics.html#shapes.basics.defaults.SerDesKeys.Flags.WAV">WAV (shapes.basics.defaults.SerDesKeys.Flags attribute)</a>
 </li>
-      </ul></li>
-      <li><a href="basics.html#shapes.basics.defaults.ShapeName.WAVES">WAVES (shapes.basics.defaults.ShapeName attribute)</a>
+      <li><a href="basics.html#shapes.basics.options.ShapeType.WAVES">WAVES (shapes.basics.options.ShapeType attribute)</a>
 </li>
       <li><a href="ioports.html#shapes.ioports.iotraj.DCDTrajectory.write">write() (shapes.ioports.iotraj.DCDTrajectory method)</a>
 

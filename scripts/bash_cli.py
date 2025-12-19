@@ -1,15 +1,15 @@
 """This Module holds entry points for Shapespyer bash scripts.
 """
 import os
-import subprocess
+from subprocess import PIPE, Popen, STDOUT
 import sys
-import logging
+from pathlib import Path
 
-from shapes.basics.utils import configure_logging
+from shapes.basics.utils import LogConfiguration
 
 
-def call_script(script_name: str, *args):
-    logger = configure_logging(logging.DEBUG)
+def call_script(script_name: str, *args, cwd: str | Path | None = None):
+    logger = LogConfiguration().logger
 
     if sys.platform.startswith("win"):
         logger.error("The script is not available on Windows")
@@ -22,9 +22,19 @@ def call_script(script_name: str, *args):
     if len(all_args) > 1 and "jupyter/runtime/kernel" in all_args[1]:
         all_args.pop(1)
     all_args.extend(args)
+    all_str_args = list(map(str, all_args))
 
-    log = subprocess.run(all_args, capture_output=True, text=True)
-    logger.debug(log.stdout)
+    with Popen(all_str_args, stdout=PIPE, stderr=STDOUT, text=True, cwd=cwd) as process:
+        while process.poll() is None:
+            stdout = process.stdout
+            if stdout is not None:
+                logger.info(stdout.readline().strip())
+        stdout = process.stdout
+        if stdout is not None:
+            logger.info("".join(stdout.readlines()))
+
+        logger.debug(f"Process {all_str_args} terminated with code {process.returncode}")
+        
 
 def gmx_add_ions_solv(*args):
     call_script("gmx-add-ions-solv.bsh", *args)

@@ -18,7 +18,8 @@ import numpy as np
 #from numpy import arange, exp, log, sin, cos, random,
 #import matplotlib.pyplot as plt
 
-from shapes.basics.utils import configure_logging
+from shapes.basics.defaults import NL_INDENT
+from shapes.basics.utils import LogConfiguration
 
 print("\n##################################################")
 print("#                                                #")
@@ -45,15 +46,16 @@ emass = dict(D=2.014, H=1.0078, C=12.011, N=14.007, O=15.999, P=30.974, S=32.065
 elems_csl = dict(D=6.674, H=-3.741, C=6.648, N=9.360, O=5.805, P=5.130, S=2.847)
 elems_sld = dict(D=2.823, H=-1.582, C=7.000, N=3.252, O=2.491, P=1.815, S=1.107)
 
-# print(f"\nCSL data for {elems}: \n", elems_csl, sep='\n')
-# print(f"\nSLD data for {elems}: \n", elems_sld, sep='\n')
-# print(f" ")
+# logger.debug(f"CSL data for {elems}:")
+# logger.debug(LogConfiguration.formatted_iterable(elems_csl))
+# logger.debug(f"SLD data for {elems}:")
+# logger.debug(LogConfiguration.formatted_iterable(elems_sld))
 
 sname = sys.argv[0]
 nargs = len(sys.argv)-1
 
 if nargs < 1:
-   logger.error(f"{sys.argv[0]}: at least one argument is expected - FULL STOP!\n")
+   logger.error(f"{sys.argv[0]}: at least one argument is expected - FULL STOP!")
    sys.exit(1)
 
 
@@ -95,20 +97,20 @@ def write_mol_gro(fname: str, remark, atms, axyz, box=None, resname='MOL', resid
          # ''.join('{:>8.3f}{:>8.3f}{:>8.3f}'.format(*axyz[i])))
 
    except (IOError, ValueError, EOFError) as err:
-      logger.error(f"Oops! Could not open or write file '{fname}' - FULL STOP!\n")
+      logger.error(f"Oops! Could not open or write file '{fname}' - FULL STOP!")
       logger.exception(err)
       sys.exit(4)
 
    except Exception as err:
       ierr = 2
-      logger.error(f"Oops! Unknown error while writing file '{fname}' - FULL STOP!\n")
+      logger.error(f"Oops! Unknown error while writing file '{fname}' - FULL STOP!")
       logger.exception(err)
       sys.exit(4)
 
    finally:
       if ierr == 0 :
          logger.info(f"File '{fname}' successfully written: nlines = {nlines} & "
-                     f"natms = {natms} / {natms+start}\n")
+                     f"natms = {natms} / {natms+start}")
 
    return (ierr==0)
 
@@ -148,10 +150,10 @@ def read_mol_gro0(fname: str, rems, atms, axyz, box, solvname='SOL', molatms=3, 
 
         logger.info(f"Reading GRO file '{fname}' ...")
         logger.info(f"Extracting solvent '{solvname}' molecules of {molatms} atoms "
-                    f"within a spherical slice, R = [{rint}, {rout}] ...\n")
+                    f"within a spherical slice, R = [{rint}, {rout}] ...")
 
         line = finp.readline().lstrip().rstrip()
-        logger.info(f"Title: '{line}'\n")
+        logger.info(f"Title: '{line}'")
         rems.append(line)
 
         line = finp.readline().lstrip().rstrip()
@@ -219,23 +221,23 @@ def read_mol_gro0(fname: str, rems, atms, axyz, box, solvname='SOL', molatms=3, 
            if nlines != nrems+matms+1 :
               ierr = 1
               logger.error(f"Oops! Unexpected EOF or format in '{fname}' "
-                           f"(line {nlines+1}) - FULL STOP!\n")
+                           f"(line {nlines+1}) - FULL STOP!")
               sys.exit(4)
 
         else : # nlines != nrems+1
            ierr = 1
            logger.error(f"Oops! Unexpected EOF or empty line in '{fname}' "
-                        f"(line {nlines+1}) - FULL STOP!\n")
+                        f"(line {nlines+1}) - FULL STOP!")
            sys.exit(4)
 
    except (IOError, ValueError, EOFError) as err :
-      logger.error(f"Oops! Could not open or read file '{fname}' - FULL STOP!\n")
+      logger.error(f"Oops! Could not open or read file '{fname}' - FULL STOP!")
       logger.exception(err)
       sys.exit(4)
 
    except Exception as err:
       ierr = 2
-      logger.error(f"Oops! Unknown error while reading file '{fname}' - FULL STOP!\n")
+      logger.error(f"Oops! Unknown error while reading file '{fname}' - FULL STOP!")
       logger.exception(err)
       sys.exit(4)
 
@@ -244,7 +246,7 @@ def read_mol_gro0(fname: str, rems, atms, axyz, box, solvname='SOL', molatms=3, 
          logger.info(f"File '{fname}' successfully read: nlines = {nlines}; "
                      f"natms = {natms} / {molatms} = nmols = {natms/molatms}; "
                      f"Rc(rest) = {np.linalg.norm(ratmb)/float(natmb)}"
-                     f" =?= {np.linalg.norm(sum(bxyz))/float(len(bxyz))}\n")
+                     f" =?= {np.linalg.norm(sum(bxyz))/float(len(bxyz))}")
 
    return (ierr==0)
 
@@ -320,19 +322,19 @@ def read_mol_gro(fname: str, rems, atms, axyz, atms1, axyz1, box,
    try :
      with open(fname, mode='r', encoding = 'utf-8') as finp :
 
-        logger.info(f"Reading GRO file '{fname}' ...\n")
+        logger.info(f"Reading GRO file '{fname}' ...")
         logger.info(f"Extracting solvent '{sname}' molecules of {molatms} atoms "
-                    f"within a spherical slice, R = [{rint}, {rout}] ...\n")
+                    f"within a spherical slice, R = [{rint}, {rout}] ...")
         if len(cnames) > 0:
            if len(anames) > 0:
               logger.info(f"Also collecting a subset of those found within {dshl} nm "
-                          f"of atoms {anames} on {cnames} solutes (in a cluster)...\n")
+                          f"of atoms {anames} on {cnames} solutes (in a cluster)...")
            elif len(rlist) == 3:
               logger.info("Also collecting histograms of atoms and COM groups "
-                          f"on {cnames} solutes (in a cluster)...\n")
+                          f"on {cnames} solutes (in a cluster)...")
 
         line = finp.readline().lstrip().rstrip()
-        #print("Title: '"+line+"'\n")
+        # logger.debug(f"Title: '{line}'")
         rems.append(line)
 
         line = finp.readline().lstrip().rstrip()
@@ -455,37 +457,37 @@ def read_mol_gro(fname: str, rems, atms, axyz, atms1, axyz1, box,
            if nlines != nrems+matms+1 :
               ierr = 1
               logger.error(f"Oops! Unexpected EOF or format in '{fname}' "
-                           f"(line {nlines+1}) - FULL STOP!\n")
+                           f"(line {nlines+1}) - FULL STOP!")
               sys.exit(4)
 
         else : # nlines != nrems+1
            ierr = 1
            logger.error(f"Oops! Unexpected EOF or empty line in '{fname}' "
-                        f"(line {nlines+1}) - FULL STOP!\n")
+                        f"(line {nlines+1}) - FULL STOP!")
            sys.exit(4)
 
    except (IOError, ValueError, EOFError) as err:
-      logger.error(f"Oops! Could not open or read file '{fname}' - FULL STOP!\n")
+      logger.error(f"Oops! Could not open or read file '{fname}' - FULL STOP!")
       logger.exception(err)
       sys.exit(4)
 
    except Exception as err:
       ierr = 2
-      logger.error(f"Oops! Unknown error while reading file '{fname}' - FULL STOP!\n")
+      logger.error(f"Oops! Unknown error while reading file '{fname}' - FULL STOP!")
       logger.exception(err)
       sys.exit(4)
 
    finally :
       if ierr == 0 :
          logger.info(f"File '{fname}' successfully read: nlines = {nlines}; "
-                     f"natms = {natms} / {molatms} = nmols = {natms/molatms};\n"
+                     f"natms = {natms} / {molatms} = nmols = {natms/molatms};"
                      f"Rc(rest) = {np.linalg.norm(ratmb)/float(natmb)}"
-                     f" =?= "+str(np.linalg.norm(sum(bxyz))/float(len(bxyz)))+"\n")
+                     f" =?= "+str(np.linalg.norm(sum(bxyz))/float(len(bxyz))))
 
    #####
    if ishist:
       logger.info(f"Now collecting historgrams for {len(batm)} atoms on {cnames} solutes"
-                  " (in a cluster)...\n")
+                  " (in a cluster)...")
 
       gprev  = ''
       gmass  = 0.0
@@ -584,8 +586,8 @@ def read_mol_gro(fname: str, rems, atms, axyz, atms1, axyz1, box,
             hgtot.append(hist[1])
          ntot += sum(hist[1])
          logger.info(f"Histogram for group '{hist[0][1]}' @ atom {hist[0][0]} "
-                     f"of {sum(hist[1])} counts:\n"
-                     f"{hist[1].T}\n")
+                     f"of {sum(hist[1])} counts:{NL_INDENT}"
+                     f"{hist[1].T}")
 
       is_all = 'ALL' in dlist or 'All' in dlist or 'all' in dlist
       checkA = [is_all]
@@ -633,7 +635,7 @@ def read_mol_gro(fname: str, rems, atms, axyz, atms1, axyz1, box,
                      mass = emass[elems[ic]]
 
             logger.debug(f"Histogram for group '{gntot[ih]}' of {sum(hist)} counts, "
-                        f"mass = {gmass}, CSL = {gchsl}:\n"
+                        f"mass = {gmass}, CSL = {gchsl}:{NL_INDENT}"
                         f"{np.column_stack((drange, hist))}")
 
             gname = gntot[ih]
@@ -659,7 +661,7 @@ def read_mol_gro(fname: str, rems, atms, axyz, atms1, axyz1, box,
                         np.column_stack((drange, histSG)), fmt='%-0.3f %10.7f')
             np.savetxt(bname + '_mden_GRP.dat',
                         np.column_stack((drange, histMG)), fmt='%-0.3f %10.7f')
-         logger.info(f"Overall number of groups = {ntot} \n")
+         logger.info(f"Overall number of groups = {ntot}")
 
       histSA = np.zeros(nbins)
       histMA = np.zeros(nbins)
@@ -667,8 +669,8 @@ def read_mol_gro(fname: str, rems, atms, axyz, atms1, axyz1, box,
          natot = 0
          for ih, hist in enumerate(halst):
             natot += sum(hist[1])
-            logger.debug(f"Histogram for atoms '{hist[0]}' of {sum(hist[1])} counts:\n"
-                         f"{np.column_stack((drange, hist[1]))}")
+            logger.debug(f"Histogram for atoms '{hist[0]}' of {sum(hist[1])} counts:"
+                         f"{NL_INDENT}{np.column_stack((drange, hist[1]))}")
 
             aname = hist[0][0]
             if is_all or aname in dlist:
@@ -690,13 +692,13 @@ def read_mol_gro(fname: str, rems, atms, axyz, atms1, axyz1, box,
                         np.column_stack((drange, histSA)), fmt='%-0.3f %10.7f')
             np.savetxt(bname + '_mden_ATM.dat',
                         np.column_stack((drange, histMA)), fmt='%-0.3f %10.7f')
-         logger.info(f"Overall number of atoms = {natot}\n")
+         logger.info(f"Overall number of atoms = {natot}")
 
       # AB: Water (H2O or D2O) contributions & totals
       if any(checkW):  # AB: Water contributions
       #if is_all or 'H2O' in dlist or 'D2O' in dlist:
-         logger.debug(f"Histogram for waters of {sum(hwater)} counts:\n",
-                      f"{np.column_stack((drange, hwater))}")
+         logger.debug(f"Histogram for waters of {sum(hwater)} counts:",
+                      f"{NL_INDENT}{np.column_stack((drange, hwater))}")
 
          histN = hwater / dbinV
          np.savetxt(bname + '_hist_W.dat',
@@ -740,7 +742,7 @@ def read_mol_gro(fname: str, rems, atms, axyz, atms1, axyz1, box,
                np.savetxt(bname + '_nsld_ATM-D2O.dat',
                            np.column_stack((drange, histSA+histS)), fmt='%-0.3f %10.7f')
 
-         logger.info(f"Overall number of water atoms = {3*sum(hwater)} \n")
+         logger.info(f"Overall number of water atoms = {3*sum(hwater)}")
 
    #####
    return (ierr==0)
@@ -764,19 +766,19 @@ def read_box_gro(fname: str, box) :
         box.append(float(lbox[2]))
 
    except (IOError, ValueError, EOFError) as err:
-      logger.error(f"Oops! Could not open or read file '{fname}' - FULL STOP!\n")
+      logger.error(f"Oops! Could not open or read file '{fname}' - FULL STOP!")
       logger.exception(err)
       sys.exit(4)
 
    except Exception as err: 
       ierr = 2
-      logger.error(f"Oops! Unknown error while reading file '{fname}' - FULL STOP!\n")
+      logger.error(f"Oops! Unknown error while reading file '{fname}' - FULL STOP!")
       logger.exception(err)
       sys.exit(4)
 
    finally :
       if ierr == 0:
-         logger.info(f"File '{fname}' successfully read: nlines = {nlines}\n")
+         logger.info(f"File '{fname}' successfully read: nlines = {nlines}")
 
    return (ierr==0)
 
@@ -799,7 +801,7 @@ def write_out_gro(dfout, rem, gbox, atms, axyz, nmols, matms, res='MOL') :
 ### MAIN ###
 
 def main(argv=sys.argv) :
-   configure_logging()
+   LogConfiguration()
 
    dinp = '.'
    dout = '.'
@@ -826,7 +828,7 @@ def main(argv=sys.argv) :
                    ["help","box=","dio=","inp=","out=","ext=",
                     "solvent=","nsatm=","cluster=","atoms=","dens=","rs="])
    except getopt.GetoptError :
-      logger.error(f"Try: {script} --help\n")
+      logger.error(f"Try: {script} --help")
       sys.exit(1)
 
    is_head = False
@@ -934,20 +936,20 @@ def main(argv=sys.argv) :
       elif opt in ("-n", "--nsatm") :
          natmol = max(abs(int(arg.rstrip())),1)
       else :
-        logger.error(f"Unrecognised option(s): {arg}\n")
-        logger.info(f"Try: {script} --help\n")
+        logger.error(f"Unrecognised option(s): {arg}")
+        logger.info(f"Try: {script} --help")
         sys.exit(1)
 
    iext = finp[-4:]
-   logger.info(f"Input file extension: '{iext}'\n")
+   logger.info(f"Input file extension: '{iext}'")
    if (iext not in exts) : # and finp!='CONFIG' :
       if iext[1]=='.' :
-         logger.error(f"Unsupported input extension: '{iext}' [.gro]\n")
+         logger.error(f"Unsupported input extension: '{iext}' [.gro]")
       else :
-         logger.error(f"Unsupported input file-name: '{finp}'\n")
+         logger.error(f"Unsupported input file-name: '{finp}'")
       sys.exit(2)
    #else :
-   #   print("Using input file: '"+finp+"'\n")
+   #   logger.debug(f"Using input file: '{finp}'")
 
    #name = name + '_' + resnm + '_R_' + str(radius) + 'nm'
    if len(radii) > 1 and radii[1] > 1.e-10 :
@@ -961,18 +963,18 @@ def main(argv=sys.argv) :
       if '.' not in oext : 
          oext=''
 
-   #print("Output file extension: '"+oext+"'\n")
+   #logger.debug(f"Output file extension: '{oext}'")
 
    if len(oext)>0 and (oext not in exts) :
       logger.error(f"Unsupported output extension: '{oext}' [.gro/.xyz/?.pdb; N/A for "
-                   "DL_POLY CONFIG]\n")
+                   "DL_POLY CONFIG]")
       sys.exit(3)
    elif len(oext)<1 and fout!='CONFIG' :
       logger.error(f"Unsupported output file-name: '{fout}' [no extension => DL_POLY "
-                   "'CONFIG']\n")
+                   "'CONFIG']")
       sys.exit(3)
    #else :
-   #   print("Using output file: '"+fout+"' (extension: '"+oext+"')\n")
+   #   logger.debug(f"Using output file: '{fout}' (extension: '{oext}')")
 
    ierr  = 0
    matms = 0
@@ -995,7 +997,7 @@ def main(argv=sys.argv) :
 
       if os.path.isfile(dfinp) :
 
-         logger.info(f"Doing: input '{finp}' => output '{fout}'\n")
+         logger.info(f"Doing: input '{finp}' => output '{fout}'")
 
          # Reading input
          if finp[-4:]==sgro :
@@ -1007,7 +1009,7 @@ def main(argv=sys.argv) :
                #print(f"> ls {dfinp[:-4]+sbox}\n")
                xcode = subprocess.call("ls "+dfinp[:-4]+sbox, shell=True)
                if xcode == 0:
-                  logger.info(f"Found & will use {dfinp[:-4] + sbox} as box input ...\n")
+                  logger.info(f"Found & will use {dfinp[:-4] + sbox} as box input ...")
                   dfbox = str(dinp+'/'+dfinp[:-4]+sbox)
                   is_box = True
                else:
@@ -1111,7 +1113,7 @@ def main(argv=sys.argv) :
          #elif fout=='CONFIG' :
          #   print("GRO input '"+finp+"' => DLP output '"+fout+"'\n")
          else:
-            logger.error(f"Unrecongnised output format: '{fout}'\n")
+            logger.error(f"Unrecongnised output format: '{fout}'")
             sys.exit(3)
       else:
          logger.error(f"Input file not found: '{dfinp}'")

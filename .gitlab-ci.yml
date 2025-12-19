@@ -69,7 +69,7 @@ shapes:
     - uv run gmx-run-for --help 2>&1 > logs/gmx-run-for.log
     - uv run gmx-setup-equil --help 2>&1 > logs/gmx-setup-equil.log
     - uv run gmx-setup-multi --help 2>&1 > logs/gmx-setup-multi.log
-    - uv run namd-bilayer-calculate-ndens --help 2>&1 > logs/namd-bilayer-calculate-ndens.log
+    - uv run namd-bilayer-calculate-ndens-sld --help 2>&1 > logs/namd-bilayer-calculate-ndens-sld.log
     - uv run namd-bilayer-postprocessing --help 2>&1 > logs/namd-bilayer-postprocessing.log
     - uv run namd-setup-equil --help 2>&1 > logs/namd-setup-equil.log
     - uv run namd-setup-psf --help 2>&1 > logs/namd-setup-psf.log

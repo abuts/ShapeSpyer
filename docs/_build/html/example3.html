@@ -19,7 +19,7 @@
     <script src="_static/js/theme.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="DL_MESO DPD Workflow Example 1: SDS" href="example1-dpd.html" />
+    <link rel="next" title="Example 4: NAMD Workflow for POPC bilayer" href="example4-namd.html" />
     <link rel="prev" title="Example 2: GROMACS Workflow for CTAB micelles" href="example2.html" /> 
 </head>
 
@@ -50,14 +50,15 @@
 <li class="toctree-l1"><a class="reference internal" href="workflow.html"><strong>Workflow</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="shape.html"><strong>shape</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="examples.html"><strong>Examples</strong></a></li>
-<li class="toctree-l1"><a class="reference internal" href="example1.html"><strong>Example 1: GROMACS Workflow for SDS micelles</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example1.html"><strong>Example 1: GROMACS Workflow for SDS micelle</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="example2.html"><strong>Example 2: GROMACS Workflow for CTAB micelles</strong></a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#"><strong>Example 3: GROMACS Workflow for SDS-CTAB mix</strong></a><ul>
 <li class="toctree-l2"><a class="reference internal" href="#generating-a-rod-with-random-molecule-distribution">1. Generating a ‘rod’ with random molecule distribution</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#replicating-the-rod-and-placing-the-replicas-on-a-lattice">2. Replicating the rod and placing the replicas on a lattice</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="example1-dpd.html"><strong>DL_MESO DPD Workflow Example 1: SDS</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example4-namd.html"><strong>Example 4: NAMD Workflow for POPC bilayer</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example5-dpd.html"><strong>Example 5: DL_MESO DPD Workflow for SDS micelle</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="modules.html"><strong>Library / API</strong></a></li>
 </ul>
 
@@ -81,7 +82,7 @@
       </li>
   </ul><div class="rst-breadcrumbs-buttons" role="navigation" aria-label="Sequential page navigation">
         <a href="example2.html" class="btn btn-neutral float-left" title="Example 2: GROMACS Workflow for CTAB micelles" accesskey="p"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="example1-dpd.html" class="btn btn-neutral float-right" title="DL_MESO DPD Workflow Example 1: SDS" accesskey="n">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="example4-namd.html" class="btn btn-neutral float-right" title="Example 4: NAMD Workflow for POPC bilayer" accesskey="n">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
   </div>
   <hr/>
 </div>
@@ -89,10 +90,10 @@
            <div itemprop="articleBody">
              
   <section id="example-3-gromacs-workflow-for-sds-ctab-mix">
-<span id="sds-ctab-gro"></span><h1><strong>Example 3: GROMACS Workflow for SDS-CTAB mix</strong><a class="headerlink" href="#example-3-gromacs-workflow-for-sds-ctab-mix" title="Link to this heading"></a></h1>
-<p>First, change to <code class="docutils literal notranslate"><span class="pre">shapespyer/examples/SDS-CTAB</span></code>.
+<span id="gmx-sds-ctab-mix"></span><h1><strong>Example 3: GROMACS Workflow for SDS-CTAB mix</strong><a class="headerlink" href="#example-3-gromacs-workflow-for-sds-ctab-mix" title="Link to this heading"></a></h1>
+<p>First, change to <code class="docutils literal notranslate"><span class="pre">shapespyer/examples/GMX_SDS-CTAB_Mix</span></code>.
 If starting from <code class="docutils literal notranslate"><span class="pre">shapespyer/examples</span></code>:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ cd SDS-CTAB
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ cd examples/GMX_SDS-CTAB_Mix
 $ ls inp
 config_smiles_SDS-C10TAB.gro  smiles_SDS-CTA10.sml
 </pre></div>

@@ -1,10 +1,11 @@
 """
 .. module:: input
    :platform: Linux - tested, Windows (WSL Ubuntu) - tested
-   :synopsis: abstraction class for reading in input options and arguments in YAML
-   format (for shape)
+   :synopsis: abstraction class for reading input arguments in YAML format
 
-.. moduleauthor:: MSc Mariam Demir <mariam.demir[@]stfc.ac.uk>
+.. moduleauthor:: Dr Andrey Brukhno <andrey.brukhno[@]stfc.ac.uk>,
+                  MSc Mariam Demir <mariam.demir[@]stfc.ac.uk>,
+                  Dr Ales Kutsepau <ales.kutsepau[@]dtu.dk>
 
 The module contains class InputParser(object)
 """
@@ -12,7 +13,7 @@ The module contains class InputParser(object)
 # This software is provided under The Modified BSD-3-Clause License
 # (Consistent with Python 3 licenses).
 # Refer to and abide by the Copyright detailed in LICENSE file found in the root
-# directory of the library!
+# directory of the library.
 
 ##################################################
 #                                                #
@@ -24,24 +25,15 @@ The module contains class InputParser(object)
 #  Contrib: MSc Mariam Demir (c) Oct - Dec 2023  #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
 #                                                #
+#  Refactor: Dr Ales Kutsepau (c) 2025           #
+#            DMSC Postdoc, ESS, DTU, Denmark     #
+#         (Options and interfaces, GUI backend)  #
+#                                                #
 ##################################################
 
+##from __future__ import absolute_import
 __author__ = "Andrey Brukhno"
 
-# TODO: unify the coding style:
-# TODO: CamelNames for Classes, camelNames for functions/methods & variables
-# (where meaningful)
-# TODO: hint on method/function return data type(s), same for the interface arguments
-# TODO: one empty line between functions/methods & groups of interrelated imports
-# TODO: two empty lines between Classes & after all the imports done
-# TODO: classes and (lengthy) methods/functions must finish with a closing comment:
-# '# end of <its name>'
-# TODO: meaningful DocStrings right after the definition (def) of
-# Class/method/function/module
-# TODO: comments must be meaningful and start with '# ' (hash symbol followed by a space)
-# TODO: insightful, especially lengthy, comments must be prefixed by developer's
-# initials as follows:
-# AB: TODO - reading the box/cell specs from a separate file?
 
 import argparse
 import logging
@@ -55,10 +47,12 @@ from shapes.basics.defaults import (
     SDLP,
     Defaults,
     Fill,
-    ShapeOrigin,
+    Origin,
 )
+
 from shapes.basics.help import beauty, help
 from shapes.basics.options import Options, OptionsSerDes, ShapeType
+from shapes.basics.utils import LogConfiguration
 
 logger = logging.getLogger("__main__")
 
@@ -109,7 +103,7 @@ class InputParser(object):
         ("--ny",): {"help": help.NY},
         ("--nz",): {"help": help.NZ},
         ("--dbkinks",): {"help": help.DBKINKS},
-        ("--cis",): {"help": help.CIS},
+        ("--dbcis",): {"help": help.CIS},
         ("--alignz",): {"action": "store_true", "help": help.ALIGNZ},
         ("--dnames",): {"help": help.DNAMES},
     }
@@ -122,7 +116,8 @@ class InputParser(object):
     ] # fmt: skip
     SMILES_ARGS = [
         "--yaml", "--verbose", "--dio", "--inp", "--out", "--xout", "--molids", 
-        "--rnames", "--resnames", "--dbkinks", "--cis", "--origin", "--alignz",
+        "--rnames", "--resnames", "--dbkinks", "--dbcis", "--origin", "--offset", 
+        "--sbuff", "--alignz", "--fxz",
     ] # fmt: skip
     DENSITIES_ARGS = [
         "--yaml", "--verbose", "--dio", "--inp", "--out", "--xout", "--molids", 
@@ -131,6 +126,12 @@ class InputParser(object):
 
     @staticmethod
     def list_of_strings(arg: str) -> list[str]:
+        """
+        Converts a string representation of a list of strings into an actual list of strings.
+
+        :param arg: A string representing a list of strings, e.g. "[a,b,c]"
+        :return: A list of strings
+        """
         split = re.sub(r"[\[\]\(\)]", "", arg.strip()).split(",")
         value = None
         if len(split) > 0:
@@ -153,6 +154,14 @@ class InputParser(object):
 
     @classmethod
     def list_of_list_of_floats(cls, arg: str) -> list[list[float]]:
+        """
+        Converts a string representation of a list of lists of floats into 
+        an actual list of lists of floats.
+
+        :param arg: A string representing a list of lists of floats, 
+                    e.g. "[[1.0,2.0],[3.0,4.0]]"
+        :return: A list of lists of floats
+        """
         arg = arg.strip()
         if ":" in arg:
             flist = arg.split(":")
@@ -168,9 +177,16 @@ class InputParser(object):
         return top_list
 
     def _make_parser(self, argv: list[str]) -> argparse.ArgumentParser:
+        """
+        Creates the argument parser object, with arguments relevant to the
+        script being run (shape_structure.py, smiles.py, densities.py).
+        
+        :param argv: a list of user-specified CLI arguments (ref ``shape --help``)
+        :return: argparse.ArgumentParser object
+        """
         sname = os.path.basename(argv[0])
 
-        if len(argv) - 1 < 1:
+        if len(argv) == 1:
             # AB: print help page if no arguments are given
             argv.append("-h")
         #     raise ValueError("At least one option is expected!\n")
@@ -178,8 +194,10 @@ class InputParser(object):
         hlp = help()
         tb = beauty()
 
-        if argv[1] in ("-h", "--help"):
+        if argv[1] == "-h":
             hlp.header()
+        elif argv[1] == "--help":
+            hlp.header_long()
 
         parser = argparse.ArgumentParser(
             prog=sname,
@@ -188,7 +206,8 @@ class InputParser(object):
             epilog="End of help (nothing done)",
         )
 
-        parser.add_argument("sname")
+        # AB: this is not necessary and can be avoided - see parseCLI()
+        #parser.add_argument("sname")
 
         selected_args = {}
         if sname == "shape_structure.py" or sname == "shape":
@@ -211,22 +230,28 @@ class InputParser(object):
         Takes a set of command-line arguments, and updates the options dictionary
         with parameters accordingly (see ``self._options``).
 
-        :param argv: a list of user-specified command-line arguments
-        (ref ``shape --help``)
+        :param argv: a list of user-specified CLI arguments (ref ``<script> --help``)
         :return: None
         """
+
         parser = self._make_parser(argv)
-        args = parser.parse_args(argv)
+        args = parser.parse_args(argv[1:])
+        
         # AK: args may contain different sets of attributes depending on the script that
         # was called, so we have to check args via getattr(obj, attr_name, default)
         # instead of the usual obj.attr_name to ensure parseCLI working if the attribute
         # was not created. Use obj.attr_name if option is required for all scripts.
 
+        log_config = LogConfiguration()
         if args.verbose:
-            logger.setLevel(logging.DEBUG)
+            log_config.set_console_level(logging.WARNING)
+            log_config.set_file_level(logging.DEBUG)
+            # AB: uncomment to convert INFO into DEBUG:
+            # log_config.set_debug_formatting_for_files() 
             logger.info("Verbose mode is ON")
         else:
-            logger.setLevel(logging.WARNING)
+            log_config.set_console_level(logging.ERROR)
+            log_config.set_file_level(logging.INFO)
             logger.info("Verbose mode is OFF")
 
         if args.yaml:
@@ -355,25 +380,29 @@ class InputParser(object):
             value = args.origin.strip()
 
             try:
-                options.shape.origin = ShapeOrigin[value.upper()]
+                options.base.origin = Origin[value.upper()]
+                logger.info(f"Given origin = {value.upper()} ({options.base.origin})")
             except KeyError:
                 logger.warning(
-                    f"Unknown input value ('{value}') for '--origin' (algo for the "
+                    f"Unknown input value ('{value}') for '--origin' (algorithm for the "
                     f"structure origin) - using default: '{Defaults.Base.ORIGIN}' ..."
                 )
 
         if getattr(args, "offset", False):
-            options.shape.offset = self.list_of_floats(args.offset)
-            logger.debug(f"Read-in offset = {args.offset} ({options.shape.offset})")
+            options.base.offset = self.list_of_floats(args.offset)
+            logger.info(f"Given offset = {args.offset} ({options.base.offset})")
 
         if getattr(args, "alpha", False):
             options.angle.alpha = float(args.alpha.strip())
+            logger.info(f"Given alpha = {args.alpha} ({options.angle.alpha})")
 
         if getattr(args, "theta", False):
             options.angle.theta = float(args.theta.strip())
+            logger.info(f"Given theta = {args.theta} ({options.angle.theta})")
 
         if getattr(args, "sbuff", False):
-            options.shape.sbuff = float(args.sbuff.strip())
+            options.base.sbuff = float(args.sbuff.strip())
+            logger.info(f"Given sbuff = {args.sbuff} ({options.base.sbuff})")
 
         if getattr(args, "fxz", False):
             options.flags.fxz = args.fxz
@@ -383,7 +412,7 @@ class InputParser(object):
 
         if getattr(args, "frc", False):
             options.molecule.fracs = self.list_of_list_of_floats(args.frc)
-            logger.warning("DEPRECATED flag 'frc' used.")
+            logger.warning("DEPRECATED flag '--frc' used. Next time use '--fracs' instead.")
             logger.info(f"Species' fractions = {options.molecule.fracs}")
 
         if getattr(args, "fracs", False):
@@ -407,11 +436,12 @@ class InputParser(object):
             options.flags.alignz = bool(args.alignz)
 
         if getattr(args, "dbkinks", False):
-            options.base.cis = self.list_of_strings(args.dbkinks)
+            options.base.dbcis = self.list_of_strings(args.dbkinks)
 
-        if getattr(args, "cis", False):
-            options.base.cis = self.list_of_strings(args.cis)
+        if getattr(args, "dbcis", False):
+            options.smiles.dbcis = self.list_of_strings(args.dbcis)
+            logger.info(f"Smiles' dbcis = {options.smiles.dbcis}")
 
-        logger.debug(f"(parse_args):\n{args}\n")
+        logger.debug(f"{args}")
 
         return options

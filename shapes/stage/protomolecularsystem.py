@@ -40,6 +40,7 @@ import logging
 from numpy import array, sum #, dot #, cross, random, double
 from numpy.linalg import norm
 
+from shapes.basics.defaults import NL_INDENT
 from shapes.basics.globals import TINY, Pi #, InvM1
 from shapes.basics.functions import pbc, timing #, pbc_rect, pbc_cube
 from shapes.basics.mendeleyev import Chemistry
@@ -115,7 +116,7 @@ class MolecularSystem(object):
 
     def getSpecies(self, i: int = 0) -> list:  # i-th unique Mol. Set
         if i > len(self.items) - 1:
-            logger.info(f"\nSpecies index {i} > {len(self.items)} - 1")
+            logger.info(f"Species index {i} > {len(self.items)} - 1")
         return self.items[i]
 
     def getMass(self, isupdate: bool = False) -> float:
@@ -325,7 +326,7 @@ class MolecularSystem(object):
                     molset.moveBy(dvec)
                 self.rvec += dvec
                 self.rcog += dvec
-        else:
+        elif be_verbose:
             logger.info(
                 f"Input {dvec} does not qualify "
                 f"as Vec3(float, float, float) - skipped (no change)!"
@@ -377,11 +378,11 @@ class MolecularSystem(object):
             return idx_bin
 
         if not dlist or len(dlist) < 1:
-            logger.warning("\nno density type specified - skipping!")
+            logger.warning("no density type specified - skipping!")
             return None
         elif 'all' not in dlist:
             dlist.extend(['all'])
-            # print(f"\n{self.__class__.__name__}.Densities(): Added 'all' to dlist = {dlist}")
+            # logger.debug(f"Added 'all' to dlist = {dlist}")
 
         rmin, rmax, dbin = grid
 
@@ -392,7 +393,7 @@ class MolecularSystem(object):
             z_mid = rmax
             n_zbin = 2*int(z_mid / z_bin)
             z_max = float(n_zbin) * z_bin
-            # print(f"{self.__class__.__name__}.Densities(): z_bin * n_zbin = "
+            # logger.debug(f"z_bin * n_zbin = "
             #       f"{z_bin} * {n_zbin} = {z_bin * n_zbin} =?= {z_max} =?= {2.0*z_mid}")
             # exit(0)
 
@@ -456,7 +457,7 @@ class MolecularSystem(object):
             all( [ abs(em) > 1.0+TINY for em in atoms_mass.values() ] )):
             elem_mass = atoms_mass
         else:
-            logger.info(f"Cannot use ill-defined atom or bead masses: \n"
+            logger.info(f"Cannot use ill-defined atom or bead masses: {NL_INDENT}"
                         f"{atoms_mass} - will reset ...")
 
         if (len(elem_mass.values()) < 1 or
@@ -465,13 +466,13 @@ class MolecularSystem(object):
                                  f"Cannot use ill-defined element masses: "
                                  f"\n{elem_mass} ...")
         else:
-            logger.info(f"\nWill use element masses: \n{elem_mass} ...")
+            logger.info(f"Will use element masses: {NL_INDENT}{elem_mass} ...")
 
         if (len(atoms_ecsl.values()) > 0 and
             all( [ abs(ecsl) > TINY for ecsl in atoms_ecsl.values() ] ) ):
             elems_csl = atoms_ecsl
         else:
-            logger.info(f"\nCannot use zero-defined atom or bead CSL: \n"
+            logger.info(f"Cannot use zero-defined atom or bead CSL: {NL_INDENT}"
                         f"{atoms_ecsl} - will reset ...")
 
         if 'nsld' in dlist:
@@ -479,50 +480,49 @@ class MolecularSystem(object):
                 raise ValueError(f"\n{self.__class__.__name__}.Densities(): "
                                  f"Cannot use zero element CSL: \n"
                                  f"{elems_csl} ...")
-                # print(f"\n{self.__class__.__name__}.WARNING: Skipping 'nsld' calculation ...")
+                # logger.warning("Skipping 'nsld' calculation ...")
             else:
-                logger.info(f"\nWill use ElemCSL: \n{elems_csl} ...")
+                logger.info(f"Will use ElemCSL: {NL_INDENT}{elems_csl} ...")
 
         etime = time.time()
-        logger.info(f"\nElapsed time before atom checks: {etime - stime}")
+        logger.debug(f"Elapsed time before atom checks: {etime - stime}")
         stime = etime
 
         alist = list(set(dlist))
         flist = [name.casefold() for name in alist]
-        #print(f"\n alist = {alist}")
-        #print(f"\n flist = {flist}")
+        #logger.debug(f"alist = {alist}")
+        #logger.debug(f"flist = {flist}")
         if 'all'.casefold() in flist:
             alist.pop(flist.index('all'.casefold()))
             flist.pop(flist.index('all'.casefold()))
             if is_cg:
-                logger.info("\nWill calculate density"
+                logger.info("Will calculate density"
                             " profiles for ALL beads based on their elements ...")
             else:
-                logger.info("\nWill calculate density"
+                logger.info("Will calculate density"
                             " profiles for ALL atoms and heavy atom groups ...")
         # if 'atm'.casefold() in flist:
         #     alist.pop(flist.index('atm'.casefold()))
         #     flist.pop(flist.index('atm'.casefold()))
-        #     print(f"\n{self.__class__.__name__}.Densities(): Will calculate "
-        #           f"ATM density contributions (i.e. atoms only) ...")
+        #     logger.info("Will calculate ATM density contributions (i.e. atoms only) ...")
         if 'hist'.casefold() in flist:
             alist.pop(flist.index('hist'.casefold()))
             flist.pop(flist.index('hist'.casefold()))
-            logger.info("\n Will output histogram(s) ...")
+            logger.info("Will output histogram(s) ...")
         if 'nden'.casefold() in flist:
             alist.pop(flist.index('nden'.casefold()))
             flist.pop(flist.index('nden'.casefold()))
-            logger.info("\n Will output N-density(ies) ...")
+            logger.info("Will output N-density(ies) ...")
         if 'mden'.casefold() in flist:
             alist.pop(flist.index('mden'.casefold()))
             flist.pop(flist.index('mden'.casefold()))
-            logger.info("\n Will output M-density(ies) ...")
+            logger.info("Will output M-density(ies) ...")
         if 'nsld'.casefold() in flist:
-            # print(f"\n Index of {'nsld'.casefold()} = {flist.index('nsld'.casefold())}")
+            # logger.debug(f"Index of {'nsld'.casefold()} = {flist.index('nsld'.casefold())}")
             alist.pop(flist.index('nsld'.casefold()))
             flist.pop(flist.index('nsld'.casefold()))
-            logger.info("\n Will output SLD(s) ...")
-        #print(f"\n alist' = {alist}")
+            logger.info("Will output SLD(s) ...")
+        #logger.debug(f"alist' = {alist}")
 
         mol_not_found = [ mname for mname in clist if mname not in sys_mnames ]
         if len(mol_not_found) > 0:
@@ -648,7 +648,7 @@ class MolecularSystem(object):
                                 hlist[la][0][1] = agrp
                                 hlist[la][1][ibin] += 1.0
                     if aname not in atmlist:
-                        logger.info(f"\nSeeding a group around atom {aname} {ia}...")
+                        logger.info(f"Seeding a group around atom {aname} {ia}...")
                         hlist.append([[aname,aname], np.zeros(nbins)])
                     gmass = atms[ia].getMass()
                     rxyz  = axyz[ia]*gmass
@@ -670,7 +670,7 @@ class MolecularSystem(object):
                             hlist[la][1][ibin] += 1.0
 
         etime = time.time()
-        logger.info(f"\nElapsed time after atom binning: {etime - stime}")
+        logger.debug(f"Elapsed time after atom binning: {etime - stime}")
         stime = etime
 
         ntot  = 0
@@ -684,7 +684,7 @@ class MolecularSystem(object):
                         if gntot.count(hist[0][1]) > 1:
                             logger.warning(
                                 f"More than one histogram for group '{hist[0][1]}' "
-                                f"with {gntot.count(hist[0][1])} counts!!!\n"
+                                f"with {gntot.count(hist[0][1])} counts!!!"
                             )
                     else:
                         gntot.append(hist[0][1])
@@ -695,11 +695,11 @@ class MolecularSystem(object):
                 ntot += sum(hist[1])
                 logger.info(
                     f"Histogram for group '{hist[0][1]}' @ atom {hist[0][0]} "
-                    f"of {sum(hist[1])} counts:\n",
-                    f"{hist[1].T}\n"
+                    f"of {sum(hist[1])} counts:{NL_INDENT}"
+                    f"{hist[1].T}"
                 )
             etime = time.time()
-            logger.info(f"\nElapsed time after groups binning: {etime - stime}")
+            logger.debug(f"Elapsed time after groups binning: {etime - stime}")
             stime = etime
 
         is_all = 'ALL'  in dlist or 'All' in dlist or 'all' in dlist
@@ -721,16 +721,16 @@ class MolecularSystem(object):
             checkA.extend([ True for aname in dlist if aname in anms ])
             #checkA.extend([ True for aname in anms if aname in dlist])
             countA = checkA.count(True) > 1 or is_all
-            #print(f"\ncountA = {checkA} -> {countA} (for all = {is_all})")
+            #logger.debug(f"countA = {checkA} -> {countA} (for all = {is_all})")
         else:
             checkA = [is_all]
             checkA.extend([ True for aname in anms if aname[0] in dlist])
             countA = checkA.count(True) > 1 or is_all
-            #print(f"\ncountA = {checkA} -> {countA} (for all = {is_all})")
+            #logger.debug(f"countA = {checkA} -> {countA} (for all = {is_all})")
             checkG = [is_all]
             checkG.extend([ True for gname in gntot if gname in dlist])
             countG = checkG.count(True) > 1 or is_all
-        #print(f"\ncountG = {checkG} -> {countG} (for all = {is_all})")
+        #logger.debug(f"countG = {checkG} -> {countG} (for all = {is_all})")
 
         histALL = {}
         histSG = np.zeros(nbins)
@@ -765,9 +765,9 @@ class MolecularSystem(object):
                         else:
                             chsl = elems_csl[elems[ic]]
                             mass = elem_mass[elems[ic]]
-                logger.debug(
+                logger.info(
                     f"Histogram for group '{gntot[ih]}' of {sum(hist)} counts, "
-                    f"mass = {gmass}, CSL = {gchsl}:\n"
+                    f"mass = {gmass}, CSL = {gchsl}:{NL_INDENT}"
                     f"{np.column_stack((drange, hist+0.0))}"
                 )
 
@@ -794,7 +794,7 @@ class MolecularSystem(object):
                     if printM:
                         np.savetxt(bname + '_'+sz+'mden_' + gntot[ih] + '.dat',
                                     np.column_stack((drange, histM+0.0)), fmt='%-0.3f %10.7f')
-            logger.info(f"Overall number of groups = {ntot} \n")
+            logger.info(f"Overall number of groups = {ntot}")
 
         if countG:  # AB: Groups totals
             if accumS: histALL.update({sz+'nsld_GRP' : histSG})
@@ -813,9 +813,9 @@ class MolecularSystem(object):
             histMA = np.zeros(nbins)
             for ih, hist in enumerate(halst):
                 natot += sum(hist[1])
-                logger.debug(
-                    f"Histogram for atoms '{hist[0]}' of {sum(hist[1])} counts:\n",
-                    f"{np.column_stack((drange, hist[1]+0.0))}"
+                logger.info(
+                    f"Histogram for atoms '{hist[0]}' of {sum(hist[1])} "
+                    f"counts:{NL_INDENT}{np.column_stack((drange, hist[1]+0.0))}"
                 )
                 aname = hist[0][0]
                 if is_all or aname in dlist:
@@ -854,7 +854,7 @@ class MolecularSystem(object):
                     np.savetxt(bname + '_'+sz+'mden_ATM.dat',
                                 np.column_stack((drange, histMA+0.0)), fmt='%-0.3f %10.7f')
             logger.info(
-                f"Overall number of atoms in (sub-)system {self.name} = {natot} \n"
+                f"Overall number of atoms in (sub-)system {self.name} = {natot}"
             )
 
         return histALL
@@ -883,8 +883,8 @@ class MolecularSystem(object):
 
         alist = list(set(dlist))
         flist = [name.casefold() for name in alist]
-        #print(f"\n alist = {alist}")
-        #print(f"\n flist = {flist}")
+        #logger.debug(f"alist = {alist}")
+        #logger.debug(f"flist = {flist}")
         if 'all'.casefold() in flist:
             alist.pop(flist.index('all'.casefold()))
             flist.pop(flist.index('all'.casefold()))
@@ -908,7 +908,7 @@ class MolecularSystem(object):
             alist.pop(flist.index('nsld'.casefold()))
             flist.pop(flist.index('nsld'.casefold()))
             logger.info("Will output SLD(s) ...")
-        #print(f"\n alist' = {alist}")
+        #logger.debug(f"alist' = {alist}")
 
         not_found = [ atom[0] for atom in alist if atom[0] not in elem_mass.keys() ]
         if len(not_found) > 0:
@@ -920,16 +920,14 @@ class MolecularSystem(object):
         dbin2 = dbin/2.0
         drange= np.arange(0, nbins, dtype=float) * dbin + dbin2 + rmin
         dbinV = 4.0 * Pi * drange**2 * dbin
-        if is_zden:
-            dbinV = xy_area * dbin
         dbinM = dbinV * 602.2
         logger.info(f"Will collect histograms in range [{drange[0]} ... {drange[-1]}] "
-                    f"with dbin = {dbin} -> {nbins} bins, centered @ {rorg} ...\n")
+                    f"with dbin = {dbin} -> {nbins} bins, centered @ {rorg} ...")
         atms = [a for molset in self.items for mol in molset.items for a in mol.items if mol.name in clist]
         anms = [a.getName() for a in atms]
         axyz = [ (a.getRvec()-rorg).arr3() for a in atms]
 
-        logger.info(f"Collecting histograms for {len(atms)} atoms on species {clist}:\n")
+        logger.info(f"Collecting histograms for {len(atms)} atoms on species {clist}:")
               #f"{axyz[:10]}")
 
         halst = []
@@ -1026,7 +1024,7 @@ class MolecularSystem(object):
                     if gntot.count(hist[0][1]) > 1:
                         logger.warning(
                             f"More than one histogram for group '{hist[0][1]}' "
-                            f"with {gntot.count(hist[0][1])} counts!!!\n"
+                            f"with {gntot.count(hist[0][1])} counts!!!"
                         )
                 else:
                     gntot.append(hist[0][1])
@@ -1037,7 +1035,7 @@ class MolecularSystem(object):
             ntot += sum(hist[1])
             logger.info(
                 f"Histogram for group '{hist[0][1]}' @ atom {hist[0][0]} "
-                f"of {sum(hist[1])} counts:\n{hist[1].T}\n"
+                f"of {sum(hist[1])} counts:{NL_INDENT}{hist[1].T}"
             )
 
         is_all = 'ALL'  in dlist or 'All' in dlist or 'all' in dlist
@@ -1049,16 +1047,15 @@ class MolecularSystem(object):
         checkA = [is_all]
         checkA.extend([ True for aname in anms if aname[0] in dlist])
         countA = checkA.count(True) > 1 or is_all
-        #print(f"\ncountA = {checkA} -> {countA} (for all = {is_all})")
+        #logger.debug(f"countA = {checkA} -> {countA} (for all = {is_all})")
         checkG = [is_all]
         checkG.extend([ True for gname in gntot if gname in dlist])
         countG = checkG.count(True) > 1 or is_all
-        #print(f"\ncountG = {checkG} -> {countG} (for all = {is_all})")
+        #logger.debug(f"countG = {checkG} -> {countG} (for all = {is_all})")
 
         histALL = {}
         histSG = np.zeros(nbins)
         histMG = np.zeros(nbins)
-        sz = 'z' if is_zden else ''
 
         if any(checkG):  # AB: Group contributions
             for ih, hist in enumerate(hgtot):
@@ -1089,7 +1086,7 @@ class MolecularSystem(object):
                             chsl = elems_csl[elems[ic]]
                             mass = elem_mass[elems[ic]]
                     logger.debug(f"Histogram for group '{gntot[ih]}' of {sum(hist)} "
-                                 f"counts, mass = {gmass}, CSL = {gchsl}:\n",
+                                 f"counts, mass = {gmass}, CSL = {gchsl}:{NL_INDENT}"
                                  f"{np.column_stack((drange, hist+0.0))}")
 
                 if isinstance(bname, str):
@@ -1112,7 +1109,7 @@ class MolecularSystem(object):
                         if printM:
                             np.savetxt(bname + '_mden_' + gntot[ih] + '.dat',
                                         np.column_stack((drange, histM+0.0)), fmt='%-0.3f %10.7f')
-            logger.info(f"Overall number of groups = {ntot} \n")
+            logger.info(f"Overall number of groups = {ntot}")
 
         if isinstance(bname,str):
             if countG:  # AB: Groups totals
@@ -1130,8 +1127,8 @@ class MolecularSystem(object):
                 for ih, hist in enumerate(halst):
                     natot += sum(hist[1])
                     logger.debug(
-                        f"\nHistogram for atoms '{hist[0]}' of {sum(hist[1])} counts:\n",
-                        f"{np.column_stack((drange, hist[1]+0.0))}"
+                        f"Histogram for atoms '{hist[0]}' of {sum(hist[1])} "
+                        f"counts:{NL_INDENT}{np.column_stack((drange, hist[1]+0.0))}"
                     )
                     aname = hist[0][0]
                     if is_all or aname in dlist:
@@ -1161,7 +1158,7 @@ class MolecularSystem(object):
                         np.savetxt(bname + '_mden_ATM.dat',
                                     np.column_stack((drange, histMA+0.0)), fmt='%-0.3f %10.7f')
                 logger.info(
-                    f"Overall number of atoms in (sub-)system {self.name} = {natot} \n"
+                    f"Overall number of atoms in (sub-)system {self.name} = {natot}"
                 )
     # end of radialDensities()
 

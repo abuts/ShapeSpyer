@@ -1,0 +1,270 @@
+
+WARNING! utils.py.update::
+    Attribute rmin was auto-updated to 1.1936620731892151 due to the changes in one of it's prime attributes
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 1 (number of species read in) - resetting ...
+::
+    User-provided output file extension '.gro' (given separately or by default)
+
+WARNING! utils.py.update::
+    Attribute rmin was auto-updated to 1.1936620731892151 due to the changes in one of it's prime attributes
+
+DEBUG: input.py.parseCLI::
+    Namespace(yaml=None, verbose=True, dio='inp,usr-out', box=None, inp='SDS-single1.gro', out='config1', xout='.gro', shape=None, stype='ring', fill=None, lring='15', turns=None, nmols=None, layers=None, nside=None, zsep=None, molids=None, rnames=None, resnames='SDS', cavr=None, rmin=None, dmin=None, ldpd=None, origin=None, offset=None, alpha=None, theta=None, sbuff=None, fxz=False, rev=False, frc=None, fracs=None, mint=None, mext=None, nl=None, nx=None, ny=None, nz=None)
+
+INFO: shape_structure.py.main::
+    Check globals & defaults:
+    Pi = 3.141592653589793, 2*pi = 6.283185307179586, TINY = 1e-12, HUGE = 1e+100
+    BUFF = 1.0, DMIN = 0.5, RMIN = 1.1936620731892151
+
+INFO: shape_structure.py.main::
+    Requested molecule names and ids: ['SDS'] -> SDS & [1] -> 1
+
+INFO: shape_structure.py.main::
+    Requested shape 'bone' indices: [] ... []
+
+INFO: shape_structure.py.main::
+    Using Nmol = 15
+
+INFO: shape_structure.py.main::
+    Using Nlay = 1
+
+INFO: shape_structure.py.main::
+    Using Nlay = 1
+
+INFO: shape_structure.py.main::
+    Using Dmin = 0.5 for min separation between heavy atoms
+
+INFO: shape_structure.py.main::
+    Using Rmin = 1.1936620731892151 for target internal radius (if applicable)
+
+INFO: shape_structure.py.main::
+    Using Rbuf = 1.0 for solvation buffer
+
+INFO: shape_structure.py.main::
+    Doing: input 'SDS-single1.gro' => output 'None'
+
+INFO: utils.py.__init__::
+    Initial user-provided output name = None
+
+INFO: utils.py._construct_shape_suffixes::
+    Suffixes to add to base file name = ['ring', 'lr15', 'cr11.94A']
+
+
+INFO: utils.py._construct_mol_suffixes::
+    res-names suffix = 'SDS'  based on unique names '['SDS']' ...
+
+INFO: utils.py.__init__::
+    input-based output file name = 'usr-out/config1_SDS_ring_lr15_cr11.94A.gro'
+
+DEBUG: utils.py.__init__::
+    Created [] - empty input list of species
+
+INFO: utils.py.__init__::
+    Created [] - empty (output) list of species
+
+DEBUG: iogro.py.readInMols::
+    Ready for reading GRO file 'inp/SDS-single1.gro' ...
+
+INFO: iogro.py.readInMols::
+    Reading GRO file 'inp/SDS-single1.gro' from line # 0 (file is_open = True)...
+
+DEBUG: iogro.py.readInMols::
+    GRO title: 'SDS single molecule (sample 1)'
+
+INFO: iogro.py.readInMols::
+    Adding new molecular species - 1, mspec = 1, nmols = 0
+
+DEBUG: iogro.py.readInMols::
+    In total 1 'SDS' molecule(s) of 42 atom(s) found ... 
+
+DEBUG: iogro.py.readInMols::
+    Read-in Mmols = 1, Matms = [42], MolNames = ['SDS']
+
+INFO: iogro.py.readInMols::
+    File 'inp/SDS-single1.gro' successfully read: lines = 44, natms = 42 / 42, frame = 1
+
+DEBUG: functions.py.wrap::
+    function readInMols() took: 0.00056 seconds
+
+DEBUG: utils.py._read_sgro::
+    Read-in GRO box:
+CellParameters(a = 8.24, b = 8.24, c = 8.24; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = False)
+
+INFO: utils.py.generate_shape::
+    Added MoleculeSet => { index: 0, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: None;
+ rcog: None } to the output list of species
+
+DEBUG: utils.py.order_species::
+    Read-in [MoleculeSet => { index: 0, name: 'SDS', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] }]
+
+DEBUG: utils.py.order_species::
+    Ordered [MoleculeSet => { index: 0, name: 'SDS', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] }]
+
+INFO: utils.py.order_species::
+    Read-in M_mols = 1, Mol_Names = ['SDS'], N_mols = [1], N_atms = [42], M_atms = 42
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 1 (number of species read in) - resetting ...
+
+DEBUG: utils.py._backbone_director::
+    Setting molecule 'bone' indices: [38] ... [0] ->  [38] ... [0]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.319, 0.918, -0.866]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.319, 0.918, -0.866]
+
+DEBUG: protomolecule.py.alignBoneToOX::
+    Vmax = [ 0.          0.41980225 -0.39213589]; Pmax = 0.5744601667673962
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.319, 0.918, -0.866]
+
+INFO: utils.py._calc_mols_num::
+    Total number of molecules = 15
+
+INFO: utils.py._calc_mols_num::
+    Molecule distribution = [15]
+
+DEBUG: functions.py.wrap::
+    function refresh() took: 0.00136 seconds
+
+INFO: utils.py.__init__::
+    MolSys resetting mass (a.u.) of all 630 atoms -> 3980.8199999999993 (isMassElems = True)
+
+INFO: protomoleculeset.py.updateRvecs::
+    Skipping 'undo PBC' for molecules in set 'SDS': box = None & isMolSetPBC = False & isMolPBC = False
+
+DEBUG: functions.py.wrap::
+    function updateRvecs() took: 0.00105 seconds
+
+DEBUG: functions.py.wrap::
+    function updateRvecs() took: 0.00109 seconds
+
+INFO: utils.py.place::
+    MolSys initial Rcom = Vec3[-0.0, -0.0, -0.13086459]
+
+INFO: utils.py.place::
+    MolSys initial Rcog = Vec3[-0.0, -0.0, -0.17579817]
+
+DEBUG: protomolecularsystem.py.getDims::
+    min_xyz, min_ids = [-2.58357573930394, -2.6161720549773837, -0.43632217115087] @ (340, 466, 25)
+
+DEBUG: protomolecularsystem.py.getDims::
+    max_xyz, max_ids = [2.634126834454591, 2.623221569107036, 0.07787779439873965] @ (4, 172, 3)
+
+INFO: utils.py._move_structure::
+    MolSys cbox before solvbuffer = [5.21770257 5.23939362 0.51419997]
+
+INFO: utils.py._move_structure::
+    MolSys cbox after solvbuffer = [6.23939362 6.23939362 1.51419997]
+
+INFO: utils.py._move_structure::
+    MolSys rcob = [0.025275547575325463, 0.003524757064826245, -0.17922218837606518]
+    MolSys hbox = [3.11969681 3.11969681 0.75709998]
+    MolSys orig = [3.11969681 3.11969681 0.75709998] + [0.0, 0.0, 0.0]
+
+INFO: protomoleculeset.py.updateRvecs::
+    Undoing PBC for molecules in set 'SDS': box = [6.23939362 6.23939362 1.51419997] & isMolSetPBC = False & isMolPBC = True
+
+DEBUG: functions.py.wrap::
+    function updateRvecs() took: 0.00444 seconds
+
+DEBUG: functions.py.wrap::
+    function updateRvecs() took: 0.00448 seconds
+
+INFO: utils.py._move_structure::
+    MolSys *PBC* Rcom = Vec3[-0.0, -0.0, -0.13086459]
+
+INFO: utils.py._move_structure::
+    MolSys *PBC* Rcog = Vec3[-0.0, -0.0, -0.17579817]
+
+INFO: utils.py._move_structure::
+    MolSys placing structure COG at [3.11969681 3.11969681 0.75709998] ...
+
+INFO: protomoleculeset.py.updateRvecs::
+    Undoing PBC for molecules in set 'SDS': box = [6.23939362 6.23939362 1.51419997] & isMolSetPBC = False & isMolPBC = True
+
+DEBUG: functions.py.wrap::
+    function updateRvecs() took: 0.00431 seconds
+
+DEBUG: functions.py.wrap::
+    function updateRvecs() took: 0.00434 seconds
+
+DEBUG: utils.py._move_structure::
+    MolSys *PBC* Rcom = Vec3[-0.0, -0.0, 0.04493358]
+
+DEBUG: utils.py._move_structure::
+    MolSys *PBC* Rcog = Vec3[-0.0, -0.0, 0.0]
+
+DEBUG: utils.py._move_structure::
+    MolSys final Rcob = Vec3[3.14497236, 3.12322157, 0.75367597]
+
+DEBUG: utils.py._move_structure::
+    MolSys final Rcom = Vec3[3.11969681, 3.11969681, 0.80203356]
+
+DEBUG: utils.py._move_structure::
+    MolSys final Rcog = Vec3[3.11969681, 3.11969681, 0.75709998]
+
+DEBUG: utils.py._move_structure::
+    MolSys cell after solvbuffer = 
+CellParameters(a = 6.239, b = 6.239, c = 1.514; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = False)
+
+DEBUG: iogro.py.writeOutMols::
+    Ready for writing GRO file 'usr-out/config1_SDS_ring_lr15_cr11.94A.gro' ...
+
+INFO: iogro.py.writeOutMols::
+    Writing GRO file 'usr-out/config1_SDS_ring_lr15_cr11.94A.gro' from line # 0 with 630 atoms in total ...
+
+DEBUG: iogro.py.writeOutMols::
+    Writing molecule '1SDS' into GRO file 'usr-out/config1_SDS_ring_lr15_cr11.94A.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    Appending molecule '2SDS' to file 'usr-out/config1_SDS_ring_lr15_cr11.94A.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    Appending molecule '3SDS' to file 'usr-out/config1_SDS_ring_lr15_cr11.94A.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    Appending molecule '4SDS' to file 'usr-out/config1_SDS_ring_lr15_cr11.94A.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    Appending molecule '5SDS' to file 'usr-out/config1_SDS_ring_lr15_cr11.94A.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    Appending molecule '6SDS' to file 'usr-out/config1_SDS_ring_lr15_cr11.94A.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    Appending molecule '7SDS' to file 'usr-out/config1_SDS_ring_lr15_cr11.94A.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    Appending molecule '8SDS' to file 'usr-out/config1_SDS_ring_lr15_cr11.94A.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    Appending molecule '9SDS' to file 'usr-out/config1_SDS_ring_lr15_cr11.94A.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    Appending molecule '10SDS' to file 'usr-out/config1_SDS_ring_lr15_cr11.94A.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    Appending molecule '15SDS' to file 'usr-out/config1_SDS_ring_lr15_cr11.94A.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    File 'usr-out/config1_SDS_ring_lr15_cr11.94A.gro' successfully written: lines = 633, nmols = 15, natms = 630 / 630
+
+DEBUG: functions.py.wrap::
+    function writeOutMols() took: 0.01050 seconds

@@ -18,11 +18,12 @@
    workflow
    shape
    examples
-   example1
-   example2
-   example3
-   example4-namd
-   example1-dpd
+   example-sds-gmx
+   example-cta-gmx
+   example-sds-cta-gmx
+   example-dppc-tails
+   example-sds-dpd
+   example-popc-namd
    modules
 
 ..

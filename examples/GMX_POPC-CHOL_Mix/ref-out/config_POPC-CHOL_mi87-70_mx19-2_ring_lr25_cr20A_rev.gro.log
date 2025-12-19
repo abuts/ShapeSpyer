@@ -1,0 +1,311 @@
+
+WARNING! utils.py.update::
+    Attribute rmin was auto-updated to 2.0 due to the changes in one of it's prime attributes
+L.gro'
+
+DEBUG: options.py.file::
+    Input file extension: '.gro'
+
+DEBUG: input.py.parseCLI::
+    User-provided output file name base 'config' (given separately)
+
+INFO: options.py.ext::
+    User-provided output file extension '.gro' (given separately or by default)
+
+WARNING! utils.py.update::
+    Attribute rmin was auto-updated to 2.0 due to the changes in one of it's prime attributes
+
+DEBUG: input.py.parseCLI::
+    Namespace(yaml=None, verbose=True, dio=None, box=None, inp='inp/POPC-CHOL.gro', out='config', xout='.gro', shape=None, stype='ring', fill=None, lring=None, turns=None, nmols=None, layers=None, nside=None, zsep=None, molids=None, rnames=None, resnames='[POPC,CHOL]', cavr=None, rmin='2.0', dmin=None, ldpd=None, origin=None, offset=None, alpha=None, theta=None, sbuff=None, fxz=False, rev=True, frc=None, fracs=None, mint='[87,70]', mext='[19,2]', nl=None, nx=None, ny=None, nz=None)
+
+INFO: shape_structure.py.main::
+    Check globals & defaults:
+    Pi = 3.141592653589793, 2*pi = 6.283185307179586, TINY = 1e-12, HUGE = 1e+100
+    BUFF = 1.0, DMIN = 0.5, RMIN = 2.0
+
+INFO: shape_structure.py.main::
+    Requested molecule names and ids: ['POPC', 'CHOL'] -> POPC & [1] -> 1
+
+INFO: shape_structure.py.main::
+    Requested shape 'bone' indices: [87, 70] ... [19, 2]
+
+INFO: shape_structure.py.main::
+    Using Nmol = 25
+
+INFO: shape_structure.py.main::
+    Using Nlay = 1
+
+INFO: shape_structure.py.main::
+    Using Nlay = 1
+
+INFO: shape_structure.py.main::
+    Using Dmin = 0.5 for min separation between heavy atoms
+
+INFO: shape_structure.py.main::
+    Using Rmin = 2.0 for target internal radius (if applicable)
+
+INFO: shape_structure.py.main::
+    Using Rbuf = 1.0 for solvation buffer
+
+INFO: shape_structure.py.main::
+    Doing: input 'inp/POPC-CHOL.gro' => output 'None'
+
+INFO: utils.py.__init__::
+    Initial user-provided output name = None
+
+INFO: utils.py._construct_shape_suffixes::
+    Suffixes to add to base file name = ['ring', 'lr25', 'cr20A', 'rev']
+
+
+INFO: utils.py._construct_mol_suffixes::
+    res-names suffix = 'POPC-CHOL'  based on unique names '['POPC', 'CHOL']' ...
+
+INFO: utils.py.__init__::
+    input-based output file name = './config_POPC-CHOL_mi87-70_mx19-2_ring_lr25_cr20A_rev.gro'
+
+DEBUG: utils.py.__init__::
+    Created [] - empty input list of species
+
+INFO: utils.py.__init__::
+    Created [] - empty (output) list of species
+
+DEBUG: iogro.py.readInMols::
+    Ready for reading GRO file './inp/POPC-CHOL.gro' ...
+
+INFO: iogro.py.readInMols::
+    Reading GRO file './inp/POPC-CHOL.gro' from line # 0 (file is_open = True)...
+
+DEBUG: iogro.py.readInMols::
+    GRO title: 'POPC and Cholesterol coordinates'
+
+INFO: iogro.py.readInMols::
+    Adding new molecular species - 1, mspec = 1, nmols = 0
+
+INFO: iogro.py.readInMols::
+    Adding new molecular species - 2, mspec = 2, nmols = 0
+
+DEBUG: iogro.py.readInMols::
+    In total 1 'CHOL' molecule(s) of 74 atom(s) found ... 
+
+DEBUG: iogro.py.readInMols::
+    Read-in Mmols = 2, Matms = [134, 74], MolNames = ['POPC', 'CHOL']
+
+INFO: iogro.py.readInMols::
+    File './inp/POPC-CHOL.gro' successfully read: lines = 210, natms = 208 / 208, frame = 1
+
+DEBUG: functions.py.wrap::
+    function readInMols() took: 0.00139 seconds
+
+DEBUG: utils.py._read_sgro::
+    Read-in GRO box:
+CellParameters(a = 5.0, b = 5.0, c = 10.0; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = False)
+
+INFO: utils.py.generate_shape::
+    Added MoleculeSet => { index: 0, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: None;
+ rcog: None } to the output list of species
+
+INFO: utils.py.generate_shape::
+    Added MoleculeSet => { index: 1, name: 'CHOL', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: None;
+ rcog: None } to the output list of species
+
+DEBUG: utils.py.order_species::
+    Read-in [MoleculeSet => { index: 0, name: 'POPC', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] }, MoleculeSet => { index: 1, name: 'CHOL', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] }]
+
+DEBUG: utils.py.order_species::
+    Ordered [MoleculeSet => { index: 0, name: 'POPC', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] }, MoleculeSet => { index: 1, name: 'CHOL', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] }]
+
+INFO: utils.py.order_species::
+    Read-in M_mols = 2, Mol_Names = ['POPC', 'CHOL'], N_mols = [1, 1], N_atms = [134, 74], M_atms = 208
+
+DEBUG: utils.py._backbone_director::
+    Setting molecule 'bone' indices: [87, 70] ... [19, 2] ->  [19, 2] ... [87, 70]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (19 -> 87): Rvec[0] = Vec3[0.016, -0.064, -2.748]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (19 -> 87): Rvec[0] = Vec3[0.016, -0.064, -2.748]
+
+DEBUG: protomolecule.py.alignBoneToOX::
+    Vmax = [ 0.          0.49943527 -0.20843577]; Pmax = 0.5411848621855122
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (19 -> 87): Rvec[0] = Vec3[0.016, -0.064, -2.748]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (2 -> 70): Rvec[0] = Vec3[0.443, -0.133, -1.7]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (2 -> 70): Rvec[0] = Vec3[0.443, -0.133, -1.7]
+
+DEBUG: protomolecule.py.alignBoneToOX::
+    Vmax = [ 0.          0.02060389 -0.34076226]; Pmax = 0.34138458882727024
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (2 -> 70): Rvec[0] = Vec3[0.443, -0.133, -1.7]
+
+INFO: utils.py._calc_mols_num::
+    Total number of molecules = 25
+
+INFO: utils.py._calc_mols_num::
+    Molecule distribution = [13, 12]
+
+DEBUG: functions.py.wrap::
+    function refresh() took: 0.00413 seconds
+
+INFO: utils.py.__init__::
+    MolSys resetting mass (a.u.) of all 2630 atoms -> 15208.18419999997 (isMassElems = True)
+
+INFO: protomoleculeset.py.updateRvecs::
+    Skipping 'undo PBC' for molecules in set 'POPC': box = None & isMolSetPBC = False & isMolPBC = False
+
+DEBUG: functions.py.wrap::
+    function updateRvecs() took: 0.00258 seconds
+
+INFO: protomoleculeset.py.updateRvecs::
+    Skipping 'undo PBC' for molecules in set 'CHOL': box = None & isMolSetPBC = False & isMolPBC = False
+
+DEBUG: functions.py.wrap::
+    function updateRvecs() took: 0.00134 seconds
+
+DEBUG: functions.py.wrap::
+    function updateRvecs() took: 0.00397 seconds
+
+INFO: utils.py.place::
+    MolSys initial Rcom = Vec3[0.04406559, -0.00284708, -0.01462884]
+
+INFO: utils.py.place::
+    MolSys initial Rcog = Vec3[0.00129158, 0.00140478, -0.03314548]
+
+DEBUG: protomolecularsystem.py.getDims::
+    min_xyz, min_ids = [-4.79845258960148, -4.751144438757655, -0.3407622588348893] @ (894, 1296, 1795)
+
+DEBUG: protomolecularsystem.py.getDims::
+    max_xyz, max_ids = [4.836145024002831, 4.826823440278609, 0.28026795992539527] @ (90, 492, 3)
+
+INFO: utils.py._move_structure::
+    MolSys cbox before solvbuffer = [9.63459761 9.57796788 0.62103022]
+
+INFO: utils.py._move_structure::
+    MolSys cbox after solvbuffer = [10.63459761 10.63459761  1.62103022]
+
+INFO: utils.py._move_structure::
+    MolSys rcob = [0.018846217200675586, 0.03783950076047704, -0.03024714945474702]
+    MolSys hbox = [5.31729881 5.31729881 0.81051511]
+    MolSys orig = [5.31729881 5.31729881 0.81051511] + [0.0, 0.0, 0.0]
+
+INFO: protomoleculeset.py.updateRvecs::
+    Undoing PBC for molecules in set 'POPC': box = [10.63459761 10.63459761  1.62103022] & isMolSetPBC = False & isMolPBC = True
+
+DEBUG: functions.py.wrap::
+    function updateRvecs() took: 0.00978 seconds
+
+INFO: protomoleculeset.py.updateRvecs::
+    Undoing PBC for molecules in set 'CHOL': box = [10.63459761 10.63459761  1.62103022] & isMolSetPBC = False & isMolPBC = True
+
+DEBUG: functions.py.wrap::
+    function updateRvecs() took: 0.00502 seconds
+
+DEBUG: functions.py.wrap::
+    function updateRvecs() took: 0.01486 seconds
+
+INFO: utils.py._move_structure::
+    MolSys *PBC* Rcom = Vec3[0.04406559, -0.00284708, -0.01462884]
+
+INFO: utils.py._move_structure::
+    MolSys *PBC* Rcog = Vec3[0.00129158, 0.00140478, -0.03314548]
+
+INFO: utils.py._move_structure::
+    MolSys placing structure COG at [5.31729881 5.31729881 0.81051511] ...
+
+INFO: protomoleculeset.py.updateRvecs::
+    Undoing PBC for molecules in set 'POPC': box = [10.63459761 10.63459761  1.62103022] & isMolSetPBC = False & isMolPBC = True
+
+DEBUG: functions.py.wrap::
+    function updateRvecs() took: 0.00964 seconds
+
+INFO: protomoleculeset.py.updateRvecs::
+    Undoing PBC for molecules in set 'CHOL': box = [10.63459761 10.63459761  1.62103022] & isMolSetPBC = False & isMolPBC = True
+
+DEBUG: functions.py.wrap::
+    function updateRvecs() took: 0.00499 seconds
+
+DEBUG: functions.py.wrap::
+    function updateRvecs() took: 0.01469 seconds
+
+DEBUG: utils.py._move_structure::
+    MolSys *PBC* Rcom = Vec3[0.04277401, -0.00425186, 0.01851664]
+
+DEBUG: utils.py._move_structure::
+    MolSys *PBC* Rcog = Vec3[0.0, 0.0, 0.0]
+
+DEBUG: utils.py._move_structure::
+    MolSys final Rcob = Vec3[5.33485344, 5.35373353, 0.81341344]
+
+DEBUG: utils.py._move_structure::
+    MolSys final Rcom = Vec3[5.36007281, 5.31304694, 0.82903174]
+
+DEBUG: utils.py._move_structure::
+    MolSys final Rcog = Vec3[5.31729881, 5.31729881, 0.81051511]
+
+DEBUG: utils.py._move_structure::
+    MolSys cell after solvbuffer = 
+CellParameters(a = 10.635, b = 10.635, c = 1.621; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = False)
+
+DEBUG: iogro.py.writeOutMols::
+    Ready for writing GRO file './config_POPC-CHOL_mi87-70_mx19-2_ring_lr25_cr20A_rev.gro' ...
+
+INFO: iogro.py.writeOutMols::
+    Writing GRO file './config_POPC-CHOL_mi87-70_mx19-2_ring_lr25_cr20A_rev.gro' from line # 0 with 2630 atoms in total ...
+
+DEBUG: iogro.py.writeOutMols::
+    Writing molecule '1POPC' into GRO file './config_POPC-CHOL_mi87-70_mx19-2_ring_lr25_cr20A_rev.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    Appending molecule '2POPC' to file './config_POPC-CHOL_mi87-70_mx19-2_ring_lr25_cr20A_rev.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    Appending molecule '3POPC' to file './config_POPC-CHOL_mi87-70_mx19-2_ring_lr25_cr20A_rev.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    Appending molecule '4POPC' to file './config_POPC-CHOL_mi87-70_mx19-2_ring_lr25_cr20A_rev.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    Appending molecule '5POPC' to file './config_POPC-CHOL_mi87-70_mx19-2_ring_lr25_cr20A_rev.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    Appending molecule '6POPC' to file './config_POPC-CHOL_mi87-70_mx19-2_ring_lr25_cr20A_rev.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    Appending molecule '7POPC' to file './config_POPC-CHOL_mi87-70_mx19-2_ring_lr25_cr20A_rev.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    Appending molecule '8POPC' to file './config_POPC-CHOL_mi87-70_mx19-2_ring_lr25_cr20A_rev.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    Appending molecule '9POPC' to file './config_POPC-CHOL_mi87-70_mx19-2_ring_lr25_cr20A_rev.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    Appending molecule '10POPC' to file './config_POPC-CHOL_mi87-70_mx19-2_ring_lr25_cr20A_rev.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    Appending molecule '20CHOL' to file './config_POPC-CHOL_mi87-70_mx19-2_ring_lr25_cr20A_rev.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    Appending molecule '25CHOL' to file './config_POPC-CHOL_mi87-70_mx19-2_ring_lr25_cr20A_rev.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    File './config_POPC-CHOL_mi87-70_mx19-2_ring_lr25_cr20A_rev.gro' successfully written: lines = 2633, nmols = 25, natms = 2630 / 2630
+
+DEBUG: functions.py.wrap::
+    function writeOutMols() took: 0.03956 seconds

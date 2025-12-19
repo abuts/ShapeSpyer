@@ -1,0 +1,296 @@
+
+INFO: shape_structure.py.main::
+    Parsing input parameters (from CLI or YAML) ...
+
+INFO: input.py.parseCLI::
+    Verbose mode is ON
+
+INFO: options.py.file::
+    User-provided input file name 'NC15H34_smiles_az.gro'
+
+DEBUG: options.py.file::
+    Input file extension: '.gro'
+
+INFO: options.py.ext::
+    User-provided output file extension '.gro' (given separately or by default)
+
+DEBUG: options.py.deserialize::
+    Yaml read options.other = {'ldpd': 0.1, 'offset': [], 'origin': 'cog', 'sbuff': 1.0} ...
+
+INFO: options.py.__init__::
+    NOTE: Setting Layers[1] -> 1.0
+
+INFO: options.py.__init__::
+    NOTE: Setting Layers[2] -> 1.0
+
+INFO: options.py.fracs::
+    Species' fractions from input = []
+
+INFO: options.py.fracs::
+    Species' normalised fractions = []
+
+INFO: options.py.fracs::
+    Species' cumulative fractions = []
+
+DEBUG: options.py.fracs::
+    Number of layers to generate mol_msurf = 1 0 -> [] ...
+
+INFO: shape_structure.py.main::
+    Parsing input parameters - DONE
+
+INFO: shape_structure.py.main::
+    Check globals & defaults:
+    Pi = 3.141592653589793, 2*pi = 6.283185307179586, TINY = 1e-12, HUGE = 1e+100
+    BUFF = 1.0, DMIN = 0.5, RMIN = 1.1936620731892151
+
+INFO: shape_structure.py.main::
+    Requested molecule names and ids: ['DTA'] -> DTA & [1] -> 1
+
+INFO: shape_structure.py.main::
+    Requested shape 'bone' indices: [] ... []
+
+INFO: shape_structure.py.main::
+    Using Nmol = 15
+
+INFO: shape_structure.py.main::
+    Using Nlay = 1
+
+INFO: shape_structure.py.main::
+    Using Nlay = 1
+
+INFO: shape_structure.py.main::
+    Using Dmin = 0.5 for min separation between heavy atoms
+
+INFO: shape_structure.py.main::
+    Using Rmin = 1.1936620731892151 for target internal radius (if applicable)
+
+INFO: shape_structure.py.main::
+    Using Rbuf = 1.0 for solvation buffer
+
+INFO: shape_structure.py.main::
+    Doing: input 'NC15H34_smiles_az.gro' => output 'None'
+
+INFO: utils.py.__init__::
+    Initial user-provided output name = None
+
+INFO: utils.py._construct_shape_suffixes::
+    Suffixes to add to base file name = ['ring', 'lr15', 'cr11.94A']
+
+
+INFO: utils.py._construct_mol_suffixes::
+    res-names suffix = 'DTA'  based on unique names '['DTA']' ...
+
+INFO: utils.py.__init__::
+    input-based output file name = './YAML_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.gro'
+
+DEBUG: utils.py.__init__::
+    Created [] - empty input list of species
+
+INFO: utils.py.__init__::
+    Created [] - empty (output) list of species
+
+DEBUG: iogro.py.readInMols::
+    Ready for reading GRO file 'inp/NC15H34_smiles_az.gro' ...
+
+INFO: iogro.py.readInMols::
+    Reading GRO file 'inp/NC15H34_smiles_az.gro' from line # 0 (file is_open = True)...
+
+DEBUG: iogro.py.readInMols::
+    GRO title: 'GRO coords for molecule set NC15H34 from SMILES'
+
+INFO: iogro.py.readInMols::
+    Adding new molecular species - 1, mspec = 1, nmols = 0
+
+DEBUG: iogro.py.readInMols::
+    In total 1 'DTA' molecule(s) of 50 atom(s) found ... 
+
+DEBUG: iogro.py.readInMols::
+    Read-in Mmols = 1, Matms = [50], MolNames = ['DTA']
+
+INFO: iogro.py.readInMols::
+    File 'inp/NC15H34_smiles_az.gro' successfully read: lines = 52, natms = 50 / 50, frame = 1
+
+DEBUG: functions.py.wrap::
+    function readInMols() took: 0.00094 seconds
+
+DEBUG: utils.py._read_sgro::
+    Read-in GRO box:
+CellParameters(a = 1.353, b = 1.373, c = 2.719; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = False)
+
+INFO: utils.py.generate_shape::
+    Added MoleculeSet => { index: 0, name: 'DTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: None;
+ rcog: None } to the output list of species
+
+DEBUG: utils.py.order_species::
+    Read-in [MoleculeSet => { index: 0, name: 'DTA', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] }]
+
+DEBUG: utils.py.order_species::
+    Ordered [MoleculeSet => { index: 0, name: 'DTA', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] }]
+
+INFO: utils.py.order_species::
+    Read-in M_mols = 1, Mol_Names = ['DTA'], N_mols = [1], N_atms = [50], M_atms = 50
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 1 (number of species read in) - resetting ...
+
+DEBUG: utils.py._backbone_director::
+    Setting molecule 'bone' indices: [46] ... [0] ->  [46] ... [0]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (46 -> 0): Rvec[0] = Vec3[0.059, -0.001, 1.464]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (46 -> 0): Rvec[0] = Vec3[0.059, -0.001, 1.464]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.          0.15086022 -0.15736212]; Pmax = 0.21799459171719152
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (46 -> 0): Rvec[0] = Vec3[0.059, -0.001, 1.464]
+
+INFO: utils.py._calc_mols_num::
+    Total number of molecules = 15
+
+INFO: utils.py._calc_mols_num::
+    Molecule distribution = [15]
+
+DEBUG: functions.py.wrap::
+    function refresh() took: 0.00175 seconds
+
+INFO: protomolecularsystem.py.__init__::
+    Input <bound method CellParameters.dims_vec of 
+CellParameters(a = 0.0, b = 0.0, c = 0.0; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = False)> for box does not qualify as Vec3() - skipping (box not set)!
+
+INFO: utils.py.__init__::
+    MolSys resetting mass (a.u.) of all 750 atoms -> 3426.5579999999995 (isMassElems = True)
+
+INFO: protomoleculeset.py.updateRvecs::
+    Skipping 'undo PBC' for molecules in set 'DTA': box = None & isMolSetPBC = False & isMolPBC = False
+
+DEBUG: functions.py.wrap::
+    function updateRvecs() took: 0.00187 seconds
+
+DEBUG: functions.py.wrap::
+    function updateRvecs() took: 0.00192 seconds
+
+INFO: utils.py.place::
+    MolSys initial Rcom = Vec3[-0.0, 0.0, -0.02582744]
+
+INFO: utils.py.place::
+    MolSys initial Rcog = Vec3[-0.0, -0.0, -0.02591966]
+
+DEBUG: protomolecularsystem.py.getDims::
+    min_xyz, min_ids = [-2.774791703287195, -2.802325155872256, -0.1889197483037118] @ (410, 557, 3)
+
+DEBUG: protomolecularsystem.py.getDims::
+    max_xyz, max_ids = [2.817873315960246, 2.8117354908392773, 0.1565010838694511] @ (10, 210, 14)
+
+INFO: utils.py._move_structure::
+    MolSys cbox before solvbuffer = [5.59266502 5.61406065 0.34542083]
+
+INFO: utils.py._move_structure::
+    MolSys cbox after solvbuffer = [6.61406065 6.61406065 1.34542083]
+
+INFO: utils.py._move_structure::
+    MolSys rcob = [0.021540806336525442, 0.004705167483510575, -0.01620933221713035]
+    MolSys hbox = [3.30703032 3.30703032 0.67271042]
+    MolSys orig = [3.30703032 3.30703032 0.67271042] + [0.0, 0.0, 0.0]
+
+INFO: protomoleculeset.py.updateRvecs::
+    Undoing PBC for molecules in set 'DTA': box = [6.61406065 6.61406065 1.34542083] & isMolSetPBC = False & isMolPBC = True
+
+DEBUG: functions.py.wrap::
+    function updateRvecs() took: 0.00648 seconds
+
+DEBUG: functions.py.wrap::
+    function updateRvecs() took: 0.00654 seconds
+
+INFO: utils.py._move_structure::
+    MolSys *PBC* Rcom = Vec3[-0.0, 0.0, -0.02582744]
+
+INFO: utils.py._move_structure::
+    MolSys *PBC* Rcog = Vec3[-0.0, -0.0, -0.02591966]
+
+INFO: utils.py._move_structure::
+    MolSys placing structure COG at [3.30703032 3.30703032 0.67271042] ...
+
+INFO: protomoleculeset.py.updateRvecs::
+    Undoing PBC for molecules in set 'DTA': box = [6.61406065 6.61406065 1.34542083] & isMolSetPBC = False & isMolPBC = True
+
+DEBUG: functions.py.wrap::
+    function updateRvecs() took: 0.00498 seconds
+
+DEBUG: functions.py.wrap::
+    function updateRvecs() took: 0.00503 seconds
+
+DEBUG: utils.py._move_structure::
+    MolSys *PBC* Rcom = Vec3[0.0, 0.0, 9.222e-05]
+
+DEBUG: utils.py._move_structure::
+    MolSys *PBC* Rcog = Vec3[-0.0, -0.0, 0.0]
+
+DEBUG: utils.py._move_structure::
+    MolSys final Rcob = Vec3[3.32857113, 3.31173549, 0.68242074]
+
+DEBUG: utils.py._move_structure::
+    MolSys final Rcom = Vec3[3.30703032, 3.30703032, 0.67280263]
+
+DEBUG: utils.py._move_structure::
+    MolSys final Rcog = Vec3[3.30703032, 3.30703032, 0.67271042]
+
+DEBUG: utils.py._move_structure::
+    MolSys cell after solvbuffer = 
+CellParameters(a = 6.614, b = 6.614, c = 1.345; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = False)
+
+DEBUG: iogro.py.writeOutMols::
+    Ready for writing GRO file './YAML_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.gro' ...
+
+INFO: iogro.py.writeOutMols::
+    Writing GRO file './YAML_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.gro' from line # 0 with 750 atoms in total ...
+
+DEBUG: iogro.py.writeOutMols::
+    Writing molecule '1DTA' into GRO file './YAML_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    Appending molecule '2DTA' to file './YAML_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    Appending molecule '3DTA' to file './YAML_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    Appending molecule '4DTA' to file './YAML_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    Appending molecule '5DTA' to file './YAML_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    Appending molecule '6DTA' to file './YAML_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    Appending molecule '7DTA' to file './YAML_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    Appending molecule '8DTA' to file './YAML_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    Appending molecule '9DTA' to file './YAML_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    Appending molecule '10DTA' to file './YAML_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    Appending molecule '15DTA' to file './YAML_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    File './YAML_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.gro' successfully written: lines = 753, nmols = 15, natms = 750 / 750
+
+DEBUG: functions.py.wrap::
+    function writeOutMols() took: 0.01318 seconds

@@ -48,7 +48,7 @@ Usage patterns
 
 The main script ``shape`` accepts a number of options (or flags) and variable arguments
 which determine its function, inputs and outputs. The user is advised to refer to the
-:doc:`Usage page <shape> or check the output of ``shape --help`` command.
+:doc:`Usage page <shape>` or check the output of ``shape --help`` command.
 
 When ``shape`` is invoked from the command line (i.e. in a terminal window) it takes
 exactly one input file (see below) and produces a single output file with a generated
@@ -71,8 +71,8 @@ molecular configuration. The script allows for three main usage patterns:
 File naming convention
 ----------------------
 
-``shape`` provides default values for most of its options and input parameters which
-are designated by the asterisk (*) symbol next to the default values in the output of
+``shape`` provides default values for most of its arguments which are designated by 
+the asterisk (*) symbol next to the default values in the output of
 ``shape --help``. In relation to the non-default parameter values, ``shape`` adopts
 the following file naming convention:
 
@@ -112,29 +112,30 @@ force-fields (``forcefield.itp``) and MD simulation parameters (``equil*.mdp``),
 but also seeding coordinate files for ionic species (``single_ion*.gro``).
 
 
-GROMACS (MD) workflow
----------------------
+GROMACS workflow
+----------------
 
 Test-bed case studies are provided for surfactants in aqueous solution:
 
-- **Example 1:** :doc:`SDS-GRO <example1>`
+- :doc:`GMX_SDS_Ball <example-sds-gmx>`
 
-- **Example 2:** :doc:`CTAB-GRO <example2>`
+- :doc:`GMX_CTAB_Ball <example-cta-gmx>`
 
-- **Example 3:** :doc:`SDS-CTAB-GRO <example3>`
+- :doc:`GMX_SDS-CTAB_Mix <example-sds-cta-gmx>`
 
-NAMD workflow
--------------
-
-Test-bed case study is provided for POPC bilayer in aqueous solution:
-
-- **Example 4:** :doc:`POPC-NAMD <example4-namd>`
-
+- :doc:`GMX_DPPC_tails <example-dppc-tails>`
 
 DL_MESO (DPD) workflow
 ----------------------
 
 Test-bed case study is provided for DPD (coarse-grained) surfactants in aqueous solution:
 
-- **Example1:** :doc:`SDS-DPD <example1-dpd>`
+- :doc:`DPD_SDS_Ball <example-sds-dpd>`
+
+NAMD workflow
+-------------
+
+Test-bed case study is provided for POPC bilayer in aqueous solution:
+
+- :doc:`NAMD_POPC_Bilayer <example-popc-namd>`
 

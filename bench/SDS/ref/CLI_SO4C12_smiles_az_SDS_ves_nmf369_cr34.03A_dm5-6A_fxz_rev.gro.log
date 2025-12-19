@@ -1,0 +1,3695 @@
+
+INFO: shape_structure.py.main::
+    Parsing input parameters (from CLI or YAML) ...
+
+INFO: input.py.parseCLI::
+    Verbose mode is ON
+
+DEBUG: input.py.parseCLI::
+    Got inp_path = 'inp'; out_path = '.'
+
+INFO: options.py.file::
+    User-provided input file name 'SO4C12_smiles_az.gro'
+
+DEBUG: options.py.file::
+    Input file extension: '.gro'
+
+DEBUG: input.py.parseCLI::
+    User-provided output file name base 'CLI_SO4C12_smiles_az' (given separately)
+
+INFO: options.py.ext::
+    User-provided output file extension '.gro' (given separately or by default)
+
+WARNING! utils.py.update::
+    Attribute lring was auto-updated to 0 due to the changes in one of it's prime attributes
+
+WARNING! utils.py.update::
+    Attribute nmols was auto-updated to 2 due to the changes in one of it's prime attributes
+
+INFO: options.py.rmin::
+    WARNING: Input cavity radius 0.25 < dmin 0.5 nm for fill FIBO - reset to dmin!
+
+WARNING! utils.py.update::
+    Attribute nmols was auto-updated to 9 due to the changes in one of it's prime attributes
+
+WARNING! utils.py.update::
+    Attribute rmin was auto-updated to 0.5 due to the changes in one of it's prime attributes
+
+WARNING! utils.py.update::
+    Attribute dmin was auto-updated to 0.5 due to the changes in one of it's prime attributes
+
+WARNING! utils.py.update::
+    Attribute rmin was auto-updated to 1.274 due to the changes in one of it's prime attributes
+
+DEBUG: input.py.parseCLI::
+    Namespace(sname='/home/avb7119/.local/bin/shape', yaml=None, verbose=True, dio='inp,.', box=None, inp='SO4C12_smiles_az.gro', out='CLI_SO4C12_smiles_az', xout='.gro', shape=None, stype='ves', fill='fibo', lring=None, turns=None, nmols=None, layers=None, nside=None, zsep=None, molids=None, rnames=None, resnames='SDS', cavr='[1.274,3.4033]', rmin=None, dmin='[0.5,0.6]', ldpd=None, origin=None, offset=None, alpha=None, theta=None, sbuff=None, fxz=True, rev=True, frc=None, fracs=None, mint=None, mext=None, nl=None, nx=None, ny=None, nz=None)
+
+INFO: shape_structure.py.main::
+    Parsing input parameters - DONE
+
+INFO: shape_structure.py.main::
+    Check globals & defaults:
+    Pi = 3.141592653589793, 2*pi = 6.283185307179586, TINY = 1e-12, HUGE = 1e+100
+    BUFF = 1.0, DMIN = 0.5, RMIN = 1.274
+
+INFO: shape_structure.py.main::
+    Requested molecule names and ids: ['SDS'] -> SDS & [1] -> 1
+
+INFO: shape_structure.py.main::
+    Requested shape 'bone' indices: [] ... []
+
+INFO: shape_structure.py.main::
+    Using Nmol = 62
+
+INFO: shape_structure.py.main::
+    Using Nlay = 2
+
+INFO: shape_structure.py.main::
+    Dmin scale = 1.0
+
+INFO: shape_structure.py.main::
+    Rcav scale = 1.0
+
+INFO: shape_structure.py.main::
+    Using Nlay = 2
+
+INFO: shape_structure.py.main::
+    Using Dmin = 0.5 for min separation between heavy atoms
+
+INFO: shape_structure.py.main::
+    Using Rmin = 1.274 for target internal radius (if applicable)
+
+INFO: shape_structure.py.main::
+    Using Rbuf = 1.0 for solvation buffer
+
+INFO: shape_structure.py.main::
+    Doing: input 'SO4C12_smiles_az.gro' => output 'None'
+
+INFO: utils.py.__init__::
+    Initial user-provided output name = None
+
+INFO: utils.py._construct_shape_suffixes::
+    Suffixes to add to base file name = ['ves', 'cr12.74-34.03A', 'dm5-6A', 'fxz', 'rev']
+
+
+INFO: utils.py._construct_mol_suffixes::
+    res-names suffix = 'SDS'  based on unique names '['SDS']' ...
+
+INFO: utils.py.__init__::
+    input-based output file name = './CLI_SO4C12_smiles_az_SDS_ves_cr12.74-34.03A_dm5-6A_fxz_rev.gro'
+
+DEBUG: utils.py.__init__::
+    Created [] - empty input list of species
+
+INFO: utils.py.__init__::
+    Created [] - empty (output) list of species
+
+DEBUG: iogro.py.readInMols::
+    Ready for reading GRO file 'inp/SO4C12_smiles_az.gro' ...
+
+INFO: iogro.py.readInMols::
+    Reading GRO file 'inp/SO4C12_smiles_az.gro' from line # 0 (file is_open = True)...
+
+DEBUG: iogro.py.readInMols::
+    GRO title: 'GRO coords for molecule set SO4C12 from SMILES'
+
+INFO: iogro.py.readInMols::
+    Adding new molecular species - 1, mspec = 1, nmols = 0
+
+DEBUG: iogro.py.readInMols::
+    In total 1 'SDS' molecule(s) of 42 atom(s) found ... 
+
+DEBUG: iogro.py.readInMols::
+    Read-in Mmols = 1, Matms = [42], MolNames = ['SDS']
+
+INFO: iogro.py.readInMols::
+    File 'inp/SO4C12_smiles_az.gro' successfully read: lines = 44, natms = 42 / 42, frame = 1
+
+DEBUG: functions.py.wrap::
+    function readInMols() took: 0.00079 seconds
+
+DEBUG: utils.py._read_sgro::
+    Read-in GRO box:
+CellParameters(a = 1.241, b = 1.253, c = 2.841; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = False)
+
+INFO: utils.py.generate_shape::
+    Added MoleculeSet => { index: 0, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: None;
+ rcog: None } to the output list of species
+
+DEBUG: utils.py.order_species::
+    Read-in [MoleculeSet => { index: 0, name: 'SDS', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] }]
+
+DEBUG: utils.py.order_species::
+    Ordered [MoleculeSet => { index: 0, name: 'SDS', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] }]
+
+INFO: utils.py.order_species::
+    Read-in M_mols = 1, Mol_Names = ['SDS'], N_mols = [1], N_atms = [42], M_atms = 42
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 1 (number of species read in) - resetting ...
+
+DEBUG: utils.py._backbone_director::
+    Setting molecule 'bone' indices: [38] ... [0] ->  [0] ... [38]
+
+INFO: protoshape.py.makeFibo::
+    Requested number of molecules for 'ball' = 62
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[0.065, 0.0, -1.628]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[0.065, 0.0, -1.628]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.          0.089      -0.14473419]; Pmax = 0.16990876014813613
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[0.065, -0.85276356, -1.38678704]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[1.62929709, -0.0, -0.0]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.         -0.15162659 -0.07667048]; Pmax = 0.16990876014796624
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[1.62929709, -0.0, -0.0]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[0.29144805, 0.0, 1.6030181]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.1699087601481361
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[0.29144805, -0.0, 1.6030181]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[0.50068191, -0.0, 1.55046013]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.1699087601481361
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[0.50068191, 0.0, 1.55046013]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[0.64101335, 0.0, 1.49790216]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.1699087601481361
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[0.64101335, -0.0, 1.49790216]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[0.75205663, 0.0, 1.44534419]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813616
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[0.75205663, -0.0, 1.44534419]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[0.84543216, -0.0, 1.39278622]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813627
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[0.84543216, 0.0, 1.39278622]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[0.9264973, -0.0, 1.34022825]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813627
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[0.9264973, 0.0, 1.34022825]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[0.9982556, 0.0, 1.28767028]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813616
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[0.9982556, -0.0, 1.28767028]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[1.06259427, 0.0, 1.23511231]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813627
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[1.06259427, -0.0, 1.23511231]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[1.12079179, 0.0, 1.18255434]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.1699087601481363
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[1.12079179, -0.0, 1.18255434]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[1.17376199, 0.0, 1.12999637]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813644
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[1.17376199, -0.0, 1.12999637]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[1.22218472, -0.0, 1.0774384]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813633
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[1.22218472, 0.0, 1.0774384]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[1.26658166, -0.0, 1.02488043]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.1699087601481362
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[1.26658166, 0.0, 1.02488043]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[1.30736301, -0.0, 0.97232246]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813625
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[1.30736301, 0.0, 0.97232246]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[1.34485772, -0.0, 0.91976448]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813644
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[1.34485772, 0.0, 0.91976448]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[1.37933385, -0.0, 0.86720651]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.1699087601481365
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[1.37933385, 0.0, 0.86720651]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[1.41101267, -0.0, 0.81464854]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.1699087601481366
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[1.41101267, 0.0, 0.81464854]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[1.4400788, -0.0, 0.76209057]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813652
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[1.4400788, 0.0, 0.76209057]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[1.46668759, 0.0, 0.7095326]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813638
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[1.46668759, -0.0, 0.7095326]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[1.4909706, 0.0, 0.65697463]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.1699087601481365
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[1.4909706, 0.0, 0.65697463]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[1.51303982, 0.0, 0.60441666]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813663
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[1.51303982, 0.0, 0.60441666]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[1.53299086, 0.0, 0.55185869]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813655
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[1.53299086, 0.0, 0.55185869]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[1.55090547, 0.0, 0.49930072]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.1699087601481365
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[1.55090547, 0.0, 0.49930072]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[1.56685351, 0.0, 0.44674275]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.1699087601481365
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[1.56685351, 0.0, 0.44674275]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[1.58089448, 0.0, 0.39418478]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813644
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[1.58089448, 0.0, 0.39418478]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[1.59307882, 0.0, 0.34162681]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813655
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[1.59307882, 0.0, 0.34162681]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[1.60344885, 0.0, 0.28906884]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813655
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[1.60344885, 0.0, 0.28906884]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[1.61203958, 0.0, 0.23651087]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813644
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[1.61203958, 0.0, 0.23651087]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[1.61887934, 0.0, 0.1839529]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813647
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[1.61887934, 0.0, 0.1839529]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[1.62399026, 0.0, 0.13139493]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.1699087601481365
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[1.62399026, 0.0, 0.13139493]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[1.62738862, 0.0, 0.07883696]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813652
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[1.62738862, 0.0, 0.07883696]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[1.62908515, 0.0, 0.02627899]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813652
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[1.62908515, 0.0, 0.02627899]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[1.62908515, 0.0, -0.02627899]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813652
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[1.62908515, 0.0, -0.02627899]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[1.62738862, 0.0, -0.07883696]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813655
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[1.62738862, 0.0, -0.07883696]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[1.62399026, 0.0, -0.13139493]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.1699087601481366
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[1.62399026, 0.0, -0.13139493]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[1.61887934, 0.0, -0.1839529]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813658
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[1.61887934, 0.0, -0.1839529]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[1.61203958, 0.0, -0.23651087]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813658
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[1.61203958, 0.0, -0.23651087]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[1.60344885, 0.0, -0.28906884]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813655
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[1.60344885, 0.0, -0.28906884]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[1.59307882, 0.0, -0.34162681]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813655
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[1.59307882, 0.0, -0.34162681]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[1.58089448, 0.0, -0.39418478]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813658
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[1.58089448, 0.0, -0.39418478]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[1.56685351, 0.0, -0.44674275]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813658
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[1.56685351, 0.0, -0.44674275]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[1.55090547, 0.0, -0.49930072]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813647
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[1.55090547, 0.0, -0.49930072]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[1.53299086, 0.0, -0.55185869]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813652
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[1.53299086, 0.0, -0.55185869]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[1.51303982, 0.0, -0.60441666]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813666
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[1.51303982, 0.0, -0.60441666]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[1.4909706, 0.0, -0.65697463]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813655
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[1.4909706, 0.0, -0.65697463]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[1.46668759, 0.0, -0.7095326]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813655
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[1.46668759, 0.0, -0.7095326]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[1.4400788, 0.0, -0.76209057]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.1699087601481365
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[1.4400788, 0.0, -0.76209057]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[1.41101267, 0.0, -0.81464854]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.1699087601481366
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[1.41101267, 0.0, -0.81464854]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[1.37933385, 0.0, -0.86720651]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813655
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[1.37933385, 0.0, -0.86720651]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[1.34485772, 0.0, -0.91976448]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813636
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[1.34485772, 0.0, -0.91976448]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[1.30736301, 0.0, -0.97232246]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.1699087601481365
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[1.30736301, 0.0, -0.97232246]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[1.26658166, 0.0, -1.02488043]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813633
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[1.26658166, 0.0, -1.02488043]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[1.22218472, 0.0, -1.0774384]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.1699087601481365
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[1.22218472, 0.0, -1.0774384]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[1.17376199, 0.0, -1.12999637]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813647
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[1.17376199, 0.0, -1.12999637]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[1.12079179, 0.0, -1.18255434]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813658
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[1.12079179, 0.0, -1.18255434]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[1.06259427, 0.0, -1.23511231]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813663
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[1.06259427, 0.0, -1.23511231]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[0.9982556, 0.0, -1.28767028]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.1699087601481364
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[0.9982556, 0.0, -1.28767028]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[0.9264973, 0.0, -1.34022825]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813658
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[0.9264973, 0.0, -1.34022825]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[0.84543216, 0.0, -1.39278622]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.1699087601481366
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[0.84543216, 0.0, -1.39278622]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[0.75205663, 0.0, -1.44534419]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.1699087601481366
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[0.75205663, 0.0, -1.44534419]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[0.64101335, 0.0, -1.49790216]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.1699087601481365
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[0.64101335, 0.0, -1.49790216]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[0.50068191, 0.0, -1.55046013]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813647
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[0.50068191, 0.0, -1.55046013]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 38): Rvec[0] = Vec3[0.29144805, 0.0, -1.6030181]
+
+INFO: protoshape.py.makeFibo::
+    Outer layer (1) rmin -> 1.274 + 1.6292970877037771 + 0.5 = 3.403297087703777 -> 3.4033
+
+WARNING! protoshape.py.makeFibo::
+    Estimated number of molecules for 'ball' of Rmin = 3.4033 : 0 -> 307
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[-0.29144805, 0.0, 1.6030181]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[-0.29144805, 0.0, 1.6030181]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [0.00000000e+00 1.59293346e-17 1.69908760e-01]; Pmax = 0.16990876014813655
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[-0.29144805, 0.0, -1.6030181]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.62929709, 0.0, 0.0]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014796666
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.62929709, 0.0, 0.0]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.13139903, 0.0, 1.62398993]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813655
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.13139903, 0.0, 1.62398993]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.22721821, 0.0, 1.61337562]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813655
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.22721821, 0.0, 1.61337562]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.29285696, 0.0, 1.6027613]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813658
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.29285696, 0.0, 1.6027613]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.34594358, 0.0, 1.59214699]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813658
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.34594358, 0.0, 1.59214699]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.39161638, 0.0, 1.58153268]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813658
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.39161638, 0.0, 1.58153268]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.43223199, 0.0, 1.57091836]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813658
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.43223199, 0.0, 1.57091836]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.46910582, 0.0, 1.56030405]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813663
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.46910582, 0.0, 1.56030405]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.50306134, 0.0, 1.54968974]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813663
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.50306134, 0.0, 1.54968974]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.53465488, 0.0, 1.53907542]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813663
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.53465488, 0.0, 1.53907542]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.56428329, 0.0, 1.52846111]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813666
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.56428329, 0.0, 1.52846111]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.59224159, 0.0, 1.5178468]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813666
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.59224159, 0.0, 1.5178468]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.6187562, 0.0, 1.50723249]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813666
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.6187562, 0.0, 1.50723249]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.64400547, 0.0, 1.49661817]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.1699087601481367
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.64400547, 0.0, 1.49661817]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.66813287, 0.0, 1.48600386]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813663
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.66813287, 0.0, 1.48600386]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.69125588, 0.0, 1.47538955]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813666
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.69125588, 0.0, 1.47538955]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.71347216, 0.0, 1.46477523]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813672
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.71347216, 0.0, 1.46477523]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.73486395, 0.0, 1.45416092]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813672
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.73486395, 0.0, 1.45416092]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.75550129, 0.0, 1.44354661]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813672
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.75550129, 0.0, 1.44354661]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.77544442, 0.0, 1.43293229]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813672
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.77544442, 0.0, 1.43293229]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.7947456, 0.0, 1.42231798]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813672
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.7947456, 0.0, 1.42231798]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.81345053, 0.0, 1.41170367]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813672
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.81345053, 0.0, 1.41170367]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.83159944, 0.0, 1.40108935]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813672
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.83159944, 0.0, 1.40108935]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.84922798, 0.0, 1.39047504]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813672
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.84922798, 0.0, 1.39047504]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.86636792, 0.0, 1.37986073]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813672
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.86636792, 0.0, 1.37986073]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.88304771, 0.0, 1.36924641]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813672
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.88304771, 0.0, 1.36924641]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.89929296, 0.0, 1.3586321]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813672
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.89929296, 0.0, 1.3586321]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.91512679, 0.0, 1.34801779]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813672
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.91512679, 0.0, 1.34801779]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.93057023, 0.0, 1.33740347]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813672
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.93057023, 0.0, 1.33740347]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.94564239, 0.0, 1.32678916]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813674
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.94564239, 0.0, 1.32678916]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.96036075, 0.0, 1.31617485]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813677
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.96036075, 0.0, 1.31617485]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.97474135, 0.0, 1.30556053]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813677
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.97474135, 0.0, 1.30556053]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.98879891, 0.0, 1.29494622]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813672
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.98879891, 0.0, 1.29494622]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.00254703, 0.0, 1.28433191]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.1699087601481367
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.00254703, 0.0, 1.28433191]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.01599827, 0.0, 1.27371759]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813672
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.01599827, 0.0, 1.27371759]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.02916427, 0.0, 1.26310328]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813674
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.02916427, 0.0, 1.26310328]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.04205585, 0.0, 1.25248897]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813674
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.04205585, 0.0, 1.25248897]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.05468305, 0.0, 1.24187465]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813672
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.05468305, 0.0, 1.24187465]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.06705528, 0.0, 1.23126034]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813672
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.06705528, 0.0, 1.23126034]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.0791813, 0.0, 1.22064603]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813677
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.0791813, 0.0, 1.22064603]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.09106932, 0.0, 1.21003171]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.1699087601481368
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.09106932, 0.0, 1.21003171]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.10272703, 0.0, 1.1994174]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.1699087601481368
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.10272703, 0.0, 1.1994174]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.11416167, 0.0, 1.18880309]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.1699087601481368
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.11416167, 0.0, 1.18880309]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.12538003, 0.0, 1.17818877]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813677
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.12538003, 0.0, 1.17818877]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.13638853, 0.0, 1.16757446]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.1699087601481368
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.13638853, 0.0, 1.16757446]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.14719319, 0.0, 1.15696015]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.1699087601481368
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.14719319, 0.0, 1.15696015]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.15779974, 0.0, 1.14634583]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813683
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.15779974, 0.0, 1.14634583]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.16821356, 0.0, 1.13573152]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813683
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.16821356, 0.0, 1.13573152]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.17843976, 0.0, 1.12511721]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813683
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.17843976, 0.0, 1.12511721]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.18848319, 0.0, 1.11450289]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813686
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.18848319, 0.0, 1.11450289]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.19834845, 0.0, 1.10388858]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813683
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.19834845, 0.0, 1.10388858]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.20803989, 0.0, 1.09327427]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.1699087601481368
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.20803989, 0.0, 1.09327427]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.21756167, 0.0, 1.08265995]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813683
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.21756167, 0.0, 1.08265995]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.22691774, 0.0, 1.07204564]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813683
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.22691774, 0.0, 1.07204564]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.23611186, 0.0, 1.06143133]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813683
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.23611186, 0.0, 1.06143133]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.24514762, 0.0, 1.05081701]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813683
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.24514762, 0.0, 1.05081701]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.25402845, 0.0, 1.0402027]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813686
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.25402845, 0.0, 1.0402027]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.2627576, 0.0, 1.02958839]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813683
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.2627576, 0.0, 1.02958839]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.27133821, 0.0, 1.01897407]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813683
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.27133821, 0.0, 1.01897407]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.27977326, 0.0, 1.00835976]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813683
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.27977326, 0.0, 1.00835976]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.28806561, 0.0, 0.99774545]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.1699087601481368
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.28806561, 0.0, 0.99774545]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.29621801, 0.0, 0.98713113]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813683
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.29621801, 0.0, 0.98713113]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.30423307, 0.0, 0.97651682]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813683
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.30423307, 0.0, 0.97651682]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.31211331, 0.0, 0.96590251]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813683
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.31211331, 0.0, 0.96590251]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.31986115, 0.0, 0.95528819]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813683
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.31986115, 0.0, 0.95528819]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.32747891, 0.0, 0.94467388]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813686
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.32747891, 0.0, 0.94467388]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.33496881, 0.0, 0.93405957]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813688
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.33496881, 0.0, 0.93405957]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.34233299, 0.0, 0.92344525]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813688
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.34233299, 0.0, 0.92344525]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.34957351, 0.0, 0.91283094]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813688
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.34957351, 0.0, 0.91283094]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.35669236, 0.0, 0.90221663]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813688
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.35669236, 0.0, 0.90221663]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.36369143, 0.0, 0.89160232]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813688
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.36369143, 0.0, 0.89160232]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.37057256, 0.0, 0.880988]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813694
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.37057256, 0.0, 0.880988]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.37733752, 0.0, 0.87037369]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.1699087601481369
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.37733752, 0.0, 0.87037369]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.38398801, 0.0, 0.85975938]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813694
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.38398801, 0.0, 0.85975938]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.39052568, 0.0, 0.84914506]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.1699087601481369
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.39052568, 0.0, 0.84914506]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.3969521, 0.0, 0.83853075]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.1699087601481369
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.3969521, 0.0, 0.83853075]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.40326882, 0.0, 0.82791644]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.1699087601481369
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.40326882, 0.0, 0.82791644]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.40947729, 0.0, 0.81730212]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813694
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.40947729, 0.0, 0.81730212]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.41557896, 0.0, 0.80668781]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.1699087601481369
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.41557896, 0.0, 0.80668781]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.42157518, 0.0, 0.7960735]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813688
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.42157518, 0.0, 0.7960735]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.42746729, 0.0, 0.78545918]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813688
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.42746729, 0.0, 0.78545918]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.43325658, 0.0, 0.77484487]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813688
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.43325658, 0.0, 0.77484487]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.43894429, 0.0, 0.76423056]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813686
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.43894429, 0.0, 0.76423056]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.44453161, 0.0, 0.75361624]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813688
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.44453161, 0.0, 0.75361624]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.4500197, 0.0, 0.74300193]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813688
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.4500197, 0.0, 0.74300193]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.45540969, 0.0, 0.73238762]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813688
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.45540969, 0.0, 0.73238762]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.46070267, 0.0, 0.7217733]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813688
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.46070267, 0.0, 0.7217733]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.46589969, 0.0, 0.71115899]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813686
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.46589969, 0.0, 0.71115899]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.47100175, 0.0, 0.70054468]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813688
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.47100175, 0.0, 0.70054468]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.47600986, 0.0, 0.68993036]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.1699087601481369
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.47600986, 0.0, 0.68993036]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.48092495, 0.0, 0.67931605]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813694
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.48092495, 0.0, 0.67931605]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.48574796, 0.0, 0.66870174]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.1699087601481369
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.48574796, 0.0, 0.66870174]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.49047977, 0.0, 0.65808742]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.1699087601481369
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.49047977, 0.0, 0.65808742]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.49512126, 0.0, 0.64747311]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813694
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.49512126, 0.0, 0.64747311]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.49967326, 0.0, 0.6368588]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813694
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.49967326, 0.0, 0.6368588]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.50413658, 0.0, 0.62624448]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813694
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.50413658, 0.0, 0.62624448]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.50851201, 0.0, 0.61563017]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813697
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.50851201, 0.0, 0.61563017]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.51280032, 0.0, 0.60501586]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813697
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.51280032, 0.0, 0.60501586]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.51700224, 0.0, 0.59440154]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813697
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.51700224, 0.0, 0.59440154]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.52111849, 0.0, 0.58378723]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.169908760148137
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.52111849, 0.0, 0.58378723]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.52514977, 0.0, 0.57317292]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.169908760148137
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.52514977, 0.0, 0.57317292]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.52909673, 0.0, 0.5625586]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.169908760148137
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.52909673, 0.0, 0.5625586]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.53296005, 0.0, 0.55194429]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813697
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.53296005, 0.0, 0.55194429]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.53674033, 0.0, 0.54132998]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813697
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.53674033, 0.0, 0.54132998]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.54043821, 0.0, 0.53071566]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.169908760148137
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.54043821, 0.0, 0.53071566]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.54405427, 0.0, 0.52010135]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813702
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.54405427, 0.0, 0.52010135]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.54758908, 0.0, 0.50948704]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813702
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.54758908, 0.0, 0.50948704]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.5510432, 0.0, 0.49887272]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813702
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.5510432, 0.0, 0.49887272]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.55441717, 0.0, 0.48825841]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.169908760148137
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.55441717, 0.0, 0.48825841]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.5577115, 0.0, 0.4776441]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813702
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.5577115, 0.0, 0.4776441]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.56092671, 0.0, 0.46702978]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.169908760148137
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.56092671, 0.0, 0.46702978]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.56406327, 0.0, 0.45641547]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813702
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.56406327, 0.0, 0.45641547]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.56712167, 0.0, 0.44580116]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813702
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.56712167, 0.0, 0.44580116]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.57010236, 0.0, 0.43518684]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813702
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.57010236, 0.0, 0.43518684]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.57300577, 0.0, 0.42457253]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813702
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.57300577, 0.0, 0.42457253]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.57583235, 0.0, 0.41395822]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813702
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.57583235, 0.0, 0.41395822]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.5785825, 0.0, 0.4033439]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813705
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.5785825, 0.0, 0.4033439]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.58125661, 0.0, 0.39272959]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813705
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.58125661, 0.0, 0.39272959]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.58385508, 0.0, 0.38211528]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813705
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.58385508, 0.0, 0.38211528]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.58637828, 0.0, 0.37150096]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813705
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.58637828, 0.0, 0.37150096]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.58882656, 0.0, 0.36088665]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.1699087601481371
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.58882656, 0.0, 0.36088665]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.59120027, 0.0, 0.35027234]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.1699087601481371
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.59120027, 0.0, 0.35027234]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.59349974, 0.0, 0.33965802]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813708
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.59349974, 0.0, 0.33965802]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.5957253, 0.0, 0.32904371]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813708
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.5957253, 0.0, 0.32904371]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.59787725, 0.0, 0.3184294]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.1699087601481371
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.59787725, 0.0, 0.3184294]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.5999559, 0.0, 0.30781508]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.1699087601481371
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.5999559, 0.0, 0.30781508]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.60196152, 0.0, 0.29720077]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.1699087601481371
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.60196152, 0.0, 0.29720077]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.60389439, 0.0, 0.28658646]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.1699087601481371
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.60389439, 0.0, 0.28658646]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.60575477, 0.0, 0.27597215]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813708
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.60575477, 0.0, 0.27597215]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.60754291, 0.0, 0.26535783]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.1699087601481371
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.60754291, 0.0, 0.26535783]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.60925907, 0.0, 0.25474352]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813708
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.60925907, 0.0, 0.25474352]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.61090345, 0.0, 0.24412921]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.1699087601481371
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.61090345, 0.0, 0.24412921]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.61247629, 0.0, 0.23351489]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.1699087601481371
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.61247629, 0.0, 0.23351489]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.6139778, 0.0, 0.22290058]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813708
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.6139778, 0.0, 0.22290058]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.61540817, 0.0, 0.21228627]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813708
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.61540817, 0.0, 0.21228627]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.61676758, 0.0, 0.20167195]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813708
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.61676758, 0.0, 0.20167195]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.61805623, 0.0, 0.19105764]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813708
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.61805623, 0.0, 0.19105764]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.61927428, 0.0, 0.18044333]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813708
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.61927428, 0.0, 0.18044333]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.62042189, 0.0, 0.16982901]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813708
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.62042189, 0.0, 0.16982901]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.62149921, 0.0, 0.1592147]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813708
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.62149921, 0.0, 0.1592147]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.62250637, 0.0, 0.14860039]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813708
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.62250637, 0.0, 0.14860039]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.62344351, 0.0, 0.13798607]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.1699087601481371
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.62344351, 0.0, 0.13798607]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.62431076, 0.0, 0.12737176]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.1699087601481371
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.62431076, 0.0, 0.12737176]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.62510821, 0.0, 0.11675745]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.1699087601481371
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.62510821, 0.0, 0.11675745]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.62583598, 0.0, 0.10614313]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813708
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.62583598, 0.0, 0.10614313]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.62649416, 0.0, 0.09552882]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.1699087601481371
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.62649416, 0.0, 0.09552882]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.62708283, 0.0, 0.08491451]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813713
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.62708283, 0.0, 0.08491451]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.62760206, 0.0, 0.07430019]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813713
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.62760206, 0.0, 0.07430019]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.62805194, 0.0, 0.06368588]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813716
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.62805194, 0.0, 0.06368588]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.6284325, 0.0, 0.05307157]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813713
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.6284325, 0.0, 0.05307157]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.6287438, 0.0, 0.04245725]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813713
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.6287438, 0.0, 0.04245725]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.62898589, 0.0, 0.03184294]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813713
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.62898589, 0.0, 0.03184294]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.62915878, 0.0, 0.02122863]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813713
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.62915878, 0.0, 0.02122863]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.62926251, 0.0, 0.01061431]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813713
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.62926251, 0.0, 0.01061431]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.62929709, 0.0, -0.0]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014796724
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.62929709, 0.0, -0.0]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.62926251, 0.0, -0.01061431]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813716
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.62926251, 0.0, -0.01061431]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.62915878, 0.0, -0.02122863]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.1699087601481372
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.62915878, 0.0, -0.02122863]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.62898589, 0.0, -0.03184294]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.1699087601481372
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.62898589, 0.0, -0.03184294]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.6287438, 0.0, -0.04245725]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813722
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.6287438, 0.0, -0.04245725]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.6284325, 0.0, -0.05307157]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813722
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.6284325, 0.0, -0.05307157]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.62805194, 0.0, -0.06368588]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.1699087601481372
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.62805194, 0.0, -0.06368588]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.62760206, 0.0, -0.07430019]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813722
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.62760206, 0.0, -0.07430019]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.62708283, 0.0, -0.08491451]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813722
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.62708283, 0.0, -0.08491451]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.62649416, 0.0, -0.09552882]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813722
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.62649416, 0.0, -0.09552882]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.62583598, 0.0, -0.10614313]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813724
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.62583598, 0.0, -0.10614313]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.62510821, 0.0, -0.11675745]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813722
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.62510821, 0.0, -0.11675745]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.62431076, 0.0, -0.12737176]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813724
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.62431076, 0.0, -0.12737176]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.62344351, 0.0, -0.13798607]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813724
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.62344351, 0.0, -0.13798607]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.62250637, 0.0, -0.14860039]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813724
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.62250637, 0.0, -0.14860039]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.62149921, 0.0, -0.1592147]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813724
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.62149921, 0.0, -0.1592147]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.62042189, 0.0, -0.16982901]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813724
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.62042189, 0.0, -0.16982901]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.61927428, 0.0, -0.18044333]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813722
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.61927428, 0.0, -0.18044333]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.61805623, 0.0, -0.19105764]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813724
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.61805623, 0.0, -0.19105764]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.61676758, 0.0, -0.20167195]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813724
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.61676758, 0.0, -0.20167195]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.61540817, 0.0, -0.21228627]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813727
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.61540817, 0.0, -0.21228627]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.6139778, 0.0, -0.22290058]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.1699087601481373
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.6139778, 0.0, -0.22290058]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.61247629, 0.0, -0.23351489]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813736
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.61247629, 0.0, -0.23351489]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.61090345, 0.0, -0.24412921]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813738
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.61090345, 0.0, -0.24412921]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.60925907, 0.0, -0.25474352]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813738
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.60925907, 0.0, -0.25474352]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.60754291, 0.0, -0.26535783]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.1699087601481374
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.60754291, 0.0, -0.26535783]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.60575477, 0.0, -0.27597215]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.1699087601481374
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.60575477, 0.0, -0.27597215]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.60389439, 0.0, -0.28658646]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.1699087601481374
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.60389439, 0.0, -0.28658646]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.60196152, 0.0, -0.29720077]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.1699087601481374
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.60196152, 0.0, -0.29720077]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.5999559, 0.0, -0.30781508]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813744
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.5999559, 0.0, -0.30781508]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.59787725, 0.0, -0.3184294]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813744
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.59787725, 0.0, -0.3184294]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.5957253, 0.0, -0.32904371]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813747
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.5957253, 0.0, -0.32904371]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.59349974, 0.0, -0.33965802]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813744
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.59349974, 0.0, -0.33965802]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.59120027, 0.0, -0.35027234]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.1699087601481375
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.59120027, 0.0, -0.35027234]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.58882656, 0.0, -0.36088665]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.1699087601481375
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.58882656, 0.0, -0.36088665]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.58637828, 0.0, -0.37150096]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813752
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.58637828, 0.0, -0.37150096]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.58385508, 0.0, -0.38211528]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813755
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.58385508, 0.0, -0.38211528]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.58125661, 0.0, -0.39272959]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813758
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.58125661, 0.0, -0.39272959]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.5785825, 0.0, -0.4033439]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813758
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.5785825, 0.0, -0.4033439]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.57583235, 0.0, -0.41395822]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813758
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.57583235, 0.0, -0.41395822]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.57300577, 0.0, -0.42457253]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813758
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.57300577, 0.0, -0.42457253]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.57010236, 0.0, -0.43518684]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.1699087601481376
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.57010236, 0.0, -0.43518684]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.56712167, 0.0, -0.44580116]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.1699087601481376
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.56712167, 0.0, -0.44580116]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.56406327, 0.0, -0.45641547]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.1699087601481376
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.56406327, 0.0, -0.45641547]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.56092671, 0.0, -0.46702978]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.1699087601481376
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.56092671, 0.0, -0.46702978]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.5577115, 0.0, -0.4776441]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.1699087601481376
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.5577115, 0.0, -0.4776441]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.55441717, 0.0, -0.48825841]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.1699087601481376
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.55441717, 0.0, -0.48825841]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.5510432, 0.0, -0.49887272]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813763
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.5510432, 0.0, -0.49887272]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.54758908, 0.0, -0.50948704]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.1699087601481376
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.54758908, 0.0, -0.50948704]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.54405427, 0.0, -0.52010135]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813763
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.54405427, 0.0, -0.52010135]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.54043821, 0.0, -0.53071566]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.1699087601481376
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.54043821, 0.0, -0.53071566]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.53674033, 0.0, -0.54132998]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.1699087601481376
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.53674033, 0.0, -0.54132998]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.53296005, 0.0, -0.55194429]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.1699087601481376
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.53296005, 0.0, -0.55194429]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.52909673, 0.0, -0.5625586]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.1699087601481376
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.52909673, 0.0, -0.5625586]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.52514977, 0.0, -0.57317292]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813763
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.52514977, 0.0, -0.57317292]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.52111849, 0.0, -0.58378723]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813758
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.52111849, 0.0, -0.58378723]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.51700224, 0.0, -0.59440154]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813758
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.51700224, 0.0, -0.59440154]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.51280032, 0.0, -0.60501586]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.1699087601481376
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.51280032, 0.0, -0.60501586]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.50851201, 0.0, -0.61563017]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.1699087601481376
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.50851201, 0.0, -0.61563017]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.50413658, 0.0, -0.62624448]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.1699087601481376
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.50413658, 0.0, -0.62624448]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.49967326, 0.0, -0.6368588]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.1699087601481376
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.49967326, 0.0, -0.6368588]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.49512126, 0.0, -0.64747311]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813758
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.49512126, 0.0, -0.64747311]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.49047977, 0.0, -0.65808742]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813758
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.49047977, 0.0, -0.65808742]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.48574796, 0.0, -0.66870174]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813758
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.48574796, 0.0, -0.66870174]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.48092495, 0.0, -0.67931605]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813758
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.48092495, 0.0, -0.67931605]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.47600986, 0.0, -0.68993036]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813758
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.47600986, 0.0, -0.68993036]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.47100175, 0.0, -0.70054468]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813758
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.47100175, 0.0, -0.70054468]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.46589969, 0.0, -0.71115899]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813758
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.46589969, 0.0, -0.71115899]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.46070267, 0.0, -0.7217733]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.1699087601481376
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.46070267, 0.0, -0.7217733]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.45540969, 0.0, -0.73238762]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.1699087601481376
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.45540969, 0.0, -0.73238762]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.4500197, 0.0, -0.74300193]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813763
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.4500197, 0.0, -0.74300193]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.44453161, 0.0, -0.75361624]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813763
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.44453161, 0.0, -0.75361624]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.43894429, 0.0, -0.76423056]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.1699087601481376
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.43894429, 0.0, -0.76423056]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.43325658, 0.0, -0.77484487]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813758
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.43325658, 0.0, -0.77484487]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.42746729, 0.0, -0.78545918]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813758
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.42746729, 0.0, -0.78545918]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.42157518, 0.0, -0.7960735]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813758
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.42157518, 0.0, -0.7960735]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.41557896, 0.0, -0.80668781]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813763
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.41557896, 0.0, -0.80668781]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.40947729, 0.0, -0.81730212]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813763
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.40947729, 0.0, -0.81730212]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.40326882, 0.0, -0.82791644]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813766
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.40326882, 0.0, -0.82791644]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.3969521, 0.0, -0.83853075]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.1699087601481377
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.3969521, 0.0, -0.83853075]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.39052568, 0.0, -0.84914506]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813766
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.39052568, 0.0, -0.84914506]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.38398801, 0.0, -0.85975938]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.1699087601481377
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.38398801, 0.0, -0.85975938]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.37733752, 0.0, -0.87037369]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.1699087601481377
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.37733752, 0.0, -0.87037369]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.37057256, 0.0, -0.880988]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813766
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.37057256, 0.0, -0.880988]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.36369143, 0.0, -0.89160232]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813766
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.36369143, 0.0, -0.89160232]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.35669236, 0.0, -0.90221663]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.1699087601481377
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.35669236, 0.0, -0.90221663]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.34957351, 0.0, -0.91283094]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.1699087601481377
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.34957351, 0.0, -0.91283094]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.34233299, 0.0, -0.92344525]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813772
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.34233299, 0.0, -0.92344525]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.33496881, 0.0, -0.93405957]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813772
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.33496881, 0.0, -0.93405957]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.32747891, 0.0, -0.94467388]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.1699087601481377
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.32747891, 0.0, -0.94467388]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.31986115, 0.0, -0.95528819]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.1699087601481377
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.31986115, 0.0, -0.95528819]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.31211331, 0.0, -0.96590251]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813772
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.31211331, 0.0, -0.96590251]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.30423307, 0.0, -0.97651682]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813774
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.30423307, 0.0, -0.97651682]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.29621801, 0.0, -0.98713113]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813777
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.29621801, 0.0, -0.98713113]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.28806561, 0.0, -0.99774545]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813777
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.28806561, 0.0, -0.99774545]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.27977326, 0.0, -1.00835976]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813777
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.27977326, 0.0, -1.00835976]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.27133821, 0.0, -1.01897407]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813774
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.27133821, 0.0, -1.01897407]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.2627576, 0.0, -1.02958839]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813774
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.2627576, 0.0, -1.02958839]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.25402845, 0.0, -1.0402027]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813774
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.25402845, 0.0, -1.0402027]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.24514762, 0.0, -1.05081701]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813777
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.24514762, 0.0, -1.05081701]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.23611186, 0.0, -1.06143133]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813777
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.23611186, 0.0, -1.06143133]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.22691774, 0.0, -1.07204564]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813774
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.22691774, 0.0, -1.07204564]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.21756167, 0.0, -1.08265995]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813774
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.21756167, 0.0, -1.08265995]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.20803989, 0.0, -1.09327427]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813772
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.20803989, 0.0, -1.09327427]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.19834845, 0.0, -1.10388858]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813772
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.19834845, 0.0, -1.10388858]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.18848319, 0.0, -1.11450289]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813777
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.18848319, 0.0, -1.11450289]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.17843976, 0.0, -1.12511721]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813777
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.17843976, 0.0, -1.12511721]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.16821356, 0.0, -1.13573152]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813777
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.16821356, 0.0, -1.13573152]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.15779974, 0.0, -1.14634583]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.1699087601481378
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.15779974, 0.0, -1.14634583]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.14719319, 0.0, -1.15696015]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813783
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.14719319, 0.0, -1.15696015]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.13638853, 0.0, -1.16757446]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813783
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.13638853, 0.0, -1.16757446]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.12538003, 0.0, -1.17818877]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813783
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.12538003, 0.0, -1.17818877]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.11416167, 0.0, -1.18880309]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.1699087601481378
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.11416167, 0.0, -1.18880309]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.10272703, 0.0, -1.1994174]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.1699087601481378
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.10272703, 0.0, -1.1994174]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.09106932, 0.0, -1.21003171]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813786
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.09106932, 0.0, -1.21003171]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.0791813, 0.0, -1.22064603]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813786
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.0791813, 0.0, -1.22064603]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.06705528, 0.0, -1.23126034]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813786
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.06705528, 0.0, -1.23126034]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.05468305, 0.0, -1.24187465]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813786
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.05468305, 0.0, -1.24187465]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.04205585, 0.0, -1.25248897]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813786
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.04205585, 0.0, -1.25248897]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.02916427, 0.0, -1.26310328]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813786
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.02916427, 0.0, -1.26310328]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.01599827, 0.0, -1.27371759]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813788
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.01599827, 0.0, -1.27371759]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.00254703, 0.0, -1.28433191]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813786
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[1.00254703, 0.0, -1.28433191]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.98879891, 0.0, -1.29494622]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813786
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.98879891, 0.0, -1.29494622]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.97474135, 0.0, -1.30556053]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813783
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.97474135, 0.0, -1.30556053]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.96036075, 0.0, -1.31617485]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813786
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.96036075, 0.0, -1.31617485]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.94564239, 0.0, -1.32678916]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813786
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.94564239, 0.0, -1.32678916]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.93057023, 0.0, -1.33740347]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813783
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.93057023, 0.0, -1.33740347]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.91512679, 0.0, -1.34801779]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813786
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.91512679, 0.0, -1.34801779]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.89929296, 0.0, -1.3586321]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813788
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.89929296, 0.0, -1.3586321]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.88304771, 0.0, -1.36924641]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813788
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.88304771, 0.0, -1.36924641]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.86636792, 0.0, -1.37986073]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813788
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.86636792, 0.0, -1.37986073]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.84922798, 0.0, -1.39047504]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813788
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.84922798, 0.0, -1.39047504]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.83159944, 0.0, -1.40108935]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813786
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.83159944, 0.0, -1.40108935]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.81345053, 0.0, -1.41170367]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813788
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.81345053, 0.0, -1.41170367]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.7947456, 0.0, -1.42231798]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813786
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.7947456, 0.0, -1.42231798]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.77544442, 0.0, -1.43293229]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813788
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.77544442, 0.0, -1.43293229]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.75550129, 0.0, -1.44354661]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813788
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.75550129, 0.0, -1.44354661]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.73486395, 0.0, -1.45416092]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813788
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.73486395, 0.0, -1.45416092]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.71347216, 0.0, -1.46477523]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.1699087601481379
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.71347216, 0.0, -1.46477523]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.69125588, 0.0, -1.47538955]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.1699087601481379
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.69125588, 0.0, -1.47538955]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.66813287, 0.0, -1.48600386]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.1699087601481379
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.66813287, 0.0, -1.48600386]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.64400547, 0.0, -1.49661817]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813794
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.64400547, 0.0, -1.49661817]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.6187562, 0.0, -1.50723249]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813794
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.6187562, 0.0, -1.50723249]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.59224159, 0.0, -1.5178468]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813797
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.59224159, 0.0, -1.5178468]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.56428329, 0.0, -1.52846111]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813797
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.56428329, 0.0, -1.52846111]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.53465488, 0.0, -1.53907542]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.169908760148138
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.53465488, 0.0, -1.53907542]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.50306134, 0.0, -1.54968974]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813802
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.50306134, 0.0, -1.54968974]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.46910582, 0.0, -1.56030405]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813802
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.46910582, 0.0, -1.56030405]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.43223199, 0.0, -1.57091836]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813802
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.43223199, 0.0, -1.57091836]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.39161638, 0.0, -1.58153268]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813805
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.39161638, 0.0, -1.58153268]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.34594358, 0.0, -1.59214699]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813805
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.34594358, 0.0, -1.59214699]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.29285696, 0.0, -1.6027613]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00 -1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813802
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.29285696, 0.0, -1.6027613]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.22721821, 0.0, -1.61337562]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.00000000e+00  1.59293346e-17 -1.69908760e-01]; Pmax = 0.16990876014813802
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (38 -> 0): Rvec[0] = Vec3[0.22721821, 0.0, -1.61337562]
+
+INFO: utils.py._calc_mols_num::
+    Total number of molecules = 369
+
+INFO: utils.py._calc_mols_num::
+    Molecule distribution = [369]
+
+INFO: utils.py.update_cavr_suffix::
+    Replacing '_cr12.74-34.03A' -> '_cr34.03A' in the output file name ...
+
+INFO: utils.py.update_nmr_suffix::
+    Replacing '_ves' -> '_ves_nmf369' in the output file name ...
+
+DEBUG: functions.py.wrap::
+    function refresh() took: 0.02872 seconds
+
+INFO: protomolecularsystem.py.__init__::
+    Input <bound method CellParameters.dims_vec of 
+CellParameters(a = 0.0, b = 0.0, c = 0.0; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = False)> for box does not qualify as Vec3() - skipping (box not set)!
+
+INFO: utils.py.__init__::
+    MolSys resetting mass (a.u.) of all 15498 atoms -> 97928.17200000062 (isMassElems = True)
+
+INFO: protomoleculeset.py.updateRvecs::
+    Skipping 'undo PBC' for molecules in set 'SDS': box = None & isMolSetPBC = False & isMolPBC = False
+
+DEBUG: functions.py.wrap::
+    function updateRvecs() took: 0.03443 seconds
+
+DEBUG: functions.py.wrap::
+    function updateRvecs() took: 0.03453 seconds
+
+INFO: utils.py.place::
+    MolSys initial Rcom = Vec3[-0.00013509, -0.00073164, -0.00186251]
+
+INFO: utils.py.place::
+    MolSys initial Rcog = Vec3[-0.00019586, -0.0007988, -0.00338337]
+
+DEBUG: protomolecularsystem.py.getDims::
+    min_xyz, min_ids = [-5.126487229522672, -5.153118221949423, -5.130381752725328] @ (8905, 8989, 15457)
+
+DEBUG: protomolecularsystem.py.getDims::
+    max_xyz, max_ids = [5.139415689470731, 5.131881797432526, 5.143697386172785] @ (9073, 9703, 2605)
+
+INFO: utils.py._move_structure::
+    MolSys cbox before solvbuffer = [10.26590292 10.28500002 10.27407914]
+
+INFO: utils.py._move_structure::
+    MolSys cbox after solvbuffer = [11.28500002 11.28500002 11.28500002]
+
+INFO: utils.py._move_structure::
+    MolSys rcob = [0.006464229974029401, -0.010618212258448612, 0.006657816723728338]
+    MolSys hbox = [5.64250001 5.64250001 5.64250001]
+    MolSys orig = [5.64250001 5.64250001 5.64250001] + [0.0, 0.0, 0.0]
+
+INFO: protomoleculeset.py.updateRvecs::
+    Undoing PBC for molecules in set 'SDS': box = [11.28500002 11.28500002 11.28500002] & isMolSetPBC = False & isMolPBC = True
+
+DEBUG: functions.py.wrap::
+    function updateRvecs() took: 0.10930 seconds
+
+DEBUG: functions.py.wrap::
+    function updateRvecs() took: 0.10937 seconds
+
+INFO: utils.py._move_structure::
+    MolSys *PBC* Rcom = Vec3[-0.00013509, -0.00073164, -0.00186251]
+
+INFO: utils.py._move_structure::
+    MolSys *PBC* Rcog = Vec3[-0.00019586, -0.0007988, -0.00338337]
+
+INFO: utils.py._move_structure::
+    MolSys placing structure COG at [5.64250001 5.64250001 5.64250001] ...
+
+INFO: protomoleculeset.py.updateRvecs::
+    Undoing PBC for molecules in set 'SDS': box = [11.28500002 11.28500002 11.28500002] & isMolSetPBC = False & isMolPBC = True
+
+DEBUG: functions.py.wrap::
+    function updateRvecs() took: 0.11068 seconds
+
+DEBUG: functions.py.wrap::
+    function updateRvecs() took: 0.11073 seconds
+
+DEBUG: utils.py._move_structure::
+    MolSys *PBC* Rcom = Vec3[6.077e-05, 6.715e-05, 0.00152085]
+
+DEBUG: utils.py._move_structure::
+    MolSys *PBC* Rcog = Vec3[-0.0, -0.0, -0.0]
+
+DEBUG: utils.py._move_structure::
+    MolSys final Rcob = Vec3[5.6491601, 5.63268059, 5.65254119]
+
+DEBUG: utils.py._move_structure::
+    MolSys final Rcom = Vec3[5.64256078, 5.64256716, 5.64402086]
+
+DEBUG: utils.py._move_structure::
+    MolSys final Rcog = Vec3[5.64250001, 5.64250001, 5.64250001]
+
+DEBUG: utils.py._move_structure::
+    MolSys cell after solvbuffer = 
+CellParameters(a = 11.285, b = 11.285, c = 11.285; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = False)
+
+DEBUG: iogro.py.writeOutMols::
+    Ready for writing GRO file './CLI_SO4C12_smiles_az_SDS_ves_nmf369_cr34.03A_dm5-6A_fxz_rev.gro' ...
+
+INFO: iogro.py.writeOutMols::
+    Writing GRO file './CLI_SO4C12_smiles_az_SDS_ves_nmf369_cr34.03A_dm5-6A_fxz_rev.gro' from line # 0 with 15498 atoms in total ...
+
+DEBUG: iogro.py.writeOutMols::
+    Writing molecule '1SDS' into GRO file './CLI_SO4C12_smiles_az_SDS_ves_nmf369_cr34.03A_dm5-6A_fxz_rev.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    Appending molecule '2SDS' to file './CLI_SO4C12_smiles_az_SDS_ves_nmf369_cr34.03A_dm5-6A_fxz_rev.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    Appending molecule '3SDS' to file './CLI_SO4C12_smiles_az_SDS_ves_nmf369_cr34.03A_dm5-6A_fxz_rev.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    Appending molecule '4SDS' to file './CLI_SO4C12_smiles_az_SDS_ves_nmf369_cr34.03A_dm5-6A_fxz_rev.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    Appending molecule '5SDS' to file './CLI_SO4C12_smiles_az_SDS_ves_nmf369_cr34.03A_dm5-6A_fxz_rev.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    Appending molecule '6SDS' to file './CLI_SO4C12_smiles_az_SDS_ves_nmf369_cr34.03A_dm5-6A_fxz_rev.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    Appending molecule '7SDS' to file './CLI_SO4C12_smiles_az_SDS_ves_nmf369_cr34.03A_dm5-6A_fxz_rev.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    Appending molecule '8SDS' to file './CLI_SO4C12_smiles_az_SDS_ves_nmf369_cr34.03A_dm5-6A_fxz_rev.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    Appending molecule '9SDS' to file './CLI_SO4C12_smiles_az_SDS_ves_nmf369_cr34.03A_dm5-6A_fxz_rev.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    Appending molecule '10SDS' to file './CLI_SO4C12_smiles_az_SDS_ves_nmf369_cr34.03A_dm5-6A_fxz_rev.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    Appending molecule '20SDS' to file './CLI_SO4C12_smiles_az_SDS_ves_nmf369_cr34.03A_dm5-6A_fxz_rev.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    Appending molecule '30SDS' to file './CLI_SO4C12_smiles_az_SDS_ves_nmf369_cr34.03A_dm5-6A_fxz_rev.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    Appending molecule '40SDS' to file './CLI_SO4C12_smiles_az_SDS_ves_nmf369_cr34.03A_dm5-6A_fxz_rev.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    Appending molecule '50SDS' to file './CLI_SO4C12_smiles_az_SDS_ves_nmf369_cr34.03A_dm5-6A_fxz_rev.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    Appending molecule '60SDS' to file './CLI_SO4C12_smiles_az_SDS_ves_nmf369_cr34.03A_dm5-6A_fxz_rev.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    Appending molecule '70SDS' to file './CLI_SO4C12_smiles_az_SDS_ves_nmf369_cr34.03A_dm5-6A_fxz_rev.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    Appending molecule '80SDS' to file './CLI_SO4C12_smiles_az_SDS_ves_nmf369_cr34.03A_dm5-6A_fxz_rev.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    Appending molecule '90SDS' to file './CLI_SO4C12_smiles_az_SDS_ves_nmf369_cr34.03A_dm5-6A_fxz_rev.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    Appending molecule '100SDS' to file './CLI_SO4C12_smiles_az_SDS_ves_nmf369_cr34.03A_dm5-6A_fxz_rev.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    Appending molecule '200SDS' to file './CLI_SO4C12_smiles_az_SDS_ves_nmf369_cr34.03A_dm5-6A_fxz_rev.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    Appending molecule '300SDS' to file './CLI_SO4C12_smiles_az_SDS_ves_nmf369_cr34.03A_dm5-6A_fxz_rev.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    Appending molecule '369SDS' to file './CLI_SO4C12_smiles_az_SDS_ves_nmf369_cr34.03A_dm5-6A_fxz_rev.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    File './CLI_SO4C12_smiles_az_SDS_ves_nmf369_cr34.03A_dm5-6A_fxz_rev.gro' successfully written: lines = 15501, nmols = 369, natms = 15498 / 15498
+
+DEBUG: functions.py.wrap::
+    function writeOutMols() took: 0.26185 seconds

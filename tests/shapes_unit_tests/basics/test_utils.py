@@ -1,7 +1,7 @@
 import os
 import pytest
 
-from shapes.basics.defaults import Fill, ShapeOrigin
+from shapes.basics.defaults import Fill, Origin
 from shapes.basics.options import Options
 from shapes.basics.utils import WriterHandler
 
@@ -13,10 +13,9 @@ def options() -> Options:
     opts.shape.stype = "ves"
     opts.molecule.mint = [0, 1]
     opts.molecule.mext = [3, 4]
-    opts.shape.layers = 2
     opts.molecule.fracs = [[3.0, 4.0], [5.0, 6.0]]
+    opts.shape.layers = 2
     opts.shape.dmin = 0.9876
-    opts.shape.sbuff = -0.5
     opts.shape.lring = 16
     opts.shape.turns = 12
     opts.angle.alpha = 3
@@ -24,8 +23,9 @@ def options() -> Options:
     opts.flags.fxz = True
     opts.flags.rev = True
     opts.flags.alignz = True
-    opts.base.origin = ShapeOrigin.COM
-    opts.shape.offset = [3.14, 0.123456, 12]
+    opts.base.sbuff = -0.5
+    opts.base.origin = Origin.COM
+    opts.base.offset = [3.14, 0.123456, 12]
     return opts
 
 
@@ -53,7 +53,8 @@ class TestWriterHandler:
         tbase = options.output.base
         tsfx = (
             "_SDS-DPD_mi0-1_mx3-4_frc42x57-45x54_ves_lr16_cr25.15A_dm9.88A_nt12_azml3_altd4_"
-            "fxz_rev_az_com_off3.14-0.123-12_sb5A"
+            "fxz_rev_az_com_offs-x31.4y1.235z120A_sb5A"
+            # "fxz_rev_az_com_off3.14-0.123-12_sb5A"
             # AB: the order of suffixes changed!
             # "_SDS-DPD_mi0-1_mx3-4_frc42x57-45x54_ves_lr16_nt12_azml3_altd4_"
             # "fxz_rev_az_com_off3.14-0.1235-12_dm9.9A_sb5A"

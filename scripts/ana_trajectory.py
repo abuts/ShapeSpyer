@@ -31,9 +31,10 @@ from time import time
 
 from shapes.cgmap.coarse_grainer import CoarseGrainer
 from shapes.basics.globals import TINY
+from shapes.basics.defaults import NL_INDENT
 from shapes.basics.input import InputParser
 from shapes.basics.functions import sec2hms  # timing
-from shapes.basics.utils import configure_logging
+from shapes.basics.utils import LogConfiguration
 # from shapes.basics.mendeleyev import Chemistry
 
 from shapes.stage.protovector import Vec3
@@ -51,7 +52,6 @@ from shapes.ioports.iotraj import DCDTrajectory
 from shapes.basics.help import beauty #, help
 
 logger = logging.getLogger("__main__")
-
 
 def ana_traj(
         fpath_ref: str,
@@ -143,9 +143,9 @@ def ana_traj(
                 den_names = scheme["dnames"]
         if den_names:
             if scheme["zbin"] > TINY:
-                logger.info(f"\nana_traj(): Will calculate Z-densities: {den_names} ...")
+                logger.info(f"Will calculate Z-densities: {den_names} ...")
             else:
-                logger.info(f"\nana_traj(): Will calculate R-densities: {den_names} ...")
+                logger.info(f"Will calculate R-densities: {den_names} ...")
             den_error = 'nerr' in den_names
             if den_error:
                 den_names.pop(den_names.index('nerr'))
@@ -192,8 +192,8 @@ def ana_traj(
             nframes += 1
             stime = time()
 
-            logger.info(f"\nProcessing frame {iframe} for {len(res_names)} "
-                  f"residues {res_names} ...\n")
+            logger.info(f"Processing frame {iframe} for {len(res_names)} "
+                  f"residues {res_names} ...")
 
             box_out = Vec3(cell_params.a, cell_params.b, cell_params.c)
             cg_molsys = None
@@ -238,9 +238,9 @@ def ana_traj(
                             solutes.addItem(mol)
 
             if origin:
-                logger.info(f"\nElapsed time before moving solutes of length {len(solutes.items)} "
+                logger.info(f"Elapsed time before moving solutes of length {len(solutes.items)} "
                       f"to the origin = {origin}: "
-                      f"{sec2hms(time()-stime)}\n")
+                      f"{sec2hms(time()-stime)}")
                 sstime = time()
                 rcom, rcog = solutes.getRvecs(isupdate=True,
                                               box=box_out,  # Vec3(*box_out[:3]), #*0.1,
@@ -250,11 +250,11 @@ def ana_traj(
                 logger.info(f"Solutes Rcom = {rcom}, Rcog = {rcog}")
                 shift = origin - rcom
                 molsys.moveBy(shift)
-                logger.debug(f"\nElapsed time moving solutes to the origin = {origin}: "
-                      f"{sec2hms(time()-sstime)}\n")
+                logger.info(f"Elapsed time moving solutes to the origin = {origin}: "
+                      f"{sec2hms(time()-sstime)}")
 
-            logger.debug(f"\nElapsed time preparing the frame for analysis: "
-                  f"{sec2hms(time()-stime)}\n")
+            logger.info(f"Elapsed time preparing the frame for analysis: "
+                  f"{sec2hms(time()-stime)}")
 
             area = 0.0
             if den_names:
@@ -296,8 +296,8 @@ def ana_traj(
                 frame = cgobj._create_frame(cg_molsys, cell_params)
                 frames.append(frame)
 
-            logger.debug(f"\nTotal time working on the frame: "
-                  f"{sec2hms(time()-stime)}\n")
+            logger.debug(f"Total time working on the frame: "
+                        f"{sec2hms(time()-stime)}")
 
         dcd_inp.close()
 
@@ -321,9 +321,9 @@ def ana_traj(
                         else:
                             htotals[hkey] += hist[hkey]
                             hsquare[hkey] += hist[hkey]**2
-                    #print(f"\nHistograms {ih} '{hist.keys()}'")
+                    # logger.debug(f"Histograms {ih} '{hist.keys()}'")
                 else:
-                    logger.info(f"\nHistogram {ih} (None?) :{hist}")
+                    logger.info(f"Histogram {ih} (None?) :{hist}")
 
             rmin = grid[0]
             rmax = grid[1]
@@ -371,35 +371,36 @@ def ana_traj(
 # def list_of_floats(arg: str) -> list[float]:
 #     return [float(x) for x in InputParser.list_of_strings(arg)]
 
-def main(argv: list[str]):
+def main(argv: list[str]=sys.argv):
     """
     Main function to handle command-line arguments and execute coarse-graining.
     """
-    configure_logging()
+
+    LogConfiguration(level=logging.INFO, logger=logger)
+    # logger = LogConfiguration(level=logging.INFO).logger
+
     sname = os.path.basename(argv[0])
 
     if len(argv) - 1 < 1:
         # AB: print help page if no arguments are given
         argv.append('-h')
-    #     raise ValueError("At least one option is expected!\n")
 
     tb = beauty()
-
-    # parser = argparse.ArgumentParser(
-    #     description="Calculate R-densities for a (coarse-grained) "
-    #                 "molecular system using either "
-    #                 ".map [+ .itp] or .json mapping file(s)."
-    # )
 
     parser = argparse.ArgumentParser(
         prog=sname,
         usage=tb.BOLD
               + sname
-              + " -i <INP> -r <REF> [-o <OUT>] -d <DNAMES> [-r <RNAMES>] [-s <SNAMES>] [extra options]"
+              + " [-v] -i <INP> -r <REF> [-o <OUT>] -d <DNAMES> [-r <RNAMES>] [-s <SNAMES>] [extra options]"
               + tb.END,
         description="Calculate densities for an atomistic or coarse-grain "
                     "molecular system",
         epilog="End of help (nothing done)",
+    )
+
+    parser.add_argument(
+        "-v", "--verbose", action="store_true",
+        help="Enable verbose output for debugging"
     )
 
     parser.add_argument(
@@ -487,6 +488,15 @@ def main(argv: list[str]):
 
     args = parser.parse_args()
 
+    if args.verbose:
+        # logger = LogConfiguration(level=logging.DEBUG).logger
+        LogConfiguration(level=logging.DEBUG, logger=logger)
+        logger.debug("Verbose (debug) output\n")
+    else:
+        # logger = LogConfiguration(level=logging.INFO).logger
+        LogConfiguration(level=logging.INFO, logger=logger)
+        logger.info("Standard (info) output\n")
+
     if not args.inp or not args.ref:
         sys.exit(f"\nYou need to provide both input and reference structure files - "
                  f"use option '-h' for more details.\n")
@@ -531,6 +541,7 @@ def main(argv: list[str]):
     wpars = None
     if args.wname:
         wname = InputParser.list_of_strings(args.wname)
+        #wname = list_of_strings(args.wname)
         #wname = str(args.wname)
         if args.cg and args.wnmap:
             if int(args.wnmap) > 6 or int(args.wnmap) < 2:
@@ -545,7 +556,7 @@ def main(argv: list[str]):
                      "nmax": int(args.wnmax),
                      "dmax": float(args.wdmax),
                     }
-            logger.info(f"{sname}:: Extra options for CG water:\n{wpars}\n")
+            logger.info(f"Extra options for CG water:{NL_INDENT}{wpars}")
                  # f" is_cg = {args.cg} / is_wnmap = {args.wnmap}")
 
     # Initialise CoarseGrainer
@@ -570,55 +581,42 @@ def main(argv: list[str]):
     grid = None
     dnames = None,
     if not args.dtypes:
-        logger.info(f"\n{sname}:: No density types specified: {dnames} - skipping ...\n")
+        logger.info(f"\n{sname}:: No density types specified: {dnames} - "
+                    f"skipping density calculation ...\n")
         args.grid = None
-        #args.zbin = 0.0
-        # if args.zbin or args.grid:
-        #     raise ValueError(f"\n{sname}:: "
-        #                      f"Either specify --dtypes for density calculations "
-        #                      f"or do not use --grid nor --zbin options.")
     else:
         dnames = InputParser.list_of_strings(args.dtypes)
-        logger.info(f"\n{sname}:: Specified density types: {dnames}\n")
+        logger.info(f"Specified density types: {dnames}")
 
-        # grid = None
         if float(args.zbin) > TINY:
             grid = ['-zmid', '+zmid', args.zbin]
-            # grid[0] = '-zmid'
-            # grid[1] = '+zmid'
-            # grid[2] = args.zbin
             logger.info(f"\n{sname}:: Will use Z-grid: {grid}\n")
         elif args.grid:
             grid = InputParser.list_of_floats(args.grid)
             if grid[0] > grid[1]:
-                # print(f"\n{sname}:: Swapping grid bounds: {grid[0]} <-> {grid[1]} ")
                 grid1   = grid[0]
                 grid[0] = grid[1]
                 grid[1] = grid1
             logger.info(f"\n{sname}:: Will use R-grid: {grid}\n")
-        elif dnames:  # and not args.zbin:
+        elif dnames:
             raise ValueError(f"\n{sname}:: "
-                             f"Need to specify --grid or --zbin for density calculations!")
-        #     grid = [0.0,10.0,0.2]
-        #     print(f"\n{sname}:: Using default grid: {grid}")
+                             f"Need to specify --grid or --zbin "
+                             f"for density calculation!")
 
     schema = dict(
         ifirst = int(args.begin),
         frqncy = int(args.freq),
-        dnames = dnames, #list_of_strings(args.dtypes),
+        dnames = dnames,
         rnames = InputParser.list_of_strings(args.rnames),
         snames = InputParser.list_of_strings(args.snames),
         origin = origin,
         grid  = grid,
         zbin  = float(args.zbin),
-        wname = wname[0],
+        wname = wname[0] if isinstance(wname, list) and len(wname) > 0 else wname,
         cgobj = cg,
         wpars = wpars,
         cgtrj = (args.out is not None),
     )
-
-    # print(f"Will use Grid: {schema['grid']} for densities in {schema['dnames']} "
-    #       f"for atoms on {schema['rnames']} (clustering {schema['snames']} & CG = {schema['cgobj']})")
 
     # is_conf = ( Path(args.inp).suffix.lower() in ['.gro', '.pdb'] and
     #             Path(args.out).suffix.lower() in ['.gro', '.pdb'] )
@@ -650,10 +648,15 @@ def main(argv: list[str]):
                         "nor vice versa!")
 # end of main()
 
+
 if __name__ == "__main__":
-    # main()
-    try:
-        main(sys.argv)
-    except Exception as e:
-        raise Exception(f"Could not execute '{sys.argv}'")
-        sys.exit(2)
+   main()
+   sys.exit(0)
+
+# if __name__ == "__main__":
+#     # main()
+#     try:
+#         main(sys.argv)
+#     except Exception as e:
+#         raise Exception(f"Could not execute '{sys.argv}'")
+#         sys.exit(2)

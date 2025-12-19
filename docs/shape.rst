@@ -116,17 +116,47 @@ In order to see the help page, type the following command and press 'Enter'.
     ##################################################
     #                                                #
     #  Shapespyer - soft matter structure generator  #
-    #               ver. 0.2.0 (beta)                #
+    #               ver. 0.2.3 (beta)                #
     #                                                #
-    #  Author: Dr Andrey Brukhno (c) 2020 - 2024     #
+    #  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
     #          Daresbury Laboratory, SCD, STFC/UKRI  #
     #                                                #
     ##################################################
 
-    INFO! shape.main:78:: Parsing input parameters (from CLI or YAML) ...
+    >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>><<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+    >                                                               <
+    >  This software is provided under the BSD-3-Clause License     <
+    >  consistent with Python 3 licensing conventions, please see:  <
+    >  https://docs.python.org/3/license.html#bsd0.                 <
+    >                                                               <
+    >  For details, refer to the licensing terms set out in         <
+    >  file LICENSE found in the root directory of the package.     <
+    >                                                               <
+    >    Thank you for your interest!                               <
+    >    Hope you find the Shapespyer package useful.               <
+    >                                                               <
+    >    Author: Dr Andrey Brukhno (c) 2020 - 2025                  <
+    >            Daresbury Laboratory, SCD, STFC/UKRI               <
+    >                                                               <
+    >    Contrib: Dr Michael Seaton (c) 2024 - 2025                 <
+    >            Daresbury Laboratory, SCD, STFC/UKRI               <
+    >                                                               <
+    >    Contrib: Dr Valeria Losasso (c) 2024 - 2025                <
+    >            Daresbury Laboratory, SCD, STFC/UKRI               <
+    >                                                               <
+    >    Contrib: MSci Mariam Demir (c) 2023 - 2024                 <
+    >            Daresbury Laboratory, SCD, STFC/UKRI               <
+    >                                                               <
+    >    Contrib: MSci Saul Beck (c) 2024 - 2025                    <
+    >            Daresbury Laboratory, SCD, STFC/UKRI               <
+    >                                                               <
+    >    Contrib: Dr Ales Kutsepau (c) 2025                         <
+    >            Technical Univeristy of Denmark, ESS               <
+    >                                                               <
+    >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>><<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
 
     ============
-     Notation :
+    Notation :
     ------------
     [option]    - an optional command-line parameter (excluding [] brackets if any)
     <VALUE>     - a value to be provided by the user (excluding <> brackets if any)
@@ -137,12 +167,12 @@ In order to see the help page, type the following command and press 'Enter'.
     {*}         - no default value assumed
     ============
 
-    usage: shape -i <INP> -o <OUT> -s <SHAPE> [options]
+    usage: shape -i <INP> -o <OUT> [-x <OEXT>] -s <SHAPE> [options]
 
     positional arguments:
       sname
 
-    optional arguments:
+    options:
       -h, --help            show this help message and exit
       -y YAML, --yaml YAML  use a .yaml file to configure options
       -v, --verbose         switch to verbose output with additional info
@@ -154,7 +184,8 @@ In order to see the help page, type the following command and press 'Enter'.
       -o ONAME, --out ONAME
                             base name of the output configuration file without extension {config_out*}
       -x OEXT, --xout OEXT  output configuration file extension {.gro*/.xyz/.pdb/.dlp/.dlm}; .dlp/.dlm not used in filename
-      -s SHAPE, --shape SHAPE
+      --shape SHAPE         DEPRECATED. Use --stype instead. geometrical shape to create {ring*/rod/ball/ves/lat/lat2/lat3/smiles/dens}
+      -s STYPE, --stype STYPE
                             geometrical shape to create {ring*/rod/ball/ves/lat/lat2/lat3/smiles/dens}
       -f FILL, --fill FILL  type of molecules' placement for filling in the shape {rings*/area/fibo/mesh}
       -l LRING, --lring LRING
@@ -168,10 +199,9 @@ In order to see the help page, type the following command and press 'Enter'.
       --zsep ZSEP           xy distance between molecules in a bilayer
       -m MOLIDS, --molids MOLIDS
                             list of molecule (residue) indices to pick up from input {1*}; example: '1,3'
-      -r RNAMES, --rnames RNAMES
+      -r RESNAMES, --resnames RESNAMES
                             list of residue (molecule) names to pick up from input {ANY*}; example: 'SDS,CTAB'
-      --dnames DNAMES       list of density names to calculate {NONE*} (using '--shape=dens'); example: '[CH2,C,H,O]'
-      -c CAVR, --cavr CAVR  radius of internal cavity in the centre of the generated structure {0.25* nm}
+      --rmin RMIN           radius of internal cavity in the centre of the generated structure {0.25* nm}
       --dmin DMIN           minimum distance between 'bone' atoms in the generated structure {0.5 * nm}
       --ldpd LDPD           DPD length scale of input/output configuration files in nm {0.1 nm}; only needed for DL_MESO
       --origin ORIGIN       either COG, COM or COB (center of bounding box) is placed at the origin {'cog'*,'com','cob'}
@@ -181,13 +211,10 @@ In order to see the help page, type the following command and press 'Enter'.
       --sbuff SBUFF         solvation buffer size around the generated structure {1.0* nm}
       --fxz                 use 'XZ-flattened' initial molecule orientation to minimise its 'spread' along Y axis
       --rev                 reverse 'internal' <-> 'external' atom indexing in each of the picked-up molecules
-      --frc FRC             average fractions of the compounds in the structure; example: [0.4,0.6]
+      --fracs FRACS         average fractions of the compounds in the structure; example: [0.4,0.6]
       --mint MINT           'interior' atom indices (one per input species), closer to the centre {1*}; example: '41,40'
       --mext MEXT           'exterior' atom indices (one per input species), farther from the centre {2*}; example: '0,16'
-      --nl NL               3D lattice number, i.e. same number of nodes in each dimension on a cubic 3D lattice {1*}
-      --nx NX               lattice number in X, i.e. number of nodes in X dimension on a rectangular 3D lattice {1*}
-      --ny NY               lattice number in Y, i.e. number of nodes in Y dimension on a rectangular 3D lattice {1*}
-      --nz NZ               lattice number in Z, i.e. number of nodes in Z dimension on a rectangular 3D lattice {1*}
+      --nl NL               3D lattice number or a list of 3 numbers, i.e. number of nodes in each dimension on a cubic 3D lattice {1*}
 
     End of help (nothing done)
 

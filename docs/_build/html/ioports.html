@@ -49,9 +49,6 @@
 <li class="toctree-l1"><a class="reference internal" href="workflow.html"><strong>Workflow</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="shape.html"><strong>shape</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="examples.html"><strong>Examples</strong></a></li>
-<li class="toctree-l1"><a class="reference internal" href="example1.html"><strong>Example 1: SDS</strong></a></li>
-<li class="toctree-l1"><a class="reference internal" href="example2.html"><strong>Example 2: CTAB</strong></a></li>
-<li class="toctree-l1"><a class="reference internal" href="example3.html"><strong>Example 3: mixed SDS-CTAB</strong></a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="modules.html"><strong>Library / API</strong></a><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="basics.html">shapes.basics package</a></li>
 <li class="toctree-l2"><a class="reference internal" href="designs.html">shapes.designs package</a></li>
@@ -490,14 +487,20 @@ as viewed from the Euclidean frame of reference.</p></li>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>cell_matrix</strong> (<em>list</em><em>[</em><a class="reference internal" href="stage.html#shapes.stage.protovector.Vec3" title="shapes.stage.protovector.Vec3"><em>Vec3</em></a><em>] or </em><em>np.ndarray</em>) – Cell matrix given in either of the following formats:
-1. List[Vec3, Vec3, Vec3] or List[Vec3, Vec3, Vec3, float]
-where Vec3 stand for the cell vectors and an optional float is the simulation time
-2. numpy.array([[float]*3, [float]*3, [float]*3, float])
-3. numpy.array([[float]*9, float])
-In all three cases a flattened (1D) matrix of either 9 or 10 elements
+<li><p><strong>cell_matrix</strong> (<em>list</em><em>[</em><a class="reference internal" href="stage.html#shapes.stage.protovector.Vec3" title="shapes.stage.protovector.Vec3"><em>Vec3</em></a><em>] or </em><em>np.ndarray</em>) – <p>Cell matrix given in either of the following formats:
+1. list[Vec3, Vec3, Vec3] or list[Vec3, Vec3, Vec3, float]</p>
+<blockquote>
+<div><p>where Vec3 stand for the cell vectors and an optional float
+is the simulation time</p>
+</div></blockquote>
+<ol class="arabic simple" start="2">
+<li><p>numpy.array([[float]*3, [float]*3, [float]*3, float])</p></li>
+<li><p>numpy.array([[float]*9, float])</p></li>
+</ol>
+<p>In all three cases a flattened (1D) matrix of either 9 or 10 elements
 is created and then converted to the triclinic (P1) representation:
-(a, b, c, alpha, beta, gamma, stime).</p></li>
+(a, b, c, alpha, beta, gamma, stime).</p>
+</p></li>
 <li><p><strong>check_ortho</strong> (<em>bool</em>) – Flag to trigger orthogonality check for the cell directors (a, b, c).</p></li>
 </ul>
 </dd>
@@ -517,21 +520,21 @@ is created and then converted to the triclinic (P1) representation:
 
 <dl class="py method">
 <dt class="sig sig-object py" id="shapes.ioports.ioframe.CellParameters.to_dict">
-<span class="sig-name descname"><span class="pre">to_dict</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#shapes.ioports.ioframe.CellParameters.to_dict" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">to_dict</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#shapes.ioports.ioframe.CellParameters.to_dict" title="Link to this definition"></a></dt>
 <dd><p>Convert to dictionary representation.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
 <dd class="field-odd"><p>Dictionary containing cell parameters</p>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>Dict[str, float]</p>
+<dd class="field-even"><p>dict[str, float]</p>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="shapes.ioports.ioframe.CellParameters.from_dict">
-<em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">from_dict</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#shapes.ioports.ioframe.CellParameters" title="shapes.ioports.ioframe.CellParameters"><span class="pre">CellParameters</span></a></span></span><a class="headerlink" href="#shapes.ioports.ioframe.CellParameters.from_dict" title="Link to this definition"></a></dt>
+<em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">from_dict</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#shapes.ioports.ioframe.CellParameters" title="shapes.ioports.ioframe.CellParameters"><span class="pre">CellParameters</span></a></span></span><a class="headerlink" href="#shapes.ioports.ioframe.CellParameters.from_dict" title="Link to this definition"></a></dt>
 <dd><p>Create an instance of CellParameters from the given dictionary
 (for reference see <cite>self.to_dict</cite>).</p>
 <dl class="field-list simple">
@@ -629,14 +632,14 @@ The interface includes methods for handling coordinates, cell parameters, and fr
 
 <dl class="py method">
 <dt class="sig sig-object py" id="shapes.ioports.ioframe.Frame.get_coordinate_bounds">
-<em class="property"><span class="pre">abstract</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">get_coordinate_bounds</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#shapes.ioports.ioframe.Frame.get_coordinate_bounds" title="Link to this definition"></a></dt>
+<em class="property"><span class="pre">abstract</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">get_coordinate_bounds</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#shapes.ioports.ioframe.Frame.get_coordinate_bounds" title="Link to this definition"></a></dt>
 <dd><p>Get coordinate bounds in each dimension.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
 <dd class="field-odd"><p>Min/max coordinates in each dimension</p>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>Dict[str, float]</p>
+<dd class="field-even"><p>dict[str, float]</p>
 </dd>
 </dl>
 </dd></dl>
@@ -649,25 +652,25 @@ The interface includes methods for handling coordinates, cell parameters, and fr
 
 <dl class="py method">
 <dt class="sig sig-object py" id="shapes.ioports.ioframe.Frame.to_dict">
-<em class="property"><span class="pre">abstract</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">to_dict</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#shapes.ioports.ioframe.Frame.to_dict" title="Link to this definition"></a></dt>
+<em class="property"><span class="pre">abstract</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">to_dict</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">any</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#shapes.ioports.ioframe.Frame.to_dict" title="Link to this definition"></a></dt>
 <dd><p>Convert frame to dictionary representation.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
 <dd class="field-odd"><p>Dictionary representation of frame</p>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>Dict[str, Any]</p>
+<dd class="field-even"><p>dict[str, any]</p>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="shapes.ioports.ioframe.Frame.from_dict">
-<em class="property"><span class="pre">abstract</span><span class="w"> </span><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">from_dict</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#shapes.ioports.ioframe.Frame" title="shapes.ioports.ioframe.Frame"><span class="pre">Frame</span></a></span></span><a class="headerlink" href="#shapes.ioports.ioframe.Frame.from_dict" title="Link to this definition"></a></dt>
+<em class="property"><span class="pre">abstract</span><span class="w"> </span><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">from_dict</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">any</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#shapes.ioports.ioframe.Frame" title="shapes.ioports.ioframe.Frame"><span class="pre">Frame</span></a></span></span><a class="headerlink" href="#shapes.ioports.ioframe.Frame.from_dict" title="Link to this definition"></a></dt>
 <dd><p>Create frame from dictionary representation.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>data</strong> (<em>Dict</em><em>[</em><em>str</em><em>, </em><em>Any</em><em>]</em>) – Dictionary representation of frame</p>
+<dd class="field-odd"><p><strong>data</strong> (<em>dict</em><em>[</em><em>str</em><em>, </em><em>any</em><em>]</em>) – Dictionary representation of frame</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>New frame instance</p>
@@ -767,14 +770,14 @@ updated and, possibly, moved back to the main box (if <cite>is_MolPBC == True</c
 
 <dl class="py method">
 <dt class="sig sig-object py" id="shapes.ioports.ioframe.DCDFrame.get_coordinate_bounds">
-<span class="sig-name descname"><span class="pre">get_coordinate_bounds</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#shapes.ioports.ioframe.DCDFrame.get_coordinate_bounds" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">get_coordinate_bounds</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#shapes.ioports.ioframe.DCDFrame.get_coordinate_bounds" title="Link to this definition"></a></dt>
 <dd><p>Get coordinate bounds in each dimension.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
 <dd class="field-odd"><p>Min/max coordinates in each dimension</p>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>Dict[str, float]</p>
+<dd class="field-even"><p>dict[str, float]</p>
 </dd>
 </dl>
 </dd></dl>
@@ -787,25 +790,25 @@ updated and, possibly, moved back to the main box (if <cite>is_MolPBC == True</c
 
 <dl class="py method">
 <dt class="sig sig-object py" id="shapes.ioports.ioframe.DCDFrame.to_dict">
-<span class="sig-name descname"><span class="pre">to_dict</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#shapes.ioports.ioframe.DCDFrame.to_dict" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">to_dict</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">any</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#shapes.ioports.ioframe.DCDFrame.to_dict" title="Link to this definition"></a></dt>
 <dd><p>Convert frame to dictionary representation.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
 <dd class="field-odd"><p>Dictionary containing cell parameters and coordinates</p>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>Dict[str, Any]</p>
+<dd class="field-even"><p>dict[str, any]</p>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="shapes.ioports.ioframe.DCDFrame.from_dict">
-<em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">from_dict</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#shapes.ioports.ioframe.DCDFrame" title="shapes.ioports.ioframe.DCDFrame"><span class="pre">DCDFrame</span></a></span></span><a class="headerlink" href="#shapes.ioports.ioframe.DCDFrame.from_dict" title="Link to this definition"></a></dt>
+<em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">from_dict</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">any</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#shapes.ioports.ioframe.DCDFrame" title="shapes.ioports.ioframe.DCDFrame"><span class="pre">DCDFrame</span></a></span></span><a class="headerlink" href="#shapes.ioports.ioframe.DCDFrame.from_dict" title="Link to this definition"></a></dt>
 <dd><p>Create frame from dictionary representation.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>data</strong> (<em>Dict</em><em>[</em><em>str</em><em>, </em><em>Any</em><em>]</em>) – Dictionary containing cell parameters and coordinates</p>
+<dd class="field-odd"><p><strong>data</strong> (<em>dict</em><em>[</em><em>str</em><em>, </em><em>any</em><em>]</em>) – Dictionary containing cell parameters and coordinates</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>New frame instance</p>
@@ -851,14 +854,14 @@ updated and, possibly, moved back to the main box (if <cite>is_MolPBC == True</c
 
 <dl class="py method">
 <dt class="sig sig-object py" id="shapes.ioports.ioframe.DLMFrame.get_coordinate_bounds">
-<span class="sig-name descname"><span class="pre">get_coordinate_bounds</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#shapes.ioports.ioframe.DLMFrame.get_coordinate_bounds" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">get_coordinate_bounds</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#shapes.ioports.ioframe.DLMFrame.get_coordinate_bounds" title="Link to this definition"></a></dt>
 <dd><p>Get coordinate bounds in each dimension.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
 <dd class="field-odd"><p>Min/max coordinates in each dimension</p>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>Dict[str, float]</p>
+<dd class="field-even"><p>dict[str, float]</p>
 </dd>
 </dl>
 </dd></dl>
@@ -871,25 +874,25 @@ updated and, possibly, moved back to the main box (if <cite>is_MolPBC == True</c
 
 <dl class="py method">
 <dt class="sig sig-object py" id="shapes.ioports.ioframe.DLMFrame.to_dict">
-<span class="sig-name descname"><span class="pre">to_dict</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#shapes.ioports.ioframe.DLMFrame.to_dict" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">to_dict</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">any</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#shapes.ioports.ioframe.DLMFrame.to_dict" title="Link to this definition"></a></dt>
 <dd><p>Convert frame to dictionary representation.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
 <dd class="field-odd"><p>Dictionary containing cell parameters and coordinates</p>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>Dict[str, Any]</p>
+<dd class="field-even"><p>dict[str, any]</p>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="shapes.ioports.ioframe.DLMFrame.from_dict">
-<em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">from_dict</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#shapes.ioports.ioframe.DLMFrame" title="shapes.ioports.ioframe.DLMFrame"><span class="pre">DLMFrame</span></a></span></span><a class="headerlink" href="#shapes.ioports.ioframe.DLMFrame.from_dict" title="Link to this definition"></a></dt>
+<em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">from_dict</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">any</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#shapes.ioports.ioframe.DLMFrame" title="shapes.ioports.ioframe.DLMFrame"><span class="pre">DLMFrame</span></a></span></span><a class="headerlink" href="#shapes.ioports.ioframe.DLMFrame.from_dict" title="Link to this definition"></a></dt>
 <dd><p>Create frame from dictionary representation.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>data</strong> (<em>Dict</em><em>[</em><em>str</em><em>, </em><em>Any</em><em>]</em>) – Dictionary containing cell parameters and coordinates</p>
+<dd class="field-odd"><p><strong>data</strong> (<em>dict</em><em>[</em><em>str</em><em>, </em><em>any</em><em>]</em>) – Dictionary containing cell parameters and coordinates</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>New frame instance</p>
@@ -935,14 +938,14 @@ updated and, possibly, moved back to the main box (if <cite>is_MolPBC == True</c
 
 <dl class="py method">
 <dt class="sig sig-object py" id="shapes.ioports.ioframe.DLPFrame.get_coordinate_bounds">
-<span class="sig-name descname"><span class="pre">get_coordinate_bounds</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#shapes.ioports.ioframe.DLPFrame.get_coordinate_bounds" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">get_coordinate_bounds</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#shapes.ioports.ioframe.DLPFrame.get_coordinate_bounds" title="Link to this definition"></a></dt>
 <dd><p>Get coordinate bounds in each dimension.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
 <dd class="field-odd"><p>Min/max coordinates in each dimension</p>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>Dict[str, float]</p>
+<dd class="field-even"><p>dict[str, float]</p>
 </dd>
 </dl>
 </dd></dl>
@@ -955,25 +958,25 @@ updated and, possibly, moved back to the main box (if <cite>is_MolPBC == True</c
 
 <dl class="py method">
 <dt class="sig sig-object py" id="shapes.ioports.ioframe.DLPFrame.to_dict">
-<span class="sig-name descname"><span class="pre">to_dict</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#shapes.ioports.ioframe.DLPFrame.to_dict" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">to_dict</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">any</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#shapes.ioports.ioframe.DLPFrame.to_dict" title="Link to this definition"></a></dt>
 <dd><p>Convert frame to dictionary representation.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
 <dd class="field-odd"><p>Dictionary containing cell parameters and coordinates</p>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>Dict[str, Any]</p>
+<dd class="field-even"><p>dict[str, any]</p>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="shapes.ioports.ioframe.DLPFrame.from_dict">
-<em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">from_dict</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#shapes.ioports.ioframe.DCDFrame" title="shapes.ioports.ioframe.DCDFrame"><span class="pre">DCDFrame</span></a></span></span><a class="headerlink" href="#shapes.ioports.ioframe.DLPFrame.from_dict" title="Link to this definition"></a></dt>
+<em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">from_dict</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">any</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#shapes.ioports.ioframe.DCDFrame" title="shapes.ioports.ioframe.DCDFrame"><span class="pre">DCDFrame</span></a></span></span><a class="headerlink" href="#shapes.ioports.ioframe.DLPFrame.from_dict" title="Link to this definition"></a></dt>
 <dd><p>Create frame from dictionary representation.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>data</strong> (<em>Dict</em><em>[</em><em>str</em><em>, </em><em>Any</em><em>]</em>) – Dictionary containing cell parameters and coordinates</p>
+<dd class="field-odd"><p><strong>data</strong> (<em>dict</em><em>[</em><em>str</em><em>, </em><em>any</em><em>]</em>) – Dictionary containing cell parameters and coordinates</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>New frame instance</p>
@@ -992,7 +995,7 @@ updated and, possibly, moved back to the main box (if <cite>is_MolPBC == True</c
 <p id="module-iotraj">The module contains class Trajectory(ABC) and DCDTrajectory</p>
 <dl class="py function">
 <dt class="sig sig-object py" id="shapes.ioports.iotraj.read_fortran_rec">
-<span class="sig-prename descclassname"><span class="pre">shapes.ioports.iotraj.</span></span><span class="sig-name descname"><span class="pre">read_fortran_rec</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">finp</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">IO</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sfmt</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">prefix</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'&lt;'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#shapes.ioports.iotraj.read_fortran_rec" title="Link to this definition"></a></dt>
+<span class="sig-prename descclassname"><span class="pre">shapes.ioports.iotraj.</span></span><span class="sig-name descname"><span class="pre">read_fortran_rec</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">finp</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#shapes.ioports.iofiles.ioFile" title="shapes.ioports.iofiles.ioFile"><span class="pre">ioFile</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">sfmt</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">prefix</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'&lt;'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#shapes.ioports.iotraj.read_fortran_rec" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py class">
@@ -1027,7 +1030,7 @@ file formats.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>fpath</strong> (<em>Union</em><em>[</em><em>str</em><em>, </em><em>Path</em><em>]</em>) – Path to the trajectory file</p></li>
+<li><p><strong>fpath</strong> (<em>str</em><em> | </em><em>Path</em><em> | </em><em>None</em>) – Path to the trajectory file</p></li>
 <li><p><strong>mode</strong> (<em>str</em>) – File mode (‘r’ for read, ‘w’ for write)</p></li>
 </ul>
 </dd>
@@ -1081,25 +1084,25 @@ the internal frame list.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="shapes.ioports.iotraj.Trajectory.write">
-<em class="property"><span class="pre">abstract</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">write</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">frames</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#shapes.ioports.ioframe.Frame" title="shapes.ioports.ioframe.Frame"><span class="pre">Frame</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#shapes.ioports.iotraj.Trajectory.write" title="Link to this definition"></a></dt>
+<em class="property"><span class="pre">abstract</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">write</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">frames</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#shapes.ioports.ioframe.Frame" title="shapes.ioports.ioframe.Frame"><span class="pre">Frame</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#shapes.ioports.iotraj.Trajectory.write" title="Link to this definition"></a></dt>
 <dd><p>Write frames to trajectory file.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>frames</strong> (<em>List</em><em>[</em><a class="reference internal" href="#shapes.ioports.ioframe.Frame" title="shapes.ioports.ioframe.Frame"><em>Frame</em></a><em>]</em>) – List of frames to write to file</p>
+<dd class="field-odd"><p><strong>frames</strong> (<em>list</em><em>[</em><a class="reference internal" href="#shapes.ioports.ioframe.Frame" title="shapes.ioports.ioframe.Frame"><em>Frame</em></a><em>]</em>) – List of frames to write to file</p>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="shapes.ioports.iotraj.Trajectory.frames">
-<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">frames</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#shapes.ioports.ioframe.Frame" title="shapes.ioports.ioframe.Frame"><span class="pre">Frame</span></a><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#shapes.ioports.iotraj.Trajectory.frames" title="Link to this definition"></a></dt>
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">frames</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#shapes.ioports.ioframe.Frame" title="shapes.ioports.ioframe.Frame"><span class="pre">Frame</span></a><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#shapes.ioports.iotraj.Trajectory.frames" title="Link to this definition"></a></dt>
 <dd><p>Get all frames in the trajectory.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
 <dd class="field-odd"><p>List of all frames in the trajectory</p>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>List[<a class="reference internal" href="#shapes.ioports.ioframe.Frame" title="shapes.ioports.ioframe.Frame">Frame</a>]</p>
+<dd class="field-even"><p>list[<a class="reference internal" href="#shapes.ioports.ioframe.Frame" title="shapes.ioports.ioframe.Frame">Frame</a>]</p>
 </dd>
 </dl>
 </dd></dl>
@@ -1123,7 +1126,7 @@ the internal frame list.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="shapes.ioports.iotraj.Trajectory.get_volume_statistics">
-<em class="property"><span class="pre">abstract</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">get_volume_statistics</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#shapes.ioports.iotraj.Trajectory.get_volume_statistics" title="Link to this definition"></a></dt>
+<em class="property"><span class="pre">abstract</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">get_volume_statistics</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#shapes.ioports.iotraj.Trajectory.get_volume_statistics" title="Link to this definition"></a></dt>
 <dd><p>Calculate volume statistics across all frames.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
@@ -1134,7 +1137,7 @@ the internal frame list.</p>
 - ‘max’: Maximum volume</p>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>Dict[str, float]</p>
+<dd class="field-even"><p>dict[str, float]</p>
 </dd>
 </dl>
 </dd></dl>
@@ -1369,16 +1372,16 @@ Stores frames internally for later access.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="shapes.ioports.iotraj.DCDTrajectory.set_frames">
-<span class="sig-name descname"><span class="pre">set_frames</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">frames</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#shapes.ioports.ioframe.Frame" title="shapes.ioports.ioframe.Frame"><span class="pre">Frame</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#shapes.ioports.iotraj.DCDTrajectory.set_frames" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">set_frames</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">frames</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#shapes.ioports.ioframe.Frame" title="shapes.ioports.ioframe.Frame"><span class="pre">Frame</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#shapes.ioports.iotraj.DCDTrajectory.set_frames" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="shapes.ioports.iotraj.DCDTrajectory.write">
-<span class="sig-name descname"><span class="pre">write</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">frames</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#shapes.ioports.ioframe.Frame" title="shapes.ioports.ioframe.Frame"><span class="pre">Frame</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#shapes.ioports.iotraj.DCDTrajectory.write" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">write</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">frames</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#shapes.ioports.ioframe.Frame" title="shapes.ioports.ioframe.Frame"><span class="pre">Frame</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#shapes.ioports.iotraj.DCDTrajectory.write" title="Link to this definition"></a></dt>
 <dd><p>Write frames to DCD file.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>frames</strong> (<em>List</em><em>[</em><a class="reference internal" href="#shapes.ioports.ioframe.Frame" title="shapes.ioports.ioframe.Frame"><em>Frame</em></a><em>]</em>) – List of Frame objects to write</p>
+<dd class="field-odd"><p><strong>frames</strong> (<em>list</em><em>[</em><a class="reference internal" href="#shapes.ioports.ioframe.Frame" title="shapes.ioports.ioframe.Frame"><em>Frame</em></a><em>]</em>) – List of Frame objects to write</p>
 </dd>
 <dt class="field-even">Raises<span class="colon">:</span></dt>
 <dd class="field-even"><ul class="simple">
@@ -1402,17 +1405,17 @@ Stores frames internally for later access.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="shapes.ioports.iotraj.DCDTrajectory.get_dim_stats">
-<span class="sig-name descname"><span class="pre">get_dim_stats</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">idim</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#shapes.ioports.iotraj.DCDTrajectory.get_dim_stats" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">get_dim_stats</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">idim</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#shapes.ioports.iotraj.DCDTrajectory.get_dim_stats" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="shapes.ioports.iotraj.DCDTrajectory.get_dims_stats">
-<span class="sig-name descname"><span class="pre">get_dims_stats</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#shapes.ioports.iotraj.DCDTrajectory.get_dims_stats" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">get_dims_stats</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#shapes.ioports.iotraj.DCDTrajectory.get_dims_stats" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="shapes.ioports.iotraj.DCDTrajectory.get_volume_statistics">
-<span class="sig-name descname"><span class="pre">get_volume_statistics</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#shapes.ioports.iotraj.DCDTrajectory.get_volume_statistics" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">get_volume_statistics</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#shapes.ioports.iotraj.DCDTrajectory.get_volume_statistics" title="Link to this definition"></a></dt>
 <dd><p>Calculate volume statistics across all frames.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
@@ -1423,21 +1426,21 @@ Stores frames internally for later access.</p>
 - ‘max’: Maximum volume</p>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>Dict[str, float]</p>
+<dd class="field-even"><p>dict[str, float]</p>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="shapes.ioports.iotraj.DCDTrajectory.get_vol_stats">
-<span class="sig-name descname"><span class="pre">get_vol_stats</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#shapes.ioports.iotraj.DCDTrajectory.get_vol_stats" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">get_vol_stats</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#shapes.ioports.iotraj.DCDTrajectory.get_vol_stats" title="Link to this definition"></a></dt>
 <dd><p>Calculate volume statistics across all frames.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
 <dd class="field-odd"><p>Dictionary containing volume statistics</p>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>Dict[str, float]</p>
+<dd class="field-even"><p>dict[str, float]</p>
 </dd>
 </dl>
 </dd></dl>
@@ -1526,49 +1529,49 @@ Implements all methods required by the Trajectory base class.</p>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="shapes.ioports.iotraj.DLMHISTORYTrajectory.atom_names">
-<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">atom_names</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">List</span></em><a class="headerlink" href="#shapes.ioports.iotraj.DLMHISTORYTrajectory.atom_names" title="Link to this definition"></a></dt>
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">atom_names</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span></em><a class="headerlink" href="#shapes.ioports.iotraj.DLMHISTORYTrajectory.atom_names" title="Link to this definition"></a></dt>
 <dd><p>Returns names of atoms.</p>
 </dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="shapes.ioports.iotraj.DLMHISTORYTrajectory.mol_names">
-<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">mol_names</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">List</span></em><a class="headerlink" href="#shapes.ioports.iotraj.DLMHISTORYTrajectory.mol_names" title="Link to this definition"></a></dt>
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">mol_names</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span></em><a class="headerlink" href="#shapes.ioports.iotraj.DLMHISTORYTrajectory.mol_names" title="Link to this definition"></a></dt>
 <dd><p>Returns names of molecules (residues) associated with atoms.</p>
 </dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="shapes.ioports.iotraj.DLMHISTORYTrajectory.mol_numbers">
-<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">mol_numbers</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#shapes.ioports.iotraj.DLMHISTORYTrajectory.mol_numbers" title="Link to this definition"></a></dt>
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">mol_numbers</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#shapes.ioports.iotraj.DLMHISTORYTrajectory.mol_numbers" title="Link to this definition"></a></dt>
 <dd><p>Returns molecule numbers for atoms.</p>
 </dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="shapes.ioports.iotraj.DLMHISTORYTrajectory.atom_masses">
-<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">atom_masses</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#shapes.ioports.iotraj.DLMHISTORYTrajectory.atom_masses" title="Link to this definition"></a></dt>
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">atom_masses</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#shapes.ioports.iotraj.DLMHISTORYTrajectory.atom_masses" title="Link to this definition"></a></dt>
 <dd><p>Returns masses of atoms.</p>
 </dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="shapes.ioports.iotraj.DLMHISTORYTrajectory.atom_sizes">
-<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">atom_sizes</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#shapes.ioports.iotraj.DLMHISTORYTrajectory.atom_sizes" title="Link to this definition"></a></dt>
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">atom_sizes</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#shapes.ioports.iotraj.DLMHISTORYTrajectory.atom_sizes" title="Link to this definition"></a></dt>
 <dd><p>Returns sizes (interaction lengths) of atoms.</p>
 </dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="shapes.ioports.iotraj.DLMHISTORYTrajectory.atom_charges">
-<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">atom_charges</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#shapes.ioports.iotraj.DLMHISTORYTrajectory.atom_charges" title="Link to this definition"></a></dt>
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">atom_charges</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#shapes.ioports.iotraj.DLMHISTORYTrajectory.atom_charges" title="Link to this definition"></a></dt>
 <dd><p>Returns charges (valencies) of atoms.</p>
 </dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="shapes.ioports.iotraj.DLMHISTORYTrajectory.atom_frozen">
-<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">atom_frozen</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">bool</span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#shapes.ioports.iotraj.DLMHISTORYTrajectory.atom_frozen" title="Link to this definition"></a></dt>
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">atom_frozen</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">bool</span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#shapes.ioports.iotraj.DLMHISTORYTrajectory.atom_frozen" title="Link to this definition"></a></dt>
 <dd><p>Returns frozen properties (whether or not frozen in position) for atoms.</p>
 </dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="shapes.ioports.iotraj.DLMHISTORYTrajectory.bonds">
-<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">bonds</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#shapes.ioports.iotraj.DLMHISTORYTrajectory.bonds" title="Link to this definition"></a></dt>
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">bonds</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#shapes.ioports.iotraj.DLMHISTORYTrajectory.bonds" title="Link to this definition"></a></dt>
 <dd><p>Returns bonds list as pairs of connected atoms.</p>
 </dd></dl>
 
@@ -1582,11 +1585,11 @@ Stores frames internally for later access.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="shapes.ioports.iotraj.DLMHISTORYTrajectory.write">
-<span class="sig-name descname"><span class="pre">write</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">frames</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#shapes.ioports.ioframe.Frame" title="shapes.ioports.ioframe.Frame"><span class="pre">Frame</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#shapes.ioports.iotraj.DLMHISTORYTrajectory.write" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">write</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">frames</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#shapes.ioports.ioframe.Frame" title="shapes.ioports.ioframe.Frame"><span class="pre">Frame</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#shapes.ioports.iotraj.DLMHISTORYTrajectory.write" title="Link to this definition"></a></dt>
 <dd><p>Write frames to DLM HISTORY file.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>frames</strong> (<em>List</em><em>[</em><a class="reference internal" href="#shapes.ioports.ioframe.Frame" title="shapes.ioports.ioframe.Frame"><em>Frame</em></a><em>]</em>) – List of Frame objects to write</p>
+<dd class="field-odd"><p><strong>frames</strong> (<em>list</em><em>[</em><a class="reference internal" href="#shapes.ioports.ioframe.Frame" title="shapes.ioports.ioframe.Frame"><em>Frame</em></a><em>]</em>) – List of Frame objects to write</p>
 </dd>
 <dt class="field-even">Raises<span class="colon">:</span></dt>
 <dd class="field-even"><ul class="simple">
@@ -1610,14 +1613,14 @@ Stores frames internally for later access.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="shapes.ioports.iotraj.DLMHISTORYTrajectory.get_volume_statistics">
-<span class="sig-name descname"><span class="pre">get_volume_statistics</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#shapes.ioports.iotraj.DLMHISTORYTrajectory.get_volume_statistics" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">get_volume_statistics</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#shapes.ioports.iotraj.DLMHISTORYTrajectory.get_volume_statistics" title="Link to this definition"></a></dt>
 <dd><p>Calculate volume statistics across all frames.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
 <dd class="field-odd"><p>Dictionary containing volume statistics</p>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>Dict[str, float]</p>
+<dd class="field-even"><p>dict[str, float]</p>
 </dd>
 </dl>
 </dd></dl>
@@ -1661,19 +1664,19 @@ Implements all methods required by the Trajectory base class.</p>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="shapes.ioports.iotraj.DLPHISTORYTrajectory.atom_names">
-<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">atom_names</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">List</span></em><a class="headerlink" href="#shapes.ioports.iotraj.DLPHISTORYTrajectory.atom_names" title="Link to this definition"></a></dt>
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">atom_names</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span></em><a class="headerlink" href="#shapes.ioports.iotraj.DLPHISTORYTrajectory.atom_names" title="Link to this definition"></a></dt>
 <dd><p>Returns names of atoms.</p>
 </dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="shapes.ioports.iotraj.DLPHISTORYTrajectory.atom_masses">
-<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">atom_masses</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#shapes.ioports.iotraj.DLPHISTORYTrajectory.atom_masses" title="Link to this definition"></a></dt>
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">atom_masses</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#shapes.ioports.iotraj.DLPHISTORYTrajectory.atom_masses" title="Link to this definition"></a></dt>
 <dd><p>Returns masses of atoms.</p>
 </dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="shapes.ioports.iotraj.DLPHISTORYTrajectory.atom_charges">
-<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">atom_charges</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#shapes.ioports.iotraj.DLPHISTORYTrajectory.atom_charges" title="Link to this definition"></a></dt>
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">atom_charges</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#shapes.ioports.iotraj.DLPHISTORYTrajectory.atom_charges" title="Link to this definition"></a></dt>
 <dd><p>Returns charges (valencies) of atoms.</p>
 </dd></dl>
 
@@ -1687,11 +1690,11 @@ Stores frames internally for later access.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="shapes.ioports.iotraj.DLPHISTORYTrajectory.write">
-<span class="sig-name descname"><span class="pre">write</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">frames</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#shapes.ioports.ioframe.Frame" title="shapes.ioports.ioframe.Frame"><span class="pre">Frame</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#shapes.ioports.iotraj.DLPHISTORYTrajectory.write" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">write</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">frames</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#shapes.ioports.ioframe.Frame" title="shapes.ioports.ioframe.Frame"><span class="pre">Frame</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#shapes.ioports.iotraj.DLPHISTORYTrajectory.write" title="Link to this definition"></a></dt>
 <dd><p>Write frames to DLP HISTORY file.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>frames</strong> (<em>List</em><em>[</em><a class="reference internal" href="#shapes.ioports.ioframe.Frame" title="shapes.ioports.ioframe.Frame"><em>Frame</em></a><em>]</em>) – List of Frame objects to write</p>
+<dd class="field-odd"><p><strong>frames</strong> (<em>list</em><em>[</em><a class="reference internal" href="#shapes.ioports.ioframe.Frame" title="shapes.ioports.ioframe.Frame"><em>Frame</em></a><em>]</em>) – List of Frame objects to write</p>
 </dd>
 <dt class="field-even">Raises<span class="colon">:</span></dt>
 <dd class="field-even"><ul class="simple">
@@ -1715,14 +1718,14 @@ Stores frames internally for later access.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="shapes.ioports.iotraj.DLPHISTORYTrajectory.get_volume_statistics">
-<span class="sig-name descname"><span class="pre">get_volume_statistics</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#shapes.ioports.iotraj.DLPHISTORYTrajectory.get_volume_statistics" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">get_volume_statistics</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#shapes.ioports.iotraj.DLPHISTORYTrajectory.get_volume_statistics" title="Link to this definition"></a></dt>
 <dd><p>Calculate volume statistics across all frames.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
 <dd class="field-odd"><p>Dictionary containing volume statistics</p>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>Dict[str, float]</p>
+<dd class="field-even"><p>dict[str, float]</p>
 </dd>
 </dl>
 </dd></dl>

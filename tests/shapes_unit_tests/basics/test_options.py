@@ -742,7 +742,7 @@ class TestShapeOptions:
         #     inpPars.setShapeLayers(2)
 
         options.shape.stype = mocker.MagicMock(
-            is_vesicle=ves, is_pinned=pin, is_ball=bal,
+            is_vesicle=ves, is_ball=bal,
         )
         options.shape.layers = layers
 

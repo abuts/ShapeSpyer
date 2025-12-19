@@ -1947,7 +1947,7 @@ class OptionsSerDes:
         file_name = f"{file_name}.yaml"
 
         if os.path.isfile(file_name):
-            logger.warning(f"dump Yaml file {file_name} exists, overwriting!")
+            logger.debug(f"dump Yaml file {file_name} exists, overwriting!")
 
         with open(file_name, "w", encoding="utf-8") as fstream:
             yaml.dump(options, fstream, default_flow_style=False)

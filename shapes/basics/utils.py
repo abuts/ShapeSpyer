@@ -59,7 +59,7 @@ class LogListener(Listener):
         :class:`shapes.basics.options.ValidatedAttrs` updates or fails.
         """
         if error is None:
-            logger.warning(
+            logger.debug(
                 f"Attribute {name} was auto-updated to {getattr(o, name)}"
                 " due to the changes in one of it's prime attributes"
             )
@@ -1171,7 +1171,7 @@ class Generator:
         mol_opts = self.opts.molecule
         isreset_mint = False
         if len(mol_opts.mint) < len(self.mols_in):
-            logger.warning(
+            logger.debug(
                 f"The number of mint indices {len(mol_opts.mint)} "
                 f"< {len(self.mols_in)} (number of species read in) - resetting ..."
             )
@@ -1179,7 +1179,7 @@ class Generator:
             isreset_mint = True
         isreset_mext = False
         if len(mol_opts.mext) < len(self.mols_in):
-            logger.warning(
+            logger.debug(
                 f"The number of mext indices {len(mol_opts.mext)} "
                 f"< {len(self.mols_in)} (number of species read in) - resetting ..."
             )
@@ -1296,7 +1296,7 @@ class Generator:
             self._calc_mols_num()
 
         else:
-            logger.warning(
+            raise RuntimeError(
                 f"The shape {self.opts.shape.stype} is unknown to the generator"
             )
 

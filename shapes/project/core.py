@@ -1,22 +1,21 @@
-import os
 import uuid
 from collections import defaultdict
-from typing import Optional, Iterator, TypeVar, Generic
+from pathlib import Path
+from typing import Generic, Iterator, TypeVar
 
-from shapes.project.files import FileManager
 from shapes.basics.defaults import STRUCTURE_EXTENSIONS
-
+from shapes.project.files import FileManager, SystemFileManager
 
 _BaseItem = TypeVar("_BaseItem", bound="BaseItem")
 
+
 class BaseItem:
-    def __init__(self, name: Optional[str] = None, **kwargs):
+    def __init__(self, name: str | None = None):
         super().__init__()
-        del kwargs
         if name is None:
-            self.name = str(uuid.uuid1())[-12:]
+            self._name = str(uuid.uuid4())[-12:]
         else:
-            self.name = str(name)
+            self._name = str(name)
 
     def __str__(self):
         return f"{self.__class__.__name__}({self.name})"
@@ -30,42 +29,92 @@ class BaseItem:
     def __eq__(self, other) -> bool:
         return isinstance(self, type(other)) and self.name == other.name
 
+    @property
+    def name(self):
+        return self._name
+
+    @name.setter
+    def name(self, value):
+        self._name = value
+
+
+class BaseAsset(BaseItem):
+    def __init__(
+        self,
+        name: str | None = None,
+        paths: list[str | Path] | None = None,
+        manager: FileManager | None = None,
+    ):
+        super().__init__(name)
+
+        self._manager = manager if manager else SystemFileManager()
+        self._manager.prepare_path(self.__class__.__name__, self.name)
+
+        if paths is not None:
+            self.paths = paths
+
     @classmethod
     def load(cls, name: str):
-        item_metadata = FileManager().load_from_assets(cls.__name__, name)
+        item_metadata = SystemFileManager().load_asset_from_lib(cls.__name__, name)
         return cls(**item_metadata)
-    
+
     def save(self):
         raise NotImplementedError("The object has to be serializable to implement .save")
 
+    def change_manager(self, manager: FileManager):
+        old_paths = self._manager.locate(self.__class__.__name__, self.name)
+        self._manager = manager
+        manager.move_from_custom(self.__class__.__name__, self.name, old_paths)
 
-class Component(BaseItem):
+    @property
+    def paths(self):
+        return self._manager.locate(self.__class__.__name__, self.name)
+
+    @paths.setter
+    def paths(self, value: list[str | Path]):
+        self._manager.copy_from_custom(self.__class__.__name__, self.name, value)
+
+    def export(self, export_path):
+        self._manager.export(self.__class__.__name__, self.name, export_path)
+
+    @property
+    def name(self):
+        return self._name
+
+    @name.setter
+    def name(self, value):
+        old_paths = self._manager.locate(self.__class__.__name__, self.name)
+        self._manager.move_from_custom(self.__class__.__name__, value, old_paths)
+        self._name = value
+
+
+class Component(BaseAsset):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        self.structure_file_path = ""
-        self.topology_file_path = ""
-        
-        for path in kwargs.get("paths", []):
-            _, ext = os.path.splitext(path)
-            if ext in STRUCTURE_EXTENSIONS:
-                self.structure_file_path = path
-            if ext == ".itp":
-                self.topology_file_path = path
+        self.mint: int = 0
+        self.mext: int = 0
+        self.atom_count: int = 0
+
+    @property
+    def structure_file_path(self):
+        for path in self.paths:
+            if path.suffix in STRUCTURE_EXTENSIONS:
+                return path
+        return None
+
+    @property
+    def topology_file_path(self):
+        for path in self.paths:
+            if path.suffix == ".itp":
+                return path
+        return None
 
     def show(self):
         raise NotImplementedError
 
 
 class Ion(Component):
-    def __init__(self, **kwargs):
-        super().__init__(**kwargs)
-        self.amount = 0
-
-    def __str__(self):
-        return f"{self.amount} {super().__str__()}"
-
-    def __repr__(self):
-        return str(self)
+    pass
 
 
 class Lipid(Component):
@@ -76,8 +125,13 @@ class Surfactant(Component):
     pass
 
 
+class Solvent(BaseAsset):
+    pass
+
+
 class BaseCollection(Generic[_BaseItem]):
-    def __init__(self, uniques=False):
+    def __init__(self, uniques=False, **kwargs):
+        del kwargs
         self._items: list[_BaseItem] = []
         self._name_map = {}
         self._references = defaultdict(list)
@@ -117,7 +171,7 @@ class BaseCollection(Generic[_BaseItem]):
         name = ""
         idx = None
         if isinstance(marker, int):
-            idx=  marker
+            idx = marker
             name = self._items[idx].name
         if isinstance(marker, str):
             name = marker
@@ -165,32 +219,45 @@ class BaseCollection(Generic[_BaseItem]):
     def remove(self, marker):
         if isinstance(marker, BaseItem):
             marker = marker.name
-        
         del self[marker]
-
-
-
-
-class Components(BaseCollection):
-    # TODO access by name?
-    def __init__(self):
-        super().__init__(uniques=True)
-        self._items: list[Component] = []
 
     @property
     def names(self):
         return tuple(item.name for item in self._items)
 
 
-class Ions(BaseCollection):
-    def __init__(self):
-        super().__init__()
-        self._items: list[Ion] = []
+class Components(BaseCollection[Component]):
+    def __init__(self, manager=None, **kwargs):
+        super().__init__(uniques=True, **kwargs)
+        if manager is None:
+            manager = SystemFileManager()
+        self._manager = manager
+
+    def append(self, value: Component):
+        super().append(value)
+        if self._manager is not None:
+            value.change_manager(self._manager)
+
+    def change_manager(self, manager: FileManager):
+        self._manager = manager
+        for item in self._items:
+            item.change_manager(manager)
 
 
-class Solution:
-    def __init__(self, *args, **kwargs):
-        self.ions = Ions()
-        for arg in args:
-            if isinstance(arg, Ion):
-                self.ions.append(arg)
+class Ions(BaseCollection[Ion]):
+    def __init__(self, manager=None, **kwargs):
+        super().__init__(uniques=True, **kwargs)
+        if manager is None:
+            manager = SystemFileManager()
+        self._manager = manager
+        self.amount = 0
+
+    def append(self, value: Ion):
+        super().append(value)
+        if self._manager is not None:
+            value.change_manager(self._manager)
+
+    def change_manager(self, manager: FileManager):
+        self._manager = manager
+        for item in self._items:
+            item.change_manager(manager)

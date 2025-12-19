@@ -3,18 +3,6 @@
 
 Out-files to check: inp/DPPC_martini_cgmap.json DPPC_CG_conf_pdb2.pdb
 Log-file  to check: convert-aa2cg_pdb2pdb.log
-total 1192
-drwxr-xr-x 2 avb7119 avb7119   4096 Sep 30 19:14 data
--rw-rw-r-- 1 avb7119 avb7119 108068 Sep 30 19:15 DPPC_CG_conf_gro2.gro
--rw-rw-r-- 1 avb7119 avb7119 132113 Sep 30 19:15 DPPC_CG_conf_gro2.pdb
--rw-rw-r-- 1 avb7119 avb7119 108068 Sep 30 19:15 DPPC_CG_conf_pdb2.gro
--rw-rw-r-- 1 avb7119 avb7119 132113 Sep 30 19:15 DPPC_CG_conf_pdb2.pdb
--rw-rw-r-- 1 avb7119 avb7119 211508 Sep 30 19:15 DPPC-wTIP3_3frames_cg4-dmax3.5.dcd
--rw-rw-r-- 1 avb7119 avb7119 241783 Sep 30 19:15 DPPC-wTIP3_3frames_cg4-dmax3.5.pdb
--rw-rw-r-- 1 avb7119 avb7119  12036 Sep 30 19:15 SDS80_3frames_cg.dcd
--rw-rw-r-- 1 avb7119 avb7119  14467 Sep 30 19:15 SDS80_3frames_cg.gro
--rw-rw-r-- 1 avb7119 avb7119  89652 Sep 30 19:15 SDS80-wM_3frames_cg4.dcd
--rw-rw-r-- 1 avb7119 avb7119 111488 Sep 30 19:15 SDS80-wM_3frames_cg4.gro
 
 Reference file 'ref/DPPC_martini_cgmap.json' not found! - NEW TEST CASE CREATED
 
@@ -27,18 +15,6 @@ removed 'convert-aa2cg_pdb2pdb.log'
 
 Out-files to check: inp/DPPC_martini_cgmap.json DPPC_CG_conf_pdb2.gro
 Log-file  to check: convert-aa2cg_pdb2gro.log
-total 1192
-drwxr-xr-x 2 avb7119 avb7119   4096 Sep 30 19:14 data
--rw-rw-r-- 1 avb7119 avb7119 108068 Sep 30 19:15 DPPC_CG_conf_gro2.gro
--rw-rw-r-- 1 avb7119 avb7119 132113 Sep 30 19:15 DPPC_CG_conf_gro2.pdb
--rw-rw-r-- 1 avb7119 avb7119 108068 Sep 30 19:15 DPPC_CG_conf_pdb2.gro
--rw-rw-r-- 1 avb7119 avb7119 132113 Sep 30 19:15 DPPC_CG_conf_pdb2.pdb
--rw-rw-r-- 1 avb7119 avb7119 211508 Sep 30 19:15 DPPC-wTIP3_3frames_cg4-dmax3.5.dcd
--rw-rw-r-- 1 avb7119 avb7119 241783 Sep 30 19:15 DPPC-wTIP3_3frames_cg4-dmax3.5.pdb
--rw-rw-r-- 1 avb7119 avb7119  12036 Sep 30 19:15 SDS80_3frames_cg.dcd
--rw-rw-r-- 1 avb7119 avb7119  14467 Sep 30 19:15 SDS80_3frames_cg.gro
--rw-rw-r-- 1 avb7119 avb7119  89652 Sep 30 19:15 SDS80-wM_3frames_cg4.dcd
--rw-rw-r-- 1 avb7119 avb7119 111488 Sep 30 19:15 SDS80-wM_3frames_cg4.gro
 
 Reference file 'ref/DPPC_martini_cgmap.json' not found! - NEW TEST CASE CREATED
 
@@ -51,18 +27,6 @@ removed 'convert-aa2cg_pdb2gro.log'
 
 Out-files to check: inp/DPPC_martini_cgmap.json DPPC_CG_conf_gro2.gro
 Log-file  to check: convert-aa2cg_gro2gro.log
-total 1192
-drwxr-xr-x 2 avb7119 avb7119   4096 Sep 30 19:14 data
--rw-rw-r-- 1 avb7119 avb7119 108068 Sep 30 19:15 DPPC_CG_conf_gro2.gro
--rw-rw-r-- 1 avb7119 avb7119 132113 Sep 30 19:15 DPPC_CG_conf_gro2.pdb
--rw-rw-r-- 1 avb7119 avb7119 108068 Sep 30 19:15 DPPC_CG_conf_pdb2.gro
--rw-rw-r-- 1 avb7119 avb7119 132113 Sep 30 19:15 DPPC_CG_conf_pdb2.pdb
--rw-rw-r-- 1 avb7119 avb7119 211508 Sep 30 19:15 DPPC-wTIP3_3frames_cg4-dmax3.5.dcd
--rw-rw-r-- 1 avb7119 avb7119 241783 Sep 30 19:15 DPPC-wTIP3_3frames_cg4-dmax3.5.pdb
--rw-rw-r-- 1 avb7119 avb7119  12036 Sep 30 19:15 SDS80_3frames_cg.dcd
--rw-rw-r-- 1 avb7119 avb7119  14467 Sep 30 19:15 SDS80_3frames_cg.gro
--rw-rw-r-- 1 avb7119 avb7119  89652 Sep 30 19:15 SDS80-wM_3frames_cg4.dcd
--rw-rw-r-- 1 avb7119 avb7119 111488 Sep 30 19:15 SDS80-wM_3frames_cg4.gro
 
 Reference file 'ref/DPPC_martini_cgmap.json' not found! - NEW TEST CASE CREATED
 
@@ -75,18 +39,6 @@ removed 'convert-aa2cg_gro2gro.log'
 
 Out-files to check: inp/DPPC_martini_cgmap.json DPPC_CG_conf_gro2.pdb
 Log-file  to check: convert-aa2cg_gro2pdb.log
-total 1192
-drwxr-xr-x 2 avb7119 avb7119   4096 Sep 30 19:14 data
--rw-rw-r-- 1 avb7119 avb7119 108068 Sep 30 19:15 DPPC_CG_conf_gro2.gro
--rw-rw-r-- 1 avb7119 avb7119 132113 Sep 30 19:15 DPPC_CG_conf_gro2.pdb
--rw-rw-r-- 1 avb7119 avb7119 108068 Sep 30 19:15 DPPC_CG_conf_pdb2.gro
--rw-rw-r-- 1 avb7119 avb7119 132113 Sep 30 19:15 DPPC_CG_conf_pdb2.pdb
--rw-rw-r-- 1 avb7119 avb7119 211508 Sep 30 19:15 DPPC-wTIP3_3frames_cg4-dmax3.5.dcd
--rw-rw-r-- 1 avb7119 avb7119 241783 Sep 30 19:15 DPPC-wTIP3_3frames_cg4-dmax3.5.pdb
--rw-rw-r-- 1 avb7119 avb7119  12036 Sep 30 19:15 SDS80_3frames_cg.dcd
--rw-rw-r-- 1 avb7119 avb7119  14467 Sep 30 19:15 SDS80_3frames_cg.gro
--rw-rw-r-- 1 avb7119 avb7119  89652 Sep 30 19:15 SDS80-wM_3frames_cg4.dcd
--rw-rw-r-- 1 avb7119 avb7119 111488 Sep 30 19:15 SDS80-wM_3frames_cg4.gro
 
 Reference file 'ref/DPPC_martini_cgmap.json' not found! - NEW TEST CASE CREATED
 

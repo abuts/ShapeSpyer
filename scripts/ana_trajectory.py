@@ -372,39 +372,35 @@ def ana_traj(
 #     return [float(x) for x in InputParser.list_of_strings(arg)]
 
 def main(argv: list[str]=sys.argv):
-#def main(argv: list[str]):
     """
     Main function to handle command-line arguments and execute coarse-graining.
     """
-    # log_file = "shape.log"
-    # logger = LogConfiguration(file_name=log_file).logger
 
-    LogConfiguration(level=logging.INFO)
+    LogConfiguration(level=logging.INFO, logger=logger)
+    # logger = LogConfiguration(level=logging.INFO).logger
 
     sname = os.path.basename(argv[0])
 
     if len(argv) - 1 < 1:
         # AB: print help page if no arguments are given
         argv.append('-h')
-    #     raise ValueError("At least one option is expected!\n")
 
     tb = beauty()
-
-    # parser = argparse.ArgumentParser(
-    #     description="Calculate R-densities for a (coarse-grained) "
-    #                 "molecular system using either "
-    #                 ".map [+ .itp] or .json mapping file(s)."
-    # )
 
     parser = argparse.ArgumentParser(
         prog=sname,
         usage=tb.BOLD
               + sname
-              + " -i <INP> -r <REF> [-o <OUT>] -d <DNAMES> [-r <RNAMES>] [-s <SNAMES>] [extra options]"
+              + " [-v] -i <INP> -r <REF> [-o <OUT>] -d <DNAMES> [-r <RNAMES>] [-s <SNAMES>] [extra options]"
               + tb.END,
         description="Calculate densities for an atomistic or coarse-grain "
                     "molecular system",
         epilog="End of help (nothing done)",
+    )
+
+    parser.add_argument(
+        "-v", "--verbose", action="store_true",
+        help="Enable verbose output for debugging"
     )
 
     parser.add_argument(
@@ -492,6 +488,15 @@ def main(argv: list[str]=sys.argv):
 
     args = parser.parse_args()
 
+    if args.verbose:
+        # logger = LogConfiguration(level=logging.DEBUG).logger
+        LogConfiguration(level=logging.DEBUG, logger=logger)
+        logger.debug("Verbose (debug) output\n")
+    else:
+        # logger = LogConfiguration(level=logging.INFO).logger
+        LogConfiguration(level=logging.INFO, logger=logger)
+        logger.info("Standard (info) output\n")
+
     if not args.inp or not args.ref:
         sys.exit(f"\nYou need to provide both input and reference structure files - "
                  f"use option '-h' for more details.\n")
@@ -536,6 +541,7 @@ def main(argv: list[str]=sys.argv):
     wpars = None
     if args.wname:
         wname = InputParser.list_of_strings(args.wname)
+        #wname = list_of_strings(args.wname)
         #wname = str(args.wname)
         if args.cg and args.wnmap:
             if int(args.wnmap) > 6 or int(args.wnmap) < 2:
@@ -575,56 +581,42 @@ def main(argv: list[str]=sys.argv):
     grid = None
     dnames = None,
     if not args.dtypes:
-        logger.info(f"No density types specified: {dnames} - skipping ...")
+        logger.info(f"\n{sname}:: No density types specified: {dnames} - "
+                    f"skipping density calculation ...\n")
         args.grid = None
-        #args.zbin = 0.0
-        # if args.zbin or args.grid:
-        #     raise ValueError(f"\n{sname}:: "
-        #                      f"Either specify --dtypes for density calculations "
-        #                      f"or do not use --grid nor --zbin options.")
     else:
         dnames = InputParser.list_of_strings(args.dtypes)
         logger.info(f"Specified density types: {dnames}")
 
-        # grid = None
         if float(args.zbin) > TINY:
             grid = ['-zmid', '+zmid', args.zbin]
-            # grid[0] = '-zmid'
-            # grid[1] = '+zmid'
-            # grid[2] = args.zbin
-            logger.info(f"Will use Z-grid: {grid}")
+            logger.info(f"\n{sname}:: Will use Z-grid: {grid}\n")
         elif args.grid:
             grid = InputParser.list_of_floats(args.grid)
             if grid[0] > grid[1]:
-                # logger.debug(f"Swapping grid bounds: {grid[0]} <-> {grid[1]}")
                 grid1   = grid[0]
                 grid[0] = grid[1]
                 grid[1] = grid1
-            logger.info(f"Will use R-grid: {grid}")
-        elif dnames:  # and not args.zbin:
-            raise ValueError(
-                "Need to specify --grid or --zbin for density calculations!"
-            )
-        #     grid = [0.0,10.0,0.2]
-        #     logger.debug(f"Using default grid: {grid}")
+            logger.info(f"\n{sname}:: Will use R-grid: {grid}\n")
+        elif dnames:
+            raise ValueError(f"\n{sname}:: "
+                             f"Need to specify --grid or --zbin "
+                             f"for density calculation!")
 
     schema = dict(
         ifirst = int(args.begin),
         frqncy = int(args.freq),
-        dnames = dnames, #list_of_strings(args.dtypes),
+        dnames = dnames,
         rnames = InputParser.list_of_strings(args.rnames),
         snames = InputParser.list_of_strings(args.snames),
         origin = origin,
         grid  = grid,
         zbin  = float(args.zbin),
-        wname = wname[0],
+        wname = wname[0] if isinstance(wname, list) and len(wname) > 0 else wname,
         cgobj = cg,
         wpars = wpars,
         cgtrj = (args.out is not None),
     )
-
-    # print(f"Will use Grid: {schema['grid']} for densities in {schema['dnames']} "
-    #       f"for atoms on {schema['rnames']} (clustering {schema['snames']} & CG = {schema['cgobj']})")
 
     # is_conf = ( Path(args.inp).suffix.lower() in ['.gro', '.pdb'] and
     #             Path(args.out).suffix.lower() in ['.gro', '.pdb'] )

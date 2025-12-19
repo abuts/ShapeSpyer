@@ -1,0 +1,75 @@
+angle:
+  alpha: 0.0
+  theta: 0.0
+base:
+  ldpd: 0.1
+  offset: []
+  origin: cog
+  sbuff: 1.0
+density:
+  names:
+  - NONE
+flags:
+  alignz: false
+  fxz: false
+  rev: false
+input:
+  base: config_SO4C12_smiles
+  ext: .gro
+  file: config_SO4C12_smiles.gro
+  path: inp
+lattice:
+  nlatt:
+  - 0
+  - 0
+  - 0
+membrane:
+  nside: 10
+  zsep: 0.0
+molecule:
+  fracs: []
+  mext:
+  - 0
+  mint:
+  - 41
+  molids:
+  - 1
+  resnames:
+  - SDS
+output:
+  base: configS
+  ext: .gro
+  file: null
+  path: usr-out
+shape:
+  dmin:
+  - 0.4
+  fill: fibo
+  layers:
+  - 1
+  - 1.0
+  - 1.0
+  lring: 0
+  nmols: 90
+  rmin:
+  - !!python/object/apply:numpy._core.multiarray.scalar
+    - !!python/object/apply:numpy.dtype
+      args:
+      - f8
+      - false
+      - true
+      state: !!python/tuple
+      - 3
+      - <
+      - null
+      - null
+      - null
+      - -1
+      - -1
+      - 0
+    - !!binary |
+      Q6bCy42l8z8=
+  stype: ball
+  turns: 0
+smiles:
+  dbcis: []

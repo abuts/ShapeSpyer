@@ -58,7 +58,7 @@
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="example4-namd.html"><strong>Example 4: NAMD Workflow for POPC bilayer</strong></a></li>
-<li class="toctree-l1"><a class="reference internal" href="example1-dpd.html"><strong>Example 1: DL_MESO DPD Workflow for SDS micelle</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example5-dpd.html"><strong>Example 5: DL_MESO DPD Workflow for SDS micelle</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="modules.html"><strong>Library / API</strong></a></li>
 </ul>
 
@@ -129,12 +129,12 @@ shape::main(): Molecule distribution = [88, 90]
 <ol class="loweralpha simple">
 <li><p>Along the Z axiz:</p></li>
 </ol>
-<a class="reference internal image-reference" href="_images/SDS-CTAB10-rodS-N15-t8-T178-88x90-z02.png"><img alt="CTAB ring configuration viewed along Z axiz" src="_images/SDS-CTAB10-rodS-N15-t8-T178-88x90-z02.png" style="width: 300px;" />
+<a class="reference internal image-reference" href="_images/SDS-CTAB10-rodS-N15-t8-T178-88x90-z0.png"><img alt="CTAB ring configuration viewed along Z axiz" src="_images/SDS-CTAB10-rodS-N15-t8-T178-88x90-z0.png" style="width: 300px;" />
 </a>
 <ol class="loweralpha simple" start="2">
 <li><p>In the XY plane (from above):</p></li>
 </ol>
-<a class="reference internal image-reference" href="_images/SDS-CTAB10-rodS-N15-t8-T178-88x90-xy2.png"><img alt="CTAB ring configuration - XY in plane view" src="_images/SDS-CTAB10-rodS-N15-t8-T178-88x90-xy2.png" style="width: 300px;" />
+<a class="reference internal image-reference" href="_images/SDS-CTAB10-rodS-N15-t8-T178-88x90-xy.png"><img alt="CTAB ring configuration - XY in plane view" src="_images/SDS-CTAB10-rodS-N15-t8-T178-88x90-xy.png" style="width: 300px;" />
 </a>
 <p>Let’s reduce its inner cavity by alowing for smaller distance between the terminal C-atoms:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ shape --dio=inp,out -i config_smiles_SDS-C10TAB.gro -o configS-dmin04 -x .gro --shape=&#39;rod&#39; -r &#39;SDS,CTA&#39; --frc=[50,50] -l 15 -t 8 --dmin=0.4  &gt; out/shape_SDS-CTA10_rodS_n15_t8-dmin04.log
@@ -147,12 +147,12 @@ shape::main(): Molecule distribution = [83, 85]
 <ol class="loweralpha simple">
 <li><p>Along the Z axiz:</p></li>
 </ol>
-<a class="reference internal image-reference" href="_images/SDS-CTAB10-rodS-N15-t8-T168-83x85-z02.png"><img alt="CTAB ring configuration viewed along Z axiz" src="_images/SDS-CTAB10-rodS-N15-t8-T168-83x85-z02.png" style="width: 300px;" />
+<a class="reference internal image-reference" href="_images/SDS-CTAB10-rodS-N15-t8-T168-83x85-z0.png"><img alt="CTAB ring configuration viewed along Z axiz" src="_images/SDS-CTAB10-rodS-N15-t8-T168-83x85-z0.png" style="width: 300px;" />
 </a>
 <ol class="loweralpha simple" start="2">
 <li><p>In the XY plane (from above):</p></li>
 </ol>
-<a class="reference internal image-reference" href="_images/SDS-CTAB10-rodS-N15-t8-T168-83x85-xy2.png"><img alt="CTAB ring configuration - XY in plane view" src="_images/SDS-CTAB10-rodS-N15-t8-T168-83x85-xy2.png" style="width: 300px;" />
+<a class="reference internal image-reference" href="_images/SDS-CTAB10-rodS-N15-t8-T168-83x85-xy.png"><img alt="CTAB ring configuration - XY in plane view" src="_images/SDS-CTAB10-rodS-N15-t8-T168-83x85-xy.png" style="width: 300px;" />
 </a>
 </section>
 <section id="replicating-the-rod-and-placing-the-replicas-on-a-lattice">
@@ -165,7 +165,7 @@ shape::main(): Molecule distribution = [83, 85]
 <ol class="loweralpha simple">
 <li><p>Along the X axiz:</p></li>
 </ol>
-<a class="reference internal image-reference" href="_images/SDS-CTAB10-rodS-N15-t8-T168-83x85-latC-2x2x2-yz2.png"><img alt="mixed SDS-CTAB rods configuration on a cubic lattice - YZ in plane view" src="_images/SDS-CTAB10-rodS-N15-t8-T168-83x85-latC-2x2x2-yz2.png" style="width: 500px;" />
+<a class="reference internal image-reference" href="_images/SDS-CTAB10-rodS-N15-t8-T168-83x85-latC-2x2x2-yz.png"><img alt="mixed SDS-CTAB rods configuration on a cubic lattice - YZ in plane view" src="_images/SDS-CTAB10-rodS-N15-t8-T168-83x85-latC-2x2x2-yz.png" style="width: 500px;" />
 </a>
 <p>…</p>
 </section>

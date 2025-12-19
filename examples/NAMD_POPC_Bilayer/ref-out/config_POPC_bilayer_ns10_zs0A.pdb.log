@@ -1,0 +1,158 @@
+
+INFO: input.py.parseCLI::
+    Verbose mode is OFF
+
+INFO: options.py.file::
+    User-provided input file name 'POPC.pdb'
+
+INFO: options.py.ext::
+    User-provided output file extension '.gro' (given separately or by default)
+
+INFO: input.py.parseCLI::
+    Given origin = COG (cog)
+
+INFO: shape_structure.py.main::
+    Check globals & defaults:
+    Pi = 3.141592653589793, 2*pi = 6.283185307179586, TINY = 1e-12, HUGE = 1e+100
+    BUFF = 1.0, DMIN = 0.5, RMIN = 0.25
+
+INFO: shape_structure.py.main::
+    Requested molecule names and ids: ['POPC'] -> POPC & [1] -> 1
+
+INFO: shape_structure.py.main::
+    Requested shape 'bone' indices: [] ... []
+
+INFO: shape_structure.py.main::
+    Using Nmol = 3
+
+INFO: shape_structure.py.main::
+    Using Nlay = 2
+
+INFO: shape_structure.py.main::
+    Dmin scale = 1.0
+
+INFO: shape_structure.py.main::
+    Rcav scale = 1.0
+
+INFO: shape_structure.py.main::
+    Using Nlay = 2
+
+INFO: shape_structure.py.main::
+    Using Dmin = 0.5 for min separation between heavy atoms
+
+INFO: shape_structure.py.main::
+    Using Rmin = 0.25 for target internal radius (if applicable)
+
+INFO: shape_structure.py.main::
+    Using Rbuf = 1.0 for solvation buffer
+
+INFO: shape_structure.py.main::
+    Doing: input 'POPC.pdb' => output 'None'
+
+INFO: utils.py.__init__::
+    Initial user-provided output name = None
+
+INFO: utils.py._construct_shape_suffixes::
+    Suffixes to add to base file name = ['bilayer', 'ns10', 'zs0A']
+
+
+INFO: utils.py._construct_mol_suffixes::
+    res-names suffix = 'POPC'  based on unique names '['POPC']' ...
+
+INFO: utils.py.__init__::
+    input-based output file name = './config_POPC_bilayer_ns10_zs0A.pdb'
+
+INFO: utils.py.__init__::
+    Created [] - empty (output) list of species
+
+INFO: iopdb.py.readInMols::
+    Reading PDB file './POPC.pdb' from line # 0 (file is_open = True)...
+
+INFO: iopdb.py.readInMols::
+    File './POPC.pdb' successfully read: lines = 136 & natms = 134
+
+INFO: utils.py.generate_shape::
+    Added MoleculeSet => { index: 0, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: None;
+ rcog: None } to the output list of species
+
+INFO: utils.py.order_species::
+    Read-in M_mols = 1, Mol_Names = ['POPC'], N_mols = [1], N_atms = [134], M_atms = 134
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 1 (number of species read in) - resetting ...
+
+INFO: protolayer.py.make::
+    The given list of fractions: []
+
+INFO: protolayer.py.make::
+    NOTE: Fractions in leaflet 1: []
+
+INFO: protolayer.py.make::
+    Molecules in leaflet 1: [100]
+
+INFO: protolayer.py.make::
+    Fractions in leaflet 2: []
+
+INFO: protolayer.py.make::
+    Molecules in leaflet 2: [100]
+
+INFO: utils.py._calc_mols_num::
+    Total number of molecules = 200
+
+INFO: utils.py._calc_mols_num::
+    Molecule distribution = [200]
+
+INFO: utils.py.__init__::
+    MolSys resetting mass (a.u.) of all 26800 atoms -> 152014.91999999914 (isMassElems = True)
+
+INFO: utils.py.place::
+    MolSys initial Rcom = Vec3[27.5, 22.5, -0.0]
+
+INFO: utils.py.place::
+    MolSys initial Rcog = Vec3[27.5, 22.5, -0.0]
+
+INFO: utils.py._move_structure::
+    MolSys cbox before solvbuffer = [65.66984052 55.14404139 60.3954194 ]
+
+INFO: utils.py._move_structure::
+    MolSys cbox after solvbuffer = [50.        50.        70.3954194]
+
+INFO: utils.py._move_structure::
+    MolSys rcob = [27.5, 22.5, 0.0]
+    MolSys hbox = [25.        25.        35.1977097]
+    MolSys orig = [0. 0. 0.] + [0.0, 0.0, 0.0]
+
+INFO: protomoleculeset.py.updateRvecs::
+    Undoing PBC for molecules in set 'POPC': box = [50.        50.        70.3954194] & isMolSetPBC = False & isMolPBC = True
+
+INFO: utils.py._move_structure::
+    MolSys *PBC* Rcom = Vec3[0.0, 0.0, -0.0]
+
+INFO: utils.py._move_structure::
+    MolSys *PBC* Rcog = Vec3[0.0, -0.0, -0.0]
+
+INFO: utils.py._move_structure::
+    MolSys placing structure COG at [0. 0. 0.] ...
+
+INFO: protomoleculeset.py.updateRvecs::
+    Undoing PBC for molecules in set 'POPC': box = [50.        50.        70.3954194] & isMolSetPBC = False & isMolPBC = True
+
+WARNING! options.py.dump_validated_yaml::
+    dump Yaml file ./config_POPC_bilayer_ns10_zs0A.pdb.yaml exists, overwriting!
+
+INFO: iopdb.py.writeOutMols::
+    output cell: 
+CellParameters(a = 50.0, b = 50.0, c = 70.395; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = False)
+
+INFO: iopdb.py.writeOutMols::
+    output dims: [50.0, 50.0, 70.39541939595917, 90.0, 90.0, 90.0]
+
+INFO: iopdb.py.writeOutMols::
+    Writing PDB file './config_POPC_bilayer_ns10_zs0A.pdb' from line # 0 ...
+
+INFO: iopdb.py.writeOutMols::
+    File './config_POPC_bilayer_ns10_zs0A.pdb' successfully written: lines = 26802 : n_mols = 200 & n_atms = 26800 / 26800

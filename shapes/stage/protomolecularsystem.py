@@ -765,7 +765,7 @@ class MolecularSystem(object):
                         else:
                             chsl = elems_csl[elems[ic]]
                             mass = elem_mass[elems[ic]]
-                logger.debug(
+                logger.info(
                     f"Histogram for group '{gntot[ih]}' of {sum(hist)} counts, "
                     f"mass = {gmass}, CSL = {gchsl}:{NL_INDENT}"
                     f"{np.column_stack((drange, hist+0.0))}"
@@ -813,7 +813,7 @@ class MolecularSystem(object):
             histMA = np.zeros(nbins)
             for ih, hist in enumerate(halst):
                 natot += sum(hist[1])
-                logger.debug(
+                logger.info(
                     f"Histogram for atoms '{hist[0]}' of {sum(hist[1])} "
                     f"counts:{NL_INDENT}{np.column_stack((drange, hist[1]+0.0))}"
                 )

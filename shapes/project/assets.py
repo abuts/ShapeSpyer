@@ -48,15 +48,15 @@ remote will overwrite the custom user asset.
 """
 
 import logging
-import os
 from _collections_abc import dict_items
 from copy import deepcopy
+from pathlib import Path
 from typing import Any, TypeAlias
 
 import platformdirs
 import pooch
 import yaml
-from requests.exceptions import HTTPError
+from requests.exceptions import ConnectionError, HTTPError
 
 logger = logging.getLogger("__main__")
 
@@ -78,13 +78,15 @@ class Index:
 
     Attributes
     ----------
-    full_path : str
+    full_path : Path
             Absolute path to the YAML index file.
     _index : dict[str, list[AssetRecord]]
             In-memory mapping from asset name to a list of asset records. May be empty.
     """
 
-    def __init__(self, file_name: str, path: str, url: str | None = None) -> None:
+    def __init__(
+        self, file_name: str | Path, path: str | Path, url: str | None = None
+    ) -> None:
         """Constructor method.
 
         On construction the class attempts to read YAML from the file at path/file_name
@@ -95,9 +97,9 @@ class Index:
 
         Parameters
         ----------
-        file_name : str
+        file_name : str | Path
             Filename of the YAML index file.
-        path : str
+        path : str | Path
             Directory where the index file is stored (and where remote files will be
             cached).
         url : str | None, optional
@@ -106,8 +108,8 @@ class Index:
         """
         self._index: dict[str, list[AssetRecord]] = {}
 
-        self.full_path = os.path.join(path, file_name)
-
+        self.full_path = Path(path) / file_name
+        self.full_path = self.full_path.resolve()
         if url is not None:
             try:
                 pooch.retrieve(
@@ -116,12 +118,14 @@ class Index:
                     fname=file_name,
                     path=path,
                 )
-            except HTTPError:
+            except (HTTPError, ConnectionError):
                 logger.warning("Remote assets index was not found, using local index")
 
         try:
-            with open(self.full_path, "r", encoding="utf-8") as fstream:
-                self._index = yaml.safe_load(fstream)
+            with self.full_path.open("r", encoding="utf-8") as fstream:
+                index = yaml.safe_load(fstream)
+                if index is not None:
+                    self._index = index
         except FileNotFoundError:
             logger.warning(f"Index file {self.full_path} not found, using empty index")
 
@@ -190,10 +194,11 @@ class Index:
 
     def save(self) -> None:
         """Overwrites the existing YAML file representing the index."""
-        with open(self.full_path, "w", encoding="utf-8") as fstream:
+        with self.full_path.open("w", encoding="utf-8") as fstream:
             yaml.safe_dump(self._index, fstream)
 
-    def ensure_asset_cached(self, asset_dir: str, asset: AssetRecord) -> AssetRecord:
+    @staticmethod
+    def ensure_asset_cached(asset_dir: Path, asset: AssetRecord) -> AssetRecord:
         """Ensures that the provided asset has a local cache.
 
         Downloads files referenced in an asset's "remote" list into asset_dir, replaces
@@ -202,7 +207,7 @@ class Index:
 
         Parameters
         ----------
-        asset_dir : str
+        asset_dir : Path
             Location to physically store the asset.
         asset : AssetRecord
             A dict that has a remote key, which provides info about every remote file
@@ -213,7 +218,7 @@ class Index:
         AssetRecord
             Modified asset record with the "remote" replaced with "paths".
         """
-        new_paths = []
+        new_paths: list[Path] = []
         for path in asset["remote"]:
             pooch.retrieve(
                 url=path["url"],
@@ -221,7 +226,7 @@ class Index:
                 fname=path["fname"],
                 path=asset_dir,
             )
-            new_paths.append(os.path.join(asset_dir, path["fname"]))
+            new_paths.append(asset_dir / path["fname"])
 
         new_local_item = deepcopy(asset)
         del new_local_item["remote"]
@@ -259,7 +264,10 @@ class Assets:
     """
 
     def __init__(
-        self, remote_index: Index | None = None, local_index: Index | None = None
+        self,
+        remote_index: Index | None = None,
+        local_index: Index | None = None,
+        path: str | Path | None = None,
     ) -> None:
         """Initialize an Assets manager singleton.
 
@@ -273,9 +281,14 @@ class Assets:
             Optionally injected remote index, by default None
         local_index : Index | None, optional
             Optionally injected local index, by default None
+        path : str | Path | None, optional
+            custom path to use instead of the default
         """
-        user_data_dir = platformdirs.user_data_dir("Shapespyer", "SimNavi", roaming=True)
-        self.path: str = os.path.join(user_data_dir, "LocalAssets")
+        if path is not None:
+            self.path = Path(path)
+        else:
+            user_dir = platformdirs.user_data_dir("Shapespyer", "SimNavi", roaming=True)
+            self.path = Path(user_dir) / "LocalAssets"
 
         if remote_index is not None:
             self.remote_index: Index = remote_index
@@ -330,8 +343,42 @@ class Assets:
                 "overwrite parameter in order to replace it."
             )
 
+        new_paths = [
+            str(path.resolve()) for path in map(Path, new_local_asset.get("paths", []))
+        ]
+        if new_paths:
+            new_local_asset["paths"] = new_paths
+
         ftype_items.append(new_local_asset)
         self.local_index[asset_type] = ftype_items
+        self.local_index.save()
+
+    def remove_asset_from_index(self, asset_type: str, asset_name: str) -> None:
+        """Ensures an asset record in the local_index is removed.
+
+        The local_index is saved after modification. If asset is not found in the index,
+        nothing is done.
+
+        Parameters
+        ----------
+        asset_type : str
+            A name of the asset type.
+        asset_name : str
+            A metadata dict for the asset.
+        """
+
+        asset_records = self.local_index.get(asset_type)
+
+        del_idx = None
+
+        for idx, record in enumerate(asset_records):
+            if record["name"] == asset_name:
+                del_idx = idx
+
+        if del_idx is not None:
+            asset_records.pop(del_idx)
+
+        self.local_index[asset_type] = asset_records
         self.local_index.save()
 
     @property
@@ -375,11 +422,21 @@ class Assets:
             The new local asset record after registering it into local_index.
         """
 
-        asset_dir = os.path.join(self.path, asset_type, asset["name"])
+        asset_dir = self.path / asset_type / asset["name"]
         new_local_item = self.remote_index.ensure_asset_cached(asset_dir, asset)
         self.add_asset_to_index(asset_type, new_local_item, overwrite=True)
 
         return new_local_item
+
+    def download_all(self) -> None:
+        """Download all remote assets indexed by file type.
+
+        Iterates through the remote index, grouping assets by file type,
+        and retrieves each item from the remote source.
+        """
+        for remote_ftype, remote_items in self.remote_index.items():
+            for item in remote_items:
+                self._retrieve_remote(remote_ftype, item)
 
     def sync(self) -> None:
         """Re-download and update the local cached copy to the remote's latest version.

@@ -1,4 +1,11 @@
-"""Storing, automatically validating options used for shapes generation.
+"""
+.. module:: options
+   :platform: Linux - tested, Windows (WSL Ubuntu) - tested
+   :synopsis: module contains classes for handling user-specified options.
+
+.. moduleauthor:: Dr Ales Kutsepau <ales.kutsepau[@]dtu.dk>
+
+Storing and auto-validating options used for shapes generation.
 
 The module contains `*Options` classes (such as `ShapeOptions`, `InputOptions`,
 etc.) that contain user input for generation.
@@ -37,6 +44,12 @@ Creates an `*Options` container with default options values and a shared
 
 Creates an `*Options` container with values specified in a yaml file.
 """
+
+# This software is provided under The Modified BSD-3-Clause License 
+# (Consistent with Python 3 licenses).
+# Refer to and abide by the Copyright detailed in LICENSE file found in the root 
+# directory of the library.
+
 
 import logging
 import os
@@ -497,8 +510,6 @@ class ShapeType(ValidatedAttrs, Enum):
         Is shape type `bilayer`.
     is_monolayer : bool
         Is shape type `monolayer`.
-    is_pinned : bool
-        Is shape type `balp`, `vesp`, `lat2` or `waves`.
     is_lattice : bool
         Is shape type `lat`, `lat2` or `lat3`.
     is_backboned : bool
@@ -648,22 +659,6 @@ class ShapeType(ValidatedAttrs, Enum):
             Is shape type `monolayer`.
         """
         return self.name == "MONOLAYER"
-
-    @property
-    def is_pinned(self) -> bool:
-        """Check if the shape type contains pins.
-
-        Returns
-        -------
-        bool
-            Is shape type `balp`, `vesp`, `lat2`, `waves` or `smiles`.
-        """
-        return self.name in (
-            "BALP",
-            "VESP",
-            "LAT2",
-            "WAVES",
-        )
 
     @property
     def is_lattice(self) -> bool:
@@ -1165,8 +1160,6 @@ class ShapeOptions(ValidatedAttrs):
                 or self.stype.is_bilayer
                 or self.stype.is_monolayer
             )
-            # not (self.type.is_vesicle and not self.type.is_pinned)
-            # AB: the above condition does not make sense!
         ):
             new_layers.quantity = 1
         elif (
@@ -1175,8 +1168,6 @@ class ShapeOptions(ValidatedAttrs):
                 self.stype.is_bilayer or 
                 self.stype.is_monolayer
             )
-            # self.type.is_vesicle and not self.type.is_pinned
-            # AB: the above condition does not make sense!
         ):
             new_layers.quantity = 2
 
@@ -1799,7 +1790,7 @@ class BaseOptions:
 
 
 class Options:
-    """A container for other *Options classes"""
+    """A container for other (prefixed) Options classes (see above)."""
 
     def __init__(
         self,
@@ -1856,7 +1847,7 @@ class Options:
 
 
 class OptionsSerDes:
-    """Serialize and deserialize options objects"""
+    """Serialize and deserialize Options objects"""
 
     @staticmethod
     def serialize(
@@ -1956,7 +1947,7 @@ class OptionsSerDes:
         file_name = f"{file_name}.yaml"
 
         if os.path.isfile(file_name):
-            logger.warning(f"dump Yaml file {file_name} exists, overwriting!")
+            logger.debug(f"dump Yaml file {file_name} exists, overwriting!")
 
         with open(file_name, "w", encoding="utf-8") as fstream:
             yaml.dump(options, fstream, default_flow_style=False)

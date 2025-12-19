@@ -4,17 +4,24 @@ build-backend = "hatchling.build"
 
 [project]
 name = "Shapespyer"
-authors = [{name = "Andrey Brukhno", email = "andrey.brukhno@stfc.ac.uk"}]
+authors = [
+  {name = "Andrey Brukhno", email = "andrey.brukhno@stfc.ac.uk"},
+  {name = "Michael Seatom", email = "michael.seaton@stfc.ac.uk"},
+  {name = "Valeria Losasso", email = "valeria.losasso@stfc.ac.uk"},
+  {name = "Mariam Demir", email = "mariam.demir@stfc.ac.uk"},
+  {name = "Saul Beck", email = "saul.beck@stfc.ac.uk"},
+  {name = "Ales Kutsepau", email = "ales.kutsepau@ess.eu"},
+]
 description = "Python toolkit for generation and equilibration of complex soft matter systems"
-version = "0.2.2"
+version = "0.2.3"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
     "docopt>=0.6.2",
-    "jupyter>=1.1.1",
     "matplotlib>=3.8",
     "numpy>=2.0.2",
     "pandas>=2.3.0",
+    "platformdirs>=4.3.8",
     "pooch>=1.8.2",
     "psutil>=7.0.0",
     "pyyaml>=6.0.2",
@@ -32,7 +39,10 @@ classifiers = [
 license-files = ["LICENSE"]
 
 [project.optional-dependencies]
-cg = [
+extras = [
+  "jupyter>=1.1.1",
+  "ipywidgets>=8.1.7",
+  "nglview>3.1.4",
   "mdtraj"
 ]
 
@@ -88,7 +98,6 @@ include = [
   "CITATION"
 ]
 
-
 [tool.ruff]
 target-version = "py310"
 line-length = 89
@@ -98,9 +107,6 @@ extend-select = ["E501", "UP006", "F401"]
 
 [dependency-groups]
 dev = [
-    "ipywidgets>=8.1.7",
-    "jupyter>=1.1.1",
-    "nglview>=3.1.4",
     "pytest>=8.4.1",
     "pytest-cov>=7.0.0",
     "pytest-mock>=3.14.1",

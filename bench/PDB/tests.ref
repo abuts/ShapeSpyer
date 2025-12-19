@@ -1,18 +1,6 @@
 
 > shape -v --dio=inp,. -i POPC-single.pdb -o CLI_POPC-single -x .pdb -r POPC -s monolayer --nside=10  --zsep=5 # > POPC-single.log
 
-##################################################
-#                                                #
-#  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.3 (beta)                #
-#                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
-#          Daresbury Laboratory, SCD, STFC/UKRI  #
-#                                                #
-##################################################
-
-Parsing input parameters (from CLI or YAML) ...
-
 WARNING! utils.py._backbone_director::
     The number of mint indices 0 < 1 (number of species read in) - resetting ...
 
@@ -25,18 +13,6 @@ SUFFIX = POPC_monolayer_ns10_zs50A.pdb
 'inp/POPC-single_POPC_monolayer_ns10_zs50A.pdb.inp.yaml' -> './POPC-single_POPC_monolayer_ns10_zs50A.pdb.inp.yaml'
 
 > shape -v -y POPC-single_POPC_monolayer_ns10_zs50A.pdb.inp.yaml # > YAML_POPC-single_POPC_monolayer_ns10_zs50A.pdb.log
-
-##################################################
-#                                                #
-#  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.3 (beta)                #
-#                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
-#          Daresbury Laboratory, SCD, STFC/UKRI  #
-#                                                #
-##################################################
-
-Parsing input parameters (from CLI or YAML) ...
 
 WARNING! utils.py._backbone_director::
     The number of mint indices 0 < 1 (number of species read in) - resetting ...
@@ -58,18 +34,6 @@ removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i POPC-single.pdb -o CLI_POPC-single -x .pdb -r POPC -s monolayer --nside=10 --origin=cog # > POPC-single.log
 
-##################################################
-#                                                #
-#  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.3 (beta)                #
-#                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
-#          Daresbury Laboratory, SCD, STFC/UKRI  #
-#                                                #
-##################################################
-
-Parsing input parameters (from CLI or YAML) ...
-
 WARNING! utils.py._backbone_director::
     The number of mint indices 0 < 1 (number of species read in) - resetting ...
 
@@ -82,18 +46,6 @@ SUFFIX = POPC_monolayer_ns10_zs0A.pdb
 'inp/POPC-single_POPC_monolayer_ns10_zs0A.pdb.inp.yaml' -> './POPC-single_POPC_monolayer_ns10_zs0A.pdb.inp.yaml'
 
 > shape -v -y POPC-single_POPC_monolayer_ns10_zs0A.pdb.inp.yaml # > YAML_POPC-single_POPC_monolayer_ns10_zs0A.pdb.log
-
-##################################################
-#                                                #
-#  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.3 (beta)                #
-#                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
-#          Daresbury Laboratory, SCD, STFC/UKRI  #
-#                                                #
-##################################################
-
-Parsing input parameters (from CLI or YAML) ...
 
 WARNING! utils.py._backbone_director::
     The number of mint indices 0 < 1 (number of species read in) - resetting ...
@@ -115,18 +67,6 @@ removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i POPC-single.pdb -o CLI_POPC-single -x .pdb -r POPC -s bilayer --nside=10 --origin=cob # > POPC-single.log
 
-##################################################
-#                                                #
-#  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.3 (beta)                #
-#                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
-#          Daresbury Laboratory, SCD, STFC/UKRI  #
-#                                                #
-##################################################
-
-Parsing input parameters (from CLI or YAML) ...
-
 WARNING! utils.py._backbone_director::
     The number of mint indices 0 < 1 (number of species read in) - resetting ...
 
@@ -139,18 +79,6 @@ SUFFIX = POPC_bilayer_ns10_zs0A_cob.pdb
 'inp/POPC-single_POPC_bilayer_ns10_zs0A_cob.pdb.inp.yaml' -> './POPC-single_POPC_bilayer_ns10_zs0A_cob.pdb.inp.yaml'
 
 > shape -v -y POPC-single_POPC_bilayer_ns10_zs0A_cob.pdb.inp.yaml # > YAML_POPC-single_POPC_bilayer_ns10_zs0A_cob.pdb.log
-
-##################################################
-#                                                #
-#  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.3 (beta)                #
-#                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
-#          Daresbury Laboratory, SCD, STFC/UKRI  #
-#                                                #
-##################################################
-
-Parsing input parameters (from CLI or YAML) ...
 
 WARNING! utils.py._backbone_director::
     The number of mint indices 0 < 1 (number of species read in) - resetting ...
@@ -172,18 +100,6 @@ removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i POPC-single.pdb -o CLI_POPC-single -x .pdb -r POPC -s bilayer --nside=10 --origin=cob --rev # > POPC-single.log
 
-##################################################
-#                                                #
-#  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.3 (beta)                #
-#                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
-#          Daresbury Laboratory, SCD, STFC/UKRI  #
-#                                                #
-##################################################
-
-Parsing input parameters (from CLI or YAML) ...
-
 WARNING! utils.py._backbone_director::
     The number of mint indices 0 < 1 (number of species read in) - resetting ...
 
@@ -196,18 +112,6 @@ SUFFIX = POPC_bilayer_ns10_zs0A_rev_cob.pdb
 'inp/POPC-single_POPC_bilayer_ns10_zs0A_rev_cob.pdb.inp.yaml' -> './POPC-single_POPC_bilayer_ns10_zs0A_rev_cob.pdb.inp.yaml'
 
 > shape -v -y POPC-single_POPC_bilayer_ns10_zs0A_rev_cob.pdb.inp.yaml # > YAML_POPC-single_POPC_bilayer_ns10_zs0A_rev_cob.pdb.log
-
-##################################################
-#                                                #
-#  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.3 (beta)                #
-#                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
-#          Daresbury Laboratory, SCD, STFC/UKRI  #
-#                                                #
-##################################################
-
-Parsing input parameters (from CLI or YAML) ...
 
 WARNING! utils.py._backbone_director::
     The number of mint indices 0 < 1 (number of species read in) - resetting ...
@@ -229,18 +133,6 @@ removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i POPC-single.pdb -o CLI_POPC-single -x .pdb -r POPC -s bilayer --nside=12 --origin=cob # > POPC-single.log
 
-##################################################
-#                                                #
-#  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.3 (beta)                #
-#                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
-#          Daresbury Laboratory, SCD, STFC/UKRI  #
-#                                                #
-##################################################
-
-Parsing input parameters (from CLI or YAML) ...
-
 WARNING! utils.py._backbone_director::
     The number of mint indices 0 < 1 (number of species read in) - resetting ...
 
@@ -253,18 +145,6 @@ SUFFIX = POPC_bilayer_ns12_zs0A_cob.pdb
 'inp/POPC-single_POPC_bilayer_ns12_zs0A_cob.pdb.inp.yaml' -> './POPC-single_POPC_bilayer_ns12_zs0A_cob.pdb.inp.yaml'
 
 > shape -v -y POPC-single_POPC_bilayer_ns12_zs0A_cob.pdb.inp.yaml # > YAML_POPC-single_POPC_bilayer_ns12_zs0A_cob.pdb.log
-
-##################################################
-#                                                #
-#  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.3 (beta)                #
-#                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
-#          Daresbury Laboratory, SCD, STFC/UKRI  #
-#                                                #
-##################################################
-
-Parsing input parameters (from CLI or YAML) ...
 
 WARNING! utils.py._backbone_director::
     The number of mint indices 0 < 1 (number of species read in) - resetting ...
@@ -286,18 +166,6 @@ removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i POPC-single.pdb -o CLI_POPC-single -x .pdb -r POPC -s bilayer --nside=12 --origin=cob --dmin=0.4 # > POPC-single.log
 
-##################################################
-#                                                #
-#  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.3 (beta)                #
-#                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
-#          Daresbury Laboratory, SCD, STFC/UKRI  #
-#                                                #
-##################################################
-
-Parsing input parameters (from CLI or YAML) ...
-
 WARNING! utils.py.update::
     Attribute dmin was auto-updated to 0.4 due to the changes in one of it's prime attributes
 
@@ -313,18 +181,6 @@ SUFFIX = POPC_bilayer_ns12_zs0A_dm4A_cob.pdb
 'inp/POPC-single_POPC_bilayer_ns12_zs0A_dm4A_cob.pdb.inp.yaml' -> './POPC-single_POPC_bilayer_ns12_zs0A_dm4A_cob.pdb.inp.yaml'
 
 > shape -v -y POPC-single_POPC_bilayer_ns12_zs0A_dm4A_cob.pdb.inp.yaml # > YAML_POPC-single_POPC_bilayer_ns12_zs0A_dm4A_cob.pdb.log
-
-##################################################
-#                                                #
-#  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.3 (beta)                #
-#                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
-#          Daresbury Laboratory, SCD, STFC/UKRI  #
-#                                                #
-##################################################
-
-Parsing input parameters (from CLI or YAML) ...
 
 WARNING! utils.py._backbone_director::
     The number of mint indices 0 < 1 (number of species read in) - resetting ...
@@ -346,18 +202,6 @@ removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i POPC-single.pdb -o CLI_POPC-single -x .pdb -r POPC -s bilayer --nside=12 --origin=cob --zsep=4 # > POPC-single.log
 
-##################################################
-#                                                #
-#  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.3 (beta)                #
-#                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
-#          Daresbury Laboratory, SCD, STFC/UKRI  #
-#                                                #
-##################################################
-
-Parsing input parameters (from CLI or YAML) ...
-
 WARNING! utils.py._backbone_director::
     The number of mint indices 0 < 1 (number of species read in) - resetting ...
 
@@ -370,18 +214,6 @@ SUFFIX = POPC_bilayer_ns12_zs40A_cob.pdb
 'inp/POPC-single_POPC_bilayer_ns12_zs40A_cob.pdb.inp.yaml' -> './POPC-single_POPC_bilayer_ns12_zs40A_cob.pdb.inp.yaml'
 
 > shape -v -y POPC-single_POPC_bilayer_ns12_zs40A_cob.pdb.inp.yaml # > YAML_POPC-single_POPC_bilayer_ns12_zs40A_cob.pdb.log
-
-##################################################
-#                                                #
-#  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.3 (beta)                #
-#                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
-#          Daresbury Laboratory, SCD, STFC/UKRI  #
-#                                                #
-##################################################
-
-Parsing input parameters (from CLI or YAML) ...
 
 WARNING! utils.py._backbone_director::
     The number of mint indices 0 < 1 (number of species read in) - resetting ...
@@ -403,36 +235,12 @@ removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i POPC-single.pdb -o CLI_POPC-single -x .pdb -r POPC -s bilayer --nside=12 --origin=cob --mext=0 --mint=130 # > POPC-single.log
 
-##################################################
-#                                                #
-#  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.3 (beta)                #
-#                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
-#          Daresbury Laboratory, SCD, STFC/UKRI  #
-#                                                #
-##################################################
-
-Parsing input parameters (from CLI or YAML) ...
-
 Looking for pattern: 'CLI_POPC-single_POPC*.pdb' =?= CLI_POPC-single_POPC*.pdb ...
 CONFOUT = CLI_POPC-single_POPC_mi130_mx0_bilayer_ns12_zs0A_cob.pdb
 SUFFIX = POPC_mi130_mx0_bilayer_ns12_zs0A_cob.pdb
 'inp/POPC-single_POPC_mi130_mx0_bilayer_ns12_zs0A_cob.pdb.inp.yaml' -> './POPC-single_POPC_mi130_mx0_bilayer_ns12_zs0A_cob.pdb.inp.yaml'
 
 > shape -v -y POPC-single_POPC_mi130_mx0_bilayer_ns12_zs0A_cob.pdb.inp.yaml # > YAML_POPC-single_POPC_mi130_mx0_bilayer_ns12_zs0A_cob.pdb.log
-
-##################################################
-#                                                #
-#  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.3 (beta)                #
-#                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
-#          Daresbury Laboratory, SCD, STFC/UKRI  #
-#                                                #
-##################################################
-
-Parsing input parameters (from CLI or YAML) ...
 renamed 'POPC-single_POPC_mi130_mx0_bilayer_ns12_zs0A_cob.pdb.inp.yaml' -> 'YAML_POPC-single_POPC_mi130_mx0_bilayer_ns12_zs0A_cob.pdb.inp.yaml'
 
 TEST PASSED
@@ -448,36 +256,12 @@ removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i POPC-single.pdb -o CLI_POPC-single -x .pdb -r POPC -s bilayer --nside=12 --origin=cob --mext=0 --mint=87 # > POPC-single.log
 
-##################################################
-#                                                #
-#  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.3 (beta)                #
-#                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
-#          Daresbury Laboratory, SCD, STFC/UKRI  #
-#                                                #
-##################################################
-
-Parsing input parameters (from CLI or YAML) ...
-
 Looking for pattern: 'CLI_POPC-single_POPC*.pdb' =?= CLI_POPC-single_POPC*.pdb ...
 CONFOUT = CLI_POPC-single_POPC_mi87_mx0_bilayer_ns12_zs0A_cob.pdb
 SUFFIX = POPC_mi87_mx0_bilayer_ns12_zs0A_cob.pdb
 'inp/POPC-single_POPC_mi87_mx0_bilayer_ns12_zs0A_cob.pdb.inp.yaml' -> './POPC-single_POPC_mi87_mx0_bilayer_ns12_zs0A_cob.pdb.inp.yaml'
 
 > shape -v -y POPC-single_POPC_mi87_mx0_bilayer_ns12_zs0A_cob.pdb.inp.yaml # > YAML_POPC-single_POPC_mi87_mx0_bilayer_ns12_zs0A_cob.pdb.log
-
-##################################################
-#                                                #
-#  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.3 (beta)                #
-#                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
-#          Daresbury Laboratory, SCD, STFC/UKRI  #
-#                                                #
-##################################################
-
-Parsing input parameters (from CLI or YAML) ...
 renamed 'POPC-single_POPC_mi87_mx0_bilayer_ns12_zs0A_cob.pdb.inp.yaml' -> 'YAML_POPC-single_POPC_mi87_mx0_bilayer_ns12_zs0A_cob.pdb.inp.yaml'
 
 TEST PASSED
@@ -493,34 +277,12 @@ removed 'CLI_YAML.diff'
 
 > smiles -v --dio=inp,. -i SDS.sml -o CLI_SDS -x .pdb -r C12SO4  # > SDS.log
 
-##################################################
-#                                                #
-#  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.3 (beta)                #
-#                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
-#          Daresbury Laboratory, SCD, STFC/UKRI  #
-#                                                #
-##################################################
-
-
 Looking for pattern: 'CLI_SDS_C12SO4*.pdb' =?= CLI_SDS_C12SO4*.pdb ...
 CONFOUT = CLI_SDS_C12SO4_smiles.pdb
 SUFFIX = C12SO4_smiles.pdb
 'inp/SDS_C12SO4_smiles.pdb.inp.yaml' -> './SDS_C12SO4_smiles.pdb.inp.yaml'
 
 > smiles -v -y SDS_C12SO4_smiles.pdb.inp.yaml # > YAML_SDS_C12SO4_smiles.pdb.log
-
-##################################################
-#                                                #
-#  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.3 (beta)                #
-#                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
-#          Daresbury Laboratory, SCD, STFC/UKRI  #
-#                                                #
-##################################################
-
 renamed 'SDS_C12SO4_smiles.pdb.inp.yaml' -> 'YAML_SDS_C12SO4_smiles.pdb.inp.yaml'
 
 TEST PASSED
@@ -536,34 +298,12 @@ removed 'CLI_YAML.diff'
 
 > smiles -v --dio=inp,. -i SDS.sml -o CLI_SDS -x .pdb -r SO4C12  # > SDS.log
 
-##################################################
-#                                                #
-#  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.3 (beta)                #
-#                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
-#          Daresbury Laboratory, SCD, STFC/UKRI  #
-#                                                #
-##################################################
-
-
 Looking for pattern: 'CLI_SDS_SO4C12*.pdb' =?= CLI_SDS_SO4C12*.pdb ...
 CONFOUT = CLI_SDS_SO4C12_smiles.pdb
 SUFFIX = SO4C12_smiles.pdb
 'inp/SDS_SO4C12_smiles.pdb.inp.yaml' -> './SDS_SO4C12_smiles.pdb.inp.yaml'
 
 > smiles -v -y SDS_SO4C12_smiles.pdb.inp.yaml # > YAML_SDS_SO4C12_smiles.pdb.log
-
-##################################################
-#                                                #
-#  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.3 (beta)                #
-#                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
-#          Daresbury Laboratory, SCD, STFC/UKRI  #
-#                                                #
-##################################################
-
 renamed 'SDS_SO4C12_smiles.pdb.inp.yaml' -> 'YAML_SDS_SO4C12_smiles.pdb.inp.yaml'
 
 TEST PASSED
@@ -579,34 +319,12 @@ removed 'CLI_YAML.diff'
 
 > smiles -v --dio=inp,. -i SDS.sml -o CLI_SDS -x .pdb -r C12SO4 --alignz # > SDS.log
 
-##################################################
-#                                                #
-#  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.3 (beta)                #
-#                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
-#          Daresbury Laboratory, SCD, STFC/UKRI  #
-#                                                #
-##################################################
-
-
 Looking for pattern: 'CLI_SDS_C12SO4*.pdb' =?= CLI_SDS_C12SO4*.pdb ...
 CONFOUT = CLI_SDS_C12SO4_smiles_az.pdb
 SUFFIX = C12SO4_smiles_az.pdb
 'inp/SDS_C12SO4_smiles_az.pdb.inp.yaml' -> './SDS_C12SO4_smiles_az.pdb.inp.yaml'
 
 > smiles -v -y SDS_C12SO4_smiles_az.pdb.inp.yaml # > YAML_SDS_C12SO4_smiles_az.pdb.log
-
-##################################################
-#                                                #
-#  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.3 (beta)                #
-#                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
-#          Daresbury Laboratory, SCD, STFC/UKRI  #
-#                                                #
-##################################################
-
 renamed 'SDS_C12SO4_smiles_az.pdb.inp.yaml' -> 'YAML_SDS_C12SO4_smiles_az.pdb.inp.yaml'
 
 TEST PASSED
@@ -622,34 +340,12 @@ removed 'CLI_YAML.diff'
 
 > smiles -v --dio=inp,. -i SDS.sml -o CLI_SDS -x .pdb -r SO4C12 --alignz # > SDS.log
 
-##################################################
-#                                                #
-#  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.3 (beta)                #
-#                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
-#          Daresbury Laboratory, SCD, STFC/UKRI  #
-#                                                #
-##################################################
-
-
 Looking for pattern: 'CLI_SDS_SO4C12*.pdb' =?= CLI_SDS_SO4C12*.pdb ...
 CONFOUT = CLI_SDS_SO4C12_smiles_az.pdb
 SUFFIX = SO4C12_smiles_az.pdb
 'inp/SDS_SO4C12_smiles_az.pdb.inp.yaml' -> './SDS_SO4C12_smiles_az.pdb.inp.yaml'
 
 > smiles -v -y SDS_SO4C12_smiles_az.pdb.inp.yaml # > YAML_SDS_SO4C12_smiles_az.pdb.log
-
-##################################################
-#                                                #
-#  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.3 (beta)                #
-#                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
-#          Daresbury Laboratory, SCD, STFC/UKRI  #
-#                                                #
-##################################################
-
 renamed 'SDS_SO4C12_smiles_az.pdb.inp.yaml' -> 'YAML_SDS_SO4C12_smiles_az.pdb.inp.yaml'
 
 TEST PASSED
@@ -664,18 +360,6 @@ removed 'YAML_SDS_SO4C12_smiles_az.pdb.yaml'
 removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i GRO_SO4C12_smiles.gro -o CLI_GRO_SO4C12_smiles -x .pdb -r SDS -s ring -l 15 # > GRO_SO4C12_smiles.log
-
-##################################################
-#                                                #
-#  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.3 (beta)                #
-#                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
-#          Daresbury Laboratory, SCD, STFC/UKRI  #
-#                                                #
-##################################################
-
-Parsing input parameters (from CLI or YAML) ...
 
 WARNING! utils.py.update::
     Attribute rmin was auto-updated to 1.1936620731892151 due to the changes in one of it's prime attributes
@@ -692,18 +376,6 @@ SUFFIX = SDS_ring_lr15_cr11.94A.pdb
 'inp/GRO_SO4C12_smiles_SDS_ring_lr15_cr11.94A.pdb.inp.yaml' -> './GRO_SO4C12_smiles_SDS_ring_lr15_cr11.94A.pdb.inp.yaml'
 
 > shape -v -y GRO_SO4C12_smiles_SDS_ring_lr15_cr11.94A.pdb.inp.yaml # > YAML_GRO_SO4C12_smiles_SDS_ring_lr15_cr11.94A.pdb.log
-
-##################################################
-#                                                #
-#  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.3 (beta)                #
-#                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
-#          Daresbury Laboratory, SCD, STFC/UKRI  #
-#                                                #
-##################################################
-
-Parsing input parameters (from CLI or YAML) ...
 
 WARNING! utils.py._backbone_director::
     The number of mint indices 0 < 1 (number of species read in) - resetting ...
@@ -725,18 +397,6 @@ removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i PDB_SO4C12_smiles.pdb -o CLI_PDB_SO4C12_smiles -x .gro -r SDS -s ring -l 15 # > PDB_SO4C12_smiles.log
 
-##################################################
-#                                                #
-#  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.3 (beta)                #
-#                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
-#          Daresbury Laboratory, SCD, STFC/UKRI  #
-#                                                #
-##################################################
-
-Parsing input parameters (from CLI or YAML) ...
-
 WARNING! utils.py.update::
     Attribute rmin was auto-updated to 1.1936620731892151 due to the changes in one of it's prime attributes
 
@@ -752,18 +412,6 @@ SUFFIX = SDS_ring_lr15_cr11.94A.gro
 'inp/PDB_SO4C12_smiles_SDS_ring_lr15_cr11.94A.gro.inp.yaml' -> './PDB_SO4C12_smiles_SDS_ring_lr15_cr11.94A.gro.inp.yaml'
 
 > shape -v -y PDB_SO4C12_smiles_SDS_ring_lr15_cr11.94A.gro.inp.yaml # > YAML_PDB_SO4C12_smiles_SDS_ring_lr15_cr11.94A.gro.log
-
-##################################################
-#                                                #
-#  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.3 (beta)                #
-#                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
-#          Daresbury Laboratory, SCD, STFC/UKRI  #
-#                                                #
-##################################################
-
-Parsing input parameters (from CLI or YAML) ...
 
 WARNING! utils.py._backbone_director::
     The number of mint indices 0 < 1 (number of species read in) - resetting ...
@@ -785,18 +433,6 @@ removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i PDB_C12SO4_smiles_az.pdb -o CLI_PDB_C12SO4_smiles_az -x .pdb -r SDS -s ring -l 15 # > PDB_C12SO4_smiles_az.log
 
-##################################################
-#                                                #
-#  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.3 (beta)                #
-#                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
-#          Daresbury Laboratory, SCD, STFC/UKRI  #
-#                                                #
-##################################################
-
-Parsing input parameters (from CLI or YAML) ...
-
 WARNING! utils.py.update::
     Attribute rmin was auto-updated to 1.1936620731892151 due to the changes in one of it's prime attributes
 
@@ -812,18 +448,6 @@ SUFFIX = SDS_ring_lr15_cr11.94A.pdb
 'inp/PDB_C12SO4_smiles_az_SDS_ring_lr15_cr11.94A.pdb.inp.yaml' -> './PDB_C12SO4_smiles_az_SDS_ring_lr15_cr11.94A.pdb.inp.yaml'
 
 > shape -v -y PDB_C12SO4_smiles_az_SDS_ring_lr15_cr11.94A.pdb.inp.yaml # > YAML_PDB_C12SO4_smiles_az_SDS_ring_lr15_cr11.94A.pdb.log
-
-##################################################
-#                                                #
-#  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.3 (beta)                #
-#                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
-#          Daresbury Laboratory, SCD, STFC/UKRI  #
-#                                                #
-##################################################
-
-Parsing input parameters (from CLI or YAML) ...
 
 WARNING! utils.py._backbone_director::
     The number of mint indices 0 < 1 (number of species read in) - resetting ...
@@ -845,18 +469,6 @@ removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i PDB_SO4C12_smiles_az.pdb -o CLI_PDB_SO4C12_smiles_az -x .pdb -r SDS -s ring -l 15 # > PDB_SO4C12_smiles_az.log
 
-##################################################
-#                                                #
-#  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.3 (beta)                #
-#                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
-#          Daresbury Laboratory, SCD, STFC/UKRI  #
-#                                                #
-##################################################
-
-Parsing input parameters (from CLI or YAML) ...
-
 WARNING! utils.py.update::
     Attribute rmin was auto-updated to 1.1936620731892151 due to the changes in one of it's prime attributes
 
@@ -872,18 +484,6 @@ SUFFIX = SDS_ring_lr15_cr11.94A.pdb
 'inp/PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.pdb.inp.yaml' -> './PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.pdb.inp.yaml'
 
 > shape -v -y PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.pdb.inp.yaml # > YAML_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.pdb.log
-
-##################################################
-#                                                #
-#  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.3 (beta)                #
-#                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
-#          Daresbury Laboratory, SCD, STFC/UKRI  #
-#                                                #
-##################################################
-
-Parsing input parameters (from CLI or YAML) ...
 
 WARNING! utils.py._backbone_director::
     The number of mint indices 0 < 1 (number of species read in) - resetting ...
@@ -905,18 +505,6 @@ removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i PDB_SO4C12_smiles_az.pdb -o CLI_PDB_SO4C12_smiles_az -x .pdb -r SDS -s ring -l 15 --rev # > PDB_SO4C12_smiles_az.log
 
-##################################################
-#                                                #
-#  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.3 (beta)                #
-#                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
-#          Daresbury Laboratory, SCD, STFC/UKRI  #
-#                                                #
-##################################################
-
-Parsing input parameters (from CLI or YAML) ...
-
 WARNING! utils.py.update::
     Attribute rmin was auto-updated to 1.1936620731892151 due to the changes in one of it's prime attributes
 
@@ -932,18 +520,6 @@ SUFFIX = SDS_ring_lr15_cr11.94A_rev.pdb
 'inp/PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A_rev.pdb.inp.yaml' -> './PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A_rev.pdb.inp.yaml'
 
 > shape -v -y PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A_rev.pdb.inp.yaml # > YAML_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A_rev.pdb.log
-
-##################################################
-#                                                #
-#  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.3 (beta)                #
-#                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
-#          Daresbury Laboratory, SCD, STFC/UKRI  #
-#                                                #
-##################################################
-
-Parsing input parameters (from CLI or YAML) ...
 
 WARNING! utils.py._backbone_director::
     The number of mint indices 0 < 1 (number of species read in) - resetting ...
@@ -965,18 +541,6 @@ removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i PDB_SO4C12_smiles_az.pdb -o CLI_PDB_SO4C12_smiles_az -x .pdb -r SDS -s ring -l 15 --mint=38 --mext=0  --rev # > PDB_SO4C12_smiles_az.log
 
-##################################################
-#                                                #
-#  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.3 (beta)                #
-#                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
-#          Daresbury Laboratory, SCD, STFC/UKRI  #
-#                                                #
-##################################################
-
-Parsing input parameters (from CLI or YAML) ...
-
 WARNING! utils.py.update::
     Attribute rmin was auto-updated to 1.1936620731892151 due to the changes in one of it's prime attributes
 
@@ -986,18 +550,6 @@ SUFFIX = SDS_mi38_mx0_ring_lr15_cr11.94A_rev.pdb
 'inp/PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A_rev.pdb.inp.yaml' -> './PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A_rev.pdb.inp.yaml'
 
 > shape -v -y PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A_rev.pdb.inp.yaml # > YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A_rev.pdb.log
-
-##################################################
-#                                                #
-#  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.3 (beta)                #
-#                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
-#          Daresbury Laboratory, SCD, STFC/UKRI  #
-#                                                #
-##################################################
-
-Parsing input parameters (from CLI or YAML) ...
 renamed 'PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A_rev.pdb.inp.yaml' -> 'YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A_rev.pdb.inp.yaml'
 
 TEST PASSED
@@ -1013,18 +565,6 @@ removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i PDB_SO4C12_smiles_az.pdb -o CLI_PDB_SO4C12_smiles_az -x .pdb -r SDS -s ring -l 15 --mint=38 --mext=0 # > PDB_SO4C12_smiles_az.log
 
-##################################################
-#                                                #
-#  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.3 (beta)                #
-#                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
-#          Daresbury Laboratory, SCD, STFC/UKRI  #
-#                                                #
-##################################################
-
-Parsing input parameters (from CLI or YAML) ...
-
 WARNING! utils.py.update::
     Attribute rmin was auto-updated to 1.1936620731892151 due to the changes in one of it's prime attributes
 
@@ -1034,18 +574,6 @@ SUFFIX = SDS_mi38_mx0_ring_lr15_cr11.94A.pdb
 'inp/PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A.pdb.inp.yaml' -> './PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A.pdb.inp.yaml'
 
 > shape -v -y PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A.pdb.inp.yaml # > YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A.pdb.log
-
-##################################################
-#                                                #
-#  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.3 (beta)                #
-#                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
-#          Daresbury Laboratory, SCD, STFC/UKRI  #
-#                                                #
-##################################################
-
-Parsing input parameters (from CLI or YAML) ...
 renamed 'PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A.pdb.inp.yaml' -> 'YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A.pdb.inp.yaml'
 
 TEST PASSED
@@ -1061,18 +589,6 @@ removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i PDB_SO4C12_smiles_az.pdb -o CLI_PDB_SO4C12_smiles_az -x .pdb -r SDS -s ring -l 15 --mint=0 --mext=38 # > PDB_SO4C12_smiles_az.log
 
-##################################################
-#                                                #
-#  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.3 (beta)                #
-#                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
-#          Daresbury Laboratory, SCD, STFC/UKRI  #
-#                                                #
-##################################################
-
-Parsing input parameters (from CLI or YAML) ...
-
 WARNING! utils.py.update::
     Attribute rmin was auto-updated to 1.1936620731892151 due to the changes in one of it's prime attributes
 
@@ -1082,18 +598,6 @@ SUFFIX = SDS_mi0_mx38_ring_lr15_cr11.94A.pdb
 'inp/PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A.pdb.inp.yaml' -> './PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A.pdb.inp.yaml'
 
 > shape -v -y PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A.pdb.inp.yaml # > YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A.pdb.log
-
-##################################################
-#                                                #
-#  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.3 (beta)                #
-#                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
-#          Daresbury Laboratory, SCD, STFC/UKRI  #
-#                                                #
-##################################################
-
-Parsing input parameters (from CLI or YAML) ...
 renamed 'PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A.pdb.inp.yaml' -> 'YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A.pdb.inp.yaml'
 
 TEST PASSED
@@ -1109,18 +613,6 @@ removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i PDB_SO4C12_smiles_az.pdb -o CLI_PDB_SO4C12_smiles_az -x .pdb -r SDS -s ring -l 15 --mint=0 --mext=38 --rev # > PDB_SO4C12_smiles_az.log
 
-##################################################
-#                                                #
-#  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.3 (beta)                #
-#                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
-#          Daresbury Laboratory, SCD, STFC/UKRI  #
-#                                                #
-##################################################
-
-Parsing input parameters (from CLI or YAML) ...
-
 WARNING! utils.py.update::
     Attribute rmin was auto-updated to 1.1936620731892151 due to the changes in one of it's prime attributes
 
@@ -1130,18 +622,6 @@ SUFFIX = SDS_mi0_mx38_ring_lr15_cr11.94A_rev.pdb
 'inp/PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A_rev.pdb.inp.yaml' -> './PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A_rev.pdb.inp.yaml'
 
 > shape -v -y PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A_rev.pdb.inp.yaml # > YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A_rev.pdb.log
-
-##################################################
-#                                                #
-#  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.3 (beta)                #
-#                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
-#          Daresbury Laboratory, SCD, STFC/UKRI  #
-#                                                #
-##################################################
-
-Parsing input parameters (from CLI or YAML) ...
 renamed 'PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A_rev.pdb.inp.yaml' -> 'YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A_rev.pdb.inp.yaml'
 
 TEST PASSED
@@ -1156,18 +636,6 @@ removed 'YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A_rev.pdb.yaml'
 removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i PDB_SO4C12_smiles_az.pdb -o CLI_PDB_SO4C12_smiles_az -x .pdb -r SDS -s ring -l 15 --dmin=0.4 --sbuff=1.2 # > PDB_SO4C12_smiles_az.log
-
-##################################################
-#                                                #
-#  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.3 (beta)                #
-#                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
-#          Daresbury Laboratory, SCD, STFC/UKRI  #
-#                                                #
-##################################################
-
-Parsing input parameters (from CLI or YAML) ...
 
 WARNING! utils.py.update::
     Attribute dmin was auto-updated to 0.4 due to the changes in one of it's prime attributes
@@ -1187,18 +655,6 @@ SUFFIX = SDS_ring_lr15_cr9.55A_dm4A_sb12A.pdb
 'inp/PDB_SO4C12_smiles_az_SDS_ring_lr15_cr9.55A_dm4A_sb12A.pdb.inp.yaml' -> './PDB_SO4C12_smiles_az_SDS_ring_lr15_cr9.55A_dm4A_sb12A.pdb.inp.yaml'
 
 > shape -v -y PDB_SO4C12_smiles_az_SDS_ring_lr15_cr9.55A_dm4A_sb12A.pdb.inp.yaml # > YAML_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr9.55A_dm4A_sb12A.pdb.log
-
-##################################################
-#                                                #
-#  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.3 (beta)                #
-#                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
-#          Daresbury Laboratory, SCD, STFC/UKRI  #
-#                                                #
-##################################################
-
-Parsing input parameters (from CLI or YAML) ...
 
 WARNING! utils.py._backbone_director::
     The number of mint indices 0 < 1 (number of species read in) - resetting ...
@@ -1220,18 +676,6 @@ removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i PDB_SO4C12_smiles_az.pdb -o CLI_PDB_SO4C12_smiles_az -x .pdb -r SDS -s ball -l 16 --fxz # > PDB_SO4C12_smiles_az.log
 
-##################################################
-#                                                #
-#  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.3 (beta)                #
-#                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
-#          Daresbury Laboratory, SCD, STFC/UKRI  #
-#                                                #
-##################################################
-
-Parsing input parameters (from CLI or YAML) ...
-
 WARNING! utils.py.update::
     Attribute rmin was auto-updated to 1.2732395447351628 due to the changes in one of it's prime attributes
 
@@ -1247,18 +691,6 @@ SUFFIX = SDS_ball_nmr80_lr16_cr12.73A_fxz.pdb
 'inp/PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.pdb.inp.yaml' -> './PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.pdb.inp.yaml'
 
 > shape -v -y PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.pdb.inp.yaml # > YAML_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.pdb.log
-
-##################################################
-#                                                #
-#  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.3 (beta)                #
-#                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
-#          Daresbury Laboratory, SCD, STFC/UKRI  #
-#                                                #
-##################################################
-
-Parsing input parameters (from CLI or YAML) ...
 
 WARNING! utils.py._backbone_director::
     The number of mint indices 0 < 1 (number of species read in) - resetting ...
@@ -1280,18 +712,6 @@ removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i PDB_SO4C12_smiles_az.pdb -o CLI_PDB_SO4C12_smiles_az -x .pdb -r SDS -s ball -l 16 --fxz --mint=38 --mext=0 # > PDB_SO4C12_smiles_az.log
 
-##################################################
-#                                                #
-#  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.3 (beta)                #
-#                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
-#          Daresbury Laboratory, SCD, STFC/UKRI  #
-#                                                #
-##################################################
-
-Parsing input parameters (from CLI or YAML) ...
-
 WARNING! utils.py.update::
     Attribute rmin was auto-updated to 1.2732395447351628 due to the changes in one of it's prime attributes
 
@@ -1301,18 +721,6 @@ SUFFIX = SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz.pdb
 'inp/PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz.pdb.inp.yaml' -> './PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz.pdb.inp.yaml'
 
 > shape -v -y PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz.pdb.inp.yaml # > YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz.pdb.log
-
-##################################################
-#                                                #
-#  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.3 (beta)                #
-#                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
-#          Daresbury Laboratory, SCD, STFC/UKRI  #
-#                                                #
-##################################################
-
-Parsing input parameters (from CLI or YAML) ...
 renamed 'PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz.pdb.inp.yaml' -> 'YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz.pdb.inp.yaml'
 
 TEST PASSED
@@ -1327,18 +735,6 @@ removed 'YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz.pdb
 removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i PDB_SO4C12_smiles_az.pdb -o CLI_PDB_SO4C12_smiles_az -x .pdb -r SDS -s ball -l 16 --fxz --rev # > PDB_SO4C12_smiles_az.log
-
-##################################################
-#                                                #
-#  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.3 (beta)                #
-#                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
-#          Daresbury Laboratory, SCD, STFC/UKRI  #
-#                                                #
-##################################################
-
-Parsing input parameters (from CLI or YAML) ...
 
 WARNING! utils.py.update::
     Attribute rmin was auto-updated to 1.2732395447351628 due to the changes in one of it's prime attributes
@@ -1355,18 +751,6 @@ SUFFIX = SDS_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb
 'inp/PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb.inp.yaml' -> './PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb.inp.yaml'
 
 > shape -v -y PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb.inp.yaml # > YAML_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb.log
-
-##################################################
-#                                                #
-#  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.3 (beta)                #
-#                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
-#          Daresbury Laboratory, SCD, STFC/UKRI  #
-#                                                #
-##################################################
-
-Parsing input parameters (from CLI or YAML) ...
 
 WARNING! utils.py._backbone_director::
     The number of mint indices 0 < 1 (number of species read in) - resetting ...
@@ -1388,18 +772,6 @@ removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i PDB_SO4C12_smiles_az.pdb -o CLI_PDB_SO4C12_smiles_az -x .pdb -r SDS -s ball -l 16 --fxz --mint=0 --mext=38 # > PDB_SO4C12_smiles_az.log
 
-##################################################
-#                                                #
-#  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.3 (beta)                #
-#                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
-#          Daresbury Laboratory, SCD, STFC/UKRI  #
-#                                                #
-##################################################
-
-Parsing input parameters (from CLI or YAML) ...
-
 WARNING! utils.py.update::
     Attribute rmin was auto-updated to 1.2732395447351628 due to the changes in one of it's prime attributes
 
@@ -1409,18 +781,6 @@ SUFFIX = SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz.pdb
 'inp/PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz.pdb.inp.yaml' -> './PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz.pdb.inp.yaml'
 
 > shape -v -y PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz.pdb.inp.yaml # > YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz.pdb.log
-
-##################################################
-#                                                #
-#  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.3 (beta)                #
-#                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
-#          Daresbury Laboratory, SCD, STFC/UKRI  #
-#                                                #
-##################################################
-
-Parsing input parameters (from CLI or YAML) ...
 renamed 'PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz.pdb.inp.yaml' -> 'YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz.pdb.inp.yaml'
 
 TEST PASSED
@@ -1436,18 +796,6 @@ removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i PDB_SO4C12_smiles_az.pdb -o CLI_PDB_SO4C12_smiles_az -x .pdb -r SDS -s ball -l 16 --fxz --mint=0 --mext=38 --rev # > PDB_SO4C12_smiles_az.log
 
-##################################################
-#                                                #
-#  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.3 (beta)                #
-#                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
-#          Daresbury Laboratory, SCD, STFC/UKRI  #
-#                                                #
-##################################################
-
-Parsing input parameters (from CLI or YAML) ...
-
 WARNING! utils.py.update::
     Attribute rmin was auto-updated to 1.2732395447351628 due to the changes in one of it's prime attributes
 
@@ -1457,18 +805,6 @@ SUFFIX = SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb
 'inp/PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb.inp.yaml' -> './PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb.inp.yaml'
 
 > shape -v -y PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb.inp.yaml # > YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb.log
-
-##################################################
-#                                                #
-#  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.3 (beta)                #
-#                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
-#          Daresbury Laboratory, SCD, STFC/UKRI  #
-#                                                #
-##################################################
-
-Parsing input parameters (from CLI or YAML) ...
 renamed 'PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb.inp.yaml' -> 'YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb.inp.yaml'
 
 TEST PASSED
@@ -1484,18 +820,6 @@ removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i PDB_SO4C12_smiles_az.pdb -o CLI_PDB_SO4C12_smiles_az -x .pdb -r SDS -s ball -l 16 --fxz --mint=38 --mext=0 --rev # > PDB_SO4C12_smiles_az.log
 
-##################################################
-#                                                #
-#  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.3 (beta)                #
-#                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
-#          Daresbury Laboratory, SCD, STFC/UKRI  #
-#                                                #
-##################################################
-
-Parsing input parameters (from CLI or YAML) ...
-
 WARNING! utils.py.update::
     Attribute rmin was auto-updated to 1.2732395447351628 due to the changes in one of it's prime attributes
 
@@ -1505,18 +829,6 @@ SUFFIX = SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb
 'inp/PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb.inp.yaml' -> './PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb.inp.yaml'
 
 > shape -v -y PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb.inp.yaml # > YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb.log
-
-##################################################
-#                                                #
-#  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.3 (beta)                #
-#                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
-#          Daresbury Laboratory, SCD, STFC/UKRI  #
-#                                                #
-##################################################
-
-Parsing input parameters (from CLI or YAML) ...
 renamed 'PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb.inp.yaml' -> 'YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb.inp.yaml'
 
 TEST PASSED
@@ -1531,18 +843,6 @@ removed 'YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz_rev
 removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i PDB_SO4C12_smiles.pdb -o CLI_PDB_SO4C12_smiles -x .gro -r SDS -s ves -l 16 --fxz --rev # > PDB_SO4C12_smiles.log
-
-##################################################
-#                                                #
-#  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.3 (beta)                #
-#                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
-#          Daresbury Laboratory, SCD, STFC/UKRI  #
-#                                                #
-##################################################
-
-Parsing input parameters (from CLI or YAML) ...
 
 WARNING! utils.py.update::
     Attribute rmin was auto-updated to 1.2732395447351628 due to the changes in one of it's prime attributes
@@ -1559,18 +859,6 @@ SUFFIX = SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.gro
 'inp/PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.gro.inp.yaml' -> './PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.gro.inp.yaml'
 
 > shape -v -y PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.gro.inp.yaml # > YAML_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.gro.log
-
-##################################################
-#                                                #
-#  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.3 (beta)                #
-#                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
-#          Daresbury Laboratory, SCD, STFC/UKRI  #
-#                                                #
-##################################################
-
-Parsing input parameters (from CLI or YAML) ...
 
 WARNING! utils.py._backbone_director::
     The number of mint indices 0 < 1 (number of species read in) - resetting ...
@@ -1592,18 +880,6 @@ removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i PDB_SO4C12_smiles.pdb -o CLI_PDB_SO4C12_smiles -x .gro -r SDS -s ves -l 16 --fxz --mint=0 --mext=38 # > PDB_SO4C12_smiles.log
 
-##################################################
-#                                                #
-#  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.3 (beta)                #
-#                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
-#          Daresbury Laboratory, SCD, STFC/UKRI  #
-#                                                #
-##################################################
-
-Parsing input parameters (from CLI or YAML) ...
-
 WARNING! utils.py.update::
     Attribute rmin was auto-updated to 1.2732395447351628 due to the changes in one of it's prime attributes
 
@@ -1613,18 +889,6 @@ SUFFIX = SDS_mi0_mx38_ves_nmr644_lr16_cr12.73A_fxz.gro
 'inp/PDB_SO4C12_smiles_SDS_mi0_mx38_ves_nmr644_lr16_cr12.73A_fxz.gro.inp.yaml' -> './PDB_SO4C12_smiles_SDS_mi0_mx38_ves_nmr644_lr16_cr12.73A_fxz.gro.inp.yaml'
 
 > shape -v -y PDB_SO4C12_smiles_SDS_mi0_mx38_ves_nmr644_lr16_cr12.73A_fxz.gro.inp.yaml # > YAML_PDB_SO4C12_smiles_SDS_mi0_mx38_ves_nmr644_lr16_cr12.73A_fxz.gro.log
-
-##################################################
-#                                                #
-#  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.3 (beta)                #
-#                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
-#          Daresbury Laboratory, SCD, STFC/UKRI  #
-#                                                #
-##################################################
-
-Parsing input parameters (from CLI or YAML) ...
 renamed 'PDB_SO4C12_smiles_SDS_mi0_mx38_ves_nmr644_lr16_cr12.73A_fxz.gro.inp.yaml' -> 'YAML_PDB_SO4C12_smiles_SDS_mi0_mx38_ves_nmr644_lr16_cr12.73A_fxz.gro.inp.yaml'
 
 TEST PASSED
@@ -1639,18 +903,6 @@ removed 'YAML_PDB_SO4C12_smiles_SDS_mi0_mx38_ves_nmr644_lr16_cr12.73A_fxz.gro.ya
 removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i PDB_SO4C12_smiles.pdb -o CLI_PDB_SO4C12_smiles -x .gro -r SDS -s ves -l 16 --fxz # > PDB_SO4C12_smiles.log
-
-##################################################
-#                                                #
-#  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.3 (beta)                #
-#                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
-#          Daresbury Laboratory, SCD, STFC/UKRI  #
-#                                                #
-##################################################
-
-Parsing input parameters (from CLI or YAML) ...
 
 WARNING! utils.py.update::
     Attribute rmin was auto-updated to 1.2732395447351628 due to the changes in one of it's prime attributes
@@ -1667,18 +919,6 @@ SUFFIX = SDS_ves_nmr644_lr16_cr12.73A_fxz.gro
 'inp/PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz.gro.inp.yaml' -> './PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz.gro.inp.yaml'
 
 > shape -v -y PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz.gro.inp.yaml # > YAML_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz.gro.log
-
-##################################################
-#                                                #
-#  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.3 (beta)                #
-#                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
-#          Daresbury Laboratory, SCD, STFC/UKRI  #
-#                                                #
-##################################################
-
-Parsing input parameters (from CLI or YAML) ...
 
 WARNING! utils.py._backbone_director::
     The number of mint indices 0 < 1 (number of species read in) - resetting ...
@@ -1700,18 +940,6 @@ removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i PDB_SO4C12_smiles.pdb -o CLI_PDB_SO4C12_smiles -x .gro -r SDS -s ves -l 16 --fxz --mint=38 --mext=0 # > PDB_SO4C12_smiles.log
 
-##################################################
-#                                                #
-#  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.3 (beta)                #
-#                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
-#          Daresbury Laboratory, SCD, STFC/UKRI  #
-#                                                #
-##################################################
-
-Parsing input parameters (from CLI or YAML) ...
-
 WARNING! utils.py.update::
     Attribute rmin was auto-updated to 1.2732395447351628 due to the changes in one of it's prime attributes
 
@@ -1721,18 +949,6 @@ SUFFIX = SDS_mi38_mx0_ves_nmr644_lr16_cr12.73A_fxz.gro
 'inp/PDB_SO4C12_smiles_SDS_mi38_mx0_ves_nmr644_lr16_cr12.73A_fxz.gro.inp.yaml' -> './PDB_SO4C12_smiles_SDS_mi38_mx0_ves_nmr644_lr16_cr12.73A_fxz.gro.inp.yaml'
 
 > shape -v -y PDB_SO4C12_smiles_SDS_mi38_mx0_ves_nmr644_lr16_cr12.73A_fxz.gro.inp.yaml # > YAML_PDB_SO4C12_smiles_SDS_mi38_mx0_ves_nmr644_lr16_cr12.73A_fxz.gro.log
-
-##################################################
-#                                                #
-#  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.3 (beta)                #
-#                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
-#          Daresbury Laboratory, SCD, STFC/UKRI  #
-#                                                #
-##################################################
-
-Parsing input parameters (from CLI or YAML) ...
 renamed 'PDB_SO4C12_smiles_SDS_mi38_mx0_ves_nmr644_lr16_cr12.73A_fxz.gro.inp.yaml' -> 'YAML_PDB_SO4C12_smiles_SDS_mi38_mx0_ves_nmr644_lr16_cr12.73A_fxz.gro.inp.yaml'
 
 TEST PASSED
@@ -1748,25 +964,13 @@ removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i PDB_SO4C12_smiles.pdb -o CLI_PDB_SO4C12_smiles -x .gro -r SDS -s rod -l 15 -t 10 --mint=41 --mext=5 --dmin=0.4 --sbuff=2.0 # > PDB_SO4C12_smiles.log
 
-##################################################
-#                                                #
-#  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.3 (beta)                #
-#                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
-#          Daresbury Laboratory, SCD, STFC/UKRI  #
-#                                                #
-##################################################
-
-Parsing input parameters (from CLI or YAML) ...
-
 WARNING! utils.py.update::
     Attribute dmin was auto-updated to 0.4 due to the changes in one of it's prime attributes
 
 WARNING! utils.py.update::
     Attribute rmin was auto-updated to 0.954929658551372 due to the changes in one of it's prime attributes
 
-WARNING! protoshape.py.makeNew::
+WARNING! protoshape.py.make::
     Number of turns per cap in a rod 0 too small - reset to 9
 
 Looking for pattern: 'CLI_PDB_SO4C12_smiles_SDS*.gro' =?= CLI_PDB_SO4C12_smiles_SDS*.gro ...
@@ -1776,19 +980,7 @@ SUFFIX = SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.gro
 
 > shape -v -y PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.gro.inp.yaml # > YAML_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.gro.log
 
-##################################################
-#                                                #
-#  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.3 (beta)                #
-#                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
-#          Daresbury Laboratory, SCD, STFC/UKRI  #
-#                                                #
-##################################################
-
-Parsing input parameters (from CLI or YAML) ...
-
-WARNING! protoshape.py.makeNew::
+WARNING! protoshape.py.make::
     Number of turns per cap in a rod 0 too small - reset to 9
 renamed 'PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.gro.inp.yaml' -> 'YAML_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.gro.inp.yaml'
 
@@ -1805,25 +997,13 @@ removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i PDB_SO4C12_smiles.pdb -o CLI_PDB_SO4C12_smiles -x .gro -r SDS -s rod -l 15 -t 10 --mint=41 --mext=5 --dmin=0.4 --sbuff=2.0 --rev # > PDB_SO4C12_smiles.log
 
-##################################################
-#                                                #
-#  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.3 (beta)                #
-#                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
-#          Daresbury Laboratory, SCD, STFC/UKRI  #
-#                                                #
-##################################################
-
-Parsing input parameters (from CLI or YAML) ...
-
 WARNING! utils.py.update::
     Attribute dmin was auto-updated to 0.4 due to the changes in one of it's prime attributes
 
 WARNING! utils.py.update::
     Attribute rmin was auto-updated to 0.954929658551372 due to the changes in one of it's prime attributes
 
-WARNING! protoshape.py.makeNew::
+WARNING! protoshape.py.make::
     Number of turns per cap in a rod 0 too small - reset to 9
 
 Looking for pattern: 'CLI_PDB_SO4C12_smiles_SDS*.gro' =?= CLI_PDB_SO4C12_smiles_SDS*.gro ...
@@ -1833,19 +1013,7 @@ SUFFIX = SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro
 
 > shape -v -y PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro.inp.yaml # > YAML_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro.log
 
-##################################################
-#                                                #
-#  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.3 (beta)                #
-#                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
-#          Daresbury Laboratory, SCD, STFC/UKRI  #
-#                                                #
-##################################################
-
-Parsing input parameters (from CLI or YAML) ...
-
-WARNING! protoshape.py.makeNew::
+WARNING! protoshape.py.make::
     Number of turns per cap in a rod 0 too small - reset to 9
 renamed 'PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro.inp.yaml' -> 'YAML_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro.inp.yaml'
 
@@ -1862,25 +1030,13 @@ removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i PDB_SO4C12_smiles.pdb -o CLI_PDB_SO4C12_smiles -x .gro -r SDS -s rod -l 15 -t 10 --mint=5 --mext=41 --dmin=0.4 --sbuff=2.0 # > PDB_SO4C12_smiles.log
 
-##################################################
-#                                                #
-#  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.3 (beta)                #
-#                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
-#          Daresbury Laboratory, SCD, STFC/UKRI  #
-#                                                #
-##################################################
-
-Parsing input parameters (from CLI or YAML) ...
-
 WARNING! utils.py.update::
     Attribute dmin was auto-updated to 0.4 due to the changes in one of it's prime attributes
 
 WARNING! utils.py.update::
     Attribute rmin was auto-updated to 0.954929658551372 due to the changes in one of it's prime attributes
 
-WARNING! protoshape.py.makeNew::
+WARNING! protoshape.py.make::
     Number of turns per cap in a rod 0 too small - reset to 9
 
 Looking for pattern: 'CLI_PDB_SO4C12_smiles_SDS*.gro' =?= CLI_PDB_SO4C12_smiles_SDS*.gro ...
@@ -1890,19 +1046,7 @@ SUFFIX = SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.gro
 
 > shape -v -y PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.gro.inp.yaml # > YAML_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.gro.log
 
-##################################################
-#                                                #
-#  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.3 (beta)                #
-#                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
-#          Daresbury Laboratory, SCD, STFC/UKRI  #
-#                                                #
-##################################################
-
-Parsing input parameters (from CLI or YAML) ...
-
-WARNING! protoshape.py.makeNew::
+WARNING! protoshape.py.make::
     Number of turns per cap in a rod 0 too small - reset to 9
 renamed 'PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.gro.inp.yaml' -> 'YAML_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.gro.inp.yaml'
 
@@ -1919,25 +1063,13 @@ removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i PDB_SO4C12_smiles.pdb -o CLI_PDB_SO4C12_smiles -x .gro -r SDS -s rod -l 15 -t 10 --mint=5 --mext=41 --dmin=0.4 --sbuff=2.0 --rev # > PDB_SO4C12_smiles.log
 
-##################################################
-#                                                #
-#  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.3 (beta)                #
-#                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
-#          Daresbury Laboratory, SCD, STFC/UKRI  #
-#                                                #
-##################################################
-
-Parsing input parameters (from CLI or YAML) ...
-
 WARNING! utils.py.update::
     Attribute dmin was auto-updated to 0.4 due to the changes in one of it's prime attributes
 
 WARNING! utils.py.update::
     Attribute rmin was auto-updated to 0.954929658551372 due to the changes in one of it's prime attributes
 
-WARNING! protoshape.py.makeNew::
+WARNING! protoshape.py.make::
     Number of turns per cap in a rod 0 too small - reset to 9
 
 Looking for pattern: 'CLI_PDB_SO4C12_smiles_SDS*.gro' =?= CLI_PDB_SO4C12_smiles_SDS*.gro ...
@@ -1947,19 +1079,7 @@ SUFFIX = SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro
 
 > shape -v -y PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro.inp.yaml # > YAML_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro.log
 
-##################################################
-#                                                #
-#  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.3 (beta)                #
-#                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
-#          Daresbury Laboratory, SCD, STFC/UKRI  #
-#                                                #
-##################################################
-
-Parsing input parameters (from CLI or YAML) ...
-
-WARNING! protoshape.py.makeNew::
+WARNING! protoshape.py.make::
     Number of turns per cap in a rod 0 too small - reset to 9
 renamed 'PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro.inp.yaml' -> 'YAML_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro.inp.yaml'
 

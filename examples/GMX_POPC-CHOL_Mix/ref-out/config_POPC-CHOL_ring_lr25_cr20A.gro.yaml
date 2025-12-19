@@ -1,0 +1,62 @@
+angle:
+  alpha: 0.0
+  theta: 0.0
+base:
+  ldpd: 0.1
+  offset: []
+  origin: cog
+  sbuff: 1.0
+density:
+  names:
+  - NONE
+flags:
+  alignz: false
+  fxz: false
+  rev: false
+input:
+  base: inp/POPC-CHOL
+  ext: .gro
+  file: inp/POPC-CHOL.gro
+  path: .
+lattice:
+  nlatt:
+  - 0
+  - 0
+  - 0
+membrane:
+  nside: 10
+  zsep: 0.0
+molecule:
+  fracs: []
+  mext:
+  - 0
+  - 0
+  mint:
+  - 130
+  - 70
+  molids:
+  - 1
+  resnames:
+  - POPC
+  - CHOL
+output:
+  base: config
+  ext: .gro
+  file: null
+  path: .
+shape:
+  dmin:
+  - 0.5
+  fill: rings0
+  layers:
+  - 1
+  - 1.0
+  - 1.0
+  lring: 25
+  nmols: 0
+  rmin:
+  - 2.0
+  stype: ring
+  turns: 0
+smiles:
+  dbcis: []

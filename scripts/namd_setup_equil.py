@@ -29,14 +29,14 @@ Options:
 #                                                #
 #  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
-#  Contrib: Dr Valeria Losasso (c) 2024          #
-#           BSc Saul Beck (c) 2024               #
+#  Contrib: Dr Valeria Losasso (c) 2024 - 2025   #
+#          BSc Saul Beck (c) Sep 2024 - Feb 2025 #
 #                                                #
 ##################################################
 
 ##from __future__ import absolute_import
 __author__ = "Andrey Brukhno"
-__version__ = "0.2.2 (Beta)"
+__version__ = "0.2.3 (Beta)"
 
 
 import os
@@ -144,6 +144,9 @@ def main():
             coord = struct + ".pdb"
             cell_x, cell_y, cell_z, center_x, center_y, center_z = calculate_box(coord)
             print(line.split()[0], 9*" ", coord)
+        elif line.startswith('outputName'):
+             outputName = struct + "_min"
+             print(line.split()[0], 12*" ", outputName)  
         elif line.startswith('set'):
             coord = struct + ".pdb"
             print(line.split()[0], line.split()[1], 5*" ", temp)
@@ -173,6 +176,21 @@ def main():
         elif line.startswith('coordinates'):
             coord = struct + ".pdb"
             print(line.split()[0], 9*" ", coord)
+        elif line.startswith('outputName'):
+             outputName = struct + "_equil"
+             print(line.split()[0], 11*" ", outputName) 
+        elif line.startswith('set inputname'):
+             inputName = struct + "_min"
+             print(line.split()[0], line.split()[1], 11*" ", inputName)
+        elif line.startswith('bincoordinates'):
+             inputName = struct + "_min"
+             print(line.split()[0], 11*" ", inputName+".coor")
+        elif line.startswith('binvelocities'):
+             inputName = struct + "_min"
+             print(line.split()[0], 11*" ", inputName+".vel")
+        elif line.startswith('extendedSystem'):
+             inputName = struct + "_min"
+             print(line.split()[0], 11*" ", inputName+".xsc") 
         elif line.startswith('set temp'):
             coord = struct + ".pdb"
             print(line.split()[0], line.split()[1], 5*" ", temp)
@@ -194,6 +212,21 @@ def main():
         elif line.startswith('coordinates'):
             coord = struct + ".pdb"
             print(line.split()[0], 9*" ", coord)
+        elif line.startswith('outputName'):
+             outputName = struct + "_prod"
+             print(line.split()[0], 11*" ", outputName) 
+        elif line.startswith('set inputname'):
+             inputName = struct + "_equil"
+             print(line.split()[0], line.split()[1], 11*" ", inputName) 
+        elif line.startswith('bincoordinates'):
+             inputName = struct + "_equil"
+             print(line.split()[0], 11*" ", inputName+".coor")
+        elif line.startswith('binvelocities'):
+             inputName = struct + "_equil"
+             print(line.split()[0], 11*" ", inputName+".vel") 
+        elif line.startswith('extendedSystem'):
+             inputName = struct + "_equil"
+             print(line.split()[0], 11*" ", inputName+".xsc") 
         elif line.startswith('set'):
             coord = struct + ".pdb"
             print(line.split()[0], line.split()[1], 5*" ", temp)

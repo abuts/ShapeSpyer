@@ -23,14 +23,14 @@ Options:
 #                                                #
 #  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
-#  Contrib: Dr Valeria Losasso (c) 2024          #
-#           BSc Saul Beck (c) 2024               #
+#  Contrib: Dr Valeria Losasso (c) 2024 - 2025   #
+#          BSc Saul Beck (c) Sep 2024 - Feb 2025 #
 #                                                #
 ##################################################
 
 ##from __future__ import absolute_import
 __author__ = "Andrey Brukhno"
-__version__ = "0.2.2 (Beta)"
+__version__ = "0.2.3 (Beta)"
 
 # TODO: unify the coding style:
 # TODO: CamelNames for Classes, camelNames for functions/methods & variables (where meaningful)

@@ -1,4 +1,3 @@
-mkdir: created directory './ref'
 
 > shape -v --dio=inp,. -i POPC-single.pdb -o CLI_POPC-single -x .pdb -r POPC -s monolayer --nside=10  --zsep=5 # > POPC-single.log
 
@@ -13,24 +12,27 @@ mkdir: created directory './ref'
 ##################################################
 
 Parsing input parameters (from CLI or YAML) ...
- WARNING! The number of mint indices 0 < 1 (number of species read in) - resetting ...
- WARNING! The number of mext indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 1 (number of species read in) - resetting ...
 
 Looking for pattern: 'CLI_POPC-single_POPC*.pdb' =?= CLI_POPC-single_POPC*.pdb ...
 CONFOUT = CLI_POPC-single_POPC_monolayer_ns10_zs50A.pdb
-SUFFIX = POPC_monolayer_ns10_zs50A
-renamed 'input-dump.yaml' -> 'dumpC_POPC-single_POPC_monolayer_ns10_zs50A.yaml'
+SUFFIX = POPC_monolayer_ns10_zs50A.pdb
 
-Input file 'POPC-single_POPC_monolayer_ns10_zs50A.inp.yaml' not found in ./ nor './inp'!
+Input file 'POPC-single_POPC_monolayer_ns10_zs50A.pdb.inp.yaml' not found in ./ nor './inp'!
 Input file 'POPC-single_POPC_monolayer.inp.yaml'  not found in ./ neither!
 
 
-Will use 'dumpC_POPC-single_POPC_monolayer_ns10_zs50A.yaml' found in ./' ...
+Will use 'CLI_POPC-single_POPC_monolayer_ns10_zs50A.pdb.inp.yaml' found in ./' ...
 
-'./dumpC_POPC-single_POPC_monolayer_ns10_zs50A.yaml' -> 'POPC-single_POPC_monolayer_ns10_zs50A.inp.yaml'
-'POPC-single_POPC_monolayer_ns10_zs50A.inp.yaml' -> 'inp/POPC-single_POPC_monolayer_ns10_zs50A.inp.yaml'
+'./CLI_POPC-single_POPC_monolayer_ns10_zs50A.pdb.inp.yaml' -> 'POPC-single_POPC_monolayer_ns10_zs50A.pdb.inp.yaml'
+'POPC-single_POPC_monolayer_ns10_zs50A.pdb.inp.yaml' -> 'inp/POPC-single_POPC_monolayer_ns10_zs50A.pdb.inp.yaml'
 
-> shape -v -y POPC-single_POPC_monolayer_ns10_zs50A.inp.yaml # > YAML_POPC-single_POPC_monolayer_ns10_zs50A.log
+> shape -v -y POPC-single_POPC_monolayer_ns10_zs50A.pdb.inp.yaml # > YAML_POPC-single_POPC_monolayer_ns10_zs50A.pdb.log
 
 ##################################################
 #                                                #
@@ -43,9 +45,13 @@ Will use 'dumpC_POPC-single_POPC_monolayer_ns10_zs50A.yaml' found in ./' ...
 ##################################################
 
 Parsing input parameters (from CLI or YAML) ...
- WARNING! The number of mint indices 0 < 1 (number of species read in) - resetting ...
- WARNING! The number of mext indices 0 < 1 (number of species read in) - resetting ...
-renamed 'input-dump.yaml' -> 'dumpY_POPC-single_POPC_monolayer_ns10_zs50A.yaml'
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 1 (number of species read in) - resetting ...
+renamed 'POPC-single_POPC_monolayer_ns10_zs50A.pdb.inp.yaml' -> 'YAML_POPC-single_POPC_monolayer_ns10_zs50A.pdb.inp.yaml'
 
 Output file 'ref/CLI_POPC-single_POPC_monolayer_ns10_zs50A.pdb' not found! - NEW CLI TEST PENDING
 
@@ -56,14 +62,13 @@ Output file 'ref/YAML_POPC-single_POPC_monolayer_ns10_zs50A.pdb' not found! - NE
 Output files 'ref/*_POPC-single_POPC_monolayer_ns10_zs50A.pdb' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_POPC-single_POPC_monolayer_ns10_zs50A.pdb' -> './ref/CLI_POPC-single_POPC_monolayer_ns10_zs50A.pdb'
+renamed 'CLI_POPC-single_POPC_monolayer_ns10_zs50A.pdb.inp.yaml' -> './ref/CLI_POPC-single_POPC_monolayer_ns10_zs50A.pdb.inp.yaml'
 renamed 'CLI_POPC-single_POPC_monolayer_ns10_zs50A.pdb.log' -> './ref/CLI_POPC-single_POPC_monolayer_ns10_zs50A.pdb.log'
 renamed 'CLI_POPC-single_POPC_monolayer_ns10_zs50A.pdb.yaml' -> './ref/CLI_POPC-single_POPC_monolayer_ns10_zs50A.pdb.yaml'
-renamed 'dumpC_POPC-single_POPC_monolayer_ns10_zs50A.yaml' -> './ref/dumpC_POPC-single_POPC_monolayer_ns10_zs50A.yaml'
-renamed 'dumpY_POPC-single_POPC_monolayer_ns10_zs50A.yaml' -> './ref/dumpY_POPC-single_POPC_monolayer_ns10_zs50A.yaml'
 renamed 'YAML_POPC-single_POPC_monolayer_ns10_zs50A.pdb' -> './ref/YAML_POPC-single_POPC_monolayer_ns10_zs50A.pdb'
+renamed 'YAML_POPC-single_POPC_monolayer_ns10_zs50A.pdb.inp.yaml' -> './ref/YAML_POPC-single_POPC_monolayer_ns10_zs50A.pdb.inp.yaml'
 renamed 'YAML_POPC-single_POPC_monolayer_ns10_zs50A.pdb.log' -> './ref/YAML_POPC-single_POPC_monolayer_ns10_zs50A.pdb.log'
 renamed 'YAML_POPC-single_POPC_monolayer_ns10_zs50A.pdb.yaml' -> './ref/YAML_POPC-single_POPC_monolayer_ns10_zs50A.pdb.yaml'
-removed 'POPC-single_POPC_monolayer_ns10_zs50A.inp.yaml'
 removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i POPC-single.pdb -o CLI_POPC-single -x .pdb -r POPC -s monolayer --nside=10 --origin=cog # > POPC-single.log
@@ -79,24 +84,27 @@ removed 'CLI_YAML.diff'
 ##################################################
 
 Parsing input parameters (from CLI or YAML) ...
- WARNING! The number of mint indices 0 < 1 (number of species read in) - resetting ...
- WARNING! The number of mext indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 1 (number of species read in) - resetting ...
 
 Looking for pattern: 'CLI_POPC-single_POPC*.pdb' =?= CLI_POPC-single_POPC*.pdb ...
 CONFOUT = CLI_POPC-single_POPC_monolayer_ns10_zs0A.pdb
-SUFFIX = POPC_monolayer_ns10_zs0A
-renamed 'input-dump.yaml' -> 'dumpC_POPC-single_POPC_monolayer_ns10_zs0A.yaml'
+SUFFIX = POPC_monolayer_ns10_zs0A.pdb
 
-Input file 'POPC-single_POPC_monolayer_ns10_zs0A.inp.yaml' not found in ./ nor './inp'!
+Input file 'POPC-single_POPC_monolayer_ns10_zs0A.pdb.inp.yaml' not found in ./ nor './inp'!
 Input file 'POPC-single_POPC_monolayer.inp.yaml'  not found in ./ neither!
 
 
-Will use 'dumpC_POPC-single_POPC_monolayer_ns10_zs0A.yaml' found in ./' ...
+Will use 'CLI_POPC-single_POPC_monolayer_ns10_zs0A.pdb.inp.yaml' found in ./' ...
 
-'./dumpC_POPC-single_POPC_monolayer_ns10_zs0A.yaml' -> 'POPC-single_POPC_monolayer_ns10_zs0A.inp.yaml'
-'POPC-single_POPC_monolayer_ns10_zs0A.inp.yaml' -> 'inp/POPC-single_POPC_monolayer_ns10_zs0A.inp.yaml'
+'./CLI_POPC-single_POPC_monolayer_ns10_zs0A.pdb.inp.yaml' -> 'POPC-single_POPC_monolayer_ns10_zs0A.pdb.inp.yaml'
+'POPC-single_POPC_monolayer_ns10_zs0A.pdb.inp.yaml' -> 'inp/POPC-single_POPC_monolayer_ns10_zs0A.pdb.inp.yaml'
 
-> shape -v -y POPC-single_POPC_monolayer_ns10_zs0A.inp.yaml # > YAML_POPC-single_POPC_monolayer_ns10_zs0A.log
+> shape -v -y POPC-single_POPC_monolayer_ns10_zs0A.pdb.inp.yaml # > YAML_POPC-single_POPC_monolayer_ns10_zs0A.pdb.log
 
 ##################################################
 #                                                #
@@ -109,9 +117,13 @@ Will use 'dumpC_POPC-single_POPC_monolayer_ns10_zs0A.yaml' found in ./' ...
 ##################################################
 
 Parsing input parameters (from CLI or YAML) ...
- WARNING! The number of mint indices 0 < 1 (number of species read in) - resetting ...
- WARNING! The number of mext indices 0 < 1 (number of species read in) - resetting ...
-renamed 'input-dump.yaml' -> 'dumpY_POPC-single_POPC_monolayer_ns10_zs0A.yaml'
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 1 (number of species read in) - resetting ...
+renamed 'POPC-single_POPC_monolayer_ns10_zs0A.pdb.inp.yaml' -> 'YAML_POPC-single_POPC_monolayer_ns10_zs0A.pdb.inp.yaml'
 
 Output file 'ref/CLI_POPC-single_POPC_monolayer_ns10_zs0A.pdb' not found! - NEW CLI TEST PENDING
 
@@ -122,14 +134,13 @@ Output file 'ref/YAML_POPC-single_POPC_monolayer_ns10_zs0A.pdb' not found! - NEW
 Output files 'ref/*_POPC-single_POPC_monolayer_ns10_zs0A.pdb' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_POPC-single_POPC_monolayer_ns10_zs0A.pdb' -> './ref/CLI_POPC-single_POPC_monolayer_ns10_zs0A.pdb'
+renamed 'CLI_POPC-single_POPC_monolayer_ns10_zs0A.pdb.inp.yaml' -> './ref/CLI_POPC-single_POPC_monolayer_ns10_zs0A.pdb.inp.yaml'
 renamed 'CLI_POPC-single_POPC_monolayer_ns10_zs0A.pdb.log' -> './ref/CLI_POPC-single_POPC_monolayer_ns10_zs0A.pdb.log'
 renamed 'CLI_POPC-single_POPC_monolayer_ns10_zs0A.pdb.yaml' -> './ref/CLI_POPC-single_POPC_monolayer_ns10_zs0A.pdb.yaml'
-renamed 'dumpC_POPC-single_POPC_monolayer_ns10_zs0A.yaml' -> './ref/dumpC_POPC-single_POPC_monolayer_ns10_zs0A.yaml'
-renamed 'dumpY_POPC-single_POPC_monolayer_ns10_zs0A.yaml' -> './ref/dumpY_POPC-single_POPC_monolayer_ns10_zs0A.yaml'
 renamed 'YAML_POPC-single_POPC_monolayer_ns10_zs0A.pdb' -> './ref/YAML_POPC-single_POPC_monolayer_ns10_zs0A.pdb'
+renamed 'YAML_POPC-single_POPC_monolayer_ns10_zs0A.pdb.inp.yaml' -> './ref/YAML_POPC-single_POPC_monolayer_ns10_zs0A.pdb.inp.yaml'
 renamed 'YAML_POPC-single_POPC_monolayer_ns10_zs0A.pdb.log' -> './ref/YAML_POPC-single_POPC_monolayer_ns10_zs0A.pdb.log'
 renamed 'YAML_POPC-single_POPC_monolayer_ns10_zs0A.pdb.yaml' -> './ref/YAML_POPC-single_POPC_monolayer_ns10_zs0A.pdb.yaml'
-removed 'POPC-single_POPC_monolayer_ns10_zs0A.inp.yaml'
 removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i POPC-single.pdb -o CLI_POPC-single -x .pdb -r POPC -s bilayer --nside=10 --origin=cob # > POPC-single.log
@@ -145,24 +156,27 @@ removed 'CLI_YAML.diff'
 ##################################################
 
 Parsing input parameters (from CLI or YAML) ...
- WARNING! The number of mint indices 0 < 1 (number of species read in) - resetting ...
- WARNING! The number of mext indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 1 (number of species read in) - resetting ...
 
 Looking for pattern: 'CLI_POPC-single_POPC*.pdb' =?= CLI_POPC-single_POPC*.pdb ...
 CONFOUT = CLI_POPC-single_POPC_bilayer_ns10_zs0A_cob.pdb
-SUFFIX = POPC_bilayer_ns10_zs0A_cob
-renamed 'input-dump.yaml' -> 'dumpC_POPC-single_POPC_bilayer_ns10_zs0A_cob.yaml'
+SUFFIX = POPC_bilayer_ns10_zs0A_cob.pdb
 
-Input file 'POPC-single_POPC_bilayer_ns10_zs0A_cob.inp.yaml' not found in ./ nor './inp'!
+Input file 'POPC-single_POPC_bilayer_ns10_zs0A_cob.pdb.inp.yaml' not found in ./ nor './inp'!
 Input file 'POPC-single_POPC_bilayer.inp.yaml'  not found in ./ neither!
 
 
-Will use 'dumpC_POPC-single_POPC_bilayer_ns10_zs0A_cob.yaml' found in ./' ...
+Will use 'CLI_POPC-single_POPC_bilayer_ns10_zs0A_cob.pdb.inp.yaml' found in ./' ...
 
-'./dumpC_POPC-single_POPC_bilayer_ns10_zs0A_cob.yaml' -> 'POPC-single_POPC_bilayer_ns10_zs0A_cob.inp.yaml'
-'POPC-single_POPC_bilayer_ns10_zs0A_cob.inp.yaml' -> 'inp/POPC-single_POPC_bilayer_ns10_zs0A_cob.inp.yaml'
+'./CLI_POPC-single_POPC_bilayer_ns10_zs0A_cob.pdb.inp.yaml' -> 'POPC-single_POPC_bilayer_ns10_zs0A_cob.pdb.inp.yaml'
+'POPC-single_POPC_bilayer_ns10_zs0A_cob.pdb.inp.yaml' -> 'inp/POPC-single_POPC_bilayer_ns10_zs0A_cob.pdb.inp.yaml'
 
-> shape -v -y POPC-single_POPC_bilayer_ns10_zs0A_cob.inp.yaml # > YAML_POPC-single_POPC_bilayer_ns10_zs0A_cob.log
+> shape -v -y POPC-single_POPC_bilayer_ns10_zs0A_cob.pdb.inp.yaml # > YAML_POPC-single_POPC_bilayer_ns10_zs0A_cob.pdb.log
 
 ##################################################
 #                                                #
@@ -175,9 +189,13 @@ Will use 'dumpC_POPC-single_POPC_bilayer_ns10_zs0A_cob.yaml' found in ./' ...
 ##################################################
 
 Parsing input parameters (from CLI or YAML) ...
- WARNING! The number of mint indices 0 < 1 (number of species read in) - resetting ...
- WARNING! The number of mext indices 0 < 1 (number of species read in) - resetting ...
-renamed 'input-dump.yaml' -> 'dumpY_POPC-single_POPC_bilayer_ns10_zs0A_cob.yaml'
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 1 (number of species read in) - resetting ...
+renamed 'POPC-single_POPC_bilayer_ns10_zs0A_cob.pdb.inp.yaml' -> 'YAML_POPC-single_POPC_bilayer_ns10_zs0A_cob.pdb.inp.yaml'
 
 Output file 'ref/CLI_POPC-single_POPC_bilayer_ns10_zs0A_cob.pdb' not found! - NEW CLI TEST PENDING
 
@@ -188,14 +206,13 @@ Output file 'ref/YAML_POPC-single_POPC_bilayer_ns10_zs0A_cob.pdb' not found! - N
 Output files 'ref/*_POPC-single_POPC_bilayer_ns10_zs0A_cob.pdb' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_POPC-single_POPC_bilayer_ns10_zs0A_cob.pdb' -> './ref/CLI_POPC-single_POPC_bilayer_ns10_zs0A_cob.pdb'
+renamed 'CLI_POPC-single_POPC_bilayer_ns10_zs0A_cob.pdb.inp.yaml' -> './ref/CLI_POPC-single_POPC_bilayer_ns10_zs0A_cob.pdb.inp.yaml'
 renamed 'CLI_POPC-single_POPC_bilayer_ns10_zs0A_cob.pdb.log' -> './ref/CLI_POPC-single_POPC_bilayer_ns10_zs0A_cob.pdb.log'
 renamed 'CLI_POPC-single_POPC_bilayer_ns10_zs0A_cob.pdb.yaml' -> './ref/CLI_POPC-single_POPC_bilayer_ns10_zs0A_cob.pdb.yaml'
-renamed 'dumpC_POPC-single_POPC_bilayer_ns10_zs0A_cob.yaml' -> './ref/dumpC_POPC-single_POPC_bilayer_ns10_zs0A_cob.yaml'
-renamed 'dumpY_POPC-single_POPC_bilayer_ns10_zs0A_cob.yaml' -> './ref/dumpY_POPC-single_POPC_bilayer_ns10_zs0A_cob.yaml'
 renamed 'YAML_POPC-single_POPC_bilayer_ns10_zs0A_cob.pdb' -> './ref/YAML_POPC-single_POPC_bilayer_ns10_zs0A_cob.pdb'
+renamed 'YAML_POPC-single_POPC_bilayer_ns10_zs0A_cob.pdb.inp.yaml' -> './ref/YAML_POPC-single_POPC_bilayer_ns10_zs0A_cob.pdb.inp.yaml'
 renamed 'YAML_POPC-single_POPC_bilayer_ns10_zs0A_cob.pdb.log' -> './ref/YAML_POPC-single_POPC_bilayer_ns10_zs0A_cob.pdb.log'
 renamed 'YAML_POPC-single_POPC_bilayer_ns10_zs0A_cob.pdb.yaml' -> './ref/YAML_POPC-single_POPC_bilayer_ns10_zs0A_cob.pdb.yaml'
-removed 'POPC-single_POPC_bilayer_ns10_zs0A_cob.inp.yaml'
 removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i POPC-single.pdb -o CLI_POPC-single -x .pdb -r POPC -s bilayer --nside=10 --origin=cob --rev # > POPC-single.log
@@ -211,24 +228,27 @@ removed 'CLI_YAML.diff'
 ##################################################
 
 Parsing input parameters (from CLI or YAML) ...
- WARNING! The number of mint indices 0 < 1 (number of species read in) - resetting ...
- WARNING! The number of mext indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 1 (number of species read in) - resetting ...
 
 Looking for pattern: 'CLI_POPC-single_POPC*.pdb' =?= CLI_POPC-single_POPC*.pdb ...
 CONFOUT = CLI_POPC-single_POPC_bilayer_ns10_zs0A_rev_cob.pdb
-SUFFIX = POPC_bilayer_ns10_zs0A_rev_cob
-renamed 'input-dump.yaml' -> 'dumpC_POPC-single_POPC_bilayer_ns10_zs0A_rev_cob.yaml'
+SUFFIX = POPC_bilayer_ns10_zs0A_rev_cob.pdb
 
-Input file 'POPC-single_POPC_bilayer_ns10_zs0A_rev_cob.inp.yaml' not found in ./ nor './inp'!
+Input file 'POPC-single_POPC_bilayer_ns10_zs0A_rev_cob.pdb.inp.yaml' not found in ./ nor './inp'!
 Input file 'POPC-single_POPC_bilayer.inp.yaml'  not found in ./ neither!
 
 
-Will use 'dumpC_POPC-single_POPC_bilayer_ns10_zs0A_rev_cob.yaml' found in ./' ...
+Will use 'CLI_POPC-single_POPC_bilayer_ns10_zs0A_rev_cob.pdb.inp.yaml' found in ./' ...
 
-'./dumpC_POPC-single_POPC_bilayer_ns10_zs0A_rev_cob.yaml' -> 'POPC-single_POPC_bilayer_ns10_zs0A_rev_cob.inp.yaml'
-'POPC-single_POPC_bilayer_ns10_zs0A_rev_cob.inp.yaml' -> 'inp/POPC-single_POPC_bilayer_ns10_zs0A_rev_cob.inp.yaml'
+'./CLI_POPC-single_POPC_bilayer_ns10_zs0A_rev_cob.pdb.inp.yaml' -> 'POPC-single_POPC_bilayer_ns10_zs0A_rev_cob.pdb.inp.yaml'
+'POPC-single_POPC_bilayer_ns10_zs0A_rev_cob.pdb.inp.yaml' -> 'inp/POPC-single_POPC_bilayer_ns10_zs0A_rev_cob.pdb.inp.yaml'
 
-> shape -v -y POPC-single_POPC_bilayer_ns10_zs0A_rev_cob.inp.yaml # > YAML_POPC-single_POPC_bilayer_ns10_zs0A_rev_cob.log
+> shape -v -y POPC-single_POPC_bilayer_ns10_zs0A_rev_cob.pdb.inp.yaml # > YAML_POPC-single_POPC_bilayer_ns10_zs0A_rev_cob.pdb.log
 
 ##################################################
 #                                                #
@@ -241,9 +261,13 @@ Will use 'dumpC_POPC-single_POPC_bilayer_ns10_zs0A_rev_cob.yaml' found in ./' ..
 ##################################################
 
 Parsing input parameters (from CLI or YAML) ...
- WARNING! The number of mint indices 0 < 1 (number of species read in) - resetting ...
- WARNING! The number of mext indices 0 < 1 (number of species read in) - resetting ...
-renamed 'input-dump.yaml' -> 'dumpY_POPC-single_POPC_bilayer_ns10_zs0A_rev_cob.yaml'
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 1 (number of species read in) - resetting ...
+renamed 'POPC-single_POPC_bilayer_ns10_zs0A_rev_cob.pdb.inp.yaml' -> 'YAML_POPC-single_POPC_bilayer_ns10_zs0A_rev_cob.pdb.inp.yaml'
 
 Output file 'ref/CLI_POPC-single_POPC_bilayer_ns10_zs0A_rev_cob.pdb' not found! - NEW CLI TEST PENDING
 
@@ -254,14 +278,13 @@ Output file 'ref/YAML_POPC-single_POPC_bilayer_ns10_zs0A_rev_cob.pdb' not found!
 Output files 'ref/*_POPC-single_POPC_bilayer_ns10_zs0A_rev_cob.pdb' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_POPC-single_POPC_bilayer_ns10_zs0A_rev_cob.pdb' -> './ref/CLI_POPC-single_POPC_bilayer_ns10_zs0A_rev_cob.pdb'
+renamed 'CLI_POPC-single_POPC_bilayer_ns10_zs0A_rev_cob.pdb.inp.yaml' -> './ref/CLI_POPC-single_POPC_bilayer_ns10_zs0A_rev_cob.pdb.inp.yaml'
 renamed 'CLI_POPC-single_POPC_bilayer_ns10_zs0A_rev_cob.pdb.log' -> './ref/CLI_POPC-single_POPC_bilayer_ns10_zs0A_rev_cob.pdb.log'
 renamed 'CLI_POPC-single_POPC_bilayer_ns10_zs0A_rev_cob.pdb.yaml' -> './ref/CLI_POPC-single_POPC_bilayer_ns10_zs0A_rev_cob.pdb.yaml'
-renamed 'dumpC_POPC-single_POPC_bilayer_ns10_zs0A_rev_cob.yaml' -> './ref/dumpC_POPC-single_POPC_bilayer_ns10_zs0A_rev_cob.yaml'
-renamed 'dumpY_POPC-single_POPC_bilayer_ns10_zs0A_rev_cob.yaml' -> './ref/dumpY_POPC-single_POPC_bilayer_ns10_zs0A_rev_cob.yaml'
 renamed 'YAML_POPC-single_POPC_bilayer_ns10_zs0A_rev_cob.pdb' -> './ref/YAML_POPC-single_POPC_bilayer_ns10_zs0A_rev_cob.pdb'
+renamed 'YAML_POPC-single_POPC_bilayer_ns10_zs0A_rev_cob.pdb.inp.yaml' -> './ref/YAML_POPC-single_POPC_bilayer_ns10_zs0A_rev_cob.pdb.inp.yaml'
 renamed 'YAML_POPC-single_POPC_bilayer_ns10_zs0A_rev_cob.pdb.log' -> './ref/YAML_POPC-single_POPC_bilayer_ns10_zs0A_rev_cob.pdb.log'
 renamed 'YAML_POPC-single_POPC_bilayer_ns10_zs0A_rev_cob.pdb.yaml' -> './ref/YAML_POPC-single_POPC_bilayer_ns10_zs0A_rev_cob.pdb.yaml'
-removed 'POPC-single_POPC_bilayer_ns10_zs0A_rev_cob.inp.yaml'
 removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i POPC-single.pdb -o CLI_POPC-single -x .pdb -r POPC -s bilayer --nside=12 --origin=cob # > POPC-single.log
@@ -277,24 +300,27 @@ removed 'CLI_YAML.diff'
 ##################################################
 
 Parsing input parameters (from CLI or YAML) ...
- WARNING! The number of mint indices 0 < 1 (number of species read in) - resetting ...
- WARNING! The number of mext indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 1 (number of species read in) - resetting ...
 
 Looking for pattern: 'CLI_POPC-single_POPC*.pdb' =?= CLI_POPC-single_POPC*.pdb ...
 CONFOUT = CLI_POPC-single_POPC_bilayer_ns12_zs0A_cob.pdb
-SUFFIX = POPC_bilayer_ns12_zs0A_cob
-renamed 'input-dump.yaml' -> 'dumpC_POPC-single_POPC_bilayer_ns12_zs0A_cob.yaml'
+SUFFIX = POPC_bilayer_ns12_zs0A_cob.pdb
 
-Input file 'POPC-single_POPC_bilayer_ns12_zs0A_cob.inp.yaml' not found in ./ nor './inp'!
+Input file 'POPC-single_POPC_bilayer_ns12_zs0A_cob.pdb.inp.yaml' not found in ./ nor './inp'!
 Input file 'POPC-single_POPC_bilayer.inp.yaml'  not found in ./ neither!
 
 
-Will use 'dumpC_POPC-single_POPC_bilayer_ns12_zs0A_cob.yaml' found in ./' ...
+Will use 'CLI_POPC-single_POPC_bilayer_ns12_zs0A_cob.pdb.inp.yaml' found in ./' ...
 
-'./dumpC_POPC-single_POPC_bilayer_ns12_zs0A_cob.yaml' -> 'POPC-single_POPC_bilayer_ns12_zs0A_cob.inp.yaml'
-'POPC-single_POPC_bilayer_ns12_zs0A_cob.inp.yaml' -> 'inp/POPC-single_POPC_bilayer_ns12_zs0A_cob.inp.yaml'
+'./CLI_POPC-single_POPC_bilayer_ns12_zs0A_cob.pdb.inp.yaml' -> 'POPC-single_POPC_bilayer_ns12_zs0A_cob.pdb.inp.yaml'
+'POPC-single_POPC_bilayer_ns12_zs0A_cob.pdb.inp.yaml' -> 'inp/POPC-single_POPC_bilayer_ns12_zs0A_cob.pdb.inp.yaml'
 
-> shape -v -y POPC-single_POPC_bilayer_ns12_zs0A_cob.inp.yaml # > YAML_POPC-single_POPC_bilayer_ns12_zs0A_cob.log
+> shape -v -y POPC-single_POPC_bilayer_ns12_zs0A_cob.pdb.inp.yaml # > YAML_POPC-single_POPC_bilayer_ns12_zs0A_cob.pdb.log
 
 ##################################################
 #                                                #
@@ -307,9 +333,13 @@ Will use 'dumpC_POPC-single_POPC_bilayer_ns12_zs0A_cob.yaml' found in ./' ...
 ##################################################
 
 Parsing input parameters (from CLI or YAML) ...
- WARNING! The number of mint indices 0 < 1 (number of species read in) - resetting ...
- WARNING! The number of mext indices 0 < 1 (number of species read in) - resetting ...
-renamed 'input-dump.yaml' -> 'dumpY_POPC-single_POPC_bilayer_ns12_zs0A_cob.yaml'
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 1 (number of species read in) - resetting ...
+renamed 'POPC-single_POPC_bilayer_ns12_zs0A_cob.pdb.inp.yaml' -> 'YAML_POPC-single_POPC_bilayer_ns12_zs0A_cob.pdb.inp.yaml'
 
 Output file 'ref/CLI_POPC-single_POPC_bilayer_ns12_zs0A_cob.pdb' not found! - NEW CLI TEST PENDING
 
@@ -320,14 +350,13 @@ Output file 'ref/YAML_POPC-single_POPC_bilayer_ns12_zs0A_cob.pdb' not found! - N
 Output files 'ref/*_POPC-single_POPC_bilayer_ns12_zs0A_cob.pdb' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_POPC-single_POPC_bilayer_ns12_zs0A_cob.pdb' -> './ref/CLI_POPC-single_POPC_bilayer_ns12_zs0A_cob.pdb'
+renamed 'CLI_POPC-single_POPC_bilayer_ns12_zs0A_cob.pdb.inp.yaml' -> './ref/CLI_POPC-single_POPC_bilayer_ns12_zs0A_cob.pdb.inp.yaml'
 renamed 'CLI_POPC-single_POPC_bilayer_ns12_zs0A_cob.pdb.log' -> './ref/CLI_POPC-single_POPC_bilayer_ns12_zs0A_cob.pdb.log'
 renamed 'CLI_POPC-single_POPC_bilayer_ns12_zs0A_cob.pdb.yaml' -> './ref/CLI_POPC-single_POPC_bilayer_ns12_zs0A_cob.pdb.yaml'
-renamed 'dumpC_POPC-single_POPC_bilayer_ns12_zs0A_cob.yaml' -> './ref/dumpC_POPC-single_POPC_bilayer_ns12_zs0A_cob.yaml'
-renamed 'dumpY_POPC-single_POPC_bilayer_ns12_zs0A_cob.yaml' -> './ref/dumpY_POPC-single_POPC_bilayer_ns12_zs0A_cob.yaml'
 renamed 'YAML_POPC-single_POPC_bilayer_ns12_zs0A_cob.pdb' -> './ref/YAML_POPC-single_POPC_bilayer_ns12_zs0A_cob.pdb'
+renamed 'YAML_POPC-single_POPC_bilayer_ns12_zs0A_cob.pdb.inp.yaml' -> './ref/YAML_POPC-single_POPC_bilayer_ns12_zs0A_cob.pdb.inp.yaml'
 renamed 'YAML_POPC-single_POPC_bilayer_ns12_zs0A_cob.pdb.log' -> './ref/YAML_POPC-single_POPC_bilayer_ns12_zs0A_cob.pdb.log'
 renamed 'YAML_POPC-single_POPC_bilayer_ns12_zs0A_cob.pdb.yaml' -> './ref/YAML_POPC-single_POPC_bilayer_ns12_zs0A_cob.pdb.yaml'
-removed 'POPC-single_POPC_bilayer_ns12_zs0A_cob.inp.yaml'
 removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i POPC-single.pdb -o CLI_POPC-single -x .pdb -r POPC -s bilayer --nside=12 --origin=cob --dmin=0.4 # > POPC-single.log
@@ -343,25 +372,30 @@ removed 'CLI_YAML.diff'
 ##################################################
 
 Parsing input parameters (from CLI or YAML) ...
- WARNING! Attribute dmin was auto-updated to 0.4 due to the changes in one of it's prime attributes
- WARNING! The number of mint indices 0 < 1 (number of species read in) - resetting ...
- WARNING! The number of mext indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py.update::
+    Attribute dmin was auto-updated to 0.4 due to the changes in one of it's prime attributes
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 1 (number of species read in) - resetting ...
 
 Looking for pattern: 'CLI_POPC-single_POPC*.pdb' =?= CLI_POPC-single_POPC*.pdb ...
 CONFOUT = CLI_POPC-single_POPC_bilayer_ns12_zs0A_dm4A_cob.pdb
-SUFFIX = POPC_bilayer_ns12_zs0A_dm4A_cob
-renamed 'input-dump.yaml' -> 'dumpC_POPC-single_POPC_bilayer_ns12_zs0A_dm4A_cob.yaml'
+SUFFIX = POPC_bilayer_ns12_zs0A_dm4A_cob.pdb
 
-Input file 'POPC-single_POPC_bilayer_ns12_zs0A_dm4A_cob.inp.yaml' not found in ./ nor './inp'!
+Input file 'POPC-single_POPC_bilayer_ns12_zs0A_dm4A_cob.pdb.inp.yaml' not found in ./ nor './inp'!
 Input file 'POPC-single_POPC_bilayer.inp.yaml'  not found in ./ neither!
 
 
-Will use 'dumpC_POPC-single_POPC_bilayer_ns12_zs0A_dm4A_cob.yaml' found in ./' ...
+Will use 'CLI_POPC-single_POPC_bilayer_ns12_zs0A_dm4A_cob.pdb.inp.yaml' found in ./' ...
 
-'./dumpC_POPC-single_POPC_bilayer_ns12_zs0A_dm4A_cob.yaml' -> 'POPC-single_POPC_bilayer_ns12_zs0A_dm4A_cob.inp.yaml'
-'POPC-single_POPC_bilayer_ns12_zs0A_dm4A_cob.inp.yaml' -> 'inp/POPC-single_POPC_bilayer_ns12_zs0A_dm4A_cob.inp.yaml'
+'./CLI_POPC-single_POPC_bilayer_ns12_zs0A_dm4A_cob.pdb.inp.yaml' -> 'POPC-single_POPC_bilayer_ns12_zs0A_dm4A_cob.pdb.inp.yaml'
+'POPC-single_POPC_bilayer_ns12_zs0A_dm4A_cob.pdb.inp.yaml' -> 'inp/POPC-single_POPC_bilayer_ns12_zs0A_dm4A_cob.pdb.inp.yaml'
 
-> shape -v -y POPC-single_POPC_bilayer_ns12_zs0A_dm4A_cob.inp.yaml # > YAML_POPC-single_POPC_bilayer_ns12_zs0A_dm4A_cob.log
+> shape -v -y POPC-single_POPC_bilayer_ns12_zs0A_dm4A_cob.pdb.inp.yaml # > YAML_POPC-single_POPC_bilayer_ns12_zs0A_dm4A_cob.pdb.log
 
 ##################################################
 #                                                #
@@ -374,9 +408,13 @@ Will use 'dumpC_POPC-single_POPC_bilayer_ns12_zs0A_dm4A_cob.yaml' found in ./' .
 ##################################################
 
 Parsing input parameters (from CLI or YAML) ...
- WARNING! The number of mint indices 0 < 1 (number of species read in) - resetting ...
- WARNING! The number of mext indices 0 < 1 (number of species read in) - resetting ...
-renamed 'input-dump.yaml' -> 'dumpY_POPC-single_POPC_bilayer_ns12_zs0A_dm4A_cob.yaml'
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 1 (number of species read in) - resetting ...
+renamed 'POPC-single_POPC_bilayer_ns12_zs0A_dm4A_cob.pdb.inp.yaml' -> 'YAML_POPC-single_POPC_bilayer_ns12_zs0A_dm4A_cob.pdb.inp.yaml'
 
 Output file 'ref/CLI_POPC-single_POPC_bilayer_ns12_zs0A_dm4A_cob.pdb' not found! - NEW CLI TEST PENDING
 
@@ -387,14 +425,13 @@ Output file 'ref/YAML_POPC-single_POPC_bilayer_ns12_zs0A_dm4A_cob.pdb' not found
 Output files 'ref/*_POPC-single_POPC_bilayer_ns12_zs0A_dm4A_cob.pdb' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_POPC-single_POPC_bilayer_ns12_zs0A_dm4A_cob.pdb' -> './ref/CLI_POPC-single_POPC_bilayer_ns12_zs0A_dm4A_cob.pdb'
+renamed 'CLI_POPC-single_POPC_bilayer_ns12_zs0A_dm4A_cob.pdb.inp.yaml' -> './ref/CLI_POPC-single_POPC_bilayer_ns12_zs0A_dm4A_cob.pdb.inp.yaml'
 renamed 'CLI_POPC-single_POPC_bilayer_ns12_zs0A_dm4A_cob.pdb.log' -> './ref/CLI_POPC-single_POPC_bilayer_ns12_zs0A_dm4A_cob.pdb.log'
 renamed 'CLI_POPC-single_POPC_bilayer_ns12_zs0A_dm4A_cob.pdb.yaml' -> './ref/CLI_POPC-single_POPC_bilayer_ns12_zs0A_dm4A_cob.pdb.yaml'
-renamed 'dumpC_POPC-single_POPC_bilayer_ns12_zs0A_dm4A_cob.yaml' -> './ref/dumpC_POPC-single_POPC_bilayer_ns12_zs0A_dm4A_cob.yaml'
-renamed 'dumpY_POPC-single_POPC_bilayer_ns12_zs0A_dm4A_cob.yaml' -> './ref/dumpY_POPC-single_POPC_bilayer_ns12_zs0A_dm4A_cob.yaml'
 renamed 'YAML_POPC-single_POPC_bilayer_ns12_zs0A_dm4A_cob.pdb' -> './ref/YAML_POPC-single_POPC_bilayer_ns12_zs0A_dm4A_cob.pdb'
+renamed 'YAML_POPC-single_POPC_bilayer_ns12_zs0A_dm4A_cob.pdb.inp.yaml' -> './ref/YAML_POPC-single_POPC_bilayer_ns12_zs0A_dm4A_cob.pdb.inp.yaml'
 renamed 'YAML_POPC-single_POPC_bilayer_ns12_zs0A_dm4A_cob.pdb.log' -> './ref/YAML_POPC-single_POPC_bilayer_ns12_zs0A_dm4A_cob.pdb.log'
 renamed 'YAML_POPC-single_POPC_bilayer_ns12_zs0A_dm4A_cob.pdb.yaml' -> './ref/YAML_POPC-single_POPC_bilayer_ns12_zs0A_dm4A_cob.pdb.yaml'
-removed 'POPC-single_POPC_bilayer_ns12_zs0A_dm4A_cob.inp.yaml'
 removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i POPC-single.pdb -o CLI_POPC-single -x .pdb -r POPC -s bilayer --nside=12 --origin=cob --zsep=4 # > POPC-single.log
@@ -410,24 +447,27 @@ removed 'CLI_YAML.diff'
 ##################################################
 
 Parsing input parameters (from CLI or YAML) ...
- WARNING! The number of mint indices 0 < 1 (number of species read in) - resetting ...
- WARNING! The number of mext indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 1 (number of species read in) - resetting ...
 
 Looking for pattern: 'CLI_POPC-single_POPC*.pdb' =?= CLI_POPC-single_POPC*.pdb ...
 CONFOUT = CLI_POPC-single_POPC_bilayer_ns12_zs40A_cob.pdb
-SUFFIX = POPC_bilayer_ns12_zs40A_cob
-renamed 'input-dump.yaml' -> 'dumpC_POPC-single_POPC_bilayer_ns12_zs40A_cob.yaml'
+SUFFIX = POPC_bilayer_ns12_zs40A_cob.pdb
 
-Input file 'POPC-single_POPC_bilayer_ns12_zs40A_cob.inp.yaml' not found in ./ nor './inp'!
+Input file 'POPC-single_POPC_bilayer_ns12_zs40A_cob.pdb.inp.yaml' not found in ./ nor './inp'!
 Input file 'POPC-single_POPC_bilayer.inp.yaml'  not found in ./ neither!
 
 
-Will use 'dumpC_POPC-single_POPC_bilayer_ns12_zs40A_cob.yaml' found in ./' ...
+Will use 'CLI_POPC-single_POPC_bilayer_ns12_zs40A_cob.pdb.inp.yaml' found in ./' ...
 
-'./dumpC_POPC-single_POPC_bilayer_ns12_zs40A_cob.yaml' -> 'POPC-single_POPC_bilayer_ns12_zs40A_cob.inp.yaml'
-'POPC-single_POPC_bilayer_ns12_zs40A_cob.inp.yaml' -> 'inp/POPC-single_POPC_bilayer_ns12_zs40A_cob.inp.yaml'
+'./CLI_POPC-single_POPC_bilayer_ns12_zs40A_cob.pdb.inp.yaml' -> 'POPC-single_POPC_bilayer_ns12_zs40A_cob.pdb.inp.yaml'
+'POPC-single_POPC_bilayer_ns12_zs40A_cob.pdb.inp.yaml' -> 'inp/POPC-single_POPC_bilayer_ns12_zs40A_cob.pdb.inp.yaml'
 
-> shape -v -y POPC-single_POPC_bilayer_ns12_zs40A_cob.inp.yaml # > YAML_POPC-single_POPC_bilayer_ns12_zs40A_cob.log
+> shape -v -y POPC-single_POPC_bilayer_ns12_zs40A_cob.pdb.inp.yaml # > YAML_POPC-single_POPC_bilayer_ns12_zs40A_cob.pdb.log
 
 ##################################################
 #                                                #
@@ -440,9 +480,13 @@ Will use 'dumpC_POPC-single_POPC_bilayer_ns12_zs40A_cob.yaml' found in ./' ...
 ##################################################
 
 Parsing input parameters (from CLI or YAML) ...
- WARNING! The number of mint indices 0 < 1 (number of species read in) - resetting ...
- WARNING! The number of mext indices 0 < 1 (number of species read in) - resetting ...
-renamed 'input-dump.yaml' -> 'dumpY_POPC-single_POPC_bilayer_ns12_zs40A_cob.yaml'
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 1 (number of species read in) - resetting ...
+renamed 'POPC-single_POPC_bilayer_ns12_zs40A_cob.pdb.inp.yaml' -> 'YAML_POPC-single_POPC_bilayer_ns12_zs40A_cob.pdb.inp.yaml'
 
 Output file 'ref/CLI_POPC-single_POPC_bilayer_ns12_zs40A_cob.pdb' not found! - NEW CLI TEST PENDING
 
@@ -453,14 +497,13 @@ Output file 'ref/YAML_POPC-single_POPC_bilayer_ns12_zs40A_cob.pdb' not found! - 
 Output files 'ref/*_POPC-single_POPC_bilayer_ns12_zs40A_cob.pdb' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_POPC-single_POPC_bilayer_ns12_zs40A_cob.pdb' -> './ref/CLI_POPC-single_POPC_bilayer_ns12_zs40A_cob.pdb'
+renamed 'CLI_POPC-single_POPC_bilayer_ns12_zs40A_cob.pdb.inp.yaml' -> './ref/CLI_POPC-single_POPC_bilayer_ns12_zs40A_cob.pdb.inp.yaml'
 renamed 'CLI_POPC-single_POPC_bilayer_ns12_zs40A_cob.pdb.log' -> './ref/CLI_POPC-single_POPC_bilayer_ns12_zs40A_cob.pdb.log'
 renamed 'CLI_POPC-single_POPC_bilayer_ns12_zs40A_cob.pdb.yaml' -> './ref/CLI_POPC-single_POPC_bilayer_ns12_zs40A_cob.pdb.yaml'
-renamed 'dumpC_POPC-single_POPC_bilayer_ns12_zs40A_cob.yaml' -> './ref/dumpC_POPC-single_POPC_bilayer_ns12_zs40A_cob.yaml'
-renamed 'dumpY_POPC-single_POPC_bilayer_ns12_zs40A_cob.yaml' -> './ref/dumpY_POPC-single_POPC_bilayer_ns12_zs40A_cob.yaml'
 renamed 'YAML_POPC-single_POPC_bilayer_ns12_zs40A_cob.pdb' -> './ref/YAML_POPC-single_POPC_bilayer_ns12_zs40A_cob.pdb'
+renamed 'YAML_POPC-single_POPC_bilayer_ns12_zs40A_cob.pdb.inp.yaml' -> './ref/YAML_POPC-single_POPC_bilayer_ns12_zs40A_cob.pdb.inp.yaml'
 renamed 'YAML_POPC-single_POPC_bilayer_ns12_zs40A_cob.pdb.log' -> './ref/YAML_POPC-single_POPC_bilayer_ns12_zs40A_cob.pdb.log'
 renamed 'YAML_POPC-single_POPC_bilayer_ns12_zs40A_cob.pdb.yaml' -> './ref/YAML_POPC-single_POPC_bilayer_ns12_zs40A_cob.pdb.yaml'
-removed 'POPC-single_POPC_bilayer_ns12_zs40A_cob.inp.yaml'
 removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i POPC-single.pdb -o CLI_POPC-single -x .pdb -r POPC -s bilayer --nside=12 --origin=cob --mext=0 --mint=130 # > POPC-single.log
@@ -479,19 +522,18 @@ Parsing input parameters (from CLI or YAML) ...
 
 Looking for pattern: 'CLI_POPC-single_POPC*.pdb' =?= CLI_POPC-single_POPC*.pdb ...
 CONFOUT = CLI_POPC-single_POPC_mi130_mx0_bilayer_ns12_zs0A_cob.pdb
-SUFFIX = POPC_mi130_mx0_bilayer_ns12_zs0A_cob
-renamed 'input-dump.yaml' -> 'dumpC_POPC-single_POPC_mi130_mx0_bilayer_ns12_zs0A_cob.yaml'
+SUFFIX = POPC_mi130_mx0_bilayer_ns12_zs0A_cob.pdb
 
-Input file 'POPC-single_POPC_mi130_mx0_bilayer_ns12_zs0A_cob.inp.yaml' not found in ./ nor './inp'!
+Input file 'POPC-single_POPC_mi130_mx0_bilayer_ns12_zs0A_cob.pdb.inp.yaml' not found in ./ nor './inp'!
 Input file 'POPC-single_POPC_bilayer.inp.yaml'  not found in ./ neither!
 
 
-Will use 'dumpC_POPC-single_POPC_mi130_mx0_bilayer_ns12_zs0A_cob.yaml' found in ./' ...
+Will use 'CLI_POPC-single_POPC_mi130_mx0_bilayer_ns12_zs0A_cob.pdb.inp.yaml' found in ./' ...
 
-'./dumpC_POPC-single_POPC_mi130_mx0_bilayer_ns12_zs0A_cob.yaml' -> 'POPC-single_POPC_mi130_mx0_bilayer_ns12_zs0A_cob.inp.yaml'
-'POPC-single_POPC_mi130_mx0_bilayer_ns12_zs0A_cob.inp.yaml' -> 'inp/POPC-single_POPC_mi130_mx0_bilayer_ns12_zs0A_cob.inp.yaml'
+'./CLI_POPC-single_POPC_mi130_mx0_bilayer_ns12_zs0A_cob.pdb.inp.yaml' -> 'POPC-single_POPC_mi130_mx0_bilayer_ns12_zs0A_cob.pdb.inp.yaml'
+'POPC-single_POPC_mi130_mx0_bilayer_ns12_zs0A_cob.pdb.inp.yaml' -> 'inp/POPC-single_POPC_mi130_mx0_bilayer_ns12_zs0A_cob.pdb.inp.yaml'
 
-> shape -v -y POPC-single_POPC_mi130_mx0_bilayer_ns12_zs0A_cob.inp.yaml # > YAML_POPC-single_POPC_mi130_mx0_bilayer_ns12_zs0A_cob.log
+> shape -v -y POPC-single_POPC_mi130_mx0_bilayer_ns12_zs0A_cob.pdb.inp.yaml # > YAML_POPC-single_POPC_mi130_mx0_bilayer_ns12_zs0A_cob.pdb.log
 
 ##################################################
 #                                                #
@@ -504,7 +546,7 @@ Will use 'dumpC_POPC-single_POPC_mi130_mx0_bilayer_ns12_zs0A_cob.yaml' found in 
 ##################################################
 
 Parsing input parameters (from CLI or YAML) ...
-renamed 'input-dump.yaml' -> 'dumpY_POPC-single_POPC_mi130_mx0_bilayer_ns12_zs0A_cob.yaml'
+renamed 'POPC-single_POPC_mi130_mx0_bilayer_ns12_zs0A_cob.pdb.inp.yaml' -> 'YAML_POPC-single_POPC_mi130_mx0_bilayer_ns12_zs0A_cob.pdb.inp.yaml'
 
 Output file 'ref/CLI_POPC-single_POPC_mi130_mx0_bilayer_ns12_zs0A_cob.pdb' not found! - NEW CLI TEST PENDING
 
@@ -515,14 +557,13 @@ Output file 'ref/YAML_POPC-single_POPC_mi130_mx0_bilayer_ns12_zs0A_cob.pdb' not 
 Output files 'ref/*_POPC-single_POPC_mi130_mx0_bilayer_ns12_zs0A_cob.pdb' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_POPC-single_POPC_mi130_mx0_bilayer_ns12_zs0A_cob.pdb' -> './ref/CLI_POPC-single_POPC_mi130_mx0_bilayer_ns12_zs0A_cob.pdb'
+renamed 'CLI_POPC-single_POPC_mi130_mx0_bilayer_ns12_zs0A_cob.pdb.inp.yaml' -> './ref/CLI_POPC-single_POPC_mi130_mx0_bilayer_ns12_zs0A_cob.pdb.inp.yaml'
 renamed 'CLI_POPC-single_POPC_mi130_mx0_bilayer_ns12_zs0A_cob.pdb.log' -> './ref/CLI_POPC-single_POPC_mi130_mx0_bilayer_ns12_zs0A_cob.pdb.log'
 renamed 'CLI_POPC-single_POPC_mi130_mx0_bilayer_ns12_zs0A_cob.pdb.yaml' -> './ref/CLI_POPC-single_POPC_mi130_mx0_bilayer_ns12_zs0A_cob.pdb.yaml'
-renamed 'dumpC_POPC-single_POPC_mi130_mx0_bilayer_ns12_zs0A_cob.yaml' -> './ref/dumpC_POPC-single_POPC_mi130_mx0_bilayer_ns12_zs0A_cob.yaml'
-renamed 'dumpY_POPC-single_POPC_mi130_mx0_bilayer_ns12_zs0A_cob.yaml' -> './ref/dumpY_POPC-single_POPC_mi130_mx0_bilayer_ns12_zs0A_cob.yaml'
 renamed 'YAML_POPC-single_POPC_mi130_mx0_bilayer_ns12_zs0A_cob.pdb' -> './ref/YAML_POPC-single_POPC_mi130_mx0_bilayer_ns12_zs0A_cob.pdb'
+renamed 'YAML_POPC-single_POPC_mi130_mx0_bilayer_ns12_zs0A_cob.pdb.inp.yaml' -> './ref/YAML_POPC-single_POPC_mi130_mx0_bilayer_ns12_zs0A_cob.pdb.inp.yaml'
 renamed 'YAML_POPC-single_POPC_mi130_mx0_bilayer_ns12_zs0A_cob.pdb.log' -> './ref/YAML_POPC-single_POPC_mi130_mx0_bilayer_ns12_zs0A_cob.pdb.log'
 renamed 'YAML_POPC-single_POPC_mi130_mx0_bilayer_ns12_zs0A_cob.pdb.yaml' -> './ref/YAML_POPC-single_POPC_mi130_mx0_bilayer_ns12_zs0A_cob.pdb.yaml'
-removed 'POPC-single_POPC_mi130_mx0_bilayer_ns12_zs0A_cob.inp.yaml'
 removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i POPC-single.pdb -o CLI_POPC-single -x .pdb -r POPC -s bilayer --nside=12 --origin=cob --mext=0 --mint=87 # > POPC-single.log
@@ -541,19 +582,18 @@ Parsing input parameters (from CLI or YAML) ...
 
 Looking for pattern: 'CLI_POPC-single_POPC*.pdb' =?= CLI_POPC-single_POPC*.pdb ...
 CONFOUT = CLI_POPC-single_POPC_mi87_mx0_bilayer_ns12_zs0A_cob.pdb
-SUFFIX = POPC_mi87_mx0_bilayer_ns12_zs0A_cob
-renamed 'input-dump.yaml' -> 'dumpC_POPC-single_POPC_mi87_mx0_bilayer_ns12_zs0A_cob.yaml'
+SUFFIX = POPC_mi87_mx0_bilayer_ns12_zs0A_cob.pdb
 
-Input file 'POPC-single_POPC_mi87_mx0_bilayer_ns12_zs0A_cob.inp.yaml' not found in ./ nor './inp'!
+Input file 'POPC-single_POPC_mi87_mx0_bilayer_ns12_zs0A_cob.pdb.inp.yaml' not found in ./ nor './inp'!
 Input file 'POPC-single_POPC_bilayer.inp.yaml'  not found in ./ neither!
 
 
-Will use 'dumpC_POPC-single_POPC_mi87_mx0_bilayer_ns12_zs0A_cob.yaml' found in ./' ...
+Will use 'CLI_POPC-single_POPC_mi87_mx0_bilayer_ns12_zs0A_cob.pdb.inp.yaml' found in ./' ...
 
-'./dumpC_POPC-single_POPC_mi87_mx0_bilayer_ns12_zs0A_cob.yaml' -> 'POPC-single_POPC_mi87_mx0_bilayer_ns12_zs0A_cob.inp.yaml'
-'POPC-single_POPC_mi87_mx0_bilayer_ns12_zs0A_cob.inp.yaml' -> 'inp/POPC-single_POPC_mi87_mx0_bilayer_ns12_zs0A_cob.inp.yaml'
+'./CLI_POPC-single_POPC_mi87_mx0_bilayer_ns12_zs0A_cob.pdb.inp.yaml' -> 'POPC-single_POPC_mi87_mx0_bilayer_ns12_zs0A_cob.pdb.inp.yaml'
+'POPC-single_POPC_mi87_mx0_bilayer_ns12_zs0A_cob.pdb.inp.yaml' -> 'inp/POPC-single_POPC_mi87_mx0_bilayer_ns12_zs0A_cob.pdb.inp.yaml'
 
-> shape -v -y POPC-single_POPC_mi87_mx0_bilayer_ns12_zs0A_cob.inp.yaml # > YAML_POPC-single_POPC_mi87_mx0_bilayer_ns12_zs0A_cob.log
+> shape -v -y POPC-single_POPC_mi87_mx0_bilayer_ns12_zs0A_cob.pdb.inp.yaml # > YAML_POPC-single_POPC_mi87_mx0_bilayer_ns12_zs0A_cob.pdb.log
 
 ##################################################
 #                                                #
@@ -566,7 +606,7 @@ Will use 'dumpC_POPC-single_POPC_mi87_mx0_bilayer_ns12_zs0A_cob.yaml' found in .
 ##################################################
 
 Parsing input parameters (from CLI or YAML) ...
-renamed 'input-dump.yaml' -> 'dumpY_POPC-single_POPC_mi87_mx0_bilayer_ns12_zs0A_cob.yaml'
+renamed 'POPC-single_POPC_mi87_mx0_bilayer_ns12_zs0A_cob.pdb.inp.yaml' -> 'YAML_POPC-single_POPC_mi87_mx0_bilayer_ns12_zs0A_cob.pdb.inp.yaml'
 
 Output file 'ref/CLI_POPC-single_POPC_mi87_mx0_bilayer_ns12_zs0A_cob.pdb' not found! - NEW CLI TEST PENDING
 
@@ -577,14 +617,13 @@ Output file 'ref/YAML_POPC-single_POPC_mi87_mx0_bilayer_ns12_zs0A_cob.pdb' not f
 Output files 'ref/*_POPC-single_POPC_mi87_mx0_bilayer_ns12_zs0A_cob.pdb' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_POPC-single_POPC_mi87_mx0_bilayer_ns12_zs0A_cob.pdb' -> './ref/CLI_POPC-single_POPC_mi87_mx0_bilayer_ns12_zs0A_cob.pdb'
+renamed 'CLI_POPC-single_POPC_mi87_mx0_bilayer_ns12_zs0A_cob.pdb.inp.yaml' -> './ref/CLI_POPC-single_POPC_mi87_mx0_bilayer_ns12_zs0A_cob.pdb.inp.yaml'
 renamed 'CLI_POPC-single_POPC_mi87_mx0_bilayer_ns12_zs0A_cob.pdb.log' -> './ref/CLI_POPC-single_POPC_mi87_mx0_bilayer_ns12_zs0A_cob.pdb.log'
 renamed 'CLI_POPC-single_POPC_mi87_mx0_bilayer_ns12_zs0A_cob.pdb.yaml' -> './ref/CLI_POPC-single_POPC_mi87_mx0_bilayer_ns12_zs0A_cob.pdb.yaml'
-renamed 'dumpC_POPC-single_POPC_mi87_mx0_bilayer_ns12_zs0A_cob.yaml' -> './ref/dumpC_POPC-single_POPC_mi87_mx0_bilayer_ns12_zs0A_cob.yaml'
-renamed 'dumpY_POPC-single_POPC_mi87_mx0_bilayer_ns12_zs0A_cob.yaml' -> './ref/dumpY_POPC-single_POPC_mi87_mx0_bilayer_ns12_zs0A_cob.yaml'
 renamed 'YAML_POPC-single_POPC_mi87_mx0_bilayer_ns12_zs0A_cob.pdb' -> './ref/YAML_POPC-single_POPC_mi87_mx0_bilayer_ns12_zs0A_cob.pdb'
+renamed 'YAML_POPC-single_POPC_mi87_mx0_bilayer_ns12_zs0A_cob.pdb.inp.yaml' -> './ref/YAML_POPC-single_POPC_mi87_mx0_bilayer_ns12_zs0A_cob.pdb.inp.yaml'
 renamed 'YAML_POPC-single_POPC_mi87_mx0_bilayer_ns12_zs0A_cob.pdb.log' -> './ref/YAML_POPC-single_POPC_mi87_mx0_bilayer_ns12_zs0A_cob.pdb.log'
 renamed 'YAML_POPC-single_POPC_mi87_mx0_bilayer_ns12_zs0A_cob.pdb.yaml' -> './ref/YAML_POPC-single_POPC_mi87_mx0_bilayer_ns12_zs0A_cob.pdb.yaml'
-removed 'POPC-single_POPC_mi87_mx0_bilayer_ns12_zs0A_cob.inp.yaml'
 removed 'CLI_YAML.diff'
 
 > smiles -v --dio=inp,. -i SDS.sml -o CLI_SDS -x .pdb -r C12SO4  # > SDS.log
@@ -602,19 +641,18 @@ removed 'CLI_YAML.diff'
 
 Looking for pattern: 'CLI_SDS_C12SO4*.pdb' =?= CLI_SDS_C12SO4*.pdb ...
 CONFOUT = CLI_SDS_C12SO4_smiles.pdb
-SUFFIX = C12SO4_smiles
-renamed 'input-dump.yaml' -> 'dumpC_SDS_C12SO4_smiles.yaml'
+SUFFIX = C12SO4_smiles.pdb
 
-Input file 'SDS_C12SO4_smiles.inp.yaml' not found in ./ nor './inp'!
+Input file 'SDS_C12SO4_smiles.pdb.inp.yaml' not found in ./ nor './inp'!
 Input file 'SDS_C12SO4_smiles.inp.yaml'  not found in ./ neither!
 
 
-Will use 'dumpC_SDS_C12SO4_smiles.yaml' found in ./' ...
+Will use 'CLI_SDS_C12SO4_smiles.pdb.inp.yaml' found in ./' ...
 
-'./dumpC_SDS_C12SO4_smiles.yaml' -> 'SDS_C12SO4_smiles.inp.yaml'
-'SDS_C12SO4_smiles.inp.yaml' -> 'inp/SDS_C12SO4_smiles.inp.yaml'
+'./CLI_SDS_C12SO4_smiles.pdb.inp.yaml' -> 'SDS_C12SO4_smiles.pdb.inp.yaml'
+'SDS_C12SO4_smiles.pdb.inp.yaml' -> 'inp/SDS_C12SO4_smiles.pdb.inp.yaml'
 
-> smiles -v -y SDS_C12SO4_smiles.inp.yaml # > YAML_SDS_C12SO4_smiles.log
+> smiles -v -y SDS_C12SO4_smiles.pdb.inp.yaml # > YAML_SDS_C12SO4_smiles.pdb.log
 
 ##################################################
 #                                                #
@@ -626,7 +664,7 @@ Will use 'dumpC_SDS_C12SO4_smiles.yaml' found in ./' ...
 #                                                #
 ##################################################
 
-renamed 'input-dump.yaml' -> 'dumpY_SDS_C12SO4_smiles.yaml'
+renamed 'SDS_C12SO4_smiles.pdb.inp.yaml' -> 'YAML_SDS_C12SO4_smiles.pdb.inp.yaml'
 
 Output file 'ref/CLI_SDS_C12SO4_smiles.pdb' not found! - NEW CLI TEST PENDING
 
@@ -637,14 +675,13 @@ Output file 'ref/YAML_SDS_C12SO4_smiles.pdb' not found! - NEW YAML TEST PENDING
 Output files 'ref/*_SDS_C12SO4_smiles.pdb' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_SDS_C12SO4_smiles.pdb' -> './ref/CLI_SDS_C12SO4_smiles.pdb'
+renamed 'CLI_SDS_C12SO4_smiles.pdb.inp.yaml' -> './ref/CLI_SDS_C12SO4_smiles.pdb.inp.yaml'
 renamed 'CLI_SDS_C12SO4_smiles.pdb.log' -> './ref/CLI_SDS_C12SO4_smiles.pdb.log'
 renamed 'CLI_SDS_C12SO4_smiles.pdb.yaml' -> './ref/CLI_SDS_C12SO4_smiles.pdb.yaml'
-renamed 'dumpC_SDS_C12SO4_smiles.yaml' -> './ref/dumpC_SDS_C12SO4_smiles.yaml'
-renamed 'dumpY_SDS_C12SO4_smiles.yaml' -> './ref/dumpY_SDS_C12SO4_smiles.yaml'
 renamed 'YAML_SDS_C12SO4_smiles.pdb' -> './ref/YAML_SDS_C12SO4_smiles.pdb'
+renamed 'YAML_SDS_C12SO4_smiles.pdb.inp.yaml' -> './ref/YAML_SDS_C12SO4_smiles.pdb.inp.yaml'
 renamed 'YAML_SDS_C12SO4_smiles.pdb.log' -> './ref/YAML_SDS_C12SO4_smiles.pdb.log'
 renamed 'YAML_SDS_C12SO4_smiles.pdb.yaml' -> './ref/YAML_SDS_C12SO4_smiles.pdb.yaml'
-removed 'SDS_C12SO4_smiles.inp.yaml'
 removed 'CLI_YAML.diff'
 
 > smiles -v --dio=inp,. -i SDS.sml -o CLI_SDS -x .pdb -r SO4C12  # > SDS.log
@@ -662,19 +699,18 @@ removed 'CLI_YAML.diff'
 
 Looking for pattern: 'CLI_SDS_SO4C12*.pdb' =?= CLI_SDS_SO4C12*.pdb ...
 CONFOUT = CLI_SDS_SO4C12_smiles.pdb
-SUFFIX = SO4C12_smiles
-renamed 'input-dump.yaml' -> 'dumpC_SDS_SO4C12_smiles.yaml'
+SUFFIX = SO4C12_smiles.pdb
 
-Input file 'SDS_SO4C12_smiles.inp.yaml' not found in ./ nor './inp'!
+Input file 'SDS_SO4C12_smiles.pdb.inp.yaml' not found in ./ nor './inp'!
 Input file 'SDS_SO4C12_smiles.inp.yaml'  not found in ./ neither!
 
 
-Will use 'dumpC_SDS_SO4C12_smiles.yaml' found in ./' ...
+Will use 'CLI_SDS_SO4C12_smiles.pdb.inp.yaml' found in ./' ...
 
-'./dumpC_SDS_SO4C12_smiles.yaml' -> 'SDS_SO4C12_smiles.inp.yaml'
-'SDS_SO4C12_smiles.inp.yaml' -> 'inp/SDS_SO4C12_smiles.inp.yaml'
+'./CLI_SDS_SO4C12_smiles.pdb.inp.yaml' -> 'SDS_SO4C12_smiles.pdb.inp.yaml'
+'SDS_SO4C12_smiles.pdb.inp.yaml' -> 'inp/SDS_SO4C12_smiles.pdb.inp.yaml'
 
-> smiles -v -y SDS_SO4C12_smiles.inp.yaml # > YAML_SDS_SO4C12_smiles.log
+> smiles -v -y SDS_SO4C12_smiles.pdb.inp.yaml # > YAML_SDS_SO4C12_smiles.pdb.log
 
 ##################################################
 #                                                #
@@ -686,7 +722,7 @@ Will use 'dumpC_SDS_SO4C12_smiles.yaml' found in ./' ...
 #                                                #
 ##################################################
 
-renamed 'input-dump.yaml' -> 'dumpY_SDS_SO4C12_smiles.yaml'
+renamed 'SDS_SO4C12_smiles.pdb.inp.yaml' -> 'YAML_SDS_SO4C12_smiles.pdb.inp.yaml'
 
 Output file 'ref/CLI_SDS_SO4C12_smiles.pdb' not found! - NEW CLI TEST PENDING
 
@@ -697,14 +733,13 @@ Output file 'ref/YAML_SDS_SO4C12_smiles.pdb' not found! - NEW YAML TEST PENDING
 Output files 'ref/*_SDS_SO4C12_smiles.pdb' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_SDS_SO4C12_smiles.pdb' -> './ref/CLI_SDS_SO4C12_smiles.pdb'
+renamed 'CLI_SDS_SO4C12_smiles.pdb.inp.yaml' -> './ref/CLI_SDS_SO4C12_smiles.pdb.inp.yaml'
 renamed 'CLI_SDS_SO4C12_smiles.pdb.log' -> './ref/CLI_SDS_SO4C12_smiles.pdb.log'
 renamed 'CLI_SDS_SO4C12_smiles.pdb.yaml' -> './ref/CLI_SDS_SO4C12_smiles.pdb.yaml'
-renamed 'dumpC_SDS_SO4C12_smiles.yaml' -> './ref/dumpC_SDS_SO4C12_smiles.yaml'
-renamed 'dumpY_SDS_SO4C12_smiles.yaml' -> './ref/dumpY_SDS_SO4C12_smiles.yaml'
 renamed 'YAML_SDS_SO4C12_smiles.pdb' -> './ref/YAML_SDS_SO4C12_smiles.pdb'
+renamed 'YAML_SDS_SO4C12_smiles.pdb.inp.yaml' -> './ref/YAML_SDS_SO4C12_smiles.pdb.inp.yaml'
 renamed 'YAML_SDS_SO4C12_smiles.pdb.log' -> './ref/YAML_SDS_SO4C12_smiles.pdb.log'
 renamed 'YAML_SDS_SO4C12_smiles.pdb.yaml' -> './ref/YAML_SDS_SO4C12_smiles.pdb.yaml'
-removed 'SDS_SO4C12_smiles.inp.yaml'
 removed 'CLI_YAML.diff'
 
 > smiles -v --dio=inp,. -i SDS.sml -o CLI_SDS -x .pdb -r C12SO4 --alignz # > SDS.log
@@ -722,19 +757,18 @@ removed 'CLI_YAML.diff'
 
 Looking for pattern: 'CLI_SDS_C12SO4*.pdb' =?= CLI_SDS_C12SO4*.pdb ...
 CONFOUT = CLI_SDS_C12SO4_smiles_az.pdb
-SUFFIX = C12SO4_smiles_az
-renamed 'input-dump.yaml' -> 'dumpC_SDS_C12SO4_smiles_az.yaml'
+SUFFIX = C12SO4_smiles_az.pdb
 
-Input file 'SDS_C12SO4_smiles_az.inp.yaml' not found in ./ nor './inp'!
+Input file 'SDS_C12SO4_smiles_az.pdb.inp.yaml' not found in ./ nor './inp'!
 Input file 'SDS_C12SO4_smiles.inp.yaml'  not found in ./ neither!
 
 
-Will use 'dumpC_SDS_C12SO4_smiles_az.yaml' found in ./' ...
+Will use 'CLI_SDS_C12SO4_smiles_az.pdb.inp.yaml' found in ./' ...
 
-'./dumpC_SDS_C12SO4_smiles_az.yaml' -> 'SDS_C12SO4_smiles_az.inp.yaml'
-'SDS_C12SO4_smiles_az.inp.yaml' -> 'inp/SDS_C12SO4_smiles_az.inp.yaml'
+'./CLI_SDS_C12SO4_smiles_az.pdb.inp.yaml' -> 'SDS_C12SO4_smiles_az.pdb.inp.yaml'
+'SDS_C12SO4_smiles_az.pdb.inp.yaml' -> 'inp/SDS_C12SO4_smiles_az.pdb.inp.yaml'
 
-> smiles -v -y SDS_C12SO4_smiles_az.inp.yaml # > YAML_SDS_C12SO4_smiles_az.log
+> smiles -v -y SDS_C12SO4_smiles_az.pdb.inp.yaml # > YAML_SDS_C12SO4_smiles_az.pdb.log
 
 ##################################################
 #                                                #
@@ -746,7 +780,7 @@ Will use 'dumpC_SDS_C12SO4_smiles_az.yaml' found in ./' ...
 #                                                #
 ##################################################
 
-renamed 'input-dump.yaml' -> 'dumpY_SDS_C12SO4_smiles_az.yaml'
+renamed 'SDS_C12SO4_smiles_az.pdb.inp.yaml' -> 'YAML_SDS_C12SO4_smiles_az.pdb.inp.yaml'
 
 Output file 'ref/CLI_SDS_C12SO4_smiles_az.pdb' not found! - NEW CLI TEST PENDING
 
@@ -757,14 +791,13 @@ Output file 'ref/YAML_SDS_C12SO4_smiles_az.pdb' not found! - NEW YAML TEST PENDI
 Output files 'ref/*_SDS_C12SO4_smiles_az.pdb' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_SDS_C12SO4_smiles_az.pdb' -> './ref/CLI_SDS_C12SO4_smiles_az.pdb'
+renamed 'CLI_SDS_C12SO4_smiles_az.pdb.inp.yaml' -> './ref/CLI_SDS_C12SO4_smiles_az.pdb.inp.yaml'
 renamed 'CLI_SDS_C12SO4_smiles_az.pdb.log' -> './ref/CLI_SDS_C12SO4_smiles_az.pdb.log'
 renamed 'CLI_SDS_C12SO4_smiles_az.pdb.yaml' -> './ref/CLI_SDS_C12SO4_smiles_az.pdb.yaml'
-renamed 'dumpC_SDS_C12SO4_smiles_az.yaml' -> './ref/dumpC_SDS_C12SO4_smiles_az.yaml'
-renamed 'dumpY_SDS_C12SO4_smiles_az.yaml' -> './ref/dumpY_SDS_C12SO4_smiles_az.yaml'
 renamed 'YAML_SDS_C12SO4_smiles_az.pdb' -> './ref/YAML_SDS_C12SO4_smiles_az.pdb'
+renamed 'YAML_SDS_C12SO4_smiles_az.pdb.inp.yaml' -> './ref/YAML_SDS_C12SO4_smiles_az.pdb.inp.yaml'
 renamed 'YAML_SDS_C12SO4_smiles_az.pdb.log' -> './ref/YAML_SDS_C12SO4_smiles_az.pdb.log'
 renamed 'YAML_SDS_C12SO4_smiles_az.pdb.yaml' -> './ref/YAML_SDS_C12SO4_smiles_az.pdb.yaml'
-removed 'SDS_C12SO4_smiles_az.inp.yaml'
 removed 'CLI_YAML.diff'
 
 > smiles -v --dio=inp,. -i SDS.sml -o CLI_SDS -x .pdb -r SO4C12 --alignz # > SDS.log
@@ -782,19 +815,18 @@ removed 'CLI_YAML.diff'
 
 Looking for pattern: 'CLI_SDS_SO4C12*.pdb' =?= CLI_SDS_SO4C12*.pdb ...
 CONFOUT = CLI_SDS_SO4C12_smiles_az.pdb
-SUFFIX = SO4C12_smiles_az
-renamed 'input-dump.yaml' -> 'dumpC_SDS_SO4C12_smiles_az.yaml'
+SUFFIX = SO4C12_smiles_az.pdb
 
-Input file 'SDS_SO4C12_smiles_az.inp.yaml' not found in ./ nor './inp'!
+Input file 'SDS_SO4C12_smiles_az.pdb.inp.yaml' not found in ./ nor './inp'!
 Input file 'SDS_SO4C12_smiles.inp.yaml'  not found in ./ neither!
 
 
-Will use 'dumpC_SDS_SO4C12_smiles_az.yaml' found in ./' ...
+Will use 'CLI_SDS_SO4C12_smiles_az.pdb.inp.yaml' found in ./' ...
 
-'./dumpC_SDS_SO4C12_smiles_az.yaml' -> 'SDS_SO4C12_smiles_az.inp.yaml'
-'SDS_SO4C12_smiles_az.inp.yaml' -> 'inp/SDS_SO4C12_smiles_az.inp.yaml'
+'./CLI_SDS_SO4C12_smiles_az.pdb.inp.yaml' -> 'SDS_SO4C12_smiles_az.pdb.inp.yaml'
+'SDS_SO4C12_smiles_az.pdb.inp.yaml' -> 'inp/SDS_SO4C12_smiles_az.pdb.inp.yaml'
 
-> smiles -v -y SDS_SO4C12_smiles_az.inp.yaml # > YAML_SDS_SO4C12_smiles_az.log
+> smiles -v -y SDS_SO4C12_smiles_az.pdb.inp.yaml # > YAML_SDS_SO4C12_smiles_az.pdb.log
 
 ##################################################
 #                                                #
@@ -806,7 +838,7 @@ Will use 'dumpC_SDS_SO4C12_smiles_az.yaml' found in ./' ...
 #                                                #
 ##################################################
 
-renamed 'input-dump.yaml' -> 'dumpY_SDS_SO4C12_smiles_az.yaml'
+renamed 'SDS_SO4C12_smiles_az.pdb.inp.yaml' -> 'YAML_SDS_SO4C12_smiles_az.pdb.inp.yaml'
 
 Output file 'ref/CLI_SDS_SO4C12_smiles_az.pdb' not found! - NEW CLI TEST PENDING
 
@@ -817,14 +849,13 @@ Output file 'ref/YAML_SDS_SO4C12_smiles_az.pdb' not found! - NEW YAML TEST PENDI
 Output files 'ref/*_SDS_SO4C12_smiles_az.pdb' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_SDS_SO4C12_smiles_az.pdb' -> './ref/CLI_SDS_SO4C12_smiles_az.pdb'
+renamed 'CLI_SDS_SO4C12_smiles_az.pdb.inp.yaml' -> './ref/CLI_SDS_SO4C12_smiles_az.pdb.inp.yaml'
 renamed 'CLI_SDS_SO4C12_smiles_az.pdb.log' -> './ref/CLI_SDS_SO4C12_smiles_az.pdb.log'
 renamed 'CLI_SDS_SO4C12_smiles_az.pdb.yaml' -> './ref/CLI_SDS_SO4C12_smiles_az.pdb.yaml'
-renamed 'dumpC_SDS_SO4C12_smiles_az.yaml' -> './ref/dumpC_SDS_SO4C12_smiles_az.yaml'
-renamed 'dumpY_SDS_SO4C12_smiles_az.yaml' -> './ref/dumpY_SDS_SO4C12_smiles_az.yaml'
 renamed 'YAML_SDS_SO4C12_smiles_az.pdb' -> './ref/YAML_SDS_SO4C12_smiles_az.pdb'
+renamed 'YAML_SDS_SO4C12_smiles_az.pdb.inp.yaml' -> './ref/YAML_SDS_SO4C12_smiles_az.pdb.inp.yaml'
 renamed 'YAML_SDS_SO4C12_smiles_az.pdb.log' -> './ref/YAML_SDS_SO4C12_smiles_az.pdb.log'
 renamed 'YAML_SDS_SO4C12_smiles_az.pdb.yaml' -> './ref/YAML_SDS_SO4C12_smiles_az.pdb.yaml'
-removed 'SDS_SO4C12_smiles_az.inp.yaml'
 removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i GRO_SO4C12_smiles.gro -o CLI_GRO_SO4C12_smiles -x .pdb -r SDS -s ring -l 15 # > GRO_SO4C12_smiles.log
@@ -840,25 +871,30 @@ removed 'CLI_YAML.diff'
 ##################################################
 
 Parsing input parameters (from CLI or YAML) ...
- WARNING! Attribute rmin was auto-updated to 1.1936620731892151 due to the changes in one of it's prime attributes
- WARNING! The number of mint indices 0 < 1 (number of species read in) - resetting ...
- WARNING! The number of mext indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py.update::
+    Attribute rmin was auto-updated to 1.1936620731892151 due to the changes in one of it's prime attributes
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 1 (number of species read in) - resetting ...
 
 Looking for pattern: 'CLI_GRO_SO4C12_smiles_SDS*.pdb' =?= CLI_GRO_SO4C12_smiles_SDS*.pdb ...
 CONFOUT = CLI_GRO_SO4C12_smiles_SDS_ring_lr15_cr11.94A.pdb
-SUFFIX = SDS_ring_lr15_cr11.94A
-renamed 'input-dump.yaml' -> 'dumpC_GRO_SO4C12_smiles_SDS_ring_lr15_cr11.94A.yaml'
+SUFFIX = SDS_ring_lr15_cr11.94A.pdb
 
-Input file 'GRO_SO4C12_smiles_SDS_ring_lr15_cr11.94A.inp.yaml' not found in ./ nor './inp'!
+Input file 'GRO_SO4C12_smiles_SDS_ring_lr15_cr11.94A.pdb.inp.yaml' not found in ./ nor './inp'!
 Input file 'GRO_SO4C12_smiles_SDS_ring.inp.yaml'  not found in ./ neither!
 
 
-Will use 'dumpC_GRO_SO4C12_smiles_SDS_ring_lr15_cr11.94A.yaml' found in ./' ...
+Will use 'CLI_GRO_SO4C12_smiles_SDS_ring_lr15_cr11.94A.pdb.inp.yaml' found in ./' ...
 
-'./dumpC_GRO_SO4C12_smiles_SDS_ring_lr15_cr11.94A.yaml' -> 'GRO_SO4C12_smiles_SDS_ring_lr15_cr11.94A.inp.yaml'
-'GRO_SO4C12_smiles_SDS_ring_lr15_cr11.94A.inp.yaml' -> 'inp/GRO_SO4C12_smiles_SDS_ring_lr15_cr11.94A.inp.yaml'
+'./CLI_GRO_SO4C12_smiles_SDS_ring_lr15_cr11.94A.pdb.inp.yaml' -> 'GRO_SO4C12_smiles_SDS_ring_lr15_cr11.94A.pdb.inp.yaml'
+'GRO_SO4C12_smiles_SDS_ring_lr15_cr11.94A.pdb.inp.yaml' -> 'inp/GRO_SO4C12_smiles_SDS_ring_lr15_cr11.94A.pdb.inp.yaml'
 
-> shape -v -y GRO_SO4C12_smiles_SDS_ring_lr15_cr11.94A.inp.yaml # > YAML_GRO_SO4C12_smiles_SDS_ring_lr15_cr11.94A.log
+> shape -v -y GRO_SO4C12_smiles_SDS_ring_lr15_cr11.94A.pdb.inp.yaml # > YAML_GRO_SO4C12_smiles_SDS_ring_lr15_cr11.94A.pdb.log
 
 ##################################################
 #                                                #
@@ -871,9 +907,13 @@ Will use 'dumpC_GRO_SO4C12_smiles_SDS_ring_lr15_cr11.94A.yaml' found in ./' ...
 ##################################################
 
 Parsing input parameters (from CLI or YAML) ...
- WARNING! The number of mint indices 0 < 1 (number of species read in) - resetting ...
- WARNING! The number of mext indices 0 < 1 (number of species read in) - resetting ...
-renamed 'input-dump.yaml' -> 'dumpY_GRO_SO4C12_smiles_SDS_ring_lr15_cr11.94A.yaml'
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 1 (number of species read in) - resetting ...
+renamed 'GRO_SO4C12_smiles_SDS_ring_lr15_cr11.94A.pdb.inp.yaml' -> 'YAML_GRO_SO4C12_smiles_SDS_ring_lr15_cr11.94A.pdb.inp.yaml'
 
 Output file 'ref/CLI_GRO_SO4C12_smiles_SDS_ring_lr15_cr11.94A.pdb' not found! - NEW CLI TEST PENDING
 
@@ -884,14 +924,13 @@ Output file 'ref/YAML_GRO_SO4C12_smiles_SDS_ring_lr15_cr11.94A.pdb' not found! -
 Output files 'ref/*_GRO_SO4C12_smiles_SDS_ring_lr15_cr11.94A.pdb' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_GRO_SO4C12_smiles_SDS_ring_lr15_cr11.94A.pdb' -> './ref/CLI_GRO_SO4C12_smiles_SDS_ring_lr15_cr11.94A.pdb'
+renamed 'CLI_GRO_SO4C12_smiles_SDS_ring_lr15_cr11.94A.pdb.inp.yaml' -> './ref/CLI_GRO_SO4C12_smiles_SDS_ring_lr15_cr11.94A.pdb.inp.yaml'
 renamed 'CLI_GRO_SO4C12_smiles_SDS_ring_lr15_cr11.94A.pdb.log' -> './ref/CLI_GRO_SO4C12_smiles_SDS_ring_lr15_cr11.94A.pdb.log'
 renamed 'CLI_GRO_SO4C12_smiles_SDS_ring_lr15_cr11.94A.pdb.yaml' -> './ref/CLI_GRO_SO4C12_smiles_SDS_ring_lr15_cr11.94A.pdb.yaml'
-renamed 'dumpC_GRO_SO4C12_smiles_SDS_ring_lr15_cr11.94A.yaml' -> './ref/dumpC_GRO_SO4C12_smiles_SDS_ring_lr15_cr11.94A.yaml'
-renamed 'dumpY_GRO_SO4C12_smiles_SDS_ring_lr15_cr11.94A.yaml' -> './ref/dumpY_GRO_SO4C12_smiles_SDS_ring_lr15_cr11.94A.yaml'
 renamed 'YAML_GRO_SO4C12_smiles_SDS_ring_lr15_cr11.94A.pdb' -> './ref/YAML_GRO_SO4C12_smiles_SDS_ring_lr15_cr11.94A.pdb'
+renamed 'YAML_GRO_SO4C12_smiles_SDS_ring_lr15_cr11.94A.pdb.inp.yaml' -> './ref/YAML_GRO_SO4C12_smiles_SDS_ring_lr15_cr11.94A.pdb.inp.yaml'
 renamed 'YAML_GRO_SO4C12_smiles_SDS_ring_lr15_cr11.94A.pdb.log' -> './ref/YAML_GRO_SO4C12_smiles_SDS_ring_lr15_cr11.94A.pdb.log'
 renamed 'YAML_GRO_SO4C12_smiles_SDS_ring_lr15_cr11.94A.pdb.yaml' -> './ref/YAML_GRO_SO4C12_smiles_SDS_ring_lr15_cr11.94A.pdb.yaml'
-removed 'GRO_SO4C12_smiles_SDS_ring_lr15_cr11.94A.inp.yaml'
 removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i PDB_SO4C12_smiles.pdb -o CLI_PDB_SO4C12_smiles -x .gro -r SDS -s ring -l 15 # > PDB_SO4C12_smiles.log
@@ -907,25 +946,30 @@ removed 'CLI_YAML.diff'
 ##################################################
 
 Parsing input parameters (from CLI or YAML) ...
- WARNING! Attribute rmin was auto-updated to 1.1936620731892151 due to the changes in one of it's prime attributes
- WARNING! The number of mint indices 0 < 1 (number of species read in) - resetting ...
- WARNING! The number of mext indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py.update::
+    Attribute rmin was auto-updated to 1.1936620731892151 due to the changes in one of it's prime attributes
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 1 (number of species read in) - resetting ...
 
 Looking for pattern: 'CLI_PDB_SO4C12_smiles_SDS*.gro' =?= CLI_PDB_SO4C12_smiles_SDS*.gro ...
 CONFOUT = CLI_PDB_SO4C12_smiles_SDS_ring_lr15_cr11.94A.gro
-SUFFIX = SDS_ring_lr15_cr11.94A
-renamed 'input-dump.yaml' -> 'dumpC_PDB_SO4C12_smiles_SDS_ring_lr15_cr11.94A.yaml'
+SUFFIX = SDS_ring_lr15_cr11.94A.gro
 
-Input file 'PDB_SO4C12_smiles_SDS_ring_lr15_cr11.94A.inp.yaml' not found in ./ nor './inp'!
+Input file 'PDB_SO4C12_smiles_SDS_ring_lr15_cr11.94A.gro.inp.yaml' not found in ./ nor './inp'!
 Input file 'PDB_SO4C12_smiles_SDS_ring.inp.yaml'  not found in ./ neither!
 
 
-Will use 'dumpC_PDB_SO4C12_smiles_SDS_ring_lr15_cr11.94A.yaml' found in ./' ...
+Will use 'CLI_PDB_SO4C12_smiles_SDS_ring_lr15_cr11.94A.gro.inp.yaml' found in ./' ...
 
-'./dumpC_PDB_SO4C12_smiles_SDS_ring_lr15_cr11.94A.yaml' -> 'PDB_SO4C12_smiles_SDS_ring_lr15_cr11.94A.inp.yaml'
-'PDB_SO4C12_smiles_SDS_ring_lr15_cr11.94A.inp.yaml' -> 'inp/PDB_SO4C12_smiles_SDS_ring_lr15_cr11.94A.inp.yaml'
+'./CLI_PDB_SO4C12_smiles_SDS_ring_lr15_cr11.94A.gro.inp.yaml' -> 'PDB_SO4C12_smiles_SDS_ring_lr15_cr11.94A.gro.inp.yaml'
+'PDB_SO4C12_smiles_SDS_ring_lr15_cr11.94A.gro.inp.yaml' -> 'inp/PDB_SO4C12_smiles_SDS_ring_lr15_cr11.94A.gro.inp.yaml'
 
-> shape -v -y PDB_SO4C12_smiles_SDS_ring_lr15_cr11.94A.inp.yaml # > YAML_PDB_SO4C12_smiles_SDS_ring_lr15_cr11.94A.log
+> shape -v -y PDB_SO4C12_smiles_SDS_ring_lr15_cr11.94A.gro.inp.yaml # > YAML_PDB_SO4C12_smiles_SDS_ring_lr15_cr11.94A.gro.log
 
 ##################################################
 #                                                #
@@ -938,9 +982,13 @@ Will use 'dumpC_PDB_SO4C12_smiles_SDS_ring_lr15_cr11.94A.yaml' found in ./' ...
 ##################################################
 
 Parsing input parameters (from CLI or YAML) ...
- WARNING! The number of mint indices 0 < 1 (number of species read in) - resetting ...
- WARNING! The number of mext indices 0 < 1 (number of species read in) - resetting ...
-renamed 'input-dump.yaml' -> 'dumpY_PDB_SO4C12_smiles_SDS_ring_lr15_cr11.94A.yaml'
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 1 (number of species read in) - resetting ...
+renamed 'PDB_SO4C12_smiles_SDS_ring_lr15_cr11.94A.gro.inp.yaml' -> 'YAML_PDB_SO4C12_smiles_SDS_ring_lr15_cr11.94A.gro.inp.yaml'
 
 Output file 'ref/CLI_PDB_SO4C12_smiles_SDS_ring_lr15_cr11.94A.gro' not found! - NEW CLI TEST PENDING
 
@@ -951,14 +999,13 @@ Output file 'ref/YAML_PDB_SO4C12_smiles_SDS_ring_lr15_cr11.94A.gro' not found! -
 Output files 'ref/*_PDB_SO4C12_smiles_SDS_ring_lr15_cr11.94A.gro' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_PDB_SO4C12_smiles_SDS_ring_lr15_cr11.94A.gro' -> './ref/CLI_PDB_SO4C12_smiles_SDS_ring_lr15_cr11.94A.gro'
+renamed 'CLI_PDB_SO4C12_smiles_SDS_ring_lr15_cr11.94A.gro.inp.yaml' -> './ref/CLI_PDB_SO4C12_smiles_SDS_ring_lr15_cr11.94A.gro.inp.yaml'
 renamed 'CLI_PDB_SO4C12_smiles_SDS_ring_lr15_cr11.94A.gro.log' -> './ref/CLI_PDB_SO4C12_smiles_SDS_ring_lr15_cr11.94A.gro.log'
 renamed 'CLI_PDB_SO4C12_smiles_SDS_ring_lr15_cr11.94A.gro.yaml' -> './ref/CLI_PDB_SO4C12_smiles_SDS_ring_lr15_cr11.94A.gro.yaml'
-renamed 'dumpC_PDB_SO4C12_smiles_SDS_ring_lr15_cr11.94A.yaml' -> './ref/dumpC_PDB_SO4C12_smiles_SDS_ring_lr15_cr11.94A.yaml'
-renamed 'dumpY_PDB_SO4C12_smiles_SDS_ring_lr15_cr11.94A.yaml' -> './ref/dumpY_PDB_SO4C12_smiles_SDS_ring_lr15_cr11.94A.yaml'
 renamed 'YAML_PDB_SO4C12_smiles_SDS_ring_lr15_cr11.94A.gro' -> './ref/YAML_PDB_SO4C12_smiles_SDS_ring_lr15_cr11.94A.gro'
+renamed 'YAML_PDB_SO4C12_smiles_SDS_ring_lr15_cr11.94A.gro.inp.yaml' -> './ref/YAML_PDB_SO4C12_smiles_SDS_ring_lr15_cr11.94A.gro.inp.yaml'
 renamed 'YAML_PDB_SO4C12_smiles_SDS_ring_lr15_cr11.94A.gro.log' -> './ref/YAML_PDB_SO4C12_smiles_SDS_ring_lr15_cr11.94A.gro.log'
 renamed 'YAML_PDB_SO4C12_smiles_SDS_ring_lr15_cr11.94A.gro.yaml' -> './ref/YAML_PDB_SO4C12_smiles_SDS_ring_lr15_cr11.94A.gro.yaml'
-removed 'PDB_SO4C12_smiles_SDS_ring_lr15_cr11.94A.inp.yaml'
 removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i PDB_C12SO4_smiles_az.pdb -o CLI_PDB_C12SO4_smiles_az -x .pdb -r SDS -s ring -l 15 # > PDB_C12SO4_smiles_az.log
@@ -974,25 +1021,30 @@ removed 'CLI_YAML.diff'
 ##################################################
 
 Parsing input parameters (from CLI or YAML) ...
- WARNING! Attribute rmin was auto-updated to 1.1936620731892151 due to the changes in one of it's prime attributes
- WARNING! The number of mint indices 0 < 1 (number of species read in) - resetting ...
- WARNING! The number of mext indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py.update::
+    Attribute rmin was auto-updated to 1.1936620731892151 due to the changes in one of it's prime attributes
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 1 (number of species read in) - resetting ...
 
 Looking for pattern: 'CLI_PDB_C12SO4_smiles_az_SDS*.pdb' =?= CLI_PDB_C12SO4_smiles_az_SDS*.pdb ...
 CONFOUT = CLI_PDB_C12SO4_smiles_az_SDS_ring_lr15_cr11.94A.pdb
-SUFFIX = SDS_ring_lr15_cr11.94A
-renamed 'input-dump.yaml' -> 'dumpC_PDB_C12SO4_smiles_az_SDS_ring_lr15_cr11.94A.yaml'
+SUFFIX = SDS_ring_lr15_cr11.94A.pdb
 
-Input file 'PDB_C12SO4_smiles_az_SDS_ring_lr15_cr11.94A.inp.yaml' not found in ./ nor './inp'!
+Input file 'PDB_C12SO4_smiles_az_SDS_ring_lr15_cr11.94A.pdb.inp.yaml' not found in ./ nor './inp'!
 Input file 'PDB_C12SO4_smiles_az_SDS_ring.inp.yaml'  not found in ./ neither!
 
 
-Will use 'dumpC_PDB_C12SO4_smiles_az_SDS_ring_lr15_cr11.94A.yaml' found in ./' ...
+Will use 'CLI_PDB_C12SO4_smiles_az_SDS_ring_lr15_cr11.94A.pdb.inp.yaml' found in ./' ...
 
-'./dumpC_PDB_C12SO4_smiles_az_SDS_ring_lr15_cr11.94A.yaml' -> 'PDB_C12SO4_smiles_az_SDS_ring_lr15_cr11.94A.inp.yaml'
-'PDB_C12SO4_smiles_az_SDS_ring_lr15_cr11.94A.inp.yaml' -> 'inp/PDB_C12SO4_smiles_az_SDS_ring_lr15_cr11.94A.inp.yaml'
+'./CLI_PDB_C12SO4_smiles_az_SDS_ring_lr15_cr11.94A.pdb.inp.yaml' -> 'PDB_C12SO4_smiles_az_SDS_ring_lr15_cr11.94A.pdb.inp.yaml'
+'PDB_C12SO4_smiles_az_SDS_ring_lr15_cr11.94A.pdb.inp.yaml' -> 'inp/PDB_C12SO4_smiles_az_SDS_ring_lr15_cr11.94A.pdb.inp.yaml'
 
-> shape -v -y PDB_C12SO4_smiles_az_SDS_ring_lr15_cr11.94A.inp.yaml # > YAML_PDB_C12SO4_smiles_az_SDS_ring_lr15_cr11.94A.log
+> shape -v -y PDB_C12SO4_smiles_az_SDS_ring_lr15_cr11.94A.pdb.inp.yaml # > YAML_PDB_C12SO4_smiles_az_SDS_ring_lr15_cr11.94A.pdb.log
 
 ##################################################
 #                                                #
@@ -1005,9 +1057,13 @@ Will use 'dumpC_PDB_C12SO4_smiles_az_SDS_ring_lr15_cr11.94A.yaml' found in ./' .
 ##################################################
 
 Parsing input parameters (from CLI or YAML) ...
- WARNING! The number of mint indices 0 < 1 (number of species read in) - resetting ...
- WARNING! The number of mext indices 0 < 1 (number of species read in) - resetting ...
-renamed 'input-dump.yaml' -> 'dumpY_PDB_C12SO4_smiles_az_SDS_ring_lr15_cr11.94A.yaml'
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 1 (number of species read in) - resetting ...
+renamed 'PDB_C12SO4_smiles_az_SDS_ring_lr15_cr11.94A.pdb.inp.yaml' -> 'YAML_PDB_C12SO4_smiles_az_SDS_ring_lr15_cr11.94A.pdb.inp.yaml'
 
 Output file 'ref/CLI_PDB_C12SO4_smiles_az_SDS_ring_lr15_cr11.94A.pdb' not found! - NEW CLI TEST PENDING
 
@@ -1018,14 +1074,13 @@ Output file 'ref/YAML_PDB_C12SO4_smiles_az_SDS_ring_lr15_cr11.94A.pdb' not found
 Output files 'ref/*_PDB_C12SO4_smiles_az_SDS_ring_lr15_cr11.94A.pdb' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_PDB_C12SO4_smiles_az_SDS_ring_lr15_cr11.94A.pdb' -> './ref/CLI_PDB_C12SO4_smiles_az_SDS_ring_lr15_cr11.94A.pdb'
+renamed 'CLI_PDB_C12SO4_smiles_az_SDS_ring_lr15_cr11.94A.pdb.inp.yaml' -> './ref/CLI_PDB_C12SO4_smiles_az_SDS_ring_lr15_cr11.94A.pdb.inp.yaml'
 renamed 'CLI_PDB_C12SO4_smiles_az_SDS_ring_lr15_cr11.94A.pdb.log' -> './ref/CLI_PDB_C12SO4_smiles_az_SDS_ring_lr15_cr11.94A.pdb.log'
 renamed 'CLI_PDB_C12SO4_smiles_az_SDS_ring_lr15_cr11.94A.pdb.yaml' -> './ref/CLI_PDB_C12SO4_smiles_az_SDS_ring_lr15_cr11.94A.pdb.yaml'
-renamed 'dumpC_PDB_C12SO4_smiles_az_SDS_ring_lr15_cr11.94A.yaml' -> './ref/dumpC_PDB_C12SO4_smiles_az_SDS_ring_lr15_cr11.94A.yaml'
-renamed 'dumpY_PDB_C12SO4_smiles_az_SDS_ring_lr15_cr11.94A.yaml' -> './ref/dumpY_PDB_C12SO4_smiles_az_SDS_ring_lr15_cr11.94A.yaml'
 renamed 'YAML_PDB_C12SO4_smiles_az_SDS_ring_lr15_cr11.94A.pdb' -> './ref/YAML_PDB_C12SO4_smiles_az_SDS_ring_lr15_cr11.94A.pdb'
+renamed 'YAML_PDB_C12SO4_smiles_az_SDS_ring_lr15_cr11.94A.pdb.inp.yaml' -> './ref/YAML_PDB_C12SO4_smiles_az_SDS_ring_lr15_cr11.94A.pdb.inp.yaml'
 renamed 'YAML_PDB_C12SO4_smiles_az_SDS_ring_lr15_cr11.94A.pdb.log' -> './ref/YAML_PDB_C12SO4_smiles_az_SDS_ring_lr15_cr11.94A.pdb.log'
 renamed 'YAML_PDB_C12SO4_smiles_az_SDS_ring_lr15_cr11.94A.pdb.yaml' -> './ref/YAML_PDB_C12SO4_smiles_az_SDS_ring_lr15_cr11.94A.pdb.yaml'
-removed 'PDB_C12SO4_smiles_az_SDS_ring_lr15_cr11.94A.inp.yaml'
 removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i PDB_SO4C12_smiles_az.pdb -o CLI_PDB_SO4C12_smiles_az -x .pdb -r SDS -s ring -l 15 # > PDB_SO4C12_smiles_az.log
@@ -1041,25 +1096,30 @@ removed 'CLI_YAML.diff'
 ##################################################
 
 Parsing input parameters (from CLI or YAML) ...
- WARNING! Attribute rmin was auto-updated to 1.1936620731892151 due to the changes in one of it's prime attributes
- WARNING! The number of mint indices 0 < 1 (number of species read in) - resetting ...
- WARNING! The number of mext indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py.update::
+    Attribute rmin was auto-updated to 1.1936620731892151 due to the changes in one of it's prime attributes
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 1 (number of species read in) - resetting ...
 
 Looking for pattern: 'CLI_PDB_SO4C12_smiles_az_SDS*.pdb' =?= CLI_PDB_SO4C12_smiles_az_SDS*.pdb ...
 CONFOUT = CLI_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.pdb
-SUFFIX = SDS_ring_lr15_cr11.94A
-renamed 'input-dump.yaml' -> 'dumpC_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.yaml'
+SUFFIX = SDS_ring_lr15_cr11.94A.pdb
 
-Input file 'PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.inp.yaml' not found in ./ nor './inp'!
+Input file 'PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.pdb.inp.yaml' not found in ./ nor './inp'!
 Input file 'PDB_SO4C12_smiles_az_SDS_ring.inp.yaml'  not found in ./ neither!
 
 
-Will use 'dumpC_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.yaml' found in ./' ...
+Will use 'CLI_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.pdb.inp.yaml' found in ./' ...
 
-'./dumpC_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.yaml' -> 'PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.inp.yaml'
-'PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.inp.yaml' -> 'inp/PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.inp.yaml'
+'./CLI_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.pdb.inp.yaml' -> 'PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.pdb.inp.yaml'
+'PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.pdb.inp.yaml' -> 'inp/PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.pdb.inp.yaml'
 
-> shape -v -y PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.inp.yaml # > YAML_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.log
+> shape -v -y PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.pdb.inp.yaml # > YAML_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.pdb.log
 
 ##################################################
 #                                                #
@@ -1072,9 +1132,13 @@ Will use 'dumpC_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.yaml' found in ./' .
 ##################################################
 
 Parsing input parameters (from CLI or YAML) ...
- WARNING! The number of mint indices 0 < 1 (number of species read in) - resetting ...
- WARNING! The number of mext indices 0 < 1 (number of species read in) - resetting ...
-renamed 'input-dump.yaml' -> 'dumpY_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.yaml'
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 1 (number of species read in) - resetting ...
+renamed 'PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.pdb.inp.yaml' -> 'YAML_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.pdb.inp.yaml'
 
 Output file 'ref/CLI_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.pdb' not found! - NEW CLI TEST PENDING
 
@@ -1085,14 +1149,13 @@ Output file 'ref/YAML_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.pdb' not found
 Output files 'ref/*_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.pdb' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.pdb' -> './ref/CLI_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.pdb'
+renamed 'CLI_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.pdb.inp.yaml' -> './ref/CLI_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.pdb.inp.yaml'
 renamed 'CLI_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.pdb.log' -> './ref/CLI_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.pdb.log'
 renamed 'CLI_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.pdb.yaml' -> './ref/CLI_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.pdb.yaml'
-renamed 'dumpC_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.yaml' -> './ref/dumpC_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.yaml'
-renamed 'dumpY_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.yaml' -> './ref/dumpY_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.yaml'
 renamed 'YAML_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.pdb' -> './ref/YAML_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.pdb'
+renamed 'YAML_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.pdb.inp.yaml' -> './ref/YAML_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.pdb.inp.yaml'
 renamed 'YAML_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.pdb.log' -> './ref/YAML_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.pdb.log'
 renamed 'YAML_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.pdb.yaml' -> './ref/YAML_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.pdb.yaml'
-removed 'PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.inp.yaml'
 removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i PDB_SO4C12_smiles_az.pdb -o CLI_PDB_SO4C12_smiles_az -x .pdb -r SDS -s ring -l 15 --rev # > PDB_SO4C12_smiles_az.log
@@ -1108,25 +1171,30 @@ removed 'CLI_YAML.diff'
 ##################################################
 
 Parsing input parameters (from CLI or YAML) ...
- WARNING! Attribute rmin was auto-updated to 1.1936620731892151 due to the changes in one of it's prime attributes
- WARNING! The number of mint indices 0 < 1 (number of species read in) - resetting ...
- WARNING! The number of mext indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py.update::
+    Attribute rmin was auto-updated to 1.1936620731892151 due to the changes in one of it's prime attributes
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 1 (number of species read in) - resetting ...
 
 Looking for pattern: 'CLI_PDB_SO4C12_smiles_az_SDS*.pdb' =?= CLI_PDB_SO4C12_smiles_az_SDS*.pdb ...
 CONFOUT = CLI_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A_rev.pdb
-SUFFIX = SDS_ring_lr15_cr11.94A_rev
-renamed 'input-dump.yaml' -> 'dumpC_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A_rev.yaml'
+SUFFIX = SDS_ring_lr15_cr11.94A_rev.pdb
 
-Input file 'PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A_rev.inp.yaml' not found in ./ nor './inp'!
+Input file 'PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A_rev.pdb.inp.yaml' not found in ./ nor './inp'!
 Input file 'PDB_SO4C12_smiles_az_SDS_ring.inp.yaml'  not found in ./ neither!
 
 
-Will use 'dumpC_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A_rev.yaml' found in ./' ...
+Will use 'CLI_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A_rev.pdb.inp.yaml' found in ./' ...
 
-'./dumpC_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A_rev.yaml' -> 'PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A_rev.inp.yaml'
-'PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A_rev.inp.yaml' -> 'inp/PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A_rev.inp.yaml'
+'./CLI_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A_rev.pdb.inp.yaml' -> 'PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A_rev.pdb.inp.yaml'
+'PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A_rev.pdb.inp.yaml' -> 'inp/PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A_rev.pdb.inp.yaml'
 
-> shape -v -y PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A_rev.inp.yaml # > YAML_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A_rev.log
+> shape -v -y PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A_rev.pdb.inp.yaml # > YAML_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A_rev.pdb.log
 
 ##################################################
 #                                                #
@@ -1139,9 +1207,13 @@ Will use 'dumpC_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A_rev.yaml' found in .
 ##################################################
 
 Parsing input parameters (from CLI or YAML) ...
- WARNING! The number of mint indices 0 < 1 (number of species read in) - resetting ...
- WARNING! The number of mext indices 0 < 1 (number of species read in) - resetting ...
-renamed 'input-dump.yaml' -> 'dumpY_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A_rev.yaml'
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 1 (number of species read in) - resetting ...
+renamed 'PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A_rev.pdb.inp.yaml' -> 'YAML_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A_rev.pdb.inp.yaml'
 
 Output file 'ref/CLI_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A_rev.pdb' not found! - NEW CLI TEST PENDING
 
@@ -1152,14 +1224,13 @@ Output file 'ref/YAML_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A_rev.pdb' not f
 Output files 'ref/*_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A_rev.pdb' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A_rev.pdb' -> './ref/CLI_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A_rev.pdb'
+renamed 'CLI_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A_rev.pdb.inp.yaml' -> './ref/CLI_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A_rev.pdb.inp.yaml'
 renamed 'CLI_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A_rev.pdb.log' -> './ref/CLI_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A_rev.pdb.log'
 renamed 'CLI_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A_rev.pdb.yaml' -> './ref/CLI_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A_rev.pdb.yaml'
-renamed 'dumpC_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A_rev.yaml' -> './ref/dumpC_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A_rev.yaml'
-renamed 'dumpY_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A_rev.yaml' -> './ref/dumpY_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A_rev.yaml'
 renamed 'YAML_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A_rev.pdb' -> './ref/YAML_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A_rev.pdb'
+renamed 'YAML_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A_rev.pdb.inp.yaml' -> './ref/YAML_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A_rev.pdb.inp.yaml'
 renamed 'YAML_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A_rev.pdb.log' -> './ref/YAML_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A_rev.pdb.log'
 renamed 'YAML_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A_rev.pdb.yaml' -> './ref/YAML_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A_rev.pdb.yaml'
-removed 'PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A_rev.inp.yaml'
 removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i PDB_SO4C12_smiles_az.pdb -o CLI_PDB_SO4C12_smiles_az -x .pdb -r SDS -s ring -l 15 --mint=38 --mext=0  --rev # > PDB_SO4C12_smiles_az.log
@@ -1175,23 +1246,24 @@ removed 'CLI_YAML.diff'
 ##################################################
 
 Parsing input parameters (from CLI or YAML) ...
- WARNING! Attribute rmin was auto-updated to 1.1936620731892151 due to the changes in one of it's prime attributes
+
+WARNING! utils.py.update::
+    Attribute rmin was auto-updated to 1.1936620731892151 due to the changes in one of it's prime attributes
 
 Looking for pattern: 'CLI_PDB_SO4C12_smiles_az_SDS*.pdb' =?= CLI_PDB_SO4C12_smiles_az_SDS*.pdb ...
 CONFOUT = CLI_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A_rev.pdb
-SUFFIX = SDS_mi38_mx0_ring_lr15_cr11.94A_rev
-renamed 'input-dump.yaml' -> 'dumpC_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A_rev.yaml'
+SUFFIX = SDS_mi38_mx0_ring_lr15_cr11.94A_rev.pdb
 
-Input file 'PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A_rev.inp.yaml' not found in ./ nor './inp'!
+Input file 'PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A_rev.pdb.inp.yaml' not found in ./ nor './inp'!
 Input file 'PDB_SO4C12_smiles_az_SDS_ring.inp.yaml'  not found in ./ neither!
 
 
-Will use 'dumpC_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A_rev.yaml' found in ./' ...
+Will use 'CLI_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A_rev.pdb.inp.yaml' found in ./' ...
 
-'./dumpC_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A_rev.yaml' -> 'PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A_rev.inp.yaml'
-'PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A_rev.inp.yaml' -> 'inp/PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A_rev.inp.yaml'
+'./CLI_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A_rev.pdb.inp.yaml' -> 'PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A_rev.pdb.inp.yaml'
+'PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A_rev.pdb.inp.yaml' -> 'inp/PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A_rev.pdb.inp.yaml'
 
-> shape -v -y PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A_rev.inp.yaml # > YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A_rev.log
+> shape -v -y PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A_rev.pdb.inp.yaml # > YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A_rev.pdb.log
 
 ##################################################
 #                                                #
@@ -1204,7 +1276,7 @@ Will use 'dumpC_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A_rev.yaml' f
 ##################################################
 
 Parsing input parameters (from CLI or YAML) ...
-renamed 'input-dump.yaml' -> 'dumpY_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A_rev.yaml'
+renamed 'PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A_rev.pdb.inp.yaml' -> 'YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A_rev.pdb.inp.yaml'
 
 Output file 'ref/CLI_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A_rev.pdb' not found! - NEW CLI TEST PENDING
 
@@ -1215,14 +1287,13 @@ Output file 'ref/YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A_rev.p
 Output files 'ref/*_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A_rev.pdb' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A_rev.pdb' -> './ref/CLI_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A_rev.pdb'
+renamed 'CLI_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A_rev.pdb.inp.yaml' -> './ref/CLI_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A_rev.pdb.inp.yaml'
 renamed 'CLI_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A_rev.pdb.log' -> './ref/CLI_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A_rev.pdb.log'
 renamed 'CLI_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A_rev.pdb.yaml' -> './ref/CLI_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A_rev.pdb.yaml'
-renamed 'dumpC_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A_rev.yaml' -> './ref/dumpC_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A_rev.yaml'
-renamed 'dumpY_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A_rev.yaml' -> './ref/dumpY_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A_rev.yaml'
 renamed 'YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A_rev.pdb' -> './ref/YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A_rev.pdb'
+renamed 'YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A_rev.pdb.inp.yaml' -> './ref/YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A_rev.pdb.inp.yaml'
 renamed 'YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A_rev.pdb.log' -> './ref/YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A_rev.pdb.log'
 renamed 'YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A_rev.pdb.yaml' -> './ref/YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A_rev.pdb.yaml'
-removed 'PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A_rev.inp.yaml'
 removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i PDB_SO4C12_smiles_az.pdb -o CLI_PDB_SO4C12_smiles_az -x .pdb -r SDS -s ring -l 15 --mint=38 --mext=0 # > PDB_SO4C12_smiles_az.log
@@ -1238,23 +1309,24 @@ removed 'CLI_YAML.diff'
 ##################################################
 
 Parsing input parameters (from CLI or YAML) ...
- WARNING! Attribute rmin was auto-updated to 1.1936620731892151 due to the changes in one of it's prime attributes
+
+WARNING! utils.py.update::
+    Attribute rmin was auto-updated to 1.1936620731892151 due to the changes in one of it's prime attributes
 
 Looking for pattern: 'CLI_PDB_SO4C12_smiles_az_SDS*.pdb' =?= CLI_PDB_SO4C12_smiles_az_SDS*.pdb ...
 CONFOUT = CLI_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A.pdb
-SUFFIX = SDS_mi38_mx0_ring_lr15_cr11.94A
-renamed 'input-dump.yaml' -> 'dumpC_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A.yaml'
+SUFFIX = SDS_mi38_mx0_ring_lr15_cr11.94A.pdb
 
-Input file 'PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A.inp.yaml' not found in ./ nor './inp'!
+Input file 'PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A.pdb.inp.yaml' not found in ./ nor './inp'!
 Input file 'PDB_SO4C12_smiles_az_SDS_ring.inp.yaml'  not found in ./ neither!
 
 
-Will use 'dumpC_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A.yaml' found in ./' ...
+Will use 'CLI_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A.pdb.inp.yaml' found in ./' ...
 
-'./dumpC_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A.yaml' -> 'PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A.inp.yaml'
-'PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A.inp.yaml' -> 'inp/PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A.inp.yaml'
+'./CLI_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A.pdb.inp.yaml' -> 'PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A.pdb.inp.yaml'
+'PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A.pdb.inp.yaml' -> 'inp/PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A.pdb.inp.yaml'
 
-> shape -v -y PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A.inp.yaml # > YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A.log
+> shape -v -y PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A.pdb.inp.yaml # > YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A.pdb.log
 
 ##################################################
 #                                                #
@@ -1267,7 +1339,7 @@ Will use 'dumpC_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A.yaml' found
 ##################################################
 
 Parsing input parameters (from CLI or YAML) ...
-renamed 'input-dump.yaml' -> 'dumpY_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A.yaml'
+renamed 'PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A.pdb.inp.yaml' -> 'YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A.pdb.inp.yaml'
 
 Output file 'ref/CLI_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A.pdb' not found! - NEW CLI TEST PENDING
 
@@ -1278,14 +1350,13 @@ Output file 'ref/YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A.pdb' 
 Output files 'ref/*_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A.pdb' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A.pdb' -> './ref/CLI_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A.pdb'
+renamed 'CLI_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A.pdb.inp.yaml' -> './ref/CLI_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A.pdb.inp.yaml'
 renamed 'CLI_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A.pdb.log' -> './ref/CLI_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A.pdb.log'
 renamed 'CLI_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A.pdb.yaml' -> './ref/CLI_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A.pdb.yaml'
-renamed 'dumpC_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A.yaml' -> './ref/dumpC_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A.yaml'
-renamed 'dumpY_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A.yaml' -> './ref/dumpY_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A.yaml'
 renamed 'YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A.pdb' -> './ref/YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A.pdb'
+renamed 'YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A.pdb.inp.yaml' -> './ref/YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A.pdb.inp.yaml'
 renamed 'YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A.pdb.log' -> './ref/YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A.pdb.log'
 renamed 'YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A.pdb.yaml' -> './ref/YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A.pdb.yaml'
-removed 'PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A.inp.yaml'
 removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i PDB_SO4C12_smiles_az.pdb -o CLI_PDB_SO4C12_smiles_az -x .pdb -r SDS -s ring -l 15 --mint=0 --mext=38 # > PDB_SO4C12_smiles_az.log
@@ -1301,23 +1372,24 @@ removed 'CLI_YAML.diff'
 ##################################################
 
 Parsing input parameters (from CLI or YAML) ...
- WARNING! Attribute rmin was auto-updated to 1.1936620731892151 due to the changes in one of it's prime attributes
+
+WARNING! utils.py.update::
+    Attribute rmin was auto-updated to 1.1936620731892151 due to the changes in one of it's prime attributes
 
 Looking for pattern: 'CLI_PDB_SO4C12_smiles_az_SDS*.pdb' =?= CLI_PDB_SO4C12_smiles_az_SDS*.pdb ...
 CONFOUT = CLI_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A.pdb
-SUFFIX = SDS_mi0_mx38_ring_lr15_cr11.94A
-renamed 'input-dump.yaml' -> 'dumpC_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A.yaml'
+SUFFIX = SDS_mi0_mx38_ring_lr15_cr11.94A.pdb
 
-Input file 'PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A.inp.yaml' not found in ./ nor './inp'!
+Input file 'PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A.pdb.inp.yaml' not found in ./ nor './inp'!
 Input file 'PDB_SO4C12_smiles_az_SDS_ring.inp.yaml'  not found in ./ neither!
 
 
-Will use 'dumpC_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A.yaml' found in ./' ...
+Will use 'CLI_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A.pdb.inp.yaml' found in ./' ...
 
-'./dumpC_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A.yaml' -> 'PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A.inp.yaml'
-'PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A.inp.yaml' -> 'inp/PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A.inp.yaml'
+'./CLI_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A.pdb.inp.yaml' -> 'PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A.pdb.inp.yaml'
+'PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A.pdb.inp.yaml' -> 'inp/PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A.pdb.inp.yaml'
 
-> shape -v -y PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A.inp.yaml # > YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A.log
+> shape -v -y PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A.pdb.inp.yaml # > YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A.pdb.log
 
 ##################################################
 #                                                #
@@ -1330,7 +1402,7 @@ Will use 'dumpC_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A.yaml' found
 ##################################################
 
 Parsing input parameters (from CLI or YAML) ...
-renamed 'input-dump.yaml' -> 'dumpY_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A.yaml'
+renamed 'PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A.pdb.inp.yaml' -> 'YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A.pdb.inp.yaml'
 
 Output file 'ref/CLI_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A.pdb' not found! - NEW CLI TEST PENDING
 
@@ -1341,14 +1413,13 @@ Output file 'ref/YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A.pdb' 
 Output files 'ref/*_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A.pdb' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A.pdb' -> './ref/CLI_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A.pdb'
+renamed 'CLI_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A.pdb.inp.yaml' -> './ref/CLI_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A.pdb.inp.yaml'
 renamed 'CLI_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A.pdb.log' -> './ref/CLI_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A.pdb.log'
 renamed 'CLI_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A.pdb.yaml' -> './ref/CLI_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A.pdb.yaml'
-renamed 'dumpC_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A.yaml' -> './ref/dumpC_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A.yaml'
-renamed 'dumpY_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A.yaml' -> './ref/dumpY_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A.yaml'
 renamed 'YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A.pdb' -> './ref/YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A.pdb'
+renamed 'YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A.pdb.inp.yaml' -> './ref/YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A.pdb.inp.yaml'
 renamed 'YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A.pdb.log' -> './ref/YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A.pdb.log'
 renamed 'YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A.pdb.yaml' -> './ref/YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A.pdb.yaml'
-removed 'PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A.inp.yaml'
 removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i PDB_SO4C12_smiles_az.pdb -o CLI_PDB_SO4C12_smiles_az -x .pdb -r SDS -s ring -l 15 --mint=0 --mext=38 --rev # > PDB_SO4C12_smiles_az.log
@@ -1364,23 +1435,24 @@ removed 'CLI_YAML.diff'
 ##################################################
 
 Parsing input parameters (from CLI or YAML) ...
- WARNING! Attribute rmin was auto-updated to 1.1936620731892151 due to the changes in one of it's prime attributes
+
+WARNING! utils.py.update::
+    Attribute rmin was auto-updated to 1.1936620731892151 due to the changes in one of it's prime attributes
 
 Looking for pattern: 'CLI_PDB_SO4C12_smiles_az_SDS*.pdb' =?= CLI_PDB_SO4C12_smiles_az_SDS*.pdb ...
 CONFOUT = CLI_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A_rev.pdb
-SUFFIX = SDS_mi0_mx38_ring_lr15_cr11.94A_rev
-renamed 'input-dump.yaml' -> 'dumpC_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A_rev.yaml'
+SUFFIX = SDS_mi0_mx38_ring_lr15_cr11.94A_rev.pdb
 
-Input file 'PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A_rev.inp.yaml' not found in ./ nor './inp'!
+Input file 'PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A_rev.pdb.inp.yaml' not found in ./ nor './inp'!
 Input file 'PDB_SO4C12_smiles_az_SDS_ring.inp.yaml'  not found in ./ neither!
 
 
-Will use 'dumpC_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A_rev.yaml' found in ./' ...
+Will use 'CLI_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A_rev.pdb.inp.yaml' found in ./' ...
 
-'./dumpC_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A_rev.yaml' -> 'PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A_rev.inp.yaml'
-'PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A_rev.inp.yaml' -> 'inp/PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A_rev.inp.yaml'
+'./CLI_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A_rev.pdb.inp.yaml' -> 'PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A_rev.pdb.inp.yaml'
+'PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A_rev.pdb.inp.yaml' -> 'inp/PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A_rev.pdb.inp.yaml'
 
-> shape -v -y PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A_rev.inp.yaml # > YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A_rev.log
+> shape -v -y PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A_rev.pdb.inp.yaml # > YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A_rev.pdb.log
 
 ##################################################
 #                                                #
@@ -1393,7 +1465,7 @@ Will use 'dumpC_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A_rev.yaml' f
 ##################################################
 
 Parsing input parameters (from CLI or YAML) ...
-renamed 'input-dump.yaml' -> 'dumpY_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A_rev.yaml'
+renamed 'PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A_rev.pdb.inp.yaml' -> 'YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A_rev.pdb.inp.yaml'
 
 Output file 'ref/CLI_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A_rev.pdb' not found! - NEW CLI TEST PENDING
 
@@ -1404,14 +1476,13 @@ Output file 'ref/YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A_rev.p
 Output files 'ref/*_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A_rev.pdb' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A_rev.pdb' -> './ref/CLI_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A_rev.pdb'
+renamed 'CLI_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A_rev.pdb.inp.yaml' -> './ref/CLI_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A_rev.pdb.inp.yaml'
 renamed 'CLI_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A_rev.pdb.log' -> './ref/CLI_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A_rev.pdb.log'
 renamed 'CLI_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A_rev.pdb.yaml' -> './ref/CLI_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A_rev.pdb.yaml'
-renamed 'dumpC_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A_rev.yaml' -> './ref/dumpC_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A_rev.yaml'
-renamed 'dumpY_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A_rev.yaml' -> './ref/dumpY_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A_rev.yaml'
 renamed 'YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A_rev.pdb' -> './ref/YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A_rev.pdb'
+renamed 'YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A_rev.pdb.inp.yaml' -> './ref/YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A_rev.pdb.inp.yaml'
 renamed 'YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A_rev.pdb.log' -> './ref/YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A_rev.pdb.log'
 renamed 'YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A_rev.pdb.yaml' -> './ref/YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A_rev.pdb.yaml'
-removed 'PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A_rev.inp.yaml'
 removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i PDB_SO4C12_smiles_az.pdb -o CLI_PDB_SO4C12_smiles_az -x .pdb -r SDS -s ring -l 15 --dmin=0.4 --sbuff=1.2 # > PDB_SO4C12_smiles_az.log
@@ -1427,26 +1498,33 @@ removed 'CLI_YAML.diff'
 ##################################################
 
 Parsing input parameters (from CLI or YAML) ...
- WARNING! Attribute dmin was auto-updated to 0.4 due to the changes in one of it's prime attributes
- WARNING! Attribute rmin was auto-updated to 0.954929658551372 due to the changes in one of it's prime attributes
- WARNING! The number of mint indices 0 < 1 (number of species read in) - resetting ...
- WARNING! The number of mext indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py.update::
+    Attribute dmin was auto-updated to 0.4 due to the changes in one of it's prime attributes
+
+WARNING! utils.py.update::
+    Attribute rmin was auto-updated to 0.954929658551372 due to the changes in one of it's prime attributes
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 1 (number of species read in) - resetting ...
 
 Looking for pattern: 'CLI_PDB_SO4C12_smiles_az_SDS*.pdb' =?= CLI_PDB_SO4C12_smiles_az_SDS*.pdb ...
 CONFOUT = CLI_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr9.55A_dm4A_sb12A.pdb
-SUFFIX = SDS_ring_lr15_cr9.55A_dm4A_sb12A
-renamed 'input-dump.yaml' -> 'dumpC_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr9.55A_dm4A_sb12A.yaml'
+SUFFIX = SDS_ring_lr15_cr9.55A_dm4A_sb12A.pdb
 
-Input file 'PDB_SO4C12_smiles_az_SDS_ring_lr15_cr9.55A_dm4A_sb12A.inp.yaml' not found in ./ nor './inp'!
+Input file 'PDB_SO4C12_smiles_az_SDS_ring_lr15_cr9.55A_dm4A_sb12A.pdb.inp.yaml' not found in ./ nor './inp'!
 Input file 'PDB_SO4C12_smiles_az_SDS_ring.inp.yaml'  not found in ./ neither!
 
 
-Will use 'dumpC_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr9.55A_dm4A_sb12A.yaml' found in ./' ...
+Will use 'CLI_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr9.55A_dm4A_sb12A.pdb.inp.yaml' found in ./' ...
 
-'./dumpC_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr9.55A_dm4A_sb12A.yaml' -> 'PDB_SO4C12_smiles_az_SDS_ring_lr15_cr9.55A_dm4A_sb12A.inp.yaml'
-'PDB_SO4C12_smiles_az_SDS_ring_lr15_cr9.55A_dm4A_sb12A.inp.yaml' -> 'inp/PDB_SO4C12_smiles_az_SDS_ring_lr15_cr9.55A_dm4A_sb12A.inp.yaml'
+'./CLI_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr9.55A_dm4A_sb12A.pdb.inp.yaml' -> 'PDB_SO4C12_smiles_az_SDS_ring_lr15_cr9.55A_dm4A_sb12A.pdb.inp.yaml'
+'PDB_SO4C12_smiles_az_SDS_ring_lr15_cr9.55A_dm4A_sb12A.pdb.inp.yaml' -> 'inp/PDB_SO4C12_smiles_az_SDS_ring_lr15_cr9.55A_dm4A_sb12A.pdb.inp.yaml'
 
-> shape -v -y PDB_SO4C12_smiles_az_SDS_ring_lr15_cr9.55A_dm4A_sb12A.inp.yaml # > YAML_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr9.55A_dm4A_sb12A.log
+> shape -v -y PDB_SO4C12_smiles_az_SDS_ring_lr15_cr9.55A_dm4A_sb12A.pdb.inp.yaml # > YAML_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr9.55A_dm4A_sb12A.pdb.log
 
 ##################################################
 #                                                #
@@ -1459,9 +1537,13 @@ Will use 'dumpC_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr9.55A_dm4A_sb12A.yaml' foun
 ##################################################
 
 Parsing input parameters (from CLI or YAML) ...
- WARNING! The number of mint indices 0 < 1 (number of species read in) - resetting ...
- WARNING! The number of mext indices 0 < 1 (number of species read in) - resetting ...
-renamed 'input-dump.yaml' -> 'dumpY_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr9.55A_dm4A_sb12A.yaml'
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 1 (number of species read in) - resetting ...
+renamed 'PDB_SO4C12_smiles_az_SDS_ring_lr15_cr9.55A_dm4A_sb12A.pdb.inp.yaml' -> 'YAML_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr9.55A_dm4A_sb12A.pdb.inp.yaml'
 
 Output file 'ref/CLI_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr9.55A_dm4A_sb12A.pdb' not found! - NEW CLI TEST PENDING
 
@@ -1472,14 +1554,13 @@ Output file 'ref/YAML_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr9.55A_dm4A_sb12A.pdb'
 Output files 'ref/*_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr9.55A_dm4A_sb12A.pdb' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr9.55A_dm4A_sb12A.pdb' -> './ref/CLI_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr9.55A_dm4A_sb12A.pdb'
+renamed 'CLI_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr9.55A_dm4A_sb12A.pdb.inp.yaml' -> './ref/CLI_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr9.55A_dm4A_sb12A.pdb.inp.yaml'
 renamed 'CLI_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr9.55A_dm4A_sb12A.pdb.log' -> './ref/CLI_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr9.55A_dm4A_sb12A.pdb.log'
 renamed 'CLI_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr9.55A_dm4A_sb12A.pdb.yaml' -> './ref/CLI_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr9.55A_dm4A_sb12A.pdb.yaml'
-renamed 'dumpC_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr9.55A_dm4A_sb12A.yaml' -> './ref/dumpC_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr9.55A_dm4A_sb12A.yaml'
-renamed 'dumpY_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr9.55A_dm4A_sb12A.yaml' -> './ref/dumpY_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr9.55A_dm4A_sb12A.yaml'
 renamed 'YAML_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr9.55A_dm4A_sb12A.pdb' -> './ref/YAML_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr9.55A_dm4A_sb12A.pdb'
+renamed 'YAML_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr9.55A_dm4A_sb12A.pdb.inp.yaml' -> './ref/YAML_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr9.55A_dm4A_sb12A.pdb.inp.yaml'
 renamed 'YAML_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr9.55A_dm4A_sb12A.pdb.log' -> './ref/YAML_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr9.55A_dm4A_sb12A.pdb.log'
 renamed 'YAML_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr9.55A_dm4A_sb12A.pdb.yaml' -> './ref/YAML_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr9.55A_dm4A_sb12A.pdb.yaml'
-removed 'PDB_SO4C12_smiles_az_SDS_ring_lr15_cr9.55A_dm4A_sb12A.inp.yaml'
 removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i PDB_SO4C12_smiles_az.pdb -o CLI_PDB_SO4C12_smiles_az -x .pdb -r SDS -s ball -l 16 --fxz # > PDB_SO4C12_smiles_az.log
@@ -1495,25 +1576,30 @@ removed 'CLI_YAML.diff'
 ##################################################
 
 Parsing input parameters (from CLI or YAML) ...
- WARNING! Attribute rmin was auto-updated to 1.2732395447351628 due to the changes in one of it's prime attributes
- WARNING! The number of mint indices 0 < 1 (number of species read in) - resetting ...
- WARNING! The number of mext indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py.update::
+    Attribute rmin was auto-updated to 1.2732395447351628 due to the changes in one of it's prime attributes
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 1 (number of species read in) - resetting ...
 
 Looking for pattern: 'CLI_PDB_SO4C12_smiles_az_SDS*.pdb' =?= CLI_PDB_SO4C12_smiles_az_SDS*.pdb ...
 CONFOUT = CLI_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.pdb
-SUFFIX = SDS_ball_nmr80_lr16_cr12.73A_fxz
-renamed 'input-dump.yaml' -> 'dumpC_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.yaml'
+SUFFIX = SDS_ball_nmr80_lr16_cr12.73A_fxz.pdb
 
-Input file 'PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.inp.yaml' not found in ./ nor './inp'!
+Input file 'PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.pdb.inp.yaml' not found in ./ nor './inp'!
 Input file 'PDB_SO4C12_smiles_az_SDS_ball.inp.yaml'  not found in ./ neither!
 
 
-Will use 'dumpC_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.yaml' found in ./' ...
+Will use 'CLI_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.pdb.inp.yaml' found in ./' ...
 
-'./dumpC_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.yaml' -> 'PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.inp.yaml'
-'PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.inp.yaml' -> 'inp/PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.inp.yaml'
+'./CLI_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.pdb.inp.yaml' -> 'PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.pdb.inp.yaml'
+'PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.pdb.inp.yaml' -> 'inp/PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.pdb.inp.yaml'
 
-> shape -v -y PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.inp.yaml # > YAML_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.log
+> shape -v -y PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.pdb.inp.yaml # > YAML_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.pdb.log
 
 ##################################################
 #                                                #
@@ -1526,9 +1612,13 @@ Will use 'dumpC_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.yaml' foun
 ##################################################
 
 Parsing input parameters (from CLI or YAML) ...
- WARNING! The number of mint indices 0 < 1 (number of species read in) - resetting ...
- WARNING! The number of mext indices 0 < 1 (number of species read in) - resetting ...
-renamed 'input-dump.yaml' -> 'dumpY_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.yaml'
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 1 (number of species read in) - resetting ...
+renamed 'PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.pdb.inp.yaml' -> 'YAML_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.pdb.inp.yaml'
 
 Output file 'ref/CLI_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.pdb' not found! - NEW CLI TEST PENDING
 
@@ -1539,14 +1629,13 @@ Output file 'ref/YAML_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.pdb'
 Output files 'ref/*_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.pdb' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.pdb' -> './ref/CLI_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.pdb'
+renamed 'CLI_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.pdb.inp.yaml' -> './ref/CLI_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.pdb.inp.yaml'
 renamed 'CLI_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.pdb.log' -> './ref/CLI_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.pdb.log'
 renamed 'CLI_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.pdb.yaml' -> './ref/CLI_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.pdb.yaml'
-renamed 'dumpC_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.yaml' -> './ref/dumpC_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.yaml'
-renamed 'dumpY_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.yaml' -> './ref/dumpY_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.yaml'
 renamed 'YAML_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.pdb' -> './ref/YAML_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.pdb'
+renamed 'YAML_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.pdb.inp.yaml' -> './ref/YAML_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.pdb.inp.yaml'
 renamed 'YAML_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.pdb.log' -> './ref/YAML_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.pdb.log'
 renamed 'YAML_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.pdb.yaml' -> './ref/YAML_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.pdb.yaml'
-removed 'PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.inp.yaml'
 removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i PDB_SO4C12_smiles_az.pdb -o CLI_PDB_SO4C12_smiles_az -x .pdb -r SDS -s ball -l 16 --fxz --mint=38 --mext=0 # > PDB_SO4C12_smiles_az.log
@@ -1562,23 +1651,24 @@ removed 'CLI_YAML.diff'
 ##################################################
 
 Parsing input parameters (from CLI or YAML) ...
- WARNING! Attribute rmin was auto-updated to 1.2732395447351628 due to the changes in one of it's prime attributes
+
+WARNING! utils.py.update::
+    Attribute rmin was auto-updated to 1.2732395447351628 due to the changes in one of it's prime attributes
 
 Looking for pattern: 'CLI_PDB_SO4C12_smiles_az_SDS*.pdb' =?= CLI_PDB_SO4C12_smiles_az_SDS*.pdb ...
 CONFOUT = CLI_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz.pdb
-SUFFIX = SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz
-renamed 'input-dump.yaml' -> 'dumpC_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz.yaml'
+SUFFIX = SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz.pdb
 
-Input file 'PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz.inp.yaml' not found in ./ nor './inp'!
+Input file 'PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz.pdb.inp.yaml' not found in ./ nor './inp'!
 Input file 'PDB_SO4C12_smiles_az_SDS_ball.inp.yaml'  not found in ./ neither!
 
 
-Will use 'dumpC_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz.yaml' found in ./' ...
+Will use 'CLI_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz.pdb.inp.yaml' found in ./' ...
 
-'./dumpC_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz.yaml' -> 'PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz.inp.yaml'
-'PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz.inp.yaml' -> 'inp/PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz.inp.yaml'
+'./CLI_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz.pdb.inp.yaml' -> 'PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz.pdb.inp.yaml'
+'PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz.pdb.inp.yaml' -> 'inp/PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz.pdb.inp.yaml'
 
-> shape -v -y PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz.inp.yaml # > YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz.log
+> shape -v -y PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz.pdb.inp.yaml # > YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz.pdb.log
 
 ##################################################
 #                                                #
@@ -1591,7 +1681,7 @@ Will use 'dumpC_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz.y
 ##################################################
 
 Parsing input parameters (from CLI or YAML) ...
-renamed 'input-dump.yaml' -> 'dumpY_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz.yaml'
+renamed 'PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz.pdb.inp.yaml' -> 'YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz.pdb.inp.yaml'
 
 Output file 'ref/CLI_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz.pdb' not found! - NEW CLI TEST PENDING
 
@@ -1602,14 +1692,13 @@ Output file 'ref/YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A
 Output files 'ref/*_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz.pdb' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz.pdb' -> './ref/CLI_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz.pdb'
+renamed 'CLI_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz.pdb.inp.yaml' -> './ref/CLI_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz.pdb.inp.yaml'
 renamed 'CLI_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz.pdb.log' -> './ref/CLI_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz.pdb.log'
 renamed 'CLI_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz.pdb.yaml' -> './ref/CLI_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz.pdb.yaml'
-renamed 'dumpC_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz.yaml' -> './ref/dumpC_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz.yaml'
-renamed 'dumpY_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz.yaml' -> './ref/dumpY_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz.yaml'
 renamed 'YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz.pdb' -> './ref/YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz.pdb'
+renamed 'YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz.pdb.inp.yaml' -> './ref/YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz.pdb.inp.yaml'
 renamed 'YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz.pdb.log' -> './ref/YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz.pdb.log'
 renamed 'YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz.pdb.yaml' -> './ref/YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz.pdb.yaml'
-removed 'PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz.inp.yaml'
 removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i PDB_SO4C12_smiles_az.pdb -o CLI_PDB_SO4C12_smiles_az -x .pdb -r SDS -s ball -l 16 --fxz --rev # > PDB_SO4C12_smiles_az.log
@@ -1625,25 +1714,30 @@ removed 'CLI_YAML.diff'
 ##################################################
 
 Parsing input parameters (from CLI or YAML) ...
- WARNING! Attribute rmin was auto-updated to 1.2732395447351628 due to the changes in one of it's prime attributes
- WARNING! The number of mint indices 0 < 1 (number of species read in) - resetting ...
- WARNING! The number of mext indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py.update::
+    Attribute rmin was auto-updated to 1.2732395447351628 due to the changes in one of it's prime attributes
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 1 (number of species read in) - resetting ...
 
 Looking for pattern: 'CLI_PDB_SO4C12_smiles_az_SDS*.pdb' =?= CLI_PDB_SO4C12_smiles_az_SDS*.pdb ...
 CONFOUT = CLI_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb
-SUFFIX = SDS_ball_nmr80_lr16_cr12.73A_fxz_rev
-renamed 'input-dump.yaml' -> 'dumpC_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz_rev.yaml'
+SUFFIX = SDS_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb
 
-Input file 'PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz_rev.inp.yaml' not found in ./ nor './inp'!
+Input file 'PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb.inp.yaml' not found in ./ nor './inp'!
 Input file 'PDB_SO4C12_smiles_az_SDS_ball.inp.yaml'  not found in ./ neither!
 
 
-Will use 'dumpC_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz_rev.yaml' found in ./' ...
+Will use 'CLI_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb.inp.yaml' found in ./' ...
 
-'./dumpC_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz_rev.yaml' -> 'PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz_rev.inp.yaml'
-'PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz_rev.inp.yaml' -> 'inp/PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz_rev.inp.yaml'
+'./CLI_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb.inp.yaml' -> 'PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb.inp.yaml'
+'PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb.inp.yaml' -> 'inp/PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb.inp.yaml'
 
-> shape -v -y PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz_rev.inp.yaml # > YAML_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz_rev.log
+> shape -v -y PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb.inp.yaml # > YAML_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb.log
 
 ##################################################
 #                                                #
@@ -1656,9 +1750,13 @@ Will use 'dumpC_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz_rev.yaml' 
 ##################################################
 
 Parsing input parameters (from CLI or YAML) ...
- WARNING! The number of mint indices 0 < 1 (number of species read in) - resetting ...
- WARNING! The number of mext indices 0 < 1 (number of species read in) - resetting ...
-renamed 'input-dump.yaml' -> 'dumpY_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz_rev.yaml'
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 1 (number of species read in) - resetting ...
+renamed 'PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb.inp.yaml' -> 'YAML_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb.inp.yaml'
 
 Output file 'ref/CLI_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb' not found! - NEW CLI TEST PENDING
 
@@ -1669,14 +1767,13 @@ Output file 'ref/YAML_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz_rev.
 Output files 'ref/*_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb' -> './ref/CLI_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb'
+renamed 'CLI_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb.inp.yaml' -> './ref/CLI_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb.inp.yaml'
 renamed 'CLI_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb.log' -> './ref/CLI_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb.log'
 renamed 'CLI_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb.yaml' -> './ref/CLI_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb.yaml'
-renamed 'dumpC_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz_rev.yaml' -> './ref/dumpC_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz_rev.yaml'
-renamed 'dumpY_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz_rev.yaml' -> './ref/dumpY_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz_rev.yaml'
 renamed 'YAML_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb' -> './ref/YAML_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb'
+renamed 'YAML_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb.inp.yaml' -> './ref/YAML_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb.inp.yaml'
 renamed 'YAML_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb.log' -> './ref/YAML_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb.log'
 renamed 'YAML_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb.yaml' -> './ref/YAML_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb.yaml'
-removed 'PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz_rev.inp.yaml'
 removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i PDB_SO4C12_smiles_az.pdb -o CLI_PDB_SO4C12_smiles_az -x .pdb -r SDS -s ball -l 16 --fxz --mint=0 --mext=38 # > PDB_SO4C12_smiles_az.log
@@ -1692,23 +1789,24 @@ removed 'CLI_YAML.diff'
 ##################################################
 
 Parsing input parameters (from CLI or YAML) ...
- WARNING! Attribute rmin was auto-updated to 1.2732395447351628 due to the changes in one of it's prime attributes
+
+WARNING! utils.py.update::
+    Attribute rmin was auto-updated to 1.2732395447351628 due to the changes in one of it's prime attributes
 
 Looking for pattern: 'CLI_PDB_SO4C12_smiles_az_SDS*.pdb' =?= CLI_PDB_SO4C12_smiles_az_SDS*.pdb ...
 CONFOUT = CLI_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz.pdb
-SUFFIX = SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz
-renamed 'input-dump.yaml' -> 'dumpC_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz.yaml'
+SUFFIX = SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz.pdb
 
-Input file 'PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz.inp.yaml' not found in ./ nor './inp'!
+Input file 'PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz.pdb.inp.yaml' not found in ./ nor './inp'!
 Input file 'PDB_SO4C12_smiles_az_SDS_ball.inp.yaml'  not found in ./ neither!
 
 
-Will use 'dumpC_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz.yaml' found in ./' ...
+Will use 'CLI_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz.pdb.inp.yaml' found in ./' ...
 
-'./dumpC_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz.yaml' -> 'PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz.inp.yaml'
-'PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz.inp.yaml' -> 'inp/PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz.inp.yaml'
+'./CLI_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz.pdb.inp.yaml' -> 'PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz.pdb.inp.yaml'
+'PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz.pdb.inp.yaml' -> 'inp/PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz.pdb.inp.yaml'
 
-> shape -v -y PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz.inp.yaml # > YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz.log
+> shape -v -y PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz.pdb.inp.yaml # > YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz.pdb.log
 
 ##################################################
 #                                                #
@@ -1721,7 +1819,7 @@ Will use 'dumpC_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz.y
 ##################################################
 
 Parsing input parameters (from CLI or YAML) ...
-renamed 'input-dump.yaml' -> 'dumpY_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz.yaml'
+renamed 'PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz.pdb.inp.yaml' -> 'YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz.pdb.inp.yaml'
 
 Output file 'ref/CLI_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz.pdb' not found! - NEW CLI TEST PENDING
 
@@ -1732,14 +1830,13 @@ Output file 'ref/YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A
 Output files 'ref/*_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz.pdb' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz.pdb' -> './ref/CLI_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz.pdb'
+renamed 'CLI_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz.pdb.inp.yaml' -> './ref/CLI_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz.pdb.inp.yaml'
 renamed 'CLI_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz.pdb.log' -> './ref/CLI_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz.pdb.log'
 renamed 'CLI_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz.pdb.yaml' -> './ref/CLI_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz.pdb.yaml'
-renamed 'dumpC_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz.yaml' -> './ref/dumpC_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz.yaml'
-renamed 'dumpY_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz.yaml' -> './ref/dumpY_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz.yaml'
 renamed 'YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz.pdb' -> './ref/YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz.pdb'
+renamed 'YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz.pdb.inp.yaml' -> './ref/YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz.pdb.inp.yaml'
 renamed 'YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz.pdb.log' -> './ref/YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz.pdb.log'
 renamed 'YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz.pdb.yaml' -> './ref/YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz.pdb.yaml'
-removed 'PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz.inp.yaml'
 removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i PDB_SO4C12_smiles_az.pdb -o CLI_PDB_SO4C12_smiles_az -x .pdb -r SDS -s ball -l 16 --fxz --mint=0 --mext=38 --rev # > PDB_SO4C12_smiles_az.log
@@ -1755,23 +1852,24 @@ removed 'CLI_YAML.diff'
 ##################################################
 
 Parsing input parameters (from CLI or YAML) ...
- WARNING! Attribute rmin was auto-updated to 1.2732395447351628 due to the changes in one of it's prime attributes
+
+WARNING! utils.py.update::
+    Attribute rmin was auto-updated to 1.2732395447351628 due to the changes in one of it's prime attributes
 
 Looking for pattern: 'CLI_PDB_SO4C12_smiles_az_SDS*.pdb' =?= CLI_PDB_SO4C12_smiles_az_SDS*.pdb ...
 CONFOUT = CLI_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb
-SUFFIX = SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz_rev
-renamed 'input-dump.yaml' -> 'dumpC_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz_rev.yaml'
+SUFFIX = SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb
 
-Input file 'PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz_rev.inp.yaml' not found in ./ nor './inp'!
+Input file 'PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb.inp.yaml' not found in ./ nor './inp'!
 Input file 'PDB_SO4C12_smiles_az_SDS_ball.inp.yaml'  not found in ./ neither!
 
 
-Will use 'dumpC_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz_rev.yaml' found in ./' ...
+Will use 'CLI_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb.inp.yaml' found in ./' ...
 
-'./dumpC_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz_rev.yaml' -> 'PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz_rev.inp.yaml'
-'PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz_rev.inp.yaml' -> 'inp/PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz_rev.inp.yaml'
+'./CLI_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb.inp.yaml' -> 'PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb.inp.yaml'
+'PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb.inp.yaml' -> 'inp/PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb.inp.yaml'
 
-> shape -v -y PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz_rev.inp.yaml # > YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz_rev.log
+> shape -v -y PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb.inp.yaml # > YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb.log
 
 ##################################################
 #                                                #
@@ -1784,7 +1882,7 @@ Will use 'dumpC_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz_r
 ##################################################
 
 Parsing input parameters (from CLI or YAML) ...
-renamed 'input-dump.yaml' -> 'dumpY_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz_rev.yaml'
+renamed 'PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb.inp.yaml' -> 'YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb.inp.yaml'
 
 Output file 'ref/CLI_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb' not found! - NEW CLI TEST PENDING
 
@@ -1795,14 +1893,13 @@ Output file 'ref/YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A
 Output files 'ref/*_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb' -> './ref/CLI_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb'
+renamed 'CLI_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb.inp.yaml' -> './ref/CLI_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb.inp.yaml'
 renamed 'CLI_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb.log' -> './ref/CLI_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb.log'
 renamed 'CLI_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb.yaml' -> './ref/CLI_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb.yaml'
-renamed 'dumpC_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz_rev.yaml' -> './ref/dumpC_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz_rev.yaml'
-renamed 'dumpY_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz_rev.yaml' -> './ref/dumpY_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz_rev.yaml'
 renamed 'YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb' -> './ref/YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb'
+renamed 'YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb.inp.yaml' -> './ref/YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb.inp.yaml'
 renamed 'YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb.log' -> './ref/YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb.log'
 renamed 'YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb.yaml' -> './ref/YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb.yaml'
-removed 'PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz_rev.inp.yaml'
 removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i PDB_SO4C12_smiles_az.pdb -o CLI_PDB_SO4C12_smiles_az -x .pdb -r SDS -s ball -l 16 --fxz --mint=38 --mext=0 --rev # > PDB_SO4C12_smiles_az.log
@@ -1818,23 +1915,24 @@ removed 'CLI_YAML.diff'
 ##################################################
 
 Parsing input parameters (from CLI or YAML) ...
- WARNING! Attribute rmin was auto-updated to 1.2732395447351628 due to the changes in one of it's prime attributes
+
+WARNING! utils.py.update::
+    Attribute rmin was auto-updated to 1.2732395447351628 due to the changes in one of it's prime attributes
 
 Looking for pattern: 'CLI_PDB_SO4C12_smiles_az_SDS*.pdb' =?= CLI_PDB_SO4C12_smiles_az_SDS*.pdb ...
 CONFOUT = CLI_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb
-SUFFIX = SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz_rev
-renamed 'input-dump.yaml' -> 'dumpC_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz_rev.yaml'
+SUFFIX = SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb
 
-Input file 'PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz_rev.inp.yaml' not found in ./ nor './inp'!
+Input file 'PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb.inp.yaml' not found in ./ nor './inp'!
 Input file 'PDB_SO4C12_smiles_az_SDS_ball.inp.yaml'  not found in ./ neither!
 
 
-Will use 'dumpC_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz_rev.yaml' found in ./' ...
+Will use 'CLI_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb.inp.yaml' found in ./' ...
 
-'./dumpC_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz_rev.yaml' -> 'PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz_rev.inp.yaml'
-'PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz_rev.inp.yaml' -> 'inp/PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz_rev.inp.yaml'
+'./CLI_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb.inp.yaml' -> 'PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb.inp.yaml'
+'PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb.inp.yaml' -> 'inp/PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb.inp.yaml'
 
-> shape -v -y PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz_rev.inp.yaml # > YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz_rev.log
+> shape -v -y PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb.inp.yaml # > YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb.log
 
 ##################################################
 #                                                #
@@ -1847,7 +1945,7 @@ Will use 'dumpC_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz_r
 ##################################################
 
 Parsing input parameters (from CLI or YAML) ...
-renamed 'input-dump.yaml' -> 'dumpY_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz_rev.yaml'
+renamed 'PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb.inp.yaml' -> 'YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb.inp.yaml'
 
 Output file 'ref/CLI_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb' not found! - NEW CLI TEST PENDING
 
@@ -1858,14 +1956,13 @@ Output file 'ref/YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A
 Output files 'ref/*_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb' -> './ref/CLI_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb'
+renamed 'CLI_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb.inp.yaml' -> './ref/CLI_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb.inp.yaml'
 renamed 'CLI_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb.log' -> './ref/CLI_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb.log'
 renamed 'CLI_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb.yaml' -> './ref/CLI_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb.yaml'
-renamed 'dumpC_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz_rev.yaml' -> './ref/dumpC_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz_rev.yaml'
-renamed 'dumpY_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz_rev.yaml' -> './ref/dumpY_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz_rev.yaml'
 renamed 'YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb' -> './ref/YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb'
+renamed 'YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb.inp.yaml' -> './ref/YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb.inp.yaml'
 renamed 'YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb.log' -> './ref/YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb.log'
 renamed 'YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb.yaml' -> './ref/YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb.yaml'
-removed 'PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz_rev.inp.yaml'
 removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i PDB_SO4C12_smiles.pdb -o CLI_PDB_SO4C12_smiles -x .gro -r SDS -s ves -l 16 --fxz --rev # > PDB_SO4C12_smiles.log
@@ -1881,25 +1978,30 @@ removed 'CLI_YAML.diff'
 ##################################################
 
 Parsing input parameters (from CLI or YAML) ...
- WARNING! Attribute rmin was auto-updated to 1.2732395447351628 due to the changes in one of it's prime attributes
- WARNING! The number of mint indices 0 < 1 (number of species read in) - resetting ...
- WARNING! The number of mext indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py.update::
+    Attribute rmin was auto-updated to 1.2732395447351628 due to the changes in one of it's prime attributes
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 1 (number of species read in) - resetting ...
 
 Looking for pattern: 'CLI_PDB_SO4C12_smiles_SDS*.gro' =?= CLI_PDB_SO4C12_smiles_SDS*.gro ...
 CONFOUT = CLI_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.gro
-SUFFIX = SDS_ves_nmr644_lr16_cr12.73A_fxz_rev
-renamed 'input-dump.yaml' -> 'dumpC_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.yaml'
+SUFFIX = SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.gro
 
-Input file 'PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.inp.yaml' not found in ./ nor './inp'!
+Input file 'PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.gro.inp.yaml' not found in ./ nor './inp'!
 Input file 'PDB_SO4C12_smiles_SDS_ves.inp.yaml'  not found in ./ neither!
 
 
-Will use 'dumpC_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.yaml' found in ./' ...
+Will use 'CLI_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.gro.inp.yaml' found in ./' ...
 
-'./dumpC_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.yaml' -> 'PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.inp.yaml'
-'PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.inp.yaml' -> 'inp/PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.inp.yaml'
+'./CLI_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.gro.inp.yaml' -> 'PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.gro.inp.yaml'
+'PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.gro.inp.yaml' -> 'inp/PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.gro.inp.yaml'
 
-> shape -v -y PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.inp.yaml # > YAML_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.log
+> shape -v -y PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.gro.inp.yaml # > YAML_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.gro.log
 
 ##################################################
 #                                                #
@@ -1912,9 +2014,13 @@ Will use 'dumpC_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.yaml' fou
 ##################################################
 
 Parsing input parameters (from CLI or YAML) ...
- WARNING! The number of mint indices 0 < 1 (number of species read in) - resetting ...
- WARNING! The number of mext indices 0 < 1 (number of species read in) - resetting ...
-renamed 'input-dump.yaml' -> 'dumpY_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.yaml'
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 1 (number of species read in) - resetting ...
+renamed 'PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.gro.inp.yaml' -> 'YAML_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.gro.inp.yaml'
 
 Output file 'ref/CLI_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.gro' not found! - NEW CLI TEST PENDING
 
@@ -1925,14 +2031,13 @@ Output file 'ref/YAML_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.gro
 Output files 'ref/*_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.gro' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.gro' -> './ref/CLI_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.gro'
+renamed 'CLI_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.gro.inp.yaml' -> './ref/CLI_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.gro.inp.yaml'
 renamed 'CLI_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.gro.log' -> './ref/CLI_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.gro.log'
 renamed 'CLI_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.gro.yaml' -> './ref/CLI_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.gro.yaml'
-renamed 'dumpC_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.yaml' -> './ref/dumpC_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.yaml'
-renamed 'dumpY_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.yaml' -> './ref/dumpY_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.yaml'
 renamed 'YAML_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.gro' -> './ref/YAML_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.gro'
+renamed 'YAML_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.gro.inp.yaml' -> './ref/YAML_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.gro.inp.yaml'
 renamed 'YAML_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.gro.log' -> './ref/YAML_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.gro.log'
 renamed 'YAML_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.gro.yaml' -> './ref/YAML_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.gro.yaml'
-removed 'PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.inp.yaml'
 removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i PDB_SO4C12_smiles.pdb -o CLI_PDB_SO4C12_smiles -x .gro -r SDS -s ves -l 16 --fxz --mint=0 --mext=38 # > PDB_SO4C12_smiles.log
@@ -1948,23 +2053,24 @@ removed 'CLI_YAML.diff'
 ##################################################
 
 Parsing input parameters (from CLI or YAML) ...
- WARNING! Attribute rmin was auto-updated to 1.2732395447351628 due to the changes in one of it's prime attributes
+
+WARNING! utils.py.update::
+    Attribute rmin was auto-updated to 1.2732395447351628 due to the changes in one of it's prime attributes
 
 Looking for pattern: 'CLI_PDB_SO4C12_smiles_SDS*.gro' =?= CLI_PDB_SO4C12_smiles_SDS*.gro ...
 CONFOUT = CLI_PDB_SO4C12_smiles_SDS_mi0_mx38_ves_nmr644_lr16_cr12.73A_fxz.gro
-SUFFIX = SDS_mi0_mx38_ves_nmr644_lr16_cr12.73A_fxz
-renamed 'input-dump.yaml' -> 'dumpC_PDB_SO4C12_smiles_SDS_mi0_mx38_ves_nmr644_lr16_cr12.73A_fxz.yaml'
+SUFFIX = SDS_mi0_mx38_ves_nmr644_lr16_cr12.73A_fxz.gro
 
-Input file 'PDB_SO4C12_smiles_SDS_mi0_mx38_ves_nmr644_lr16_cr12.73A_fxz.inp.yaml' not found in ./ nor './inp'!
+Input file 'PDB_SO4C12_smiles_SDS_mi0_mx38_ves_nmr644_lr16_cr12.73A_fxz.gro.inp.yaml' not found in ./ nor './inp'!
 Input file 'PDB_SO4C12_smiles_SDS_ves.inp.yaml'  not found in ./ neither!
 
 
-Will use 'dumpC_PDB_SO4C12_smiles_SDS_mi0_mx38_ves_nmr644_lr16_cr12.73A_fxz.yaml' found in ./' ...
+Will use 'CLI_PDB_SO4C12_smiles_SDS_mi0_mx38_ves_nmr644_lr16_cr12.73A_fxz.gro.inp.yaml' found in ./' ...
 
-'./dumpC_PDB_SO4C12_smiles_SDS_mi0_mx38_ves_nmr644_lr16_cr12.73A_fxz.yaml' -> 'PDB_SO4C12_smiles_SDS_mi0_mx38_ves_nmr644_lr16_cr12.73A_fxz.inp.yaml'
-'PDB_SO4C12_smiles_SDS_mi0_mx38_ves_nmr644_lr16_cr12.73A_fxz.inp.yaml' -> 'inp/PDB_SO4C12_smiles_SDS_mi0_mx38_ves_nmr644_lr16_cr12.73A_fxz.inp.yaml'
+'./CLI_PDB_SO4C12_smiles_SDS_mi0_mx38_ves_nmr644_lr16_cr12.73A_fxz.gro.inp.yaml' -> 'PDB_SO4C12_smiles_SDS_mi0_mx38_ves_nmr644_lr16_cr12.73A_fxz.gro.inp.yaml'
+'PDB_SO4C12_smiles_SDS_mi0_mx38_ves_nmr644_lr16_cr12.73A_fxz.gro.inp.yaml' -> 'inp/PDB_SO4C12_smiles_SDS_mi0_mx38_ves_nmr644_lr16_cr12.73A_fxz.gro.inp.yaml'
 
-> shape -v -y PDB_SO4C12_smiles_SDS_mi0_mx38_ves_nmr644_lr16_cr12.73A_fxz.inp.yaml # > YAML_PDB_SO4C12_smiles_SDS_mi0_mx38_ves_nmr644_lr16_cr12.73A_fxz.log
+> shape -v -y PDB_SO4C12_smiles_SDS_mi0_mx38_ves_nmr644_lr16_cr12.73A_fxz.gro.inp.yaml # > YAML_PDB_SO4C12_smiles_SDS_mi0_mx38_ves_nmr644_lr16_cr12.73A_fxz.gro.log
 
 ##################################################
 #                                                #
@@ -1977,7 +2083,7 @@ Will use 'dumpC_PDB_SO4C12_smiles_SDS_mi0_mx38_ves_nmr644_lr16_cr12.73A_fxz.yaml
 ##################################################
 
 Parsing input parameters (from CLI or YAML) ...
-renamed 'input-dump.yaml' -> 'dumpY_PDB_SO4C12_smiles_SDS_mi0_mx38_ves_nmr644_lr16_cr12.73A_fxz.yaml'
+renamed 'PDB_SO4C12_smiles_SDS_mi0_mx38_ves_nmr644_lr16_cr12.73A_fxz.gro.inp.yaml' -> 'YAML_PDB_SO4C12_smiles_SDS_mi0_mx38_ves_nmr644_lr16_cr12.73A_fxz.gro.inp.yaml'
 
 Output file 'ref/CLI_PDB_SO4C12_smiles_SDS_mi0_mx38_ves_nmr644_lr16_cr12.73A_fxz.gro' not found! - NEW CLI TEST PENDING
 
@@ -1988,14 +2094,13 @@ Output file 'ref/YAML_PDB_SO4C12_smiles_SDS_mi0_mx38_ves_nmr644_lr16_cr12.73A_fx
 Output files 'ref/*_PDB_SO4C12_smiles_SDS_mi0_mx38_ves_nmr644_lr16_cr12.73A_fxz.gro' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_PDB_SO4C12_smiles_SDS_mi0_mx38_ves_nmr644_lr16_cr12.73A_fxz.gro' -> './ref/CLI_PDB_SO4C12_smiles_SDS_mi0_mx38_ves_nmr644_lr16_cr12.73A_fxz.gro'
+renamed 'CLI_PDB_SO4C12_smiles_SDS_mi0_mx38_ves_nmr644_lr16_cr12.73A_fxz.gro.inp.yaml' -> './ref/CLI_PDB_SO4C12_smiles_SDS_mi0_mx38_ves_nmr644_lr16_cr12.73A_fxz.gro.inp.yaml'
 renamed 'CLI_PDB_SO4C12_smiles_SDS_mi0_mx38_ves_nmr644_lr16_cr12.73A_fxz.gro.log' -> './ref/CLI_PDB_SO4C12_smiles_SDS_mi0_mx38_ves_nmr644_lr16_cr12.73A_fxz.gro.log'
 renamed 'CLI_PDB_SO4C12_smiles_SDS_mi0_mx38_ves_nmr644_lr16_cr12.73A_fxz.gro.yaml' -> './ref/CLI_PDB_SO4C12_smiles_SDS_mi0_mx38_ves_nmr644_lr16_cr12.73A_fxz.gro.yaml'
-renamed 'dumpC_PDB_SO4C12_smiles_SDS_mi0_mx38_ves_nmr644_lr16_cr12.73A_fxz.yaml' -> './ref/dumpC_PDB_SO4C12_smiles_SDS_mi0_mx38_ves_nmr644_lr16_cr12.73A_fxz.yaml'
-renamed 'dumpY_PDB_SO4C12_smiles_SDS_mi0_mx38_ves_nmr644_lr16_cr12.73A_fxz.yaml' -> './ref/dumpY_PDB_SO4C12_smiles_SDS_mi0_mx38_ves_nmr644_lr16_cr12.73A_fxz.yaml'
 renamed 'YAML_PDB_SO4C12_smiles_SDS_mi0_mx38_ves_nmr644_lr16_cr12.73A_fxz.gro' -> './ref/YAML_PDB_SO4C12_smiles_SDS_mi0_mx38_ves_nmr644_lr16_cr12.73A_fxz.gro'
+renamed 'YAML_PDB_SO4C12_smiles_SDS_mi0_mx38_ves_nmr644_lr16_cr12.73A_fxz.gro.inp.yaml' -> './ref/YAML_PDB_SO4C12_smiles_SDS_mi0_mx38_ves_nmr644_lr16_cr12.73A_fxz.gro.inp.yaml'
 renamed 'YAML_PDB_SO4C12_smiles_SDS_mi0_mx38_ves_nmr644_lr16_cr12.73A_fxz.gro.log' -> './ref/YAML_PDB_SO4C12_smiles_SDS_mi0_mx38_ves_nmr644_lr16_cr12.73A_fxz.gro.log'
 renamed 'YAML_PDB_SO4C12_smiles_SDS_mi0_mx38_ves_nmr644_lr16_cr12.73A_fxz.gro.yaml' -> './ref/YAML_PDB_SO4C12_smiles_SDS_mi0_mx38_ves_nmr644_lr16_cr12.73A_fxz.gro.yaml'
-removed 'PDB_SO4C12_smiles_SDS_mi0_mx38_ves_nmr644_lr16_cr12.73A_fxz.inp.yaml'
 removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i PDB_SO4C12_smiles.pdb -o CLI_PDB_SO4C12_smiles -x .gro -r SDS -s ves -l 16 --fxz # > PDB_SO4C12_smiles.log
@@ -2011,25 +2116,30 @@ removed 'CLI_YAML.diff'
 ##################################################
 
 Parsing input parameters (from CLI or YAML) ...
- WARNING! Attribute rmin was auto-updated to 1.2732395447351628 due to the changes in one of it's prime attributes
- WARNING! The number of mint indices 0 < 1 (number of species read in) - resetting ...
- WARNING! The number of mext indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py.update::
+    Attribute rmin was auto-updated to 1.2732395447351628 due to the changes in one of it's prime attributes
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 1 (number of species read in) - resetting ...
 
 Looking for pattern: 'CLI_PDB_SO4C12_smiles_SDS*.gro' =?= CLI_PDB_SO4C12_smiles_SDS*.gro ...
 CONFOUT = CLI_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz.gro
-SUFFIX = SDS_ves_nmr644_lr16_cr12.73A_fxz
-renamed 'input-dump.yaml' -> 'dumpC_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz.yaml'
+SUFFIX = SDS_ves_nmr644_lr16_cr12.73A_fxz.gro
 
-Input file 'PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz.inp.yaml' not found in ./ nor './inp'!
+Input file 'PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz.gro.inp.yaml' not found in ./ nor './inp'!
 Input file 'PDB_SO4C12_smiles_SDS_ves.inp.yaml'  not found in ./ neither!
 
 
-Will use 'dumpC_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz.yaml' found in ./' ...
+Will use 'CLI_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz.gro.inp.yaml' found in ./' ...
 
-'./dumpC_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz.yaml' -> 'PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz.inp.yaml'
-'PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz.inp.yaml' -> 'inp/PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz.inp.yaml'
+'./CLI_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz.gro.inp.yaml' -> 'PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz.gro.inp.yaml'
+'PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz.gro.inp.yaml' -> 'inp/PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz.gro.inp.yaml'
 
-> shape -v -y PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz.inp.yaml # > YAML_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz.log
+> shape -v -y PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz.gro.inp.yaml # > YAML_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz.gro.log
 
 ##################################################
 #                                                #
@@ -2042,9 +2152,13 @@ Will use 'dumpC_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz.yaml' found i
 ##################################################
 
 Parsing input parameters (from CLI or YAML) ...
- WARNING! The number of mint indices 0 < 1 (number of species read in) - resetting ...
- WARNING! The number of mext indices 0 < 1 (number of species read in) - resetting ...
-renamed 'input-dump.yaml' -> 'dumpY_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz.yaml'
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 1 (number of species read in) - resetting ...
+renamed 'PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz.gro.inp.yaml' -> 'YAML_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz.gro.inp.yaml'
 
 Output file 'ref/CLI_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz.gro' not found! - NEW CLI TEST PENDING
 
@@ -2055,14 +2169,13 @@ Output file 'ref/YAML_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz.gro' no
 Output files 'ref/*_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz.gro' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz.gro' -> './ref/CLI_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz.gro'
+renamed 'CLI_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz.gro.inp.yaml' -> './ref/CLI_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz.gro.inp.yaml'
 renamed 'CLI_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz.gro.log' -> './ref/CLI_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz.gro.log'
 renamed 'CLI_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz.gro.yaml' -> './ref/CLI_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz.gro.yaml'
-renamed 'dumpC_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz.yaml' -> './ref/dumpC_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz.yaml'
-renamed 'dumpY_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz.yaml' -> './ref/dumpY_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz.yaml'
 renamed 'YAML_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz.gro' -> './ref/YAML_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz.gro'
+renamed 'YAML_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz.gro.inp.yaml' -> './ref/YAML_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz.gro.inp.yaml'
 renamed 'YAML_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz.gro.log' -> './ref/YAML_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz.gro.log'
 renamed 'YAML_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz.gro.yaml' -> './ref/YAML_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz.gro.yaml'
-removed 'PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz.inp.yaml'
 removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i PDB_SO4C12_smiles.pdb -o CLI_PDB_SO4C12_smiles -x .gro -r SDS -s ves -l 16 --fxz --mint=38 --mext=0 # > PDB_SO4C12_smiles.log
@@ -2078,23 +2191,24 @@ removed 'CLI_YAML.diff'
 ##################################################
 
 Parsing input parameters (from CLI or YAML) ...
- WARNING! Attribute rmin was auto-updated to 1.2732395447351628 due to the changes in one of it's prime attributes
+
+WARNING! utils.py.update::
+    Attribute rmin was auto-updated to 1.2732395447351628 due to the changes in one of it's prime attributes
 
 Looking for pattern: 'CLI_PDB_SO4C12_smiles_SDS*.gro' =?= CLI_PDB_SO4C12_smiles_SDS*.gro ...
 CONFOUT = CLI_PDB_SO4C12_smiles_SDS_mi38_mx0_ves_nmr644_lr16_cr12.73A_fxz.gro
-SUFFIX = SDS_mi38_mx0_ves_nmr644_lr16_cr12.73A_fxz
-renamed 'input-dump.yaml' -> 'dumpC_PDB_SO4C12_smiles_SDS_mi38_mx0_ves_nmr644_lr16_cr12.73A_fxz.yaml'
+SUFFIX = SDS_mi38_mx0_ves_nmr644_lr16_cr12.73A_fxz.gro
 
-Input file 'PDB_SO4C12_smiles_SDS_mi38_mx0_ves_nmr644_lr16_cr12.73A_fxz.inp.yaml' not found in ./ nor './inp'!
+Input file 'PDB_SO4C12_smiles_SDS_mi38_mx0_ves_nmr644_lr16_cr12.73A_fxz.gro.inp.yaml' not found in ./ nor './inp'!
 Input file 'PDB_SO4C12_smiles_SDS_ves.inp.yaml'  not found in ./ neither!
 
 
-Will use 'dumpC_PDB_SO4C12_smiles_SDS_mi38_mx0_ves_nmr644_lr16_cr12.73A_fxz.yaml' found in ./' ...
+Will use 'CLI_PDB_SO4C12_smiles_SDS_mi38_mx0_ves_nmr644_lr16_cr12.73A_fxz.gro.inp.yaml' found in ./' ...
 
-'./dumpC_PDB_SO4C12_smiles_SDS_mi38_mx0_ves_nmr644_lr16_cr12.73A_fxz.yaml' -> 'PDB_SO4C12_smiles_SDS_mi38_mx0_ves_nmr644_lr16_cr12.73A_fxz.inp.yaml'
-'PDB_SO4C12_smiles_SDS_mi38_mx0_ves_nmr644_lr16_cr12.73A_fxz.inp.yaml' -> 'inp/PDB_SO4C12_smiles_SDS_mi38_mx0_ves_nmr644_lr16_cr12.73A_fxz.inp.yaml'
+'./CLI_PDB_SO4C12_smiles_SDS_mi38_mx0_ves_nmr644_lr16_cr12.73A_fxz.gro.inp.yaml' -> 'PDB_SO4C12_smiles_SDS_mi38_mx0_ves_nmr644_lr16_cr12.73A_fxz.gro.inp.yaml'
+'PDB_SO4C12_smiles_SDS_mi38_mx0_ves_nmr644_lr16_cr12.73A_fxz.gro.inp.yaml' -> 'inp/PDB_SO4C12_smiles_SDS_mi38_mx0_ves_nmr644_lr16_cr12.73A_fxz.gro.inp.yaml'
 
-> shape -v -y PDB_SO4C12_smiles_SDS_mi38_mx0_ves_nmr644_lr16_cr12.73A_fxz.inp.yaml # > YAML_PDB_SO4C12_smiles_SDS_mi38_mx0_ves_nmr644_lr16_cr12.73A_fxz.log
+> shape -v -y PDB_SO4C12_smiles_SDS_mi38_mx0_ves_nmr644_lr16_cr12.73A_fxz.gro.inp.yaml # > YAML_PDB_SO4C12_smiles_SDS_mi38_mx0_ves_nmr644_lr16_cr12.73A_fxz.gro.log
 
 ##################################################
 #                                                #
@@ -2107,7 +2221,7 @@ Will use 'dumpC_PDB_SO4C12_smiles_SDS_mi38_mx0_ves_nmr644_lr16_cr12.73A_fxz.yaml
 ##################################################
 
 Parsing input parameters (from CLI or YAML) ...
-renamed 'input-dump.yaml' -> 'dumpY_PDB_SO4C12_smiles_SDS_mi38_mx0_ves_nmr644_lr16_cr12.73A_fxz.yaml'
+renamed 'PDB_SO4C12_smiles_SDS_mi38_mx0_ves_nmr644_lr16_cr12.73A_fxz.gro.inp.yaml' -> 'YAML_PDB_SO4C12_smiles_SDS_mi38_mx0_ves_nmr644_lr16_cr12.73A_fxz.gro.inp.yaml'
 
 Output file 'ref/CLI_PDB_SO4C12_smiles_SDS_mi38_mx0_ves_nmr644_lr16_cr12.73A_fxz.gro' not found! - NEW CLI TEST PENDING
 
@@ -2118,14 +2232,13 @@ Output file 'ref/YAML_PDB_SO4C12_smiles_SDS_mi38_mx0_ves_nmr644_lr16_cr12.73A_fx
 Output files 'ref/*_PDB_SO4C12_smiles_SDS_mi38_mx0_ves_nmr644_lr16_cr12.73A_fxz.gro' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_PDB_SO4C12_smiles_SDS_mi38_mx0_ves_nmr644_lr16_cr12.73A_fxz.gro' -> './ref/CLI_PDB_SO4C12_smiles_SDS_mi38_mx0_ves_nmr644_lr16_cr12.73A_fxz.gro'
+renamed 'CLI_PDB_SO4C12_smiles_SDS_mi38_mx0_ves_nmr644_lr16_cr12.73A_fxz.gro.inp.yaml' -> './ref/CLI_PDB_SO4C12_smiles_SDS_mi38_mx0_ves_nmr644_lr16_cr12.73A_fxz.gro.inp.yaml'
 renamed 'CLI_PDB_SO4C12_smiles_SDS_mi38_mx0_ves_nmr644_lr16_cr12.73A_fxz.gro.log' -> './ref/CLI_PDB_SO4C12_smiles_SDS_mi38_mx0_ves_nmr644_lr16_cr12.73A_fxz.gro.log'
 renamed 'CLI_PDB_SO4C12_smiles_SDS_mi38_mx0_ves_nmr644_lr16_cr12.73A_fxz.gro.yaml' -> './ref/CLI_PDB_SO4C12_smiles_SDS_mi38_mx0_ves_nmr644_lr16_cr12.73A_fxz.gro.yaml'
-renamed 'dumpC_PDB_SO4C12_smiles_SDS_mi38_mx0_ves_nmr644_lr16_cr12.73A_fxz.yaml' -> './ref/dumpC_PDB_SO4C12_smiles_SDS_mi38_mx0_ves_nmr644_lr16_cr12.73A_fxz.yaml'
-renamed 'dumpY_PDB_SO4C12_smiles_SDS_mi38_mx0_ves_nmr644_lr16_cr12.73A_fxz.yaml' -> './ref/dumpY_PDB_SO4C12_smiles_SDS_mi38_mx0_ves_nmr644_lr16_cr12.73A_fxz.yaml'
 renamed 'YAML_PDB_SO4C12_smiles_SDS_mi38_mx0_ves_nmr644_lr16_cr12.73A_fxz.gro' -> './ref/YAML_PDB_SO4C12_smiles_SDS_mi38_mx0_ves_nmr644_lr16_cr12.73A_fxz.gro'
+renamed 'YAML_PDB_SO4C12_smiles_SDS_mi38_mx0_ves_nmr644_lr16_cr12.73A_fxz.gro.inp.yaml' -> './ref/YAML_PDB_SO4C12_smiles_SDS_mi38_mx0_ves_nmr644_lr16_cr12.73A_fxz.gro.inp.yaml'
 renamed 'YAML_PDB_SO4C12_smiles_SDS_mi38_mx0_ves_nmr644_lr16_cr12.73A_fxz.gro.log' -> './ref/YAML_PDB_SO4C12_smiles_SDS_mi38_mx0_ves_nmr644_lr16_cr12.73A_fxz.gro.log'
 renamed 'YAML_PDB_SO4C12_smiles_SDS_mi38_mx0_ves_nmr644_lr16_cr12.73A_fxz.gro.yaml' -> './ref/YAML_PDB_SO4C12_smiles_SDS_mi38_mx0_ves_nmr644_lr16_cr12.73A_fxz.gro.yaml'
-removed 'PDB_SO4C12_smiles_SDS_mi38_mx0_ves_nmr644_lr16_cr12.73A_fxz.inp.yaml'
 removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i PDB_SO4C12_smiles.pdb -o CLI_PDB_SO4C12_smiles -x .gro -r SDS -s rod -l 15 -t 10 --mint=41 --mext=5 --dmin=0.4 --sbuff=2.0 # > PDB_SO4C12_smiles.log
@@ -2141,25 +2254,30 @@ removed 'CLI_YAML.diff'
 ##################################################
 
 Parsing input parameters (from CLI or YAML) ...
- WARNING! Attribute dmin was auto-updated to 0.4 due to the changes in one of it's prime attributes
- WARNING! Attribute rmin was auto-updated to 0.954929658551372 due to the changes in one of it's prime attributes
- WARNING! Number of turns per cap in a rod 0 too small - reset to 9
+
+WARNING! utils.py.update::
+    Attribute dmin was auto-updated to 0.4 due to the changes in one of it's prime attributes
+
+WARNING! utils.py.update::
+    Attribute rmin was auto-updated to 0.954929658551372 due to the changes in one of it's prime attributes
+
+WARNING! protoshape.py.makeNew::
+    Number of turns per cap in a rod 0 too small - reset to 9
 
 Looking for pattern: 'CLI_PDB_SO4C12_smiles_SDS*.gro' =?= CLI_PDB_SO4C12_smiles_SDS*.gro ...
 CONFOUT = CLI_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.gro
-SUFFIX = SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A
-renamed 'input-dump.yaml' -> 'dumpC_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml'
+SUFFIX = SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.gro
 
-Input file 'PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.inp.yaml' not found in ./ nor './inp'!
+Input file 'PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.gro.inp.yaml' not found in ./ nor './inp'!
 Input file 'PDB_SO4C12_smiles_SDS_rod.inp.yaml'  not found in ./ neither!
 
 
-Will use 'dumpC_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml' found in ./' ...
+Will use 'CLI_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.gro.inp.yaml' found in ./' ...
 
-'./dumpC_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml' -> 'PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.inp.yaml'
-'PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.inp.yaml' -> 'inp/PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.inp.yaml'
+'./CLI_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.gro.inp.yaml' -> 'PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.gro.inp.yaml'
+'PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.gro.inp.yaml' -> 'inp/PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.gro.inp.yaml'
 
-> shape -v -y PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.inp.yaml # > YAML_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.log
+> shape -v -y PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.gro.inp.yaml # > YAML_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.gro.log
 
 ##################################################
 #                                                #
@@ -2172,8 +2290,10 @@ Will use 'dumpC_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10
 ##################################################
 
 Parsing input parameters (from CLI or YAML) ...
- WARNING! Number of turns per cap in a rod 0 too small - reset to 9
-renamed 'input-dump.yaml' -> 'dumpY_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml'
+
+WARNING! protoshape.py.makeNew::
+    Number of turns per cap in a rod 0 too small - reset to 9
+renamed 'PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.gro.inp.yaml' -> 'YAML_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.gro.inp.yaml'
 
 Output file 'ref/CLI_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.gro' not found! - NEW CLI TEST PENDING
 
@@ -2184,14 +2304,13 @@ Output file 'ref/YAML_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4
 Output files 'ref/*_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.gro' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.gro' -> './ref/CLI_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.gro'
+renamed 'CLI_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.gro.inp.yaml' -> './ref/CLI_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.gro.inp.yaml'
 renamed 'CLI_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.gro.log' -> './ref/CLI_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.gro.log'
 renamed 'CLI_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.gro.yaml' -> './ref/CLI_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.gro.yaml'
-renamed 'dumpC_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml' -> './ref/dumpC_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml'
-renamed 'dumpY_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml' -> './ref/dumpY_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml'
 renamed 'YAML_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.gro' -> './ref/YAML_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.gro'
+renamed 'YAML_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.gro.inp.yaml' -> './ref/YAML_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.gro.inp.yaml'
 renamed 'YAML_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.gro.log' -> './ref/YAML_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.gro.log'
 renamed 'YAML_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.gro.yaml' -> './ref/YAML_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.gro.yaml'
-removed 'PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.inp.yaml'
 removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i PDB_SO4C12_smiles.pdb -o CLI_PDB_SO4C12_smiles -x .gro -r SDS -s rod -l 15 -t 10 --mint=41 --mext=5 --dmin=0.4 --sbuff=2.0 --rev # > PDB_SO4C12_smiles.log
@@ -2207,25 +2326,30 @@ removed 'CLI_YAML.diff'
 ##################################################
 
 Parsing input parameters (from CLI or YAML) ...
- WARNING! Attribute dmin was auto-updated to 0.4 due to the changes in one of it's prime attributes
- WARNING! Attribute rmin was auto-updated to 0.954929658551372 due to the changes in one of it's prime attributes
- WARNING! Number of turns per cap in a rod 0 too small - reset to 9
+
+WARNING! utils.py.update::
+    Attribute dmin was auto-updated to 0.4 due to the changes in one of it's prime attributes
+
+WARNING! utils.py.update::
+    Attribute rmin was auto-updated to 0.954929658551372 due to the changes in one of it's prime attributes
+
+WARNING! protoshape.py.makeNew::
+    Number of turns per cap in a rod 0 too small - reset to 9
 
 Looking for pattern: 'CLI_PDB_SO4C12_smiles_SDS*.gro' =?= CLI_PDB_SO4C12_smiles_SDS*.gro ...
 CONFOUT = CLI_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro
-SUFFIX = SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A
-renamed 'input-dump.yaml' -> 'dumpC_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.yaml'
+SUFFIX = SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro
 
-Input file 'PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.inp.yaml' not found in ./ nor './inp'!
+Input file 'PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro.inp.yaml' not found in ./ nor './inp'!
 Input file 'PDB_SO4C12_smiles_SDS_rod.inp.yaml'  not found in ./ neither!
 
 
-Will use 'dumpC_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.yaml' found in ./' ...
+Will use 'CLI_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro.inp.yaml' found in ./' ...
 
-'./dumpC_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.yaml' -> 'PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.inp.yaml'
-'PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.inp.yaml' -> 'inp/PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.inp.yaml'
+'./CLI_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro.inp.yaml' -> 'PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro.inp.yaml'
+'PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro.inp.yaml' -> 'inp/PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro.inp.yaml'
 
-> shape -v -y PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.inp.yaml # > YAML_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.log
+> shape -v -y PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro.inp.yaml # > YAML_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro.log
 
 ##################################################
 #                                                #
@@ -2238,8 +2362,10 @@ Will use 'dumpC_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10
 ##################################################
 
 Parsing input parameters (from CLI or YAML) ...
- WARNING! Number of turns per cap in a rod 0 too small - reset to 9
-renamed 'input-dump.yaml' -> 'dumpY_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.yaml'
+
+WARNING! protoshape.py.makeNew::
+    Number of turns per cap in a rod 0 too small - reset to 9
+renamed 'PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro.inp.yaml' -> 'YAML_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro.inp.yaml'
 
 Output file 'ref/CLI_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro' not found! - NEW CLI TEST PENDING
 
@@ -2250,14 +2376,13 @@ Output file 'ref/YAML_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4
 Output files 'ref/*_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro' -> './ref/CLI_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro'
+renamed 'CLI_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro.inp.yaml' -> './ref/CLI_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro.inp.yaml'
 renamed 'CLI_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro.log' -> './ref/CLI_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro.log'
 renamed 'CLI_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro.yaml' -> './ref/CLI_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro.yaml'
-renamed 'dumpC_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.yaml' -> './ref/dumpC_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.yaml'
-renamed 'dumpY_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.yaml' -> './ref/dumpY_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.yaml'
 renamed 'YAML_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro' -> './ref/YAML_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro'
+renamed 'YAML_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro.inp.yaml' -> './ref/YAML_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro.inp.yaml'
 renamed 'YAML_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro.log' -> './ref/YAML_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro.log'
 renamed 'YAML_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro.yaml' -> './ref/YAML_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro.yaml'
-removed 'PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.inp.yaml'
 removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i PDB_SO4C12_smiles.pdb -o CLI_PDB_SO4C12_smiles -x .gro -r SDS -s rod -l 15 -t 10 --mint=5 --mext=41 --dmin=0.4 --sbuff=2.0 # > PDB_SO4C12_smiles.log
@@ -2273,25 +2398,30 @@ removed 'CLI_YAML.diff'
 ##################################################
 
 Parsing input parameters (from CLI or YAML) ...
- WARNING! Attribute dmin was auto-updated to 0.4 due to the changes in one of it's prime attributes
- WARNING! Attribute rmin was auto-updated to 0.954929658551372 due to the changes in one of it's prime attributes
- WARNING! Number of turns per cap in a rod 0 too small - reset to 9
+
+WARNING! utils.py.update::
+    Attribute dmin was auto-updated to 0.4 due to the changes in one of it's prime attributes
+
+WARNING! utils.py.update::
+    Attribute rmin was auto-updated to 0.954929658551372 due to the changes in one of it's prime attributes
+
+WARNING! protoshape.py.makeNew::
+    Number of turns per cap in a rod 0 too small - reset to 9
 
 Looking for pattern: 'CLI_PDB_SO4C12_smiles_SDS*.gro' =?= CLI_PDB_SO4C12_smiles_SDS*.gro ...
 CONFOUT = CLI_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.gro
-SUFFIX = SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A
-renamed 'input-dump.yaml' -> 'dumpC_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml'
+SUFFIX = SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.gro
 
-Input file 'PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.inp.yaml' not found in ./ nor './inp'!
+Input file 'PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.gro.inp.yaml' not found in ./ nor './inp'!
 Input file 'PDB_SO4C12_smiles_SDS_rod.inp.yaml'  not found in ./ neither!
 
 
-Will use 'dumpC_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml' found in ./' ...
+Will use 'CLI_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.gro.inp.yaml' found in ./' ...
 
-'./dumpC_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml' -> 'PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.inp.yaml'
-'PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.inp.yaml' -> 'inp/PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.inp.yaml'
+'./CLI_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.gro.inp.yaml' -> 'PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.gro.inp.yaml'
+'PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.gro.inp.yaml' -> 'inp/PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.gro.inp.yaml'
 
-> shape -v -y PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.inp.yaml # > YAML_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.log
+> shape -v -y PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.gro.inp.yaml # > YAML_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.gro.log
 
 ##################################################
 #                                                #
@@ -2304,8 +2434,10 @@ Will use 'dumpC_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10
 ##################################################
 
 Parsing input parameters (from CLI or YAML) ...
- WARNING! Number of turns per cap in a rod 0 too small - reset to 9
-renamed 'input-dump.yaml' -> 'dumpY_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml'
+
+WARNING! protoshape.py.makeNew::
+    Number of turns per cap in a rod 0 too small - reset to 9
+renamed 'PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.gro.inp.yaml' -> 'YAML_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.gro.inp.yaml'
 
 Output file 'ref/CLI_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.gro' not found! - NEW CLI TEST PENDING
 
@@ -2316,14 +2448,13 @@ Output file 'ref/YAML_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4
 Output files 'ref/*_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.gro' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.gro' -> './ref/CLI_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.gro'
+renamed 'CLI_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.gro.inp.yaml' -> './ref/CLI_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.gro.inp.yaml'
 renamed 'CLI_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.gro.log' -> './ref/CLI_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.gro.log'
 renamed 'CLI_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.gro.yaml' -> './ref/CLI_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.gro.yaml'
-renamed 'dumpC_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml' -> './ref/dumpC_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml'
-renamed 'dumpY_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml' -> './ref/dumpY_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml'
 renamed 'YAML_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.gro' -> './ref/YAML_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.gro'
+renamed 'YAML_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.gro.inp.yaml' -> './ref/YAML_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.gro.inp.yaml'
 renamed 'YAML_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.gro.log' -> './ref/YAML_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.gro.log'
 renamed 'YAML_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.gro.yaml' -> './ref/YAML_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.gro.yaml'
-removed 'PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.inp.yaml'
 removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i PDB_SO4C12_smiles.pdb -o CLI_PDB_SO4C12_smiles -x .gro -r SDS -s rod -l 15 -t 10 --mint=5 --mext=41 --dmin=0.4 --sbuff=2.0 --rev # > PDB_SO4C12_smiles.log
@@ -2339,25 +2470,30 @@ removed 'CLI_YAML.diff'
 ##################################################
 
 Parsing input parameters (from CLI or YAML) ...
- WARNING! Attribute dmin was auto-updated to 0.4 due to the changes in one of it's prime attributes
- WARNING! Attribute rmin was auto-updated to 0.954929658551372 due to the changes in one of it's prime attributes
- WARNING! Number of turns per cap in a rod 0 too small - reset to 9
+
+WARNING! utils.py.update::
+    Attribute dmin was auto-updated to 0.4 due to the changes in one of it's prime attributes
+
+WARNING! utils.py.update::
+    Attribute rmin was auto-updated to 0.954929658551372 due to the changes in one of it's prime attributes
+
+WARNING! protoshape.py.makeNew::
+    Number of turns per cap in a rod 0 too small - reset to 9
 
 Looking for pattern: 'CLI_PDB_SO4C12_smiles_SDS*.gro' =?= CLI_PDB_SO4C12_smiles_SDS*.gro ...
 CONFOUT = CLI_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro
-SUFFIX = SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A
-renamed 'input-dump.yaml' -> 'dumpC_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.yaml'
+SUFFIX = SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro
 
-Input file 'PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.inp.yaml' not found in ./ nor './inp'!
+Input file 'PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro.inp.yaml' not found in ./ nor './inp'!
 Input file 'PDB_SO4C12_smiles_SDS_rod.inp.yaml'  not found in ./ neither!
 
 
-Will use 'dumpC_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.yaml' found in ./' ...
+Will use 'CLI_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro.inp.yaml' found in ./' ...
 
-'./dumpC_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.yaml' -> 'PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.inp.yaml'
-'PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.inp.yaml' -> 'inp/PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.inp.yaml'
+'./CLI_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro.inp.yaml' -> 'PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro.inp.yaml'
+'PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro.inp.yaml' -> 'inp/PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro.inp.yaml'
 
-> shape -v -y PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.inp.yaml # > YAML_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.log
+> shape -v -y PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro.inp.yaml # > YAML_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro.log
 
 ##################################################
 #                                                #
@@ -2370,8 +2506,10 @@ Will use 'dumpC_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10
 ##################################################
 
 Parsing input parameters (from CLI or YAML) ...
- WARNING! Number of turns per cap in a rod 0 too small - reset to 9
-renamed 'input-dump.yaml' -> 'dumpY_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.yaml'
+
+WARNING! protoshape.py.makeNew::
+    Number of turns per cap in a rod 0 too small - reset to 9
+renamed 'PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro.inp.yaml' -> 'YAML_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro.inp.yaml'
 
 Output file 'ref/CLI_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro' not found! - NEW CLI TEST PENDING
 
@@ -2382,12 +2520,11 @@ Output file 'ref/YAML_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4
 Output files 'ref/*_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro' -> './ref/CLI_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro'
+renamed 'CLI_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro.inp.yaml' -> './ref/CLI_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro.inp.yaml'
 renamed 'CLI_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro.log' -> './ref/CLI_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro.log'
 renamed 'CLI_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro.yaml' -> './ref/CLI_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro.yaml'
-renamed 'dumpC_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.yaml' -> './ref/dumpC_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.yaml'
-renamed 'dumpY_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.yaml' -> './ref/dumpY_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.yaml'
 renamed 'YAML_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro' -> './ref/YAML_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro'
+renamed 'YAML_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro.inp.yaml' -> './ref/YAML_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro.inp.yaml'
 renamed 'YAML_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro.log' -> './ref/YAML_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro.log'
 renamed 'YAML_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro.yaml' -> './ref/YAML_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro.yaml'
-removed 'PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.inp.yaml'
 removed 'CLI_YAML.diff'

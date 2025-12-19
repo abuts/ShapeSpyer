@@ -1388,6 +1388,7 @@ class Generator:
                             putHatoms=True,
                             withTopology=False,  # True,
                             alignZ=self.opts.flags.alignz,
+                            is_flatxz=self.opts.flags.fxz,
                             verbose=False,
                         )
                     )
@@ -1399,31 +1400,38 @@ class Generator:
                     # logger.info(f"Refreshed molecule {i} based on SMILES '{smile}'"
                     #      f" {self.mols_out[i][-1]}', chemf = '{chemf}', natoms = {len(self.mols_out[i][-1])} ...")
                     # sys.exit(0)
-            else:
-                # AB: in case of only one SMILES string (seems to be deprecated)
-                smile = smiles[i][0]
-                smlnm = smiles[i][1]
-                chemf = smiles[i][2]
-
-                self.mols_out.append(MoleculeSet(0, 0, sname=smlnm, stype="output"))
-                logger.info(f"Added {self.mols_out[i]} to the output list of species")
-
-                logger.debug(
-                    f"Calling  Smiles().getMolecule('{smile}', '{smlnm}') ..."
-                )
-                self.mols_out[i].addItem(
-                    Smiles(smile=smile, name=smlnm).getMolecule(
-                        smile=smile,
-                        aname=smlnm[:5],
-                        sdkinks=self.opts.smiles.dbcis,
-                        putHatoms=True,
-                        verbose=False,
-                    )
-                )
-                logger.debug(
-                    f"Added new molecule {i} based on SMILES '{smile}' - {NL_INDENT}"
-                    f" name = '{self.mols_out[i][-1].name}', chemf = '{chemf}', natoms = {len(self.mols_out[i][-1])} ..."
-                )
+            # else:
+            #     # AB: in case of only one SMILES string (seems to be deprecated)
+            #     smile = smiles[i][0]
+            #     smlnm = smiles[i][1]
+            #     chemf = smiles[i][2]
+            #
+            #     self.mols_out.append(MoleculeSet(0, 0, sname=smlnm, stype="output"))
+            #     logger.info(f"Added {self.mols_out[i]} to the output list of species")
+            #
+            #     logger.debug(
+            #         f"Calling  Smiles().getMolecule('{smile}', '{smlnm}') ..."
+            #     )
+            #     self.mols_out[i].addItem(
+            #         Smiles(smile=smile, name=smlnm).getMolecule(
+            #             smile=smile,
+            #             aname=smlnm[:5],
+            #             sdkinks=self.opts.smiles.dbcis,
+            #             putHatoms=True,
+            #             verbose=False,
+            #         )
+            #     )
+            #     tvec = Vec3(0.0, 0.0, 1.0)
+            #     self.mols_out[i][-1].alignBoneToVec(
+            #         tvec,
+            #         is_flatxz=self.opts.flags.fxz,
+            #         is_invert=self.opts.flags.rev,
+            #         be_verbose=True,
+            #     )
+            #     logger.debug(
+            #         f"Added new molecule {i} based on SMILES '{smile}' - {NL_INDENT}"
+            #         f" name = '{self.mols_out[i][-1].name}', chemf = '{chemf}', natoms = {len(self.mols_out[i][-1])} ..."
+            #     )
         placer = StructurePlacer(self.mols_out, self.cell, self.opts)
         placer.place()
 
@@ -1808,13 +1816,17 @@ class LogConfiguration:
         self.console_handlers = []
 
         debug_console_handler = logging.StreamHandler(sys.stdout)
-        debug_console_handler.setFormatter(self.debug_formatter)
+        debug_console_handler.setFormatter(logging.Formatter(
+            "{message}", style="{"
+        ))
         debug_console_handler.setLevel(logging.DEBUG)
         debug_console_handler.addFilter(self.DebugFilter())
         self.console_handlers.append(debug_console_handler)
 
         info_console_handler = logging.StreamHandler(sys.stdout)
-        info_console_handler.setFormatter(self.info_formatter)
+        info_console_handler.setFormatter(logging.Formatter(
+            "{message}", style="{"
+        ))
         info_console_handler.setLevel(logging.INFO)
         info_console_handler.addFilter(self.InfoFilter())
         self.console_handlers.append(info_console_handler)

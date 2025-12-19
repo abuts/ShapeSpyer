@@ -124,7 +124,7 @@ class InputParser(object):
     SMILES_ARGS = [
         "--yaml", "--verbose", "--dio", "--inp", "--out", "--xout", "--molids", 
         "--rnames", "--resnames", "--dbkinks", "--dbcis", "--origin", "--offset", 
-        "--sbuff", "--alignz",
+        "--sbuff", "--alignz", "--fxz",
     ] # fmt: skip
     DENSITIES_ARGS = [
         "--yaml", "--verbose", "--dio", "--inp", "--out", "--xout", "--molids", 

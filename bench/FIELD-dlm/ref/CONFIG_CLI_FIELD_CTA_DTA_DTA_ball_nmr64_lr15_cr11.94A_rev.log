@@ -1,304 +1,453 @@
-Parsing input parameters (from CLI or YAML) ...
-Verbose mode is ON
-DEBUG input.py.parseCLI:260::
+
+INFO: shape_structure.py.main::
+    Parsing input parameters (from CLI or YAML) ...
+
+INFO: input.py.parseCLI::
+    Verbose mode is ON
+
+DEBUG: input.py.parseCLI::
     Got inp_path = 'inp'; out_path = '.'
-User provided an empty extension
-User-provided input file name 'FIELD_CTA_DTA'
-DEBUG input.py.parseCLI:292::
+
+INFO: options.py.ext::
+    User provided an empty extension
+
+INFO: options.py.file::
+    User-provided input file name 'FIELD_CTA_DTA'
+
+DEBUG: input.py.parseCLI::
     User-provided output file name base 'CLI_FIELD_CTA_DTA' (given separately)
-User has provided the output file extension `.dlm` - will construct filename as 'CONFIG_' + 'base name'
- WARNING! Attribute rmin was auto-updated to 1.1936620731892151 due to the changes in one of it's prime attributes
-DEBUG input.py.parseCLI:426::
-    (parse_args):
-Namespace(sname='/home/avb7119/.local/bin/shape', yaml=None, verbose=True, dio='inp,.', box=None, inp='FIELD_CTA_DTA', out='CLI_FIELD_CTA_DTA', xout='.dlm', shape=None, stype='ball', fill=None, lring='15', turns=None, nmols=None, layers=None, nside=None, zsep=None, molids=None, rnames=None, resnames='DTA', cavr=None, rmin=None, dmin=None, ldpd='0.564622', origin=None, offset=None, alpha=None, theta=None, sbuff=None, fxz=False, rev=True, frc=None, fracs=None, mint=None, mext=None, nl=None, nx=None, ny=None, nz=None)
 
-Parsing input parameters - DONE
-Check globals & defaults:
-Pi = 3.141592653589793, 2*pi = 6.283185307179586, TINY = 1e-12, HUGE = 1e+100
-BUFF = 1.0, DMIN = 0.5, RMIN = 1.1936620731892151,
+INFO: options.py.ext::
+    User has provided the output file extension `.dlm` - will construct filename as 'CONFIG_' + 'base name'
 
-Requested molecule names and ids: ['DTA'] -> DTA & [1] -> 1
+WARNING! utils.py.update::
+    Attribute rmin was auto-updated to 1.1936620731892151 due to the changes in one of it's prime attributes
 
-Requested shape 'bone' indices: [] ... []
+DEBUG: input.py.parseCLI::
+    Namespace(sname='/home/avb7119/.local/bin/shape', yaml=None, verbose=True, dio='inp,.', box=None, inp='FIELD_CTA_DTA', out='CLI_FIELD_CTA_DTA', xout='.dlm', shape=None, stype='ball', fill=None, lring='15', turns=None, nmols=None, layers=None, nside=None, zsep=None, molids=None, rnames=None, resnames='DTA', cavr=None, rmin=None, dmin=None, ldpd='0.564622', origin=None, offset=None, alpha=None, theta=None, sbuff=None, fxz=False, rev=True, frc=None, fracs=None, mint=None, mext=None, nl=None, nx=None, ny=None, nz=None)
 
-Using Nmol = 15
-Using Nlay = 1
-Using Nlay = 1
-Using Dmin = 0.5 for min separation between heavy atoms
-Using Rmin = 1.1936620731892151 for target internal radius (if applicable)
-Using Rbuf = 1.0 for solvation buffer
+INFO: shape_structure.py.main::
+    Parsing input parameters - DONE
 
-Doing: input 'FIELD_CTA_DTA' => output 'None'
+INFO: shape_structure.py.main::
+    Check globals & defaults:
+    Pi = 3.141592653589793, 2*pi = 6.283185307179586, TINY = 1e-12, HUGE = 1e+100
+    BUFF = 1.0, DMIN = 0.5, RMIN = 1.1936620731892151
 
-Initial user-provided output name = None
-Suffixes to add to base file name = ['ball', 'lr15', 'cr11.94A', 'rev']
+INFO: shape_structure.py.main::
+    Requested molecule names and ids: ['DTA'] -> DTA & [1] -> 1
 
-res-names suffix = 'DTA'  based on unique names '['DTA']' ...
-input-based output file name = './CONFIG_CLI_FIELD_CTA_DTA_DTA_ball_lr15_cr11.94A_rev'
-DEBUG utils.py.__init__:359::
+INFO: shape_structure.py.main::
+    Requested shape 'bone' indices: [] ... []
+
+INFO: shape_structure.py.main::
+    Using Nmol = 15
+
+INFO: shape_structure.py.main::
+    Using Nlay = 1
+
+INFO: shape_structure.py.main::
+    Using Nlay = 1
+
+INFO: shape_structure.py.main::
+    Using Dmin = 0.5 for min separation between heavy atoms
+
+INFO: shape_structure.py.main::
+    Using Rmin = 1.1936620731892151 for target internal radius (if applicable)
+
+INFO: shape_structure.py.main::
+    Using Rbuf = 1.0 for solvation buffer
+
+INFO: shape_structure.py.main::
+    Doing: input 'FIELD_CTA_DTA' => output 'None'
+
+INFO: utils.py.__init__::
+    Initial user-provided output name = None
+
+INFO: utils.py._construct_shape_suffixes::
+    Suffixes to add to base file name = ['ball', 'lr15', 'cr11.94A', 'rev']
+
+
+INFO: utils.py._construct_mol_suffixes::
+    res-names suffix = 'DTA'  based on unique names '['DTA']' ...
+
+INFO: utils.py.__init__::
+    input-based output file name = './CONFIG_CLI_FIELD_CTA_DTA_DTA_ball_lr15_cr11.94A_rev'
+
+DEBUG: utils.py.__init__::
     Created [] - empty input list of species
-Created [] - empty (output) list of species
 
-Ready for reading FIELD file 'inp/FIELD_CTA_DTA' ...
-Reading FIELD file 'inp/FIELD_CTA_DTA' from line # 0 (file is_open = True)...
-FIELD title: 'Mixture of CTAC and DTAC (molecules defined without Cl ions)
+INFO: utils.py.__init__::
+    Created [] - empty (output) list of species
+
+INFO: iofield.py.readInMols::
+    Ready for reading FIELD file 'inp/FIELD_CTA_DTA' ...
+
+INFO: iofield.py.readInMols::
+    Reading FIELD file 'inp/FIELD_CTA_DTA' from line # 0 (file is_open = True)...
+
+INFO: iofield.py.readInMols::
+    FIELD title: 'Mixture of CTAC and DTAC (molecules defined without Cl ions)
 '
 
-FIELD file formatted for DL_MESO - using molecular coordinates supplied
-Adding new molecular species - 0, mspec = 0
-Atom => { index: 1, name: 'NC3CH2', type: 'DTA', mass: 1.0, charge: 1.0;
- rvec: Vec3[0.00116957, -0.03208666, 0.76390372] }
-Atom => { index: 2, name: 'CH2CH2', type: 'DTA', mass: 1.0, charge: 0.0;
- rvec: Vec3[0.02897156, 0.06151637, 0.48609841] }
-Atom => { index: 3, name: 'CH2CH2', type: 'DTA', mass: 1.0, charge: 0.0;
- rvec: Vec3[0.02097087, 0.01951414, 0.23909887] }
-Atom => { index: 4, name: 'CH2CH2', type: 'DTA', mass: 1.0, charge: 0.0;
- rvec: Vec3[0.01197079, 0.00751593, -0.01240071] }
-Atom => { index: 5, name: 'CH2CH2', type: 'DTA', mass: 1.0, charge: 0.0;
- rvec: Vec3[0.00197134, -0.00598419, -0.26290091] }
-Atom => { index: 6, name: 'CH2CH2', type: 'DTA', mass: 1.0, charge: 0.0;
- rvec: Vec3[-0.00702874, -0.01898743, -0.51389797] }
-Atom => { index: 7, name: 'CH3', type: 'DTA', mass: 1.0, charge: 0.0;
- rvec: Vec3[-0.0580254, -0.03148816, -0.6999014] }
-Molecule type 'DTA' with 7 particle(s) found ... 
+INFO: iofield.py.readInMols::
+    FIELD file formatted for DL_MESO - using molecular coordinates supplied
 
+INFO: iofield.py.readInMols::
+    Adding new molecular species - 0, mspec = 0
+
+INFO: iofield.py.readInMols::
+    Atom => { index: 1, name: 'NC3CH2', type: 'DTA', mass: 1.0, charge: 1.0;
+ rvec: Vec3[0.00116957, -0.03208666, 0.76390372] }
+
+INFO: iofield.py.readInMols::
+    Atom => { index: 2, name: 'CH2CH2', type: 'DTA', mass: 1.0, charge: 0.0;
+ rvec: Vec3[0.02897156, 0.06151637, 0.48609841] }
+
+INFO: iofield.py.readInMols::
+    Atom => { index: 3, name: 'CH2CH2', type: 'DTA', mass: 1.0, charge: 0.0;
+ rvec: Vec3[0.02097087, 0.01951414, 0.23909887] }
+
+INFO: iofield.py.readInMols::
+    Atom => { index: 4, name: 'CH2CH2', type: 'DTA', mass: 1.0, charge: 0.0;
+ rvec: Vec3[0.01197079, 0.00751593, -0.01240071] }
+
+INFO: iofield.py.readInMols::
+    Atom => { index: 5, name: 'CH2CH2', type: 'DTA', mass: 1.0, charge: 0.0;
+ rvec: Vec3[0.00197134, -0.00598419, -0.26290091] }
+
+INFO: iofield.py.readInMols::
+    Atom => { index: 6, name: 'CH2CH2', type: 'DTA', mass: 1.0, charge: 0.0;
+ rvec: Vec3[-0.00702874, -0.01898743, -0.51389797] }
+
+INFO: iofield.py.readInMols::
+    Atom => { index: 7, name: 'CH3', type: 'DTA', mass: 1.0, charge: 0.0;
+ rvec: Vec3[-0.0580254, -0.03148816, -0.6999014] }
+
+INFO: iofield.py.readInMols::
+    Molecule type 'DTA' with 7 particle(s) found ... 
+
+INFO: iofield.py.readInMols::
+    
 CellParameters(a = 0.116, b = 0.123, c = 1.528; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = False) => proper: True; ortho: True
 
-FIELDFile.readInMols():
-{'header': ['Mixture of CTAC and DTAC (molecules defined without Cl ions)\n'], 'simcell': 
+INFO: iofield.py.readInMols::
+    {'header': ['Mixture of CTAC and DTAC (molecules defined without Cl ions)\n'], 'simcell': 
 CellParameters(a = 0.116, b = 0.123, c = 1.528; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = False), 'molsinp': [MoleculeSet => { index: 1, name: 'DTA', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
  rvec: Vec3[0.0, 0.0, 0.0];
  rcog: Vec3[0.0, 0.0, 0.0] }], 'resnames': ('DTA',), 'resids': (), 'lscale': 0.564622}
-File 'inp/FIELD_CTA_DTA' successfully read: lines = 74 & mspec = 1
 
-DEBUG utils.py._read_field:465::
+INFO: iofield.py.readInMols::
+    File 'inp/FIELD_CTA_DTA' successfully read: lines = 74 & mspec = 1
+
+DEBUG: utils.py._read_field::
     Read-in FIELD box:
 CellParameters(a = 0.116, b = 0.123, c = 1.528; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = False)
 
-Added MoleculeSet => { index: 0, name: 'DTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+INFO: utils.py.generate_shape::
+    Added MoleculeSet => { index: 0, name: 'DTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
  rvec: None;
  rcog: None } to the output list of species
 
-DEBUG utils.py.order_species:803::
+DEBUG: utils.py.order_species::
     Read-in [MoleculeSet => { index: 0, name: 'DTA', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
  rvec: Vec3[0.0, 0.0, 0.0];
  rcog: Vec3[0.0, 0.0, 0.0] }]
-DEBUG utils.py.order_species:808::
+
+DEBUG: utils.py.order_species::
     Ordered [MoleculeSet => { index: 0, name: 'DTA', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
  rvec: Vec3[0.0, 0.0, 0.0];
  rcog: Vec3[0.0, 0.0, 0.0] }]
-Read-in M_mols = 1, Mol_Names = ['DTA'], N_mols = [1], N_atms = [7], M_atms = 7
 
- WARNING! The number of mint indices 0 < 1 (number of species read in) - resetting ...
- WARNING! The number of mext indices 0 < 1 (number of species read in) - resetting ...
-DEBUG utils.py._backbone_director:1236::
-    Setting molecule 'bone' indices: [6] ... [0] ->  [0] ... [6] 
+INFO: utils.py.order_species::
+    Read-in M_mols = 1, Mol_Names = ['DTA'], N_mols = [1], N_atms = [7], M_atms = 7
 
-Number of molecules on 'equator':  lring = 15 <-> Rmin = 1.1936620731892151
-Number of rings (turns) in a ball: turns = 8
-Number of (mono-)layers in a ball: layers = 0 / 1
-Estimated molecule number = 64
-Placing 0-th ring of 1 mols at zorg = -1.1936620731892151, theta = -90.0, rmin = 7.30907218597383e-17
-DEBUG protomolecule.py.getBoneRvecIntToExt:383::
-    
-(0 -> 6): Rvec[1] = Vec3[-0.05919497, 0.0005985, -1.46380512]
-DEBUG protomolecule.py.getBoneRvecIntToExt:383::
-    
-(0 -> 6): Rvec[1] = Vec3[-0.05919497, 0.0005985, -1.46380512]
-DEBUG protomolecule.py.alignBoneToVec:449::
-    
-Vmax = [0.         0.09347349 0.03904407]; Pmax = 0.10130020857969532
-DEBUG protomolecule.py.getBoneRvecIntToExt:383::
-    
-(0 -> 6): Rvec[1] = Vec3[-0.05919497, 0.0005985, -1.46380512]
-Placing 1-th ring of 6 mols at zorg = -1.0754523667393416, theta = -64.28571428571428, rmin = 0.5179105635581532
-DEBUG protomolecule.py.getBoneRvecIntToExt:383::
-    
-(0 -> 6): Rvec[1] = Vec3[0.0, -0.0, -1.46500165]
-DEBUG protomolecule.py.getBoneRvecIntToExt:383::
-    
-(0 -> 6): Rvec[1] = Vec3[0.0, -0.0, -1.46500165]
-DEBUG protomolecule.py.alignBoneToVec:449::
-    
-Vmax = [0.         0.09348976 0.03900508]; Pmax = 0.10130020857969535
-DEBUG protomolecule.py.getBoneRvecIntToExt:383::
-    
-(0 -> 6): Rvec[1] = Vec3[0.0, -0.0, -1.46500165]
-Placing 2-th ring of 11 mols at zorg = -0.7442361294990286, theta = -38.57142857142856, rmin = 0.933242588247386
-DEBUG protomolecule.py.getBoneRvecIntToExt:383::
-    
-(0 -> 6): Rvec[1] = Vec3[0.63564039, 0.0, -1.31992088]
-DEBUG protomolecule.py.getBoneRvecIntToExt:383::
-    
-(0 -> 6): Rvec[1] = Vec3[0.63564039, 0.0, -1.31992088]
-DEBUG protomolecule.py.alignBoneToVec:449::
-    
-Vmax = [0.         0.09348976 0.03900508]; Pmax = 0.10130020857969534
-DEBUG protomolecule.py.getBoneRvecIntToExt:383::
-    
-(0 -> 6): Rvec[1] = Vec3[0.63564039, 0.0, -1.31992088]
-Placing 3-th ring of 14 mols at zorg = -0.26561479935429444, theta = -12.857142857142847, rmin = 1.1637344728649885
-DEBUG protomolecule.py.getBoneRvecIntToExt:383::
-    
-(0 -> 6): Rvec[1] = Vec3[1.14538441, -0.0, -0.91341359]
-DEBUG protomolecule.py.getBoneRvecIntToExt:383::
-    
-(0 -> 6): Rvec[1] = Vec3[1.14538441, -0.0, -0.91341359]
-DEBUG protomolecule.py.alignBoneToVec:449::
-    
-Vmax = [0.         0.09348976 0.03900508]; Pmax = 0.10130020857969534
-DEBUG protomolecule.py.getBoneRvecIntToExt:383::
-    
-(0 -> 6): Rvec[1] = Vec3[1.14538441, -0.0, -0.91341359]
-Placing 4-th ring of 14 mols at zorg = 0.2656147993542949, theta = 12.857142857142868, rmin = 1.1637344728649885
-DEBUG protomolecule.py.getBoneRvecIntToExt:383::
-    
-(0 -> 6): Rvec[1] = Vec3[1.428271, -0.0, -0.32599354]
-DEBUG protomolecule.py.getBoneRvecIntToExt:383::
-    
-(0 -> 6): Rvec[1] = Vec3[1.428271, -0.0, -0.32599354]
-DEBUG protomolecule.py.alignBoneToVec:449::
-    
-Vmax = [0.         0.09348976 0.03900508]; Pmax = 0.10130020857969534
-DEBUG protomolecule.py.getBoneRvecIntToExt:383::
-    
-(0 -> 6): Rvec[1] = Vec3[1.428271, -0.0, -0.32599354]
-Placing 5-th ring of 11 mols at zorg = 0.7442361294990291, theta = 38.571428571428584, rmin = 0.9332425882473858
-DEBUG protomolecule.py.getBoneRvecIntToExt:383::
-    
-(0 -> 6): Rvec[1] = Vec3[1.428271, -0.0, 0.32599354]
-DEBUG protomolecule.py.getBoneRvecIntToExt:383::
-    
-(0 -> 6): Rvec[1] = Vec3[1.428271, -0.0, 0.32599354]
-DEBUG protomolecule.py.alignBoneToVec:449::
-    
-Vmax = [0.         0.09348976 0.03900508]; Pmax = 0.10130020857969534
-DEBUG protomolecule.py.getBoneRvecIntToExt:383::
-    
-(0 -> 6): Rvec[1] = Vec3[1.428271, -0.0, 0.32599354]
-Placing 6-th ring of 6 mols at zorg = 1.0754523667393419, theta = 64.2857142857143, rmin = 0.5179105635581526
-DEBUG protomolecule.py.getBoneRvecIntToExt:383::
-    
-(0 -> 6): Rvec[1] = Vec3[1.14538441, 0.0, 0.91341359]
-DEBUG protomolecule.py.getBoneRvecIntToExt:383::
-    
-(0 -> 6): Rvec[1] = Vec3[1.14538441, 0.0, 0.91341359]
-DEBUG protomolecule.py.alignBoneToVec:449::
-    
-Vmax = [0.         0.09348976 0.03900508]; Pmax = 0.10130020857969531
-DEBUG protomolecule.py.getBoneRvecIntToExt:383::
-    
-(0 -> 6): Rvec[1] = Vec3[1.14538441, 0.0, 0.91341359]
-Placing 7-th ring of 1 mols at zorg = 1.1936620731892151, theta = 90.00000000000003, rmin = -4.570017250508478e-16
-DEBUG protomolecule.py.getBoneRvecIntToExt:383::
-    
-(0 -> 6): Rvec[1] = Vec3[0.63564039, -0.0, 1.31992088]
-DEBUG protomolecule.py.getBoneRvecIntToExt:383::
-    
-(0 -> 6): Rvec[1] = Vec3[0.63564039, -0.0, 1.31992088]
-DEBUG protomolecule.py.alignBoneToVec:449::
-    
-Vmax = [0.         0.09348976 0.03900508]; Pmax = 0.10130020857969532
-DEBUG protomolecule.py.getBoneRvecIntToExt:383::
-    
-(0 -> 6): Rvec[1] = Vec3[0.63564039, -0.0, 1.31992088]
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 1 (number of species read in) - resetting ...
 
-Total number of molecules = 64
-Molecule distribution = [64]
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 1 (number of species read in) - resetting ...
 
-Replacing '_ball' -> '_ball_nmr64' in the output file name ...
-DEBUG functions.py.wrap:71::
-    function refresh() took: 0.00103 seconds
+DEBUG: utils.py._backbone_director::
+    Setting molecule 'bone' indices: [6] ... [0] ->  [0] ... [6]
 
-Input <bound method CellParameters.dims_vec of 
+INFO: protoshape.py.makeRings::
+    Number of molecules on 'equator':  lring = 15 <-> Rmin = 1.1936620731892151
+
+INFO: protoshape.py.makeRings::
+    Number of rings (turns) in a ball: turns = 8
+
+INFO: protoshape.py.makeRings::
+    Number of (mono-)layers in a ball: layers = 0 / 1
+
+INFO: protoshape.py.makeRings::
+    Estimated molecule number = 64
+
+INFO: protoshape.py.makeRings::
+    Placing 0-th ring of 1 mols at zorg = -1.1936620731892151, theta = -90.0, rmin = 7.30907218597383e-17
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 6): Rvec[1] = Vec3[-0.05919497, 0.0005985, -1.46380512]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 6): Rvec[1] = Vec3[-0.05919497, 0.0005985, -1.46380512]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [0.         0.09347349 0.03904407]; Pmax = 0.10130020857969532
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 6): Rvec[1] = Vec3[-0.05919497, 0.0005985, -1.46380512]
+
+INFO: protoshape.py.makeRings::
+    Placing 1-th ring of 6 mols at zorg = -1.0754523667393416, theta = -64.28571428571428, rmin = 0.5179105635581532
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 6): Rvec[1] = Vec3[0.0, -0.0, -1.46500165]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 6): Rvec[1] = Vec3[0.0, -0.0, -1.46500165]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [0.         0.09348976 0.03900508]; Pmax = 0.10130020857969535
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 6): Rvec[1] = Vec3[0.0, -0.0, -1.46500165]
+
+INFO: protoshape.py.makeRings::
+    Placing 2-th ring of 11 mols at zorg = -0.7442361294990286, theta = -38.57142857142856, rmin = 0.933242588247386
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 6): Rvec[1] = Vec3[0.63564039, 0.0, -1.31992088]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 6): Rvec[1] = Vec3[0.63564039, 0.0, -1.31992088]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [0.         0.09348976 0.03900508]; Pmax = 0.10130020857969534
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 6): Rvec[1] = Vec3[0.63564039, 0.0, -1.31992088]
+
+INFO: protoshape.py.makeRings::
+    Placing 3-th ring of 14 mols at zorg = -0.26561479935429444, theta = -12.857142857142847, rmin = 1.1637344728649885
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 6): Rvec[1] = Vec3[1.14538441, -0.0, -0.91341359]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 6): Rvec[1] = Vec3[1.14538441, -0.0, -0.91341359]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [0.         0.09348976 0.03900508]; Pmax = 0.10130020857969534
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 6): Rvec[1] = Vec3[1.14538441, -0.0, -0.91341359]
+
+INFO: protoshape.py.makeRings::
+    Placing 4-th ring of 14 mols at zorg = 0.2656147993542949, theta = 12.857142857142868, rmin = 1.1637344728649885
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 6): Rvec[1] = Vec3[1.428271, -0.0, -0.32599354]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 6): Rvec[1] = Vec3[1.428271, -0.0, -0.32599354]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [0.         0.09348976 0.03900508]; Pmax = 0.10130020857969534
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 6): Rvec[1] = Vec3[1.428271, -0.0, -0.32599354]
+
+INFO: protoshape.py.makeRings::
+    Placing 5-th ring of 11 mols at zorg = 0.7442361294990291, theta = 38.571428571428584, rmin = 0.9332425882473858
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 6): Rvec[1] = Vec3[1.428271, -0.0, 0.32599354]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 6): Rvec[1] = Vec3[1.428271, -0.0, 0.32599354]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [0.         0.09348976 0.03900508]; Pmax = 0.10130020857969534
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 6): Rvec[1] = Vec3[1.428271, -0.0, 0.32599354]
+
+INFO: protoshape.py.makeRings::
+    Placing 6-th ring of 6 mols at zorg = 1.0754523667393419, theta = 64.2857142857143, rmin = 0.5179105635581526
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 6): Rvec[1] = Vec3[1.14538441, 0.0, 0.91341359]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 6): Rvec[1] = Vec3[1.14538441, 0.0, 0.91341359]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [0.         0.09348976 0.03900508]; Pmax = 0.10130020857969531
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 6): Rvec[1] = Vec3[1.14538441, 0.0, 0.91341359]
+
+INFO: protoshape.py.makeRings::
+    Placing 7-th ring of 1 mols at zorg = 1.1936620731892151, theta = 90.00000000000003, rmin = -4.570017250508478e-16
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 6): Rvec[1] = Vec3[0.63564039, -0.0, 1.31992088]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 6): Rvec[1] = Vec3[0.63564039, -0.0, 1.31992088]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [0.         0.09348976 0.03900508]; Pmax = 0.10130020857969532
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (0 -> 6): Rvec[1] = Vec3[0.63564039, -0.0, 1.31992088]
+
+INFO: utils.py._calc_mols_num::
+    Total number of molecules = 64
+
+INFO: utils.py._calc_mols_num::
+    Molecule distribution = [64]
+
+INFO: utils.py.update_nmr_suffix::
+    Replacing '_ball' -> '_ball_nmr64' in the output file name ...
+
+DEBUG: functions.py.wrap::
+    function refresh() took: 0.00349 seconds
+
+INFO: protomolecularsystem.py.__init__::
+    Input <bound method CellParameters.dims_vec of 
 CellParameters(a = 0.0, b = 0.0, c = 0.0; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = False)> for box does not qualify as Vec3() - skipping (box not set)!
-MolSys resetting mass (a.u.) of all 448 atoms -> 5508.6720000000005 (isMassElems = True)
-DEBUG functions.py.wrap:71::
-    function refreshScaled() took: 0.00152 seconds
 
+INFO: utils.py.__init__::
+    MolSys resetting mass (a.u.) of all 448 atoms -> 5508.6720000000005 (isMassElems = True)
 
-MolSys initial Rcom = Vec3[-0.0, 0.00171784, 0.03990237]
-MolSys initial Rcog = Vec3[-0.0, 0.00175862, 0.04084966]
-DEBUG protomolecularsystem.py.getDims:355::
+DEBUG: functions.py.wrap::
+    function refreshScaled() took: 0.00517 seconds
+
+INFO: utils.py.place::
+    MolSys initial Rcom = Vec3[-0.0, 0.00171784, 0.03990237]
+
+INFO: utils.py.place::
+    MolSys initial Rcog = Vec3[-0.0, 0.00175862, 0.04084966]
+
+DEBUG: protomolecularsystem.py.getDims::
     min_xyz, min_ids = [-4.590691598832464, -4.475593375920372, -4.7087497870060995] @ (181, 202, 6)
-DEBUG protomolecularsystem.py.getDims:356::
+
+DEBUG: protomolecularsystem.py.getDims::
     max_xyz, max_ids = [4.590691598832464, 4.475593375920372, 4.7087497870060995] @ (132, 153, 447)
-MolSys cbox before solvbuffer = [9.1813832  8.95118675 9.41749957]
 
-MolSys cbox after solvbuffer = [10.95247961 10.72228317 11.18859599]
+INFO: utils.py._move_structure::
+    MolSys cbox before solvbuffer = [9.1813832  8.95118675 9.41749957]
 
-MolSys rcob = [0.0, 0.0, 0.0]
-MolSys hbox = [5.47623981 5.36114158 5.59429799]
-MolSys orig = [0. 0. 0.] + [0.0, 0.0, 0.0]
-Undoing PBC for molecules in set 'DTA': box = [10.95247961 10.72228317 11.18859599] & isMolSetPBC = False & isMolPBC = True
+INFO: utils.py._move_structure::
+    MolSys cbox after solvbuffer = [10.95247961 10.72228317 11.18859599]
 
-DEBUG functions.py.wrap:71::
-    function updateRvecs() took: 0.00569 seconds
+INFO: utils.py._move_structure::
+    MolSys rcob = [0.0, 0.0, 0.0]
+    MolSys hbox = [5.47623981 5.36114158 5.59429799]
+    MolSys orig = [0. 0. 0.] + [0.0, 0.0, 0.0]
 
-DEBUG functions.py.wrap:71::
-    function updateRvecs() took: 0.00575 seconds
+INFO: protomoleculeset.py.updateRvecs::
+    Undoing PBC for molecules in set 'DTA': box = [10.95247961 10.72228317 11.18859599] & isMolSetPBC = False & isMolPBC = True
 
+DEBUG: functions.py.wrap::
+    function updateRvecs() took: 0.00861 seconds
 
-MolSys *PBC* Rcom = Vec3[-0.0, 0.00171784, 0.03990237]
-MolSys *PBC* Rcog = Vec3[-0.0, 0.00175862, 0.04084966]
-MolSys placing structure COG at [0. 0. 0.] ...
-Undoing PBC for molecules in set 'DTA': box = [10.95247961 10.72228317 11.18859599] & isMolSetPBC = False & isMolPBC = True
+DEBUG: functions.py.wrap::
+    function updateRvecs() took: 0.00867 seconds
 
-DEBUG functions.py.wrap:71::
-    function updateRvecs() took: 0.00387 seconds
+INFO: utils.py._move_structure::
+    MolSys *PBC* Rcom = Vec3[-0.0, 0.00171784, 0.03990237]
 
-DEBUG functions.py.wrap:71::
-    function updateRvecs() took: 0.00393 seconds
+INFO: utils.py._move_structure::
+    MolSys *PBC* Rcog = Vec3[-0.0, 0.00175862, 0.04084966]
 
-DEBUG utils.py._move_structure:688::
+INFO: utils.py._move_structure::
+    MolSys placing structure COG at [0. 0. 0.] ...
+
+INFO: protomoleculeset.py.updateRvecs::
+    Undoing PBC for molecules in set 'DTA': box = [10.95247961 10.72228317 11.18859599] & isMolSetPBC = False & isMolPBC = True
+
+DEBUG: functions.py.wrap::
+    function updateRvecs() took: 0.00834 seconds
+
+DEBUG: functions.py.wrap::
+    function updateRvecs() took: 0.00840 seconds
+
+DEBUG: utils.py._move_structure::
     MolSys *PBC* Rcom = Vec3[0.0, -4.078e-05, -0.00094729]
-DEBUG utils.py._move_structure:689::
+
+DEBUG: utils.py._move_structure::
     MolSys *PBC* Rcog = Vec3[-0.0, 0.0, 0.0]
-DEBUG utils.py._move_structure:691::
+
+DEBUG: utils.py._move_structure::
     MolSys final Rcob = Vec3[0.0, -0.00175862, -0.04084966]
-DEBUG utils.py._move_structure:692::
+
+DEBUG: utils.py._move_structure::
     MolSys final Rcom = Vec3[0.0, -4.078e-05, -0.00094729]
-DEBUG utils.py._move_structure:693::
+
+DEBUG: utils.py._move_structure::
     MolSys final Rcog = Vec3[-0.0, 0.0, 0.0]
 
-DEBUG utils.py._move_structure:697::
+DEBUG: utils.py._move_structure::
     MolSys cell after solvbuffer = 
 CellParameters(a = 10.952, b = 10.722, c = 11.189; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = False)
 
-DEBUG ioconfig.py.writeOutMols:303::
+DEBUG: ioconfig.py.writeOutMols::
     Ready for writing CONFIG file './CONFIG_CLI_FIELD_CTA_DTA_DTA_ball_nmr64_lr15_cr11.94A_rev' ...
-Writing CONFIG file './CONFIG_CLI_FIELD_CTA_DTA_DTA_ball_nmr64_lr15_cr11.94A_rev' ...
-DEBUG ioconfig.py.writeOutMols:364::
+
+INFO: ioconfig.py.writeOutMols::
+    Writing CONFIG file './CONFIG_CLI_FIELD_CTA_DTA_DTA_ball_nmr64_lr15_cr11.94A_rev' ...
+
+DEBUG: ioconfig.py.writeOutMols::
     Writing molecule 1 ('DTA') into CONFIG file './CONFIG_CLI_FIELD_CTA_DTA_DTA_ball_nmr64_lr15_cr11.94A_rev' ...
-DEBUG ioconfig.py.writeOutMols:375::
+
+DEBUG: ioconfig.py.writeOutMols::
     Appending molecule 2 ('DTA') to file './CONFIG_CLI_FIELD_CTA_DTA_DTA_ball_nmr64_lr15_cr11.94A_rev' ...
-DEBUG ioconfig.py.writeOutMols:375::
+
+DEBUG: ioconfig.py.writeOutMols::
     Appending molecule 3 ('DTA') to file './CONFIG_CLI_FIELD_CTA_DTA_DTA_ball_nmr64_lr15_cr11.94A_rev' ...
-DEBUG ioconfig.py.writeOutMols:375::
+
+DEBUG: ioconfig.py.writeOutMols::
     Appending molecule 4 ('DTA') to file './CONFIG_CLI_FIELD_CTA_DTA_DTA_ball_nmr64_lr15_cr11.94A_rev' ...
-DEBUG ioconfig.py.writeOutMols:375::
+
+DEBUG: ioconfig.py.writeOutMols::
     Appending molecule 5 ('DTA') to file './CONFIG_CLI_FIELD_CTA_DTA_DTA_ball_nmr64_lr15_cr11.94A_rev' ...
-DEBUG ioconfig.py.writeOutMols:375::
+
+DEBUG: ioconfig.py.writeOutMols::
     Appending molecule 6 ('DTA') to file './CONFIG_CLI_FIELD_CTA_DTA_DTA_ball_nmr64_lr15_cr11.94A_rev' ...
-DEBUG ioconfig.py.writeOutMols:375::
+
+DEBUG: ioconfig.py.writeOutMols::
     Appending molecule 7 ('DTA') to file './CONFIG_CLI_FIELD_CTA_DTA_DTA_ball_nmr64_lr15_cr11.94A_rev' ...
-DEBUG ioconfig.py.writeOutMols:375::
+
+DEBUG: ioconfig.py.writeOutMols::
     Appending molecule 8 ('DTA') to file './CONFIG_CLI_FIELD_CTA_DTA_DTA_ball_nmr64_lr15_cr11.94A_rev' ...
-DEBUG ioconfig.py.writeOutMols:375::
+
+DEBUG: ioconfig.py.writeOutMols::
     Appending molecule 9 ('DTA') to file './CONFIG_CLI_FIELD_CTA_DTA_DTA_ball_nmr64_lr15_cr11.94A_rev' ...
-DEBUG ioconfig.py.writeOutMols:375::
+
+DEBUG: ioconfig.py.writeOutMols::
     Appending molecule 10 ('DTA') to file './CONFIG_CLI_FIELD_CTA_DTA_DTA_ball_nmr64_lr15_cr11.94A_rev' ...
-DEBUG ioconfig.py.writeOutMols:375::
+
+DEBUG: ioconfig.py.writeOutMols::
     Appending molecule 20 ('DTA') to file './CONFIG_CLI_FIELD_CTA_DTA_DTA_ball_nmr64_lr15_cr11.94A_rev' ...
-DEBUG ioconfig.py.writeOutMols:375::
+
+DEBUG: ioconfig.py.writeOutMols::
     Appending molecule 30 ('DTA') to file './CONFIG_CLI_FIELD_CTA_DTA_DTA_ball_nmr64_lr15_cr11.94A_rev' ...
-DEBUG ioconfig.py.writeOutMols:375::
+
+DEBUG: ioconfig.py.writeOutMols::
     Appending molecule 40 ('DTA') to file './CONFIG_CLI_FIELD_CTA_DTA_DTA_ball_nmr64_lr15_cr11.94A_rev' ...
-DEBUG ioconfig.py.writeOutMols:375::
+
+DEBUG: ioconfig.py.writeOutMols::
     Appending molecule 50 ('DTA') to file './CONFIG_CLI_FIELD_CTA_DTA_DTA_ball_nmr64_lr15_cr11.94A_rev' ...
-DEBUG ioconfig.py.writeOutMols:375::
+
+DEBUG: ioconfig.py.writeOutMols::
     Appending molecule 60 ('DTA') to file './CONFIG_CLI_FIELD_CTA_DTA_DTA_ball_nmr64_lr15_cr11.94A_rev' ...
-DEBUG ioconfig.py.writeOutMols:375::
+
+DEBUG: ioconfig.py.writeOutMols::
     Appending molecule 64 ('DTA') to file './CONFIG_CLI_FIELD_CTA_DTA_DTA_ball_nmr64_lr15_cr11.94A_rev' ...
-File './CONFIG_CLI_FIELD_CTA_DTA_DTA_ball_nmr64_lr15_cr11.94A_rev' successfully written: lines = 901 : n_mols = 64 & n_atms = 448 / 448
+
+INFO: ioconfig.py.writeOutMols::
+    File './CONFIG_CLI_FIELD_CTA_DTA_DTA_ball_nmr64_lr15_cr11.94A_rev' successfully written: lines = 901 : n_mols = 64 & n_atms = 448 / 448
 

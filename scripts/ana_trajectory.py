@@ -129,7 +129,8 @@ def ana_traj(
         if isinstance(origin, tuple):
             origin = Vec3(*list(origin))
 
-    logger.info(f"ana_traj(): Reading residues {res_names} from file {fpath_ref} centred at {origin} ...")
+    logger.info(f"ana_traj(): Reading residues {spc_names} from file {fpath_ref} centred at {origin} ...")
+    # logger.info(f"ana_traj(): Reading residues {res_names} from file {fpath_ref} centred at {origin} ...")
 
     grid = None
     if "grid" in scheme_keys:
@@ -163,7 +164,8 @@ def ana_traj(
         dcd_inp = DCDTrajectory(fpath=fpath_trj,
                                 fpath_ref=fpath_ref,
                                 mode="r",
-                                res_names = res_names,
+                                res_names = spc_names,
+                                # res_names = res_names,
                                 tryMassElems=True)
 
         areas = None
@@ -239,7 +241,8 @@ def ana_traj(
                             solutes.addItem(mol)
 
             if origin:
-                logger.info(f"Elapsed time before moving solutes of length {len(solutes.items)} "
+                logger.info(f"Elapsed time before moving solutes '{solnames}' "
+                      f"of length {len(solutes.items)} "
                       f"to the origin = {origin}: "
                       f"{sec2hms(time()-stime)}")
                 sstime = time()

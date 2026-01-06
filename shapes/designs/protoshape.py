@@ -240,7 +240,6 @@ class Ring(object):
         frcs: list = None,
         is_flatxz: bool = False,
         is_invert: bool = False,
-        # is_pinned: bool = False,
         mols_order: list = None,
         be_verbose: bool = False,
     ):
@@ -404,19 +403,6 @@ class Ring(object):
                 [[cosa, -sina, 0.0], [sina, cosa, 0.0], [0.0, 0.0, 1.0]]
             )
 
-            # if is_pinned:
-            #     vec1 = mols_inp[m][0].items[0].rvec.arr3() -
-            #            mols_inp[m][0].items[mint].rvec.arr3()
-            #     vec2 = dot(rotM, vec1)
-            #     vec1 = vec2 + vec0
-            #     #AB: ad hoc implementation for now
-            #     if is_invert:
-            #         if (vec1[0]**2 + vec1[1]**2 < 7.29) or (vec1[0]**2 + vec1[2]**2 < 7.29) \
-            #             or (vec1[1]**2 + vec1[2]**2 < 7.29): continue
-            #     else:
-            #         if (vec1[0]**2 + vec1[1]**2 < 9.0) or (vec1[0]**2 + vec1[2]**2 < 9.0) \
-            #             or (vec1[1]**2 + vec1[2]**2 < 9.0): continue
-
             matms = len(mols_inp[m][0].items)
             for i in range(matms):
                 vec1 = (
@@ -510,7 +496,6 @@ class Ring(object):
         frcs: list = None,
         is_flatxz: bool = False,
         is_invert: bool = False,
-        # is_pinned: bool = False,
         mols_order: list = None,
         be_verbose: bool = False,
     ):
@@ -692,19 +677,6 @@ class Ring(object):
                 [[cosa, -sina, 0.0], [sina, cosa, 0.0], [0.0, 0.0, 1.0]]
             )
 
-            # if is_pinned:
-            #     vec1 = mols_inp[m][0].items[0].rvec.arr3() -
-            #            mols_inp[m][0].items[mint].rvec.arr3()
-            #     vec2 = dot(rotM, vec1)
-            #     vec1 = vec2 + vec0
-            #     #AB: ad hoc implementation for now
-            #     if is_invert:
-            #         if (vec1[0]**2 + vec1[1]**2 < 7.29) or (vec1[0]**2 + vec1[2]**2 < 7.29) \
-            #             or (vec1[1]**2 + vec1[2]**2 < 7.29): continue
-            #     else:
-            #         if (vec1[0]**2 + vec1[1]**2 < 9.0) or (vec1[0]**2 + vec1[2]**2 < 9.0) \
-            #             or (vec1[1]**2 + vec1[2]**2 < 9.0): continue
-
             matms = len(mols_inp[m][0].items)
             for i in range(matms):
                 vec1 = (
@@ -853,7 +825,6 @@ class Ball(Ring):
         frcl: list = None,
         is_flatxz: bool = False,
         is_invert: bool = False,
-        # is_pinned: bool = False,
         be_verbose: bool = False,
     ):
         # check and reset molecule sets if necessary
@@ -988,7 +959,6 @@ class Ball(Ring):
                 frcs=fracs,
                 is_flatxz=is_flatxz,
                 is_invert=is_invert,
-                # is_pinned=is_pinned,
             )
             theta += dthet
             zsorg = rmin * sin(theta * Degs2Rad)
@@ -1051,7 +1021,6 @@ class Ball(Ring):
                     frcs=fracs,
                     is_flatxz=is_flatxz,
                     is_invert=(not is_invert),
-                    # is_pinned=is_pinned,
                 )
                 theta += dthet
                 zsorg = rmin * sin(theta * Degs2Rad)
@@ -1071,7 +1040,6 @@ class Ball(Ring):
         fill: str = "rings0",
         is_flatxz: bool = False,
         is_invert: bool = False,
-        # is_pinned: bool = False,
         be_verbose: bool = False,
     ):
         """
@@ -1299,7 +1267,6 @@ class Ball(Ring):
                     frcs=fracs,
                     is_flatxz=is_flatxz,
                     is_invert=is_invert,
-                    # is_pinned=is_pinned,
                     mols_order=mols_order,
                 )
                 theta += dthet
@@ -1327,7 +1294,6 @@ class Ball(Ring):
                         frcs=fracs,
                         is_flatxz=is_flatxz,
                         is_invert=is_invert,
-                        # is_pinned=is_pinned,
                         mols_order=mols_order,
                     )
                     i += 1
@@ -1376,8 +1342,8 @@ class Ball(Ring):
                 )
 
             self.makeRings(
-                rmin, 0, mols_inp, mols_out, frcl, fill, is_flatxz, is_invert
-            )  # , is_pinned
+                rmin, 0, mols_inp, mols_out, frcl, fill, is_flatxz, (not is_invert)
+            )
 
     # end of Ball.makeRings()
 
@@ -1391,7 +1357,6 @@ class Ball(Ring):
         frcl: list = None,
         is_flatxz: bool = False,
         is_invert: bool = False,
-        # is_pinned: bool = False,
         be_verbose: bool = False,
     ):
         # check and reset molecule sets if necessary
@@ -1688,7 +1653,7 @@ class Ball(Ring):
 
             self.makeFibo(
                 rmin, 0, mols_inp, mols_out, frcl, is_flatxz, is_invert
-            )  # , is_pinned
+            )
 
     # end of Ball.makeFibo()
 
@@ -1740,7 +1705,6 @@ class Rod(Ring):
         frcl: list = None,
         is_flatxz: bool = False,
         is_invert: bool = False,
-        # is_pinned: bool = False,
         be_verbose: bool = False,
     ):
         # check and reset molecule sets if necessary
@@ -1875,7 +1839,6 @@ class Rod(Ring):
                 frcs=frcl,
                 is_flatxz=is_flatxz,
                 is_invert=is_invert,
-                # is_pinned=is_pinned,
             )  # , dzmove=self.dmin)
             zsorg = zsorg + self.dmin
 
@@ -1901,7 +1864,6 @@ class Rod(Ring):
                 frcs=frcl,
                 is_flatxz=is_flatxz,
                 is_invert=is_invert,
-                # is_pinned=is_pinned,
             )  # , dzmove=dzorg)
             theta += dthet
             zsorg = zorg0 + dzorg  # rmin * sin(theta * Degs2Rad)
@@ -1924,7 +1886,6 @@ class Rod(Ring):
         frcl: list = None,
         is_flatxz: bool = False,
         is_invert: bool = False,
-        # is_pinned: bool = False,
         be_verbose: bool = False,
     ):
         import time

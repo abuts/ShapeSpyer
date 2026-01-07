@@ -2,10 +2,12 @@ from pathlib import Path
 
 from shapes.project.analysis import Analysis
 from shapes.project.files import ProjectFileManager
-from shapes.project.sample_model import SampleModel, Structure
+from shapes.project.sample_model import SampleModel
+from shapes.project.core import BaseAsset
+from shapes.project.structure import Ring
 
 
-class Project:
+class Project(BaseAsset):
     def __init__(self, path: str | Path | None = None):
         self.title = None
         self.description = None
@@ -13,7 +15,7 @@ class Project:
         self._manager = ProjectFileManager(path)
 
         self.sample_model = SampleModel(
-            Structure("ring", manager=self._manager),
+            Ring(),
             manager=self._manager,
         )
         self.analysis = Analysis(sample=self.sample_model, manager=self._manager)

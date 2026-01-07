@@ -1,12 +1,19 @@
 import uuid
 from collections import defaultdict
 from pathlib import Path
-from typing import Generic, Iterator, TypeVar
+import logging
+from typing import Generic, Iterator, TypeVar, Any, overload
+
+from typeguard import typechecked
 
 from shapes.basics.defaults import STRUCTURE_EXTENSIONS
 from shapes.project.files import FileManager, SystemFileManager
 
+
+logger = logging.getLogger("__main__")
+
 _BaseItem = TypeVar("_BaseItem", bound="BaseItem")
+_BaseAsset = TypeVar("_BaseAsset", bound="BaseAsset")
 
 
 class BaseItem:
@@ -43,15 +50,24 @@ class BaseAsset(BaseItem):
         self,
         name: str | None = None,
         paths: list[str | Path] | None = None,
-        manager: FileManager | None = None,
     ):
         super().__init__(name)
 
-        self._manager = manager if manager else SystemFileManager()
+        self._manager = SystemFileManager()
         self._manager.prepare_path(self.__class__.__name__, self.name)
 
         if paths is not None:
             self.paths = paths
+
+    def __setattr__(self, name: str, value: Any) -> None:
+        if (
+            hasattr(self, name) 
+            and name != "_manager"
+            and hasattr(self, "_manager") 
+            and (isinstance(value, BaseAsset) or isinstance(value, BaseAssetCollection))
+        ):
+            value.change_manager(self._manager)
+        return super().__setattr__(name, value)
 
     @classmethod
     def load(cls, name: str):
@@ -89,8 +105,12 @@ class BaseAsset(BaseItem):
 
 
 class Component(BaseAsset):
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
+    def __init__(        
+        self,
+        name: str | None = None,
+        paths: list[str | Path] | None = None,
+        ):
+        super().__init__(name, paths)
         self.mint: int = 0
         self.mext: int = 0
         self.atom_count: int = 0
@@ -110,7 +130,25 @@ class Component(BaseAsset):
         return None
 
     def show(self):
-        raise NotImplementedError
+        if self.structure_file_path is None:
+            logger.warning("Nothing to show")
+            return
+        try:
+            shell = get_ipython().__class__.__name__
+            if shell == 'ZMQInteractiveShell':
+                try:
+                    import nglview
+                    view = nglview.show_structure_file(str(self.structure_file_path))
+                    return view
+                except ModuleNotFoundError:
+                    logger.warning("Please use the Shapespyer extras installation.")
+                    return
+            elif shell == 'TerminalInteractiveShell':
+                raise NotImplementedError
+            else:
+                raise NotImplementedError
+        except NameError:
+            return False
 
 
 class Ion(Component):
@@ -130,8 +168,7 @@ class Solvent(BaseAsset):
 
 
 class BaseCollection(Generic[_BaseItem]):
-    def __init__(self, uniques=False, **kwargs):
-        del kwargs
+    def __init__(self, uniques=False):
         self._items: list[_BaseItem] = []
         self._name_map = {}
         self._references = defaultdict(list)
@@ -226,15 +263,25 @@ class BaseCollection(Generic[_BaseItem]):
         return tuple(item.name for item in self._items)
 
 
-class Components(BaseCollection[Component]):
-    def __init__(self, manager=None, **kwargs):
-        super().__init__(uniques=True, **kwargs)
+class BaseAssetCollection(BaseCollection[_BaseAsset]):
+    def __init__(self, manager=None, uniques=True):
+        super().__init__(uniques)
         if manager is None:
             manager = SystemFileManager()
         self._manager = manager
 
-    def append(self, value: Component):
+    def __setitem__(self, idx, value: _BaseAsset):
+        super().__setitem__(idx, value)
+        if self._manager is not None:
+            value.change_manager(self._manager)
+
+    def append(self, value: _BaseAsset):
         super().append(value)
+        if self._manager is not None:
+            value.change_manager(self._manager)
+
+    def insert(self, idx, value: _BaseAsset):
+        super().insert(idx, value)
         if self._manager is not None:
             value.change_manager(self._manager)
 
@@ -244,20 +291,189 @@ class Components(BaseCollection[Component]):
             item.change_manager(manager)
 
 
-class Ions(BaseCollection[Ion]):
-    def __init__(self, manager=None, **kwargs):
-        super().__init__(uniques=True, **kwargs)
-        if manager is None:
-            manager = SystemFileManager()
-        self._manager = manager
-        self.amount = 0
+class Components(BaseAssetCollection[Component]):
+    pass
 
-    def append(self, value: Ion):
-        super().append(value)
-        if self._manager is not None:
-            value.change_manager(self._manager)
 
-    def change_manager(self, manager: FileManager):
-        self._manager = manager
-        for item in self._items:
-            item.change_manager(manager)
+class Ions(BaseAssetCollection[Ion]):
+    pass
+
+
+class Fractions(BaseItem):
+    """A class that holds fraction values for components.
+
+    Attributes
+    ----------
+    DEFAULT_FRACTION : float
+        Used to setup fractions when no value is provided.
+    _structure_components : Components
+        A reference to components collection to maintain integrity between
+        the two objects.
+    _component_fraction_map : dict[str,float]
+        A mapping between component names and their fraction values.
+    """
+
+    DEFAULT_FRACTION: float = 100.0
+
+    @typechecked
+    def __init__(self, components: Components, empty: bool, **kwargs) -> None:
+        """Initialize the object.
+
+        Maybe optionally filled out with the contents of the `Components` object.
+
+        Parameters
+        ----------
+        components : Components
+            A collection of structure components.
+        empty : bool
+            A flag to create fractions empty (if True), or fill it with the contents of
+            the `Components` object otherwise.
+        """
+        super().__init__(**kwargs)
+        self._structure_components: Components = components
+        self._component_fraction_map: dict[str, float] = {}
+        if not empty:
+            for component in components:
+                self._component_fraction_map[component.name] = self.DEFAULT_FRACTION
+
+    def __str__(self) -> str:
+        """Custom casting of the object to `str`"""
+        return str(self._component_fraction_map)
+
+    def __eq__(self, other: Any) -> bool:
+        """Comparison method.
+
+        True if both objects are `Fractions` and have matching maps.
+        """
+        return (
+            isinstance(other, type(self))
+            and self._component_fraction_map == other._component_fraction_map
+        )
+
+    def _ensure_components_alignment(self, key: Component | str) -> str:
+        """Deletes component reference if it is missing in structure components.
+
+        Parameters
+        ----------
+        key : Component | str
+            A component object or its name.
+
+        Returns
+        -------
+        str
+            A component's name.
+        """
+        if isinstance(key, Component):
+            name = key.name
+        else:
+            name = key
+        if (
+            name not in self._structure_components.names
+            and name in self._component_fraction_map
+        ):
+            del self._component_fraction_map[name]
+        return name
+
+    @typechecked
+    def __getitem__(self, key: Component | str) -> float:
+        """Get a fraction value of a component.
+
+        Parameters
+        ----------
+        key : Component | str
+            A component object or its name.
+
+        Returns
+        -------
+        float
+            A fraction of a component.
+        """
+        name = self._ensure_components_alignment(key)
+
+        return self._component_fraction_map[name]
+
+    @typechecked
+    def __setitem__(self, key: Component | str, value: float) -> None:
+        """Set a fraction value for a component.
+
+        Parameters
+        ----------
+        key : Component | str
+            A component object or its name.
+        value : float
+            A fraction of a component.
+
+        Raises
+        ------
+        ValueError
+            If corresponding component is not present in structure components.
+        """
+        if isinstance(key, Component):
+            component = key
+        else:
+            try:
+                component = self._structure_components[key]
+            except KeyError:
+                raise ValueError(
+                    f"Used key {key} to set a fraction, but a corresponding component "
+                    f"was not found among {self._structure_components}."
+                )
+
+        self._structure_components.append(component)
+        self._structure_components.add_reference(self, component.name, component)
+
+        self._component_fraction_map[component.name] = value
+
+    @typechecked
+    def __delitem__(self, key: Component | str) -> None:
+        """Set a fraction value for a component.
+
+        Parameters
+        ----------
+        key : Component | str
+            A component object or its name.
+        """
+        name = self._ensure_components_alignment(key)
+        logger.debug(f"Removing {name} from Fractions {self._component_fraction_map}")
+        if name not in self._component_fraction_map:
+            return
+        del self._component_fraction_map[name]
+
+    @overload
+    def get(self, key: Component | str, default: float) -> float: ...
+    @overload
+    def get(self, key: Component | str) -> float | None: ...
+    @typechecked
+    def get(self, key: Component | str, default: float | None = None) -> float | None:
+        """Get a fraction value for a component, or the default otherwise.
+
+        Parameters
+        ----------
+        key : Component | str
+            A component object or its name.
+        default : float | None, optional
+            A value to return, if a component has no fraction set, by default None.
+
+        Returns
+        -------
+        float | None
+            A fraction value, or the default value.
+        """
+        name = self._ensure_components_alignment(key)
+        if name not in self._component_fraction_map:
+            return default
+        else:
+            return self[name]
+
+    @typechecked
+    def remove(self, key: Component | str) -> None:
+        """Remove a fraction.
+
+        Parameters
+        ----------
+        key : Component | str
+            A component object or its name.
+        """
+        name = self._ensure_components_alignment(key)
+        if name in self._component_fraction_map:
+            del self._component_fraction_map[name]

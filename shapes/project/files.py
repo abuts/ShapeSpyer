@@ -730,7 +730,7 @@ class SystemFileManager(FileManager):
         >>> print(assets['ions'])
         ['Na+', 'Cl-']
         """
-        return deepcopy(self._assets_lib.registry)
+        return self._assets_lib.registry
 
     @property
     def available_projects(self) -> tuple[str, ...]:

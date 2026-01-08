@@ -307,16 +307,6 @@ class groFile(ioFile):
 
         # logger.debug(f"{inp_data}")
 
-        cell.dims_from_vec(dims)
-        # logger.debug(f"{cell} => proper: {cell.is_proper()}; "
-        #       f"ortho: {cell.is_orthorhombic()}")
-        if not cell.is_proper():
-            cell.angs_from_vec(Vec3(90.0,90.0,90.0))
-            # logger.debug(f"{cell} => proper: {cell.is_proper()}; "
-            #       f"ortho: {cell.is_orthorhombic()}")
-
-        # logger.debug(f"{inp_data}")
-
         if ierr == 0:
             self._lfrm += 1  # increment the number of frames read in
             logger.info(
@@ -570,16 +560,6 @@ class groFile(ioFile):
             # logger.error(f"Oops! Inconsistent number of atoms: {matms} =/= {natms}"
             #      f" - FULL STOP!!!")
             # sys.exit(4)
-
-        cell.dims_from_vec(dims)
-        # logger.debug(f"{cell} => proper: {cell.is_proper()}; "
-        #       f"ortho: {cell.is_orthorhombic()}")
-        if not cell.is_proper():
-            cell.angs_from_vec(Vec3(90.0,90.0,90.0))
-            # logger.debug(f"{cell} => proper: {cell.is_proper()}; "
-            #       f"ortho: {cell.is_orthorhombic()}")
-
-        # logger.debug(f"{inp_data}")
 
         cell.dims_from_vec(dims)
         # logger.debug(f"{cell} => proper: {cell.is_proper()}; "

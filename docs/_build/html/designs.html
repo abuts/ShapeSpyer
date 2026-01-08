@@ -50,6 +50,13 @@
 <li class="toctree-l1"><a class="reference internal" href="workflow.html"><strong>Workflow</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="shape.html"><strong>shape</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="examples.html"><strong>Examples</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-sds-gmx.html"><strong>GROMACS Workflow for SDS micelle</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-cta-gmx.html"><strong>GROMACS Workflow for CTAB micelles</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-sds-cta-gmx.html"><strong>GROMACS Workflow for SDS-CTAB mix</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-dppc-tails.html"><strong>GROMACS Workflow for Lipid Tails</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-dppc-dlf2gmx.html"><strong>Creating Gromacs topology inputs using DL_FIELD</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-sds-dpd.html"><strong>DL_MESO DPD Workflow for SDS micelle</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-popc-namd.html"><strong>NAMD Workflow for Lipid Bilayers</strong></a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="modules.html"><strong>Library / API</strong></a><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="basics.html">shapes.basics package</a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">shapes.designs package</a><ul>
@@ -176,7 +183,7 @@ fractions are supplied.</p>
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>tvec</strong> (<em>sequence</em>) – Target vector to align the molecule bone to (x, y, z).</p></li>
-<li><p><strong>mol_inp</strong> (<a class="reference internal" href="basics.html#shapes.basics.defaults.Defaults.Molecule" title="shapes.basics.defaults.Defaults.Molecule"><em>Molecule</em></a><em> or </em><em>None</em>) – The molecule instance to align. If <code class="docutils literal notranslate"><span class="pre">None</span></code>, nothing is done.</p></li>
+<li><p><strong>mol_inp</strong> (<a class="reference internal" href="stage.html#shapes.stage.protomolecule.Molecule" title="shapes.stage.protomolecule.Molecule"><em>Molecule</em></a><em> or </em><em>None</em>) – The molecule instance to align. If <code class="docutils literal notranslate"><span class="pre">None</span></code>, nothing is done.</p></li>
 <li><p><strong>is_flatxz</strong> (<em>bool</em><em>, </em><em>optional</em>) – If True, flatten molecule in the XZ plane after alignment.</p></li>
 <li><p><strong>is_invert</strong> (<em>bool</em><em>, </em><em>optional</em>) – If True, invert the bone orientation.</p></li>
 <li><p><strong>be_verbose</strong> (<em>bool</em><em>, </em><em>optional</em>) – Verbose flag passed to the underlying alignment routine.</p></li>

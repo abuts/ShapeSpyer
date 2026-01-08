@@ -104,7 +104,14 @@ class pdbFile(ioFile):
         lenscale = inp_data["lscale"]
 
         dims = cell.dims_vec()
-        angs = cell.dims_vec()
+        angs = cell.angles_vec()
+        if not cell.is_proper():
+            cell.angs_from_vec(Vec3(90.0,90.0,90.0))
+            # logger.debug(f"{cell} -> proper: {cell.is_proper()}; "
+            #       f"ortho: {cell.is_orthorhombic()}")
+        else:
+            logger.error(f"Ill-defined Cell = {cell} -> proper: {cell.is_proper()} (?); "
+                  f"ortho: {cell.is_orthorhombic()}")
 
         if rems is None:
             rems = []

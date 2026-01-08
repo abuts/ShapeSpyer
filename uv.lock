@@ -2426,11 +2426,13 @@ wheels = [
 
 [[package]]
 name = "shapespyer"
-version = "0.2.3"
+version = "0.2.4"
 source = { editable = "." }
 dependencies = [
     { name = "docopt" },
     { name = "matplotlib" },
+    { name = "mdtraj", version = "1.10.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
+    { name = "mdtraj", version = "1.11.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
     { name = "numpy" },
     { name = "pandas" },
     { name = "platformdirs" },
@@ -2447,8 +2449,6 @@ dependencies = [
 extras = [
     { name = "ipywidgets" },
     { name = "jupyter" },
-    { name = "mdtraj", version = "1.10.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
-    { name = "mdtraj", version = "1.11.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
     { name = "nglview" },
 ]
 
@@ -2471,7 +2471,7 @@ requires-dist = [
     { name = "ipywidgets", marker = "extra == 'extras'", specifier = ">=8.1.7" },
     { name = "jupyter", marker = "extra == 'extras'", specifier = ">=1.1.1" },
     { name = "matplotlib", specifier = ">=3.8" },
-    { name = "mdtraj", marker = "extra == 'extras'" },
+    { name = "mdtraj" },
     { name = "nglview", marker = "extra == 'extras'", specifier = ">3.1.4" },
     { name = "numpy", specifier = ">=2.0.2" },
     { name = "pandas", specifier = ">=2.3.0" },

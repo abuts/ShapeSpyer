@@ -1139,7 +1139,7 @@ class Ball(Ring):
                 )
 
             self.makeRings(
-                rmin, 0, mols_inp, mols_out, frcl, fill, is_flatxz, is_invert
+                rmin, 0, mols_inp, mols_out, frcl, fill, is_flatxz, (not is_invert)
             )
     # end of Ball.makeRings()
 
@@ -1475,7 +1475,7 @@ class Ball(Ring):
             # )
 
             self.makeFibo(
-                rmin, 0, mols_inp, mols_out, frcl, is_flatxz, is_invert
+                rmin, 0, mols_inp, mols_out, frcl, is_flatxz, (not is_invert)
             )
     # end of Ball.makeFibo()
 

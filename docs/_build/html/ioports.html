@@ -49,6 +49,12 @@
 <li class="toctree-l1"><a class="reference internal" href="workflow.html"><strong>Workflow</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="shape.html"><strong>shape</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="examples.html"><strong>Examples</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-sds-gmx.html"><strong>GROMACS Workflow for SDS micelle</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-cta-gmx.html"><strong>GROMACS Workflow for CTAB micelles</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-sds-cta-gmx.html"><strong>GROMACS Workflow for SDS-CTAB mix</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-dppc-tails.html"><strong>GROMACS Workflow for Lipid Tails</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-sds-dpd.html"><strong>DL_MESO DPD Workflow for SDS micelle</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-popc-namd.html"><strong>NAMD Workflow for Lipid Bilayers</strong></a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="modules.html"><strong>Library / API</strong></a><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="basics.html">shapes.basics package</a></li>
 <li class="toctree-l2"><a class="reference internal" href="designs.html">shapes.designs package</a></li>
@@ -488,15 +494,11 @@ as viewed from the Euclidean frame of reference.</p></li>
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>cell_matrix</strong> (<em>list</em><em>[</em><a class="reference internal" href="stage.html#shapes.stage.protovector.Vec3" title="shapes.stage.protovector.Vec3"><em>Vec3</em></a><em>] or </em><em>np.ndarray</em>) – <p>Cell matrix given in either of the following formats:
-1. list[Vec3, Vec3, Vec3] or list[Vec3, Vec3, Vec3, float]</p>
-<blockquote>
-<div><p>where Vec3 stand for the cell vectors and an optional float
-is the simulation time</p>
-</div></blockquote>
-<ol class="arabic simple" start="2">
-<li><p>numpy.array([[float]*3, [float]*3, [float]*3, float])</p></li>
-<li><p>numpy.array([[float]*9, float])</p></li>
-</ol>
+- list[Vec3, Vec3, Vec3] or list[Vec3, Vec3, Vec3, float]
+where Vec3 stand for the cell vectors and an optional float
+is the simulation time
+- numpy.array([[float]*3, [float]*3, [float]*3, float])
+- numpy.array([[float]*9, float])</p>
 <p>In all three cases a flattened (1D) matrix of either 9 or 10 elements
 is created and then converted to the triclinic (P1) representation:
 (a, b, c, alpha, beta, gamma, stime).</p>

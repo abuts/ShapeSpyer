@@ -7,6 +7,7 @@ from shapes.project.core import (
     Ions,
     Solvent,
 )
+from shapes.project.structure import Structure
 
 
 class SampleModel(BaseAsset):
@@ -15,11 +16,10 @@ class SampleModel(BaseAsset):
         self.ions = Ions(**kwargs)
         self._counter_ion: Ion | None = None
         self.solvent = Solvent.load("TIP3")
-        self.solvent.change_manager(self._manager)
         for arg in args:
             if isinstance(arg, Ion):
                 self.ions.append(arg)
-        self._structure = structure
+        self._structure: Structure = structure
 
     @property
     def structure(self):

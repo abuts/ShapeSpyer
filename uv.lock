@@ -2021,7 +2021,7 @@ name = "pexpect"
 version = "4.9.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "ptyprocess" },
+    { name = "ptyprocess", marker = "python_full_version >= '3.11' or platform_machine != 'ARM64' or sys_platform != 'win32'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/42/92/cc564bf6381ff43ce1f4d06852fc19a2f11d180f23dc32d9588bee2f149d/pexpect-4.9.0.tar.gz", hash = "sha256:ee7d41123f3c9911050ea2c2dac107568dc43b2d3b0c7557a33212c398ead30f", size = 166450, upload-time = "2023-11-25T09:07:26.339Z" }
 wheels = [
@@ -2858,6 +2858,7 @@ source = { editable = "." }
 dependencies = [
     { name = "docopt" },
     { name = "matplotlib" },
+    { name = "nglview" },
     { name = "numpy" },
     { name = "pandas" },
     { name = "platformdirs" },
@@ -2876,7 +2877,6 @@ extras = [
     { name = "jupyter" },
     { name = "mdtraj", version = "1.10.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
     { name = "mdtraj", version = "1.11.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
-    { name = "nglview" },
 ]
 
 [package.dev-dependencies]
@@ -2900,7 +2900,7 @@ requires-dist = [
     { name = "jupyter", marker = "extra == 'extras'", specifier = ">=1.1.1" },
     { name = "matplotlib", specifier = ">=3.8" },
     { name = "mdtraj", marker = "extra == 'extras'" },
-    { name = "nglview", marker = "extra == 'extras'", specifier = ">3.1.4" },
+    { name = "nglview", specifier = ">=4.0" },
     { name = "numpy", specifier = ">=2.0.2" },
     { name = "pandas", specifier = ">=2.3.0" },
     { name = "platformdirs", specifier = ">=4.3.8" },

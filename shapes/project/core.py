@@ -1,5 +1,6 @@
 import uuid
 from collections import defaultdict
+import nglview
 from pathlib import Path
 import logging
 from typing import Generic, Iterator, TypeVar, Any, overload
@@ -135,20 +136,17 @@ class Component(BaseAsset):
             return
         try:
             shell = get_ipython().__class__.__name__
-            if shell == 'ZMQInteractiveShell':
-                try:
-                    import nglview
-                    view = nglview.show_structure_file(str(self.structure_file_path))
-                    return view
-                except ModuleNotFoundError:
-                    logger.warning("Please use the Shapespyer extras installation.")
-                    return
+            if shell == 'ZMQInteractiveShell':          
+                view = nglview.show_structure_file(str(self.structure_file_path))
+                view.clear_representations()
+                view.add_representation("ball+stick", selection=self.name, radius=0.25)
+                return view
             elif shell == 'TerminalInteractiveShell':
                 raise NotImplementedError
             else:
                 raise NotImplementedError
         except NameError:
-            return False
+            return
 
 
 class Ion(Component):
@@ -317,7 +315,7 @@ class Fractions(BaseItem):
 
     @typechecked
     def __init__(self, components: Components, empty: bool, **kwargs) -> None:
-        """Initialize the object.
+        """Initialize the class that holds fraction values for components.
 
         Maybe optionally filled out with the contents of the `Components` object.
 

@@ -8,6 +8,11 @@ from shapes.project.assets import Assets
 
 from shapes.project.files import SystemFileManager
 
-AVAILABLE_ASSETS = SystemFileManager().available_assets
-AVAILABLE_STRUCTURES = StructureFactory().available_structures
+def show_available_assets():
+    for asset_name, values in SystemFileManager().available_assets.items():
+        print(f"{asset_name}: {values}")
+
+def show_available_structures():
+    print(StructureFactory().available_structures)
+
 clean_temp = SystemFileManager().clean_temp

@@ -573,9 +573,7 @@ class MolecularSystem(object):
                         for a in mol.items 
                             if mol.name in clist
             ])
-        # atms = [a for molset in self.items for mol in molset.items for a in mol.items if mol.name in clist]
-        # anms = [a.getName() for a in atms]
-        # axyz = [ (a.getRvec()-rorg).arr3() for a in atms]
+        
         if is_zden:
             axyz += Vec3(0., 0., rmax).arr3()
 
@@ -643,69 +641,10 @@ class MolecularSystem(object):
                         hmlst[la][1][ibin] += 1.0
                 else:
                     logger.info(f"New histogram for mol-atoms '{aname}' {ia} ...")
-                    #hmlst.append([[aname[0], 1, amol], np.zeros(nbins)])
                     hmlst.append([[aname, 1], np.zeros(nbins)])
                     ibin = i_bin(axyz[ia], dbin, is_zden)
                     if -1 < ibin < nbins:
                         hmlst[-1][1][ibin] = 1.0
-
-                # aname = anms[ia] + '_' + aname.split('_')[1]
-                # if aname[0] == 'H':  # add hydrogen to the COM group
-                #     if 'H' in aother:
-                #         nother[aother.index('H')] += 1
-                #     else:
-                #         aother.append('H')
-                #         nother.append(1)
-                #     mass = atms[ia].getMass()
-                #     gmass += mass
-                #     rxyz += axyz[ia]*mass
-                # elif len(aname)>1 and len(gprev)>0 and aname[1] == gprev[0]:
-                #     # found another atom in the previous COM group
-                #     if aname[0] in aother:
-                #        nother[aother.index(aname[0])] += 1
-                #     else:
-                #        aother.append(aname[0])
-                #        nother.append(1)
-                #     mass = atms[ia].getMass()
-                #     gmass += mass
-                #     rxyz += axyz[ia]*mass
-                # else:
-                # #elif aname != gprev: # increment the count in histogram
-                #     # initiate Rvec for new COM group
-                #     atmlist = [hatm[0][0] for hatm in hglst]
-                #     if len(gprev) > 0:
-                #         agrp = gprev[0]
-                #         if len(aother) > 0:
-                #             for io, ao in enumerate(aother):
-                #                 agrp = agrp + ao + str(nother[io]) + "_" + aname.split('_')[1]
-                #         print(f"Densities(): Counting for mol-atom group '{gprev}' -> '{agrp}' {ia}...")
-                #         if gprev in atmlist:
-                #             la = atmlist.index(gprev)
-                #             ibin = i_bin(rxyz/gmass, dbin, is_zden)
-                #             if -1 < ibin < nbins:
-                #                 hglst[la][0][1] = agrp #+ "_" + aname.split('_')[1]
-                #                 hglst[la][1][ibin] += 1.0
-                #     if aname not in atmlist:
-                #         logger.info(f"Seeding a group around mol-atom '{aname}' {ia}...")
-                #         hglst.append([[aname,aname], np.zeros(nbins)])
-                #     gmass = atms[ia].getMass()
-                #     rxyz  = axyz[ia]*gmass
-                #     gprev = aname
-                #     aother = []
-                #     nother = []
-
-                # if ia == len(amol)-1:  # increment the count in histogram
-                #     agrp = gprev[0]
-                #     if len(aother)>0:
-                #         for io, ao in enumerate(aother):
-                #             agrp = agrp + ao + str(nother[io]) + "_" + aname.split('_')[1]
-                #     atmlist = [hatm[0][0] for hatm in hglst]
-                #     if gprev in atmlist:
-                #         la = atmlist.index(gprev)
-                #         ibin = i_bin(rxyz/gmass, dbin, is_zden)
-                #         if -1 < ibin < nbins:
-                #             hglst[la][0][1] = agrp #+ "_" + aname.split('_')[1]
-                #             hglst[la][1][ibin] += 1.0
 
             molnm = ""
             mprev = ""
@@ -729,12 +668,12 @@ class MolecularSystem(object):
                     if -1 < ibin < nbins:
                         halst[-1][1][ibin] = 1.0
 
-                molnm = amol[ia].split('_')[1]
-                if molnm != mprev:
-                    amname = aname + '_' + molnm
-                    logger.info(f"Seeding a group around mol-atom '{aname}' -> '{amname}' {ia}...")
-                    hglst.append([[amname,amname], np.zeros(nbins)])
-                    mprev = molnm
+                #molnm = amol[ia].split('_')[1]
+                #if molnm != mprev:
+                    #amname = aname + '_' + mprev
+                    #logger.info(f"Seeding a group @ mol-atom '{aname}' -> '{amname}' {ia}...")
+                    #hglst.append([[amname,amname], np.zeros(nbins)])
+                    #mprev = molnm
 
                 if aname[0] == 'H':  # add hydrogen to the COM group
                     if 'H' in aother:
@@ -756,30 +695,41 @@ class MolecularSystem(object):
                     gmass += mass
                     rxyz += axyz[ia]*mass
                 else:
-                #elif aname != gprev: # increment the count in histogram
-                    # initiate Rvec for new COM group
                     atmlist = [hatm[0][0] for hatm in hlist]
+                    amllist = [hatm[0][0] for hatm in hglst]
                     if len(gprev) > 0:
                         agrp = gprev[0]
                         if len(aother) > 0:
                             for io, ao in enumerate(aother):
                                 agrp = agrp + ao + str(nother[io])
-                        print(f"Densities(): Counting for atom group '{gprev}' -> '{agrp}' {ia}...")
+                        #print(f"Densities(): Counting for atom group '{gprev}' -> '{agrp}' {ia}...")
                         #print(f"Densities(): Counting for atom group {gprev} {ia}...")
                         if gprev in atmlist:
                             la = atmlist.index(gprev)
+                            ma = amllist.index(gprev + "_" + mprev)
                             ibin = i_bin(rxyz/gmass, dbin, is_zden)
                             if -1 < ibin < nbins:
                                 hlist[la][0][1] = agrp
                                 hlist[la][1][ibin] += 1.0
-                                hglst[-1][0][1] = agrp + "_" + molnm
-                                hglst[-1][1][ibin] += 1.0
+                                hglst[ma][0][1] = agrp + "_" + mprev
+                                hglst[ma][1][ibin] += 1.0
                     if aname not in atmlist:
-                        logger.info(f"Seeding a group around atom '{aname}' {ia}...")
+                        if ia > 0:
+                            logger.info(f"Done with group '{gprev}' > '{agrp}'"
+                                        f"@ atom '{anms[ia-1]}' {ia-1}...")
+                        logger.info(f"Seeding a group @ atom '{aname}' {ia}...")
                         hlist.append([[aname,aname], np.zeros(nbins)])
+                    amname = aname + '_' + amol[ia].split('_')[1]
+                    if amname not in amllist:
+                        hglst.append([[amname,amname], np.zeros(nbins)])
+                        if ia > 0:
+                            logger.info(f"Done with group '{gprev}_{mprev}' > '{agrp}_{mprev}' "
+                                        f"@ atom '{amol[ia-1]}' {ia-1}...")
+                        logger.info(f"Seeding a group @ mol-atom '{amname}' {ia}...")
                     gmass = atms[ia].getMass()
                     rxyz  = axyz[ia]*gmass
                     gprev = aname
+                    mprev = amol[ia].split('_')[1]
                     aother = []
                     nother = []
 
@@ -789,22 +739,22 @@ class MolecularSystem(object):
                         for io, ao in enumerate(aother):
                             agrp = agrp + ao + str(nother[io])
                     atmlist = [hatm[0][0] for hatm in hlist]
+                    amllist = [hatm[0][0] for hatm in hglst]
                     if gprev in atmlist:
                         la = atmlist.index(gprev)
+                        ma = amllist.index(gprev + "_" + mprev)
                         ibin = i_bin(rxyz/gmass, dbin, is_zden)
                         if -1 < ibin < nbins:
                             hlist[la][0][1] = agrp
                             hlist[la][1][ibin] += 1.0
-                            hglst[-1][0][1] = agrp + "_" + molnm
-                            hglst[-1][1][ibin] += 1.0
+                            hglst[ma][0][1] = agrp + "_" + mprev
+                            hglst[ma][1][ibin] += 1.0
             
             halst.extend(hmlst)
             hlist.extend(hglst)
 
-            #print(f"\nFinal halst = {halst}\n")
+            # print(f"\nFinal halst = {halst}\n")
             # finally add the COM histograms
-            # for im, mname in enumerate(sys_mnames):
-                # if mname in clist:
             for mname in sys_mcoms.keys():
                 logger.info(f"Seeding COM histogram for molecule type {mname} ...")
                 hlist.append([[mname,mname], np.zeros(nbins)])
@@ -864,10 +814,11 @@ class MolecularSystem(object):
         accumN = 'nden' in dlist
         accumS = 'nsld' in dlist
         accumM = True
-        printH = 'hist' in dlist and isinstance(bname, str)
-        printN = 'nden' in dlist and isinstance(bname, str)
-        printS = 'nsld' in dlist and isinstance(bname, str)
-        printM = True and isinstance(bname, str) #'mden' in dlist or is_all
+        isfile = isinstance(bname, str)
+        printH = 'hist' in dlist and isfile
+        printN = 'nden' in dlist and isfile
+        printS = 'nsld' in dlist and isfile
+        printM = True and isfile #'mden' in dlist or is_all
 
         checkA = [False]
         countA = False
@@ -890,8 +841,10 @@ class MolecularSystem(object):
         #logger.debug(f"countG = {checkG} -> {countG} (for all = {is_all})")
 
         histALL = {}
-        histSG = np.zeros(nbins)
-        histMG = np.zeros(nbins)
+        histSGA = np.zeros(nbins)
+        histMGA = np.zeros(nbins)
+        # histSGM = np.zeros(nbins)
+        # histMGM = np.zeros(nbins)
         sz = 'z' if is_zden else ''
 
         if any(checkG):  # AB: Group contributions
@@ -917,7 +870,8 @@ class MolecularSystem(object):
                 gmass = 0.0
                 mass  = 0.0
                 edigs = ''
-                elems = gntot[ih]
+                elems = gname.split('_')[0]
+                # molsp = gname.split('_')[1]
                 for ic in range(len(elems)):
                     if elems[ic].isdigit():
                         edigs += elems[ic]
@@ -939,46 +893,54 @@ class MolecularSystem(object):
                             chsl = elems_csl[elems[ic]]
                             mass = elem_mass[elems[ic]]
                 logger.debug(
-                    f"Histogram for group '{gntot[ih]}' of {sum(hist)} counts, "
+                    f"Histogram for group '{gname}' of {sum(hist)} counts, "
                     f"mass = {gmass}, CSL = {gchsl}:{NL_INDENT}"
                     f"{np.column_stack((drange, hist+0.0))}"
                 )
 
-                gname = gntot[ih]
+                # gname = gname
                 if is_all or gname in dlist:
-                    if accumH: histALL.update({ sz+'hist_' + gntot[ih] : hist })
+                    if accumH: histALL.update({ sz + 'hist_' + gname : hist })
                     if printH:
-                        np.savetxt(bname+'_'+sz+'hist_'+gntot[ih]+'.dat',
+                        np.savetxt(bname + '_' + sz + 'hist_' + gname + '.dat',
                                     np.column_stack((drange, hist+0.0)), fmt='%-0.3f %10.7f')
                     histN = hist / dbinV
-                    if accumN: histALL.update({sz+'nden_' + gntot[ih] : histN})
+                    if accumN: histALL.update({sz + 'nden_' + gname : histN})
                     if printN:
-                        np.savetxt(bname + '_'+sz+'nden_' + gntot[ih] + '.dat',
+                        np.savetxt(bname + '_' + sz + 'nden_' + gname + '.dat',
                                     np.column_stack((drange, histN+0.0)), fmt='%-0.3f %10.7f')
-                    histS   = histN * gchsl * 0.01
-                    histSG += histS
-                    if accumS: histALL.update({sz+'nsld_' + gntot[ih]: histS})
+                    histS = histN * gchsl * 0.01
+                    if not '_' in gname:
+                        histSGA += histS
+                    # else:
+                    #     histSGM += histS
+                    if accumS: histALL.update({sz + 'nsld_' + gname: histS})
                     if printS:
-                        np.savetxt(bname + '_'+sz+'nsld_' + gntot[ih] + '.dat',
+                        np.savetxt(bname + '_' + sz + 'nsld_' + gname + '.dat',
                                     np.column_stack((drange, histS+0.0)), fmt='%-0.3f %10.7f')
-                    histM   = hist * gmass / dbinM
-                    histMG += histM
-                    if accumM: histALL.update({sz+'mden_' + gntot[ih]: histM})
+                    histM = hist * gmass / dbinM
+                    #histMGA += histM
+                    if not '_' in gname:
+                        histMGA += histM
+                    # else:
+                    #     histMGM += histM
+                    if accumM: histALL.update({sz + 'mden_' + gname: histM})
                     if printM:
-                        np.savetxt(bname + '_'+sz+'mden_' + gntot[ih] + '.dat',
+                        np.savetxt(bname + '_' + sz + 'mden_' + gname + '.dat',
                                     np.column_stack((drange, histM+0.0)), fmt='%-0.3f %10.7f')
             logger.info(f"Overall number of groups = {ntot}")
 
         if countG:  # AB: Groups totals
-            if accumS: histALL.update({sz+'nsld_GRP' : histSG})
+            if accumS: histALL.update({sz + 'nsld_GRP' : histSGA})
             if printS:
-                np.savetxt(bname + '_'+sz+'nsld_GRP.dat',
-                          np.column_stack((drange, histSG+0.0)), fmt='%-0.3f %10.7f')
-            if accumM: histALL.update({sz+'mden_GRP' : histMG})
+                np.savetxt(bname + '_' + sz + 'nsld_GRP.dat',
+                          np.column_stack((drange, histSGA+0.0)), fmt='%-0.3f %10.7f')
+            
+            if accumM: histALL.update({sz + 'mden_GRP' : histMGA})
             if printM:
-                np.savetxt(bname + '_'+sz+'mden_GRP.dat',
-                            np.column_stack((drange, histMG+0.0)), fmt='%-0.3f %10.7f')
-
+                np.savetxt(bname + '_' + sz + 'mden_GRP.dat',
+                            np.column_stack((drange, histMGA+0.0)), fmt='%-0.3f %10.7f')
+        
         # print(f"Densities(): Store histograms for atoms {halst[0]} ({checkA}) ...")
         if any(checkA):  # AB: Atom contributions
             natot = 0
@@ -996,40 +958,42 @@ class MolecularSystem(object):
                 #     ename = ename.split('_')[0]
                 #     aname += '_' + aname.split('_')[-1]
 
-                if is_all or aname in dlist:
-                    if accumH: histALL.update({ sz+'hist_' + aname : hist })
+                if is_all or aname in dlist and '_' not in aname:
+                    if accumH: histALL.update({sz + 'hist_' + aname : hist })
                     if printH:
-                        np.savetxt(bname+'_'+sz+'hist_'+aname+'.dat',
+                        np.savetxt(bname + '_' + sz + 'hist_' + aname + '.dat',
                                     np.column_stack((drange, hist[1]+0.0)), fmt='%-0.3f %10.7f')
 
                     histN = hist[1] / dbinV
-                    if accumN: histALL.update({ sz+'nden_' + aname : histN })
+                    if accumN: histALL.update({ sz + 'nden_' + aname : histN })
                     if printN:
-                        np.savetxt(bname+'_'+sz+'nden_' + aname + '.dat',
+                        np.savetxt(bname + '_' + sz + 'nden_' + aname + '.dat',
                                     np.column_stack((drange, histN+0.0)), fmt='%-0.3f %10.7f')
 
-                    histS   = histN * elems_csl[ename] * 0.01
-                    histSA += histS
-                    if accumS: histALL.update({sz+'nsld_' + aname : histS })
+                    histS = histN * elems_csl[ename] * 0.01
+                    if not '_' in aname:
+                        histSA += histS
+                    if accumS: histALL.update({sz + 'nsld_' + aname : histS })
                     if printS:
-                        np.savetxt(bname + '_'+sz+'nsld_' + aname + '.dat',
+                        np.savetxt(bname + '_' + sz +'nsld_' + aname + '.dat',
                                 np.column_stack((drange, histS+0.0)), fmt='%-0.3f %10.7f')
 
-                    histM   = hist[1] * elem_mass[ename] / dbinM
-                    histMA += histM
-                    if accumM: histALL.update({sz+'mden_' + aname : histM})
+                    histM = hist[1] * elem_mass[ename] / dbinM
+                    if not '_' in aname:
+                        histMA += histM
+                    if accumM: histALL.update({sz + 'mden_' + aname : histM})
                     if printM:
-                        np.savetxt(bname + '_'+sz+'mden_' + aname + '.dat',
+                        np.savetxt(bname + '_' + sz + 'mden_' + aname + '.dat',
                                     np.column_stack((drange, histM+0.0)), fmt='%-0.3f %10.7f')
 
             if countA:  # Atoms totals
-                if accumS: histALL.update({sz+'nsld_ATM': histSA})
+                if accumS: histALL.update({sz + 'nsld_ATM': histSA})
                 if printS:
-                    np.savetxt(bname + '_'+sz+'nsld_ATM.dat',
+                    np.savetxt(bname + '_' + sz + 'nsld_ATM.dat',
                                 np.column_stack((drange, histSA+0.0)), fmt='%-0.3f %10.7f')
-                if accumM: histALL.update({sz+'mden_ATM': histMA})
+                if accumM: histALL.update({sz + 'mden_ATM': histMA})
                 if printM:
-                    np.savetxt(bname + '_'+sz+'mden_ATM.dat',
+                    np.savetxt(bname + '_' + sz + 'mden_ATM.dat',
                                 np.column_stack((drange, histMA+0.0)), fmt='%-0.3f %10.7f')
             logger.info(
                 f"Overall number of atoms in (sub-)system {self.name} = {natot}"
@@ -1170,7 +1134,7 @@ class MolecularSystem(object):
                             hlist[la][0][1] = agrp
                             hlist[la][1][ibin] += 1.0
                 if aname not in atmlist:
-                    logger.debug(f"Seeding a group around atom {aname} {ia}...")
+                    logger.debug(f"Seeding a group @ atom {aname} {ia}...")
                     hlist.append([[aname,aname], np.zeros(nbins)])
                 gmass = atms[ia].getMass()
                 rxyz  = axyz[ia]*gmass

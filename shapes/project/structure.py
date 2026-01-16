@@ -6,8 +6,8 @@ geometries used in molecular modeling and simulation. It includes support for di
 shape types such as rings, balls, vesicles, rods, bilayers, monolayers, and lattices.
 
 Classes:
-    Structure: Base class for all molecular structures with assembly and visualization
-    capabilities.
+    Structure: Interface for all molecular structures with assembly capabilities.
+    DiscreteStructure: Base class for all discrete structures.
     Ring: Circular ring-shaped molecular structure with angular and radial parameters.
     Ball: Spherical structure with support for layered composition.
     Vesicle: Spherical shell structure composed of multiple lamellae layers.
@@ -19,6 +19,7 @@ Classes:
 """
 
 import logging
+from abc import abstractmethod
 from pathlib import Path
 
 import nglview
@@ -28,7 +29,6 @@ from shapes.basics.options import InputOptions, Options, ShapeType
 from shapes.basics.utils import Generator
 from shapes.project.core import (
     BaseAsset,
-    BaseAssetCollection,
     Component,
     Components,
     Fractions,
@@ -39,132 +39,57 @@ logger = logging.getLogger("__main__")
 
 
 class Structure(BaseAsset):
-    """Structure class for managing molecular components and their assembly.
+    """
+    Represents a structural asset within the project.
 
-    This class extends BaseAsset to handle the organization, configuration, and
-    assembly of molecular components into a complete structure. It manages component
-    properties, generates output options, and provides visualization capabilities.
+    This abstract base class provides the interface and basic initialization
+    for structural assets, requiring subclasses to implement the `assemble` method.
 
     Parameters
     ----------
-    *components : Component
-        Variable length argument list of Component objects to be added to the structure.
-    name : str, optional
-        Name identifier for the structure instance.
+    name : str or None, optional
+        The name of the structure. If None, a default name may be assigned.
     paths : list of str or Path, optional
-        List of file paths associated with the structure.
+        A list of file system paths associated with the structure.
 
     Attributes
     ----------
     _options : Options
-        Configuration options for the structure assembly process.
-    components : Components
-        Collection of Component objects that compose the structure.
+        Configuration options for the structure.
 
     Methods
     -------
-    _to_options()
-        Prepares assembly options based on components and their properties.
     assemble()
-        Executes the structure assembly pipeline using the Generator.
-    path : property
-        Returns the file path for the assembled structure.
-    show()
-        Displays the assembled structure in an interactive environment.
-
-    Notes
-    -----
-    The show() method supports interactive visualization in Jupyter notebooks
-    using nglview. It requires the Shapespyer extras installation.
-
-    Raises
-    ------
-    NotImplementedError
-        When show() is called in unsupported shell environments.
+        Abstract method to assemble the structure. Must be implemented by subclasses.
     """
 
-    def __init__(
-        self,
-        *components: Component,
-        name: str | None = None,
-        paths: list[str | Path] | None = None,
-    ) -> None:
+    def __init__(self, name: str | None = None, paths: list[str | Path] | None = None):
         """
-        Initialize a Structure instance.
-
-        Initializes parent class with name and paths parameters. Creates an empty
-        Options instance for structure configuration and an empty Components collection
-        that is populated with valid Component instances from the provided arguments.
-        Only Component instances are added; other types are ignored.
+        Initialize the object with a name and a list of paths.
 
         Parameters
         ----------
-        *components : Component
-            Variable length argument list of Component objects to be added to the structure.
-        name : str, optional
-            Name identifier for the structure instance. Default is None.
+        name : str or None, optional
+            The name of the object. Defaults to None.
         paths : list of str or Path, optional
-            List of file paths associated with the structure. Default is None.
+            A list of file or directory paths. Each element can be a string or a
+            Path object. Defaults to None.
         """
         super().__init__(name, paths)
         self._options = Options()
-        self.components = Components()
-        for component in components:
-            if isinstance(component, Component):
-                self.components.append(component)
 
-    def _to_options(self) -> None:
-        """Convert internal structure configuration to CLI options format.
-
-        This method prepares and configures output and molecule-related options
-        by extracting data from the current structure and its components.
-        Sets the following options:
-        - output.path: Directory path for output based on class name and structure name
-        - output.base: Base name for output files
-        - molecule.resnames: List of residue names from all components
-        - molecule.mint: Initial vector point per component (if any component has mint > 0)
-        - molecule.mext: Terminal vector point per component (if any component has mext > 0)
-        """
-        self._options.output.path = str(
-            self._manager.prepare_path(self.__class__.__name__, self.name)
-        )
-        self._options.output.base = self.name
-
-        self._options.molecule.resnames = [
-            component.name for component in self.components
-        ]
-        mint = [component.mint for component in self.components]
-        if sum(mint) > 0:
-            self._options.molecule.mint = mint
-        mext = [component.mext for component in self.components]
-        if sum(mext) > 0:
-            self._options.molecule.mext = mext
-
+    @abstractmethod
     def assemble(self) -> None:
-        """Assemble the project structure by generating shapes from components.
-
-        This method orchestrates the assembly process by converting internal options,
-        initializing a generator, reading input from each component, and producing
-        the final output file.
-
-        Notes
-        -----
-        The method performs the following steps in sequence:
-        1. Converts internal attributes to the appropriate options format
-        2. Creates a Generator instance with the converted options
-        3. Reads input structure files from each component
-        4. Generates the shape based on the collected inputs
-        5. Writes the generated output to a file
         """
-        self._to_options()
-        generator = Generator(self._options)
+        This method should be implemented to define how the structure's attributes
+        are built from the configuration options.
 
-        for component in self.components:
-            input_opts = InputOptions(component.structure_file_path)
-            generator.read_input(input_opts, (component.name,))
-
-        generator.generate_shape()
-        generator.dump_file()
+        Raises
+        ------
+        NotImplementedError
+            If the method is not implemented in a subclass.
+        """
+        pass
 
     @property
     def path(self) -> Path | None:
@@ -241,8 +166,140 @@ class Structure(BaseAsset):
             return
 
 
-class Ring(Structure):
-    """Ring structure class.
+class DiscreteStructure(Structure):
+    """A Discrete Structure parent for managing molecular components and their assembly.
+
+    This class extends BaseAsset to handle the organization, configuration, and
+    assembly of molecular components into a complete discrete structure. It manages
+    component properties, generates assembly options, and provides visualization
+    capabilities.
+
+    Parameters
+    ----------
+    *components : Component
+        Variable length argument list of Component objects to be added to the structure.
+    name : str, optional
+        Name identifier for the structure instance.
+    paths : list of str or Path, optional
+        List of file paths associated with the structure.
+
+    Attributes
+    ----------
+    _options : Options
+        Configuration options for the structure assembly process.
+    components : Components
+        Collection of Component objects that compose the structure.
+
+    Methods
+    -------
+    _to_options()
+        Prepares assembly options based on components and their properties.
+    assemble()
+        Executes the structure assembly pipeline using the Generator.
+    path : property
+        Returns the file path for the assembled structure.
+    show()
+        Displays the assembled structure in an interactive environment.
+
+    Notes
+    -----
+    The show() method supports interactive visualization in Jupyter notebooks
+    using nglview. It requires the Shapespyer extras installation.
+
+    Raises
+    ------
+    NotImplementedError
+        When show() is called in unsupported shell environments.
+    """
+
+    def __init__(
+        self,
+        *components: Component,
+        name: str | None = None,
+        paths: list[str | Path] | None = None,
+    ) -> None:
+        """
+        Initialize a Discrete Structure instance.
+
+        Initializes parent class with name and paths parameters. Creates an empty
+        Options instance for structure configuration and an empty Components collection
+        that is populated with valid Component instances from the provided arguments.
+        Only Component instances are added; other types are ignored.
+
+        Parameters
+        ----------
+        *components : Component
+            Variable length argument list of Component objects to be added to the
+            structure.
+        name : str, optional
+            Name identifier for the structure instance. Default is None.
+        paths : list of str or Path, optional
+            List of file paths associated with the structure. Default is None.
+        """
+        super().__init__(name, paths)
+        self.components = Components()
+        for component in components:
+            if isinstance(component, Component):
+                self.components.append(component)
+
+    def _to_options(self) -> None:
+        """Convert internal structure configuration to CLI options format.
+
+        This method prepares and configures output and molecule-related options
+        by extracting data from the current structure and its components.
+        Sets the following options:
+        - output.path: Directory path for output based on class name and structure name
+        - output.base: Base name for output files
+        - molecule.resnames: List of residue names from all components
+        - molecule.mint: Initial vector point per component (if any component has mint > 0)
+        - molecule.mext: Terminal vector point per component (if any component has mext > 0)
+        """
+        self._options.output.path = str(
+            self._manager.prepare_path(self.__class__.__name__, self.name)
+        )
+        self._options.output.base = self.name
+
+        self._options.molecule.resnames = [
+            component.name for component in self.components
+        ]
+        mint = [component.mint for component in self.components]
+        if sum(mint) > 0:
+            self._options.molecule.mint = mint
+        mext = [component.mext for component in self.components]
+        if sum(mext) > 0:
+            self._options.molecule.mext = mext
+
+    def assemble(self) -> None:
+        """Assemble the project structure by generating shapes from components.
+
+        This method orchestrates the assembly process by converting internal options,
+        initializing a generator, reading input from each component, and producing
+        the final output file.
+
+        Notes
+        -----
+        The method performs the following steps in sequence:
+        1. Converts internal attributes to the appropriate options format
+        2. Creates a Generator instance with the converted options
+        3. Reads input structure files from each component
+        4. Generates the shape based on the collected inputs
+        5. Writes the generated output to a file
+        """
+        self._to_options()
+        generator = Generator(self._options)
+
+        for component in self.components:
+            if not component.structure_file_path:
+                raise ValueError(f"Component {component} does not have a valid path.")
+            input_opts = InputOptions(str(component.structure_file_path))
+            generator.read_input(input_opts, (component.name,))
+
+        generator.generate_shape()
+        generator.dump_file()
+
+
+class Ring(DiscreteStructure):
+    """Ring discrete structure class.
 
     Attributes
     ----------
@@ -323,8 +380,8 @@ class Ring(Structure):
         self._options.flags.rev = self.rev
 
 
-class Ball(Structure):
-    """A spherical shape structure.
+class Ball(DiscreteStructure):
+    """A spherical discrete structure.
 
     Can be composed of multiple components and organized into layers.
 
@@ -444,8 +501,8 @@ class Ball(Structure):
         self._options.flags.rev = self.rev
 
 
-class Vesicle(Structure):
-    """A vesicle structure.
+class Vesicle(DiscreteStructure):
+    """A vesicle discrete structure.
 
     Can be composed of multiple components and organized into lamellae.
 
@@ -567,8 +624,8 @@ class Vesicle(Structure):
         self._options.flags.rev = not self.rev
 
 
-class Rod(Structure):
-    """A rod structure.
+class Rod(DiscreteStructure):
+    """A rod discrete structure.
 
     Attributes
     ----------
@@ -643,8 +700,8 @@ class Rod(Structure):
         self._options.flags.rev = self.rev
 
 
-class Bilayer(Structure):
-    """A bilayer structure that can be composed of multiple components.
+class Bilayer(DiscreteStructure):
+    """A bilayer discrete structure that can be composed of multiple components.
 
     Attributes
     ----------
@@ -710,8 +767,8 @@ class Bilayer(Structure):
         self._options.molecule.fracs = [fracs]
 
 
-class Monolayer(Structure):
-    """A monolayer structure that can be composed of multiple components.
+class Monolayer(DiscreteStructure):
+    """A monolayer discrete structure that can be composed of multiple components.
 
     Attributes
     ----------
@@ -778,7 +835,7 @@ class Monolayer(Structure):
 
 
 class Lattice(Structure):
-    """A lattice structure that can be composed of multiple structural components.
+    """A periodic structure that can be composed of multiple discrete substructure nodes.
 
     Attributes
     ----------
@@ -799,10 +856,8 @@ class Lattice(Structure):
         3D lattice {1*}.
     sbuff : float
         Solvation buffer size around the generated structure {1.0* nm}.
-    structures : BaseAssetCollection[Structure]
-        Collection of Structure objects that compose this lattice.
-    components : Components
-        Collection of Component objects that compose the structure.
+    substructure : DiscreteStructure
+        A discrete substructure to use as a node in the lattice.
 
     Methods
     -------
@@ -816,23 +871,24 @@ class Lattice(Structure):
 
     def __init__(
         self,
-        *structures: Structure,
+        substructure: DiscreteStructure | None = None,
         name: str | None = None,
         paths: list[str | Path] | None = None,
     ) -> None:
         """
-        Initialize a Lattice object with components and configuration parameters.
+        Initialize a Lattice object with a substructure and configuration parameters.
 
         Parameters
         ----------
-        *components : Component
-            Variable length argument list of Component objects to be added to this shape.
+        substructure : DiscreteStructure
+            A discrete substructure to use as a node in the lattice.
         name : str or None, optional
             Name identifier for the shape instance. Default is None.
         paths : list of str or Path or None, optional
             List of file paths associated with the shape. Default is None.
         """
         super().__init__(name=name, paths=paths)
+        self._options = Options()
 
         self.alpha: float = Defaults.Angle.ALPHA
         self.theta: float = Defaults.Angle.THETA
@@ -840,11 +896,7 @@ class Lattice(Structure):
         self.nlaty: int = Defaults.Lattice.NLATT[1]
         self.nlatz: int = Defaults.Lattice.NLATT[2]
         self.sbuff: float = Defaults.Base.SBUFF
-
-        self.structures: BaseAssetCollection[Structure] = BaseAssetCollection()
-        for struct in structures:
-            if isinstance(struct, Structure):
-                self.structures.append(struct)
+        self.substructure: DiscreteStructure | None = substructure
 
     def _to_options(self) -> None:
         """Convert internal structure configuration to CLI options format."""
@@ -862,10 +914,10 @@ class Lattice(Structure):
         self._options.base.sbuff = float(self.sbuff)
 
     def assemble(self) -> None:
-        """Assemble the project structure by generating shapes from components.
+        """Assemble the project lattice structure by generating shapes from nodes.
 
         This method orchestrates the assembly process by converting internal options,
-        initializing a generator, reading input from each component, and producing
+        initializing a generator, reading input from each node, and producing
         the final output file.
 
         Notes
@@ -873,17 +925,21 @@ class Lattice(Structure):
         The method performs the following steps in sequence:
         1. Converts internal attributes to the appropriate options format
         2. Creates a Generator instance with the converted options
-        3. Reads input structure files from each component
+        3. Reads input structure files from each node
         4. Generates the shape based on the collected inputs
         5. Writes the generated output to a file
         """
+        if self.substructure is None:
+            raise ValueError("Substructure was not defined, can't assemble.")
+        if not self.substructure.path:
+            raise ValueError("Substructure was not assemble, can't put in a lattice.")
+
         self._to_options()
         generator = Generator(self._options)
 
-        for struct in self.structures:
-            input_opts = InputOptions(struct.path)
-            names = tuple(comp.name for comp in struct.components)
-            generator.read_input(input_opts, names)
+        input_opts = InputOptions(str(self.substructure.path))
+        names = tuple(comp.name for comp in self.substructure.components)
+        generator.read_input(input_opts, names)
 
         generator.generate_shape()
         generator.dump_file()

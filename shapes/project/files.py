@@ -233,7 +233,8 @@ class FileManager:
         
         Copies files from external paths into the asset's directory structure.
         Creates the asset directory if it doesn't exist and validates that all
-        source paths are valid files before copying.
+        source paths are valid files before copying. Every path stem is reset
+        to asset_name (DOPC_aligned.gro -> DOPC.gro)
         
         Parameters
         ----------
@@ -266,7 +267,9 @@ class FileManager:
             if not path.exists() or not path.is_file():
                 raise ValueError(f"`{path}` is an invalid path.")
 
-            new_path = asset_path / path.name
+            name = asset_name + path.suffix
+
+            new_path = asset_path / name
             if new_path != path:
                 shutil.copyfile(path, new_path)
 
@@ -278,7 +281,8 @@ class FileManager:
         Moves files from external paths into the asset's directory structure.
         Creates the asset directory if it doesn't exist and validates that all
         source paths are valid files before moving. Raises errors if destination
-        files already exist or if source files are invalid.
+        files already exist or if source files are invalid. Every path stem is reset
+        to asset_name (DOPC_aligned.gro -> DOPC.gro)
         
         Parameters
         ----------
@@ -308,7 +312,8 @@ class FileManager:
         move_orders = []
         new_path = self.prepare_path(asset_class_name, asset_name)
         for full_path in old_paths:
-            new_full_path = new_path / full_path.name
+            name = asset_name + full_path.suffix
+            new_full_path = new_path / name
 
             if new_full_path == full_path:
                 continue
@@ -1400,6 +1405,7 @@ class ProjectFileManager(FileManager):
                 Lipid/
                 Surfactant/
                 SampleModel/
+                <Structure>/
                 AnalysisConfiguration/
         - Expected file structure for analysis:
         toppar/

@@ -7,65 +7,90 @@ from shapes.project.core import (
     Ions,
     Solvent,
 )
-from shapes.project.structure import Structure
+from shapes.project.structure import Structure, Ring, Lattice, DiscreteStructure
 
 
 class SampleModel(BaseAsset):
-    def __init__(self, structure, *args, **kwargs):
-        super().__init__(**kwargs)
-        self.ions = Ions(**kwargs)
-        self._counter_ion: Ion | None = None
+    def __init__(
+            self, 
+            structure: Structure | None = None,
+            *ions: Ion,
+            name: str | None = None,
+            paths: list[str | Path] | None = None,
+        ) -> None:
+        super().__init__(name=name, paths=paths)
+        self.ions = Ions()
+
+        self.structure: Structure = structure if structure else Ring()
+
         self.solvent = Solvent.load("TIP3")
-        for arg in args:
-            if isinstance(arg, Ion):
-                self.ions.append(arg)
-        self._structure: Structure = structure
-
-    @property
-    def structure(self):
-        return self._structure
-
-    @structure.setter
-    def structure(self, value):
-        self._structure = value
-        self._structure.change_manager(self._manager)
-        self._structure.components.change_manager(self._manager)
-
-    @property
-    def counter_ion(self):
-        return self._counter_ion
-
-    @counter_ion.setter
-    def counter_ion(self, value: Ion):
-        self._counter_ion = value
-        self._counter_ion.change_manager(self._manager)
+        for ion in ions:
+            if isinstance(ion, Ion):
+                self.ions.append(ion)
 
     def assemble(self):
-        self.structure.assemble()
-        struct_path = self.structure.paths[0]
+        # validations
+        if isinstance(self.structure, DiscreteStructure):
+            components = self.structure.components
+        elif (isinstance(self.structure, Lattice) 
+              and self.structure.substructure is not None):
+            components = self.structure.substructure.components
+        else:
+            raise TypeError("Unexpected structure type in the SampleModel.")
 
+        if len(components) == 0:
+            raise ValueError("Can't assemble without any components.")
+        
+        for component in components:
+            if len(component.paths) < 2:
+                raise FileNotFoundError(
+                    "Make sure that both topology and structure files are present. "
+                    f"{component.paths} is not enough to assemble."
+                )
+        
+        solute_names = [comp.name for comp in components]
+        solute_names = ",".join(solute_names)
+        solute_atom_nums = [comp.number_of_atoms for comp in components]
+        if len(solute_atom_nums) < len(components) or 0 in solute_atom_nums:
+            raise ValueError("Can't assemble without all the components' atom numbers.")
+        solute_atom_nums = ",".join(map(str, solute_atom_nums))
+        c_ions = [comp.counter_ion for comp in components]
+        if None in c_ions:
+            raise ValueError("Can't assemble without all the components' counter-ions.")
+        c_ion_names = [c_ion.name for c_ion in c_ions if c_ion is not None]
+        if len(c_ion_names) < len(components):
+            raise ValueError("Can't assemble without all the components' counter-ions.")
+        c_ion_names = ",".join(map(str, c_ion_names))
+
+        if self.ions.match_structure_components:
+            salt_pairs_num = -1 
+        else:
+            salt_pairs_num = self.ions.amount_of_pairs
+
+        args = [
+            solute_names,
+            solute_atom_nums,
+            c_ion_names,
+            salt_pairs_num
+        ]
+
+        if len(self.ions) == 2:
+            args.append(self.ions[0].name)
+            args.append(self.ions[1].name)
+        elif len(self.ions) != 0:
+            raise NotImplementedError("Can only add pairs of ions or use the default.")
+
+        # assembly
+        self.structure.assemble()
+        struct_path = self.structure.path
+
+        args.insert(0, str(struct_path))
+
+        if struct_path is None:
+            raise RuntimeError("Structure was assembled but not found")
         temp_setup_dir = self._manager.setup_sample_model(struct_path)
 
-        # SampleModel assembly is done through gmx-setup-equil.bsh
-        # assembling with multiple main components and multiple c-ions requires further
-        # development
-        if len(self.structure.components) > 1:
-            raise NotImplementedError("Cannot assemble with multiple components")
-        # number of ions can be matched with the structure molecules via -1 flag
-        # the script allows only one molecule, need a pythonic implementation
-        args = [
-            str(struct_path),
-            self.structure.components[0].name,
-            self.structure.components[0].atom_count,
-        ]
-        if self.counter_ion:
-            args.append(self.counter_ion.name)
-        if len(self.ions) > 0:
-            args.append(self.ions.amount)
-            for ion in self.ions:
-                args.append(ion.name)
-
-        call_script("gmx-setup-equil.bsh", *args, cwd=temp_setup_dir)
+        call_script("gmx-setup-multi.bsh", *args, cwd=temp_setup_dir)
 
         self._manager.finalize_sample_model(temp_setup_dir, self.name)
 

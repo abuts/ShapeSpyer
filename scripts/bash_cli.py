@@ -24,6 +24,8 @@ def call_script(script_name: str, *args, cwd: str | Path | None = None):
     all_args.extend(args)
     all_str_args = list(map(str, all_args))
 
+    logger.debug(f"Starting script {all_str_args}")
+
     with Popen(all_str_args, stdout=PIPE, stderr=STDOUT, text=True, cwd=cwd) as process:
         while process.poll() is None:
             stdout = process.stdout

@@ -45,6 +45,17 @@ class BaseItem:
     def name(self, value):
         self._name = value
 
+    @property
+    def _public_attributes(self):
+        attrs = []
+        attrs += [key for key in self.__dict__.keys() if not key.startswith("_")]
+        attrs += [
+            key for key, value 
+            in self.__class__.__dict__.items() 
+            if (isinstance(value, property) and not key.startswith("_"))
+        ]
+        return attrs
+
 
 class BaseAsset(BaseItem):
     def __init__(
@@ -79,9 +90,16 @@ class BaseAsset(BaseItem):
         raise NotImplementedError("The object has to be serializable to implement .save")
 
     def change_manager(self, manager: FileManager):
+        if self._manager is manager:
+            return
         old_paths = self._manager.locate(self.__class__.__name__, self.name)
         self._manager = manager
         manager.move_from_custom(self.__class__.__name__, self.name, old_paths)
+        for attr_name in self._public_attributes:
+            value = getattr(self, attr_name)
+            if isinstance(value, BaseAsset) or isinstance(value, BaseAssetCollection):
+                value.change_manager(self._manager)
+    
 
     @property
     def paths(self):
@@ -105,16 +123,28 @@ class BaseAsset(BaseItem):
         self._name = value
 
 
+class Solvent(BaseAsset): ...
+
+
+class Ion(BaseAsset): ...
+
+
 class Component(BaseAsset):
     def __init__(        
         self,
+        number_of_atoms: int = 0,
+        counter_ion: Ion | str | None = None,
         name: str | None = None,
         paths: list[str | Path] | None = None,
         ):
         super().__init__(name, paths)
         self.mint: int = 0
         self.mext: int = 0
-        self.atom_count: int = 0
+        self.number_of_atoms: int = number_of_atoms
+        if isinstance(counter_ion, str):
+            self.counter_ion = Ion.load(counter_ion)
+        else:
+            self.counter_ion: Ion | None = counter_ion
 
     @property
     def structure_file_path(self):
@@ -149,20 +179,10 @@ class Component(BaseAsset):
             return
 
 
-class Ion(Component):
-    pass
+class Lipid(Component): ...
 
 
-class Lipid(Component):
-    pass
-
-
-class Surfactant(Component):
-    pass
-
-
-class Solvent(BaseAsset):
-    pass
+class Surfactant(Component): ...
 
 
 class BaseCollection(Generic[_BaseItem]):
@@ -183,7 +203,7 @@ class BaseCollection(Generic[_BaseItem]):
     def __repr__(self):
         return f"{self.__class__.__name__}: {self._items}"
 
-    def __iter__(self) -> Iterator:
+    def __iter__(self) -> Iterator[_BaseItem]:
         self._cursor = 0
         return self
 
@@ -262,11 +282,9 @@ class BaseCollection(Generic[_BaseItem]):
 
 
 class BaseAssetCollection(BaseCollection[_BaseAsset]):
-    def __init__(self, manager=None, uniques=True):
+    def __init__(self, uniques=True):
         super().__init__(uniques)
-        if manager is None:
-            manager = SystemFileManager()
-        self._manager = manager
+        self._manager = SystemFileManager()
 
     def __setitem__(self, idx, value: _BaseAsset):
         super().__setitem__(idx, value)
@@ -289,12 +307,14 @@ class BaseAssetCollection(BaseCollection[_BaseAsset]):
             item.change_manager(manager)
 
 
-class Components(BaseAssetCollection[Component]):
-    pass
+class Components(BaseAssetCollection[Component]): ...
 
 
 class Ions(BaseAssetCollection[Ion]):
-    pass
+    def __init__(self, amount_of_pairs: int = 0):
+        super().__init__()
+        self.amount_of_pairs: int = amount_of_pairs
+        self.match_structure_components: bool = False
 
 
 class Fractions(BaseItem):

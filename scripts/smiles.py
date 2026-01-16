@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 
-# This software is provided under The Modified BSD-3-Clause License (Consistent with 
-# Python 3 licenses).
+# This software is provided under The Modified BSD-3-Clause License 
+# (Consistent with Python 3 licenses).
 # Refer to and abide by the Copyright detailed in LICENSE file found in the root 
 # directory of the library!
 
@@ -37,7 +37,6 @@
 
 ##from __future__ import absolute_import
 __author__ = "Andrey Brukhno"
-__version__ = "0.2.3 (Beta)"
 
 import os
 import sys
@@ -45,16 +44,6 @@ import sys
 from shapes.basics.input import InputParser
 from shapes.basics.utils import Generator, LogListener, LogConfiguration
 from shapes.basics.options import Options, OptionsSerDes
-
-print("\n##################################################")
-print("#                                                #")
-print("#  Shapespyer - soft matter structure generator  #")
-print("#               ver. 0.2.3 (beta)                #")
-print("#                                                #")
-print("#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #")
-print("#          Daresbury Laboratory, SCD, STFC/UKRI  #")
-print("#                                                #")
-print("##################################################\n")
 
 def main(argv: list[str] = sys.argv):
     log_file = "smiles.log"

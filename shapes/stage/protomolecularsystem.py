@@ -958,7 +958,7 @@ class MolecularSystem(object):
             histMA = np.zeros(nbins)
             for ih, hist in enumerate(halst):
                 natot += sum(hist[1])
-                logger.debug(
+                logger.info(
                     f"Histogram for atoms '{hist[0]}' of {sum(hist[1])} "
                     f"counts:{NL_INDENT}{np.column_stack((drange, hist[1]+0.0))}"
                 )

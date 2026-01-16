@@ -1,15 +1,24 @@
 import logging
 from copy import deepcopy
+from pathlib import Path
 from typing import Any
 
 from typeguard import typechecked
 
-from scripts.bash_cli import gmx_add_ions_solv
+from scripts.bash_cli import call_script
 from shapes.basics.defaults import Defaults
-from shapes.basics.options import InputOptions, Options, OutputOptions, ShapeType
+from shapes.basics.options import InputOptions, Options, ShapeType
 from shapes.basics.utils import Generator
-from shapes.project.core import BaseCollection, BaseItem, Component, Components
-from shapes.project.files import FileManager
+from shapes.project.core import (
+    BaseAsset,
+    BaseCollection,
+    BaseItem,
+    Component,
+    Components,
+    Ion,
+    Ions,
+    Solvent,
+)
 
 logger = logging.getLogger("__main__")
 
@@ -222,8 +231,8 @@ class Layer(BaseItem):
 
         super().__init__(idx)
         self.fractions = Fractions(components, empty)
-        self.dmin: float = Defaults.Shape.DMIN
-        self.rmin: float = Defaults.Shape.RMIN
+        self.dmin: float | None = None
+        self.rmin: float | None = None
 
     def __str__(self) -> str:
         """Custom casting of the object to `str`"""
@@ -545,11 +554,11 @@ class Lamellae(BaseCollection[Lamella]):
         return leaflets_list
 
 
-class Structure(BaseItem, Options):
-    def __init__(self, type: str, *components: Component):
-        super().__init__()
+class Structure(BaseAsset, Options):
+    def __init__(self, type: str, *components: Component, **kwargs):
+        super().__init__(**kwargs)
         self.shape.stype = ShapeType[type.upper()]
-        self.components = Components()
+        self.components = Components(**kwargs)
         for component in components:
             if isinstance(component, Component):
                 self.components.append(component)
@@ -574,16 +583,26 @@ class Structure(BaseItem, Options):
         return self._layers
 
     def assemble(self):
+        self.output.path = str(
+            self._manager.prepare_path(self.__class__.__name__, self.name)
+        )
+        self.output.base = self.name
         generator = Generator(self)
 
         self.molecule.resnames = [component.name for component in self.components]
+        mint = [component.mint for component in self.components]
+        if sum(mint) > 0:
+            self.molecule.mint = mint
+        mext = [component.mext for component in self.components]
+        if sum(mext) > 0:
+            self.molecule.mext = mext
         self.shape.layers.quantity = len(self.layers)
         fracs = []
         dmins = []
         rmins = []
         for layer in self.layers.as_list:
             layer_fracs = [
-                layer.fractions.get(component.name, 0) for component in self.components
+                layer.fractions.get(component.name, 100) for component in self.components
             ]
             fracs.append(layer_fracs)
             dmins.append(layer.dmin)
@@ -591,8 +610,10 @@ class Structure(BaseItem, Options):
         self.shape.layers.rmin_scaling = self.layers.rmin_scaling
         self.shape.layers.dmin_scaling = self.layers.dmin_scaling
         self.molecule.fracs = fracs
-        self.shape.rmin = rmins
-        self.shape.dmin = dmins
+        if None not in rmins:
+            self.shape.rmin = rmins
+        if None not in dmins:
+            self.shape.dmin = dmins
 
         for component in self.components:
             input_opts = InputOptions(component.structure_file_path)
@@ -601,42 +622,77 @@ class Structure(BaseItem, Options):
         generator.generate_shape()
         generator.dump_file()
 
-        self.output_file = generator.writer_handler.dfout
+    @property
+    def path(self) -> Path | str | None:
+        for item in self.paths:
+            if item.stem == self.name:
+                return item
+        return None
 
 
-class Structures(BaseCollection[Structure]):
-    pass
+class SampleModel(BaseAsset):
+    def __init__(self, structure, *args, **kwargs):
+        super().__init__(**kwargs)
+        self.ions = Ions(**kwargs)
+        self._counter_ion: Ion | None = None
+        self.solvent = Solvent.load("TIP3")
+        self.solvent.change_manager(self._manager)
+        for arg in args:
+            if isinstance(arg, Ion):
+                self.ions.append(arg)
+        self._structure = structure
 
+    @property
+    def structure(self):
+        return self._structure
 
-class SampleModel(BaseItem):
-    def __init__(self, solution, structure, *args, **kwargs):
-        super().__init__(*args, **kwargs)
-        self.solution = solution
-        self.structure = structure
-        self._file_manager = FileManager()
-        self.output = OutputOptions()
+    @structure.setter
+    def structure(self, value):
+        self._structure = value
+        self._structure.change_manager(self._manager)
+        self._structure.components.change_manager(self._manager)
+
+    @property
+    def counter_ion(self):
+        return self._counter_ion
+
+    @counter_ion.setter
+    def counter_ion(self, value: Ion):
+        self._counter_ion = value
+        self._counter_ion.change_manager(self._manager)
 
     def assemble(self):
-        self.structure.output.path = self._file_manager.locate("Structure")
-        self.structure.output.base = self.structure.name
-
         self.structure.assemble()
+        struct_path = self.structure.paths[0]
 
-        add_ions_input = self._file_manager.init_ionized(
-            self.structure.output_file, sample_model_name=self.name
-        )
+        temp_setup_dir = self._manager.setup_sample_model(struct_path)
 
-        for ion in self.solution.ions:
-            gmx_add_ions_solv(add_ions_input, str(ion.amount), ion.structure_file_path)
-            add_ions_input = self._file_manager.locate_ionized(
-                add_ions_input, str(ion.amount)
-            )
+        # SampleModel assembly is done through gmx-setup-equil.bsh
+        # assembling with multiple main components and multiple c-ions requires further
+        # development
+        if len(self.structure.components) > 1:
+            raise NotImplementedError("Cannot assemble with multiple components")
+        # number of ions can be matched with the structure molecules via -1 flag
+        # the script allows only one molecule, need a pythonic implementation
+        args = [
+            str(struct_path),
+            self.structure.components[0].name,
+            self.structure.components[0].atom_count,
+        ]
+        if self.counter_ion:
+            args.append(self.counter_ion.name)
+        if len(self.ions) > 0:
+            args.append(self.ions.amount)
+            for ion in self.ions:
+                args.append(ion.name)
 
-        gmx_add_ions_solv(add_ions_input, "0", "single-ions.gro", "solvate")
-        self.output.full_path = self._file_manager.finalize_solution(
-            add_ions_input, self.name
-        )
+        call_script("gmx-setup-equil.bsh", *args, cwd=temp_setup_dir)
 
+        self._manager.finalize_sample_model(temp_setup_dir, self.name)
 
-class SampleModels(BaseCollection[SampleModel]):
-    pass
+    @property
+    def path(self) -> Path | None:
+        for item in self.paths:
+            if item.stem == self.name:
+                return item
+        return None

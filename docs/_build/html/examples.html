@@ -19,7 +19,7 @@
     <script src="_static/js/theme.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="Example 1: GROMACS Workflow for SDS micelle" href="example1.html" />
+    <link rel="next" title="GROMACS Workflow for SDS micelle" href="example-sds-gmx.html" />
     <link rel="prev" title="shape" href="shape.html" /> 
 </head>
 
@@ -55,16 +55,18 @@
 <li class="toctree-l2"><a class="reference internal" href="#usage-patterns">Usage patterns</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#file-naming-convention">File naming convention</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#examples-sub-directory-structure">Examples’ (sub)directory structure</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#gromacs-md-workflow">GROMACS (MD) workflow</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#namd-workflow">NAMD workflow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#gromacs-workflow">GROMACS workflow</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#dl-meso-dpd-workflow">DL_MESO (DPD) workflow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#namd-workflow">NAMD workflow</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="example1.html"><strong>Example 1: GROMACS Workflow for SDS micelle</strong></a></li>
-<li class="toctree-l1"><a class="reference internal" href="example2.html"><strong>Example 2: GROMACS Workflow for CTAB micelles</strong></a></li>
-<li class="toctree-l1"><a class="reference internal" href="example3.html"><strong>Example 3: GROMACS Workflow for SDS-CTAB mix</strong></a></li>
-<li class="toctree-l1"><a class="reference internal" href="example4-namd.html"><strong>Example 4: NAMD Workflow for POPC bilayer</strong></a></li>
-<li class="toctree-l1"><a class="reference internal" href="example1-dpd.html"><strong>Example 1: DL_MESO DPD Workflow for SDS micelle</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-sds-gmx.html"><strong>GROMACS Workflow for SDS micelle</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-cta-gmx.html"><strong>GROMACS Workflow for CTAB micelles</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-sds-cta-gmx.html"><strong>GROMACS Workflow for SDS-CTAB mix</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-dppc-tails.html"><strong>GROMACS Workflow for Lipid Tails</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-dppc-dlf2gmx.html"><strong>Creating Gromacs topology inputs using DL_FIELD</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-sds-dpd.html"><strong>DL_MESO DPD Workflow for SDS micelle</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-popc-namd.html"><strong>NAMD Workflow for Lipid Bilayers</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="modules.html"><strong>Library / API</strong></a></li>
 </ul>
 
@@ -88,7 +90,7 @@
       </li>
   </ul><div class="rst-breadcrumbs-buttons" role="navigation" aria-label="Sequential page navigation">
         <a href="shape.html" class="btn btn-neutral float-left" title="shape" accesskey="p"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="example1.html" class="btn btn-neutral float-right" title="Example 1: GROMACS Workflow for SDS micelle" accesskey="n">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="example-sds-gmx.html" class="btn btn-neutral float-right" title="GROMACS Workflow for SDS micelle" accesskey="n">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
   </div>
   <hr/>
 </div>
@@ -150,8 +152,8 @@ experimental). The available output formats are as above.</p></li>
 </section>
 <section id="file-naming-convention">
 <h2>File naming convention<a class="headerlink" href="#file-naming-convention" title="Link to this heading"></a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">shape</span></code> provides default values for most of its options and input parameters which
-are designated by the asterisk (*) symbol next to the default values in the output of
+<p><code class="docutils literal notranslate"><span class="pre">shape</span></code> provides default values for most of its arguments which are designated by
+the asterisk (*) symbol next to the default values in the output of
 <code class="docutils literal notranslate"><span class="pre">shape</span> <span class="pre">--help</span></code>. In relation to the non-default parameter values, <code class="docutils literal notranslate"><span class="pre">shape</span></code> adopts
 the following file naming convention:</p>
 <ul class="simple">
@@ -183,27 +185,29 @@ find the following (or similar) subdirectories:</p>
 force-fields (<code class="docutils literal notranslate"><span class="pre">forcefield.itp</span></code>) and MD simulation parameters (<code class="docutils literal notranslate"><span class="pre">equil*.mdp</span></code>),
 but also seeding coordinate files for ionic species (<code class="docutils literal notranslate"><span class="pre">single_ion*.gro</span></code>).</p>
 </section>
-<section id="gromacs-md-workflow">
-<h2>GROMACS (MD) workflow<a class="headerlink" href="#gromacs-md-workflow" title="Link to this heading"></a></h2>
+<section id="gromacs-workflow">
+<h2>GROMACS workflow<a class="headerlink" href="#gromacs-workflow" title="Link to this heading"></a></h2>
 <p>Test-bed case studies are provided for surfactants in aqueous solution:</p>
 <ul class="simple">
-<li><p><strong>Example 1:</strong> <a class="reference internal" href="example1.html"><span class="doc">GRO_SDS_Ball</span></a></p></li>
-<li><p><strong>Example 2:</strong> <a class="reference internal" href="example2.html"><span class="doc">GRO_CTAB_Ball</span></a></p></li>
-<li><p><strong>Example 3:</strong> <a class="reference internal" href="example3.html"><span class="doc">GRO_SDS-CTAB_Mix</span></a></p></li>
-</ul>
-</section>
-<section id="namd-workflow">
-<h2>NAMD workflow<a class="headerlink" href="#namd-workflow" title="Link to this heading"></a></h2>
-<p>Test-bed case study is provided for POPC bilayer in aqueous solution:</p>
-<ul class="simple">
-<li><p><strong>Example 4:</strong> <a class="reference internal" href="example4-namd.html"><span class="doc">NAMD_POPC_Bilayer</span></a></p></li>
+<li><p><a class="reference internal" href="example-sds-gmx.html"><span class="doc">GMX_SDS_Ball</span></a></p></li>
+<li><p><a class="reference internal" href="example-cta-gmx.html"><span class="doc">GMX_CTAB_Ball</span></a></p></li>
+<li><p><a class="reference internal" href="example-sds-cta-gmx.html"><span class="doc">GMX_SDS-CTAB_Mix</span></a></p></li>
+<li><p><a class="reference internal" href="example-dppc-tails.html"><span class="doc">GMX_DPPC_tails</span></a></p></li>
+<li><p><a class="reference internal" href="example-dppc-dlf2gmx.html"><span class="doc">DLF2GMX_DPPC</span></a></p></li>
 </ul>
 </section>
 <section id="dl-meso-dpd-workflow">
 <h2>DL_MESO (DPD) workflow<a class="headerlink" href="#dl-meso-dpd-workflow" title="Link to this heading"></a></h2>
 <p>Test-bed case study is provided for DPD (coarse-grained) surfactants in aqueous solution:</p>
 <ul class="simple">
-<li><p><strong>Example1:</strong> <a class="reference internal" href="example1-dpd.html"><span class="doc">DPD_SDS_Ball</span></a></p></li>
+<li><p><a class="reference internal" href="example-sds-dpd.html"><span class="doc">DPD_SDS_Ball</span></a></p></li>
+</ul>
+</section>
+<section id="namd-workflow">
+<h2>NAMD workflow<a class="headerlink" href="#namd-workflow" title="Link to this heading"></a></h2>
+<p>Test-bed case study is provided for POPC bilayer in aqueous solution:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="example-popc-namd.html"><span class="doc">NAMD_POPC_Bilayer</span></a></p></li>
 </ul>
 </section>
 </section>

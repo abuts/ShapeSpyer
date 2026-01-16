@@ -1,3 +1,19 @@
+"""
+.. module:: utils
+   :platform: Linux - tested, Windows (WSL Ubuntu) - tested
+   :synopsis: utility classes to support logging, file reading/writing, 
+              and creating structures.
+
+.. moduleauthor:: Dr Ales Kutsepau <ales.kutsepau[@]dtu.dk>
+
+"""
+
+# This software is provided under The Modified BSD-3-Clause License 
+# (Consistent with Python 3 licenses).
+# Refer to and abide by the Copyright detailed in LICENSE file found in the root 
+# directory of the library.
+
+
 from collections.abc import Iterable
 import logging
 import os
@@ -43,7 +59,7 @@ class LogListener(Listener):
         :class:`shapes.basics.options.ValidatedAttrs` updates or fails.
         """
         if error is None:
-            logger.warning(
+            logger.debug(
                 f"Attribute {name} was auto-updated to {getattr(o, name)}"
                 " due to the changes in one of it's prime attributes"
             )
@@ -615,7 +631,9 @@ class StructurePlacer:
         sbuf = self.opts.base.abs_slv_buff  # abs(shape_options.slv_buff)
         if sbuf > TINY:
             # AB: add solvation buffer to the bounding box dimensions
-            cbox += np.array([sbuf, sbuf, sbuf]) * self.rlen
+            #if self.opts.shape.stype.is_lattice: sbuf *= 0.5
+            if not self.opts.shape.stype.is_lattice:
+                cbox += np.array([sbuf, sbuf, sbuf]) * self.rlen
 
             is_planar = (self.opts.shape.stype.is_bilayer or 
                          self.opts.shape.stype.is_monolayer)
@@ -1051,7 +1069,7 @@ class Generator:
 
     def _gen_ball(self, ovec: Vec3) -> None:
         shape = Ball(
-            isvesicle=self.opts.shape.stype.is_vesicle,
+            is_vesicle=self.opts.shape.stype.is_vesicle,
             layers=self.opts.shape.layers.as_list,
             rint=self.opts.shape.rmin_list,
             dmin=self.opts.shape.dmin_list,
@@ -1082,15 +1100,12 @@ class Generator:
 
         self._calc_mols_num()
         self.writer_handler.update_cavr_suffix(shape.getRint(), self.opts.shape.rmin)
-
         self.writer_handler.update_nmr_suffix(self.mols_total)
 
         if shape.getNmols() != self.mols_total:
             logger.info(
                 f"Inconsistent Nmols = {shape.getNmols()} != {self.mols_total} !.."
             )
-
-        # self.cell.expand_gbox()
         self.cell.max_cube_box()
 
     def _gen_rod(self, ovec: Vec3) -> None:
@@ -1102,7 +1117,7 @@ class Generator:
             mols_inp=self.mols_in,
             mols_out=self.mols_out,
         )
-        shape.makeNew(
+        shape.make(
             nlring=self.opts.shape.lring,
             frcl=self.opts.molecule.cumulative_fracs,
             is_flatxz=self.opts.flags.fxz,
@@ -1169,7 +1184,7 @@ class Generator:
             mols_out=self.mols_out,
         )
 
-        shape.makeNew(
+        shape.make(
             alpha=self.opts.angle.alpha,
             theta=self.opts.angle.theta,
             nmols=self.opts.shape.lring,
@@ -1183,7 +1198,7 @@ class Generator:
         mol_opts = self.opts.molecule
         isreset_mint = False
         if len(mol_opts.mint) < len(self.mols_in):
-            logger.warning(
+            logger.debug(
                 f"The number of mint indices {len(mol_opts.mint)} "
                 f"< {len(self.mols_in)} (number of species read in) - resetting ..."
             )
@@ -1191,7 +1206,7 @@ class Generator:
             isreset_mint = True
         isreset_mext = False
         if len(mol_opts.mext) < len(self.mols_in):
-            logger.warning(
+            logger.debug(
                 f"The number of mext indices {len(mol_opts.mext)} "
                 f"< {len(self.mols_in)} (number of species read in) - resetting ..."
             )
@@ -1308,14 +1323,14 @@ class Generator:
             self._calc_mols_num()
 
         else:
-            logger.warning(
+            raise RuntimeError(
                 f"The shape {self.opts.shape.stype} is unknown to the generator"
             )
 
         ##### - Structure placement - START
-        if not self.opts.shape.stype.is_lattice:
-            placer = StructurePlacer(self.mols_out, self.cell, self.opts)
-            placer.place()
+        #if not self.opts.shape.stype.is_lattice:
+        placer = StructurePlacer(self.mols_out, self.cell, self.opts)
+        placer.place()
         ##### - Structure placement - DONE
 
         return self.mols_out

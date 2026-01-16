@@ -98,9 +98,7 @@ Options:
 ##################################################
 
 ##from __future__ import absolute_import
-
 __author__ = "Andrey Brukhno"
-__version__ = "0.1.7 (Beta)"
 
 import sys
 import argparse

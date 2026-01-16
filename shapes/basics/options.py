@@ -497,8 +497,6 @@ class ShapeType(ValidatedAttrs, Enum):
         Is shape type `bilayer`.
     is_monolayer : bool
         Is shape type `monolayer`.
-    is_pinned : bool
-        Is shape type `balp`, `vesp`, `lat2` or `waves`.
     is_lattice : bool
         Is shape type `lat`, `lat2` or `lat3`.
     is_backboned : bool
@@ -648,22 +646,6 @@ class ShapeType(ValidatedAttrs, Enum):
             Is shape type `monolayer`.
         """
         return self.name == "MONOLAYER"
-
-    @property
-    def is_pinned(self) -> bool:
-        """Check if the shape type contains pins.
-
-        Returns
-        -------
-        bool
-            Is shape type `balp`, `vesp`, `lat2`, `waves` or `smiles`.
-        """
-        return self.name in (
-            "BALP",
-            "VESP",
-            "LAT2",
-            "WAVES",
-        )
 
     @property
     def is_lattice(self) -> bool:
@@ -1165,8 +1147,6 @@ class ShapeOptions(ValidatedAttrs):
                 or self.stype.is_bilayer
                 or self.stype.is_monolayer
             )
-            # not (self.type.is_vesicle and not self.type.is_pinned)
-            # AB: the above condition does not make sense!
         ):
             new_layers.quantity = 1
         elif (
@@ -1175,8 +1155,6 @@ class ShapeOptions(ValidatedAttrs):
                 self.stype.is_bilayer or 
                 self.stype.is_monolayer
             )
-            # self.type.is_vesicle and not self.type.is_pinned
-            # AB: the above condition does not make sense!
         ):
             new_layers.quantity = 2
 

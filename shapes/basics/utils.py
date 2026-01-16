@@ -57,6 +57,11 @@ class WriterHandler:
 
         logger.info(f"Initial user-provided output name = {options.output.file}")
 
+        logger.info(f"Flags: options.must_add_suffixes / shape_sfx / mol_suffixes = " +
+                     f"{options.output.must_add_suffixes} / " +
+                     f"{options.output.must_add_shape_sfx} / " +
+                     f"{options.output.must_add_mol_sfx}")
+        
         if options.output.must_add_suffixes:
             shape_sfx = []
             mol_sfx = []
@@ -116,6 +121,12 @@ class WriterHandler:
         suffixes: list[str] = []
         shape_opts = self.opts.shape
 
+        is_density = len(self.opts.density.names) > 1
+        # if is_density :
+        #     suffixes = ["cluster"]
+        #     #return suffixes
+        #     pass
+
         if shape_opts.stype.is_waves:
             suffixes = ["waves"]
             pass
@@ -161,7 +172,12 @@ class WriterHandler:
             # AB: no need to use extra suffix for the fill method
             # AB: since it's encoded in nmr/nmx/nmf suffix
 
-            if shape_opts.stype.is_smiles:
+            if is_density:
+                suffixes = ["cluster"]
+                #return suffixes
+                pass
+
+            if shape_opts.stype.is_smiles and not is_density:
                 # shape_opts = self.opts.smiles
                 # suffixes = ["smiles"]  # suffixes.append(str(shape_opts.type))
                 pass
@@ -178,19 +194,25 @@ class WriterHandler:
 
                 if sscales or shape_opts.layers.quantity > 2:
                     suffixes.append(f"ml{shape_opts.layers.quantity}{sscales}")
+
                 elif not shape_opts.stype.is_vesicle and shape_opts.layers.quantity > 1:
                     suffixes.append(f"ml{shape_opts.layers.quantity}{sscales}")
 
-                elif shape_opts.lring >= shape_opts.MINIMUM_LRING:
+                elif shape_opts.lring >= shape_opts.MINIMUM_LRING and not is_density:
                     suffixes.append(f"lr{shape_opts.lring}")
 
                 if shape_opts.rmin:  # non-default shape_opts.rmin
+                    if is_density:
+                        den_names = "-".join(self.opts.density.names)
+                        suffixes.append(f"dens-{den_names}")
+                    
                     if len(shape_opts.rmin_list) > 1:
                         scavrs = ""
                         for cavr in shape_opts.rmin_list:
                             scavrs += str(f"-{sfx_rval(cavr * 10.0)}")
                         suffixes.append(f"cr{scavrs[1:]}A")
-                    else:
+                    #else:
+                    elif not  is_density:
                         suffixes.append(f"cr{sfx_rval(shape_opts.rmin * 10.0)}A")
 
                 # non-default shape_opts.dmin
@@ -222,8 +244,6 @@ class WriterHandler:
             suffixes.append("fxz")
         if self.opts.flags.rev:
             suffixes.append("rev")
-        if shape_opts.stype.is_pinned:
-            suffixes.append("pin")
 
         # AB: NOT shifting anything below by 4 scapes
 
@@ -407,6 +427,7 @@ class ReaderHandler:
         fgro.readInMols(self.input_data)
         # logger.debug(f"NOTE: The data read in:{NL_INDENT}{self.input_data}")
         logger.debug(f"Read-in GRO box:{self.input_data['simcell']}")
+        #self.cell = self.input_data["simcell"]
 
     def _read_spdb(
         self,
@@ -478,6 +499,7 @@ class ReaderHandler:
             raise FileNotFoundError(f"input file not found: '{input_options.full_path}'")
 
         self.cell = cell
+        self.input_data["simcell"] = self.cell
 
         if input_options.is_gro:
             self._read_sgro(input_options.full_path, mol_names, mol_ids)
@@ -495,6 +517,9 @@ class ReaderHandler:
                 f"' [no extension => DL_POLY/DL_MESO CONFIG]"
             )
             raise RuntimeError
+
+        self.cell = self.input_data["simcell"]
+        self.mols_in = self.input_data["molsinp"]
 
         return self.mols_in
 
@@ -514,7 +539,7 @@ class StructurePlacer:
         self.cell = cell
 
         molsys = MolecularSystem(
-            sname=sname, stype=stype, molsets=mols_out, vbox=self.cell.dims_vec
+            sname=sname, stype=stype, molsets=mols_out, vbox=self.cell.dims_vec()
         )
 
         mtot = molsys.getMass()
@@ -1045,7 +1070,6 @@ class Generator:
                 fill=self.opts.shape.fill.name.lower(),
                 is_flatxz=self.opts.flags.fxz,
                 is_invert=self.opts.flags.rev,
-                # is_pinned=self.opts.shape.stype.is_pinned,
             )
 
         elif self.opts.shape.fill is Fill.FIBO:
@@ -1054,7 +1078,6 @@ class Generator:
                 frcl=self.opts.molecule.cumulative_fracs,
                 is_flatxz=self.opts.flags.fxz,
                 is_invert=self.opts.flags.rev,
-                # is_pinned=self.opts.shape.stype.is_pinned,
             )
 
         self._calc_mols_num()
@@ -1128,7 +1151,7 @@ class Generator:
             ]
         )
         shape.make(
-            gbox=self.cell.dims_vec,
+            gbox=self.cell.dims_vec(),
             mols_inp=self.mols_in,
             mols_out=self.mols_out,
             alpha=self.opts.angle.alpha,
@@ -1316,6 +1339,7 @@ class Generator:
         self.mols_in = self.reader_handler.read_input(
             self.cell, input_options, mol_names, mol_ids, lenscale
         )
+        #print(f"\nRead-in Cell = {self.cell}\n")
 
     def generate_smiles(self):
         """Modifies mols_out"""
@@ -1455,7 +1479,7 @@ class Generator:
         # and len(options.shape.density_names) > 0:
 
         logger.debug(
-            f"DensNames = {self.opts.density.names} - doing density calcs ..."
+            f"DensNames = {self.opts.density.names} - doing density calculations ..."
         )
 
         rgrid = self.opts.shape.dens_range
@@ -1464,7 +1488,7 @@ class Generator:
             sname="mols_inp",
             stype="input",
             molsets=self.mols_in,
-            vbox=self.cell.dims_vec,
+            vbox=self.cell.dims_vec(),
         )
 
         mtot = molsys.getMass()
@@ -1524,7 +1548,7 @@ class Generator:
                 rcog_mset = Vec3()
                 for mol in molset:
                     rcom_mol, rcog_mol = mol.getRvecs(
-                        isupdate=True, box=self.cell.dims_vec, isMolPBC=True
+                        isupdate=True, box=self.cell.dims_vec(), isMolPBC=True
                     )
                     rcom_mset += rcom_mol * mol.getMass()
                     rcog_mset += rcog_mol
@@ -1553,7 +1577,7 @@ class Generator:
             logger.debug(f"MolSet *PBC* Rcog[:] (msys tst.calc) = {rcog_pbc1} - initial")
         else:
             rcom_pbc, rcog_pbc = molsys.getRvecs(
-                isupdate=True, box=self.cell.dims_vec
+                isupdate=True, box=self.cell.dims_vec()
             )  # , isMolPBC=True)
             logger.debug(
                 f"MolSys *PBC* Rcom[1] (no water all.calc) = {rcom_pbc} - initial"
@@ -1563,15 +1587,15 @@ class Generator:
             )
 
         # AB: just a test
-        rpbc = molsys.getRcomPBC(self.cell.dims_vec)
+        rpbc = molsys.getRcomPBC(self.cell.dims_vec())
         logger.info(
             f"MolSys *PBC* RcomPBC (msys) = {rpbc} "
-            f"<-> Rcom[0] = {molsys.items[0].getRcomPBC(self.cell.dims_vec)} "
+            f"<-> Rcom[0] = {molsys.items[0].getRcomPBC(self.cell.dims_vec())} "
         )
-        rpbc = molsys.getRcogPBC(self.cell.dims_vec)
+        rpbc = molsys.getRcogPBC(self.cell.dims_vec())
         logger.info(
             f"MolSys *PBC* RcogPBC (msys) = {rpbc} "
-            f"<-> Rcog[0] = {molsys.items[0].getRcogPBC(self.cell.dims_vec)} "
+            f"<-> Rcog[0] = {molsys.items[0].getRcogPBC(self.cell.dims_vec())} "
         )
 
         if self.opts.base.origin is Origin.COB:
@@ -1586,15 +1610,15 @@ class Generator:
         org = Vec3()
 
         # AB: just a test
-        rpbc = molsys.getRcomPBC(self.cell.dims_vec)
+        rpbc = molsys.getRcomPBC(self.cell.dims_vec())
         logger.info(
             f"MolSys *PBC* Rcom = {rpbc} "
-            f"<-> Rcom[0] = {molsys.items[0].getRcomPBC(self.cell.dims_vec)} "
+            f"<-> Rcom[0] = {molsys.items[0].getRcomPBC(self.cell.dims_vec())} "
         )
-        rpbc = molsys.getRcogPBC(self.cell.dims_vec)
+        rpbc = molsys.getRcogPBC(self.cell.dims_vec())
         logger.info(
             f"MolSys *PBC* Rcog = {rpbc} "
-            f"<-> Rcog[0] = {molsys.items[0].getRcogPBC(self.cell.dims_vec)} "
+            f"<-> Rcog[0] = {molsys.items[0].getRcogPBC(self.cell.dims_vec())} "
         )
 
         if self.opts.molecule.resnames[-1] == "TIP3":
@@ -1603,7 +1627,7 @@ class Generator:
             mass_mset = 0.0
             for im, molset in enumerate(molsys.items[:-1]):
                 rcom_mset, rcog_mset = molset.getRvecs(
-                    isupdate=True, box=self.cell.dims_vec, isMolPBC=True
+                    isupdate=True, box=self.cell.dims_vec(), isMolPBC=True, dmax=1.6,
                 )
                 logger.debug(
                     f"MolSet *PBC* Rcom[{im}] (mset tst.calc) = {rcom_mset} "
@@ -1622,15 +1646,15 @@ class Generator:
             logger.info(f"MolSet *PBC* R'cog[:] (msys tst.calc) = {rcog_pbc} - final")
         else:
             rcom_pbc, rcog_pbc = molsys.getRvecs(
-                isupdate=True, box=self.cell.dims_vec, isMolPBC=True
+                isupdate=True, box=self.cell.dims_vec(), isMolPBC=False, dmax=1.6,
             )
             logger.info(f"MolSys *PBC* R'com (no water all.calc) = {rcom_pbc} - final")
             logger.info(f"MolSys *PBC* R'cog (no water all.calc) = {rcog_pbc} - final")
 
         # AB: just a test
-        rpbc = molsys.getRcomPBC(self.cell.dims_vec)
+        rpbc = molsys.getRcomPBC(self.cell.dims_vec())
         logger.info(f"MolSys *PBC* RcomPBC (msys) = {rpbc} - total")
-        rpbc = molsys.getRcogPBC(self.cell.dims_vec)
+        rpbc = molsys.getRcogPBC(self.cell.dims_vec())
         logger.info(f"MolSys *PBC* RcogPBC (msys) = {rpbc} - total")
 
         inpName = self.opts.input.file[:-4]
@@ -1641,7 +1665,7 @@ class Generator:
             inpName = inpName[:iframe]
 
         fsfx = (
-            "Rc"
+            "_Rc"
             + str(rgrid[0])
             + "-"
             + str(rgrid[1])

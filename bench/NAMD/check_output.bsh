@@ -37,7 +37,7 @@ for FOUT in "${FOUTS[@]}"; do
         let "i = $(($i+1))"
       fi
     else
-      ls -l ${REF}/
+      #ls -l ${REF}/
       echo
       echo "Reference file '${REF}/${BOUT}' not found! - NEW TEST CASE CREATED"
       echo
@@ -45,7 +45,7 @@ for FOUT in "${FOUTS[@]}"; do
     fi
     [[ -f ${BOUT} ]] && rm -v ${BOUT}
   else
-    ls -l ./
+    #ls -l ./
     echo
     echo "Output file '${FOUT}' not found! - TEST FAILED"
     echo

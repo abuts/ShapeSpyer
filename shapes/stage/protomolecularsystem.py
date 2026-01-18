@@ -377,6 +377,10 @@ class MolecularSystem(object):
             idx_bin = int(rvec[2]/dbin) if is_zden else int(norm(rvec)/dbin)
             return idx_bin
 
+        def i_binS(rvec = Vec3(), dbin = 0.1, shift = 0.0, is_zden: bool = False):
+            idx_bin = int((rvec[2] - shift)/dbin) if is_zden else int((norm(rvec)-shift)/dbin)
+            return idx_bin
+
         if not dlist or len(dlist) < 1:
             logger.warning("no density type specified - skipping density calculations!")
             return None
@@ -954,7 +958,7 @@ class MolecularSystem(object):
             histMA = np.zeros(nbins)
             for ih, hist in enumerate(halst):
                 natot += sum(hist[1])
-                logger.debug(
+                logger.info(
                     f"Histogram for atoms '{hist[0]}' of {sum(hist[1])} "
                     f"counts:{NL_INDENT}{np.column_stack((drange, hist[1]+0.0))}"
                 )

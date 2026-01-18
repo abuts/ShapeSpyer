@@ -3,11 +3,12 @@
 import os
 from subprocess import PIPE, Popen, STDOUT
 import sys
+from pathlib import Path
 
 from shapes.basics.utils import LogConfiguration
 
 
-def call_script(script_name: str, *args):
+def call_script(script_name: str, *args, cwd: str | Path | None = None):
     logger = LogConfiguration().logger
 
     if sys.platform.startswith("win"):
@@ -21,8 +22,9 @@ def call_script(script_name: str, *args):
     if len(all_args) > 1 and "jupyter/runtime/kernel" in all_args[1]:
         all_args.pop(1)
     all_args.extend(args)
+    all_str_args = list(map(str, all_args))
 
-    with Popen(all_args, stdout=PIPE, stderr=STDOUT, text=True) as process:
+    with Popen(all_str_args, stdout=PIPE, stderr=STDOUT, text=True, cwd=cwd) as process:
         while process.poll() is None:
             stdout = process.stdout
             if stdout is not None:
@@ -31,6 +33,8 @@ def call_script(script_name: str, *args):
         if stdout is not None:
             logger.info("".join(stdout.readlines()))
 
+        logger.debug(f"Process {all_str_args} terminated with code {process.returncode}")
+        
 
 def gmx_add_ions_solv(*args):
     call_script("gmx-add-ions-solv.bsh", *args)

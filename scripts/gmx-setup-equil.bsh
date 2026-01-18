@@ -146,7 +146,7 @@ NNAME="CLA"
 if [ $# -gt 4 ]; then
   #if ! [[ $5 =~ $NUMRX ]] || [[ $4 -lt 0 ]] 2>/dev/null; then
   if ! [[ $5 =~ $INTRX ]]; then
-    #echo
+    echo $5
     echo "The 4-th parameter must be the salt pair number (give integer number or skip)."
     echo "Then you can also provide 2 names for salt ions (default: NAT / CLA for NaCl)."
     echo
@@ -259,7 +259,7 @@ fi
 
 WNAME="TIP3"
 
-if [ ! -f ${TOPDIR}/${NNAME}.itp ]; then
+if [ ! -f ${TOPDIR}/${WNAME}.itp ]; then
   #echo
   echo "WARNING: force-field file '${WNAME}.itp' included but not found! - Check '${TOPDIR}' subdirectory."
   echo
@@ -393,7 +393,6 @@ if [ $NSALT -gt 0 ]; then
     exit
   fi
 else
-
   # add solvent only!
   gmx-add-ions-solv $CNAME 0 ${TOPDIR}/single-ions.gro SOLV
   CNAME="$CNAME-w${WNAME}"

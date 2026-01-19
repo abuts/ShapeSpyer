@@ -858,6 +858,8 @@ class Lattice(Structure):
         Solvation buffer size around the generated structure {1.0* nm}.
     substructure : DiscreteStructure
         A discrete substructure to use as a node in the lattice.
+    type: ShapeType
+        Lattice type, the only allowed values are LAT, LAT2 and LAT3.
 
     Methods
     -------
@@ -897,10 +899,49 @@ class Lattice(Structure):
         self.nlatz: int = Defaults.Lattice.NLATT[2]
         self.sbuff: float = Defaults.Base.SBUFF
         self.substructure: DiscreteStructure | None = substructure
+        self.type = ShapeType.LAT
+
+    @property
+    def type(self) -> ShapeType:
+        """The lattice type.
+
+        Returns
+        -------
+        ShapeType
+            The LAT, LAT2 or LAT3 type of the Lattice.
+        """
+        return self._type
+    
+    @type.setter
+    def type(self, value: str | int | ShapeType) -> None:
+        """Set the type of the lattice.
+
+        Parameters
+        ----------
+        value : str or int or ShapeType
+            The value representing the shape type. Can be a string, integer, or a 
+            ShapeType enum. Accepted values: 6 or 'LAT' for ShapeType.LAT, -6 or 'LAT2'
+            for ShapeType.LAT2, 7 or 'LAT3' for ShapeType.LAT3.
+
+        Raises
+        ------
+        KeyError
+            If the provided value does not correspond to a valid lattice ShapeType.
+        """
+
+        if isinstance(value, int):
+            value = ShapeType(value)
+        elif isinstance(value, str):
+            value = ShapeType[value.upper()]
+
+        if not value.is_lattice:
+            raise ValueError(f"Unknown ShapeType lattice value {value}.")
+
+        self._type = value
 
     def _to_options(self) -> None:
         """Convert internal structure configuration to CLI options format."""
-        self._options.shape.stype = ShapeType.LAT
+        self._options.shape.stype = self.type
 
         self._options.output.path = str(
             self._manager.prepare_path(self.__class__.__name__, self.name)

@@ -267,9 +267,14 @@ class FileManager:
             if not path.exists() or not path.is_file():
                 raise ValueError(f"`{path}` is an invalid path.")
 
-            name = asset_name + path.suffix
+            # itp files of components have to be copied as <name>.itp
+            # to be included in the topology file
+            if asset_class_name in {"Component", "Lipid", "Surfactant"}:
+                name = asset_name + path.suffix
+                new_path = asset_path / name
+            else:
+                new_path = asset_path / path.name
 
-            new_path = asset_path / name
             if new_path != path:
                 shutil.copyfile(path, new_path)
 
@@ -312,8 +317,12 @@ class FileManager:
         move_orders = []
         new_path = self.prepare_path(asset_class_name, asset_name)
         for full_path in old_paths:
-            name = asset_name + full_path.suffix
-            new_full_path = new_path / name
+            # itp files of components have to be copied as <name>.itp
+            # to be included in the topology file
+            if asset_class_name in {"Component", "Lipid", "Surfactant"}:
+                name = asset_name + full_path.suffix
+                new_full_path = new_path / name
+            new_full_path = new_path / full_path.name
 
             if new_full_path == full_path:
                 continue

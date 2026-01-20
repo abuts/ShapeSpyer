@@ -21,7 +21,7 @@ class BaseItem:
     def __init__(self, name: str | None = None):
         super().__init__()
         if name is None:
-            self._name = str(uuid.uuid4())[-12:]
+            self._name = f"{self.__class__.__name__[:3]}{str(uuid.uuid4())[-12:]}"
         else:
             self._name = str(name)
 
@@ -73,13 +73,12 @@ class BaseAsset(BaseItem):
 
     def __setattr__(self, name: str, value: Any) -> None:
         if (
-            hasattr(self, name) 
-            and name != "_manager"
+            name != "_manager"
             and hasattr(self, "_manager") 
             and (isinstance(value, BaseAsset) or isinstance(value, BaseAssetCollection))
         ):
             value.change_manager(self._manager)
-        return super().__setattr__(name, value)
+        return object.__setattr__(self, name, value)
 
     @classmethod
     def load(cls, name: str):

@@ -15,8 +15,8 @@ class ForceField(BaseAsset):
 
 
 class Analysis(BaseAsset):
-    def __init__(self, sample_model: SampleModel | None = None, **kwargs):
-        super().__init__(**kwargs)
+    def __init__(self, sample_model: SampleModel | None = None):
+        super().__init__()
         self.force_field = ForceField.load("CHARMM36")
 
         # TODO update to default when it's available from assets

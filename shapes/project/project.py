@@ -8,6 +8,7 @@ from shapes.project.core import BaseAsset
 
 class Project(BaseAsset):
     def __init__(self, path: str | Path | None = None):
+        super().__init__()
         self.title = None
         self.description = None
 

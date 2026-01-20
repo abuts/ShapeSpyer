@@ -913,15 +913,15 @@ class Lattice(Structure):
         return self._type
     
     @type.setter
-    def type(self, value: str | int | ShapeType) -> None:
+    def type(self, value: str | ShapeType) -> None:
         """Set the type of the lattice.
 
         Parameters
         ----------
-        value : str or int or ShapeType
+        value : str or ShapeType
             The value representing the shape type. Can be a string, integer, or a 
-            ShapeType enum. Accepted values: 6 or 'LAT' for ShapeType.LAT, -6 or 'LAT2'
-            for ShapeType.LAT2, 7 or 'LAT3' for ShapeType.LAT3.
+            ShapeType enum. Accepted values: 'LAT' for ShapeType.LAT, 'LAT2'
+            for ShapeType.LAT2, 'LAT3' for ShapeType.LAT3.
 
         Raises
         ------
@@ -929,9 +929,7 @@ class Lattice(Structure):
             If the provided value does not correspond to a valid lattice ShapeType.
         """
 
-        if isinstance(value, int):
-            value = ShapeType(value)
-        elif isinstance(value, str):
+        if isinstance(value, str):
             value = ShapeType[value.upper()]
 
         if not value.is_lattice:
@@ -973,7 +971,7 @@ class Lattice(Structure):
         if self.substructure is None:
             raise ValueError("Substructure was not defined, can't assemble.")
         if not self.substructure.path:
-            raise ValueError("Substructure was not assemble, can't put in a lattice.")
+            raise ValueError("Substructure was not assembled, can't put in a lattice.")
 
         self._to_options()
         generator = Generator(self._options)

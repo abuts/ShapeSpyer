@@ -15,4 +15,5 @@ def show_available_assets():
 def show_available_structures():
     print(StructureFactory().available_structures)
 
-clean_temp = SystemFileManager().clean_temp
+def clean_temp():
+    return SystemFileManager().clean_temp

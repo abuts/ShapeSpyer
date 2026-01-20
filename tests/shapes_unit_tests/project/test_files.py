@@ -10,7 +10,7 @@ from shapes.project.files import ProjectFileManager, SystemFileManager
 @pytest.fixture
 def remote_index(tmp_path):
     file_name = "remote.yaml"
-    url = "https://gitlab.com/simnavi/shapespyer/-/raw/14_assets_class/assets/index.yml"
+    url = "https://gitlab.com/simnavi/shapespyer/-/raw/main/assets/index.yml"
     index = Index(file_name=file_name, path=tmp_path, url=url)
     return index
 

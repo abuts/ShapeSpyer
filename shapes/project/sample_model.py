@@ -93,10 +93,3 @@ class SampleModel(BaseAsset):
         call_script("gmx-setup-multi.bsh", *args, cwd=temp_setup_dir)
 
         self._manager.finalize_sample_model(temp_setup_dir, self.name)
-
-    @property
-    def path(self) -> Path | None:
-        for item in self.paths:
-            if item.stem == self.name:
-                return item
-        return None

@@ -460,6 +460,7 @@ class FileManager:
         - Files are renamed to use the provided sample_model_name as the stem
         - The temporary setup directory is removed after successful completion
         - File structure expected: setup_dir/toppar/ and setup_dir/<files>.top/.gro/etc
+        - Deletes any existing sample model file in the expected path
         
         Examples
         --------
@@ -492,7 +493,7 @@ class FileManager:
             if not path.is_file():
                 raise ValueError(f"Generated Sample model `{path}` is not a file.")
             if new_full_path.exists():
-                raise FileExistsError(f"Sample model `{new_full_path}` already exists.")
+                new_full_path.unlink()
             move_orders.append((path, new_full_path))
 
         for full_path, new_full_path in move_orders:
@@ -564,8 +565,9 @@ class SystemFileManager(FileManager):
         Parameters
         ----------
         app_path : Path | str | None, optional
-            Root directory for application data. If None (default), uses platform-specific
-            user data directory via platformdirs (e.g., ~/.local/share/Shapespyer on Linux).
+            Root directory for application data. If None (default), uses platform
+            specific user data directory via platformdirs (e.g., 
+            ~/.local/share/Shapespyer on Linux).
         assets : Assets | None, optional
             Pre-initialized Assets instance for the library. If None (default), creates
             a new Assets instance and downloads all assets.
@@ -1231,7 +1233,8 @@ class ProjectFileManager(FileManager):
     move_all(new_path)
         Move the entire project to a new location and update the system index.
     stage_equilibration(sample_model_name)
-        Prepare analysis directory with topology files and configuration for MD simulations.
+        Prepare analysis directory with topology files and configuration for 
+        MD simulations.
     
     Inherited Methods
     -----------------
@@ -1256,7 +1259,8 @@ class ProjectFileManager(FileManager):
     -----
     - Each project is automatically registered with SystemFileManager on creation
     - Projects can be created with custom paths or in the default Projects directory
-    - Assets are organized by type within the project root: ProjectRoot/AssetType/AssetName/
+    - Assets are organized by type within the project root: 
+    ProjectRoot/AssetType/AssetName/
     - Analysis workflows are staged in an Analysis/ subdirectory
     - Moving a project updates the system index to maintain consistency
     
@@ -1377,7 +1381,7 @@ class ProjectFileManager(FileManager):
         shutil.rmtree(old_path)
 
     def stage_equilibration(self, sample_model_name):
-        """Prepare analysis directory with topology files and configuration for MD simulations.
+        """Prepare analysis directory with topology files and configuration for MD.
         
         Stages an equilibration analysis workflow by organizing all necessary files into
         an Analysis directory. Collects topology files (.itp) from various asset types

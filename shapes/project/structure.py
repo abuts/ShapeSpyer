@@ -27,13 +27,8 @@ import nglview
 from shapes.basics.defaults import Defaults, Fill
 from shapes.basics.options import InputOptions, Options, ShapeType
 from shapes.basics.utils import Generator
-from shapes.project.core import (
-    BaseAsset,
-    Component,
-    Components,
-    BaseCollection
-)
-from shapes.project.layers import Lamellae, Layers
+from shapes.project.core import BaseAsset, Component, Components
+from shapes.project.layers import Lamellae, Layers, Fractions
 
 logger = logging.getLogger("__main__")
 
@@ -157,6 +152,8 @@ class Structure(BaseAsset):
             shell = get_ipython().__class__.__name__
             if shell == "ZMQInteractiveShell":
                 view = nglview.show_structure_file(str(self.path))
+                view.clear_representations()
+                view.add_representation("ball+stick", radius=0.25)
                 return view
             elif shell == "TerminalInteractiveShell":
                 raise NotImplementedError
@@ -251,8 +248,8 @@ class DiscreteStructure(Structure):
         - output.path: Directory path for output based on class name and structure name
         - output.base: Base name for output files
         - molecule.resnames: List of residue names from all components
-        - molecule.mint: Initial vector point per component (if any component has mint > 0)
-        - molecule.mext: Terminal vector point per component (if any component has mext > 0)
+        - molecule.mint: Initial vector point per component (if any component's mint>0)
+        - molecule.mext: Terminal vector point per component (if any component's mext>0)
         """
         self._options.output.path = str(
             self._manager.prepare_path(self.__class__.__name__, self.name)
@@ -444,7 +441,8 @@ class Ball(DiscreteStructure):
 
     @property
     def fill(self) -> Fill:
-        """Type of molecules' placement for filling in the shape {rings*/area/fibo/mesh}."""
+        """Type of molecules' placement for filling in the shape {rings*/area/fibo/mesh}.
+        """
         return self._fill
 
     @fill.setter
@@ -566,7 +564,8 @@ class Vesicle(DiscreteStructure):
 
     @property
     def fill(self) -> Fill:
-        """Type of molecules' placement for filling in the shape {rings*/area/fibo/mesh}."""
+        """Type of molecules' placement for filling in the shape {rings*/area/fibo/mesh}.
+        """
         return self._fill
 
     @fill.setter
@@ -902,8 +901,10 @@ class Lattice(Structure):
         self.type = ShapeType.LAT
 
     def __str__(self):
-        return (f"{self.__class__.__name__}({self.name}) with "
-                f"substructure {self.substructure}")
+        return (
+            f"{self.__class__.__name__}({self.name}) with "
+            f"substructure {self.substructure}"
+        )
 
     def __repr__(self):
         return str(self)
@@ -918,7 +919,7 @@ class Lattice(Structure):
             The LAT, LAT2 or LAT3 type of the Lattice.
         """
         return self._type
-    
+
     @type.setter
     def type(self, value: str | ShapeType) -> None:
         """Set the type of the lattice.
@@ -926,7 +927,7 @@ class Lattice(Structure):
         Parameters
         ----------
         value : str or ShapeType
-            The value representing the shape type. Can be a string, integer, or a 
+            The value representing the shape type. Can be a string, integer, or a
             ShapeType enum. Accepted values: 'LAT' for ShapeType.LAT, 'LAT2'
             for ShapeType.LAT2, 'LAT3' for ShapeType.LAT3.
 

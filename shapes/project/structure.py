@@ -31,7 +31,7 @@ from shapes.project.core import (
     BaseAsset,
     Component,
     Components,
-    Fractions,
+    BaseCollection
 )
 from shapes.project.layers import Lamellae, Layers
 
@@ -900,6 +900,13 @@ class Lattice(Structure):
         self.sbuff: float = Defaults.Base.SBUFF
         self.substructure: DiscreteStructure | None = substructure
         self.type = ShapeType.LAT
+
+    def __str__(self):
+        return (f"{self.__class__.__name__}({self.name}) with "
+                f"substructure {self.substructure}")
+
+    def __repr__(self):
+        return str(self)
 
     @property
     def type(self) -> ShapeType:

@@ -144,7 +144,8 @@ class Lamella(BaseItem):
 
     def __str__(self) -> str:
         """Custom casting of the object to `str`"""
-        return f"Lamella {self.name}: ({self.inner_leaflet}; {self.outer_leaflet})"
+        return (f"Lamella {self.name}: (\n    {self.inner_leaflet};"
+                f"\n    {self.outer_leaflet}\n  )")
 
     def __repr__(self) -> str:
         """Custom representation of the object"""

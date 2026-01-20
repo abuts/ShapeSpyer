@@ -71,6 +71,20 @@ class BaseAsset(BaseItem):
         if paths is not None:
             self.paths = paths
 
+    def __str__(self):
+        return f"{self.__class__.__name__}({self.name})"
+
+    def __repr__(self):
+        attrs = {key: getattr(self, key) for key in self._public_attributes}
+        attrs = [
+            pair[1] 
+            if isinstance(pair[1], BaseCollection) else f"{pair[0]}: {pair[1]}" 
+            for pair in attrs.items() 
+        ]
+        attrs = "\n- ".join(map(str, attrs))
+        attrs_msg = f" with\n- {attrs}" if attrs else ""
+        return (f"{self.__class__.__name__}({self.name}){attrs_msg}")
+
     def __setattr__(self, name: str, value: Any) -> None:
         if (
             name != "_manager"
@@ -192,15 +206,12 @@ class BaseCollection(Generic[_BaseItem]):
         self._uniques = uniques
 
     def __str__(self):
-        if len(self._items) > 1:
-            items = "\n".join(map(lambda x: f"   {x}", self._items))
-            items = f"[\n{items}\n]"
-        else:
-            items = str(self._items)
+        items = "\n".join(map(lambda x: f"  {x}", self._items))
+        items = f"[\n{items}\n]"
         return f"{self.__class__.__name__}: {items}"
 
     def __repr__(self):
-        return f"{self.__class__.__name__}: {self._items}"
+        return str(self)
 
     def __iter__(self) -> Iterator[_BaseItem]:
         self._cursor = 0

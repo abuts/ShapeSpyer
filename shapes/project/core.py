@@ -29,7 +29,7 @@ class BaseItem:
         return f"{self.__class__.__name__}({self.name})"
 
     def __repr__(self):
-        return str(self)
+        return f"<{type(self).__module__}.{type(self).__qualname__} name: {self.name}>"
 
     def __hash__(self):
         return hash(self.name)
@@ -72,9 +72,6 @@ class BaseAsset(BaseItem):
             self.paths = paths
 
     def __str__(self):
-        return f"{self.__class__.__name__}({self.name})"
-
-    def __repr__(self):
         attrs = {key: getattr(self, key) for key in self._public_attributes}
         attrs = [
             pair[1] 
@@ -204,8 +201,8 @@ class BaseCollection(Generic[_BaseItem]):
         self._name_map = {}
         self._references = defaultdict(list)
         self._uniques = uniques
-        if length_limit is not None:
-            self.limit = length_limit
+        self.limit = length_limit
+
 
     def __str__(self):
         items = "\n".join(map(lambda x: f"  {x}", self._items))
@@ -270,7 +267,7 @@ class BaseCollection(Generic[_BaseItem]):
         self._name_map[value.name] = idx
 
     def append(self, value: _BaseItem):
-        if len(self._items) >= self.limit:
+        if self.limit and len(self._items) >= self.limit:
             raise IndexError(
                 f"Can't append a new item to the collection with a limit of {self.limit}"
             )
@@ -281,7 +278,7 @@ class BaseCollection(Generic[_BaseItem]):
         self._name_map[value.name] = idx
 
     def insert(self, idx, value: _BaseItem):
-        if len(self._items) >= self.limit:
+        if self.limit and len(self._items) >= self.limit:
             raise IndexError(
                 f"Can't append a new item to the collection with a limit of {self.limit}"
             )

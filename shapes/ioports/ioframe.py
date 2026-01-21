@@ -775,17 +775,17 @@ class FrameMolSys(object):
         if tryMassElems:
             self.molsys.setMassElems()
 
-        # is_update_all  = ('ALL' in self.self.rnames or
-        #                   'All' in self.self.rnames or
-        #                   'all' in self.self.rnames )
+        # is_update_all  = ('ALL' in self.rnames or
+        #                   'All' in self.rnames or
+        #                   'all' in self.rnames )
 
         if is_MolPBC:
-            logger.debug(f"Applying Mol.COM.PBC: {is_MolPBC}, box shift = {hbox}")
             atom_idx  = 0
             scaledBox = lscale*(Vec3(*cbox))
+            logger.debug(f"Applying Mol.COM.PBC: {is_MolPBC}, box shift = {hbox}")
             for molset in self.molsys.items:
                 # AB: Only keep a subset of molecules
-                # if is_update_all or molset.items[0].name in self.self.rnames:
+                # if is_update_all or molset.items[0].name in self.rnames:
                 if molset.items[0].name in self.rnames:
                     for mol in molset:
                         for atom in mol:
@@ -800,13 +800,13 @@ class FrameMolSys(object):
 
             # self.molsys.refresh()
         else:
-            logger.debug(f"Skipping Mol.COM.PBC: {not is_MolPBC}, box shift = {hbox}")
             atom_idx  = 0
             scaledBox = lscale*(Vec3(*cbox))
+            logger.debug(f"Skipping Mol.COM.PBC: {not is_MolPBC}, box shift = {hbox}")
             for molset in self.molsys.items:
                 # AB: Only keep a subset of molecules
-                # if is_update_all or molset.items[0].name in self.self.rnames:
-                if molset.items[0].name in self.self.rnames:
+                # if is_update_all or molset.items[0].name in self.rnames:
+                if molset.items[0].name in self.rnames:
                     for mol in molset:
                         for atom in mol:
                             atom.setRvec(lscale*(Vec3(*self.frame.coordinates[atom_idx]) - hbox))

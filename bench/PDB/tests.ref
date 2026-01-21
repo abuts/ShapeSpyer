@@ -1,12 +1,18 @@
 
 > shape -v --dio=inp,. -i POPC-single.pdb -o CLI_POPC-single -x .pdb -r POPC -s monolayer --nside=10  --zsep=5 # > POPC-single.log
 
+WARNING! iopdb.py.readInMols::
+    No CRYST record found in PDB file 'inp/POPC-single.pdb' - cell dimensions will be estimated based on bounding box!
+
 Looking for pattern: 'CLI_POPC-single_POPC*.pdb' =?= CLI_POPC-single_POPC*.pdb ...
 CONFOUT = CLI_POPC-single_POPC_monolayer_ns10_zs50A.pdb
 SUFFIX = POPC_monolayer_ns10_zs50A.pdb
 'inp/POPC-single_POPC_monolayer_ns10_zs50A.pdb.inp.yaml' -> './POPC-single_POPC_monolayer_ns10_zs50A.pdb.inp.yaml'
 
 > shape -v -y POPC-single_POPC_monolayer_ns10_zs50A.pdb.inp.yaml # > YAML_POPC-single_POPC_monolayer_ns10_zs50A.pdb.log
+
+WARNING! iopdb.py.readInMols::
+    No CRYST record found in PDB file 'inp/POPC-single.pdb' - cell dimensions will be estimated based on bounding box!
 renamed 'POPC-single_POPC_monolayer_ns10_zs50A.pdb.inp.yaml' -> 'YAML_POPC-single_POPC_monolayer_ns10_zs50A.pdb.inp.yaml'
 
 TEST PASSED
@@ -22,12 +28,18 @@ removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i POPC-single.pdb -o CLI_POPC-single -x .pdb -r POPC -s monolayer --nside=10 --origin=cog # > POPC-single.log
 
+WARNING! iopdb.py.readInMols::
+    No CRYST record found in PDB file 'inp/POPC-single.pdb' - cell dimensions will be estimated based on bounding box!
+
 Looking for pattern: 'CLI_POPC-single_POPC*.pdb' =?= CLI_POPC-single_POPC*.pdb ...
 CONFOUT = CLI_POPC-single_POPC_monolayer_ns10_zs0A.pdb
 SUFFIX = POPC_monolayer_ns10_zs0A.pdb
 'inp/POPC-single_POPC_monolayer_ns10_zs0A.pdb.inp.yaml' -> './POPC-single_POPC_monolayer_ns10_zs0A.pdb.inp.yaml'
 
 > shape -v -y POPC-single_POPC_monolayer_ns10_zs0A.pdb.inp.yaml # > YAML_POPC-single_POPC_monolayer_ns10_zs0A.pdb.log
+
+WARNING! iopdb.py.readInMols::
+    No CRYST record found in PDB file 'inp/POPC-single.pdb' - cell dimensions will be estimated based on bounding box!
 renamed 'POPC-single_POPC_monolayer_ns10_zs0A.pdb.inp.yaml' -> 'YAML_POPC-single_POPC_monolayer_ns10_zs0A.pdb.inp.yaml'
 
 TEST PASSED
@@ -43,12 +55,18 @@ removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i POPC-single.pdb -o CLI_POPC-single -x .pdb -r POPC -s bilayer --nside=10 --origin=cob # > POPC-single.log
 
+WARNING! iopdb.py.readInMols::
+    No CRYST record found in PDB file 'inp/POPC-single.pdb' - cell dimensions will be estimated based on bounding box!
+
 Looking for pattern: 'CLI_POPC-single_POPC*.pdb' =?= CLI_POPC-single_POPC*.pdb ...
 CONFOUT = CLI_POPC-single_POPC_bilayer_ns10_zs0A_cob.pdb
 SUFFIX = POPC_bilayer_ns10_zs0A_cob.pdb
 'inp/POPC-single_POPC_bilayer_ns10_zs0A_cob.pdb.inp.yaml' -> './POPC-single_POPC_bilayer_ns10_zs0A_cob.pdb.inp.yaml'
 
 > shape -v -y POPC-single_POPC_bilayer_ns10_zs0A_cob.pdb.inp.yaml # > YAML_POPC-single_POPC_bilayer_ns10_zs0A_cob.pdb.log
+
+WARNING! iopdb.py.readInMols::
+    No CRYST record found in PDB file 'inp/POPC-single.pdb' - cell dimensions will be estimated based on bounding box!
 renamed 'POPC-single_POPC_bilayer_ns10_zs0A_cob.pdb.inp.yaml' -> 'YAML_POPC-single_POPC_bilayer_ns10_zs0A_cob.pdb.inp.yaml'
 
 TEST PASSED
@@ -64,12 +82,18 @@ removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i POPC-single.pdb -o CLI_POPC-single -x .pdb -r POPC -s bilayer --nside=10 --origin=cob --rev # > POPC-single.log
 
+WARNING! iopdb.py.readInMols::
+    No CRYST record found in PDB file 'inp/POPC-single.pdb' - cell dimensions will be estimated based on bounding box!
+
 Looking for pattern: 'CLI_POPC-single_POPC*.pdb' =?= CLI_POPC-single_POPC*.pdb ...
 CONFOUT = CLI_POPC-single_POPC_bilayer_ns10_zs0A_rev_cob.pdb
 SUFFIX = POPC_bilayer_ns10_zs0A_rev_cob.pdb
 'inp/POPC-single_POPC_bilayer_ns10_zs0A_rev_cob.pdb.inp.yaml' -> './POPC-single_POPC_bilayer_ns10_zs0A_rev_cob.pdb.inp.yaml'
 
 > shape -v -y POPC-single_POPC_bilayer_ns10_zs0A_rev_cob.pdb.inp.yaml # > YAML_POPC-single_POPC_bilayer_ns10_zs0A_rev_cob.pdb.log
+
+WARNING! iopdb.py.readInMols::
+    No CRYST record found in PDB file 'inp/POPC-single.pdb' - cell dimensions will be estimated based on bounding box!
 renamed 'POPC-single_POPC_bilayer_ns10_zs0A_rev_cob.pdb.inp.yaml' -> 'YAML_POPC-single_POPC_bilayer_ns10_zs0A_rev_cob.pdb.inp.yaml'
 
 TEST PASSED
@@ -85,12 +109,18 @@ removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i POPC-single.pdb -o CLI_POPC-single -x .pdb -r POPC -s bilayer --nside=12 --origin=cob # > POPC-single.log
 
+WARNING! iopdb.py.readInMols::
+    No CRYST record found in PDB file 'inp/POPC-single.pdb' - cell dimensions will be estimated based on bounding box!
+
 Looking for pattern: 'CLI_POPC-single_POPC*.pdb' =?= CLI_POPC-single_POPC*.pdb ...
 CONFOUT = CLI_POPC-single_POPC_bilayer_ns12_zs0A_cob.pdb
 SUFFIX = POPC_bilayer_ns12_zs0A_cob.pdb
 'inp/POPC-single_POPC_bilayer_ns12_zs0A_cob.pdb.inp.yaml' -> './POPC-single_POPC_bilayer_ns12_zs0A_cob.pdb.inp.yaml'
 
 > shape -v -y POPC-single_POPC_bilayer_ns12_zs0A_cob.pdb.inp.yaml # > YAML_POPC-single_POPC_bilayer_ns12_zs0A_cob.pdb.log
+
+WARNING! iopdb.py.readInMols::
+    No CRYST record found in PDB file 'inp/POPC-single.pdb' - cell dimensions will be estimated based on bounding box!
 renamed 'POPC-single_POPC_bilayer_ns12_zs0A_cob.pdb.inp.yaml' -> 'YAML_POPC-single_POPC_bilayer_ns12_zs0A_cob.pdb.inp.yaml'
 
 TEST PASSED
@@ -106,12 +136,18 @@ removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i POPC-single.pdb -o CLI_POPC-single -x .pdb -r POPC -s bilayer --nside=12 --origin=cob --dmin=0.4 # > POPC-single.log
 
+WARNING! iopdb.py.readInMols::
+    No CRYST record found in PDB file 'inp/POPC-single.pdb' - cell dimensions will be estimated based on bounding box!
+
 Looking for pattern: 'CLI_POPC-single_POPC*.pdb' =?= CLI_POPC-single_POPC*.pdb ...
 CONFOUT = CLI_POPC-single_POPC_bilayer_ns12_zs0A_dm4A_cob.pdb
 SUFFIX = POPC_bilayer_ns12_zs0A_dm4A_cob.pdb
 'inp/POPC-single_POPC_bilayer_ns12_zs0A_dm4A_cob.pdb.inp.yaml' -> './POPC-single_POPC_bilayer_ns12_zs0A_dm4A_cob.pdb.inp.yaml'
 
 > shape -v -y POPC-single_POPC_bilayer_ns12_zs0A_dm4A_cob.pdb.inp.yaml # > YAML_POPC-single_POPC_bilayer_ns12_zs0A_dm4A_cob.pdb.log
+
+WARNING! iopdb.py.readInMols::
+    No CRYST record found in PDB file 'inp/POPC-single.pdb' - cell dimensions will be estimated based on bounding box!
 renamed 'POPC-single_POPC_bilayer_ns12_zs0A_dm4A_cob.pdb.inp.yaml' -> 'YAML_POPC-single_POPC_bilayer_ns12_zs0A_dm4A_cob.pdb.inp.yaml'
 
 TEST PASSED
@@ -127,12 +163,18 @@ removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i POPC-single.pdb -o CLI_POPC-single -x .pdb -r POPC -s bilayer --nside=12 --origin=cob --zsep=4 # > POPC-single.log
 
+WARNING! iopdb.py.readInMols::
+    No CRYST record found in PDB file 'inp/POPC-single.pdb' - cell dimensions will be estimated based on bounding box!
+
 Looking for pattern: 'CLI_POPC-single_POPC*.pdb' =?= CLI_POPC-single_POPC*.pdb ...
 CONFOUT = CLI_POPC-single_POPC_bilayer_ns12_zs40A_cob.pdb
 SUFFIX = POPC_bilayer_ns12_zs40A_cob.pdb
 'inp/POPC-single_POPC_bilayer_ns12_zs40A_cob.pdb.inp.yaml' -> './POPC-single_POPC_bilayer_ns12_zs40A_cob.pdb.inp.yaml'
 
 > shape -v -y POPC-single_POPC_bilayer_ns12_zs40A_cob.pdb.inp.yaml # > YAML_POPC-single_POPC_bilayer_ns12_zs40A_cob.pdb.log
+
+WARNING! iopdb.py.readInMols::
+    No CRYST record found in PDB file 'inp/POPC-single.pdb' - cell dimensions will be estimated based on bounding box!
 renamed 'POPC-single_POPC_bilayer_ns12_zs40A_cob.pdb.inp.yaml' -> 'YAML_POPC-single_POPC_bilayer_ns12_zs40A_cob.pdb.inp.yaml'
 
 TEST PASSED
@@ -148,12 +190,18 @@ removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i POPC-single.pdb -o CLI_POPC-single -x .pdb -r POPC -s bilayer --nside=12 --origin=cob --mext=0 --mint=130 # > POPC-single.log
 
+WARNING! iopdb.py.readInMols::
+    No CRYST record found in PDB file 'inp/POPC-single.pdb' - cell dimensions will be estimated based on bounding box!
+
 Looking for pattern: 'CLI_POPC-single_POPC*.pdb' =?= CLI_POPC-single_POPC*.pdb ...
 CONFOUT = CLI_POPC-single_POPC_mi130_mx0_bilayer_ns12_zs0A_cob.pdb
 SUFFIX = POPC_mi130_mx0_bilayer_ns12_zs0A_cob.pdb
 'inp/POPC-single_POPC_mi130_mx0_bilayer_ns12_zs0A_cob.pdb.inp.yaml' -> './POPC-single_POPC_mi130_mx0_bilayer_ns12_zs0A_cob.pdb.inp.yaml'
 
 > shape -v -y POPC-single_POPC_mi130_mx0_bilayer_ns12_zs0A_cob.pdb.inp.yaml # > YAML_POPC-single_POPC_mi130_mx0_bilayer_ns12_zs0A_cob.pdb.log
+
+WARNING! iopdb.py.readInMols::
+    No CRYST record found in PDB file 'inp/POPC-single.pdb' - cell dimensions will be estimated based on bounding box!
 renamed 'POPC-single_POPC_mi130_mx0_bilayer_ns12_zs0A_cob.pdb.inp.yaml' -> 'YAML_POPC-single_POPC_mi130_mx0_bilayer_ns12_zs0A_cob.pdb.inp.yaml'
 
 TEST PASSED
@@ -169,12 +217,18 @@ removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i POPC-single.pdb -o CLI_POPC-single -x .pdb -r POPC -s bilayer --nside=12 --origin=cob --mext=0 --mint=87 # > POPC-single.log
 
+WARNING! iopdb.py.readInMols::
+    No CRYST record found in PDB file 'inp/POPC-single.pdb' - cell dimensions will be estimated based on bounding box!
+
 Looking for pattern: 'CLI_POPC-single_POPC*.pdb' =?= CLI_POPC-single_POPC*.pdb ...
 CONFOUT = CLI_POPC-single_POPC_mi87_mx0_bilayer_ns12_zs0A_cob.pdb
 SUFFIX = POPC_mi87_mx0_bilayer_ns12_zs0A_cob.pdb
 'inp/POPC-single_POPC_mi87_mx0_bilayer_ns12_zs0A_cob.pdb.inp.yaml' -> './POPC-single_POPC_mi87_mx0_bilayer_ns12_zs0A_cob.pdb.inp.yaml'
 
 > shape -v -y POPC-single_POPC_mi87_mx0_bilayer_ns12_zs0A_cob.pdb.inp.yaml # > YAML_POPC-single_POPC_mi87_mx0_bilayer_ns12_zs0A_cob.pdb.log
+
+WARNING! iopdb.py.readInMols::
+    No CRYST record found in PDB file 'inp/POPC-single.pdb' - cell dimensions will be estimated based on bounding box!
 renamed 'POPC-single_POPC_mi87_mx0_bilayer_ns12_zs0A_cob.pdb.inp.yaml' -> 'YAML_POPC-single_POPC_mi87_mx0_bilayer_ns12_zs0A_cob.pdb.inp.yaml'
 
 TEST PASSED

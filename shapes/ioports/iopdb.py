@@ -147,7 +147,8 @@ class pdbFile(ioFile):
 
         line = ""
         nrems = 0
-        isread = True
+        isread  = True
+        iscryst = False
         if self._lnum == 0:
             line = self._fio.readline().rstrip()
             while line[:6] in {"HEADER", "TITLE ", "REMARK"}:
@@ -182,6 +183,17 @@ class pdbFile(ioFile):
                 logger.info(f"PDB CRYST (dims): '{dims}'")
                 line = self._fio.readline().rstrip()
                 isread = False
+                iscryst = True
+
+        if nrems == 0:
+            # logger.error(f"No HEADER found in PDB file '{self._fname}' "
+            #              f"- FULL STOP!!!")
+            raise Exception(f"No HEADER found in PDB file '{self._fname}' "
+                            f"- FULL STOP!!!")
+        elif not iscryst:
+            logger.warning(f"No CRYST record found in PDB file '{self._fname}' "
+                           f"- cell dimensions will be estimated based "
+                           f"on bounding box!")
 
         matms = 0
         ierr = 0

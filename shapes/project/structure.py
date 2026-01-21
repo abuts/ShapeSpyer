@@ -478,7 +478,7 @@ class Ball(DiscreteStructure):
         rmins = []
         for layer in self.layers.as_list:
             layer_fracs = [
-                layer.fractions.get(component.name, 100) for component in self.components
+                layer.fractions.get(component.name, 0.0) for component in self.components
             ]
             fracs.append(layer_fracs)
             dmins.append(layer.dmin)
@@ -601,7 +601,7 @@ class Vesicle(DiscreteStructure):
         rmins = []
         for lamella in self.lamellae.as_list:
             lamella_fracs = [
-                lamella.fractions.get(component.name, 100)
+                lamella.fractions.get(component.name, 0.0)
                 for component in self.components
             ]
             fracs.append(lamella_fracs)
@@ -757,7 +757,7 @@ class Bilayer(DiscreteStructure):
         super()._to_options()
 
         self._options.shape.dmin = float(self.dmin)
-        self._options.membrane.zsep = int(self.zsep)
+        self._options.membrane.zsep = float(self.zsep)
         self._options.membrane.nside = int(self.nside)
 
         fracs = [
@@ -824,7 +824,7 @@ class Monolayer(DiscreteStructure):
         super()._to_options()
 
         self._options.shape.dmin = float(self.dmin)
-        self._options.membrane.zsep = int(self.zsep)
+        self._options.membrane.zsep = float(self.zsep)
         self._options.membrane.nside = int(self.nside)
 
         fracs = [

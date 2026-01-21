@@ -421,14 +421,14 @@ class Fractions(BaseItem):
         return self._component_fraction_map[name]
 
     @typechecked
-    def __setitem__(self, key: Component | str, value: float) -> None:
-        """Set a fraction value for a component.
+    def __setitem__(self, key: Component | str, value: int | float) -> None:
+        """Set a fraction value for a component. Int values transformed to float.
 
         Parameters
         ----------
         key : Component | str
             A component object or its name.
-        value : float
+        value : int | float
             A fraction of a component.
 
         Raises
@@ -450,7 +450,7 @@ class Fractions(BaseItem):
         self._structure_components.append(component)
         self._structure_components.add_reference(self, component.name, component)
 
-        self._component_fraction_map[component.name] = value
+        self._component_fraction_map[component.name] = float(value)
 
     @typechecked
     def __delitem__(self, key: Component | str) -> None:

@@ -1,5 +1,6 @@
 from shapes.project import Ring, Ball, Vesicle, Rod, Monolayer, Bilayer, Lattice
 from shapes.basics.options import Options
+from shapes.project.core import Component
 
 
 class TestRing:
@@ -12,6 +13,37 @@ class TestRing:
 
         assert def_options.shape == def_ring._options.shape
 
+    def test_full_translation(self):
+        def_options = Options()
+        def_options.shape.stype = "RING"
+        def_options.shape.dmin = 0.8
+        def_options.shape.rmin = 1.1
+        def_options.molecule.resnames = ["Test1", "Test2"]
+        def_options.molecule.fracs = [[66, 32]]
+        def_options.angle.alpha = 10.0
+        def_options.angle.theta = 20.5
+        def_options.flags.fxz = True
+        def_options.flags.rev = True
+
+        def_ring = Ring(Component(name="Test1"), Component(name="Test2"))
+        def_ring.alpha = 10.0
+        def_ring.theta = 20.5
+        def_ring.dmin = 0.8
+        def_ring.rmin = 1.1
+        def_ring.fxz = True
+        def_ring.rev = True
+        def_ring.fractions["Test1"] = 66
+        def_ring.fractions["Test2"] = 32
+
+        def_ring._to_options()
+
+        assert def_options.shape == def_ring._options.shape
+        assert def_options.molecule.resnames == def_ring._options.molecule.resnames
+        assert def_options.molecule.fracs == def_ring._options.molecule.fracs
+        assert def_options.angle.alpha == def_ring._options.angle.alpha
+        assert def_options.angle.theta == def_ring._options.angle.theta
+        assert def_options.flags.fxz == def_ring._options.flags.fxz
+        assert def_options.flags.rev == def_ring._options.flags.rev
 
 class TestBall:
     def test_default_translation(self):
@@ -23,6 +55,38 @@ class TestBall:
 
         assert def_options.shape == def_ball._options.shape
 
+    def test_full_translation(self):
+        options = Options()
+        options.shape.stype = "BALL"
+        options.shape.dmin = 0.8
+        options.shape.rmin = 1.1
+        options.shape.fill = "FIBO"
+        options.shape.layers = 3
+        options.molecule.resnames = ["Test1", "Test2"]
+        options.molecule.fracs = [[66.0, 32.0], [100.0, 100.0], [0.0, 100.0]]
+        options.flags.fxz = True
+        options.flags.rev = True
+
+        ball = Ball(Component(name="Test1"), Component(name="Test2"))
+        ball.dmin = 0.8
+        ball.rmin = 1.1
+        ball.fxz = True
+        ball.rev = True
+        ball.fill = "FIBO"
+        ball.layers[0].fractions["Test1"] = 66.0
+        ball.layers[0].fractions["Test2"] = 32.0
+        ball.layers.add(2, empty=True)
+        ball.layers[1].add_component(ball.components["Test1"])
+        ball.layers[1].add_component(ball.components["Test2"])
+        ball.layers[2].add_component(ball.components["Test2"])
+
+        ball._to_options()
+
+        assert options.shape == ball._options.shape
+        assert options.molecule.resnames == ball._options.molecule.resnames
+        assert options.molecule.fracs == ball._options.molecule.fracs
+        assert options.flags.fxz == ball._options.flags.fxz
+        assert options.flags.rev == ball._options.flags.rev
 
 class TestVesicle:
     def test_default_translation(self):
@@ -34,6 +98,43 @@ class TestVesicle:
 
         assert def_options.shape == def_ves._options.shape
 
+    def test_full_translation(self):
+        options = Options()
+        options.shape.stype = "VES"
+        options.shape.dmin = 0.8
+        options.shape.rmin = 1.1
+        options.shape.fill = "FIBO"
+        options.shape.layers = 4
+        options.molecule.resnames = ["Test1", "Test2"]
+        options.molecule.fracs = [[66.0, 32.0], [100.0, 100.0], 
+                                      [0.0, 100.0], [100.0, 0.0]]
+        options.flags.fxz = True
+        options.flags.rev = True
+
+        ves = Vesicle(Component(name="Test1"), Component(name="Test2"))
+        ves.dmin = 0.8
+        ves.rmin = 1.1
+        ves.fxz = True
+        ves.rev = True
+        ves.fill = "FIBO"
+        ves.lamellae[0].symmetric = False
+        ves.lamellae[0].inner_leaflet.fractions["Test1"] = 66.0
+        ves.lamellae[0].inner_leaflet.fractions["Test2"] = 32.0
+        ves.lamellae.add(1, empty=True)
+        ves.lamellae[1].symmetric = False
+        ves.lamellae[1].outer_leaflet.add_component(ves.components["Test1"])
+        ves.lamellae[1].inner_leaflet.add_component(ves.components["Test2"])
+
+        ves._to_options()
+
+        assert options.shape == ves._options.shape
+        assert options.molecule.resnames == ves._options.molecule.resnames
+        assert options.molecule.fracs == ves._options.molecule.fracs
+        assert options.flags.fxz == ves._options.flags.fxz
+        # vesicle expects reversed components by default, so the rev flag in options
+        # regarding any shape is opposite of rev flag specifically for Vesicle class
+        assert options.flags.rev != ves._options.flags.rev
+
 class TestRod:
     def test_default_translation(self):
         def_options = Options()
@@ -44,6 +145,34 @@ class TestRod:
 
         assert def_options.shape == def_rod._options.shape
 
+    def test_full_translation(self):
+        options = Options()
+        options.shape.stype = "ROD"
+        options.shape.dmin = 0.8
+        options.shape.rmin = 1.1
+        options.molecule.resnames = ["Test1", "Test2"]
+        options.molecule.fracs = [[66, 32]]
+        options.shape.turns = 20
+        options.flags.fxz = True
+        options.flags.rev = True
+
+        rod = Rod(Component(name="Test1"), Component(name="Test2"))
+        rod.dmin = 0.8
+        rod.rmin = 1.1
+        rod.fxz = True
+        rod.rev = True
+        rod.fractions["Test1"] = 66
+        rod.fractions["Test2"] = 32
+        rod.turns = 20
+
+        rod._to_options()
+
+        assert options.shape == rod._options.shape
+        assert options.molecule.resnames == rod._options.molecule.resnames
+        assert options.molecule.fracs == rod._options.molecule.fracs
+        assert options.flags.fxz == rod._options.flags.fxz
+        assert options.flags.rev == rod._options.flags.rev
+
 class TestMonolayer:
     def test_default_translation(self):
         def_options = Options()
@@ -53,6 +182,30 @@ class TestMonolayer:
         def_monolayer._to_options()
 
         assert def_options.shape == def_monolayer._options.shape
+
+    def test_full_translation(self):
+        options = Options()
+        options.shape.stype = "MONOLAYER"
+        options.shape.dmin = 0.8
+        options.molecule.resnames = ["Test1", "Test2"]
+        options.molecule.fracs = [[66, 32]]
+        options.membrane.nside = 3
+        options.membrane.zsep = 2.3
+
+        monolayer = Monolayer(Component(name="Test1"), Component(name="Test2"))
+        monolayer.dmin = 0.8
+        monolayer.fractions["Test1"] = 66
+        monolayer.fractions["Test2"] = 32
+        monolayer.nside = 3
+        monolayer.zsep = 2.3
+
+        monolayer._to_options()
+
+        assert options.shape == monolayer._options.shape
+        assert options.molecule.resnames == monolayer._options.molecule.resnames
+        assert options.molecule.fracs == monolayer._options.molecule.fracs
+        assert options.membrane.nside == monolayer._options.membrane.nside
+        assert options.membrane.zsep == monolayer._options.membrane.zsep
 
 
 class TestBilayer:
@@ -65,6 +218,29 @@ class TestBilayer:
 
         assert def_options.shape == def_bilayer._options.shape
 
+    def test_full_translation(self):
+        options = Options()
+        options.shape.stype = "BILAYER"
+        options.shape.dmin = 0.8
+        options.molecule.resnames = ["Test1", "Test2"]
+        options.molecule.fracs = [[66, 32]]
+        options.membrane.nside = 3
+        options.membrane.zsep = 2.3
+
+        bilayer = Bilayer(Component(name="Test1"), Component(name="Test2"))
+        bilayer.dmin = 0.8
+        bilayer.fractions["Test1"] = 66
+        bilayer.fractions["Test2"] = 32
+        bilayer.nside = 3
+        bilayer.zsep = 2.3
+
+        bilayer._to_options()
+
+        assert options.shape == bilayer._options.shape
+        assert options.molecule.resnames == bilayer._options.molecule.resnames
+        assert options.molecule.fracs == bilayer._options.molecule.fracs
+        assert options.membrane.nside == bilayer._options.membrane.nside
+        assert options.membrane.zsep == bilayer._options.membrane.zsep
 
 class TestLattice:
     def test_default_translation(self):
@@ -75,3 +251,27 @@ class TestLattice:
         def_lat._to_options()
 
         assert def_options.shape == def_lat._options.shape
+
+    def test_full_translation(self):
+        options = Options()
+        options.shape.stype = "LAT"
+        options.angle.alpha = 10.0
+        options.angle.theta = 20.5
+        options.lattice.nlatt = [2,3,5]
+        options.base.sbuff = 2.1
+
+        lat = Lattice(Ring())
+        lat.alpha = 10.0
+        lat.theta = 20.5
+        lat.nlatx = 2
+        lat.nlaty = 3
+        lat.nlatz = 5
+        lat.sbuff = 2.1
+
+        lat._to_options()
+
+        assert options.shape == lat._options.shape
+        assert options.angle.alpha == lat._options.angle.alpha
+        assert options.angle.theta == lat._options.angle.theta
+        assert options.lattice.nlatt == lat._options.lattice.nlatt
+        assert options.base.sbuff == lat._options.base.sbuff

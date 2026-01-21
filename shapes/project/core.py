@@ -199,11 +199,13 @@ class Surfactant(Component): ...
 
 
 class BaseCollection(Generic[_BaseItem]):
-    def __init__(self, uniques=False):
+    def __init__(self, uniques=False, length_limit=None):
         self._items: list[_BaseItem] = []
         self._name_map = {}
         self._references = defaultdict(list)
         self._uniques = uniques
+        if length_limit is not None:
+            self.limit = length_limit
 
     def __str__(self):
         items = "\n".join(map(lambda x: f"  {x}", self._items))
@@ -268,6 +270,10 @@ class BaseCollection(Generic[_BaseItem]):
         self._name_map[value.name] = idx
 
     def append(self, value: _BaseItem):
+        if len(self._items) >= self.limit:
+            raise IndexError(
+                f"Can't append a new item to the collection with a limit of {self.limit}"
+            )
         if value.name in self._name_map and self._uniques:
             return
         idx = len(self._items)
@@ -275,6 +281,10 @@ class BaseCollection(Generic[_BaseItem]):
         self._name_map[value.name] = idx
 
     def insert(self, idx, value: _BaseItem):
+        if len(self._items) >= self.limit:
+            raise IndexError(
+                f"Can't append a new item to the collection with a limit of {self.limit}"
+            )
         self._items.insert(idx, value)
         self._reset_name_map()
 
@@ -292,8 +302,8 @@ class BaseCollection(Generic[_BaseItem]):
 
 
 class BaseAssetCollection(BaseCollection[_BaseAsset]):
-    def __init__(self, uniques=True):
-        super().__init__(uniques)
+    def __init__(self, uniques=True, length_limit=None):
+        super().__init__(uniques, length_limit)
         self._manager = SystemFileManager()
 
     def __setitem__(self, idx, value: _BaseAsset):
@@ -322,7 +332,7 @@ class Components(BaseAssetCollection[Component]): ...
 
 class Ions(BaseAssetCollection[Ion]):
     def __init__(self, amount_of_pairs: int = 0):
-        super().__init__()
+        super().__init__(length_limit=2)
         self.amount_of_pairs: int = amount_of_pairs
         self.match_structure_components: bool = False
 

@@ -16,4 +16,4 @@ def show_available_structures():
     print(StructureFactory().available_structures)
 
 def clean_temp():
-    return SystemFileManager().clean_temp
+    return SystemFileManager().clean_temp()

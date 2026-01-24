@@ -223,12 +223,18 @@ removed 'CONFIG_CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i POPC-single.pdb -o CLI_POPC-single -x .dlp -r POPC -s bilayer --nside 10 --origin=cob # > POPC-single.log
 
+WARNING! iopdb.py.readInMols::
+    No CRYST record found in PDB file 'inp/POPC-single.pdb' - cell dimensions will be estimated based on bounding box!
+
 Looking for pattern: 'CONFIG_CLI_POPC-single_POPC*' =?= CONFIG_CLI_POPC-single_POPC* ...
 CONFOUT = CONFIG_CLI_POPC-single_POPC_bilayer_ns10_zs0A_cob
 SUFFIX = POPC_bilayer_ns10_zs0A_cob
 'inp/POPC-single_POPC_bilayer_ns10_zs0A_cob.inp.yaml' -> './POPC-single_POPC_bilayer_ns10_zs0A_cob.inp.yaml'
 
 > shape -v -y POPC-single_POPC_bilayer_ns10_zs0A_cob.inp.yaml # > CONFIG_YAML_POPC-single_POPC_bilayer_ns10_zs0A_cob.log
+
+WARNING! iopdb.py.readInMols::
+    No CRYST record found in PDB file 'inp/POPC-single.pdb' - cell dimensions will be estimated based on bounding box!
 renamed 'POPC-single_POPC_bilayer_ns10_zs0A_cob.inp.yaml' -> 'CONFIG_YAML_POPC-single_POPC_bilayer_ns10_zs0A_cob.inp.yaml'
 
 TEST PASSED

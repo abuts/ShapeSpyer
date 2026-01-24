@@ -8,7 +8,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Creating Gromacs topology inputs using DL_FIELD &mdash; shapespyer 0.2.0 (Beta) documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=55b73dce" />
-      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
 
   
       <script src="_static/jquery.js?v=5d32c60e"></script>
@@ -19,8 +19,8 @@
     <script src="_static/js/theme.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="DL_MESO DPD Workflow for SDS micelle" href="example-sds-dpd.html" />
-    <link rel="prev" title="GROMACS Workflow for Lipid Tails" href="example-dppc-tails.html" /> 
+    <link rel="next" title="Gromacs Workflow for Lipid Vesicles" href="example-lips-ves-gmx.html" />
+    <link rel="prev" title="Aligning tails on POPC and CHOL in a mix" href="example-popc-chol-gmx.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -54,7 +54,9 @@
 <li class="toctree-l1"><a class="reference internal" href="example-cta-gmx.html"><strong>GROMACS Workflow for CTAB micelles</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="example-sds-cta-gmx.html"><strong>GROMACS Workflow for SDS-CTAB mix</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="example-dppc-tails.html"><strong>GROMACS Workflow for Lipid Tails</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-popc-chol-gmx.html"><strong>Aligning tails on POPC and CHOL in a mix</strong></a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#"><strong>Creating Gromacs topology inputs using DL_FIELD</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-lips-ves-gmx.html"><strong>Gromacs Workflow for Lipid Vesicles</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="example-sds-dpd.html"><strong>DL_MESO DPD Workflow for SDS micelle</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="example-popc-namd.html"><strong>NAMD Workflow for Lipid Bilayers</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="modules.html"><strong>Library / API</strong></a></li>
@@ -79,8 +81,8 @@
             <a href="_sources/example-dppc-dlf2gmx.rst.txt" rel="nofollow"> View page source</a>
       </li>
   </ul><div class="rst-breadcrumbs-buttons" role="navigation" aria-label="Sequential page navigation">
-        <a href="example-dppc-tails.html" class="btn btn-neutral float-left" title="GROMACS Workflow for Lipid Tails" accesskey="p"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="example-sds-dpd.html" class="btn btn-neutral float-right" title="DL_MESO DPD Workflow for SDS micelle" accesskey="n">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="example-popc-chol-gmx.html" class="btn btn-neutral float-left" title="Aligning tails on POPC and CHOL in a mix" accesskey="p"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="example-lips-ves-gmx.html" class="btn btn-neutral float-right" title="Gromacs Workflow for Lipid Vesicles" accesskey="n">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
   </div>
   <hr/>
 </div>
@@ -88,7 +90,7 @@
            <div itemprop="articleBody">
              
   <section id="creating-gromacs-topology-inputs-using-dl-field">
-<span id="gmx-sds-ctab-mix"></span><h1><strong>Creating Gromacs topology inputs using DL_FIELD</strong><a class="headerlink" href="#creating-gromacs-topology-inputs-using-dl-field" title="Link to this heading"></a></h1>
+<span id="dlf2gmx-dppc"></span><h1><strong>Creating Gromacs topology inputs using DL_FIELD</strong><a class="headerlink" href="#creating-gromacs-topology-inputs-using-dl-field" title="Link to this heading"></a></h1>
 <p>DL_FIELD is a software package that can generate seeding molecular setups, including topology
 and force-field inputs, starting with a single molecule configuration in PDB or XYZ format.
 DL_FIELD provides script <code class="docutils literal notranslate"><span class="pre">dlf2gmx.bsh</span></code> for creating input files for Gromacs. To be able to

@@ -1,4 +1,4 @@
-.. _GMX_SDS-CTAB_Mix:
+.. _DLF2GMX_DPPC:
 
 **Creating Gromacs topology inputs using DL_FIELD**
 ===================================================

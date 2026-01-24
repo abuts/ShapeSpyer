@@ -8,7 +8,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>shapes.cgmap package &mdash; shapespyer 0.2.0 (Beta) documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=55b73dce" />
-      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
 
   
       <script src="_static/jquery.js?v=5d32c60e"></script>
@@ -54,6 +54,7 @@
 <li class="toctree-l1"><a class="reference internal" href="example-cta-gmx.html"><strong>GROMACS Workflow for CTAB micelles</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="example-sds-cta-gmx.html"><strong>GROMACS Workflow for SDS-CTAB mix</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="example-dppc-tails.html"><strong>GROMACS Workflow for Lipid Tails</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-dppc-dlf2gmx.html"><strong>Creating Gromacs topology inputs using DL_FIELD</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="example-sds-dpd.html"><strong>DL_MESO DPD Workflow for SDS micelle</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="example-popc-namd.html"><strong>NAMD Workflow for Lipid Bilayers</strong></a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="modules.html"><strong>Library / API</strong></a><ul class="current">
@@ -202,7 +203,7 @@ the CG map contained in <cite>self.mapper</cite> (instance of <cite>class Molecu
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>cg_mol</strong> (<a class="reference internal" href="stage.html#shapes.stage.protomolecule.Molecule" title="shapes.stage.protomolecule.Molecule"><em>Molecule</em></a>) – A molecule in CG representation (coarse-grained beforehand)</p></li>
+<li><p><strong>cg_mol</strong> (<a class="reference internal" href="basics.html#shapes.basics.defaults.Defaults.Molecule" title="shapes.basics.defaults.Defaults.Molecule"><em>Molecule</em></a>) – A molecule in CG representation (coarse-grained beforehand)</p></li>
 <li><p><strong>**NOTE**</strong> (<em>This method only needs to be called for molecules in a CG system</em>)</p></li>
 <li><p><strong>frame.</strong> (<em>that has been read from a previously coarse-grained configuration</em><em> or </em><em>trajectory</em>)</p></li>
 </ul>

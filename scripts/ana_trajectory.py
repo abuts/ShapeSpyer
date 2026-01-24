@@ -157,7 +157,7 @@ def ana_traj(
                 clust_sum = sum( [ crange[-i-1] * counts[-i-1] for i in range(3) ] )
                 clust_amx.append( clust_sum / sum( counts[-3:] ) )
 
-        fname = bname_inp + '_dmax' + str(cls_dmax) + '-' + str(ana_dmax)
+        fname = bname_inp  # + '_dmax' + str(cls_dmax) + '-' + str(ana_dmax)
         ngrid = [-0.5, totmax, 1]
         save_histograms(chist_list, ngrid, bname_inp)
 
@@ -400,7 +400,7 @@ def ana_traj(
                                               box=box_out,
                                               isMolPBC = is_bilayer,
                                               dmax=cls_dmax,  # nm
-                                              nmax=16)
+                                              nmax=20)
                 logger.info(f"Solutes Rcom(0) = {rcom}, Rcog = {rcog}")
                 shift = origin - rcom
                 molsys.moveBy(shift)
@@ -481,7 +481,7 @@ def ana_traj(
                 # rcom, rcog = clusters_tot.getRvecs(isupdate=True,
                 #                             box=box_out,
                 #                             dmax=ana_dmax,
-                #                             nmax=16)
+                #                             nmax=20)
                 # clust_tot_nums.append(clusters_tot.clustnum)
                 #
                 # logger.info(f"Clusters Rcom(1) = {rcom}, Rcog = {rcog}")
@@ -508,7 +508,7 @@ def ana_traj(
                 rcom, rcog = clusters_int.getRvecs(isupdate=True,
                                                 box=box_out,
                                                 dmax=ana_dmax,
-                                                nmax=16)
+                                                nmax=20)
                 clust_int_nums.append(clusters_int.clustnum)
                 
                 logger.info(f"Clust-int Rcom(1) = {rcom}, Rcog = {rcog}")
@@ -534,7 +534,7 @@ def ana_traj(
                 rcom, rcog = clusters_ext.getRvecs(isupdate=True,
                                             box=box_out,
                                             dmax=ana_dmax,
-                                            nmax=16)
+                                            nmax=20)
                 clust_ext_nums.append(clusters_ext.clustnum)
                 
                 logger.info(f"Clust-ext Rcom(1) = {rcom}, Rcog = {rcog}")
@@ -588,10 +588,12 @@ def ana_traj(
         #     save_cluster_stats(clust_tot_nums, bname, clsnames[1:], 'tot' + clsnames, nframes)
 
         if len(clust_int_nums) > 0:
-            save_cluster_stats(clust_int_nums, bname, clsnames[1:], 'int' + clsnames, nframes)
+            bname_hcls = bname + '_dmax' + str(cls_dmax) + '-' + str(ana_dmax)
+            save_cluster_stats(clust_int_nums, bname_hcls, clsnames[1:], 'int' + clsnames, nframes)
 
         if len(clust_ext_nums) > 0:
-            save_cluster_stats(clust_ext_nums, bname, clsnames[1:], 'ext' + clsnames, nframes)
+            bname_hcls = bname + '_dmax' + str(cls_dmax) + '-' + str(ana_dmax)
+            save_cluster_stats(clust_ext_nums, bname_hcls, clsnames[1:], 'ext' + clsnames, nframes)
 
         if den_names and len(histograms) > 0:
             save_histograms(histograms, grid, bname, den_error)
@@ -639,7 +641,7 @@ def main(argv: list[str]=sys.argv):
         prog=sname,
         usage=tb.BOLD
               + sname
-              + " [-v] -i <INP> -r <REF> [-o <OUT>] -d <DNAMES> [-r <RNAMES>] [-s <SNAMES>] [extra options]"
+              + " [-v] -i <INP> -r <REF> [-o <OUT>] -d <DNAMES> [--snames <SNAMES>] [--rnames <SNAMES>] [extra options]"
               + tb.END,
         description="Calculate densities for an atomistic or coarse-grain "
                     "molecular system",
@@ -673,12 +675,12 @@ def main(argv: list[str]=sys.argv):
         help="Frequency of frames taken from trajectory (stride) {1*}"
     )
     parser.add_argument(
-        "--rnames", default="ALL",
-        help="List of all residue names {'ALL'*}"
+        "-s", "--snames", default="",
+        help="List of solute residues to center at the origin {*}"
     )
     parser.add_argument(
-        "-s", "--snames", default="ALL",
-        help="List of solute residues to search for cluster(s) {'ALL'*}"
+        "--rnames", default="",
+        help="List of residue names to include in analysis {*}"
     )
     # AB: no scope for this yet
     # parser.add_argument(
@@ -687,7 +689,7 @@ def main(argv: list[str]=sys.argv):
     # )
     parser.add_argument(
         "-d", "--dtypes", # default="",
-        help="List of density types {'ALL'*}"
+        help="List of density types {hist,nden,mden,nsld; 'mden,nsld'*}"
     )
     parser.add_argument(
         "--dmax", default=1.5, # default="",

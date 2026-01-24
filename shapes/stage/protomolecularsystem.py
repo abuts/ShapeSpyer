@@ -428,6 +428,8 @@ class MolecularSystem(object):
         elems_sld = Chemistry.esld
         elem_mass = { elem : Chemistry.etable[elem]["mau"]
                       for elem in Chemistry.etable.keys() }
+        
+        is_all = 'ALL' in clist or 'All' in clist or 'all' in clist
 
         stime = time.time()
         atoms_mass = {}
@@ -439,7 +441,7 @@ class MolecularSystem(object):
             for mol in mset.items:
                 if mol.getName() not in sys_mnames:
                     sys_mnames.append(mol.getName())
-                    if mol.getName() in clist:
+                    if is_all or mol.getName() in clist:
                         if not is_cg:
                             if not mol.isElemCSL:
                                 mol.setElemCSL()
@@ -463,7 +465,7 @@ class MolecularSystem(object):
                             else:
                                 atoms_mass.update({atm.getElems()[0] : atm.getMass()})
                                 atoms_ecsl.update({atm.getElems()[0] : atm.getElemCSL()})
-                elif mol.getName() in clist:
+                elif is_all or mol.getName() in clist:
                     sys_mcoms[mol.getName()].append(mol.getRcom()-vorg)
 
         if (len(atoms_mass.values()) > 0 and
@@ -539,12 +541,14 @@ class MolecularSystem(object):
 
         mol_not_found = [ mname for mname in clist if mname not in sys_mnames ]
         if len(mol_not_found) > 0:
-            #clist = sys_mnames
-            raise RuntimeError(f"{self.__class__.__name__}.Densities(): "
-                  f"Unrecognised molecule(s) "
-                  f"{mol_not_found} in requested molecule list {clist} (not in {sys_mnames})"
-                  f"- skipping calculation ...")
-            return None
+            if is_all:
+                clist = sys_mnames
+            else:
+                raise RuntimeError(f"{self.__class__.__name__}.Densities(): "
+                    f"Unrecognised molecule(s) "
+                    f"{mol_not_found} in requested molecule list {clist} (not in {sys_mnames})"
+                    f"- skipping calculation ...")
+                return None
         
         logger.info(f"Will calculate densities for solutes: {clist} ...")
 

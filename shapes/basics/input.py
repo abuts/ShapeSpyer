@@ -71,7 +71,7 @@ class InputParser(object):
         ("-i", "--inp"): {"metavar": "IFILE", "help": help.FINAME,},
         ("-o", "--out"): {"metavar": "ONAME", "help": help.FONAME,},
         ("-x", "--xout"): {"metavar": "OEXT", "help": help.FOEXT,},
-        ("--shape",): {"help": help.SHAPE},
+        #("--shape",): {"help": help.SHAPE},
         ("-s", "--stype"): {"help": help.STYPE},
         ("-f", "--fill"): {"help": help.FILL},
         ("-l", "--lring"): {"help": help.LRING},

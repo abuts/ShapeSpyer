@@ -222,7 +222,7 @@ class Index:
         for path in asset["remote"]:
             pooch.retrieve(
                 url=path["url"],
-                known_hash=path["hash"],
+                known_hash=None,
                 fname=path["fname"],
                 path=asset_dir,
             )

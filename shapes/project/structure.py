@@ -370,8 +370,10 @@ class Ring(DiscreteStructure):
         self._options.shape.dmin = float(self.dmin)
         self._options.shape.rmin = float(self.rmin)
         fracs = [
-            self.fractions.get(component.name, 100) for component in self.components
+            self.fractions.get(component.name, 0.0) for component in self.components
         ]
+        if sum(fracs) == 0:
+            raise ValueError("Component fractions were not set correctly.")
         self._options.molecule.fracs = [fracs]
         self._options.flags.fxz = self.fxz
         self._options.flags.rev = self.rev
@@ -480,6 +482,10 @@ class Ball(DiscreteStructure):
             layer_fracs = [
                 layer.fractions.get(component.name, 0.0) for component in self.components
             ]
+            if sum(layer_fracs) == 0:
+                raise ValueError(
+                    f"Component fractions in layer {layer} were not set correctly."
+                )
             fracs.append(layer_fracs)
             dmins.append(layer.dmin)
             rmins.append(layer.rmin)
@@ -599,14 +605,18 @@ class Vesicle(DiscreteStructure):
         fracs = []
         dmins = []
         rmins = []
-        for lamella in self.lamellae.as_list:
-            lamella_fracs = [
-                lamella.fractions.get(component.name, 0.0)
+        for leaflet in self.lamellae.as_list:
+            leaflet_fracs = [
+                leaflet.fractions.get(component.name, 0.0)
                 for component in self.components
             ]
-            fracs.append(lamella_fracs)
-            dmins.append(lamella.dmin)
-            rmins.append(lamella.rmin)
+            if sum(leaflet_fracs) == 0:
+                raise ValueError(
+                    f"Component fractions in leaflet {leaflet} were not set correctly."
+                )
+            fracs.append(leaflet_fracs)
+            dmins.append(leaflet.dmin)
+            rmins.append(leaflet.rmin)
         self._options.shape.layers.rmin_scaling = self.lamellae.rmin_scaling
         self._options.shape.layers.dmin_scaling = self.lamellae.dmin_scaling
         self._options.molecule.fracs = fracs
@@ -692,8 +702,10 @@ class Rod(DiscreteStructure):
         self._options.shape.dmin = float(self.dmin)
         self._options.shape.rmin = float(self.rmin)
         fracs = [
-            self.fractions.get(component.name, 100) for component in self.components
+            self.fractions.get(component.name, 0.0) for component in self.components
         ]
+        if sum(fracs) == 0:
+            raise ValueError("Component fractions were not set correctly.")
         self._options.molecule.fracs = [fracs]
         self._options.flags.fxz = self.fxz
         self._options.flags.rev = self.rev
@@ -761,8 +773,10 @@ class Bilayer(DiscreteStructure):
         self._options.membrane.nside = int(self.nside)
 
         fracs = [
-            self.fractions.get(component.name, 100) for component in self.components
+            self.fractions.get(component.name, 0.0) for component in self.components
         ]
+        if sum(fracs) == 0:
+            raise ValueError("Component fractions were not set correctly.")
         self._options.molecule.fracs = [fracs]
 
 
@@ -828,8 +842,10 @@ class Monolayer(DiscreteStructure):
         self._options.membrane.nside = int(self.nside)
 
         fracs = [
-            self.fractions.get(component.name, 100) for component in self.components
+            self.fractions.get(component.name, 0.0) for component in self.components
         ]
+        if sum(fracs) == 0:
+            raise ValueError("Component fractions were not set correctly.")
         self._options.molecule.fracs = [fracs]
 
 

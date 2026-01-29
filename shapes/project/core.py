@@ -110,7 +110,6 @@ class BaseAsset(BaseItem):
             if isinstance(value, BaseAsset) or isinstance(value, BaseAssetCollection):
                 value.change_manager(self._manager)
     
-
     @property
     def paths(self):
         return self._manager.locate(self.__class__.__name__, self.name)

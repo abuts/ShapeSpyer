@@ -28,7 +28,7 @@ from shapes.basics.defaults import Defaults, Fill
 from shapes.basics.options import InputOptions, Options, ShapeType
 from shapes.basics.utils import Generator
 from shapes.project.core import BaseAsset, Component, Components
-from shapes.project.layers import Lamellae, Layers, Fractions
+from shapes.project.layers import Fractions, Lamellae, Layers
 
 logger = logging.getLogger("__main__")
 
@@ -372,9 +372,10 @@ class Ring(DiscreteStructure):
         fracs = [
             self.fractions.get(component.name, 0.0) for component in self.components
         ]
-        if sum(fracs) == 0:
+        if sum(fracs) == 0 and len(self.components) > 0:
             raise ValueError("Component fractions were not set correctly.")
-        self._options.molecule.fracs = [fracs]
+        else:
+            self._options.molecule.fracs = [fracs]
         self._options.flags.fxz = self.fxz
         self._options.flags.rev = self.rev
 
@@ -443,8 +444,7 @@ class Ball(DiscreteStructure):
 
     @property
     def fill(self) -> Fill:
-        """Type of molecules' placement for filling in the shape {rings*/area/fibo/mesh}.
-        """
+        """Type of molecules' placement for filling in the shape {rings*/area/fibo/mesh}."""
         return self._fill
 
     @fill.setter
@@ -482,10 +482,8 @@ class Ball(DiscreteStructure):
             layer_fracs = [
                 layer.fractions.get(component.name, 0.0) for component in self.components
             ]
-            if sum(layer_fracs) == 0:
-                raise ValueError(
-                    f"Component fractions in layer {layer} were not set correctly."
-                )
+            if sum(layer_fracs) == 0 and len(self.components) > 0:
+                raise ValueError("Component fractions were not set correctly.")
             fracs.append(layer_fracs)
             dmins.append(layer.dmin)
             rmins.append(layer.rmin)
@@ -570,8 +568,7 @@ class Vesicle(DiscreteStructure):
 
     @property
     def fill(self) -> Fill:
-        """Type of molecules' placement for filling in the shape {rings*/area/fibo/mesh}.
-        """
+        """Type of molecules' placement for filling in the shape {rings*/area/fibo/mesh}."""
         return self._fill
 
     @fill.setter
@@ -610,10 +607,8 @@ class Vesicle(DiscreteStructure):
                 leaflet.fractions.get(component.name, 0.0)
                 for component in self.components
             ]
-            if sum(leaflet_fracs) == 0:
-                raise ValueError(
-                    f"Component fractions in leaflet {leaflet} were not set correctly."
-                )
+            if sum(leaflet_fracs) == 0 and len(self.components) > 0:
+                raise ValueError("Component fractions were not set correctly.")
             fracs.append(leaflet_fracs)
             dmins.append(leaflet.dmin)
             rmins.append(leaflet.rmin)
@@ -704,9 +699,10 @@ class Rod(DiscreteStructure):
         fracs = [
             self.fractions.get(component.name, 0.0) for component in self.components
         ]
-        if sum(fracs) == 0:
+        if sum(fracs) == 0 and len(self.components) > 0:
             raise ValueError("Component fractions were not set correctly.")
-        self._options.molecule.fracs = [fracs]
+        else:
+            self._options.molecule.fracs = [fracs]
         self._options.flags.fxz = self.fxz
         self._options.flags.rev = self.rev
 
@@ -775,9 +771,10 @@ class Bilayer(DiscreteStructure):
         fracs = [
             self.fractions.get(component.name, 0.0) for component in self.components
         ]
-        if sum(fracs) == 0:
+        if sum(fracs) == 0 and len(self.components) > 0:
             raise ValueError("Component fractions were not set correctly.")
-        self._options.molecule.fracs = [fracs]
+        else:
+            self._options.molecule.fracs = [fracs]
 
 
 class Monolayer(DiscreteStructure):
@@ -844,9 +841,10 @@ class Monolayer(DiscreteStructure):
         fracs = [
             self.fractions.get(component.name, 0.0) for component in self.components
         ]
-        if sum(fracs) == 0:
+        if sum(fracs) == 0 and len(self.components) > 0:
             raise ValueError("Component fractions were not set correctly.")
-        self._options.molecule.fracs = [fracs]
+        else:
+            self._options.molecule.fracs = [fracs]
 
 
 class Lattice(Structure):

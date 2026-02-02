@@ -138,8 +138,8 @@ class Lamella(BaseItem):
             by default True
         """
         super().__init__(idx)
-        self.inner_leaflet = Layer(components, empty, f"symmetric_lft_{self.name}")
-        self.outer_leaflet: Layer = self.inner_leaflet
+        self.inner_leaflet = Layer(components, empty, f"inner_{self.name}")
+        self.outer_leaflet = Layer(components, empty, f"outer_{self.name}")
         self.symmetric = symmetric
 
     def __str__(self) -> str:
@@ -161,7 +161,7 @@ class Lamella(BaseItem):
             Indication of symmetry.
         """
 
-        return self.inner_leaflet is self.outer_leaflet
+        return self.inner_leaflet.fractions is self.outer_leaflet.fractions
 
     @symmetric.setter
     @typechecked
@@ -171,16 +171,14 @@ class Lamella(BaseItem):
         Parameters
         ----------
         value : bool
-            If True, the inner leaflet is assigned to the outer leaflet, acting as one.
-            If False, creates a copy from the inner leaflet and assigns to the outer one.
+            If True, the inner leaflet's fractions are assigned to the outer leaflet.
+            If False, creates a copy from the inner leaflet's fractions and assigns 
+            to the outer one.
         """
         if value:
-            self.outer_leaflet = self.inner_leaflet
-            self.inner_leaflet.name = f"symmetric_lft_{self.name}"
+            self.outer_leaflet.fractions = self.inner_leaflet.fractions
         elif not value and self.symmetric:
-            self.outer_leaflet = deepcopy(self.inner_leaflet)
-            self.inner_leaflet.name = f"inner_lft_{self.name}"
-            self.outer_leaflet.name = f"outer_lft_{self.name}"
+            self.outer_leaflet.fractions = deepcopy(self.inner_leaflet.fractions)
 
     def swap(self) -> None:
         """Swaps the inner and outer leaflets."""

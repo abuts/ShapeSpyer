@@ -1,15 +1,14 @@
+import logging
 import uuid
 from collections import defaultdict
-import nglview
 from pathlib import Path
-import logging
-from typing import Generic, Iterator, TypeVar, Any, overload
+from typing import Any, Generic, Iterator, TypeVar, overload
 
+import nglview
 from typeguard import typechecked
 
 from shapes.basics.defaults import STRUCTURE_EXTENSIONS
 from shapes.project.files import FileManager, SystemFileManager
-
 
 logger = logging.getLogger("__main__")
 
@@ -50,8 +49,8 @@ class BaseItem:
         attrs = []
         attrs += [key for key in self.__dict__.keys() if not key.startswith("_")]
         attrs += [
-            key for key, value 
-            in self.__class__.__dict__.items() 
+            key
+            for key, value in self.__class__.__dict__.items()
             if (isinstance(value, property) and not key.startswith("_"))
         ]
         return attrs
@@ -74,18 +73,17 @@ class BaseAsset(BaseItem):
     def __str__(self):
         attrs = {key: getattr(self, key) for key in self._public_attributes}
         attrs = [
-            pair[1] 
-            if isinstance(pair[1], BaseCollection) else f"{pair[0]}: {pair[1]}" 
-            for pair in attrs.items() 
+            pair[1] if isinstance(pair[1], BaseCollection) else f"{pair[0]}: {pair[1]}"
+            for pair in attrs.items()
         ]
         attrs = "\n- ".join(map(str, attrs))
         attrs_msg = f" with\n- {attrs}" if attrs else ""
-        return (f"{self.__class__.__name__}({self.name}){attrs_msg}")
+        return f"{self.__class__.__name__}({self.name}){attrs_msg}"
 
     def __setattr__(self, name: str, value: Any) -> None:
         if (
             name != "_manager"
-            and hasattr(self, "_manager") 
+            and hasattr(self, "_manager")
             and (isinstance(value, BaseAsset) or isinstance(value, BaseAssetCollection))
         ):
             value.change_manager(self._manager)
@@ -109,7 +107,7 @@ class BaseAsset(BaseItem):
             value = getattr(self, attr_name)
             if isinstance(value, BaseAsset) or isinstance(value, BaseAssetCollection):
                 value.change_manager(self._manager)
-    
+
     @property
     def paths(self):
         return self._manager.locate(self.__class__.__name__, self.name)
@@ -139,13 +137,13 @@ class Ion(BaseAsset): ...
 
 
 class Component(BaseAsset):
-    def __init__(        
+    def __init__(
         self,
         number_of_atoms: int = 0,
         counter_ion: Ion | str | None = None,
         name: str | None = None,
         paths: list[str | Path] | None = None,
-        ):
+    ):
         super().__init__(name, paths)
         self.mint: int = 0
         self.mext: int = 0
@@ -175,12 +173,12 @@ class Component(BaseAsset):
             return
         try:
             shell = get_ipython().__class__.__name__
-            if shell == 'ZMQInteractiveShell':          
+            if shell == "ZMQInteractiveShell":
                 view = nglview.show_structure_file(str(self.structure_file_path))
                 view.clear_representations()
                 view.add_representation("ball+stick", selection=self.name, radius=0.25)
                 return view
-            elif shell == 'TerminalInteractiveShell':
+            elif shell == "TerminalInteractiveShell":
                 raise NotImplementedError
             else:
                 raise NotImplementedError
@@ -202,14 +200,13 @@ class BaseCollection(Generic[_BaseItem]):
         self._uniques = uniques
         self.limit = length_limit
 
-
     def __str__(self):
         items = "\n".join(map(lambda x: f"  {x}", self._items))
         items = f"[\n{items}\n]"
         return f"{self.__class__.__name__}: {items}"
 
     def __repr__(self):
-        return str(self)
+        return f"{self.__class__.__name__}({self.names})"
 
     def __iter__(self) -> Iterator[_BaseItem]:
         self._cursor = 0
@@ -373,6 +370,14 @@ class Fractions(BaseItem):
     def __str__(self) -> str:
         """Custom casting of the object to `str`"""
         return str(self._component_fraction_map)
+
+    def __len__(self) -> int:
+        """The number of components in the object.
+
+        Returns:
+            int: The amount of components in the object.
+        """
+        return len(self._component_fraction_map)
 
     def __eq__(self, other: Any) -> bool:
         """Comparison method.

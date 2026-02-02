@@ -1,7 +1,7 @@
 """This module defines the `SampleModel` class.
 
-The `SampleModel` class represents a molecular system composed of a structure, a pair 
-of ions, and a solvent. It provides functionality to initialize, validate, and assemble 
+The `SampleModel` class represents a molecular system composed of a structure, a pair
+of ions, and a solvent. It provides functionality to initialize, validate, and assemble
 the molecular system for simulation purposes.
 
 Usage
@@ -49,7 +49,7 @@ class SampleModel(BaseAsset):
     Methods
     -------
     assemble()
-        Validates the model components and assembles the molecular system, preparing it 
+        Validates the model components and assembles the molecular system, preparing it
         for simulation.
     """
 
@@ -62,13 +62,13 @@ class SampleModel(BaseAsset):
     ) -> None:
         """Initializes the model with the given structure, ions, name, and paths.
 
-        If no structure is provided, a default `Ring` is used. Loads the default solvent 
+        If no structure is provided, a default `Ring` is used. Loads the default solvent
         ("TIP3") and appends any provided ions to the model.
 
         Parameters
         ----------
         structure : Structure or None, optional
-            The structure to use for the model. If None, a default `Ring` structure is 
+            The structure to use for the model. If None, a default `Ring` structure is
             used.
         *ions : Ion
             Variable number of `Ion` objects (up to 2) to be added to the model.
@@ -88,23 +88,23 @@ class SampleModel(BaseAsset):
                 self.ions.append(ion)
 
     def assemble(self):
-        """Assemble the sample model. 
+        """Assemble the sample model.
 
-        This method prepares the molecular system for simulation by validating the 
-        structure and components, extracting component properties, configuring ions, 
+        This method prepares the molecular system for simulation by validating the
+        structure and components, extracting component properties, configuring ions,
         and invoking the assembly script.
 
         Raises
         ------
         TypeError
-            If the structure is neither a DiscreteStructure nor a Lattice with a 
+            If the structure is neither a DiscreteStructure nor a Lattice with a
             substructure.
         ValueError
-            If no components are present, if any component lacks sufficient paths, 
-            if atom numbers are missing or zero, or if counter-ions are not defined 
+            If no components are present, if any component lacks sufficient paths,
+            if atom numbers are missing or zero, or if counter-ions are not defined
             for all components.
         FileNotFoundError
-            If topology or structure files are missing for any component (fewer than 
+            If topology or structure files are missing for any component (fewer than
             2 paths).
         NotImplementedError
             If the number of ions is not 0 or 2.

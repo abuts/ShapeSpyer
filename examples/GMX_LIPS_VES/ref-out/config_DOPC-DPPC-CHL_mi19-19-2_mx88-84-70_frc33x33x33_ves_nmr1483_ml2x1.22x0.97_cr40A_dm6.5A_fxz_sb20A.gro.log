@@ -1,0 +1,384 @@
+
+INFO: input.py.parseCLI::
+    Verbose mode is OFF
+
+INFO: options.py.file::
+    User-provided input file name 'inp/DOPC-DPPC-CHL.gro'
+
+INFO: options.py.ext::
+    User-provided output file extension '.gro' (given separately or by default)
+
+INFO: options.py.rmin::
+    Input cavity radius 0.25 < 0.5 dmin = 0.65 nm for RINGS / RINGS0 Fill - reset to 0.5*dmin!
+
+INFO: options.py.__init__::
+    NOTE: Setting Layers[1] -> 1.22
+
+INFO: options.py.__init__::
+    NOTE: Setting Layers[2] -> 0.97
+
+INFO: options.py.fracs::
+    Species' fractions from input = []
+
+INFO: options.py.fracs::
+    Species' normalised fractions = []
+
+INFO: options.py.fracs::
+    Species' cumulative fractions = []
+
+INFO: input.py.parseCLI::
+    Given sbuff = 2.0 (2.0)
+
+INFO: options.py.fracs::
+    Species' fractions from input = [[1.0, 1.0, 1.0]]
+
+INFO: options.py.fracs::
+    Species' normalised fractions = [[0.3333333333333333, 0.3333333333333333, 0.3333333333333333]]
+
+INFO: options.py.fracs::
+    Species' cumulative fractions = [[0.3333333333333333, 0.6666666666666666, 1.0]]
+
+INFO: input.py.parseCLI::
+    Species' fractions = [[1.0, 1.0, 1.0]]
+
+INFO: shape_structure.py.main::
+    Check globals & defaults:
+    Pi = 3.141592653589793, 2*pi = 6.283185307179586, TINY = 1e-12, HUGE = 1e+100
+    BUFF = 2.0, DMIN = 0.65, RMIN = 4.0
+
+INFO: shape_structure.py.main::
+    Requested molecule names and ids: ['DOPC', 'DPPC', 'CHL'] -> DOPC & [1] -> 1
+
+INFO: shape_structure.py.main::
+    Requested shape 'bone' indices: [19, 19, 2] ... [88, 84, 70]
+
+INFO: shape_structure.py.main::
+    Using Nmol = 39
+
+INFO: shape_structure.py.main::
+    Using Nlay = 2
+
+INFO: shape_structure.py.main::
+    Dmin scale = 1.22
+
+INFO: shape_structure.py.main::
+    Rcav scale = 0.97
+
+INFO: shape_structure.py.main::
+    Using Nlay = 2
+
+INFO: shape_structure.py.main::
+    Using Dmin = 0.65 for min separation between heavy atoms
+
+INFO: shape_structure.py.main::
+    Using Rmin = 4.0 for target internal radius (if applicable)
+
+INFO: shape_structure.py.main::
+    Using Rbuf = 2.0 for solvation buffer
+
+INFO: shape_structure.py.main::
+    Doing: input 'inp/DOPC-DPPC-CHL.gro' => output 'None'
+
+INFO: utils.py.__init__::
+    Initial user-provided output name = None
+
+INFO: utils.py.__init__::
+    Flags: options.must_add_suffixes / shape_sfx / mol_suffixes = True / True / True
+
+INFO: utils.py._construct_shape_suffixes::
+    Suffixes to add to base file name = ['ves', 'ml2x1.22x0.97', 'cr40A', 'dm6.5A', 'fxz', 'sb20A']
+
+
+INFO: utils.py._construct_mol_suffixes::
+    res-names suffix = 'DOPC-DPPC-CHL'  based on unique names '['DOPC', 'DPPC', 'CHL']' ...
+
+INFO: utils.py.__init__::
+    input-based output file name = './config_DOPC-DPPC-CHL_mi19-19-2_mx88-84-70_frc33x33x33_ves_ml2x1.22x0.97_cr40A_dm6.5A_fxz_sb20A.gro'
+
+INFO: utils.py.__init__::
+    Created [] - empty (output) list of species
+
+INFO: iogro.py.readInMols::
+    Reading GRO file './inp/DOPC-DPPC-CHL.gro' from line # 0 (file is_open = True)...
+
+INFO: iogro.py.readInMols::
+    Adding new molecular species - 1, mspec = 1, nmols = 0
+
+INFO: iogro.py.readInMols::
+    Adding new molecular species - 2, mspec = 2, nmols = 0
+
+INFO: iogro.py.readInMols::
+    Adding new molecular species - 3, mspec = 3, nmols = 0
+
+INFO: iogro.py.readInMols::
+    File './inp/DOPC-DPPC-CHL.gro' successfully read: lines = 344, natms = 342 / 342, frame = 1
+
+INFO: utils.py.generate_shape::
+    Added MoleculeSet => { index: 0, name: 'DOPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: None;
+ rcog: None } to the output list of species
+
+INFO: utils.py.generate_shape::
+    Added MoleculeSet => { index: 1, name: 'DPPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: None;
+ rcog: None } to the output list of species
+
+INFO: utils.py.generate_shape::
+    Added MoleculeSet => { index: 2, name: 'CHL', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: None;
+ rcog: None } to the output list of species
+
+INFO: utils.py.order_species::
+    Read-in M_mols = 3, Mol_Names = ['DOPC', 'DPPC', 'CHL'], N_mols = [1, 1, 1], N_atms = [138, 130, 74], M_atms = 342
+
+INFO: protoshape.py.makeRings::
+    Number of molecules on 'equator':  lring = 39 <-> Rmin = 4.0
+
+INFO: protoshape.py.makeRings::
+    Number of rings (turns) in a ball: turns = 20
+
+INFO: protoshape.py.makeRings::
+    Number of (mono-)layers in a ball: layers = 0 / 2
+
+INFO: protoshape.py.makeRings::
+    Estimated molecule number = 460
+
+INFO: protoshape.py.sortMolsInserts::
+    Check estimated and actual molecule numbers: 459 =?= 460
+    frcd0 = [0.3333333333333333, 0.3333333333333333, 0.33333333333333337] -> counts = [153, 153, 153] -> 
+    frcdN = [0.3333333333333333, 0.3333333333333333, 0.3333333333333333]
+
+INFO: protoshape.py.makeRings::
+    Placing 0-th ring of 1 mols at zorg = -4.0, theta = -90.0, rmin = 2.4492935982947064e-16
+
+INFO: protoshape.py.makeRings::
+    Placing 1-th ring of 6 mols at zorg = -3.9454452136108893, theta = -80.52631578947368, rmin = 0.6583783611229359
+
+INFO: protoshape.py.makeRings::
+    Placing 2-th ring of 12 mols at zorg = -3.7832689668025385, theta = -71.05263157894737, rmin = 1.2987978768187343
+
+INFO: protoshape.py.makeRings::
+    Placing 3-th ring of 18 mols at zorg = -3.5178950048259563, theta = -61.578947368421055, rmin = 1.9037895721482938
+
+INFO: protoshape.py.makeRings::
+    Placing 4-th ring of 23 mols at zorg = -3.1565620375855743, theta = -52.10526315789474, rmin = 2.4568508507586713
+
+INFO: protoshape.py.makeRings::
+    Placing 5-th ring of 28 mols at zorg = -2.7091262865029644, theta = -42.631578947368425, rmin = 2.9428956426925263
+
+INFO: protoshape.py.makeRings::
+    Placing 6-th ring of 32 mols at zorg = -2.1877926324897077, theta = -33.15789473684211, rmin = 3.348665913050114
+
+INFO: protoshape.py.makeRings::
+    Placing 7-th ring of 35 mols at zorg = -1.6067816986118781, theta = -23.684210526315795, rmin = 3.6630933066202296
+
+INFO: protoshape.py.makeRings::
+    Placing 8-th ring of 37 mols at zorg = -0.981941948563197, theta = -14.21052631578948, rmin = 3.8776010637573215
+
+INFO: protoshape.py.makeRings::
+    Placing 9-th ring of 38 mols at zorg = -0.3303173818893298, theta = -4.736842105263165, rmin = 3.9863379720266794
+
+INFO: protoshape.py.makeRings::
+    Placing 10-th ring of 38 mols at zorg = 0.3303173818893288, theta = 4.73684210526315, rmin = 3.9863379720266794
+
+INFO: protoshape.py.makeRings::
+    Placing 11-th ring of 37 mols at zorg = 0.981941948563196, theta = 14.210526315789465, rmin = 3.877601063757322
+
+INFO: protoshape.py.makeRings::
+    Placing 12-th ring of 35 mols at zorg = 1.6067816986118773, theta = 23.68421052631578, rmin = 3.66309330662023
+
+INFO: protoshape.py.makeRings::
+    Placing 13-th ring of 32 mols at zorg = 2.187792632489707, theta = 33.157894736842096, rmin = 3.3486659130501146
+
+INFO: protoshape.py.makeRings::
+    Placing 14-th ring of 28 mols at zorg = 2.709126286502964, theta = 42.63157894736841, rmin = 2.942895642692527
+
+INFO: protoshape.py.makeRings::
+    Placing 15-th ring of 23 mols at zorg = 3.156562037585574, theta = 52.105263157894726, rmin = 2.456850850758672
+
+INFO: protoshape.py.makeRings::
+    Placing 16-th ring of 18 mols at zorg = 3.517895004825956, theta = 61.57894736842104, rmin = 1.9037895721482954
+
+INFO: protoshape.py.makeRings::
+    Placing 17-th ring of 12 mols at zorg = 3.783268966802538, theta = 71.05263157894736, rmin = 1.2987978768187352
+
+INFO: protoshape.py.makeRings::
+    Placing 18-th ring of 6 mols at zorg = 3.9454452136108893, theta = 80.52631578947367, rmin = 0.6583783611229368
+
+INFO: protoshape.py.makeRings::
+    Placing 19-th ring of 1 mols at zorg = 4.0, theta = 89.99999999999999, rmin = 1.133107779529596e-15
+
+INFO: protoshape.py.makeRings::
+    Outer layer (1) rmin -> (4.0 + 2.752560444386278 + 0.793) * 0.97 = 7.31919363105469
+
+INFO: protoshape.py.makeRings::
+    Number of molecules on 'equator':  lring = 57 <-> Rmin = 7.31919363105469
+
+INFO: protoshape.py.makeRings::
+    Number of rings (turns) in a ball: turns = 29
+
+INFO: protoshape.py.makeRings::
+    Number of (mono-)layers in a ball: layers = 1 / 2
+
+INFO: protoshape.py.makeRings::
+    Estimated molecule number = 1023
+
+INFO: protoshape.py.sortMolsInserts::
+    Check estimated and actual molecule numbers: 1023 =?= 1023
+    frcd0 = [0.3333333333333333, 0.3333333333333333, 0.33333333333333337] -> counts = [341, 341, 341] -> 
+    frcdN = [0.3333333333333333, 0.3333333333333333, 0.3333333333333333]
+
+INFO: protoshape.py.makeRings::
+    Placing 0-th ring of 1 mols at zorg = -7.31919363105469, theta = -90.0, rmin = 4.48171352630541e-16
+
+INFO: protoshape.py.makeRings::
+    Placing 1-th ring of 6 mols at zorg = -7.273172077751902, theta = -83.57142857142857, rmin = 0.8194896803997063
+
+INFO: protoshape.py.makeRings::
+    Placing 2-th ring of 12 mols at zorg = -7.135686165578649, theta = -77.14285714285714, rmin = 1.6286738025893979
+
+INFO: protoshape.py.makeRings::
+    Placing 3-th ring of 19 mols at zorg = -6.908464859651694, theta = -70.71428571428571, rmin = 2.4173764067329766
+
+INFO: protoshape.py.makeRings::
+    Placing 4-th ring of 25 mols at zorg = -6.594365599729939, theta = -64.28571428571428, rmin = 3.1756790999674274
+
+INFO: protoshape.py.makeRings::
+    Placing 5-th ring of 30 mols at zorg = -6.197338366251539, theta = -57.85714285714285, rmin = 3.8940457859478546
+
+INFO: protoshape.py.makeRings::
+    Placing 6-th ring of 36 mols at zorg = -5.722376007038049, theta = -51.428571428571416, rmin = 4.563442586791994
+
+INFO: protoshape.py.makeRings::
+    Placing 7-th ring of 41 mols at zorg = -5.175451449336159, theta = -44.999999999999986, rmin = 5.175451449336162
+
+INFO: protoshape.py.makeRings::
+    Placing 8-th ring of 45 mols at zorg = -4.563442586791992, theta = -38.571428571428555, rmin = 5.722376007038051
+
+INFO: protoshape.py.makeRings::
+    Placing 9-th ring of 49 mols at zorg = -3.89404578594785, theta = -32.142857142857125, rmin = 6.197338366251541
+
+INFO: protoshape.py.makeRings::
+    Placing 10-th ring of 52 mols at zorg = -3.1756790999674234, theta = -25.714285714285694, rmin = 6.594365599729941
+
+INFO: protoshape.py.makeRings::
+    Placing 11-th ring of 54 mols at zorg = -2.4173764067329735, theta = -19.285714285714263, rmin = 6.908464859651695
+
+INFO: protoshape.py.makeRings::
+    Placing 12-th ring of 56 mols at zorg = -1.6286738025893948, theta = -12.857142857142835, rmin = 7.13568616557865
+
+INFO: protoshape.py.makeRings::
+    Placing 13-th ring of 57 mols at zorg = -0.8194896803997029, theta = -6.428571428571406, rmin = 7.273172077751902
+
+INFO: protoshape.py.makeRings::
+    Placing 14-th ring of 57 mols at zorg = 2.9499466991604788e-15, theta = 2.3092638912203256e-14, rmin = 7.31919363105469
+
+INFO: protoshape.py.makeRings::
+    Placing 15-th ring of 57 mols at zorg = 0.8194896803997089, theta = 6.428571428571452, rmin = 7.2731720777519016
+
+INFO: protoshape.py.makeRings::
+    Placing 16-th ring of 56 mols at zorg = 1.6286738025894005, theta = 12.85714285714288, rmin = 7.135686165578648
+
+INFO: protoshape.py.makeRings::
+    Placing 17-th ring of 54 mols at zorg = 2.4173764067329793, theta = 19.28571428571431, rmin = 6.908464859651693
+
+INFO: protoshape.py.makeRings::
+    Placing 18-th ring of 52 mols at zorg = 3.1756790999674283, theta = 25.714285714285737, rmin = 6.594365599729938
+
+INFO: protoshape.py.makeRings::
+    Placing 19-th ring of 49 mols at zorg = 3.894045785947855, theta = 32.14285714285717, rmin = 6.197338366251538
+
+INFO: protoshape.py.makeRings::
+    Placing 20-th ring of 45 mols at zorg = 4.563442586791995, theta = 38.5714285714286, rmin = 5.722376007038048
+
+INFO: protoshape.py.makeRings::
+    Placing 21-th ring of 41 mols at zorg = 5.175451449336164, theta = 45.00000000000003, rmin = 5.175451449336157
+
+INFO: protoshape.py.makeRings::
+    Placing 22-th ring of 36 mols at zorg = 5.7223760070380525, theta = 51.42857142857146, rmin = 4.56344258679199
+
+INFO: protoshape.py.makeRings::
+    Placing 23-th ring of 30 mols at zorg = 6.197338366251542, theta = 57.85714285714289, rmin = 3.894045785947849
+
+INFO: protoshape.py.makeRings::
+    Placing 24-th ring of 25 mols at zorg = 6.594365599729942, theta = 64.28571428571432, rmin = 3.175679099967422
+
+INFO: protoshape.py.makeRings::
+    Placing 25-th ring of 19 mols at zorg = 6.908464859651695, theta = 70.71428571428575, rmin = 2.4173764067329717
+
+INFO: protoshape.py.makeRings::
+    Placing 26-th ring of 12 mols at zorg = 7.13568616557865, theta = 77.14285714285718, rmin = 1.6286738025893932
+
+INFO: protoshape.py.makeRings::
+    Placing 27-th ring of 6 mols at zorg = 7.273172077751902, theta = 83.57142857142861, rmin = 0.8194896803997015
+
+INFO: protoshape.py.makeRings::
+    Placing 28-th ring of 1 mols at zorg = 7.31919363105469, theta = 90.00000000000004, rmin = -6.0525784800788345e-15
+
+INFO: utils.py._calc_mols_num::
+    Total number of molecules = 1483
+
+INFO: utils.py._calc_mols_num::
+    Molecule distribution = [494, 494, 495]
+
+INFO: utils.py.update_nmr_suffix::
+    Replacing '_ves' -> '_ves_nmr1483' in the output file name ...
+
+INFO: utils.py.__init__::
+    MolSys resetting mass (a.u.) of all 169022 atoms -> 942347.830799998 (isMassElems = True)
+
+INFO: protomoleculeset.py.updateRvecs::
+    Skipping 'undo PBC' for molecules in set 'DOPC': box = None & isMolSetPBC = False & isMolPBC = False
+
+INFO: protomoleculeset.py.updateRvecs::
+    Skipping 'undo PBC' for molecules in set 'DPPC': box = None & isMolSetPBC = False & isMolPBC = False
+
+INFO: protomoleculeset.py.updateRvecs::
+    Skipping 'undo PBC' for molecules in set 'CHL': box = None & isMolSetPBC = False & isMolPBC = False
+
+INFO: utils.py.place::
+    MolSys initial Rcom = Vec3[0.07899777, -0.0289998, -0.01763879]
+
+INFO: utils.py.place::
+    MolSys initial Rcog = Vec3[0.00353334, -0.00333271, -0.05950001]
+
+INFO: utils.py._move_structure::
+    MolSys cbox before solvbuffer = [21.3727127  21.24335337 21.38767992]
+
+INFO: utils.py._move_structure::
+    MolSys cbox after solvbuffer = [23.38767992 23.38767992 23.38767992]
+
+INFO: utils.py._move_structure::
+    MolSys rcob = [0.00748361001494402, -0.016790178721926452, 8.881784197001252e-16]
+    MolSys hbox = [11.69383996 11.69383996 11.69383996]
+    MolSys orig = [11.69383996 11.69383996 11.69383996] + [0.0, 0.0, 0.0]
+
+INFO: protomoleculeset.py.updateRvecs::
+    Undoing PBC for molecules in set 'DOPC': box = [23.38767992 23.38767992 23.38767992] & isMolSetPBC = False & isMolPBC = True
+
+INFO: protomoleculeset.py.updateRvecs::
+    Undoing PBC for molecules in set 'DPPC': box = [23.38767992 23.38767992 23.38767992] & isMolSetPBC = False & isMolPBC = True
+
+INFO: protomoleculeset.py.updateRvecs::
+    Undoing PBC for molecules in set 'CHL': box = [23.38767992 23.38767992 23.38767992] & isMolSetPBC = False & isMolPBC = True
+
+INFO: utils.py._move_structure::
+    MolSys *PBC* Rcom = Vec3[0.07899777, -0.0289998, -0.01763879]
+
+INFO: utils.py._move_structure::
+    MolSys *PBC* Rcog = Vec3[0.00353334, -0.00333271, -0.05950001]
+
+INFO: utils.py._move_structure::
+    MolSys placing structure COG at [11.69383996 11.69383996 11.69383996] ...
+
+INFO: protomoleculeset.py.updateRvecs::
+    Undoing PBC for molecules in set 'DOPC': box = [23.38767992 23.38767992 23.38767992] & isMolSetPBC = False & isMolPBC = True
+
+INFO: protomoleculeset.py.updateRvecs::
+    Undoing PBC for molecules in set 'DPPC': box = [23.38767992 23.38767992 23.38767992] & isMolSetPBC = False & isMolPBC = True
+
+INFO: protomoleculeset.py.updateRvecs::
+    Undoing PBC for molecules in set 'CHL': box = [23.38767992 23.38767992 23.38767992] & isMolSetPBC = False & isMolPBC = True
+
+INFO: iogro.py.writeOutMols::
+    Writing GRO file './config_DOPC-DPPC-CHL_mi19-19-2_mx88-84-70_frc33x33x33_ves_nmr1483_ml2x1.22x0.97_cr40A_dm6.5A_fxz_sb20A.gro' from line # 0 with 169022 atoms in total ...

@@ -7,8 +7,9 @@ from shapes.basics.utils import Generator, LogListener, LogConfiguration
 
 
 def main(argv: list[str] = sys.argv):
-    
-    logger = LogConfiguration().logger
+    log_file = "densities.log"
+    logger = LogConfiguration(file_name=log_file).logger
+    #logger = LogConfiguration().logger
 
     options = Options()
     inpPars = InputParser()
@@ -16,6 +17,7 @@ def main(argv: list[str] = sys.argv):
     options.shape.add_listener(listener)
     options.molecule.add_listener(listener)
 
+    logger.info("Parsing input parameters (from CLI or YAML) ...")
     try:
         options = inpPars.parseCLI(argv, options)
         listener = LogListener()
@@ -36,6 +38,7 @@ def main(argv: list[str] = sys.argv):
         logger.exception(e)
         sys.exit(2)
 
+    os.rename(log_file, f"{gen.writer_handler.dfout}.log")
 
 if __name__ == "__main__":
     main()

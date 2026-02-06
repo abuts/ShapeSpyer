@@ -7612,7 +7612,7 @@ but also seeding coordinate files for ionic species (e.g. <code>single_ion*.gro<
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>/home/andrey/PycharmProjects/shapes-examples/SDS-tut
+<pre>/home/user/shapespyer/examples/GMX_SDS_Ball
 
 inp		 ref-equil-ball		SDS_Tutorial_1w.ipynb
 input-dump.yaml  ref-equil-ball.tar.xz	SDS_Tutorial_2w.ipynb
@@ -7905,7 +7905,7 @@ ref-equil-ball/toppar/single-ionNAT.gro
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>/home/andrey/PycharmProjects/shapes-examples/SDS-tut/usr-ball
+<pre>/home/user/shapespyer/examples/GMX_SDS_Ball/usr-ball
 BRA.itp    equil0.mdp  equil4.mdp      NAT.itp		  single-ionNAT.gro
 CLA.itp    equil1.mdp  equil5.mdp      SDS.itp		  TIP3.itp
 CTA10.itp  equil2.mdp  equil6.mdp      single-ionBRA.gro
@@ -8022,7 +8022,7 @@ CTA.itp    equil3.mdp  forcefield.itp  single-ionCLA.gro
 
 Executable:   /usr/local/gromacs/bin/gmx
 Data prefix:  /usr/local/gromacs
-Working dir:  /home/andrey/PycharmProjects/shapes-examples/SDS-tut/usr-ball
+Working dir:  /home/user/shapespyer/examples/GMX_SDS_Ball/usr-ball
 Command line:
   gmx insert-molecules -f SDS80.gro -ci ./toppar/single-ionNAT.gro -o SDS80-ions80.gro -nmol 80 -try 10
 
@@ -8125,7 +8125,7 @@ GROMACS reminds you: "Making merry out of nothing, like in refugee camp" (Gogol 
 
 Executable:   /usr/local/gromacs/bin/gmx
 Data prefix:  /usr/local/gromacs
-Working dir:  /home/andrey/PycharmProjects/shapes-examples/SDS-tut/usr-ball
+Working dir:  /home/user/shapespyer/examples/GMX_SDS_Ball/usr-ball
 Command line:
   gmx solvate -cp SDS80-ions80.gro -cs spc216.gro -o SDS80-ions80-wspce.gro
 
@@ -8156,7 +8156,7 @@ GROMACS reminds you: "Making merry out of nothing, like in refugee camp" (Gogol 
 
 Executable:   /usr/local/gromacs/bin/gmx
 Data prefix:  /usr/local/gromacs
-Working dir:  /home/andrey/PycharmProjects/shapes-examples/SDS-tut/usr-ball
+Working dir:  /home/user/shapespyer/examples/GMX_SDS_Ball/usr-ball
 Command line:
   gmx solvate -cp SDS80-NAT80-wTIP3.gro -cs spc216.gro -o SDS80-NAT80-wTIP3-wspce.gro
 
@@ -8574,7 +8574,7 @@ tree similar to the one in the reference location <code>ref-equil-ball</code>.</
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>/home/andrey/PycharmProjects/shapes-examples/SDS-tut/ref-equil-ball
+<pre>/home/user/shapespyer/examples/GMX_SDS_Ball/ref-equil-ball
 SDS80-NAT80-wTIP3.top	      SDS80.gro				   eq0
 SDS80-NAT80-wTIP3-posres.gro  nohup.out				   eq1
 SDS80-NAT80-wTIP3.ndx	      mdout.mdp				   eq2
@@ -8896,7 +8896,7 @@ and call for <code>gmx-ana-gyration</code>. But, before launching it, change to 
 
 Executable:   /usr/local/gromacs/bin/gmx
 Data prefix:  /usr/local/gromacs
-Working dir:  /home/andrey/PycharmProjects/shapes-examples/SDS-tut/ref-equil-ball/eq0
+Working dir:  /home/user/shapespyer/examples/GMX_SDS_Ball/ref-equil-ball/eq0
 Command line:
   gmx gyrate -f SDS80-NAT80-wTIP3-eq0-CC-PBC.gro -s SDS80-NAT80-wTIP3-eq0.tpr -n SDS80-NAT80-wTIP3-eq0.ndx -o SDS80-NAT80-wTIP3-eq0-CC-PBC-gro_GyrRXYZ.xvg
 
@@ -8918,7 +8918,7 @@ GROMACS reminds you: "Come and play on the hospital roof, I got something that's
 
 Executable:   /usr/local/gromacs/bin/gmx
 Data prefix:  /usr/local/gromacs
-Working dir:  /home/andrey/PycharmProjects/shapes-examples/SDS-tut/ref-equil-ball/eq1
+Working dir:  /home/user/shapespyer/examples/GMX_SDS_Ball/ref-equil-ball/eq1
 Command line:
   gmx trjconv -f SDS80-NAT80-wTIP3-eq1.gro -o SDS80-NAT80-wTIP3-eq1-CC.gro -s SDS80-NAT80-wTIP3-eq1.tpr -n SDS80-NAT80-wTIP3-eq1.ndx -pbc cluster -center
 
@@ -8954,7 +8954,7 @@ GROMACS reminds you: "Come and play on the hospital roof, I got something that's
 
 Executable:   /usr/local/gromacs/bin/gmx
 Data prefix:  /usr/local/gromacs
-Working dir:  /home/andrey/PycharmProjects/shapes-examples/SDS-tut/ref-equil-ball/eq1
+Working dir:  /home/user/shapespyer/examples/GMX_SDS_Ball/ref-equil-ball/eq1
 Command line:
   gmx trjconv -f SDS80-NAT80-wTIP3-eq1-CC.gro -o SDS80-NAT80-wTIP3-eq1-CC-PBC.gro -s SDS80-NAT80-wTIP3-eq1.tpr -n SDS80-NAT80-wTIP3-eq1.ndx -pbc mol
 
@@ -8980,7 +8980,7 @@ GROMACS reminds you: "Come and play on the hospital roof, I got something that's
 
 Executable:   /usr/local/gromacs/bin/gmx
 Data prefix:  /usr/local/gromacs
-Working dir:  /home/andrey/PycharmProjects/shapes-examples/SDS-tut/ref-equil-ball/eq1
+Working dir:  /home/user/shapespyer/examples/GMX_SDS_Ball/ref-equil-ball/eq1
 Command line:
   gmx gyrate -f SDS80-NAT80-wTIP3-eq1-CC-PBC.gro -s SDS80-NAT80-wTIP3-eq1.tpr -n SDS80-NAT80-wTIP3-eq1.ndx -o SDS80-NAT80-wTIP3-eq1-CC-PBC-gro_GyrRXYZ.xvg
 
@@ -9000,7 +9000,7 @@ GROMACS reminds you: "Come and play on the hospital roof, I got something that's
 
 Executable:   /usr/local/gromacs/bin/gmx
 Data prefix:  /usr/local/gromacs
-Working dir:  /home/andrey/PycharmProjects/shapes-examples/SDS-tut/ref-equil-ball/eq2
+Working dir:  /home/user/shapespyer/examples/GMX_SDS_Ball/ref-equil-ball/eq2
 Command line:
   gmx trjconv -f SDS80-NAT80-wTIP3-eq2.gro -o SDS80-NAT80-wTIP3-eq2-CC.gro -s SDS80-NAT80-wTIP3-eq2.tpr -n SDS80-NAT80-wTIP3-eq2.ndx -pbc cluster -center
 
@@ -9036,7 +9036,7 @@ GROMACS reminds you: "Come and play on the hospital roof, I got something that's
 
 Executable:   /usr/local/gromacs/bin/gmx
 Data prefix:  /usr/local/gromacs
-Working dir:  /home/andrey/PycharmProjects/shapes-examples/SDS-tut/ref-equil-ball/eq2
+Working dir:  /home/user/shapespyer/examples/GMX_SDS_Ball/ref-equil-ball/eq2
 Command line:
   gmx trjconv -f SDS80-NAT80-wTIP3-eq2-CC.gro -o SDS80-NAT80-wTIP3-eq2-CC-PBC.gro -s SDS80-NAT80-wTIP3-eq2.tpr -n SDS80-NAT80-wTIP3-eq2.ndx -pbc mol
 
@@ -9062,7 +9062,7 @@ GROMACS reminds you: "Come and play on the hospital roof, I got something that's
 
 Executable:   /usr/local/gromacs/bin/gmx
 Data prefix:  /usr/local/gromacs
-Working dir:  /home/andrey/PycharmProjects/shapes-examples/SDS-tut/ref-equil-ball/eq2
+Working dir:  /home/user/shapespyer/examples/GMX_SDS_Ball/ref-equil-ball/eq2
 Command line:
   gmx gyrate -f SDS80-NAT80-wTIP3-eq2-CC-PBC.gro -s SDS80-NAT80-wTIP3-eq2.tpr -n SDS80-NAT80-wTIP3-eq2.ndx -o SDS80-NAT80-wTIP3-eq2-CC-PBC-gro_GyrRXYZ.xvg
 
@@ -9082,7 +9082,7 @@ GROMACS reminds you: "Come and play on the hospital roof, I got something that's
 
 Executable:   /usr/local/gromacs/bin/gmx
 Data prefix:  /usr/local/gromacs
-Working dir:  /home/andrey/PycharmProjects/shapes-examples/SDS-tut/ref-equil-ball/eq3
+Working dir:  /home/user/shapespyer/examples/GMX_SDS_Ball/ref-equil-ball/eq3
 Command line:
   gmx trjconv -f SDS80-NAT80-wTIP3-eq3.gro -o SDS80-NAT80-wTIP3-eq3-CC.gro -s SDS80-NAT80-wTIP3-eq3.tpr -n SDS80-NAT80-wTIP3-eq3.ndx -pbc cluster -center
 
@@ -9118,7 +9118,7 @@ GROMACS reminds you: "I don't want to achieve immortality through my work... I w
 
 Executable:   /usr/local/gromacs/bin/gmx
 Data prefix:  /usr/local/gromacs
-Working dir:  /home/andrey/PycharmProjects/shapes-examples/SDS-tut/ref-equil-ball/eq3
+Working dir:  /home/user/shapespyer/examples/GMX_SDS_Ball/ref-equil-ball/eq3
 Command line:
   gmx trjconv -f SDS80-NAT80-wTIP3-eq3-CC.gro -o SDS80-NAT80-wTIP3-eq3-CC-PBC.gro -s SDS80-NAT80-wTIP3-eq3.tpr -n SDS80-NAT80-wTIP3-eq3.ndx -pbc mol
 
@@ -9144,7 +9144,7 @@ GROMACS reminds you: "I don't want to achieve immortality through my work... I w
 
 Executable:   /usr/local/gromacs/bin/gmx
 Data prefix:  /usr/local/gromacs
-Working dir:  /home/andrey/PycharmProjects/shapes-examples/SDS-tut/ref-equil-ball/eq3
+Working dir:  /home/user/shapespyer/examples/GMX_SDS_Ball/ref-equil-ball/eq3
 Command line:
   gmx gyrate -f SDS80-NAT80-wTIP3-eq3-CC-PBC.gro -s SDS80-NAT80-wTIP3-eq3.tpr -n SDS80-NAT80-wTIP3-eq3.ndx -o SDS80-NAT80-wTIP3-eq3-CC-PBC-gro_GyrRXYZ.xvg
 
@@ -9164,7 +9164,7 @@ GROMACS reminds you: "I don't want to achieve immortality through my work... I w
 
 Executable:   /usr/local/gromacs/bin/gmx
 Data prefix:  /usr/local/gromacs
-Working dir:  /home/andrey/PycharmProjects/shapes-examples/SDS-tut/ref-equil-ball/eq4
+Working dir:  /home/user/shapespyer/examples/GMX_SDS_Ball/ref-equil-ball/eq4
 Command line:
   gmx trjconv -f SDS80-NAT80-wTIP3-eq4.gro -o SDS80-NAT80-wTIP3-eq4-CC.gro -s SDS80-NAT80-wTIP3-eq4.tpr -n SDS80-NAT80-wTIP3-eq4.ndx -pbc cluster -center
 
@@ -9200,7 +9200,7 @@ GROMACS reminds you: "I don't want to achieve immortality through my work... I w
 
 Executable:   /usr/local/gromacs/bin/gmx
 Data prefix:  /usr/local/gromacs
-Working dir:  /home/andrey/PycharmProjects/shapes-examples/SDS-tut/ref-equil-ball/eq4
+Working dir:  /home/user/shapespyer/examples/GMX_SDS_Ball/ref-equil-ball/eq4
 Command line:
   gmx trjconv -f SDS80-NAT80-wTIP3-eq4-CC.gro -o SDS80-NAT80-wTIP3-eq4-CC-PBC.gro -s SDS80-NAT80-wTIP3-eq4.tpr -n SDS80-NAT80-wTIP3-eq4.ndx -pbc mol
 
@@ -9226,7 +9226,7 @@ GROMACS reminds you: "I don't want to achieve immortality through my work... I w
 
 Executable:   /usr/local/gromacs/bin/gmx
 Data prefix:  /usr/local/gromacs
-Working dir:  /home/andrey/PycharmProjects/shapes-examples/SDS-tut/ref-equil-ball/eq4
+Working dir:  /home/user/shapespyer/examples/GMX_SDS_Ball/ref-equil-ball/eq4
 Command line:
   gmx gyrate -f SDS80-NAT80-wTIP3-eq4-CC-PBC.gro -s SDS80-NAT80-wTIP3-eq4.tpr -n SDS80-NAT80-wTIP3-eq4.ndx -o SDS80-NAT80-wTIP3-eq4-CC-PBC-gro_GyrRXYZ.xvg
 
@@ -9246,7 +9246,7 @@ GROMACS reminds you: "I don't want to achieve immortality through my work... I w
 
 Executable:   /usr/local/gromacs/bin/gmx
 Data prefix:  /usr/local/gromacs
-Working dir:  /home/andrey/PycharmProjects/shapes-examples/SDS-tut/ref-equil-ball/eq5
+Working dir:  /home/user/shapespyer/examples/GMX_SDS_Ball/ref-equil-ball/eq5
 Command line:
   gmx trjconv -f SDS80-NAT80-wTIP3-eq5.gro -o SDS80-NAT80-wTIP3-eq5-CC.gro -s SDS80-NAT80-wTIP3-eq5.tpr -n SDS80-NAT80-wTIP3-eq5.ndx -pbc cluster -center
 
@@ -9282,7 +9282,7 @@ GROMACS reminds you: "I don't want to achieve immortality through my work... I w
 
 Executable:   /usr/local/gromacs/bin/gmx
 Data prefix:  /usr/local/gromacs
-Working dir:  /home/andrey/PycharmProjects/shapes-examples/SDS-tut/ref-equil-ball/eq5
+Working dir:  /home/user/shapespyer/examples/GMX_SDS_Ball/ref-equil-ball/eq5
 Command line:
   gmx trjconv -f SDS80-NAT80-wTIP3-eq5-CC.gro -o SDS80-NAT80-wTIP3-eq5-CC-PBC.gro -s SDS80-NAT80-wTIP3-eq5.tpr -n SDS80-NAT80-wTIP3-eq5.ndx -pbc mol
 
@@ -9308,7 +9308,7 @@ GROMACS reminds you: "I don't want to achieve immortality through my work... I w
 
 Executable:   /usr/local/gromacs/bin/gmx
 Data prefix:  /usr/local/gromacs
-Working dir:  /home/andrey/PycharmProjects/shapes-examples/SDS-tut/ref-equil-ball/eq5
+Working dir:  /home/user/shapespyer/examples/GMX_SDS_Ball/ref-equil-ball/eq5
 Command line:
   gmx gyrate -f SDS80-NAT80-wTIP3-eq5-CC-PBC.gro -s SDS80-NAT80-wTIP3-eq5.tpr -n SDS80-NAT80-wTIP3-eq5.ndx -o SDS80-NAT80-wTIP3-eq5-CC-PBC-gro_GyrRXYZ.xvg
 
@@ -9433,7 +9433,7 @@ stages is illustrated below.</p>
 
 Executable:   /usr/local/gromacs/bin/gmx
 Data prefix:  /usr/local/gromacs
-Working dir:  /home/andrey/PycharmProjects/shapes-examples/SDS-tut/ref-equil-ball/eq0
+Working dir:  /home/user/shapespyer/examples/GMX_SDS_Ball/ref-equil-ball/eq0
 Command line:
   gmx gyrate -p -f SDS80-NAT80-wTIP3-eq0-CC-PBC.gro -s SDS80-NAT80-wTIP3-eq0.tpr -n SDS80-NAT80-wTIP3-eq0.ndx -o SDS80-NAT80-wTIP3-eq0-CC-PBC-gro_GyrRXYZ-PCA.xvg
 
@@ -9453,7 +9453,7 @@ GROMACS reminds you: "Trying is the first step towards failure." (Homer Simpson)
 
 Executable:   /usr/local/gromacs/bin/gmx
 Data prefix:  /usr/local/gromacs
-Working dir:  /home/andrey/PycharmProjects/shapes-examples/SDS-tut/ref-equil-ball/eq1
+Working dir:  /home/user/shapespyer/examples/GMX_SDS_Ball/ref-equil-ball/eq1
 Command line:
   gmx gyrate -p -f SDS80-NAT80-wTIP3-eq1-CC-PBC.gro -s SDS80-NAT80-wTIP3-eq1.tpr -n SDS80-NAT80-wTIP3-eq1.ndx -o SDS80-NAT80-wTIP3-eq1-CC-PBC-gro_GyrRXYZ-PCA.xvg
 
@@ -9473,7 +9473,7 @@ GROMACS reminds you: "Trying is the first step towards failure." (Homer Simpson)
 
 Executable:   /usr/local/gromacs/bin/gmx
 Data prefix:  /usr/local/gromacs
-Working dir:  /home/andrey/PycharmProjects/shapes-examples/SDS-tut/ref-equil-ball/eq2
+Working dir:  /home/user/shapespyer/examples/GMX_SDS_Ball/ref-equil-ball/eq2
 Command line:
   gmx gyrate -p -f SDS80-NAT80-wTIP3-eq2-CC-PBC.gro -s SDS80-NAT80-wTIP3-eq2.tpr -n SDS80-NAT80-wTIP3-eq2.ndx -o SDS80-NAT80-wTIP3-eq2-CC-PBC-gro_GyrRXYZ-PCA.xvg
 
@@ -9493,7 +9493,7 @@ GROMACS reminds you: "Trying is the first step towards failure." (Homer Simpson)
 
 Executable:   /usr/local/gromacs/bin/gmx
 Data prefix:  /usr/local/gromacs
-Working dir:  /home/andrey/PycharmProjects/shapes-examples/SDS-tut/ref-equil-ball/eq3
+Working dir:  /home/user/shapespyer/examples/GMX_SDS_Ball/ref-equil-ball/eq3
 Command line:
   gmx gyrate -p -f SDS80-NAT80-wTIP3-eq3-CC-PBC.gro -s SDS80-NAT80-wTIP3-eq3.tpr -n SDS80-NAT80-wTIP3-eq3.ndx -o SDS80-NAT80-wTIP3-eq3-CC-PBC-gro_GyrRXYZ-PCA.xvg
 
@@ -9513,7 +9513,7 @@ GROMACS reminds you: "Trying is the first step towards failure." (Homer Simpson)
 
 Executable:   /usr/local/gromacs/bin/gmx
 Data prefix:  /usr/local/gromacs
-Working dir:  /home/andrey/PycharmProjects/shapes-examples/SDS-tut/ref-equil-ball/eq4
+Working dir:  /home/user/shapespyer/examples/GMX_SDS_Ball/ref-equil-ball/eq4
 Command line:
   gmx gyrate -p -f SDS80-NAT80-wTIP3-eq4-CC-PBC.gro -s SDS80-NAT80-wTIP3-eq4.tpr -n SDS80-NAT80-wTIP3-eq4.ndx -o SDS80-NAT80-wTIP3-eq4-CC-PBC-gro_GyrRXYZ-PCA.xvg
 
@@ -9533,7 +9533,7 @@ GROMACS reminds you: "Trying is the first step towards failure." (Homer Simpson)
 
 Executable:   /usr/local/gromacs/bin/gmx
 Data prefix:  /usr/local/gromacs
-Working dir:  /home/andrey/PycharmProjects/shapes-examples/SDS-tut/ref-equil-ball/eq5
+Working dir:  /home/user/shapespyer/examples/GMX_SDS_Ball/ref-equil-ball/eq5
 Command line:
   gmx gyrate -p -f SDS80-NAT80-wTIP3-eq5-CC-PBC.gro -s SDS80-NAT80-wTIP3-eq5.tpr -n SDS80-NAT80-wTIP3-eq5.ndx -o SDS80-NAT80-wTIP3-eq5-CC-PBC-gro_GyrRXYZ-PCA.xvg
 
@@ -9749,7 +9749,7 @@ ana-solvent [-d &lt;dio&gt;] -i &lt;inp&gt; -o &lt;out&gt; -x &lt;ext&gt; -s &lt
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>/home/andrey/PycharmProjects/shapes-examples/SDS-tut/ref-equil-ball
+<pre>/home/user/shapespyer/examples/GMX_SDS_Ball/ref-equil-ball
 eq0/config_TIP3_Rc_3.3nm.gro  eq0/SDS80-NAT80-wTIP3-eq0_TIP3_Rc_1.0nm.gro
 </pre>
 </div>
@@ -9962,7 +9962,7 @@ NOTE4: With the atom name(s) given, i.e. the 6-th (last) argument is present,
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>/home/andrey/PycharmProjects/shapes-examples/SDS-tut/ref-equil-ball
+<pre>/home/user/shapespyer/examples/GMX_SDS_Ball/ref-equil-ball
 </pre>
 </div>
 </div>
@@ -10300,7 +10300,7 @@ at stages <code>eq0</code> and <code>eq1</code> are displaced towards its exteri
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>/home/andrey/PycharmProjects/shapes-examples/SDS-tut/ref-equil-ball/eq0
+<pre>/home/user/shapespyer/examples/GMX_SDS_Ball/ref-equil-ball/eq0
 SDS80-NAT80-wTIP3-eq0-CC-PBC_mden_ATM.dat
 SDS80-NAT80-wTIP3-eq0-CC-PBC_mden_ATM-H2O.dat
 SDS80-NAT80-wTIP3-eq0-CC-PBC_mden_C.dat
@@ -10329,7 +10329,7 @@ SDS80-NAT80-wTIP3-eq0-CC-PBC_nsld_H.dat
 SDS80-NAT80-wTIP3-eq0-CC-PBC_nsld_O.dat
 SDS80-NAT80-wTIP3-eq0-CC-PBC_nsld_S.dat
 SDS80-NAT80-wTIP3-eq0-CC-PBC_nsld_SO4.dat
-/home/andrey/PycharmProjects/shapes-examples/SDS-tut/ref-equil-ball
+/home/user/shapespyer/examples/GMX_SDS_Ball/ref-equil-ball
 </pre>
 </div>
 </div>

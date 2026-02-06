@@ -22,6 +22,9 @@
    example-cta-gmx
    example-sds-cta-gmx
    example-dppc-tails
+   example-popc-chol-gmx
+   example-lips-ves-gmx
+   example-dppc-dlf2gmx
    example-sds-dpd
    example-popc-namd
    modules

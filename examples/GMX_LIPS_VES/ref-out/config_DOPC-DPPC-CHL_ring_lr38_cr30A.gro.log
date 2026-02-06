@@ -1,0 +1,158 @@
+
+INFO: input.py.parseCLI::
+    Verbose mode is OFF
+
+INFO: options.py.file::
+    User-provided input file name 'inp/DOPC-DPPC-CHL.gro'
+
+INFO: options.py.ext::
+    User-provided output file extension '.gro' (given separately or by default)
+
+INFO: shape_structure.py.main::
+    Check globals & defaults:
+    Pi = 3.141592653589793, 2*pi = 6.283185307179586, TINY = 1e-12, HUGE = 1e+100
+    BUFF = 1.0, DMIN = 0.5, RMIN = 3.0
+
+INFO: shape_structure.py.main::
+    Requested molecule names and ids: ['DOPC', 'DPPC', 'CHL'] -> DOPC & [1] -> 1
+
+INFO: shape_structure.py.main::
+    Requested shape 'bone' indices: [] ... []
+
+INFO: shape_structure.py.main::
+    Using Nmol = 38
+
+INFO: shape_structure.py.main::
+    Using Nlay = 1
+
+INFO: shape_structure.py.main::
+    Using Nlay = 1
+
+INFO: shape_structure.py.main::
+    Using Dmin = 0.5 for min separation between heavy atoms
+
+INFO: shape_structure.py.main::
+    Using Rmin = 3.0 for target internal radius (if applicable)
+
+INFO: shape_structure.py.main::
+    Using Rbuf = 1.0 for solvation buffer
+
+INFO: shape_structure.py.main::
+    Doing: input 'inp/DOPC-DPPC-CHL.gro' => output 'None'
+
+INFO: utils.py.__init__::
+    Initial user-provided output name = None
+
+INFO: utils.py.__init__::
+    Flags: options.must_add_suffixes / shape_sfx / mol_suffixes = True / True / True
+
+INFO: utils.py._construct_shape_suffixes::
+    Suffixes to add to base file name = ['ring', 'lr38', 'cr30A']
+
+
+INFO: utils.py._construct_mol_suffixes::
+    res-names suffix = 'DOPC-DPPC-CHL'  based on unique names '['DOPC', 'DPPC', 'CHL']' ...
+
+INFO: utils.py.__init__::
+    input-based output file name = './config_DOPC-DPPC-CHL_ring_lr38_cr30A.gro'
+
+INFO: utils.py.__init__::
+    Created [] - empty (output) list of species
+
+INFO: iogro.py.readInMols::
+    Reading GRO file './inp/DOPC-DPPC-CHL.gro' from line # 0 (file is_open = True)...
+
+INFO: iogro.py.readInMols::
+    Adding new molecular species - 1, mspec = 1, nmols = 0
+
+INFO: iogro.py.readInMols::
+    Adding new molecular species - 2, mspec = 2, nmols = 0
+
+INFO: iogro.py.readInMols::
+    Adding new molecular species - 3, mspec = 3, nmols = 0
+
+INFO: iogro.py.readInMols::
+    File './inp/DOPC-DPPC-CHL.gro' successfully read: lines = 344, natms = 342 / 342, frame = 1
+
+INFO: utils.py.generate_shape::
+    Added MoleculeSet => { index: 0, name: 'DOPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: None;
+ rcog: None } to the output list of species
+
+INFO: utils.py.generate_shape::
+    Added MoleculeSet => { index: 1, name: 'DPPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: None;
+ rcog: None } to the output list of species
+
+INFO: utils.py.generate_shape::
+    Added MoleculeSet => { index: 2, name: 'CHL', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: None;
+ rcog: None } to the output list of species
+
+INFO: utils.py.order_species::
+    Read-in M_mols = 3, Mol_Names = ['DOPC', 'DPPC', 'CHL'], N_mols = [1, 1, 1], N_atms = [138, 130, 74], M_atms = 342
+
+INFO: utils.py._calc_mols_num::
+    Total number of molecules = 38
+
+INFO: utils.py._calc_mols_num::
+    Molecule distribution = [13, 13, 12]
+
+INFO: utils.py.__init__::
+    MolSys resetting mass (a.u.) of all 4372 atoms -> 24401.797199999946 (isMassElems = True)
+
+INFO: protomoleculeset.py.updateRvecs::
+    Skipping 'undo PBC' for molecules in set 'DOPC': box = None & isMolSetPBC = False & isMolPBC = False
+
+INFO: protomoleculeset.py.updateRvecs::
+    Skipping 'undo PBC' for molecules in set 'DPPC': box = None & isMolSetPBC = False & isMolPBC = False
+
+INFO: protomoleculeset.py.updateRvecs::
+    Skipping 'undo PBC' for molecules in set 'CHL': box = None & isMolSetPBC = False & isMolPBC = False
+
+INFO: utils.py.place::
+    MolSys initial Rcom = Vec3[0.03917783, -0.00461996, -0.02632955]
+
+INFO: utils.py.place::
+    MolSys initial Rcog = Vec3[-0.023163, 7.974e-05, -0.01955381]
+
+INFO: utils.py._move_structure::
+    MolSys cbox before solvbuffer = [12.5639605  12.52103294  0.69038376]
+
+INFO: utils.py._move_structure::
+    MolSys cbox after solvbuffer = [13.5639605  13.5639605   1.69038376]
+
+INFO: utils.py._move_structure::
+    MolSys rcob = [7.658518056175012e-06, 0.006440364599687776, -0.01819314746000883]
+    MolSys hbox = [6.78198025 6.78198025 0.84519188]
+    MolSys orig = [6.78198025 6.78198025 0.84519188] + [0.0, 0.0, 0.0]
+
+INFO: protomoleculeset.py.updateRvecs::
+    Undoing PBC for molecules in set 'DOPC': box = [13.5639605  13.5639605   1.69038376] & isMolSetPBC = False & isMolPBC = True
+
+INFO: protomoleculeset.py.updateRvecs::
+    Undoing PBC for molecules in set 'DPPC': box = [13.5639605  13.5639605   1.69038376] & isMolSetPBC = False & isMolPBC = True
+
+INFO: protomoleculeset.py.updateRvecs::
+    Undoing PBC for molecules in set 'CHL': box = [13.5639605  13.5639605   1.69038376] & isMolSetPBC = False & isMolPBC = True
+
+INFO: utils.py._move_structure::
+    MolSys *PBC* Rcom = Vec3[0.03917783, -0.00461996, -0.02632955]
+
+INFO: utils.py._move_structure::
+    MolSys *PBC* Rcog = Vec3[-0.023163, 7.974e-05, -0.01955381]
+
+INFO: utils.py._move_structure::
+    MolSys placing structure COG at [6.78198025 6.78198025 0.84519188] ...
+
+INFO: protomoleculeset.py.updateRvecs::
+    Undoing PBC for molecules in set 'DOPC': box = [13.5639605  13.5639605   1.69038376] & isMolSetPBC = False & isMolPBC = True
+
+INFO: protomoleculeset.py.updateRvecs::
+    Undoing PBC for molecules in set 'DPPC': box = [13.5639605  13.5639605   1.69038376] & isMolSetPBC = False & isMolPBC = True
+
+INFO: protomoleculeset.py.updateRvecs::
+    Undoing PBC for molecules in set 'CHL': box = [13.5639605  13.5639605   1.69038376] & isMolSetPBC = False & isMolPBC = True
+
+INFO: iogro.py.writeOutMols::
+    Writing GRO file './config_DOPC-DPPC-CHL_ring_lr38_cr30A.gro' from line # 0 with 4372 atoms in total ...

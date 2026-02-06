@@ -4,7 +4,7 @@ from shapes.project.core import Component
 
 
 class TestRing:
-    def test_default_translation(self):
+    def test_default_to_options(self):
         def_options = Options()
         def_options.shape.stype = "RING"
         def_ring = Ring()
@@ -13,7 +13,7 @@ class TestRing:
 
         assert def_options.shape == def_ring._options.shape
 
-    def test_full_translation(self):
+    def test_full_to_options(self):
         def_options = Options()
         def_options.shape.stype = "RING"
         def_options.shape.dmin = 0.8
@@ -46,7 +46,7 @@ class TestRing:
         assert def_options.flags.rev == def_ring._options.flags.rev
 
 class TestBall:
-    def test_default_translation(self):
+    def test_default_to_options(self):
         def_options = Options()
         def_options.shape.stype = "BALL"
         def_ball = Ball()
@@ -55,7 +55,7 @@ class TestBall:
 
         assert def_options.shape == def_ball._options.shape
 
-    def test_full_translation(self):
+    def test_full_to_options(self):
         options = Options()
         options.shape.stype = "BALL"
         options.shape.dmin = 0.8
@@ -89,7 +89,7 @@ class TestBall:
         assert options.flags.rev == ball._options.flags.rev
 
 class TestVesicle:
-    def test_default_translation(self):
+    def test_default_to_options(self):
         def_options = Options()
         def_options.shape.stype = "VES"
         def_ves = Vesicle()
@@ -98,7 +98,7 @@ class TestVesicle:
 
         assert def_options.shape == def_ves._options.shape
 
-    def test_full_translation(self):
+    def test_full_to_options(self):
         options = Options()
         options.shape.stype = "VES"
         options.shape.dmin = 0.8
@@ -136,7 +136,7 @@ class TestVesicle:
         assert options.flags.rev != ves._options.flags.rev
 
 class TestRod:
-    def test_default_translation(self):
+    def test_default_to_options(self):
         def_options = Options()
         def_options.shape.stype = "ROD"
         def_rod = Rod()
@@ -145,7 +145,7 @@ class TestRod:
 
         assert def_options.shape == def_rod._options.shape
 
-    def test_full_translation(self):
+    def test_full_to_options(self):
         options = Options()
         options.shape.stype = "ROD"
         options.shape.dmin = 0.8
@@ -174,7 +174,7 @@ class TestRod:
         assert options.flags.rev == rod._options.flags.rev
 
 class TestMonolayer:
-    def test_default_translation(self):
+    def test_default_to_options(self):
         def_options = Options()
         def_options.shape.stype = "MONOLAYER"
         def_monolayer = Monolayer()
@@ -183,7 +183,7 @@ class TestMonolayer:
 
         assert def_options.shape == def_monolayer._options.shape
 
-    def test_full_translation(self):
+    def test_full_to_options(self):
         options = Options()
         options.shape.stype = "MONOLAYER"
         options.shape.dmin = 0.8
@@ -209,7 +209,7 @@ class TestMonolayer:
 
 
 class TestBilayer:
-    def test_default_translation(self):
+    def test_default_to_options(self):
         def_options = Options()
         def_options.shape.stype = "BILAYER"
         def_bilayer = Bilayer()
@@ -218,7 +218,7 @@ class TestBilayer:
 
         assert def_options.shape == def_bilayer._options.shape
 
-    def test_full_translation(self):
+    def test_full_to_options(self):
         options = Options()
         options.shape.stype = "BILAYER"
         options.shape.dmin = 0.8
@@ -243,7 +243,7 @@ class TestBilayer:
         assert options.membrane.zsep == bilayer._options.membrane.zsep
 
 class TestLattice:
-    def test_default_translation(self):
+    def test_default_to_options(self):
         def_options = Options()
         def_options.shape.stype = "LAT"
         def_lat = Lattice(Ring())
@@ -252,7 +252,7 @@ class TestLattice:
 
         assert def_options.shape == def_lat._options.shape
 
-    def test_full_translation(self):
+    def test_full_to_options(self):
         options = Options()
         options.shape.stype = "LAT"
         options.angle.alpha = 10.0

@@ -65,30 +65,12 @@ class InputParser(object):
 
     ARGUMENTS: dict[tuple[str, ...], dict[str, any]] = {
         ("-y", "--yaml"): {"help": help.YAML},
-        ("-v", "--verbose"): {
-            "action": "store_true",
-            "help": help.VERBOSE,
-        },
-        ("-d", "--dio"): {
-            "metavar": "IODIR",
-            "help": help.DIRIO,
-        },
-        ("-b", "--box"): {
-            "metavar": "IBOX",
-            "help": help.BOXINP,
-        },
-        ("-i", "--inp"): {
-            "metavar": "IFILE",
-            "help": help.FINAME,
-        },
-        ("-o", "--out"): {
-            "metavar": "ONAME",
-            "help": help.FONAME,
-        },
-        ("-x", "--xout"): {
-            "metavar": "OEXT",
-            "help": help.FOEXT,
-        },
+        ("-v", "--verbose"): {"action": "store_true", "help": help.VERBOSE},
+        ("-d", "--dio"): {"metavar": "IODIR", "help": help.DIRIO},
+        ("-b", "--box"): {"metavar": "IBOX", "help": help.BOXINP},
+        ("-i", "--inp"): {"metavar": "IFILE", "help": help.FINAME},
+        ("-o", "--out"): {"metavar": "ONAME", "help": help.FONAME},
+        ("-x", "--xout"): {"metavar": "OEXT", "help": help.FOEXT},
         ("--shape",): {"help": help.SHAPE},
         ("-s", "--stype"): {"help": help.STYPE},
         ("-f", "--fill"): {"help": help.FILL},
@@ -110,14 +92,8 @@ class InputParser(object):
         ("--alpha",): {"help": help.ALPHA},
         ("--theta",): {"help": help.THETA},
         ("--sbuff",): {"help": help.SBUFF},
-        ("--fxz",): {
-            "action": "store_true",
-            "help": help.FLATTEN,
-        },
-        ("--rev",): {
-            "action": "store_true",
-            "help": help.REVERSE,
-        },
+        ("--fxz",): {"action": "store_true", "help": help.FLATTEN},
+        ("--rev",): {"action": "store_true", "help": help.REVERSE},
         ("--frc",): {"help": help.FRC},
         ("--fracs",): {"help": help.FRACS},
         ("--mint",): {"help": help.MINT},

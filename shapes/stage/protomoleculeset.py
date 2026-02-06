@@ -88,8 +88,9 @@ class MoleculeSet(object):
         self.rvec = None
         self.rcog = None
         self.sample = None
-        self.neibs  = None
-        self.clust  = None
+        self.neibours = None
+        self.clusters = None
+        self.clustnum = None
         self.isMassElems = False
         if mols is not None:
             try:
@@ -160,8 +161,9 @@ class MoleculeSet(object):
         # new_set.rvec   = self.rvec
         # new_set.rcog   = self.rcog
         # new_set.sample = self.sample
-        new_set.neibs  = self.neibs
-        new_set.clust  = self.clust
+        new_set.neibours  = self.neibours
+        new_set.clusters  = self.clusters
+        new_set.clustnum  = self.clustnum
         new_set.isMassElems = self.isMassElems
         return new_set
 
@@ -546,7 +548,7 @@ class MoleculeSet(object):
 
         Returns
         -------
-        self.neibs : list[list[int]]
+        self.neibours : list[list[int]]
 
         """
         #from scipy.spatial import KDTree
@@ -609,7 +611,7 @@ class MoleculeSet(object):
                          f"% done in {sec2hms(secs)} -> total time: {sec2hms(esec)}")
             il += 1
         # AB: kdt_rnnb neighbours include self!
-        self.neibs = mnbr  # proper neighbour-lists (excluding self!)
+        self.neibours = mnbr  # proper neighbour-lists (excluding self!)
         # AB: uncomment the next line to collect pairwise distances
         # self.dnnbs = ssd_dnnb
         # AB: collect stats
@@ -729,7 +731,7 @@ class MoleculeSet(object):
                         f"dmax = {dmax}, nmax = {nmax}")
 
         # AB: ssd_rnnb neighbours include self!
-        self.neibs = mnbr  # proper neighbour-lists (excluding self!)
+        self.neibours = mnbr  # proper neighbour-lists (excluding self!)
         # self.dnnbs = ssd_dnnb
         # etime = time.time()
         # logger.debug(f"Elapsed time for ssd_dist {sec2hms(etime-stime)}{NL_INDENT}"
@@ -793,7 +795,7 @@ class MoleculeSet(object):
                         f"max = {maxnbs} ({nnbrs.count(maxnbs)}), "
                         f"avr = {np.sum(nnbrs) / len(mnbr)}; "
                         f"dmax = {dmax}, nmax = {nmax}")
-        self.neibs = mnbr
+        self.neibours = mnbr
         return mnbr  # list of neighbour-lists for each molecule in self (MolSet)
     # end of findNeighbours()
 
@@ -804,7 +806,7 @@ class MoleculeSet(object):
             sys.setrecursionlimit(self.nitems)
 
         clusters = []
-        mnbr = self.neibs
+        mnbr = self.neibours
         for n in range(self.nitems):
             is_skip = False
             for clust in clusters:
@@ -824,29 +826,41 @@ class MoleculeSet(object):
         nclust = [len(ncls) for ncls in clusters]
         mincls = min(nclust)
         maxcls = max(nclust)
+        idxmax = nclust.index(maxcls)
         counts = []
         for nc in range(mincls, maxcls+1):
             numcls = nclust.count(nc)
             if numcls > 0:
                 counts.append((nc,numcls))
+        self.clustnum = counts
         logger.info(f"Found {len(clusters)} clusters of sizes:{NL_INDENT}"
                     f"counts = {counts} ->{NL_INDENT}"
                     f"{nclust} => {np.sum(nclust)} =?= {self.nitems} molecules in total")
+        maxids = []
+        nummax = nclust.count(maxcls)
+        mc = 0
+        for nc in range(nummax):
+            maxids.append(nclust.index(maxcls, mc))
+            mc = maxids[-1]+1
+
         #logger.debug(f"self = {self}")
 
         # reconstruct clusters and apply PBC to COMs
+        # molnames = set([ mol.name for mol in self.items ])
         msetClust = []
         for ic, clust in enumerate(clusters):
             molc0 = self.items[clust[0]]
             rvec0 = molc0.getRvec().copy()
             rvec1 = molc0.getRvec().copy()
-            msetClust.append([molc0])
+            msetClust.append(MoleculeSet(sname="Cluster_" + str(ic)  + "_" + molc0.name))
+            msetClust[-1].addItem(molc0)
+            # msetClust.append([molc0])
             ipassed = [0]
             for i in range(1, len(clust)):
                 k = clust[i - 1]
                 cnt = clust[i]
-                if cnt not in self.neibs[k]:
-                    for k in self.neibs[cnt]:
+                if cnt not in self.neibours[k]:
+                    for k in self.neibours[cnt]:
                         if k in ipassed:
                             break
                 ipassed.append(cnt)
@@ -858,7 +872,8 @@ class MoleculeSet(object):
                 rvecl = rveck + dvecl
                 molcl.setRvecAt(rvecl)
                 rvec1 = rvec1 + rvecl
-                msetClust[-1].append(molcl)
+                msetClust[-1].addItem(molcl)
+                # msetClust[-1].append(molcl)
             flcls = float(len(clust))
             rvec0 = rvec0 / flcls
             rvec1 = rvec1 / flcls
@@ -867,15 +882,53 @@ class MoleculeSet(object):
             if abs(dvec[0]) + abs(dvec[1]) + abs(dvec[2]) > TINY:
                 logger.info(
                     f"Now applying PBC to cluster {ic} @ {rvec0} -> {rvec1}"
-                    " -> {rvec2} of {int(flcls)} molecules ..."
+                    f" -> {rvec2} of {int(flcls)} molecules ..."
                 )
-                for _, mol in enumerate(msetClust[-1]):
+                for im, mol in enumerate(msetClust[-1]):
                     mol.moveBy(dvec)
-                    # logger.info(f"mol {im} ({mol.indx}) moved by {dvec} -> {mol.getRvec()}")
+                    # logger.debug(f"mol {im} ({mol.indx}) moved by {dvec} -> {mol.getRvec()}")
         # self.getRvecs(True)
-        logger.debug(f"self = {self}")
-        return clusters
+        # logger.debug(f"self = {self}")
 
+        # clsmax = clusters[idxmax]
+        # logger.info(f"Largest cluster is # {idxmax} of size {maxcls} "
+        #             f"molecules: {clsmax}")
+
+        self.maxcluster = None
+
+        if len(clusters) < 3:
+            return clusters
+
+        maxclist = []
+        for idx in maxids:
+            maxclist.append(msetClust[idx])
+            clsmax = clusters[idx]
+            logger.info(f"Largest cluster # {idx} of size {maxcls} : "
+                        f"molecules: {clsmax}")
+
+        self.maxcluster = maxclist
+
+        # from shapes.ioports import ioframe
+        # cell = ioframe.CellParameters()
+        # cell.dims_from_vec(box)
+        # cell.angs_from_vec(Vec3(90.,90.,90.))
+
+        # out_data = dict()
+        # out_data.update({"header": 
+        #                  f"Largest clusters of size {maxcls} "
+        #                  f"from molset '{msetClust[idxmax][0].name}'"})
+        # # out_data.update({"molsout": [msetClust[idxmax]]})
+        # out_data.update({"molsout": maxclist})
+        # out_data.update({"simcell": cell})
+        # out_data.update({"lscale": 1.0})
+        # # out_data.update({"lscale": 10.0})
+
+        # from shapes.ioports import iogro, iopdb
+        # writer = iogro.groFile("largest_cluster.gro", "w")
+        # # writer = iopdb.pdbFile("largest_cluster.pdb", "w")
+        # writer.writeOutMols(out_data)
+
+        return clusters
     # end of findClusters()
 
     def _extendCluster(self, cluster, mnbrs, cnt, count):
@@ -948,10 +1001,10 @@ class MoleculeSet(object):
                 #     mol.updateRvecs(box=box, isMolPBC=True)
                 #     # mol.getRvecs(isupdate=True, box=box, isMolPBC=True)
                 #
-                # self.neibs = self.findNeighbours(box, dmax=dmax, nmax=mmax)
+                # self.neibours = self.findNeighbours(box, dmax=dmax, nmax=mmax)
                 # self.findNeighboursSSD(box, dmax=dmax, nmax=mmax)
                 self.findNeighboursKDT(box, dmax=dmax, nmax=mmax)
-                self.clust = self.findClusters(box)
+                self.clusters = self.findClusters(box)
                 #
                 self.mass = 0.0
                 self.rvec = Vec3()

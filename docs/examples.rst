@@ -125,6 +125,12 @@ Test-bed case studies are provided for surfactants in aqueous solution:
 
 - :doc:`GMX_DPPC_tails <example-dppc-tails>`
 
+- :doc:`GMX_POPC_CHOL_MIX <example-popc-chol-gmx>`
+
+- :doc:`GMX_LIPS_MIX_VES <example-lips-ves-gmx>`
+
+- :doc:`DLF2GMX_DPPC <example-dppc-dlf2gmx>`
+
 DL_MESO (DPD) workflow
 ----------------------
 

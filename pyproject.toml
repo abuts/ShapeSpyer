@@ -13,7 +13,7 @@ authors = [
   {name = "Ales Kutsepau", email = "ales.kutsepau@ess.eu"},
 ]
 description = "Python toolkit for generation and equilibration of complex soft matter systems"
-version = "0.2.3"
+version = "0.2.4"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
@@ -29,6 +29,10 @@ dependencies = [
     "scipy>=1.15.3",
     "tqdm>=4.67.1",
     "typeguard>=4.4.4",
+    "mdtraj",
+    "jupyter>=1.1.1",
+    "ipywidgets>=8.1.7",
+    "nglview>=3.1.4",
 ]
 classifiers = [
   "Development Status :: 4 - Beta",
@@ -43,7 +47,7 @@ license-files = ["LICENSE"]
 extras = [
   "jupyter>=1.1.1",
   "ipywidgets>=8.1.7",
-  "mdtraj",
+  "nglview>3.1.4",
 ]
 
 [project.urls]

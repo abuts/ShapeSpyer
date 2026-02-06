@@ -73,6 +73,11 @@ class WriterHandler:
 
         logger.info(f"Initial user-provided output name = {options.output.file}")
 
+        logger.info(f"Flags: options.must_add_suffixes / shape_sfx / mol_suffixes = " +
+                     f"{options.output.must_add_suffixes} / " +
+                     f"{options.output.must_add_shape_sfx} / " +
+                     f"{options.output.must_add_mol_sfx}")
+        
         if options.output.must_add_suffixes:
             shape_sfx = []
             mol_sfx = []
@@ -132,6 +137,12 @@ class WriterHandler:
         suffixes: list[str] = []
         shape_opts = self.opts.shape
 
+        is_density = len(self.opts.density.names) > 1
+        # if is_density :
+        #     suffixes = ["cluster"]
+        #     #return suffixes
+        #     pass
+
         if shape_opts.stype.is_waves:
             suffixes = ["waves"]
             pass
@@ -177,7 +188,12 @@ class WriterHandler:
             # AB: no need to use extra suffix for the fill method
             # AB: since it's encoded in nmr/nmx/nmf suffix
 
-            if shape_opts.stype.is_smiles:
+            if is_density:
+                suffixes = ["cluster"]
+                #return suffixes
+                pass
+
+            if shape_opts.stype.is_smiles and not is_density:
                 # shape_opts = self.opts.smiles
                 # suffixes = ["smiles"]  # suffixes.append(str(shape_opts.type))
                 pass
@@ -194,19 +210,25 @@ class WriterHandler:
 
                 if sscales or shape_opts.layers.quantity > 2:
                     suffixes.append(f"ml{shape_opts.layers.quantity}{sscales}")
+
                 elif not shape_opts.stype.is_vesicle and shape_opts.layers.quantity > 1:
                     suffixes.append(f"ml{shape_opts.layers.quantity}{sscales}")
 
-                elif shape_opts.lring >= shape_opts.MINIMUM_LRING:
+                elif shape_opts.lring >= shape_opts.MINIMUM_LRING and not is_density:
                     suffixes.append(f"lr{shape_opts.lring}")
 
                 if shape_opts.rmin:  # non-default shape_opts.rmin
+                    if is_density:
+                        den_names = "-".join(self.opts.density.names)
+                        suffixes.append(f"dens-{den_names}")
+                    
                     if len(shape_opts.rmin_list) > 1:
                         scavrs = ""
                         for cavr in shape_opts.rmin_list:
                             scavrs += str(f"-{sfx_rval(cavr * 10.0)}")
                         suffixes.append(f"cr{scavrs[1:]}A")
-                    else:
+                    #else:
+                    elif not  is_density:
                         suffixes.append(f"cr{sfx_rval(shape_opts.rmin * 10.0)}A")
 
                 # non-default shape_opts.dmin
@@ -421,6 +443,7 @@ class ReaderHandler:
         fgro.readInMols(self.input_data)
         # logger.debug(f"NOTE: The data read in:{NL_INDENT}{self.input_data}")
         logger.debug(f"Read-in GRO box:{self.input_data['simcell']}")
+        #self.cell = self.input_data["simcell"]
 
     def _read_spdb(
         self,
@@ -492,6 +515,7 @@ class ReaderHandler:
             raise FileNotFoundError(f"input file not found: '{input_options.full_path}'")
 
         self.cell = cell
+        self.input_data["simcell"] = self.cell
 
         if input_options.is_gro:
             self._read_sgro(input_options.full_path, mol_names, mol_ids)
@@ -509,6 +533,9 @@ class ReaderHandler:
                 f"' [no extension => DL_POLY/DL_MESO CONFIG]"
             )
             raise RuntimeError
+
+        self.cell = self.input_data["simcell"]
+        self.mols_in = self.input_data["molsinp"]
 
         return self.mols_in
 
@@ -1327,6 +1354,7 @@ class Generator:
         self.mols_in = self.reader_handler.read_input(
             self.cell, input_options, mol_names, mol_ids, lenscale
         )
+        #print(f"\nRead-in Cell = {self.cell}\n")
 
     def generate_smiles(self):
         """Modifies mols_out"""
@@ -1466,7 +1494,7 @@ class Generator:
         # and len(options.shape.density_names) > 0:
 
         logger.debug(
-            f"DensNames = {self.opts.density.names} - doing density calcs ..."
+            f"DensNames = {self.opts.density.names} - doing density calculations ..."
         )
 
         rgrid = self.opts.shape.dens_range
@@ -1614,7 +1642,7 @@ class Generator:
             mass_mset = 0.0
             for im, molset in enumerate(molsys.items[:-1]):
                 rcom_mset, rcog_mset = molset.getRvecs(
-                    isupdate=True, box=self.cell.dims_vec(), isMolPBC=True
+                    isupdate=True, box=self.cell.dims_vec(), isMolPBC=True, dmax=1.6,
                 )
                 logger.debug(
                     f"MolSet *PBC* Rcom[{im}] (mset tst.calc) = {rcom_mset} "
@@ -1633,7 +1661,7 @@ class Generator:
             logger.info(f"MolSet *PBC* R'cog[:] (msys tst.calc) = {rcog_pbc} - final")
         else:
             rcom_pbc, rcog_pbc = molsys.getRvecs(
-                isupdate=True, box=self.cell.dims_vec(), isMolPBC=True
+                isupdate=True, box=self.cell.dims_vec(), isMolPBC=False, dmax=1.6,
             )
             logger.info(f"MolSys *PBC* R'com (no water all.calc) = {rcom_pbc} - final")
             logger.info(f"MolSys *PBC* R'cog (no water all.calc) = {rcog_pbc} - final")
@@ -1652,7 +1680,7 @@ class Generator:
             inpName = inpName[:iframe]
 
         fsfx = (
-            "Rc"
+            "_Rc"
             + str(rgrid[0])
             + "-"
             + str(rgrid[1])

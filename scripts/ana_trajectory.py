@@ -213,8 +213,9 @@ def ana_traj(
     scheme_keys = scheme.keys()
     scheme_vals = scheme.values()
 
-    res_names = ["ALL"]
+    res_names = ["ALL"] 
     spc_names = ["ALL"]
+    ctr_names = ["ALL"]
 
     cgobj = None
     cgtrj = False
@@ -238,14 +239,15 @@ def ana_traj(
     else:
         spc_names = res_names.copy()
 
+    ctr_names = res_names.copy() # AB: residues used for centering the system (if origin is specified)
     wname = ""
     wpars = None
     if "wname" in scheme_keys:
         wname = scheme["wname"]
         if "wpars" in scheme_keys:
             wpars = scheme["wpars"]
-        if wname:
-            res_names.append(wname)
+        if wname not in res_names:
+            res_names.append(wname) # AB: add water to the list of residues to be read in (to include in density analysis)
             if wpars and wpars["dmax"] < 1.0:
                 # convert to Angstroms since CG-ing is done on original DCD coordinates
                 wpars["dmax"] *= 10.0
@@ -258,8 +260,10 @@ def ana_traj(
         if isinstance(origin, tuple):
             origin = Vec3(*list(origin))
 
-    logger.info(f"ana_traj(): Reading residues {spc_names} from file {fpath_ref} centred at {origin} ...")
-    # logger.info(f"ana_traj(): Reading residues {res_names} from file {fpath_ref} centred at {origin} ...")
+    #logger.info(f"ana_traj(): Reading residues {spc_names} from file {fpath_ref} centred at {origin} ...")
+    logger.info(f"ana_traj(): Residues {res_names} to be read from {fpath_ref} for density analysis ...")
+    logger.info(f"ana_traj(): Residues {ctr_names} to be centred at {origin} as overall 'cluster' ...")
+    logger.info(f"ana_traj(): Residues {spc_names} to be included in separate cluster analysis ...")
 
     grid = None
     if "grid" in scheme_keys:
@@ -272,7 +276,8 @@ def ana_traj(
         cls_dmax = scheme["dmax"][0]
         ana_dmax = scheme["dmax"][-1]
         cls_out  = scheme["clsout"]
-        if len(scheme["dmax"]) < 2 or len(res_names) > 1 :
+        if len(scheme["dmax"]) < 2 or len(spc_names) < 1 or spc_names == ["ALL"]:
+        #if len(scheme["dmax"]) < 2 or len(res_names) == len(spc_names) :
             ana_dmax = 0.0
             cls_out  = False
 
@@ -307,8 +312,8 @@ def ana_traj(
         dcd_inp = DCDTrajectory(fpath=fpath_trj,
                                 fpath_ref=fpath_ref,
                                 mode="r",
-                                res_names = spc_names,
-                                # res_names = res_names,
+                                #res_names = spc_names,
+                                res_names = res_names,
                                 tryMassElems=True)
         is_bilayer = False
         areas = None
@@ -381,17 +386,23 @@ def ana_traj(
             solutes  = MoleculeSet(sname="Solutes")
             solnames = ""
             for mset in molsys.items:
-                if (mset.name in spc_names or
-                    "ALL" in spc_names or
-                    "All" in spc_names or
-                    "all" in spc_names):
-                        solnames += f"_{mset.name}"
-                        for mol in mset:
-                            solutes.addItem(mol)
+                # if (mset.name in spc_names or
+                #     "ALL" in spc_names or
+                #     "All" in spc_names or
+                #     "all" in spc_names):
+                if (mset.name in ctr_names or
+                    "ALL" in ctr_names or
+                    "All" in ctr_names or
+                    "all" in ctr_names):
+                    logger.debug(f"Adding solute '{mset.name}' (from '{ctr_names}') "
+                                 f"to the list for cluster to be centered ...")
+                    solnames += f"_{mset.name}"
+                    for mol in mset:
+                        solutes.addItem(mol)
             solutes.name = solnames[1:]
 
             if origin:
-                logger.info(f"Elapsed time before moving solutes '{solnames}' "
+                logger.info(f"Elapsed time before moving solutes '{solutes.name}' =?= {ctr_names} "
                       f"of length {len(solutes.items)} "
                       f"to the origin = {origin}: "
                       f"{sec2hms(time()-stime)}")
@@ -452,10 +463,10 @@ def ana_traj(
                 clusters_int = MoleculeSet(sname="CLS-INT")
                 clusters_ext = MoleculeSet(sname="CLS-EXT")
                 for mset in molsys.items:
-                    if (mset.name in res_names or
-                        "ALL" in res_names or
-                        "All" in res_names or
-                        "all" in res_names):
+                    if (mset.name in spc_names or
+                        "ALL" in spc_names or
+                        "All" in spc_names or
+                        "all" in spc_names):
                         clsnames += f"_{mset.name}"
                         for mol in mset:
                             # clusters_tot.addItem(mol)
@@ -504,6 +515,8 @@ def ana_traj(
                 #         is_gro = ref_is_gro,
                 #     )
 
+                logger.info(f"Cluster analysis for '{clusters_int.name}' ... ")
+
                 sstime = time()
                 rcom, rcog = clusters_int.getRvecs(isupdate=True,
                                                 box=box_out,
@@ -512,7 +525,8 @@ def ana_traj(
                 clust_int_nums.append(clusters_int.clustnum)
                 
                 logger.info(f"Clust-int Rcom(1) = {rcom}, Rcog = {rcog}")
-                logger.info(f"Elapsed time for cluster analysis of solute {clsnames}: "
+                logger.info(f"Elapsed time for cluster analysis "
+                            f"of '{clusters_int.name}' : "
                             f"{sec2hms(time()-sstime)}")
                 
                 if clusters_int.maxcluster and cls_out:
@@ -530,6 +544,8 @@ def ana_traj(
                         is_gro = ref_is_gro,
                     )
 
+                logger.info(f"Cluster analysis for '{clusters_ext.name}' ... ")
+
                 sstime = time()
                 rcom, rcog = clusters_ext.getRvecs(isupdate=True,
                                             box=box_out,
@@ -539,7 +555,7 @@ def ana_traj(
                 
                 logger.info(f"Clust-ext Rcom(1) = {rcom}, Rcog = {rcog}")
                 logger.info(f"Elapsed time for cluster analysis "
-                            f"of solute {clsnames}: "
+                            f"of '{clusters_ext.name}' : "
                             f"{sec2hms(time()-sstime)}")
                 
                 if clusters_ext.maxcluster and cls_out:

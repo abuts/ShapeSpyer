@@ -690,8 +690,10 @@ class DCDTrajectory(Trajectory):
             raise IOError(f"Failed to read reference configuration: {fpath_ref}")
 
         vbox = read_data["simcell"].dims_vec()
-        logger.info(f"Read in vbox = {vbox} based on"
-                    f"{read_data} ...")
+        logger.info(f"Read in vbox = {vbox} based on \n"
+                    f"{read_data['simcell']} ...")
+        logger.info(f"Read in species {res_names} : molsinp = \n"
+                    f"{read_data['molsinp']} ...")
 
         self._molsys = MolSys(molsets=molsets)
 

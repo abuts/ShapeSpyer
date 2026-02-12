@@ -236,6 +236,8 @@ def ana_traj(
 
     if "snames" in scheme_keys:
         spc_names = scheme["snames"]
+        if len(spc_names[0]) == 0:
+            spc_names = ''
     else:
         spc_names = res_names.copy()
 
@@ -260,10 +262,12 @@ def ana_traj(
         if isinstance(origin, tuple):
             origin = Vec3(*list(origin))
 
-    #logger.info(f"ana_traj(): Reading residues {spc_names} from file {fpath_ref} centred at {origin} ...")
-    logger.info(f"ana_traj(): Residues {res_names} to be read from {fpath_ref} for density analysis ...")
-    logger.info(f"ana_traj(): Residues {ctr_names} to be centred at {origin} as overall 'cluster' ...")
-    logger.info(f"ana_traj(): Residues {spc_names} to be included in separate cluster analysis ...")
+    logger.info(f"Residues {res_names} to be read from {fpath_ref} for density analysis ...")
+    logger.info(f"Residues {ctr_names} to be centred at {origin} as the overall 'system' ...")
+    if len(spc_names) > 0 and spc_names != ["ALL"]:
+        logger.info(f"Residues {spc_names} to be included in sub-cluster analysis ...")
+    else:
+        logger.info(f"No sub-cluster analysis to be performed ...")
 
     grid = None
     if "grid" in scheme_keys:
@@ -277,7 +281,6 @@ def ana_traj(
         ana_dmax = scheme["dmax"][-1]
         cls_out  = scheme["clsout"]
         if len(scheme["dmax"]) < 2 or len(spc_names) < 1 or spc_names == ["ALL"]:
-        #if len(scheme["dmax"]) < 2 or len(res_names) == len(spc_names) :
             ana_dmax = 0.0
             cls_out  = False
 
@@ -838,6 +841,16 @@ def main(argv: list[str]=sys.argv):
             dmax_inp = [args.dmax]
         else:
             dmax_inp = InputParser.list_of_floats(args.dmax)
+        if len(args.snames) < 1:
+            logger.warning(f"Two values in option `--dmax {dmax_inp}` "
+                  f"while no solutes for sub-cluster search specified! "
+                  f"{NL_INDENT}Using only the first value - for global cluster search ...")
+            dmax_inp = [dmax_inp[0]]
+
+        elif len(dmax_inp) == 1:
+            raise Exception(f"\nERROR: Single dmax value {dmax_inp} (must be two values) "
+                            f"when using option `--snames {args.snames}`!")
+
         for dmax in dmax_inp:
             if float(dmax) < 0.1:
                 raise Exception("\nERROR: dmax cannot be set < 0.1 nm (1.0 A)")
@@ -891,8 +904,8 @@ def main(argv: list[str]=sys.argv):
     grid = None
     dtypes = None,
     if not args.dtypes:
-        logger.info(f"\n{sname}:: No density types specified: {dtypes} - "
-                    f"skipping density calculation ...\n")
+        logger.info(f"No density types specified: {dtypes} - "
+                    f"skipping density calculation ...")
         args.grid = None
     else:
         dtypes = InputParser.list_of_strings(args.dtypes)
@@ -900,14 +913,14 @@ def main(argv: list[str]=sys.argv):
 
         if float(args.zbin) > TINY:
             grid = ['-zmid', '+zmid', args.zbin]
-            logger.info(f"\n{sname}:: Will use Z-grid: {grid}\n")
+            logger.info(f"Will use Z-grid: {grid} (nm)")
         elif args.grid:
             grid = InputParser.list_of_floats(args.grid)
             if grid[0] > grid[1]:
                 grid1   = grid[0]
                 grid[0] = grid[1]
                 grid[1] = grid1
-            logger.info(f"\n{sname}:: Will use R-grid: {grid}\n")
+            logger.info(f"Will use R-grid: {grid} (nm)")
         elif dtypes:
             raise ValueError(f"\n{sname}:: "
                              f"Need to specify --grid or --zbin "

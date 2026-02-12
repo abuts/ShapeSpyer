@@ -283,11 +283,11 @@ def ana_traj(
 
     den_error = False
     den_names = None
-    if "dnames" in scheme_keys:
-        if (isinstance(scheme["dnames"],tuple) or
-            isinstance(scheme["dnames"],list)):
-            if scheme["dnames"][0] is not None:
-                den_names = scheme["dnames"]
+    if "dtypes" in scheme_keys:
+        if (isinstance(scheme["dtypes"],tuple) or
+            isinstance(scheme["dtypes"],list)):
+            if scheme["dtypes"][0] is not None:
+                den_names = scheme["dtypes"]
         if den_names:
             if scheme["zbin"] > TINY:
                 logger.info(f"Will calculate Z-densities: {den_names} ...")
@@ -411,7 +411,7 @@ def ana_traj(
                                               box=box_out,
                                               isMolPBC = is_bilayer,
                                               dmax=cls_dmax,  # nm
-                                              nmax=20)
+                                              nmax=15)
                 logger.info(f"Solutes Rcom(0) = {rcom}, Rcog = {rcog}")
                 shift = origin - rcom
                 molsys.moveBy(shift)
@@ -478,8 +478,13 @@ def ana_traj(
                                 else:
                                     clusters_ext.addItem(mol)
                             else:
+                                # vecBone = mol.getBoneRvec()
+                                vec1bone = mol.items[mol.getBoneExt()].getRvec().norm()
+                                vec2bone = mol.items[mol.getBoneInt()].getRvec().norm()
                                 vec1_org = mol.items[0].getRvec().norm() 
                                 vec2_org = mol.items[-1].getRvec().norm() 
+                                vec1_org = (vec1_org + vec1bone)*0.5
+                                vec2_org = (vec2_org + vec2bone)*0.5
                                 if vec2_org - vec1_org > TINY:
                                     clusters_int.addItem(mol)
                                 else:
@@ -492,7 +497,7 @@ def ana_traj(
                 # rcom, rcog = clusters_tot.getRvecs(isupdate=True,
                 #                             box=box_out,
                 #                             dmax=ana_dmax,
-                #                             nmax=20)
+                #                             nmax=15)
                 # clust_tot_nums.append(clusters_tot.clustnum)
                 #
                 # logger.info(f"Clusters Rcom(1) = {rcom}, Rcog = {rcog}")
@@ -521,7 +526,7 @@ def ana_traj(
                 rcom, rcog = clusters_int.getRvecs(isupdate=True,
                                                 box=box_out,
                                                 dmax=ana_dmax,
-                                                nmax=20)
+                                                nmax=15)
                 clust_int_nums.append(clusters_int.clustnum)
                 
                 logger.info(f"Clust-int Rcom(1) = {rcom}, Rcog = {rcog}")
@@ -550,7 +555,7 @@ def ana_traj(
                 rcom, rcog = clusters_ext.getRvecs(isupdate=True,
                                             box=box_out,
                                             dmax=ana_dmax,
-                                            nmax=20)
+                                            nmax=15)
                 clust_ext_nums.append(clusters_ext.clustnum)
                 
                 logger.info(f"Clust-ext Rcom(1) = {rcom}, Rcog = {rcog}")
@@ -690,14 +695,6 @@ def main(argv: list[str]=sys.argv):
         "-q", "--freq", default=1,
         help="Frequency of frames taken from trajectory (stride) {1*}"
     )
-    parser.add_argument(
-        "-s", "--snames", default="",
-        help="List of solute residues to center at the origin {*}"
-    )
-    parser.add_argument(
-        "--rnames", default="",
-        help="List of residue names to include in analysis {*}"
-    )
     # AB: no scope for this yet
     # parser.add_argument(
     #     "-a", "--anames", default="",
@@ -705,15 +702,26 @@ def main(argv: list[str]=sys.argv):
     # )
     parser.add_argument(
         "-d", "--dtypes", # default="",
-        help="List of density types {hist,nden,mden,nsld; 'mden,nsld'*}"
+        help="List of density types {hist,nden,mden,nsld; 'mden,nsld'*}; if skipped, no density calculations are performed."
+    )
+    parser.add_argument(
+        "--rnames", default="",
+        help="List of solute residues to read from trajectory and include in density analysis {*}.\n" + \
+             "Use '--wname' option to add water for density analysis.\n" + \
+             "In the latter case only the list of solutes is used for centering the system at the origin."
+    )
+    parser.add_argument(
+        "-s", "--snames", default="",
+        help="List of solute residues to include in sub-cluster analysis {*} (only used if `--dmax` specifies two values)."
     )
     parser.add_argument(
         "--dmax", default=1.5, # default="",
-        help="Max distance (nm) for cluster neighbour search {1.5*}"
+        help="Max distance (nm) for global neighbour/cluster search used for centering the system at the origin {1.5*}. " + \
+             "Giving two values (e.g. '1.6,0.6' or '[1.6,0.6]') invokes sub-cluster analysis for residues from '--snames' list."
     )
     parser.add_argument(
         "--clustout", action="store_true",
-        help="Flag to output configs for clusters"
+        help="Flag to output configurations for largest internal and external clusters (only used if `--dmax` specifies two values)."
     )
     parser.add_argument(
         "-z", "--zbin", default=-1.0,  #, action="store_true",
@@ -721,11 +729,11 @@ def main(argv: list[str]=sys.argv):
     )
     parser.add_argument(
         "-g", "--grid", default=None,
-        help="List of floats for R-grid: [min,max,bin]"
+        help="List of floats for R-grid: [min,max,bin] {*}"
     )
     parser.add_argument(
         "--origin", # default="",
-        help="List of floats for origin: [X_o,Y_o,Z_o]"
+        help="List of floats for origin: [X_o,Y_o,Z_o] {[0.,0.,0.]*}"
     )
     parser.add_argument(
         "-c", "--cg", action="store_true",
@@ -745,11 +753,11 @@ def main(argv: list[str]=sys.argv):
     )
     parser.add_argument(
         "-w", "--wname", default="",
-        help="Water residue name"
+        help="Water residue name {*}"
     )
     parser.add_argument(
         "-p", "--wnmap", default=4,
-        help="Number of water molecules per CG bead"
+        help="Number of water molecules per CG bead {4*}"
     )
     parser.add_argument(
         "-n", "--wnmax", default=8,
@@ -881,14 +889,14 @@ def main(argv: list[str]=sys.argv):
         origin = [0.,0.,0.]
 
     grid = None
-    dnames = None,
+    dtypes = None,
     if not args.dtypes:
-        logger.info(f"\n{sname}:: No density types specified: {dnames} - "
+        logger.info(f"\n{sname}:: No density types specified: {dtypes} - "
                     f"skipping density calculation ...\n")
         args.grid = None
     else:
-        dnames = InputParser.list_of_strings(args.dtypes)
-        logger.info(f"Specified density types: {dnames}")
+        dtypes = InputParser.list_of_strings(args.dtypes)
+        logger.info(f"Specified density types: {dtypes}")
 
         if float(args.zbin) > TINY:
             grid = ['-zmid', '+zmid', args.zbin]
@@ -900,7 +908,7 @@ def main(argv: list[str]=sys.argv):
                 grid[0] = grid[1]
                 grid[1] = grid1
             logger.info(f"\n{sname}:: Will use R-grid: {grid}\n")
-        elif dnames:
+        elif dtypes:
             raise ValueError(f"\n{sname}:: "
                              f"Need to specify --grid or --zbin "
                              f"for density calculation!")
@@ -908,7 +916,7 @@ def main(argv: list[str]=sys.argv):
     schema = dict(
         ifirst = int(args.begin),
         frqncy = int(args.freq),
-        dnames = dnames,
+        dtypes = dtypes,
         rnames = InputParser.list_of_strings(args.rnames),
         snames = InputParser.list_of_strings(args.snames),
         dmax   = dmax_inp,

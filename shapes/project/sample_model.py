@@ -21,7 +21,7 @@ from shapes.project.core import (
     Ions,
     Solvent,
 )
-from shapes.project.structure import DiscreteStructure, Lattice, Ring, Structure
+from shapes.project.structure import DiscreteStructure, LatticeStructure, RingStructure, Structure
 
 
 class SampleModel(BaseAsset):
@@ -80,7 +80,7 @@ class SampleModel(BaseAsset):
         super().__init__(name=name, paths=paths)
         self.ions = Ions()
 
-        self.structure: Structure = structure if structure else Ring()
+        self.structure: Structure = structure if structure else RingStructure()
 
         self.solvent = Solvent.load("TIP3")
         for ion in ions:
@@ -126,7 +126,7 @@ class SampleModel(BaseAsset):
         if isinstance(self.structure, DiscreteStructure):
             components = self.structure.components
         elif (
-            isinstance(self.structure, Lattice)
+            isinstance(self.structure, LatticeStructure)
             and self.structure.substructure is not None
         ):
             components = self.structure.substructure.components

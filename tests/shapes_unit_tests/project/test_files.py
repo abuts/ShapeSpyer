@@ -4,7 +4,7 @@ import pytest
 import yaml
 
 from shapes.project.assets import Assets, Index
-from shapes.project.files import ProjectFileManager, SystemFileManager
+from shapes.project.files import ProjectFileManager, AppFileManager
 
 
 @pytest.fixture
@@ -87,7 +87,7 @@ def assets(tmp_path, remote_index, local_index):
 @pytest.fixture
 def file_manager(tmp_path, assets):
     fm_path = tmp_path / "FMinnerTestPath"
-    fm = SystemFileManager(fm_path, assets)
+    fm = AppFileManager(fm_path, assets)
     return fm
 
 
@@ -99,15 +99,15 @@ def project_manager(tmp_path):
 
 
 class TestFileManager:
-    """Tests for SystemFileManager class"""
+    """Tests for AppFileManager class"""
 
-    def test_singleton_pattern(self, file_manager: SystemFileManager):
-        """Test that SystemFileManager implements singleton pattern"""
-        fm2 = SystemFileManager()
+    def test_singleton_pattern(self, file_manager: AppFileManager):
+        """Test that AppFileManager implements singleton pattern"""
+        fm2 = AppFileManager()
 
         assert file_manager is fm2
 
-    def test_load_asset_from_lib_success(self, file_manager: SystemFileManager):
+    def test_load_asset_from_lib_success(self, file_manager: AppFileManager):
         """Test successful asset loading.
         Gets metadata from assets, copies the paths to a file managers unbound dir.
         Assets mocks just provides the data.
@@ -125,7 +125,7 @@ class TestFileManager:
         assert result["name"] == expected_asset_name
         assert expected_path.is_file()
 
-    def test_load_asset_from_lib_faulty_index(self, file_manager: SystemFileManager):
+    def test_load_asset_from_lib_faulty_index(self, file_manager: AppFileManager):
         """Test unsuccessful asset loading due to mismatch between index and file system.
         test_type_4 in local index fixture contains empty string as one of the paths.
         """
@@ -135,7 +135,7 @@ class TestFileManager:
         with pytest.raises(LookupError):
             file_manager.load_asset_from_lib(search_type, expected_asset_name)
 
-    def test_load_asset_from_lib_empty_paths(self, file_manager: SystemFileManager):
+    def test_load_asset_from_lib_empty_paths(self, file_manager: AppFileManager):
         """Test unsuccessful asset loading due to empty list of paths in the index item."""
         search_type = "test_type_3"
         expected_asset_name = "type_3_item_1"
@@ -145,19 +145,19 @@ class TestFileManager:
 
         assert len(tuple(expected_path.iterdir())) == 0
 
-    def test_load_asset_from_lib_not_found(self, file_manager: SystemFileManager):
+    def test_load_asset_from_lib_not_found(self, file_manager: AppFileManager):
         """Test loading non-existent asset raises LookupError"""
 
         with pytest.raises(LookupError):
             file_manager.load_asset_from_lib("Shape", "nonexistent")
 
-    def test_locate_asset_type_name_not_found(self, file_manager: SystemFileManager):
+    def test_locate_asset_type_name_not_found(self, file_manager: AppFileManager):
         """Test locate raises ValueError when asset type not found"""
 
         with pytest.raises(ValueError):
             file_manager.locate("NonExistent", "asset")
 
-    def test_save_asset_to_lib_already_exists(self, file_manager: SystemFileManager):
+    def test_save_asset_to_lib_already_exists(self, file_manager: AppFileManager):
         """Test save raises ValueError when asset already exists"""
         search_type = "test_type_2"
         expected_asset_name = "type_2_item_1"
@@ -166,7 +166,7 @@ class TestFileManager:
         with pytest.raises(ValueError):
             file_manager.save_asset_to_lib(search_type, existing_item)
 
-    def test_save_asset_to_lib_no_paths(self, file_manager: SystemFileManager):
+    def test_save_asset_to_lib_no_paths(self, file_manager: AppFileManager):
         """Test save raises ValueError when no paths provided"""
         search_type = "test_type_2"
         expected_asset_name = "type_2_item_1"
@@ -175,7 +175,7 @@ class TestFileManager:
         with pytest.raises(ValueError):
             file_manager.save_asset_to_lib(search_type, existing_item)
 
-    def test_update_project_path(self, file_manager: SystemFileManager):
+    def test_update_project_path(self, file_manager: AppFileManager):
         """Test project path update"""
         file_manager.update_project_path("/old/path")
         file_manager.update_project_path("/other/path")
@@ -186,7 +186,7 @@ class TestFileManager:
         assert "/new/path" in file_manager.available_projects
         assert "/other/path" in file_manager.available_projects
 
-    def test_clean_temp_all(self, file_manager: SystemFileManager):
+    def test_clean_temp_all(self, file_manager: AppFileManager):
         """Test deleting all unbound assets"""
         search_type = "test_type_2"
         expected_asset_name = "type_2_item_1"
@@ -197,7 +197,7 @@ class TestFileManager:
 
         assert not expected_path.exists()
 
-    def test_export_asset_not_found(self, file_manager: SystemFileManager):
+    def test_export_asset_not_found(self, file_manager: AppFileManager):
         """Test export raises ValueError when asset not found"""
 
         with pytest.raises(ValueError):
@@ -216,7 +216,7 @@ class TestProjectFileManager:
     def test_move_project_directory_success(
         self,
         tmp_path: Path,
-        file_manager: SystemFileManager,
+        file_manager: AppFileManager,
         project_manager: ProjectFileManager,
     ):
         asset_type = "Component"
@@ -237,7 +237,7 @@ class TestProjectFileManager:
     def test_move_project_directory_not_empty(
         self,
         tmp_path: Path,
-        file_manager: SystemFileManager,
+        file_manager: AppFileManager,
         project_manager: ProjectFileManager,
     ):
         """Test move raises ValueError when target directory not empty"""
@@ -257,7 +257,7 @@ class TestProjectFileManager:
     def test_move_project_directory_is_file(
         self,
         tmp_path: Path,
-        file_manager: SystemFileManager,
+        file_manager: AppFileManager,
         project_manager: ProjectFileManager,
     ):
         """Test move raises ValueError when target directory not empty"""

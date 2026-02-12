@@ -295,7 +295,7 @@ class DiscreteStructure(Structure):
         generator.dump_file()
 
 
-class Ring(DiscreteStructure):
+class RingStructure(DiscreteStructure):
     """Ring discrete structure class.
 
     Attributes
@@ -380,7 +380,7 @@ class Ring(DiscreteStructure):
         self._options.flags.rev = self.rev
 
 
-class Ball(DiscreteStructure):
+class BallStructure(DiscreteStructure):
     """A spherical discrete structure.
 
     Can be composed of multiple components and organized into layers.
@@ -503,7 +503,7 @@ class Ball(DiscreteStructure):
         self._options.flags.rev = self.rev
 
 
-class Vesicle(DiscreteStructure):
+class VesicleStructure(DiscreteStructure):
     """A vesicle discrete structure.
 
     Can be composed of multiple components and organized into lamellae.
@@ -628,7 +628,7 @@ class Vesicle(DiscreteStructure):
         self._options.flags.rev = not self.rev
 
 
-class Rod(DiscreteStructure):
+class RodStructure(DiscreteStructure):
     """A rod discrete structure.
 
     Attributes
@@ -707,7 +707,7 @@ class Rod(DiscreteStructure):
         self._options.flags.rev = self.rev
 
 
-class Bilayer(DiscreteStructure):
+class BilayerStructure(DiscreteStructure):
     """A bilayer discrete structure that can be composed of multiple components.
 
     Attributes
@@ -777,7 +777,7 @@ class Bilayer(DiscreteStructure):
             self._options.molecule.fracs = [fracs]
 
 
-class Monolayer(DiscreteStructure):
+class MonolayerStructure(DiscreteStructure):
     """A monolayer discrete structure that can be composed of multiple components.
 
     Attributes
@@ -847,7 +847,7 @@ class Monolayer(DiscreteStructure):
             self._options.molecule.fracs = [fracs]
 
 
-class Lattice(Structure):
+class LatticeStructure(Structure):
     """A periodic structure that can be composed of multiple discrete substructure nodes.
 
     Attributes
@@ -1055,13 +1055,13 @@ class StructureFactory:
         """
 
         self._available_structures: dict[ShapeType, type[Structure]] = {
-            ShapeType.RING: Ring,
-            ShapeType.BALL: Ball,
-            ShapeType.VES: Vesicle,
-            ShapeType.ROD: Rod,
-            ShapeType.BILAYER: Bilayer,
-            ShapeType.MONOLAYER: Monolayer,
-            ShapeType.LAT: Lattice,
+            ShapeType.RING: RingStructure,
+            ShapeType.BALL: BallStructure,
+            ShapeType.VES: VesicleStructure,
+            ShapeType.ROD: RodStructure,
+            ShapeType.BILAYER: BilayerStructure,
+            ShapeType.MONOLAYER: MonolayerStructure,
+            ShapeType.LAT: LatticeStructure,
         }
         self._aliases = {
             "BAL": "BALL",

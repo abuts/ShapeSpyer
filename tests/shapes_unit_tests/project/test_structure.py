@@ -1,4 +1,4 @@
-from shapes.project import Ring, Ball, Vesicle, Rod, Monolayer, Bilayer, Lattice
+from shapes.project.structure import RingStructure, BallStructure, VesicleStructure, RodStructure, MonolayerStructure, BilayerStructure, LatticeStructure
 from shapes.basics.options import Options
 from shapes.project.core import Component
 
@@ -7,7 +7,7 @@ class TestRing:
     def test_default_to_options(self):
         def_options = Options()
         def_options.shape.stype = "RING"
-        def_ring = Ring()
+        def_ring = RingStructure()
 
         def_ring._to_options()
 
@@ -25,7 +25,7 @@ class TestRing:
         def_options.flags.fxz = True
         def_options.flags.rev = True
 
-        def_ring = Ring(Component(name="Test1"), Component(name="Test2"))
+        def_ring = RingStructure(Component(name="Test1"), Component(name="Test2"))
         def_ring.alpha = 10.0
         def_ring.theta = 20.5
         def_ring.dmin = 0.8
@@ -49,7 +49,7 @@ class TestBall:
     def test_default_to_options(self):
         def_options = Options()
         def_options.shape.stype = "BALL"
-        def_ball = Ball()
+        def_ball = BallStructure()
 
         def_ball._to_options()
 
@@ -67,7 +67,7 @@ class TestBall:
         options.flags.fxz = True
         options.flags.rev = True
 
-        ball = Ball(Component(name="Test1"), Component(name="Test2"))
+        ball = BallStructure(Component(name="Test1"), Component(name="Test2"))
         ball.dmin = 0.8
         ball.rmin = 1.1
         ball.fxz = True
@@ -92,7 +92,7 @@ class TestVesicle:
     def test_default_to_options(self):
         def_options = Options()
         def_options.shape.stype = "VES"
-        def_ves = Vesicle()
+        def_ves = VesicleStructure()
 
         def_ves._to_options()
 
@@ -111,7 +111,7 @@ class TestVesicle:
         options.flags.fxz = True
         options.flags.rev = True
 
-        ves = Vesicle(Component(name="Test1"), Component(name="Test2"))
+        ves = VesicleStructure(Component(name="Test1"), Component(name="Test2"))
         ves.dmin = 0.8
         ves.rmin = 1.1
         ves.fxz = True
@@ -139,7 +139,7 @@ class TestRod:
     def test_default_to_options(self):
         def_options = Options()
         def_options.shape.stype = "ROD"
-        def_rod = Rod()
+        def_rod = RodStructure()
 
         def_rod._to_options()
 
@@ -156,7 +156,7 @@ class TestRod:
         options.flags.fxz = True
         options.flags.rev = True
 
-        rod = Rod(Component(name="Test1"), Component(name="Test2"))
+        rod = RodStructure(Component(name="Test1"), Component(name="Test2"))
         rod.dmin = 0.8
         rod.rmin = 1.1
         rod.fxz = True
@@ -177,7 +177,7 @@ class TestMonolayer:
     def test_default_to_options(self):
         def_options = Options()
         def_options.shape.stype = "MONOLAYER"
-        def_monolayer = Monolayer()
+        def_monolayer = MonolayerStructure()
 
         def_monolayer._to_options()
 
@@ -192,7 +192,7 @@ class TestMonolayer:
         options.membrane.nside = 3
         options.membrane.zsep = 2.3
 
-        monolayer = Monolayer(Component(name="Test1"), Component(name="Test2"))
+        monolayer = MonolayerStructure(Component(name="Test1"), Component(name="Test2"))
         monolayer.dmin = 0.8
         monolayer.fractions["Test1"] = 66
         monolayer.fractions["Test2"] = 32
@@ -212,7 +212,7 @@ class TestBilayer:
     def test_default_to_options(self):
         def_options = Options()
         def_options.shape.stype = "BILAYER"
-        def_bilayer = Bilayer()
+        def_bilayer = BilayerStructure()
 
         def_bilayer._to_options()
 
@@ -227,7 +227,7 @@ class TestBilayer:
         options.membrane.nside = 3
         options.membrane.zsep = 2.3
 
-        bilayer = Bilayer(Component(name="Test1"), Component(name="Test2"))
+        bilayer = BilayerStructure(Component(name="Test1"), Component(name="Test2"))
         bilayer.dmin = 0.8
         bilayer.fractions["Test1"] = 66
         bilayer.fractions["Test2"] = 32
@@ -246,7 +246,7 @@ class TestLattice:
     def test_default_to_options(self):
         def_options = Options()
         def_options.shape.stype = "LAT"
-        def_lat = Lattice(Ring())
+        def_lat = LatticeStructure(RingStructure())
 
         def_lat._to_options()
 
@@ -260,7 +260,7 @@ class TestLattice:
         options.lattice.nlatt = [2,3,5]
         options.base.sbuff = 2.1
 
-        lat = Lattice(Ring())
+        lat = LatticeStructure(RingStructure())
         lat.alpha = 10.0
         lat.theta = 20.5
         lat.nlatx = 2

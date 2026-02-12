@@ -8,7 +8,7 @@ import nglview
 from typeguard import typechecked
 
 from shapes.basics.defaults import STRUCTURE_EXTENSIONS
-from shapes.project.files import FileManager, SystemFileManager
+from shapes.project.files import BaseFileManager, AppFileManager
 
 logger = logging.getLogger("__main__")
 
@@ -64,7 +64,7 @@ class BaseAsset(BaseItem):
     ):
         super().__init__(name)
 
-        self._manager = SystemFileManager()
+        self._manager = AppFileManager()
         self._manager.prepare_path(self.__class__.__name__, self.name)
 
         if paths is not None:
@@ -91,13 +91,13 @@ class BaseAsset(BaseItem):
 
     @classmethod
     def load(cls, name: str):
-        item_metadata = SystemFileManager().load_asset_from_lib(cls.__name__, name)
+        item_metadata = AppFileManager().load_asset_from_lib(cls.__name__, name)
         return cls(**item_metadata)
 
     def save(self):
         raise NotImplementedError("The object has to be serializable to implement .save")
 
-    def change_manager(self, manager: FileManager):
+    def change_manager(self, manager: BaseFileManager):
         if self._manager is manager:
             return
         old_paths = self._manager.locate(self.__class__.__name__, self.name)
@@ -297,7 +297,7 @@ class BaseCollection(Generic[_BaseItem]):
 class BaseAssetCollection(BaseCollection[_BaseAsset]):
     def __init__(self, uniques=True, length_limit=None):
         super().__init__(uniques, length_limit)
-        self._manager = SystemFileManager()
+        self._manager = AppFileManager()
 
     def __setitem__(self, idx, value: _BaseAsset):
         super().__setitem__(idx, value)
@@ -314,7 +314,7 @@ class BaseAssetCollection(BaseCollection[_BaseAsset]):
         if self._manager is not None:
             value.change_manager(self._manager)
 
-    def change_manager(self, manager: FileManager):
+    def change_manager(self, manager: BaseFileManager):
         self._manager = manager
         for item in self._items:
             item.change_manager(manager)

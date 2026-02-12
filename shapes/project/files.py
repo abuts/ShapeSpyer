@@ -2,8 +2,8 @@
 
 This module provides three main classes for managing files in a project-based system:
 
-- FileManager: Base class for file operations (locate, export, copy, move assets)
-- SystemFileManager: Singleton that manages application-level files, projects, 
+- BaseFileManager: Base class for file operations (locate, export, copy, move assets)
+- AppFileManager: Singleton that manages application-level files, projects, 
 and asset libraries
 - ProjectFileManager: Manages files within individual projects and analysis workflows
 
@@ -35,7 +35,7 @@ import yaml
 from shapes.project.assets import Assets
 
 
-class FileManager:
+class BaseFileManager:
     """Base class for file operations on assets organized by type and name.
     
     This class provides core functionality for managing assets in a hierarchical
@@ -48,7 +48,7 @@ class FileManager:
         Root directory where assets are organized and stored.
     """
     def __init__(self):
-        """Initialize the FileManager with an empty root path.
+        """Initialize the BaseFileManager with an empty root path.
         
         The root path should be set by subclasses to define where assets
         are organized and stored.
@@ -75,7 +75,7 @@ class FileManager:
         
         Examples
         --------
-        >>> fm = FileManager()
+        >>> fm = BaseFileManager()
         >>> fm.to_asset_type("Ion")
         'ions'
         >>> fm.to_asset_type("Component")
@@ -109,7 +109,7 @@ class FileManager:
         
         Examples
         --------
-        >>> fm = FileManager()
+        >>> fm = BaseFileManager()
         >>> fm.locate("Ion", "Na+")
         (PosixPath('/path/to/ions/Na+/params.itp'),)
         """
@@ -156,7 +156,7 @@ class FileManager:
         
         Examples
         --------
-        >>> fm = FileManager()
+        >>> fm = BaseFileManager()
         >>> fm.export("Ion", "Na+", "/path/to/export")
         >>> fm.export("Ion", "Na+", "/path/to/export", overwrite=True)
         """
@@ -217,7 +217,7 @@ class FileManager:
         
         Examples
         --------
-        >>> fm = FileManager()
+        >>> fm = BaseFileManager()
         >>> path = fm.prepare_path("Ion", "Na+")
         >>> path.exists()
         True
@@ -256,7 +256,7 @@ class FileManager:
         
         Examples
         --------
-        >>> fm = FileManager()
+        >>> fm = BaseFileManager()
         >>> fm.copy_from_custom("Ion", "Na+", ["/path/to/params.itp"])
         >>> fm.copy_from_custom("Component", "water", [Path("/external/water.itp")])
         """
@@ -311,7 +311,7 @@ class FileManager:
         
         Examples
         --------
-        >>> fm = FileManager()
+        >>> fm = BaseFileManager()
         >>> fm.move_from_custom("Ion", "Na+", [Path("/path/to/params.itp")])
         """
         move_orders = []
@@ -382,7 +382,7 @@ class FileManager:
         
         Examples
         --------
-        >>> fm = FileManager()
+        >>> fm = BaseFileManager()
         >>> setup_dir = fm.setup_sample_model(Path("/path/to/structure.gro"))
         >>> (setup_dir / "toppar").exists()
         True
@@ -464,7 +464,7 @@ class FileManager:
         
         Examples
         --------
-        >>> fm = FileManager()
+        >>> fm = BaseFileManager()
         >>> setup_dir = fm.setup_sample_model(Path("/path/to/structure.gro"))
         >>> # ... run sample model generation ...
         >>> fm.finalize_sample_model(setup_dir, "water_model")
@@ -502,10 +502,10 @@ class FileManager:
         shutil.rmtree(setup_dir)
 
 
-class SystemFileManager(FileManager):
+class AppFileManager(BaseFileManager):
     """Singleton manager for application-level files, projects, and asset libraries.
     
-    This class extends FileManager to provide system-wide file management capabilities
+    This class extends BaseFileManager to provide system-wide file management capabilities
     including project indexing, asset library operations, and temporary file handling.
     Implemented as a singleton to ensure only one instance manages the entire application
     file structure.
@@ -556,7 +556,7 @@ class SystemFileManager(FileManager):
     - Temporary directory is automatically cleaned on instance deletion
     """
     def __init__(self, app_path: Path | str | None = None, assets: Assets | None = None):
-        """Initialize the SystemFileManager singleton with application paths and assets.
+        """Initialize the AppFileManager singleton with application paths and assets.
         
         Sets up the directory structure for the application including Temp, Projects,
         and LocalAssets directories. Loads or creates a project index and initializes
@@ -590,11 +590,11 @@ class SystemFileManager(FileManager):
         
         Examples
         --------
-        >>> sfm = SystemFileManager()
+        >>> sfm = AppFileManager()
         >>> sfm.app_path
         PosixPath('/home/user/.local/share/Shapespyer')
         
-        >>> sfm2 = SystemFileManager(app_path="/custom/path")
+        >>> sfm2 = AppFileManager(app_path="/custom/path")
         >>> sfm is sfm2  # Singleton behavior
         True
         """
@@ -608,14 +608,14 @@ class SystemFileManager(FileManager):
                 platformdirs.user_data_dir("Shapespyer", "SimNavi", roaming=True)
             )
         self.app_path = self.app_path.resolve()
-        self.app_path.mkdir(exist_ok=True)
+        self.app_path.mkdir(exist_ok=True, parents=True)
 
         self._items_root = self.app_path / "Temp"
-        self._items_root.mkdir(exist_ok=True)
+        self._items_root.mkdir(exist_ok=True, parents=True)
         self.default_proj_path = self.app_path / "Projects"
-        self.default_proj_path.mkdir(exist_ok=True)
+        self.default_proj_path.mkdir(exist_ok=True, parents=True)
         self.local_assets_path = self.app_path / "LocalAssets"
-        self.local_assets_path.mkdir(exist_ok=True)
+        self.local_assets_path.mkdir(exist_ok=True, parents=True)
 
         proj_index_file_name = "proj_index.yml"
         self._project_index_path = self.default_proj_path / proj_index_file_name
@@ -642,19 +642,19 @@ class SystemFileManager(FileManager):
         Returns
         -------
         Self
-            a singleton instance of FileManager
+            a singleton instance of BaseFileManager
         """
         if not hasattr(cls, "_instance"):
-            cls._instance = super(FileManager, cls).__new__(cls)
+            cls._instance = super(BaseFileManager, cls).__new__(cls)
         del args
         del kwargs
         return cls._instance
 
     def __del__(self):
-        """Clean up temporary files when the SystemFileManager instance is destroyed.
+        """Clean up temporary files when the AppFileManager instance is destroyed.
         
         Automatically removes the entire temporary directory (Temp/) and all its contents
-        when the SystemFileManager singleton is garbage collected. This ensures that
+        when the AppFileManager singleton is garbage collected. This ensures that
         any temporary assets and setup files created during the application lifecycle
         are properly cleaned up.
         
@@ -671,7 +671,7 @@ class SystemFileManager(FileManager):
         
         Examples
         --------
-        >>> sfm = SystemFileManager()
+        >>> sfm = AppFileManager()
         >>> temp_exists = sfm._items_root.exists()
         >>> del sfm  # __del__ is called automatically
         >>> # temp directory is now cleaned up
@@ -702,7 +702,7 @@ class SystemFileManager(FileManager):
         
         Examples
         --------
-        >>> sfm = SystemFileManager()
+        >>> sfm = AppFileManager()
         >>> sfm.update_project_path("/path/to/project")
         >>> # _save_project_index is called automatically
         >>> # proj_index.yml now contains the updated project paths
@@ -739,7 +739,7 @@ class SystemFileManager(FileManager):
         
         Examples
         --------
-        >>> sfm = SystemFileManager()
+        >>> sfm = AppFileManager()
         >>> assets = sfm.available_assets
         >>> print(assets.keys())
         dict_keys(['ions', 'solvents', 'components'])
@@ -754,7 +754,7 @@ class SystemFileManager(FileManager):
         
         Returns a tuple of string paths to all projects currently registered in the
         project index. These are projects that have been created or imported into
-        the system and are being tracked by the SystemFileManager.
+        the system and are being tracked by the AppFileManager.
         
         Returns
         -------
@@ -774,7 +774,7 @@ class SystemFileManager(FileManager):
         
         Examples
         --------
-        >>> sfm = SystemFileManager()
+        >>> sfm = AppFileManager()
         >>> projects = sfm.available_projects
         >>> print(projects)
         ('/home/user/.local/share/Shapespyer/Projects/proj_1',)
@@ -808,7 +808,7 @@ class SystemFileManager(FileManager):
         
         Examples
         --------
-        >>> sfm = SystemFileManager()
+        >>> sfm = AppFileManager()
         >>> # Project directory is manually deleted outside the application
         >>> sfm.sync_projects()
         >>> # Index is now updated to reflect the deletion
@@ -858,7 +858,7 @@ class SystemFileManager(FileManager):
         
         Examples
         --------
-        >>> sfm = SystemFileManager()
+        >>> sfm = AppFileManager()
         >>> asset_data = sfm.load_asset_from_lib("Ion", "Na+")
         >>> print(asset_data['name'])
         'Na+'
@@ -929,7 +929,7 @@ class SystemFileManager(FileManager):
         
         Examples
         --------
-        >>> sfm = SystemFileManager()
+        >>> sfm = AppFileManager()
         >>> asset_data = {
         ...     'name': 'custom_ion',
         ...     'paths': [Path('/tmp/ion.itp')],
@@ -999,7 +999,7 @@ class SystemFileManager(FileManager):
         
         Examples
         --------
-        >>> sfm = SystemFileManager()
+        >>> sfm = AppFileManager()
         >>> sfm.delete_asset_from_lib("Ion", "custom_ion")
         >>> # Asset files are now removed from LocalAssets directory
         """
@@ -1052,7 +1052,7 @@ class SystemFileManager(FileManager):
         
         Examples
         --------
-        >>> sfm = SystemFileManager()
+        >>> sfm = AppFileManager()
         >>> sfm.update_project_path("/path/to/new/project")
         >>> # Project is now registered in the index
         
@@ -1095,7 +1095,7 @@ class SystemFileManager(FileManager):
         
         Examples
         --------
-        >>> sfm = SystemFileManager()
+        >>> sfm = AppFileManager()
         >>> sfm.delete_project("/path/to/project")
         >>> # Project directory and index entry are now removed
         """
@@ -1133,7 +1133,7 @@ class SystemFileManager(FileManager):
         
         Examples
         --------
-        >>> sfm = SystemFileManager()
+        >>> sfm = AppFileManager()
         >>> sfm.delete_projects(["/path/to/project1", "/path/to/project2"])
         >>> # Both projects are now deleted
         
@@ -1193,7 +1193,7 @@ class SystemFileManager(FileManager):
         
         Examples
         --------
-        >>> sfm = SystemFileManager()
+        >>> sfm = AppFileManager()
         >>> sfm.clean_temp()  # Clear all temporary files
         
         >>> sfm.clean_temp(asset_class_name="Ion")
@@ -1211,20 +1211,20 @@ class SystemFileManager(FileManager):
             shutil.rmtree(self._items_root / asset_class_name / asset_name)
 
 
-class ProjectFileManager(FileManager):
+class ProjectFileManager(BaseFileManager):
     """Manager for files within individual projects and analysis workflows.
     
-    This class extends FileManager to provide project-level file management capabilities.
-    Each ProjectFileManager instance manages a single project directory and automatically
-    registers itself with the SystemFileManager. It organizes assets by type within the
-    project and provides functionality for staging analysis workflows.
+    This class extends BaseFileManager to provide project-level file management 
+    capabilities. Each ProjectFileManager instance manages a single project directory 
+    and automatically registers itself with the AppFileManager. It organizes assets by 
+    type within the project and provides functionality for staging analysis workflows.
     
     Attributes
     ----------
     _items_root : Path
         Root directory of the managed project.
-    _system_files : SystemFileManager
-        Reference to the singleton SystemFileManager for system-level operations.
+    _system_files : AppFileManager
+        Reference to the singleton AppFileManager for system-level operations.
     
     Methods
     -------
@@ -1257,7 +1257,7 @@ class ProjectFileManager(FileManager):
     
     Notes
     -----
-    - Each project is automatically registered with SystemFileManager on creation
+    - Each project is automatically registered with AppFileManager on creation
     - Projects can be created with custom paths or in the default Projects directory
     - Assets are organized by type within the project root: 
     ProjectRoot/AssetType/AssetName/
@@ -1279,7 +1279,7 @@ class ProjectFileManager(FileManager):
         Creates a ProjectFileManager for managing files within a project. If no path
         is provided, creates a new project directory with a unique identifier in the
         default Projects directory. The project is automatically registered with the
-        SystemFileManager singleton.
+        AppFileManager singleton.
         
         Parameters
         ----------
@@ -1294,13 +1294,13 @@ class ProjectFileManager(FileManager):
         
         Raises
         ------
-        Various exceptions from SystemFileManager if initialization fails.
+        Various exceptions from AppFileManager if initialization fails.
         
         Notes
         -----
         - Project directory is created if it does not exist
         - Path is resolved to its absolute canonical form
-        - Project is automatically registered in SystemFileManager's project index
+        - Project is automatically registered in AppFileManager's project index
         - Each instance manages a single project's file structure
         - Assets are organized within the project by type and name
         
@@ -1314,7 +1314,7 @@ class ProjectFileManager(FileManager):
         >>> print(pfm2._items_root)
         PosixPath('/custom/projects/my_project')
         """
-        self._system_files = SystemFileManager()
+        self._system_files = AppFileManager()
         if path is not None:
             self._items_root = Path(path)
         else:
@@ -1327,7 +1327,7 @@ class ProjectFileManager(FileManager):
     def move_all(self, new_path: Path | str):
         """Move the entire project to a new location and update the system index.
         
-        Relocates a project directory to a new path and updates the SystemFileManager
+        Relocates a project directory to a new path and updates the AppFileManager
         project index to reflect the change. The source project directory is removed
         after a successful copy to the new location.
         
@@ -1349,7 +1349,7 @@ class ProjectFileManager(FileManager):
         Notes
         -----
         - The entire project directory tree is copied to the new location
-        - SystemFileManager index is automatically updated to track the new location
+        - AppFileManager index is automatically updated to track the new location
         - The original project directory is deleted after successful copy
         - Operation is atomic in terms of index updates but not filesystem operations
         - Path is resolved to its absolute canonical form before moving

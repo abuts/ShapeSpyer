@@ -248,7 +248,7 @@ def ana_traj(
         wname = scheme["wname"]
         if "wpars" in scheme_keys:
             wpars = scheme["wpars"]
-        if wname not in res_names:
+        if len(wname)>0 and wname not in res_names:
             res_names.append(wname) # AB: add water to the list of residues to be read in (to include in density analysis)
             if wpars and wpars["dmax"] < 1.0:
                 # convert to Angstroms since CG-ing is done on original DCD coordinates

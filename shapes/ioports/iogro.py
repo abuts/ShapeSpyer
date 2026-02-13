@@ -437,7 +437,7 @@ class groFile(ioFile):
                         # AB: a species with a name different from the previous one
 
                             if nmols > 0:
-                                logger.info(f"In total {nmols + 1} '{resnp}' molecule(s)"
+                                logger.info(f"In total(1) {nmols} '{resnp}' molecule(s)"
                                             f" of {natms} atom(s) found ... ")
                             if len(molnm) > 0 and resnm in molnm:
                                 # AB: a previously encountered molecular species
@@ -458,14 +458,13 @@ class groFile(ioFile):
                                 mspec += 1
                                 mols.append(MolSet(mspec, 0, sname=resnm, stype='input'))
                                 logger.info(
-                                    f"Adding new molecular species - {len(mols)}, "
+                                    f"Adding new molecular species '{resnm}' - {len(mols)}, "
                                     f"mspec = {mspec}, nmols = {nmols}"
                                 )
-                        else:
-                            nmols += 1
-                        mols[mspec - 1].addItem(
-                            Molecule(nmols, resnm, "input")
-                        )
+                        #else:
+                        nmols += 1
+                        
+                        mols[mspec - 1].addItem(Molecule(nmols-1, resnm, "input"))
                         mlast = len(mols[mspec - 1].items) - 1
                         mmols += 1
 
@@ -510,13 +509,13 @@ class groFile(ioFile):
                 mnmol[0] = sum(mnmol[1:])
                 if natms > 0:
                     mnatm.append(natms)
-                    logger.debug(
-                        f"In total {nmols+1} '{resnp}' molecule(s) of {natms} atom(s) "
+                    logger.info(
+                        f"In total(2) {nmols} '{resnp}' molecule(s) of {natms} atom(s) "
                         "found ... "
                     )
                 natms = sum(mnatm)
 
-                logger.debug(
+                logger.info(
                     f"Read-in Mmols = {str(mmols)}, Matms = {mnatm}, MolNames = {molnm}"
                 )
             else:

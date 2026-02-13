@@ -213,8 +213,9 @@ def ana_traj(
     scheme_keys = scheme.keys()
     scheme_vals = scheme.values()
 
-    res_names = ["ALL"]
+    res_names = ["ALL"] 
     spc_names = ["ALL"]
+    ctr_names = ["ALL"]
 
     cgobj = None
     cgtrj = False
@@ -235,17 +236,20 @@ def ana_traj(
 
     if "snames" in scheme_keys:
         spc_names = scheme["snames"]
+        if len(spc_names[0]) == 0:
+            spc_names = ''
     else:
         spc_names = res_names.copy()
 
+    ctr_names = res_names.copy() # AB: residues used for centering the system (if origin is specified)
     wname = ""
     wpars = None
     if "wname" in scheme_keys:
         wname = scheme["wname"]
         if "wpars" in scheme_keys:
             wpars = scheme["wpars"]
-        if wname:
-            res_names.append(wname)
+        if len(wname)>0 and wname not in res_names:
+            res_names.append(wname) # AB: add water to the list of residues to be read in (to include in density analysis)
             if wpars and wpars["dmax"] < 1.0:
                 # convert to Angstroms since CG-ing is done on original DCD coordinates
                 wpars["dmax"] *= 10.0
@@ -258,8 +262,12 @@ def ana_traj(
         if isinstance(origin, tuple):
             origin = Vec3(*list(origin))
 
-    logger.info(f"ana_traj(): Reading residues {spc_names} from file {fpath_ref} centred at {origin} ...")
-    # logger.info(f"ana_traj(): Reading residues {res_names} from file {fpath_ref} centred at {origin} ...")
+    logger.info(f"Residues {res_names} to be read from {fpath_ref} for density analysis ...")
+    logger.info(f"Residues {ctr_names} to be centred at {origin} as the overall 'system' ...")
+    if len(spc_names) > 0 and spc_names != ["ALL"]:
+        logger.info(f"Residues {spc_names} to be included in sub-cluster analysis ...")
+    else:
+        logger.info(f"No sub-cluster analysis to be performed ...")
 
     grid = None
     if "grid" in scheme_keys:
@@ -272,17 +280,17 @@ def ana_traj(
         cls_dmax = scheme["dmax"][0]
         ana_dmax = scheme["dmax"][-1]
         cls_out  = scheme["clsout"]
-        if len(scheme["dmax"]) < 2 or len(res_names) > 1 :
+        if len(scheme["dmax"]) < 2 or len(spc_names) < 1 or spc_names == ["ALL"]:
             ana_dmax = 0.0
             cls_out  = False
 
     den_error = False
     den_names = None
-    if "dnames" in scheme_keys:
-        if (isinstance(scheme["dnames"],tuple) or
-            isinstance(scheme["dnames"],list)):
-            if scheme["dnames"][0] is not None:
-                den_names = scheme["dnames"]
+    if "dtypes" in scheme_keys:
+        if (isinstance(scheme["dtypes"],tuple) or
+            isinstance(scheme["dtypes"],list)):
+            if scheme["dtypes"][0] is not None:
+                den_names = scheme["dtypes"]
         if den_names:
             if scheme["zbin"] > TINY:
                 logger.info(f"Will calculate Z-densities: {den_names} ...")
@@ -307,8 +315,8 @@ def ana_traj(
         dcd_inp = DCDTrajectory(fpath=fpath_trj,
                                 fpath_ref=fpath_ref,
                                 mode="r",
-                                res_names = spc_names,
-                                # res_names = res_names,
+                                #res_names = spc_names,
+                                res_names = res_names,
                                 tryMassElems=True)
         is_bilayer = False
         areas = None
@@ -381,17 +389,23 @@ def ana_traj(
             solutes  = MoleculeSet(sname="Solutes")
             solnames = ""
             for mset in molsys.items:
-                if (mset.name in spc_names or
-                    "ALL" in spc_names or
-                    "All" in spc_names or
-                    "all" in spc_names):
-                        solnames += f"_{mset.name}"
-                        for mol in mset:
-                            solutes.addItem(mol)
+                # if (mset.name in spc_names or
+                #     "ALL" in spc_names or
+                #     "All" in spc_names or
+                #     "all" in spc_names):
+                if (mset.name in ctr_names or
+                    "ALL" in ctr_names or
+                    "All" in ctr_names or
+                    "all" in ctr_names):
+                    logger.debug(f"Adding solute '{mset.name}' (from '{ctr_names}') "
+                                 f"to the list for cluster to be centered ...")
+                    solnames += f"_{mset.name}"
+                    for mol in mset:
+                        solutes.addItem(mol)
             solutes.name = solnames[1:]
 
             if origin:
-                logger.info(f"Elapsed time before moving solutes '{solnames}' "
+                logger.info(f"Elapsed time before moving solutes '{solutes.name}' =?= {ctr_names} "
                       f"of length {len(solutes.items)} "
                       f"to the origin = {origin}: "
                       f"{sec2hms(time()-stime)}")
@@ -400,7 +414,7 @@ def ana_traj(
                                               box=box_out,
                                               isMolPBC = is_bilayer,
                                               dmax=cls_dmax,  # nm
-                                              nmax=20)
+                                              nmax=15)
                 logger.info(f"Solutes Rcom(0) = {rcom}, Rcog = {rcog}")
                 shift = origin - rcom
                 molsys.moveBy(shift)
@@ -452,10 +466,10 @@ def ana_traj(
                 clusters_int = MoleculeSet(sname="CLS-INT")
                 clusters_ext = MoleculeSet(sname="CLS-EXT")
                 for mset in molsys.items:
-                    if (mset.name in res_names or
-                        "ALL" in res_names or
-                        "All" in res_names or
-                        "all" in res_names):
+                    if (mset.name in spc_names or
+                        "ALL" in spc_names or
+                        "All" in spc_names or
+                        "all" in spc_names):
                         clsnames += f"_{mset.name}"
                         for mol in mset:
                             # clusters_tot.addItem(mol)
@@ -467,8 +481,13 @@ def ana_traj(
                                 else:
                                     clusters_ext.addItem(mol)
                             else:
+                                # vecBone = mol.getBoneRvec()
+                                vec1bone = mol.items[mol.getBoneExt()].getRvec().norm()
+                                vec2bone = mol.items[mol.getBoneInt()].getRvec().norm()
                                 vec1_org = mol.items[0].getRvec().norm() 
                                 vec2_org = mol.items[-1].getRvec().norm() 
+                                vec1_org = (vec1_org + vec1bone)*0.5
+                                vec2_org = (vec2_org + vec2bone)*0.5
                                 if vec2_org - vec1_org > TINY:
                                     clusters_int.addItem(mol)
                                 else:
@@ -481,7 +500,7 @@ def ana_traj(
                 # rcom, rcog = clusters_tot.getRvecs(isupdate=True,
                 #                             box=box_out,
                 #                             dmax=ana_dmax,
-                #                             nmax=20)
+                #                             nmax=15)
                 # clust_tot_nums.append(clusters_tot.clustnum)
                 #
                 # logger.info(f"Clusters Rcom(1) = {rcom}, Rcog = {rcog}")
@@ -504,15 +523,18 @@ def ana_traj(
                 #         is_gro = ref_is_gro,
                 #     )
 
+                logger.info(f"Cluster analysis for '{clusters_int.name}' ... ")
+
                 sstime = time()
                 rcom, rcog = clusters_int.getRvecs(isupdate=True,
                                                 box=box_out,
                                                 dmax=ana_dmax,
-                                                nmax=20)
+                                                nmax=15)
                 clust_int_nums.append(clusters_int.clustnum)
                 
                 logger.info(f"Clust-int Rcom(1) = {rcom}, Rcog = {rcog}")
-                logger.info(f"Elapsed time for cluster analysis of solute {clsnames}: "
+                logger.info(f"Elapsed time for cluster analysis "
+                            f"of '{clusters_int.name}' : "
                             f"{sec2hms(time()-sstime)}")
                 
                 if clusters_int.maxcluster and cls_out:
@@ -530,16 +552,18 @@ def ana_traj(
                         is_gro = ref_is_gro,
                     )
 
+                logger.info(f"Cluster analysis for '{clusters_ext.name}' ... ")
+
                 sstime = time()
                 rcom, rcog = clusters_ext.getRvecs(isupdate=True,
                                             box=box_out,
                                             dmax=ana_dmax,
-                                            nmax=20)
+                                            nmax=15)
                 clust_ext_nums.append(clusters_ext.clustnum)
                 
                 logger.info(f"Clust-ext Rcom(1) = {rcom}, Rcog = {rcog}")
                 logger.info(f"Elapsed time for cluster analysis "
-                            f"of solute {clsnames}: "
+                            f"of '{clusters_ext.name}' : "
                             f"{sec2hms(time()-sstime)}")
                 
                 if clusters_ext.maxcluster and cls_out:
@@ -674,14 +698,6 @@ def main(argv: list[str]=sys.argv):
         "-q", "--freq", default=1,
         help="Frequency of frames taken from trajectory (stride) {1*}"
     )
-    parser.add_argument(
-        "-s", "--snames", default="",
-        help="List of solute residues to center at the origin {*}"
-    )
-    parser.add_argument(
-        "--rnames", default="",
-        help="List of residue names to include in analysis {*}"
-    )
     # AB: no scope for this yet
     # parser.add_argument(
     #     "-a", "--anames", default="",
@@ -689,15 +705,26 @@ def main(argv: list[str]=sys.argv):
     # )
     parser.add_argument(
         "-d", "--dtypes", # default="",
-        help="List of density types {hist,nden,mden,nsld; 'mden,nsld'*}"
+        help="List of density types {hist,nden,mden,nsld; 'mden,nsld'*}; if skipped, no density calculations are performed."
+    )
+    parser.add_argument(
+        "--rnames", default="",
+        help="List of solute residues to read from trajectory and include in density analysis {*}.\n" + \
+             "Use '--wname' option to add water for density analysis.\n" + \
+             "In the latter case only the list of solutes is used for centering the system at the origin."
+    )
+    parser.add_argument(
+        "-s", "--snames", default="",
+        help="List of solute residues to include in sub-cluster analysis {*} (only used if `--dmax` specifies two values)."
     )
     parser.add_argument(
         "--dmax", default=1.5, # default="",
-        help="Max distance (nm) for cluster neighbour search {1.5*}"
+        help="Max distance (nm) for global neighbour/cluster search used for centering the system at the origin {1.5*}. " + \
+             "Giving two values (e.g. '1.6,0.6' or '[1.6,0.6]') invokes sub-cluster analysis for residues from '--snames' list."
     )
     parser.add_argument(
         "--clustout", action="store_true",
-        help="Flag to output configs for clusters"
+        help="Flag to output configurations for largest internal and external clusters (only used if `--dmax` specifies two values)."
     )
     parser.add_argument(
         "-z", "--zbin", default=-1.0,  #, action="store_true",
@@ -705,11 +732,11 @@ def main(argv: list[str]=sys.argv):
     )
     parser.add_argument(
         "-g", "--grid", default=None,
-        help="List of floats for R-grid: [min,max,bin]"
+        help="List of floats for R-grid: [min,max,bin] {*}"
     )
     parser.add_argument(
         "--origin", # default="",
-        help="List of floats for origin: [X_o,Y_o,Z_o]"
+        help="List of floats for origin: [X_o,Y_o,Z_o] {[0.,0.,0.]*}"
     )
     parser.add_argument(
         "-c", "--cg", action="store_true",
@@ -729,11 +756,11 @@ def main(argv: list[str]=sys.argv):
     )
     parser.add_argument(
         "-w", "--wname", default="",
-        help="Water residue name"
+        help="Water residue name {*}"
     )
     parser.add_argument(
         "-p", "--wnmap", default=4,
-        help="Number of water molecules per CG bead"
+        help="Number of water molecules per CG bead {4*}"
     )
     parser.add_argument(
         "-n", "--wnmax", default=8,
@@ -814,6 +841,16 @@ def main(argv: list[str]=sys.argv):
             dmax_inp = [args.dmax]
         else:
             dmax_inp = InputParser.list_of_floats(args.dmax)
+        if len(args.snames) < 1:
+            logger.warning(f"Two values in option `--dmax {dmax_inp}` "
+                  f"while no solutes for sub-cluster search specified! "
+                  f"{NL_INDENT}Using only the first value - for global cluster search ...")
+            dmax_inp = [dmax_inp[0]]
+
+        elif len(dmax_inp) == 1:
+            raise Exception(f"\nERROR: Single dmax value {dmax_inp} (must be two values) "
+                            f"when using option `--snames {args.snames}`!")
+
         for dmax in dmax_inp:
             if float(dmax) < 0.1:
                 raise Exception("\nERROR: dmax cannot be set < 0.1 nm (1.0 A)")
@@ -865,26 +902,26 @@ def main(argv: list[str]=sys.argv):
         origin = [0.,0.,0.]
 
     grid = None
-    dnames = None,
+    dtypes = None,
     if not args.dtypes:
-        logger.info(f"\n{sname}:: No density types specified: {dnames} - "
-                    f"skipping density calculation ...\n")
+        logger.info(f"No density types specified: {dtypes} - "
+                    f"skipping density calculation ...")
         args.grid = None
     else:
-        dnames = InputParser.list_of_strings(args.dtypes)
-        logger.info(f"Specified density types: {dnames}")
+        dtypes = InputParser.list_of_strings(args.dtypes)
+        logger.info(f"Specified density types: {dtypes}")
 
         if float(args.zbin) > TINY:
             grid = ['-zmid', '+zmid', args.zbin]
-            logger.info(f"\n{sname}:: Will use Z-grid: {grid}\n")
+            logger.info(f"Will use Z-grid: {grid} (nm)")
         elif args.grid:
             grid = InputParser.list_of_floats(args.grid)
             if grid[0] > grid[1]:
                 grid1   = grid[0]
                 grid[0] = grid[1]
                 grid[1] = grid1
-            logger.info(f"\n{sname}:: Will use R-grid: {grid}\n")
-        elif dnames:
+            logger.info(f"Will use R-grid: {grid} (nm)")
+        elif dtypes:
             raise ValueError(f"\n{sname}:: "
                              f"Need to specify --grid or --zbin "
                              f"for density calculation!")
@@ -892,7 +929,7 @@ def main(argv: list[str]=sys.argv):
     schema = dict(
         ifirst = int(args.begin),
         frqncy = int(args.freq),
-        dnames = dnames,
+        dtypes = dtypes,
         rnames = InputParser.list_of_strings(args.rnames),
         snames = InputParser.list_of_strings(args.snames),
         dmax   = dmax_inp,

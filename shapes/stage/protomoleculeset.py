@@ -816,7 +816,7 @@ class MoleculeSet(object):
                     break
             if not is_skip:
                 clusters.append([n])
-                logger.info(
+                logger.debug(
                     f"Found 'loose' molecule {n} => starting a new "
                     f"cluster {len(clusters)} ..."
                 )

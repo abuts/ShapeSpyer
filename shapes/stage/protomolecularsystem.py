@@ -374,6 +374,7 @@ class MolecularSystem(object):
 
         import time
         import numpy as np
+        import re
 
         def i_bin(rvec = Vec3(), dbin = 0.1, is_zden: bool = False):
             idx_bin = int(rvec[2]/dbin) if is_zden else int(norm(rvec)/dbin)
@@ -472,8 +473,8 @@ class MolecularSystem(object):
             all( [ abs(em) > 1.0+TINY for em in atoms_mass.values() ] )):
             elem_mass = atoms_mass
         else:
-            logger.info(f"Cannot use ill-defined atom or bead masses: {NL_INDENT}"
-                        f"{atoms_mass} - will reset ...")
+            logger.warning(f"Cannot use ill-defined atom or bead masses: {NL_INDENT}"
+                           f"{atoms_mass} - will reset ...")
 
         if (len(elem_mass.values()) < 1 or
             any( [ abs(em) < 1.0+TINY for em in elem_mass.values() ] )):
@@ -487,8 +488,8 @@ class MolecularSystem(object):
             all( [ abs(ecsl) > TINY for ecsl in atoms_ecsl.values() ] ) ):
             elems_csl = atoms_ecsl
         else:
-            logger.info(f"Cannot use zero-defined atom or bead CSL: {NL_INDENT}"
-                        f"{atoms_ecsl} - will reset ...")
+            logger.warning(f"Cannot use zero-defined atom or bead CSL: {NL_INDENT}"
+                           f"{atoms_ecsl} - will reset ...")
 
         if 'nsld' in dlist:
             if any( [ abs(ecsl) < TINY for ecsl in elems_csl.values() ] ):
@@ -617,7 +618,7 @@ class MolecularSystem(object):
                         halst[la][0][1] += 1
                         halst[la][1][ibin] += 1.0
                 else:
-                    logger.info(f"New histogram for atoms '{aname}' {ia} ...")
+                    logger.debug(f"New histogram for atoms '{aname}' {ia} ...")
                     #halst.append([[aname, 1, amol], np.zeros(nbins)])
                     halst.append([[aname, 1], np.zeros(nbins)])
                     # ibin = i_binS(axyz[ia], dbin, rmin, is_zden)
@@ -636,7 +637,7 @@ class MolecularSystem(object):
                         hmlst[la][0][1] += 1
                         hmlst[la][1][ibin] += 1.0
                 else:
-                    logger.info(f"New histogram for mol-atoms '{aname}' {ia} ...")
+                    logger.debug(f"New histogram for mol-atoms '{aname}' {ia} ...")
                     #hmlst.append([[aname, 1, amol], np.zeros(nbins)])
                     hmlst.append([[aname, 1], np.zeros(nbins)])
                     # ibin = i_binS(axyz[ia], dbin, rmin, is_zden)
@@ -656,7 +657,7 @@ class MolecularSystem(object):
                         hmlst[la][0][1] += 1
                         hmlst[la][1][ibin] += 1.0
                 else:
-                    logger.info(f"New histogram for mol-atoms '{aname}' {ia} ...")
+                    logger.debug(f"New histogram for mol-atoms '{aname}' {ia} ...")
                     hmlst.append([[aname, 1], np.zeros(nbins)])
                     # ibin = i_binS(axyz[ia], dbin, rmin, is_zden)
                     ibin = i_bin(axyz[ia], dbin, is_zden) - ibin0
@@ -666,9 +667,13 @@ class MolecularSystem(object):
             mprev = ""
             for ia, aname in enumerate(anms):
                 atmlist = [hatm[0][0] for hatm in halst]
-                ename = Chemistry.getElement(aname[:2])
+                iadigit = re.search(r'\d', aname)
+                atmname = aname
+                if iadigit:
+                    atmname = aname[:iadigit.start()]
+                ename = Chemistry.getElement(atmname)
                 if not ename:
-                    ename = aname[0]
+                    ename = atmname[:2] if len(atmname) > 1 else atmname
                 if ename in atmlist:
                     la = atmlist.index(ename)
                     # ibin = i_binS(axyz[ia], dbin, rmin, is_zden)
@@ -678,9 +683,9 @@ class MolecularSystem(object):
                         halst[la][0][1] += 1
                         halst[la][1][ibin] += 1.0
                 else:
-                    logger.info(f"New histogram for atoms '{aname}' {ia} ...")
+                    logger.debug(f"New histogram for atoms '{ename}' {ia} ...")
                     #halst.append([[aname[0], 1, amol], np.zeros(nbins)])
-                    halst.append([[aname[0], 1], np.zeros(nbins)])
+                    halst.append([[ename, 1], np.zeros(nbins)])
                     # ibin = i_binS(axyz[ia], dbin, rmin, is_zden)
                     ibin = i_bin(axyz[ia], dbin, is_zden) - ibin0
                     if -1 < ibin < nbins:
@@ -725,17 +730,17 @@ class MolecularSystem(object):
                                 hglst[ma][1][ibin] += 1.0
                     if aname not in atmlist:
                         if ia > 0:
-                            logger.info(f"Done with group '{gprev}' > '{agrp}'"
+                            logger.debug(f"Done with group '{gprev}' > '{agrp}'"
                                         f"@ atom '{anms[ia-1]}' {ia-1}...")
-                        logger.info(f"Seeding a group @ atom '{aname}' {ia}...")
+                        logger.debug(f"Seeding a group @ atom '{aname}' {ia}...")
                         hlist.append([[aname,aname], np.zeros(nbins)])
                     amname = aname + '_' + amol[ia].split('_')[1]
                     if amname not in amllist:
                         if ia > 0:
-                            logger.info(f"Done with group '{gprev}_{mprev}' > '{agrp}_{mprev}' "
+                            logger.debug(f"Done with group '{gprev}_{mprev}' > '{agrp}_{mprev}' "
                                         f"@ atom '{amol[ia-1]}' {ia-1}...")
                         hglst.append([[amname,amname], np.zeros(nbins)])
-                        logger.info(f"Seeding a group @ mol-atom '{amname}' {ia}...")
+                        logger.debug(f"Seeding a group @ mol-atom '{amname}' {ia}...")
                     gmass = atms[ia].getMass()
                     rxyz  = axyz[ia]*gmass
                     gprev = aname
@@ -762,12 +767,12 @@ class MolecularSystem(object):
                             hglst[ma][1][ibin] += 1.0
                     if aname not in atmlist:
                         if ia > 0:
-                            logger.info(f"Done with group '{gprev}' > '{agrp}'"
+                            logger.debug(f"Done with group '{gprev}' > '{agrp}'"
                                         f"@ atom '{anms[ia-1]}' {ia-1}...")
                     amname = aname + '_' + amol[ia].split('_')[1]
                     if amname not in amllist:
                         if ia > 0:
-                            logger.info(f"Done with group '{gprev}_{mprev}' > '{agrp}_{mprev}' "
+                            logger.debug(f"Done with group '{gprev}_{mprev}' > '{agrp}_{mprev}' "
                                         f"@ atom '{amol[ia-1]}' {ia-1}...")
             
             halst.extend(hmlst)
@@ -778,7 +783,7 @@ class MolecularSystem(object):
             ncoms = 0
             nbinned = 0
             for mname in sys_mcoms.keys():
-                logger.info(f"Seeding COM histogram for molecule type {mname} ...")
+                logger.debug(f"Seeding COM histogram for molecule type {mname} ...")
                 hlist.append([[mname,mname], np.zeros(nbins)])
                 for rcom in sys_mcoms[mname]:
                     ncoms += 1
@@ -788,15 +793,15 @@ class MolecularSystem(object):
                         hlist[-1][1][ibin] += 1.0
                         nbinned += 1
             atomset = set([hatm[0][1] for hatm in hlist])
-            logger.info(f"\nCollected stats for COMs for {sys_mcoms.keys()} : {nbinned} / {ncoms}\n")
-            logger.info(f"\nFinal atomset = {atomset}\n")
+            logger.debug(f"\nCollected stats for COMs for {sys_mcoms.keys()} : {nbinned} / {ncoms}\n")
+            logger.debug(f"\nFinal atomset = {atomset}\n")
 
         logger.debug(
             f"\nFinal [hatm[0] <- hlist] = {[hatm[0] for hatm in hlist]}\n"
         )
 
         etime = time.time()
-        logger.debug(f"Elapsed time after atom binning: {etime - stime}")
+        logger.info(f"Elapsed time after atom binning: {etime - stime}")
         stime = etime
 
         ntot  = 0
@@ -977,7 +982,7 @@ class MolecularSystem(object):
             histMA = np.zeros(nbins)
             for ih, hist in enumerate(halst):
                 natot += sum(hist[1])
-                logger.info(
+                logger.debug(
                     f"Histogram for atoms '{hist[0]}' of {sum(hist[1])} "
                     f"counts:{NL_INDENT}{np.column_stack((drange, hist[1]+0.0))}"
                 )
@@ -992,10 +997,11 @@ class MolecularSystem(object):
                 #     aname += '_' + aname.split('_')[-1]
 
                 if ( is_all or hname in dlist ): #and '_' not in hname:
-                    if accumH: histALL.update({sz + 'hist_' + aname : hist })
+                    if accumH: histALL.update({sz + 'hist_' + aname : hist[1] })
                     if printH:
                         np.savetxt(bname + '_' + sz + 'hist_' + aname + '.dat',
-                                    np.column_stack((drange, hist[1]+0.0)), fmt='%-0.3f %10.7f')
+                                   np.column_stack((drange, hist[1]+0.0)), 
+                                   fmt='%-0.3f %10.7f')
 
                     histN = hist[1] / dbinV
                     if accumN: histALL.update({ sz + 'nden_' + aname : histN })
@@ -1039,13 +1045,13 @@ class MolecularSystem(object):
     def radialDensities(self, rorg=Vec3(), rmin=0.0, rmax=0.0, dbin=0.0, clist=[],
                         dlist=[], bname = None, is_com=True, be_verbose=False) -> None:
         if rmax < TINY or rmax-rmin < TINY or dbin < TINY:
-            logger.info(f"ill-defined range [{rmin}, {rmax}; {dbin}] - skipping "
-                        f"calculation ...")
+            logger.warning(f"ill-defined range [{rmin}, {rmax}; {dbin}] - skipping "
+                           f"calculation ...")
             return
         nbins = round((rmax-rmin)/dbin)
         if nbins < 5:
-            logger.info(f"too few points ({nbins} < 5) in [{rmin}, {rmax}; {dbin}] - "
-                        f"skipping calculation ...")
+            logger.warning(f"too few points ({nbins} < 5) in [{rmin}, {rmax}; {dbin}] - "
+                           f"skipping calculation ...")
             return
 
         # elem_mass  = dict( D=2.014, H=1.0078, C=12.011, N=14.007, O=15.999, P=30.974, S=32.065 )
@@ -1087,8 +1093,8 @@ class MolecularSystem(object):
 
         not_found = [ atom[0] for atom in alist if atom[0] not in elem_mass.keys() ]
         if len(not_found) > 0:
-            logger.info(f"Unsupported atoms {not_found} in requested "
-                        f"atom list {dlist} - skipping calculation ...")
+            logger.warning(f"Unsupported atoms {not_found} in requested "
+                           f"atom list {dlist} - skipping calculation ...")
             return
 
         import numpy as np

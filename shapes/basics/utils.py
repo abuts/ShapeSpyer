@@ -823,7 +823,7 @@ class Generator:
             # AB: reset output file name (to update rnames suffix)
             self.opts.molecule.resnames = names_upd
             if self.opts.output.must_add_suffixes:
-                self.writer_handler = WriterHandler(self.options)
+                self.writer_handler = WriterHandler(self.opts)
 
             # AB: repopulate mols_out with the number of molecules found in input
             self.mols_out = []

@@ -365,7 +365,8 @@ class InputParser(object):
             options.shape.lring = int(args.lring.strip())
 
         if getattr(args, "nmols", False):
-            options.shape.nmols = int(args.nmols.strip())
+            options.shape.nmols = self.list_of_abs_ints(args.nmols)
+            #options.shape.nmols = int(args.nmols.strip())
 
         if getattr(args, "nside", False):
             options.membrane.nside = abs(int(args.nside))

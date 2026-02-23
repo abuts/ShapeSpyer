@@ -814,9 +814,10 @@ def main(argv: list[str]=sys.argv):
     #     sys.exit(f"\nYou need to provide a list of density types from [mden,nden,nsld, hist] - "
     #              f"use option '-h' for more details.\n")
 
-    # if not args.rnames:
-    #     sys.exit(f"\nYou need to provide a list of residues names - "
-    #              f"use option '-h' for more details.\n")
+    if not args.rnames:
+        sys.exit(f"\nYou need to provide a list of residues names - "
+                 f"use option '-h' for more details.\n")
+    logger.info(f"Specified residue names: {args.rnames}")
 
     if args.cg:
         if not args.json and not args.map:
@@ -841,12 +842,13 @@ def main(argv: list[str]=sys.argv):
             dmax_inp = [args.dmax]
         else:
             dmax_inp = InputParser.list_of_floats(args.dmax)
-        if len(args.snames) < 1:
-            logger.warning(f"Two values in option `--dmax {dmax_inp}` "
-                  f"while no solutes for sub-cluster search specified! "
-                  f"{NL_INDENT}Using only the first value - for global cluster search ...")
-            dmax_inp = [dmax_inp[0]]
-
+        
+        if len(args.snames) < 1: 
+            if len(dmax_inp) > 1:
+                logger.warning(f"Two values in option `--dmax {dmax_inp}` "
+                    f"while no solutes for sub-cluster search specified! "
+                    f"{NL_INDENT}Using only the first value - for global cluster search ...")
+                dmax_inp = [dmax_inp[0]]
         elif len(dmax_inp) == 1:
             raise Exception(f"\nERROR: Single dmax value {dmax_inp} (must be two values) "
                             f"when using option `--snames {args.snames}`!")

@@ -1246,7 +1246,7 @@ class Ball(Ring):
             isnew = True
             nmols0 = nmols
             nmols = int(TINY + 3.04 * Pi * rmin**2 / self.dmin**2)
-            logger.warning(
+            logger.info(
                 f"Estimated number of molecules for 'ball' of Rmin = {rmin} : "
                 f"{nmols0} -> {nmols}"
             )
@@ -1264,7 +1264,7 @@ class Ball(Ring):
                 f"{rmin0} -> {rmin} based on nmols = {nmols}"
             )
         if not isnew:
-            logger.info(f"Requested number of molecules for 'ball' = {nmols}")
+            logger.info(f"Requested number of molecules for 'ball' of Rmin = {rmin} : {nmols}")
 
         if self.ilayer > 0:
             self.lnmols.append(nmols)

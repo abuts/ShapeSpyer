@@ -1,0 +1,116 @@
+
+> convert-aa2cg --map inp/DPPC_martini.map --itp inp/DPPC_martini.itp --inp inp/DPPC_AA_conf.pdb --out ./DPPC_CG_conf_pdb2.pdb 2>&1 > convert-aa2cg_pdb2pdb.log
+
+Out-files to check: inp/DPPC_martini_cgmap.json DPPC_CG_conf_pdb2.pdb
+Log-file  to check: convert-aa2cg_pdb2pdb.log
+
+Reference file 'ref/DPPC_martini_cgmap.json' not found! - NEW TEST CASE CREATED
+
+
+TEST PASSED for output file 'DPPC_CG_conf_pdb2.pdb'
+removed 'DPPC_CG_conf_pdb2.pdb'
+removed 'convert-aa2cg_pdb2pdb.log'
+
+> convert-aa2cg --map inp/DPPC_martini.map --itp inp/DPPC_martini.itp --inp inp/DPPC_AA_conf.pdb --out ./DPPC_CG_conf_pdb2.gro 2>&1 > convert-aa2cg_pdb2gro.log
+
+Out-files to check: inp/DPPC_martini_cgmap.json DPPC_CG_conf_pdb2.gro
+Log-file  to check: convert-aa2cg_pdb2gro.log
+
+Reference file 'ref/DPPC_martini_cgmap.json' not found! - NEW TEST CASE CREATED
+
+
+TEST PASSED for output file 'DPPC_CG_conf_pdb2.gro'
+removed 'DPPC_CG_conf_pdb2.gro'
+removed 'convert-aa2cg_pdb2gro.log'
+
+> convert-aa2cg --map inp/DPPC_martini.map --itp inp/DPPC_martini.itp --inp inp/DPPC_AA_conf.gro --out ./DPPC_CG_conf_gro2.gro 2>&1 > convert-aa2cg_gro2gro.log
+
+Out-files to check: inp/DPPC_martini_cgmap.json DPPC_CG_conf_gro2.gro
+Log-file  to check: convert-aa2cg_gro2gro.log
+
+Reference file 'ref/DPPC_martini_cgmap.json' not found! - NEW TEST CASE CREATED
+
+
+TEST PASSED for output file 'DPPC_CG_conf_gro2.gro'
+removed 'DPPC_CG_conf_gro2.gro'
+removed 'convert-aa2cg_gro2gro.log'
+
+> convert-aa2cg --map inp/DPPC_martini.map --itp inp/DPPC_martini.itp --inp inp/DPPC_AA_conf.gro --out ./DPPC_CG_conf_gro2.pdb 2>&1 > convert-aa2cg_gro2pdb.log
+
+Out-files to check: inp/DPPC_martini_cgmap.json DPPC_CG_conf_gro2.pdb
+Log-file  to check: convert-aa2cg_gro2pdb.log
+
+Reference file 'ref/DPPC_martini_cgmap.json' not found! - NEW TEST CASE CREATED
+
+
+TEST PASSED for output file 'DPPC_CG_conf_gro2.pdb'
+removed 'DPPC_CG_conf_gro2.pdb'
+removed 'convert-aa2cg_gro2pdb.log'
+
+> convert-aa2cg -j inp/DPPC_martini_cgmap.json --ref inp/DPPC-wTIP3.pdb --inp inp/DPPC-wTIP3_3frames.dcd --out DPPC-wTIP3_3frames_cg4-dmax3.5.dcd --wname [TIP3,TIP3,WCG] --wnmax=4 --wdmax=3.5 2>&1 > convert-aa2cg4-dmax3.5_DPPC-wTIP3_3frames_dcd.log
+
+Out-files to check: DPPC-wTIP3_3frames_cg4-dmax3.5.pdb DPPC-wTIP3_3frames_cg4-dmax3.5.dcd
+Log-file  to check: convert-aa2cg4-dmax3.5_DPPC-wTIP3_3frames_dcd.log
+
+TEST PASSED for output file 'DPPC-wTIP3_3frames_cg4-dmax3.5.pdb'
+removed 'DPPC-wTIP3_3frames_cg4-dmax3.5.pdb'
+TEST PASSED for output file 'DPPC-wTIP3_3frames_cg4-dmax3.5.dcd'
+removed 'DPPC-wTIP3_3frames_cg4-dmax3.5.dcd'
+removed 'convert-aa2cg4-dmax3.5_DPPC-wTIP3_3frames_dcd.log'
+
+> namd-bilayer-calculate-ndens-sld -r ref/DPPC-wTIP3_3frames_cg4-dmax3.5.pdb -d ref/DPPC-wTIP3_3frames_cg4-dmax3.5.dcd -s DPPC-wTIP3_3frames_cg4-dmax3.5_cell.dat -o . > namd-bilayer-calculate-ndens_DPPC-wTIP3_3frames_cg4-dmax3.5.log
+
+Out-files to check: C1A_DPPC.dat C1B_DPPC.dat C2A_DPPC.dat C2B_DPPC.dat C3A_DPPC.dat C3B_DPPC.dat C4A_DPPC.dat C4B_DPPC.dat DPPC-wTIP3_3frames_cg4-dmax3.5_cell.dat GL1_DPPC.dat GL2_DPPC.dat NC3_DPPC.dat PO4_DPPC.dat WCG_TIP3.dat
+Log-file  to check: namd-bilayer-calculate-ndens_DPPC-wTIP3_3frames_cg4-dmax3.5.log
+
+TEST PASSED for output file 'C1A_DPPC.dat'
+removed 'C1A_DPPC.dat'
+TEST PASSED for output file 'C1B_DPPC.dat'
+removed 'C1B_DPPC.dat'
+TEST PASSED for output file 'C2A_DPPC.dat'
+removed 'C2A_DPPC.dat'
+TEST PASSED for output file 'C2B_DPPC.dat'
+removed 'C2B_DPPC.dat'
+TEST PASSED for output file 'C3A_DPPC.dat'
+removed 'C3A_DPPC.dat'
+TEST PASSED for output file 'C3B_DPPC.dat'
+removed 'C3B_DPPC.dat'
+TEST PASSED for output file 'C4A_DPPC.dat'
+removed 'C4A_DPPC.dat'
+TEST PASSED for output file 'C4B_DPPC.dat'
+removed 'C4B_DPPC.dat'
+TEST PASSED for output file 'DPPC-wTIP3_3frames_cg4-dmax3.5_cell.dat'
+removed 'DPPC-wTIP3_3frames_cg4-dmax3.5_cell.dat'
+TEST PASSED for output file 'GL1_DPPC.dat'
+removed 'GL1_DPPC.dat'
+TEST PASSED for output file 'GL2_DPPC.dat'
+removed 'GL2_DPPC.dat'
+TEST PASSED for output file 'NC3_DPPC.dat'
+removed 'NC3_DPPC.dat'
+TEST PASSED for output file 'PO4_DPPC.dat'
+removed 'PO4_DPPC.dat'
+TEST PASSED for output file 'WCG_TIP3.dat'
+removed 'WCG_TIP3.dat'
+removed 'namd-bilayer-calculate-ndens_DPPC-wTIP3_3frames_cg4-dmax3.5.log'
+
+> convert-aa2cg -j inp/SDS-charm36-martini_cgmap.json --ref inp/SDS80-NAT80-wTIP3.gro --inp inp/SDS80-NAT80-wTIP3_3frames.dcd --out ./SDS80_3frames_cg.dcd 2>&1 > convert-aa2cg_SDS80_3frames_dcd.log
+
+Out-files to check: SDS80_3frames_cg.gro SDS80_3frames_cg.dcd
+Log-file  to check: convert-aa2cg_SDS80_3frames_dcd.log
+
+TEST PASSED for output file 'SDS80_3frames_cg.gro'
+removed 'SDS80_3frames_cg.gro'
+TEST PASSED for output file 'SDS80_3frames_cg.dcd'
+removed 'SDS80_3frames_cg.dcd'
+removed 'convert-aa2cg_SDS80_3frames_dcd.log'
+
+> convert-aa2cg -j inp/SDS-charm36-martini_cgmap.json --ref inp/SDS80-NAT80-wTIP3.gro --inp inp/SDS80-NAT80-wTIP3_3frames.dcd --out ./SDS80-wM_3frames_cg4.dcd --wname [TIP3,TIP3,WCG] --wnmax=4 --wdmax=3.5 2>&1 > convert-aa2cg4-dmax3.5_SDS80_wM_3frames_dcd.log
+
+Out-files to check: SDS80-wM_3frames_cg4.gro SDS80-wM_3frames_cg4.dcd
+Log-file  to check: convert-aa2cg4-dmax3.5_SDS80_wM_3frames_dcd.log
+
+TEST PASSED for output file 'SDS80-wM_3frames_cg4.gro'
+removed 'SDS80-wM_3frames_cg4.gro'
+TEST PASSED for output file 'SDS80-wM_3frames_cg4.dcd'
+removed 'SDS80-wM_3frames_cg4.dcd'
+removed 'convert-aa2cg4-dmax3.5_SDS80_wM_3frames_dcd.log'

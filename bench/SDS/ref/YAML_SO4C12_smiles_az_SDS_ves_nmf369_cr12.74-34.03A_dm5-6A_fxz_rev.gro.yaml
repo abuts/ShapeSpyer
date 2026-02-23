@@ -28,14 +28,16 @@ membrane:
   zsep: 0.0
 molecule:
   fracs: []
-  mext: []
-  mint: []
+  mext:
+  - 0
+  mint:
+  - 38
   molids:
   - 1
   resnames:
   - SDS
 output:
-  base: CLI_SO4C12_smiles_az
+  base: YAML_SO4C12_smiles_az
   ext: .gro
   file: null
   path: .
@@ -46,10 +48,11 @@ shape:
   fill: fibo
   layers:
   - 2
-  - 1.0
-  - 1.0
+  - -1.0
+  - -1.0
   lring: 0
-  nmols: 62
+  nmols:
+  - 62
   rmin:
   - 1.274
   - 3.4033

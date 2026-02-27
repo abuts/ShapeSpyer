@@ -23,14 +23,14 @@ Options:
 #                                                #
 #  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
-#  Contrib: Dr Valeria Losasso (c) 2024          #
-#           BSc Saul Beck (c) 2024               #
+#  Contrib: Dr Valeria Losasso (c) 2024 - 2025   #
+#          BSc Saul Beck (c) Sep 2024 - Feb 2025 #
 #                                                #
 ##################################################
 
 ##from __future__ import absolute_import
 __author__ = "Andrey Brukhno"
-__version__ = "0.2.2 (Beta)"
+__version__ = "0.2.3 (Beta)"
 
 # TODO: unify the coding style:
 # TODO: CamelNames for Classes, camelNames for functions/methods & variables (where meaningful)
@@ -52,7 +52,7 @@ from collections import defaultdict
 # AB: The following import only works upon installing Shapespyer:
 # pip3 install $PATH_TO_shapespyer
 from shapes.basics.functions import timing
-from shapes.basics.utils import configure_logging
+from shapes.basics.utils import LogConfiguration
 
 logger = logging.getLogger("__main__")
 
@@ -125,13 +125,14 @@ def parse_rtf(rtf_files: List[str]) -> Tuple[Dict[str, Dict], Dict[str, float]]:
 @timing
 def write_psf(psf_file: str, atoms: List[Dict], residues: Dict, atom_masses: Dict):
     # Using a lookup dictionaries for efficient access
-    atom_lookup = {(a["resid"], a["name"]): a["index"] for a in atoms}
+    atom_lookup = {(a["segment"], a["resid"], a["name"]): a["index"] for a in atoms}
     atom_info_lookup = {
         (res_name, atom[0]): (atom[1], atom[2])
         for res_name, res in residues.items()
         for atom in res["atoms"]
     }
     resname_lookup = {a["index"]: a["resname"] for a in atoms}
+    atom_name_lookup = {a["index"]: a["name"] for a in atoms}
 
     with open(psf_file, "w") as f:
         # Write header
@@ -162,7 +163,7 @@ def write_psf(psf_file: str, atoms: List[Dict], residues: Dict, atom_masses: Dic
             for bond in residues[resname]["bonds"]:
                 if atom_name in bond:
                     partner = bond[1] if bond[0] == atom_name else bond[0]
-                    partner_idx = atom_lookup.get((resid, partner))
+                    partner_idx = atom_lookup.get((atom["segment"], resid, partner))
                     if partner_idx:
                         bond = tuple(sorted((atom["index"], partner_idx)))
                         all_bonds.add(bond)
@@ -177,7 +178,7 @@ def write_psf(psf_file: str, atoms: List[Dict], residues: Dict, atom_masses: Dic
         angle_dict = defaultdict(list)
 
         for j, bonded_atoms in bond_dict.items():
-            if not _is_valid_angle(j, resname_lookup):
+            if not _is_valid_angle(j, resname_lookup, atom_name_lookup):
                 continue
             for i in bonded_atoms:
                 for k in bonded_atoms:
@@ -212,8 +213,9 @@ def write_psf(psf_file: str, atoms: List[Dict], residues: Dict, atom_masses: Dic
             resid = atom["resid"]
             for improper in residues[resname]["impropers"]:
                 try:
+                    seg = atom["segment"]
                     improper_indices = tuple(
-                        atom_lookup[(resid, imp_atom)] for imp_atom in improper
+                        atom_lookup[(seg, resid, imp_atom)] for imp_atom in improper
                     )
                     all_impropers.add(improper_indices)
                 except KeyError:
@@ -229,9 +231,16 @@ def write_psf(psf_file: str, atoms: List[Dict], residues: Dict, atom_masses: Dic
 # end of write_psf()
 
 #@timing  # AB: it doesn't make sense for functions called frequently
-def _is_valid_angle(atom_idx: int, resname_lookup: Dict[int, str]) -> bool:
+def _is_valid_angle(atom_idx: int,
+                    resname_lookup: Dict[int, str],
+                    atom_name_lookup: Dict[int, str]) -> bool:
     resname = resname_lookup[atom_idx]
-    return ("TIP" not in resname) or ("TIP" in resname and atom_idx == "OH2")
+    if "TIP" not in resname:
+        return True
+    # For water, only build angles centered on oxygen
+    return atom_name_lookup[atom_idx] in ("OH2", "O")
+
+
 
 #@timing  # AB: it doesn't make sense for functions called frequently
 def _write_grouped_items(f, items: List[Tuple], items_per_line: int):
@@ -245,7 +254,7 @@ def _write_grouped_items(f, items: List[Tuple], items_per_line: int):
 
 @timing
 def main():
-    configure_logging()
+    LogConfiguration()
 
     args = docopt(__doc__, version="3.0")
     pdb_file = args["--inp"]

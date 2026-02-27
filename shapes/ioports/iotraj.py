@@ -59,7 +59,7 @@ def read_fortran_rec(finp: ioFile, sfmt: str, prefix: str ='<') -> tuple[tuple, 
 
     if (recl - struct.calcsize(sfmt.replace(',', ' '))) > 0 :
         # special case with more than one remark string
-        # print(f"Found special case: {recl} =/= {struct.calcsize(sfmt.replace(',', ' '))}\n")
+        # logger.debug(f"Found special case: {recl} =/= {struct.calcsize(sfmt.replace(',', ' '))}")
         nrmk = np.fromfile(finp,dtype=prefxi,count=1)[0]
         sfmt = prefix + '80B'
         data = list([nrmk]) # list can be appended to
@@ -74,7 +74,7 @@ def read_fortran_rec(finp: ioFile, sfmt: str, prefix: str ='<') -> tuple[tuple, 
     if int(endr) != int(recl) :
         ierr = -1
         logger.warning(
-            "unexpected end of record or data size mismatch? {recl} {endr} '{sfmt}'"
+            f"Unexpected end of record or data size mismatch? {recl} {endr} '{sfmt}'"
         )
         sys.exit(0)
 
@@ -667,7 +667,7 @@ class DCDTrajectory(Trajectory):
         box: list[float] = []
         res_names = self.res_names if self.res_names else ['ALL']
         logger.info(
-            f"Preparing to read species {res_names} from file {fpath_ref} ...\n"
+            f"Preparing to read species {res_names} from file {fpath_ref} ..."
         )
 
         read_data = {
@@ -690,8 +690,10 @@ class DCDTrajectory(Trajectory):
             raise IOError(f"Failed to read reference configuration: {fpath_ref}")
 
         vbox = read_data["simcell"].dims_vec()
-        logger.info(f"Read in vbox = {vbox} based on"
-                    f"{read_data} ...")
+        logger.info(f"Read in vbox = {vbox} based on \n"
+                    f"{read_data['simcell']} ...")
+        logger.info(f"Read in species {res_names} : molsinp = \n"
+                    f"{read_data['molsinp']} ...")
 
         self._molsys = MolSys(molsets=molsets)
 
@@ -700,7 +702,7 @@ class DCDTrajectory(Trajectory):
         if self.tryMassElems:
             self._molsys.setMassElems()
         etime = time.time()
-        logger.info(f"Elapsed time in setMassElems(): {etime-stime}\n")
+        logger.info(f"Elapsed time in setMassElems(): {etime-stime}")
 
         stime = etime
         if ref_is_gro:
@@ -719,10 +721,10 @@ class DCDTrajectory(Trajectory):
             self._molsys.refresh(box=vbox, isMolPBC=True)
             # self._molsys.refresh(box=Vec3(*box[:3]), isMolPBC=True)
         etime = time.time()
-        logger.info(f"Elapsed time upon refreshing system: {etime-stime}\n")
+        logger.info(f"Elapsed time upon refreshing system: {etime-stime}")
 
-        logger.info(f"Read-in cell_params = {self._cell_params}\n")
-        logger.info(f"Successfully loaded reference config from {fpath_ref}\n")
+        logger.info(f"Read-in cell_params = {self._cell_params}")
+        logger.info(f"Successfully loaded reference config from {fpath_ref}")
     # end of  _read_ref_config()
 
     @timing
@@ -790,14 +792,14 @@ class DCDTrajectory(Trajectory):
     #         elif self._molsys_shift_flag == 0:
     #             # cord_min = min(np.reshape(frame.coordinates,(frame.coordinates.size)))
     #             cmins, cmaxs, cdims = Frame.min_max_dims(frame.coordinates)
-    #             print(f"Max - Min coords => Bounds : {cmaxs} - {cmins} => {cdims}\n")
+    #             logger.debug(f"Max - Min coords => Bounds : {cmaxs} - {cmins} => {cdims}")
     #
     #             # AB: Any scenario where applying PBC atom-wise would be necessary - ???
     #             # if any( ( cdim - cbox[ic] > TINY ) for ic, cdim in enumerate(cdims) ):
     #             #     # raise RuntimeWarning(f"Max coordinate separation > "
-    #             #     print(f"WARNING: Max coordinate separation > "
+    #             #     logger.warning(f"Max coordinate separation > "
     #             #           f"the corresponding cell size! - Applying PBC to atoms ... "
-    #             #           f"{frame.coordinates.shape}\n")
+    #             #           f"{frame.coordinates.shape}")
     #             #     ncoords = 0
     #             #     npbcatm = 0
     #             #     noutbox = 0
@@ -814,19 +816,19 @@ class DCDTrajectory(Trajectory):
     #             #             npbcatm += 1
     #             #         fcoords = frcds
     #             #         ncoords += 1
-    #             #     print(f"Number of atoms put back: "
+    #             #     logger.debug(f"Number of atoms put back: "
     #             #           f"{npbcatm} / {ncoords} ({noutbox} missed)")
     #             #     cmins, cmaxs, cdims = Frame.min_max_dims(frame.coordinates)
-    #             #     print(f"Max - Min coords => Bounds : {cmaxs} - {cmins} => {cdims}\n")
+    #             #     logger.debug(f"Max - Min coords => Bounds : {cmaxs} - {cmins} => {cdims}")
     #             # if min(cmins) > -TINY:
     #             if max(cmaxs) > 0.75*bmax:
     #                 hbox = 0.5*Vec3(*cbox)
     #                 self._molsys_shift_flag = 1
-    #                 print(f"Centering the system at the origin is ON (required)\n")
+    #                 logger.debug(f"Centering the system at the origin is ON (required)")
     #             else:
     #                 hbox = Vec3(0.0, 0.0, 0.0)
     #                 self._molsys_shift_flag = -1
-    #                 print(f"Centering the system at the origin is OFF (unnecessary)\n")
+    #                 logger.debug(f"Centering the system at the origin is OFF (unnecessary)")
     #     else:
     #         raise ValueError(f"Cannot proceed: CellParameters object is undefined!")
     #
@@ -839,7 +841,7 @@ class DCDTrajectory(Trajectory):
     #     #                   'all' in self.res_names )
     #
     #     if is_MolPBC:
-    #         print(f"Applying Mol.COM.PBC: {is_MolPBC}, "
+    #         logger.debug(f"Applying Mol.COM.PBC: {is_MolPBC}, "
     #               f"box shift = {hbox}")
     #         atom_idx  = 0
     #         scaledBox = lscale*(Vec3(*cbox))
@@ -855,12 +857,12 @@ class DCDTrajectory(Trajectory):
     #                     # and re-apply PBC molecule-wise
     #                     mol.refresh(box=scaledBox, isMolPBC=is_MolPBC)
     #             else:
-    #                 print(f"\n Skipping unrecognised residue: {molset.items[0].name} "
+    #                 logger.debug(f"Skipping unrecognised residue: {molset.items[0].name} "
     #                       f"not in {self.res_names}")
     #
     #         # self._molsys.refresh()
     #     else:
-    #         print(f"Skipping Mol.COM.PBC: {not is_MolPBC}, "
+    #         logger.debug(f"Skipping Mol.COM.PBC: {not is_MolPBC}, "
     #               f"box shift = {hbox}")
     #         atom_idx  = 0
     #         scaledBox = lscale*(Vec3(*cbox))
@@ -875,7 +877,7 @@ class DCDTrajectory(Trajectory):
     #                     # AB: keep original atom-wise PBC intact
     #                     mol.refresh()  # box=scaledBox)
     #             else:
-    #                 print(f"\n Skipping unrecognised residue: {molset.items[0].name} "
+    #                 logger.debug(f"Skipping unrecognised residue: {molset.items[0].name} "
     #                       f"not in {self.res_names}")
     #         # self._molsys.refresh()
     #
@@ -988,11 +990,11 @@ class DCDTrajectory(Trajectory):
 
         if nframes != rec1[1][0]:
             logger.warning(f"Number of frames in the header: "
-                  f"{rec1[1][0]} =/= {nframes} frames found in the file!\n")
+                  f"{rec1[1][0]} =/= {nframes} frames found in the file!")
 
         if tsize != nframes*fsize:
             logger.warning(f"Mismatch in total size of frames: "
-                  f"{tsize} =/= {nframes*fsize} (bytes)!\n")
+                  f"{tsize} =/= {nframes*fsize} (bytes)!")
 
         self._is_cell_var       = (rec1[3][0] > 0)
         self._cell_params_size  = 56 if self._is_cell_var else 0
@@ -1189,7 +1191,7 @@ class DCDTrajectory(Trajectory):
                     self.cell_params = cell_params
                     self.cell_params.populated = True
                     if iframe < 4:
-                        logger.info(f"Read-in cell_params = {self.cell_params}\n")
+                        logger.info(f"Read-in cell_params = {self.cell_params}")
                 coords = self._read_coordinates()
 
                 # Create and store frame object

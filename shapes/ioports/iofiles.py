@@ -95,14 +95,14 @@ class ioFile(object):
         except (IOError, EOFError):
             logger.error(
                 f"Oops! Could not open file '{self._fname}'"
-                f" in mode '{fmode}' - FULL STOP!!!\n"
+                f" in mode '{fmode}' - FULL STOP!!!"
             )
             sys.exit(2)
         except Exception as e:
             logger.exception(e)
             logger.error(
                 f"Oops! Unknown error while opening file '{self._fname}' "
-                f"in mode '{fmode}' - FULL STOP!!!\n"
+                f"in mode '{fmode}' - FULL STOP!!!"
             )
             sys.exit(3)
         self._is_open = True

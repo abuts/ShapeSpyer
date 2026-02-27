@@ -107,8 +107,9 @@ from statistics import mode
 
 # AB: The following import only works upon installing Shapespyer:
 # pip3 install $PATH_TO_shapespyer
+from shapes.basics.defaults import NL_INDENT
 from shapes.basics.functions import timing
-from shapes.basics.utils import configure_logging
+from shapes.basics.utils import LogConfiguration
 
 logger = logging.getLogger("__main__")
 
@@ -905,7 +906,7 @@ def main():
     # equilibration and production run and maximum walltime for calculation: 
     # some other options (e.g. mass/length/time scales and configuration key) 
     # are hard-coded here
-    configure_logging()
+    LogConfiguration()
 
     args = docopt(__doc__)
     equil = args["--in"]
@@ -1100,11 +1101,11 @@ def main():
             sc += lines[line]
 
     open(prod+"/CONTROL", "w").write(sc)
-    print("Created simulation control file: {0:s}".format(prod+"/CONTROL"))
+    logger.info("Created simulation control file: {0:s}".format(prod+"/CONTROL"))
 
     # launch DL_MESO_DPD to carry out calculation
 
-    logger.info("Running DL_MESO_DPD\n-------------------\n")
+    logger.info("Running DL_MESO_DPD{NL_INDENT}-------------------")
     
     maxthreads = psutil.cpu_count()
     maxcores = psutil.cpu_count(logical=False)
@@ -1139,9 +1140,9 @@ def main():
             rundlmeso = command
         dlmesorun = subprocess.Popen(rundlmeso, shell=True, cwd=prod)
         if numcore==1:
-            logger.info("Running DL_MESO_DPD simulation on one core ... starting at {0:s}\n".format(datetime.now().strftime("%d/%m/%Y %H:%M:%S")))
+            logger.info("Running DL_MESO_DPD simulation on one core ... starting at {0:s}".format(datetime.now().strftime("%d/%m/%Y %H:%M:%S")))
         else:
-            logger.info("Running DL_MESO_DPD simulation on {0:d} cores ... starting at {1:s}\n".format(numcore, datetime.now().strftime("%d/%m/%Y %H:%M:%S")))
+            logger.info("Running DL_MESO_DPD simulation on {0:d} cores ... starting at {1:s}".format(numcore, datetime.now().strftime("%d/%m/%Y %H:%M:%S")))
         terminate = False
         output_file = False
         names_avail = False
@@ -1192,7 +1193,7 @@ def main():
             logger.info("DL_MESO_DPD closed down early after {0:d} timesteps ({1:f} seconds at {2:s})".format(numsteps, simtime, datetime.now().strftime("%d/%m/%Y %H:%M:%S")))
             logger.info("Will need to restart simulation to complete production run (use '--restart' option)")
         else:
-            logger.info("Finished DL_MESO_DPD simulation after {0:d} timesteps ({1:f} seconds at {2:s}):\n".format(numsteps, simtime, datetime.now().strftime("%d/%m/%Y %H:%M:%S")))
+            logger.info("Finished DL_MESO_DPD simulation after {0:d} timesteps ({1:f} seconds at {2:s}):".format(numsteps, simtime, datetime.now().strftime("%d/%m/%Y %H:%M:%S")))
 
         # print out/plot/visualise information if any obtainable from OUTPUT file (and export file)
         if stepnumber>0:
@@ -1214,7 +1215,7 @@ def main():
             temperature_fl = float(fluctuations[temperature_name])
             temperature_init = float(rundata[0,2+temperature_name])
             temperature_final = float(rundata[-1,2+temperature_name])
-            logger.info("Temperature = {0:.2f} +/- {1:.2f} K (initial value: {2:.2f} K, final value: {3:.2f} K)\n".format(temperature_av*temperature_scale, temperature_fl*temperature_scale, temperature_init*temperature_scale, temperature_final*temperature_scale))
+            logger.info("Temperature = {0:.2f} +/- {1:.2f} K (initial value: {2:.2f} K, final value: {3:.2f} K)".format(temperature_av*temperature_scale, temperature_fl*temperature_scale, temperature_init*temperature_scale, temperature_final*temperature_scale))
 
             # if requested, plot time progressions of potential energy,
             # pressure and temperature as graphs in PDF files
@@ -1251,7 +1252,7 @@ def main():
                 plt.ylabel("Temperature [K]")
                 plt.savefig(prod+'/temperature.pdf')
                 plt.close()
-                logger.info("Saved temperature plot in {0:s}\n".format(prod+"/temperature.pdf"))
+                logger.info("Saved temperature plot in {0:s}".format(prod+"/temperature.pdf"))
 
             # if requested, take DL_MESO_DPD simulation restart configuration file
             # (export) and produce VTF file of system state (with filename based on timestep number)
@@ -1311,9 +1312,9 @@ def main():
                     for i in range(nsyst):
                         fw.write('{0:10d} {1:12.6f} {2:12.6f} {3:12.6f}\n'.format(i, (particledata[i][1]+halfx)*10.0*lscale, (particledata[i][2]+halfy)*10.0*lscale, (particledata[i][3]+halfz)*10.0*lscale))
                 fw.close()
-                logger.info("Written production run trajectory to {0:s} (open in VMD to visualise)\n".format(prod+"/production-{0:d}ps.vtf".format(round(tscale*tstep*float(nsteplast)))))
+                logger.info("Written production run trajectory to {0:s} (open in VMD to visualise)".format(prod+"/production-{0:d}ps.vtf".format(round(tscale*tstep*float(nsteplast)))))
 
-            logger.info("ALL DONE!\n")
+            logger.info("ALL DONE!")
 # end of main()
 
 if __name__ == "__main__":

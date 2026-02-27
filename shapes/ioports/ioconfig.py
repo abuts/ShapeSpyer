@@ -139,7 +139,7 @@ class CONFIGFile(ioFile):
             line = self._fio.readline().strip()
             self._remark = line
             self._lnum += 1
-            logger.info(f"CONFIG title: '{self._remark}'\n")
+            logger.info(f"CONFIG title: '{self._remark}'")
             rems.append(line)
 
 
@@ -249,7 +249,7 @@ class CONFIGFile(ioFile):
 
         if matms != natms:
             logger.info(
-                f"\nTotal number of atoms: {matms} =/= {natms} number of atoms kept..."
+                f"Total number of atoms: {matms} =/= {natms} number of atoms kept..."
             )
             ierr = 1
 
@@ -273,12 +273,12 @@ class CONFIGFile(ioFile):
 
         if ierr == 0:
             logger.info(
-                f"\nRead-in Mmols = 1, "
+                f"Read-in Mmols = 1, "
                 f"Matms = {str(matms)}, MolNames = {mol_name[0]}"
             )
             logger.info(
                 f"File '{self._fname}' successfully read: "
-                f"lines = {str(self._lnum)} & natms = {str(natms)}\n"
+                f"lines = {str(self._lnum)} & natms = {str(natms)}"
             )
 
         return ierr == 0

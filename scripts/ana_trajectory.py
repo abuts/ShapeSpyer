@@ -20,20 +20,21 @@ Analyse and/or coarse-grain trajectory (.dcd) frame by frame.
 ##from __future__ import absolute_import
 
 __author__ = "Andrey Brukhno"
-__version__ = "0.2.0 (Beta)"
+__version__ = "0.2.4 (Beta)"
 
 import sys, os
 import argparse
 import logging
 from pathlib import Path
-from numpy import arange, column_stack, sqrt, savetxt
+from numpy import zeros, arange, column_stack, sqrt, savetxt
 from time import time
 
 from shapes.cgmap.coarse_grainer import CoarseGrainer
 from shapes.basics.globals import TINY
+from shapes.basics.defaults import NL_INDENT
 from shapes.basics.input import InputParser
 from shapes.basics.functions import sec2hms  # timing
-from shapes.basics.utils import configure_logging
+from shapes.basics.utils import LogConfiguration
 # from shapes.basics.mendeleyev import Chemistry
 
 from shapes.stage.protovector import Vec3
@@ -51,7 +52,7 @@ from shapes.ioports.iotraj import DCDTrajectory
 from shapes.basics.help import beauty #, help
 
 logger = logging.getLogger("__main__")
-
+# logger = LogConfiguration(level=logging.INFO, file_name="ana-trajectory.log").logger
 
 def ana_traj(
         fpath_ref: str,
@@ -76,6 +77,135 @@ def ana_traj(
         A dictionary specifying a set of options for the analysis
 
     """
+
+    def save_histograms(histograms: list, grid: list, bname_inp: str, is_stderr: bool = False) -> None:
+        htotals = {}
+        hsquare = {}
+        nframes = len(histograms)
+        binmax  = 0
+        for ih, hist in enumerate(histograms):
+            if hist:
+                for hkey in hist.keys():
+                    if hkey not in htotals.keys():
+                        binmax = max(binmax, len(hist[hkey]))
+                        htotals.update({ hkey: hist[hkey] })
+                        hsquare.update({ hkey: hist[hkey]**2 })
+                    else:
+                        htotals[hkey] += hist[hkey]
+                        hsquare[hkey] += hist[hkey]**2
+                # logger.debug(f"Histograms {ih} '{hist.keys()}'")
+            else:
+                logger.info(f"Histogram {ih} (None?) :{hist}")
+
+        rmin = grid[0]
+        rmax = grid[1]
+        dbin = grid[2]
+        dbin2 = dbin / 2.0
+        if rmin < -TINY:
+            nbins = binmax
+        else:
+            nbins = round((rmax - rmin) / dbin)
+        drange = arange(0, nbins, dtype=float) * dbin + dbin2 + rmin
+
+        if len(htotals.keys()) > 0:
+            for hkey in htotals.keys():
+                nframes =  float(nframes)
+                htotals[hkey] /= nframes
+                if is_stderr:
+                    hsquare[hkey] /= nframes
+                    hsquare[hkey] = sqrt(abs(hsquare[hkey] - htotals[hkey] ** 2))
+                    fmtkey = "{:<9}".format(hkey)
+                    header = '# bin  ' + fmtkey + '  std.error  std.deviation\n'
+                    with open(bname_inp + '_' + hkey + '_avr.dat', 'wb') as fout:
+                        fout.write(bytes(header,"ASCII"))
+                        savetxt(fout,
+                                column_stack((drange,
+                                                htotals[hkey] +0.0,
+                                                hsquare[hkey]/sqrt(nframes) + 0.0,
+                                                hsquare[hkey] +0.0)),
+                                fmt='%-0.3f %10.7f %10.7f %10.7f')
+                else:
+                    savetxt(bname_inp + '_' + hkey + '_avr.dat',
+                            column_stack((drange, htotals[hkey] + 0.0)),
+                            fmt='%-0.3f %10.7f')
+    # end of save_histograms()
+
+    def save_cluster_stats(clust_nums: list, 
+                           bname_inp: str,
+                           clust_name: str, 
+                           file_suffix: str, 
+                           nframes: int) -> None:
+        # crange, counts = zip(*[ pcls for ncls in clust_nums for pcls in ncls])
+        crange = [ pcls[0] for ncls in clust_nums for pcls in ncls ]
+        crange = set(crange)
+        totmax = max(crange)+1
+        clust_max = []
+        clust_nmx = []
+        clust_amx = []
+        chist_list = []
+        for ncls in clust_nums:
+            crange, counts = zip(*[ pcls for pcls in ncls])
+            chist = zeros(totmax)
+            chist[list(crange)] = counts
+            chist_dict = { 'hcls_' + file_suffix : chist }
+            chist_list.append(chist_dict)
+            # AB: the largest cluster(s) analysis
+            clust_max.append(crange[-1])
+            clust_nmx.append(counts[-1])
+            if len(crange) > 2:
+                # AB: average size of the largest 3 clusters
+                clust_sum = sum( [ crange[-i-1] * counts[-i-1] for i in range(3) ] )
+                clust_amx.append( clust_sum / sum( counts[-3:] ) )
+
+        fname = bname_inp  # + '_dmax' + str(cls_dmax) + '-' + str(ana_dmax)
+        ngrid = [-0.5, totmax, 1]
+        save_histograms(chist_list, ngrid, bname_inp)
+
+        header = "# frame   cmax   #cmax   avr(max3) for " + clust_name + " clusters \n"
+        with open(fname + '_xcls_' + file_suffix + '_evol.dat', 'wb') as fout:
+            fout.write(bytes(header,"ASCII"))
+            drange = arange(0, nframes, dtype=int)
+            if len(clust_amx) == len(clust_max):
+                savetxt(fout, column_stack((drange, 
+                                            clust_max,
+                                            clust_nmx,
+                                            clust_amx)), 
+                                            fmt='%-5d %7d %7d %10.3f')
+            else:
+                savetxt(fout, column_stack((drange, 
+                                            clust_max, 
+                                            clust_nmx)), 
+                                            fmt='%-5d %7d %7d')
+    # end of save_cluster_stats()
+    
+    def write_config(fname: str, 
+                     molsets: list, 
+                     boxdims: Vec3, 
+                     header: str,
+                     is_gro: bool,
+                     ) -> None:
+        from shapes.ioports import ioframe
+        cell = ioframe.CellParameters()
+        cell.dims_from_vec(boxdims)
+        cell.angs_from_vec(Vec3(90.,90.,90.))
+
+        out_data = dict()
+        out_data.update({"header": header})
+        out_data.update({"molsout": molsets})
+        out_data.update({"simcell": cell})
+        out_data.update({"lscale": 1.0})
+
+        if is_gro:
+            from shapes.ioports import iogro
+            writer = iogro.groFile(fname + ".gro", "w")
+            writer.writeOutMols(out_data)
+        else:
+            from shapes.ioports import iopdb
+            out_data.update({"lscale": 10.0})
+            writer = iopdb.pdbFile(fname + ".pdb", "w")
+            writer.writeOutMols(out_data)
+    # end of write_config()
+
     # ref_is_pdb = fpath_ref.lower().endswith(".pdb")
     ref_is_gro = fpath_ref.lower().endswith(".gro")
     ref_cg_ext = ".gro" if ref_is_gro else ".pdb"
@@ -83,8 +213,9 @@ def ana_traj(
     scheme_keys = scheme.keys()
     scheme_vals = scheme.values()
 
-    res_names = ["ALL"]
+    res_names = ["ALL"] 
     spc_names = ["ALL"]
+    ctr_names = ["ALL"]
 
     cgobj = None
     cgtrj = False
@@ -105,17 +236,20 @@ def ana_traj(
 
     if "snames" in scheme_keys:
         spc_names = scheme["snames"]
+        if len(spc_names[0]) == 0:
+            spc_names = ''
     else:
         spc_names = res_names.copy()
 
+    ctr_names = res_names.copy() # AB: residues used for centering the system (if origin is specified)
     wname = ""
     wpars = None
     if "wname" in scheme_keys:
         wname = scheme["wname"]
         if "wpars" in scheme_keys:
             wpars = scheme["wpars"]
-        if wname:
-            res_names.append(wname)
+        if len(wname)>0 and wname not in res_names:
+            res_names.append(wname) # AB: add water to the list of residues to be read in (to include in density analysis)
             if wpars and wpars["dmax"] < 1.0:
                 # convert to Angstroms since CG-ing is done on original DCD coordinates
                 wpars["dmax"] *= 10.0
@@ -128,30 +262,49 @@ def ana_traj(
         if isinstance(origin, tuple):
             origin = Vec3(*list(origin))
 
-    logger.info(f"ana_traj(): Reading residues {res_names} from file {fpath_ref} centred at {origin} ...")
+    logger.info(f"Residues {res_names} to be read from {fpath_ref} for density analysis ...")
+    logger.info(f"Residues {ctr_names} to be centred at {origin} as the overall 'system' ...")
+    if len(spc_names) > 0 and spc_names != ["ALL"]:
+        logger.info(f"Residues {spc_names} to be included in sub-cluster analysis ...")
+    else:
+        logger.info(f"No sub-cluster analysis to be performed ...")
 
     grid = None
     if "grid" in scheme_keys:
         grid = scheme["grid"]
 
+    cls_out  = False
+    cls_dmax = 1.5
+    ana_dmax = 1.5
+    if "dmax" in scheme_keys:
+        cls_dmax = scheme["dmax"][0]
+        ana_dmax = scheme["dmax"][-1]
+        cls_out  = scheme["clsout"]
+        if len(scheme["dmax"]) < 2 or len(spc_names) < 1 or spc_names == ["ALL"]:
+            ana_dmax = 0.0
+            cls_out  = False
+
     den_error = False
     den_names = None
-    if "dnames" in scheme_keys:
-        if (isinstance(scheme["dnames"],tuple) or
-            isinstance(scheme["dnames"],list)):
-            if scheme["dnames"][0] is not None:
-                den_names = scheme["dnames"]
+    if "dtypes" in scheme_keys:
+        if (isinstance(scheme["dtypes"],tuple) or
+            isinstance(scheme["dtypes"],list)):
+            if scheme["dtypes"][0] is not None:
+                den_names = scheme["dtypes"]
         if den_names:
             if scheme["zbin"] > TINY:
-                logger.info(f"\nana_traj(): Will calculate Z-densities: {den_names} ...")
+                logger.info(f"Will calculate Z-densities: {den_names} ...")
             else:
-                logger.info(f"\nana_traj(): Will calculate R-densities: {den_names} ...")
+                logger.info(f"Will calculate R-densities: {den_names} ...")
             den_error = 'nerr' in den_names
             if den_error:
                 den_names.pop(den_names.index('nerr'))
 
     frames = []
     histograms = []
+    # clust_tot_nums = []
+    clust_int_nums = []
+    clust_ext_nums = []
 
     if fpath_trj.endswith(".dcd"):
 
@@ -162,9 +315,10 @@ def ana_traj(
         dcd_inp = DCDTrajectory(fpath=fpath_trj,
                                 fpath_ref=fpath_ref,
                                 mode="r",
+                                #res_names = spc_names,
                                 res_names = res_names,
                                 tryMassElems=True)
-
+        is_bilayer = False
         areas = None
         zdims = None
         z_min = 0.0
@@ -172,7 +326,11 @@ def ana_traj(
         z_mid = 0.0
         z_bin = scheme["zbin"]
         n_bin = 0
-        if den_names and z_bin > TINY:
+        # if den_names and z_bin > TINY:
+        if z_bin > TINY:
+            is_bilayer = True
+            logger.info(f"Will treat the system as planar bilayer ...")
+
             areas, zdims = zip(*[(frame.cell_params.a * frame.cell_params.b * 0.01,
                                   frame.cell_params.c * 0.1) for frame in dcd_inp.frames])
             # Total number of bins based on z_max and bin_size
@@ -184,6 +342,7 @@ def ana_traj(
             z_max = z_bin * float(n_bin)  # produce nice output!
             z_mid = z_max * 0.5
 
+        mframes = len(dcd_inp.frames)
         nframes = 0
         for iframe, (cell_params, coordinates) in enumerate(dcd_inp):
             if ( iframe < scheme["ifirst"] or
@@ -192,8 +351,8 @@ def ana_traj(
             nframes += 1
             stime = time()
 
-            logger.info(f"\nProcessing frame {iframe} for {len(res_names)} "
-                  f"residues {res_names} ...\n")
+            logger.info(f"Processing frame {iframe} for {len(res_names)} "
+                  f"residues {res_names} ...")
 
             box_out = Vec3(cell_params.a, cell_params.b, cell_params.c)
             cg_molsys = None
@@ -226,35 +385,56 @@ def ana_traj(
                 molsys = dcd_inp.update_molsys(dcd_inp.frames[iframe],
                                                is_MolPBC=True, lscale=0.1)
 
-            solutes = MoleculeSet(sname="Solutes")
-            solnames= ""
+            box_out *= 0.1  # convert to nm
+            solutes  = MoleculeSet(sname="Solutes")
+            solnames = ""
             for mset in molsys.items:
-                if (mset.name in spc_names or
-                    "ALL" in spc_names or
-                    "All" in spc_names or
-                    "all" in spc_names):
-                        solnames += "_mset.name"
-                        for mol in mset:
-                            solutes.addItem(mol)
+                # if (mset.name in spc_names or
+                #     "ALL" in spc_names or
+                #     "All" in spc_names or
+                #     "all" in spc_names):
+                if (mset.name in ctr_names or
+                    "ALL" in ctr_names or
+                    "All" in ctr_names or
+                    "all" in ctr_names):
+                    logger.debug(f"Adding solute '{mset.name}' (from '{ctr_names}') "
+                                 f"to the list for cluster to be centered ...")
+                    solnames += f"_{mset.name}"
+                    for mol in mset:
+                        solutes.addItem(mol)
+            solutes.name = solnames[1:]
 
             if origin:
-                logger.info(f"\nElapsed time before moving solutes of length {len(solutes.items)} "
+                logger.info(f"Elapsed time before moving solutes '{solutes.name}' =?= {ctr_names} "
+                      f"of length {len(solutes.items)} "
                       f"to the origin = {origin}: "
-                      f"{sec2hms(time()-stime)}\n")
+                      f"{sec2hms(time()-stime)}")
                 sstime = time()
                 rcom, rcog = solutes.getRvecs(isupdate=True,
-                                              box=box_out,  # Vec3(*box_out[:3]), #*0.1,
-                                              #isMolPBC = False,
-                                              dmax=1.5,  # nm
-                                              nmax=8)
-                logger.info(f"Solutes Rcom = {rcom}, Rcog = {rcog}")
+                                              box=box_out,
+                                              isMolPBC = is_bilayer,
+                                              dmax=cls_dmax,  # nm
+                                              nmax=15)
+                logger.info(f"Solutes Rcom(0) = {rcom}, Rcog = {rcog}")
                 shift = origin - rcom
                 molsys.moveBy(shift)
-                logger.debug(f"\nElapsed time moving solutes to the origin = {origin}: "
-                      f"{sec2hms(time()-sstime)}\n")
+                rcom, rcog = solutes.getRvecs(isupdate=True)
+                logger.info(f"Solutes Rcom(1) = {rcom}, Rcog = {rcog}")
+                logger.info(f"Elapsed time moving solutes "
+                            f"to the origin = {origin}: "
+                            f"{sec2hms(time()-sstime)}")
 
-            logger.debug(f"\nElapsed time preparing the frame for analysis: "
-                  f"{sec2hms(time()-stime)}\n")
+            if iframe == 0 or iframe == mframes-1:
+                write_config(
+                    fname=bname + '_frm' + str(iframe) + '_org',
+                    molsets=molsys.items,
+                    boxdims=box_out,
+                    header=f"Frame {iframe} moved to origin {origin}",
+                    is_gro=ref_is_gro,
+                )
+
+            logger.info(f"Elapsed time preparing for density calculations: "
+                  f"{sec2hms(time()-stime)}")
 
             area = 0.0
             if den_names:
@@ -280,6 +460,127 @@ def ana_traj(
                     )
                 )
 
+            if ana_dmax > TINY:
+                clsnames = ""
+                # clusters_tot = MoleculeSet(sname="CLS-TOT")
+                clusters_int = MoleculeSet(sname="CLS-INT")
+                clusters_ext = MoleculeSet(sname="CLS-EXT")
+                for mset in molsys.items:
+                    if (mset.name in spc_names or
+                        "ALL" in spc_names or
+                        "All" in spc_names or
+                        "all" in spc_names):
+                        clsnames += f"_{mset.name}"
+                        for mol in mset:
+                            # clusters_tot.addItem(mol)
+                            if is_bilayer:
+                                vec1_z = mol.items[0].getRvec()[2]
+                                vec2_z = mol.items[-1].getRvec()[2]
+                                if vec2_z - vec1_z > TINY:
+                                    clusters_int.addItem(mol)
+                                else:
+                                    clusters_ext.addItem(mol)
+                            else:
+                                # vecBone = mol.getBoneRvec()
+                                vec1bone = mol.items[mol.getBoneExt()].getRvec().norm()
+                                vec2bone = mol.items[mol.getBoneInt()].getRvec().norm()
+                                vec1_org = mol.items[0].getRvec().norm() 
+                                vec2_org = mol.items[-1].getRvec().norm() 
+                                vec1_org = (vec1_org + vec1bone)*0.5
+                                vec2_org = (vec2_org + vec2bone)*0.5
+                                if vec2_org - vec1_org > TINY:
+                                    clusters_int.addItem(mol)
+                                else:
+                                    clusters_ext.addItem(mol)
+                # clusters_tot.name = 'CLS-TOT' + clsnames
+                clusters_int.name = 'CLS-INT' + clsnames
+                clusters_ext.name = 'CLS-EXT' + clsnames
+
+                # sstime = time()
+                # rcom, rcog = clusters_tot.getRvecs(isupdate=True,
+                #                             box=box_out,
+                #                             dmax=ana_dmax,
+                #                             nmax=15)
+                # clust_tot_nums.append(clusters_tot.clustnum)
+                #
+                # logger.info(f"Clusters Rcom(1) = {rcom}, Rcog = {rcog}")
+                # logger.info(f"Elapsed time for cluster analysis "
+                #             f"of solute {clsnames}: "
+                #             f"{sec2hms(time()-sstime)}")
+                #
+                # if clusters_tot.maxcluster and cls_out:
+                #     nmax = len(clusters_tot.maxcluster)
+                #     mmax = len(clusters_tot.maxcluster[0])
+                #     write_config(
+                #         fname = bname + '_dmax' + str(cls_dmax) + '-' + str(ana_dmax) \
+                #                 + '_xcls_tot' + clsnames + '_frm' + str(iframe) \
+                #                 + '_nxm' + str(nmax) + 'x' + str(mmax),
+                #         molsets = clusters_tot.maxcluster,
+                #         boxdims = box_out,
+                #         header = f"Largest tot. clusters "
+                #                     f"of size {len(clusters_tot.maxcluster[0])} "
+                #                     f"in molset '{clsnames[1:]}'",
+                #         is_gro = ref_is_gro,
+                #     )
+
+                logger.info(f"Cluster analysis for '{clusters_int.name}' ... ")
+
+                sstime = time()
+                rcom, rcog = clusters_int.getRvecs(isupdate=True,
+                                                box=box_out,
+                                                dmax=ana_dmax,
+                                                nmax=15)
+                clust_int_nums.append(clusters_int.clustnum)
+                
+                logger.info(f"Clust-int Rcom(1) = {rcom}, Rcog = {rcog}")
+                logger.info(f"Elapsed time for cluster analysis "
+                            f"of '{clusters_int.name}' : "
+                            f"{sec2hms(time()-sstime)}")
+                
+                if clusters_int.maxcluster and cls_out:
+                    nmax = len(clusters_int.maxcluster)
+                    mmax = len(clusters_int.maxcluster[0])
+                    write_config(
+                        fname = bname + '_dmax' + str(cls_dmax) + '-' + str(ana_dmax) \
+                                + '_xcls_int' + clsnames + '_frm' + str(iframe) \
+                                + '_nxm' + str(nmax) + 'x' + str(mmax),
+                        molsets = clusters_int.maxcluster,
+                        boxdims = box_out,
+                        header = f"Largest int. clusters "
+                                    f"of size {len(clusters_int.maxcluster[0]) } "
+                                    f"in molset '{clsnames[1:]}'",
+                        is_gro = ref_is_gro,
+                    )
+
+                logger.info(f"Cluster analysis for '{clusters_ext.name}' ... ")
+
+                sstime = time()
+                rcom, rcog = clusters_ext.getRvecs(isupdate=True,
+                                            box=box_out,
+                                            dmax=ana_dmax,
+                                            nmax=15)
+                clust_ext_nums.append(clusters_ext.clustnum)
+                
+                logger.info(f"Clust-ext Rcom(1) = {rcom}, Rcog = {rcog}")
+                logger.info(f"Elapsed time for cluster analysis "
+                            f"of '{clusters_ext.name}' : "
+                            f"{sec2hms(time()-sstime)}")
+                
+                if clusters_ext.maxcluster and cls_out:
+                    nmax = len(clusters_ext.maxcluster)
+                    mmax = len(clusters_ext.maxcluster[0])
+                    write_config(
+                        fname = bname + '_dmax' + str(cls_dmax) + '-' + str(ana_dmax) \
+                                + '_xcls_ext' + clsnames + '_frm' + str(iframe) \
+                                + '_nxm' + str(nmax) + 'x' + str(mmax),
+                        molsets = clusters_ext.maxcluster,
+                        boxdims = box_out,
+                        header = f"Largest ext. clusters "
+                                    f"of size {len(clusters_ext.maxcluster[0]) } "
+                                    f"in molset '{clsnames[1:]}'",
+                        is_gro = ref_is_gro,
+                    )
+
             if cgtrj:
                 if iframe == 0:
                     #cell = dcd_inp.frames[iframe].cell_params
@@ -296,10 +597,8 @@ def ana_traj(
                 frame = cgobj._create_frame(cg_molsys, cell_params)
                 frames.append(frame)
 
-            logger.debug(f"\nTotal time working on the frame: "
-                  f"{sec2hms(time()-stime)}\n")
-
-        dcd_inp.close()
+            logger.debug(f"Total time working on the frame: "
+                         f"{sec2hms(time()-stime)}")
 
         if cgtrj:
             if not frames:
@@ -309,51 +608,23 @@ def ana_traj(
             dcd_out.write(frames)
             dcd_out.close()
 
+        # if len(clust_tot_nums) > 0:
+        #     save_cluster_stats(clust_tot_nums, bname, clsnames[1:], 'tot' + clsnames, nframes)
+
+        if len(clust_int_nums) > 0:
+            bname_hcls = bname + '_dmax' + str(cls_dmax) + '-' + str(ana_dmax)
+            save_cluster_stats(clust_int_nums, bname_hcls, clsnames[1:], 'int' + clsnames, nframes)
+
+        if len(clust_ext_nums) > 0:
+            bname_hcls = bname + '_dmax' + str(cls_dmax) + '-' + str(ana_dmax)
+            save_cluster_stats(clust_ext_nums, bname_hcls, clsnames[1:], 'ext' + clsnames, nframes)
+
         if den_names and len(histograms) > 0:
-            htotals = {}
-            hsquare = {}
-            for ih, hist in enumerate(histograms):
-                if hist:
-                    for hkey in hist.keys():
-                        if hkey not in htotals.keys():
-                            htotals.update({ hkey: hist[hkey] })
-                            hsquare.update({ hkey: hist[hkey]**2 })
-                        else:
-                            htotals[hkey] += hist[hkey]
-                            hsquare[hkey] += hist[hkey]**2
-                    #print(f"\nHistograms {ih} '{hist.keys()}'")
-                else:
-                    logger.info(f"\nHistogram {ih} (None?) :{hist}")
+            save_histograms(histograms, grid, bname, den_error)
+            dcd_inp.save_cell_evolution(bname + '_cell_evol.dat')
 
-            rmin = grid[0]
-            rmax = grid[1]
-            dbin = grid[2]
-            dbin2 = dbin / 2.0
-            nbins = round((rmax - rmin) / dbin)
-            drange = arange(0, nbins, dtype=float) * dbin + dbin2 + rmin
+        dcd_inp.close()
 
-            if len(htotals.keys()) > 0:
-                for hkey in htotals.keys():
-                    nframes =  float(nframes)
-                    htotals[hkey] /= nframes
-                    if den_error:
-                        hsquare[hkey] /= nframes
-                        hsquare[hkey] = sqrt(abs(hsquare[hkey] - htotals[hkey] ** 2))
-                        fmtkey = "{:<9}".format(hkey)
-                        header = '# bin  ' + fmtkey + '  std.error  std.deviation\n'
-                        with open(bname + '_' + hkey + '_avr.dat', 'wb') as fout:
-                            fout.write(bytes(header,"ASCII"))
-                            savetxt(fout,
-                                    column_stack((drange,
-                                                  htotals[hkey] +0.0,
-                                                  hsquare[hkey]/sqrt(nframes) + 0.0,
-                                                  hsquare[hkey] +0.0)),
-                                    fmt='%-0.3f %10.7f %10.7f %10.7f')
-                    else:
-                        savetxt(bname + '_' + hkey + '_avr.dat',
-                                column_stack((drange,
-                                              htotals[hkey] + 0.0)),
-                                fmt='%-0.3f %10.7f')
     else:
         raise ValueError("Unsupported trajectory format (not a .dcd trajectory)!")
 # end of ana_traj()
@@ -372,35 +643,38 @@ def ana_traj(
 #     return [float(x) for x in InputParser.list_of_strings(arg)]
 
 def main(argv: list[str]=sys.argv):
-#def main(argv: list[str]):
     """
     Main function to handle command-line arguments and execute coarse-graining.
     """
-    configure_logging()
+
+    log_file = "ana-trajectory.log"
+    logger = LogConfiguration(file_name=log_file).logger
+
+    #LogConfiguration(level=logging.INFO, logger=logger)
+    #logger = LogConfiguration(level=logging.INFO, file_name="ana-trajectory.log").logger
+
     sname = os.path.basename(argv[0])
 
     if len(argv) - 1 < 1:
         # AB: print help page if no arguments are given
         argv.append('-h')
-    #     raise ValueError("At least one option is expected!\n")
 
     tb = beauty()
-
-    # parser = argparse.ArgumentParser(
-    #     description="Calculate R-densities for a (coarse-grained) "
-    #                 "molecular system using either "
-    #                 ".map [+ .itp] or .json mapping file(s)."
-    # )
 
     parser = argparse.ArgumentParser(
         prog=sname,
         usage=tb.BOLD
               + sname
-              + " -i <INP> -r <REF> [-o <OUT>] -d <DNAMES> [-r <RNAMES>] [-s <SNAMES>] [extra options]"
+              + " [-v] -i <INP> -r <REF> [-o <OUT>] -d <DNAMES> [--snames <SNAMES>] [--rnames <SNAMES>] [extra options]"
               + tb.END,
         description="Calculate densities for an atomistic or coarse-grain "
                     "molecular system",
         epilog="End of help (nothing done)",
+    )
+
+    parser.add_argument(
+        "-v", "--verbose", action="store_true",
+        help="Enable verbose output for debugging"
     )
 
     parser.add_argument(
@@ -424,14 +698,6 @@ def main(argv: list[str]=sys.argv):
         "-q", "--freq", default=1,
         help="Frequency of frames taken from trajectory (stride) {1*}"
     )
-    parser.add_argument(
-        "--rnames", default="ALL",
-        help="List of all residue names"
-    )
-    parser.add_argument(
-        "-s", "--snames", default="ALL",
-        help="List of solute residues to search for cluster(s)"
-    )
     # AB: no scope for this yet
     # parser.add_argument(
     #     "-a", "--anames", default="",
@@ -439,7 +705,26 @@ def main(argv: list[str]=sys.argv):
     # )
     parser.add_argument(
         "-d", "--dtypes", # default="",
-        help="List of density types"
+        help="List of density types {hist,nden,mden,nsld; 'mden,nsld'*}; if skipped, no density calculations are performed."
+    )
+    parser.add_argument(
+        "--rnames", default="",
+        help="List of solute residues to read from trajectory and include in density analysis {*}.\n" + \
+             "Use '--wname' option to add water for density analysis.\n" + \
+             "In the latter case only the list of solutes is used for centering the system at the origin."
+    )
+    parser.add_argument(
+        "-s", "--snames", default="",
+        help="List of solute residues to include in sub-cluster analysis {*} (only used if `--dmax` specifies two values)."
+    )
+    parser.add_argument(
+        "--dmax", default=1.5, # default="",
+        help="Max distance (nm) for global neighbour/cluster search used for centering the system at the origin {1.5*}. " + \
+             "Giving two values (e.g. '1.6,0.6' or '[1.6,0.6]') invokes sub-cluster analysis for residues from '--snames' list."
+    )
+    parser.add_argument(
+        "--clustout", action="store_true",
+        help="Flag to output configurations for largest internal and external clusters (only used if `--dmax` specifies two values)."
     )
     parser.add_argument(
         "-z", "--zbin", default=-1.0,  #, action="store_true",
@@ -447,11 +732,11 @@ def main(argv: list[str]=sys.argv):
     )
     parser.add_argument(
         "-g", "--grid", default=None,
-        help="List of floats for R-grid: [min,max,bin]"
+        help="List of floats for R-grid: [min,max,bin] {*}"
     )
     parser.add_argument(
         "--origin", # default="",
-        help="List of floats for origin: [X_o,Y_o,Z_o]"
+        help="List of floats for origin: [X_o,Y_o,Z_o] {[0.,0.,0.]*}"
     )
     parser.add_argument(
         "-c", "--cg", action="store_true",
@@ -471,22 +756,44 @@ def main(argv: list[str]=sys.argv):
     )
     parser.add_argument(
         "-w", "--wname", default="",
-        help="Water residue name"
+        help="Water residue name {*}"
     )
     parser.add_argument(
         "-p", "--wnmap", default=4,
-        help="Number of water molecules per CG bead"
+        help="Number of water molecules per CG bead {4*}"
     )
     parser.add_argument(
         "-n", "--wnmax", default=8,
-        help="Upper cap for water neighbour search"
+        help="Max number of molecules for water neighbour search {8*}"
     )
     parser.add_argument(
-        "--wdmax", default=4.7,
-        help="Max distance for water neighbour search"
+        "--wdmax", default=0.47, #default=4.7,
+        help="Max distance (nm) for water neighbour search {0.47*}"
     )
 
     args = parser.parse_args()
+
+    log_config = LogConfiguration()
+    if args.verbose:
+        log_config.set_console_level(logging.WARNING)
+        log_config.set_file_level(logging.DEBUG)
+        # log_config.set_debug_formatting_for_files() # AB: uncomment to convert INFO into DEBUG
+        logger.info("Verbose mode is ON (DEBUG level)")
+    else:
+        log_config.set_console_level(logging.ERROR)
+        log_config.set_file_level(logging.INFO)
+        logger.info("Verbose mode is OFF (INFO level)")
+
+    # if args.verbose:
+    #     logger = LogConfiguration(level=logging.DEBUG).logger
+    #     #LogConfiguration(level=logging.DEBUG, logger=logger)
+    #     logger.debug("Verbose (debug) output\n")
+    #     print(f"\n Verbose (debug) output enabled.\n")
+    # else:
+    #     logger = LogConfiguration(level=logging.INFO).logger
+    #     #LogConfiguration(level=logging.INFO, logger=logger)
+    #     logger.info("Standard (info) output\n")
+    #     print(f"\n Standard (info) output enabled.\n")
 
     if not args.inp or not args.ref:
         sys.exit(f"\nYou need to provide both input and reference structure files - "
@@ -528,25 +835,51 @@ def main(argv: list[str]=sys.argv):
             logger.warning("Only .map file provided - "
                   "bonds and angles details will be omitted.")
 
+    dmax_inp = [1.5]
+    if args.dmax:
+        if isinstance(args.dmax,float):
+            dmax_inp = [args.dmax]
+        else:
+            dmax_inp = InputParser.list_of_floats(args.dmax)
+        if len(args.snames) < 1:
+            logger.warning(f"Two values in option `--dmax {dmax_inp}` "
+                  f"while no solutes for sub-cluster search specified! "
+                  f"{NL_INDENT}Using only the first value - for global cluster search ...")
+            dmax_inp = [dmax_inp[0]]
+
+        elif len(dmax_inp) == 1:
+            raise Exception(f"\nERROR: Single dmax value {dmax_inp} (must be two values) "
+                            f"when using option `--snames {args.snames}`!")
+
+        for dmax in dmax_inp:
+            if float(dmax) < 0.1:
+                raise Exception("\nERROR: dmax cannot be set < 0.1 nm (1.0 A)")
+            if float(dmax) > 3.0:
+                raise Exception("\nERROR: dmax cannot be set > 3.0 nm (30.0 A)")
+    if len(dmax_inp) > 2:
+        raise Exception("\nERROR: dmax must be a single value or a pair of values!")
+
     wname = ""
     wpars = None
     if args.wname:
         wname = InputParser.list_of_strings(args.wname)
+        #wname = list_of_strings(args.wname)
         #wname = str(args.wname)
         if args.cg and args.wnmap:
             if int(args.wnmap) > 6 or int(args.wnmap) < 2:
                 raise Exception("\nERROR: wnmap must be in the interval [2,6]")
             if float(args.wdmax) < 0.25:
-                raise Exception("\nERROR: wdmax cannot be set < 2.5 A")
-            if float(args.wdmax) > 6.0:
-                raise Exception("\nERROR: wdmax cannot be set > 6.0 A")
+                raise Exception("\nERROR: wdmax cannot be set < 0.25 nm (2.5 A)")
+            #if float(args.wdmax) > 6.0:
+            if float(args.wdmax) > 0.6:
+                raise Exception("\nERROR: wdmax cannot be set > 0.6 nm (6.0 A)")
             # wpars = {"name": str(args.wname),
             wpars = {"name": wname,  # InputParser.list_of_strings(args.wname),
                      "nmap": int(args.wnmap),
                      "nmax": int(args.wnmax),
                      "dmax": float(args.wdmax),
                     }
-            logger.info(f"{sname}:: Extra options for CG water:\n{wpars}\n")
+            logger.info(f"Extra options for CG water:{NL_INDENT}{wpars}")
                  # f" is_cg = {args.cg} / is_wnmap = {args.wnmap}")
 
     # Initialise CoarseGrainer
@@ -569,57 +902,46 @@ def main(argv: list[str]=sys.argv):
         origin = [0.,0.,0.]
 
     grid = None
-    dnames = None,
+    dtypes = None,
     if not args.dtypes:
-        logger.info(f"\n{sname}:: No density types specified: {dnames} - skipping ...\n")
+        logger.info(f"No density types specified: {dtypes} - "
+                    f"skipping density calculation ...")
         args.grid = None
-        #args.zbin = 0.0
-        # if args.zbin or args.grid:
-        #     raise ValueError(f"\n{sname}:: "
-        #                      f"Either specify --dtypes for density calculations "
-        #                      f"or do not use --grid nor --zbin options.")
     else:
-        dnames = InputParser.list_of_strings(args.dtypes)
-        logger.info(f"\n{sname}:: Specified density types: {dnames}\n")
+        dtypes = InputParser.list_of_strings(args.dtypes)
+        logger.info(f"Specified density types: {dtypes}")
 
-        # grid = None
         if float(args.zbin) > TINY:
             grid = ['-zmid', '+zmid', args.zbin]
-            # grid[0] = '-zmid'
-            # grid[1] = '+zmid'
-            # grid[2] = args.zbin
-            logger.info(f"\n{sname}:: Will use Z-grid: {grid}\n")
+            logger.info(f"Will use Z-grid: {grid} (nm)")
         elif args.grid:
             grid = InputParser.list_of_floats(args.grid)
             if grid[0] > grid[1]:
-                # print(f"\n{sname}:: Swapping grid bounds: {grid[0]} <-> {grid[1]} ")
                 grid1   = grid[0]
                 grid[0] = grid[1]
                 grid[1] = grid1
-            logger.info(f"\n{sname}:: Will use R-grid: {grid}\n")
-        elif dnames:  # and not args.zbin:
+            logger.info(f"Will use R-grid: {grid} (nm)")
+        elif dtypes:
             raise ValueError(f"\n{sname}:: "
-                             f"Need to specify --grid or --zbin for density calculations!")
-        #     grid = [0.0,10.0,0.2]
-        #     print(f"\n{sname}:: Using default grid: {grid}")
+                             f"Need to specify --grid or --zbin "
+                             f"for density calculation!")
 
     schema = dict(
         ifirst = int(args.begin),
         frqncy = int(args.freq),
-        dnames = dnames, #list_of_strings(args.dtypes),
+        dtypes = dtypes,
         rnames = InputParser.list_of_strings(args.rnames),
         snames = InputParser.list_of_strings(args.snames),
+        dmax   = dmax_inp,
+        clsout = args.clustout,
         origin = origin,
         grid  = grid,
         zbin  = float(args.zbin),
-        wname = wname[0],
+        wname = wname[0] if isinstance(wname, list) and len(wname) > 0 else wname,
         cgobj = cg,
         wpars = wpars,
         cgtrj = (args.out is not None),
     )
-
-    # print(f"Will use Grid: {schema['grid']} for densities in {schema['dnames']} "
-    #       f"for atoms on {schema['rnames']} (clustering {schema['snames']} & CG = {schema['cgobj']})")
 
     # is_conf = ( Path(args.inp).suffix.lower() in ['.gro', '.pdb'] and
     #             Path(args.out).suffix.lower() in ['.gro', '.pdb'] )

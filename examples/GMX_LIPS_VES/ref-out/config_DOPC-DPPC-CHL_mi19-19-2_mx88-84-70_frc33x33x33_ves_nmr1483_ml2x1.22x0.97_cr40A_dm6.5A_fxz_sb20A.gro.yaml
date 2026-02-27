@@ -1,0 +1,68 @@
+angle:
+  alpha: 0.0
+  theta: 0.0
+base:
+  ldpd: 0.1
+  offset: []
+  origin: cog
+  sbuff: 2.0
+density:
+  names:
+  - NONE
+flags:
+  alignz: false
+  fxz: true
+  rev: false
+input:
+  base: inp/DOPC-DPPC-CHL
+  ext: .gro
+  file: inp/DOPC-DPPC-CHL.gro
+  path: .
+lattice:
+  nlatt:
+  - 0
+  - 0
+  - 0
+membrane:
+  nside: 10
+  zsep: 0.0
+molecule:
+  fracs:
+  - - 1.0
+    - 1.0
+    - 1.0
+  mext:
+  - 88
+  - 84
+  - 70
+  mint:
+  - 19
+  - 19
+  - 2
+  molids:
+  - 1
+  resnames:
+  - DOPC
+  - DPPC
+  - CHL
+output:
+  base: config
+  ext: .gro
+  file: null
+  path: .
+shape:
+  dmin:
+  - 0.65
+  fill: rings0
+  layers:
+  - 2
+  - 1.22
+  - 0.97
+  lring: 39
+  nmols: 0
+  rmin:
+  - 4.0
+  stype: ves
+  turns: 0
+smiles:
+  dbcis: []

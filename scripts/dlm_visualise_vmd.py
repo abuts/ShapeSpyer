@@ -58,7 +58,6 @@ andrey.brukhno@stfc.ac.uk, amended 28/11/2024
 
 ##from __future__ import absolute_import
 __author__ = "Andrey Brukhno"
-__version__ = "0.1.7 (Beta)"
 
 # TODO: unify the coding style:
 # TODO: CamelNames for Classes, camelNames for functions/methods & variables (where meaningful)
@@ -81,7 +80,7 @@ import os
 # AB: The following import only works upon installing Shapespyer:
 # pip3 install $PATH_TO_shapespyer
 from shapes.basics.functions import timing
-from shapes.basics.utils import configure_logging
+from shapes.basics.utils import LogConfiguration
 
 logger = logging.getLogger("__main__")
 
@@ -782,7 +781,7 @@ def read_history_frame(filename, ri, rd, framenum, framesize, headerpos, keytrj)
 @timing
 def main():
     # first check command-line arguments
-    configure_logging()
+    LogConfiguration()
 
     args = docopt(__doc__)
     input = args["--in"]
@@ -1026,16 +1025,16 @@ def main():
         logger.info("Volume of simulation box: {0:f} nm by {1:f} nm by {2:f} nm".format(0.1*dimx0*lscale, 0.1*dimy0*lscale, 0.1*dimz0*lscale))
 
     if args["--water"] != None:
-        logger.info("\nBasing DPD mass and length units on {0:f} water molecules per bead".format(water))
+        logger.info("Basing DPD mass and length units on {0:f} water molecules per bead".format(water))
         logger.info("DPD mass unit in VTF file = {0:f} u".format(mscale))
-        logger.info("DPD length unit in VTF file = {0:f} nm ({1:f} angstroms)\n".format(0.1*lscale, lscale))
+        logger.info("DPD length unit in VTF file = {0:f} nm ({1:f} angstroms)".format(0.1*lscale, lscale))
     else:
         if mscale == 1.0 and float(args["--lscale"])==0.1:
-            logger.info("\nUsing original DPD mass and length units in VTF file\n")
+            logger.info("Using original DPD mass and length units in VTF file")
         else:
-            logger.info("\nUsing DPD mass and length units set by user")
+            logger.info("Using DPD mass and length units set by user")
             logger.info("DPD mass unit in VTF file = {0:f} u".format(mscale))
-            logger.info("DPD length unit in VTF file = {0:f} nm ({1:f} angstroms)\n".format(0.1*lscale, lscale))
+            logger.info("DPD length unit in VTF file = {0:f} nm ({1:f} angstroms)".format(0.1*lscale, lscale))
     
     # open and write either beginning of VTF file
     

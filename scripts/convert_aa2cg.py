@@ -98,16 +98,15 @@ Options:
 ##################################################
 
 ##from __future__ import absolute_import
-
 __author__ = "Andrey Brukhno"
-__version__ = "0.1.7 (Beta)"
 
 import sys
 import argparse
 
 from pathlib import Path
+from shapes.basics.defaults import NL_INDENT
 from shapes.basics.input import InputParser
-from shapes.basics.utils import configure_logging
+from shapes.basics.utils import LogConfiguration
 from shapes.cgmap.coarse_grainer import CoarseGrainer
 
 
@@ -115,7 +114,7 @@ def main():
     """
     Main function to handle command-line arguments and execute coarse-graining.
     """
-    logger = configure_logging()
+    logger = LogConfiguration().logger
 
     parser = argparse.ArgumentParser(
         description="Coarse-grain a molecular system using either "
@@ -194,7 +193,8 @@ def main():
                  "nmax": int(args.wnmax),
                  "dmax": float(args.wdmax),
                 }
-        logger.info(f"{sys.argv[0]}::\nExtra options for water:\n{wpars}\n")
+        logger.info(f"{sys.argv[0]}::{NL_INDENT}Extra options for water:"
+                    f"{NL_INDENT}{wpars}")
 
     # Initialise CoarseGrainer
     cg = None

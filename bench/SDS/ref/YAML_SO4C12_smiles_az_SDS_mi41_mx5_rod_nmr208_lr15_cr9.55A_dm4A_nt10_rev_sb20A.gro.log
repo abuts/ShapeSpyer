@@ -1,0 +1,587 @@
+
+INFO: shape_structure.py.main::
+    Parsing input parameters (from CLI or YAML) ...
+
+INFO: input.py.parseCLI::
+    Verbose mode is ON
+
+INFO: options.py.file::
+    User-provided input file name 'SO4C12_smiles_az.gro'
+
+DEBUG: options.py.file::
+    Input file extension: '.gro'
+
+INFO: options.py.ext::
+    User-provided output file extension '.gro' (given separately or by default)
+
+DEBUG: options.py.deserialize::
+    Yaml read options.other = {'ldpd': 0.1, 'offset': [], 'origin': 'cog', 'sbuff': 2.0} ...
+
+INFO: options.py.__init__::
+    NOTE: Setting Layers[1] -> 1.0
+
+INFO: options.py.__init__::
+    NOTE: Setting Layers[2] -> 1.0
+
+INFO: options.py.fracs::
+    Species' fractions from input = []
+
+INFO: options.py.fracs::
+    Species' normalised fractions = []
+
+INFO: options.py.fracs::
+    Species' cumulative fractions = []
+
+DEBUG: options.py.fracs::
+    Number of layers to generate mol_msurf = 1 0 -> [] ...
+
+INFO: shape_structure.py.main::
+    Parsing input parameters - DONE
+
+INFO: shape_structure.py.main::
+    Check globals & defaults:
+    Pi = 3.141592653589793, 2*pi = 6.283185307179586, TINY = 1e-12, HUGE = 1e+100
+    BUFF = 2.0, DMIN = 0.4, RMIN = 0.954929658551372
+
+INFO: shape_structure.py.main::
+    Requested molecule names and ids: ['SDS'] -> SDS & [1] -> 1
+
+INFO: shape_structure.py.main::
+    Requested shape 'bone' indices: [41] ... [5]
+
+INFO: shape_structure.py.main::
+    Using Nmol = 15
+
+INFO: shape_structure.py.main::
+    Using Nlay = 1
+
+INFO: shape_structure.py.main::
+    Using Nlay = 1
+
+INFO: shape_structure.py.main::
+    Using Dmin = 0.4 for min separation between heavy atoms
+
+INFO: shape_structure.py.main::
+    Using Rmin = 0.954929658551372 for target internal radius (if applicable)
+
+INFO: shape_structure.py.main::
+    Using Rbuf = 2.0 for solvation buffer
+
+INFO: shape_structure.py.main::
+    Doing: input 'SO4C12_smiles_az.gro' => output 'None'
+
+INFO: utils.py.__init__::
+    Initial user-provided output name = None
+
+INFO: utils.py._construct_shape_suffixes::
+    Suffixes to add to base file name = ['rod', 'lr15', 'cr9.55A', 'dm4A', 'nt10', 'rev', 'sb20A']
+
+
+INFO: utils.py._construct_mol_suffixes::
+    res-names suffix = 'SDS'  based on unique names '['SDS']' ...
+
+INFO: utils.py.__init__::
+    input-based output file name = './YAML_SO4C12_smiles_az_SDS_mi41_mx5_rod_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro'
+
+DEBUG: utils.py.__init__::
+    Created [] - empty input list of species
+
+INFO: utils.py.__init__::
+    Created [] - empty (output) list of species
+
+DEBUG: iogro.py.readInMols::
+    Ready for reading GRO file 'inp/SO4C12_smiles_az.gro' ...
+
+INFO: iogro.py.readInMols::
+    Reading GRO file 'inp/SO4C12_smiles_az.gro' from line # 0 (file is_open = True)...
+
+DEBUG: iogro.py.readInMols::
+    GRO title: 'GRO coords for molecule set SO4C12 from SMILES'
+
+INFO: iogro.py.readInMols::
+    Adding new molecular species - 1, mspec = 1, nmols = 0
+
+DEBUG: iogro.py.readInMols::
+    In total 1 'SDS' molecule(s) of 42 atom(s) found ... 
+
+DEBUG: iogro.py.readInMols::
+    Read-in Mmols = 1, Matms = [42], MolNames = ['SDS']
+
+INFO: iogro.py.readInMols::
+    File 'inp/SO4C12_smiles_az.gro' successfully read: lines = 44, natms = 42 / 42, frame = 1
+
+DEBUG: functions.py.wrap::
+    function readInMols() took: 0.00079 seconds
+
+DEBUG: utils.py._read_sgro::
+    Read-in GRO box:
+CellParameters(a = 1.241, b = 1.253, c = 2.841; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = False)
+
+INFO: utils.py.generate_shape::
+    Added MoleculeSet => { index: 0, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: None;
+ rcog: None } to the output list of species
+
+DEBUG: utils.py.order_species::
+    Read-in [MoleculeSet => { index: 0, name: 'SDS', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] }]
+
+DEBUG: utils.py.order_species::
+    Ordered [MoleculeSet => { index: 0, name: 'SDS', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] }]
+
+INFO: utils.py.order_species::
+    Read-in M_mols = 1, Mol_Names = ['SDS'], N_mols = [1], N_atms = [42], M_atms = 42
+
+DEBUG: utils.py._backbone_director::
+    Setting molecule 'bone' indices: [41] ... [5] ->  [5] ... [41]
+
+WARNING! protoshape.py.makeNew::
+    Number of turns per cap in a rod 0 too small - reset to 9
+
+INFO: protoshape.py.makeNew::
+    Estimated molecule number in the rod = 208 = 58 + 150
+
+INFO: protoshape.py.makeNew::
+    (cap1): Placing 0-th ring of 1 mols at zorg = -2.7549296585513723, theta = -90.0, rmin = 0.0
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (5 -> 41): Rvec[0] = Vec3[-0.002, 0.0, -1.473]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (5 -> 41): Rvec[0] = Vec3[-0.002, 0.0, -1.473]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.         -0.089       0.15017501]; Pmax = 0.17456670623760892
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (5 -> 41): Rvec[0] = Vec3[-0.002, 0.0, -1.473]
+
+INFO: protoshape.py.makeNew::
+    (cap1): Placing 1-th ring of 5 mols at zorg = -2.6822399665236043, theta = -67.5, rmin = 0.3654357594016623
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (5 -> 41): Rvec[0] = Vec3[0.0, 0.0, -1.47300136]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (5 -> 41): Rvec[0] = Vec3[0.0, 0.0, -1.47300136]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.         -0.089       0.15017501]; Pmax = 0.17456670623760895
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (5 -> 41): Rvec[0] = Vec3[0.0, 0.0, -1.47300136]
+
+INFO: protoshape.py.makeNew::
+    (cap1): Placing 2-th ring of 10 mols at zorg = -2.4752372371178293, theta = -45.0, rmin = 0.6752372371178296
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (5 -> 41): Rvec[0] = Vec3[0.56369322, 0.0, -1.36087581]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (5 -> 41): Rvec[0] = Vec3[0.56369322, 0.0, -1.36087581]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.         -0.089       0.15017501]; Pmax = 0.17456670623760892
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (5 -> 41): Rvec[0] = Vec3[0.56369322, 0.0, -1.36087581]
+
+INFO: protoshape.py.makeNew::
+    (cap1): Placing 3-th ring of 13 mols at zorg = -2.1654357594016624, theta = -22.5, rmin = 0.8822399665236043
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (5 -> 41): Rvec[0] = Vec3[1.04156925, 0.0, -1.04156925]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (5 -> 41): Rvec[0] = Vec3[1.04156925, 0.0, -1.04156925]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.         -0.089       0.15017501]; Pmax = 0.17456670623760895
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (5 -> 41): Rvec[0] = Vec3[1.04156925, 0.0, -1.04156925]
+
+INFO: protoshape.py.makeNew::
+    (tube): Placing 0-th ring of 15 mols at zorg = -1.8, theta = 0.0, rmin = 0.954929658551372
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (5 -> 41): Rvec[0] = Vec3[1.36087581, 0.0, -0.56369322]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (5 -> 41): Rvec[0] = Vec3[1.36087581, 0.0, -0.56369322]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.         -0.089       0.15017501]; Pmax = 0.17456670623760892
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (5 -> 41): Rvec[0] = Vec3[1.36087581, 0.0, -0.56369322]
+
+INFO: protoshape.py.makeNew::
+    (tube): Placing 1-th ring of 15 mols at zorg = -1.4, theta = 0.0, rmin = 0.954929658551372
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (5 -> 41): Rvec[0] = Vec3[1.47300136, 0.0, 0.0]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (5 -> 41): Rvec[0] = Vec3[1.47300136, 0.0, 0.0]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.         -0.089       0.15017501]; Pmax = 0.17456670623743434
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (5 -> 41): Rvec[0] = Vec3[1.47300136, 0.0, 0.0]
+
+INFO: protoshape.py.makeNew::
+    (tube): Placing 2-th ring of 15 mols at zorg = -0.9999999999999999, theta = 0.0, rmin = 0.954929658551372
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (5 -> 41): Rvec[0] = Vec3[1.47300136, 0.0, -0.0]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (5 -> 41): Rvec[0] = Vec3[1.47300136, 0.0, -0.0]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.         -0.089       0.15017501]; Pmax = 0.17456670623725976
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (5 -> 41): Rvec[0] = Vec3[1.47300136, 0.0, -0.0]
+
+INFO: protoshape.py.makeNew::
+    (tube): Placing 3-th ring of 15 mols at zorg = -0.5999999999999999, theta = 0.0, rmin = 0.954929658551372
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (5 -> 41): Rvec[0] = Vec3[1.47300136, 0.0, 0.0]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (5 -> 41): Rvec[0] = Vec3[1.47300136, 0.0, 0.0]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.         -0.089       0.15017501]; Pmax = 0.1745667062370852
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (5 -> 41): Rvec[0] = Vec3[1.47300136, 0.0, 0.0]
+
+INFO: protoshape.py.makeNew::
+    (tube): Placing 4-th ring of 15 mols at zorg = -0.19999999999999984, theta = 0.0, rmin = 0.954929658551372
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (5 -> 41): Rvec[0] = Vec3[1.47300136, 0.0, -0.0]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (5 -> 41): Rvec[0] = Vec3[1.47300136, 0.0, -0.0]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.         -0.089       0.15017501]; Pmax = 0.17456670623691062
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (5 -> 41): Rvec[0] = Vec3[1.47300136, 0.0, -0.0]
+
+INFO: protoshape.py.makeNew::
+    (tube): Placing 5-th ring of 15 mols at zorg = 0.20000000000000018, theta = 0.0, rmin = 0.954929658551372
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (5 -> 41): Rvec[0] = Vec3[1.47300136, 0.0, 0.0]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (5 -> 41): Rvec[0] = Vec3[1.47300136, 0.0, 0.0]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.         -0.089       0.15017501]; Pmax = 0.17456670623673604
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (5 -> 41): Rvec[0] = Vec3[1.47300136, 0.0, 0.0]
+
+INFO: protoshape.py.makeNew::
+    (tube): Placing 6-th ring of 15 mols at zorg = 0.6000000000000002, theta = 0.0, rmin = 0.954929658551372
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (5 -> 41): Rvec[0] = Vec3[1.47300136, 0.0, -0.0]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (5 -> 41): Rvec[0] = Vec3[1.47300136, 0.0, -0.0]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.         -0.089       0.15017501]; Pmax = 0.17456670623656145
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (5 -> 41): Rvec[0] = Vec3[1.47300136, 0.0, -0.0]
+
+INFO: protoshape.py.makeNew::
+    (tube): Placing 7-th ring of 15 mols at zorg = 1.0000000000000002, theta = 0.0, rmin = 0.954929658551372
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (5 -> 41): Rvec[0] = Vec3[1.47300136, 0.0, 0.0]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (5 -> 41): Rvec[0] = Vec3[1.47300136, 0.0, 0.0]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.         -0.089       0.15017501]; Pmax = 0.1745667062363869
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (5 -> 41): Rvec[0] = Vec3[1.47300136, 0.0, 0.0]
+
+INFO: protoshape.py.makeNew::
+    (tube): Placing 8-th ring of 15 mols at zorg = 1.4000000000000004, theta = 0.0, rmin = 0.954929658551372
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (5 -> 41): Rvec[0] = Vec3[1.47300136, 0.0, -0.0]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (5 -> 41): Rvec[0] = Vec3[1.47300136, 0.0, -0.0]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.         -0.089       0.15017501]; Pmax = 0.17456670623621232
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (5 -> 41): Rvec[0] = Vec3[1.47300136, 0.0, -0.0]
+
+INFO: protoshape.py.makeNew::
+    (tube): Placing 9-th ring of 15 mols at zorg = 1.8000000000000003, theta = 0.0, rmin = 0.954929658551372
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (5 -> 41): Rvec[0] = Vec3[1.47300136, 0.0, 0.0]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (5 -> 41): Rvec[0] = Vec3[1.47300136, 0.0, 0.0]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.         -0.089       0.15017501]; Pmax = 0.17456670623603773
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (5 -> 41): Rvec[0] = Vec3[1.47300136, 0.0, 0.0]
+
+INFO: protoshape.py.makeNew::
+    (cap2): Placing 0-th ring of 13 mols at zorg = 2.1654357594016624, theta = 22.5, rmin = 0.8822399665236043
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (5 -> 41): Rvec[0] = Vec3[1.47300136, 0.0, -0.0]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (5 -> 41): Rvec[0] = Vec3[1.47300136, 0.0, -0.0]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.         -0.089       0.15017501]; Pmax = 0.17456670623586315
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (5 -> 41): Rvec[0] = Vec3[1.47300136, 0.0, -0.0]
+
+INFO: protoshape.py.makeNew::
+    (cap2): Placing 1-th ring of 10 mols at zorg = 2.4752372371178293, theta = 45.0, rmin = 0.6752372371178296
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (5 -> 41): Rvec[0] = Vec3[1.36087581, 0.0, 0.56369322]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (5 -> 41): Rvec[0] = Vec3[1.36087581, 0.0, 0.56369322]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.         -0.089       0.15017501]; Pmax = 0.17456670623603776
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (5 -> 41): Rvec[0] = Vec3[1.36087581, 0.0, 0.56369322]
+
+INFO: protoshape.py.makeNew::
+    (cap2): Placing 2-th ring of 5 mols at zorg = 2.6822399665236043, theta = 67.5, rmin = 0.3654357594016623
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (5 -> 41): Rvec[0] = Vec3[1.04156925, 0.0, 1.04156925]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (5 -> 41): Rvec[0] = Vec3[1.04156925, 0.0, 1.04156925]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.         -0.089       0.15017501]; Pmax = 0.17456670623603776
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (5 -> 41): Rvec[0] = Vec3[1.04156925, 0.0, 1.04156925]
+
+INFO: protoshape.py.makeNew::
+    (cap2): Placing 3-th ring of 1 mols at zorg = 2.7549296585513723, theta = 90.0, rmin = 5.847257748779064e-17
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (5 -> 41): Rvec[0] = Vec3[0.56369322, 0.0, 1.36087581]
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (5 -> 41): Rvec[0] = Vec3[0.56369322, 0.0, 1.36087581]
+
+DEBUG: protomolecule.py.alignBoneToVec::
+    Vmax = [ 0.         -0.089       0.15017501]; Pmax = 0.17456670623603782
+
+DEBUG: protomolecule.py.getBoneRvecIntToExt::
+    (5 -> 41): Rvec[0] = Vec3[0.56369322, 0.0, 1.36087581]
+
+INFO: utils.py._calc_mols_num::
+    Total number of molecules = 208
+
+INFO: utils.py._calc_mols_num::
+    Molecule distribution = [208]
+
+INFO: utils.py.update_nmr_suffix::
+    Replacing '_rod' -> '_rod_nmr208' in the output file name ...
+
+DEBUG: functions.py.wrap::
+    function refresh() took: 0.03236 seconds
+
+INFO: protomolecularsystem.py.__init__::
+    Input <bound method CellParameters.dims_vec of 
+CellParameters(a = 0.0, b = 0.0, c = 0.0; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = False)> for box does not qualify as Vec3() - skipping (box not set)!
+
+INFO: utils.py.__init__::
+    MolSys resetting mass (a.u.) of all 8736 atoms -> 55200.70399999988 (isMassElems = True)
+
+INFO: protomoleculeset.py.updateRvecs::
+    Skipping 'undo PBC' for molecules in set 'SDS': box = None & isMolSetPBC = False & isMolPBC = False
+
+DEBUG: functions.py.wrap::
+    function updateRvecs() took: 0.01676 seconds
+
+DEBUG: functions.py.wrap::
+    function updateRvecs() took: 0.01681 seconds
+
+INFO: utils.py.place::
+    MolSys initial Rcom = Vec3[0.0, -5.8e-07, 0.01810125]
+
+INFO: utils.py.place::
+    MolSys initial Rcog = Vec3[0.0, -2.3e-07, 0.02527775]
+
+DEBUG: protomolecularsystem.py.getDims::
+    min_xyz, min_ids = [-2.374874898364509, -2.4146305561779604, -4.227931016323998] @ (1595, 1721, 41)
+
+DEBUG: protomolecularsystem.py.getDims::
+    max_xyz, max_ids = [2.427931016323998, 2.414630556177961, 4.227931016310741] @ (1259, 1427, 8735)
+
+INFO: utils.py._move_structure::
+    MolSys cbox before solvbuffer = [4.80280591 4.82926111 8.45586203]
+
+INFO: utils.py._move_structure::
+    MolSys cbox after solvbuffer = [ 6.80280591  6.82926111 10.45586203]
+
+INFO: utils.py._move_structure::
+    MolSys rcob = [0.02652805897974453, 2.220446049250313e-16, -6.628475546222035e-12]
+    MolSys hbox = [3.40140296 3.41463056 5.22793102]
+    MolSys orig = [3.40140296 3.41463056 5.22793102] + [0.0, 0.0, 0.0]
+
+INFO: protomoleculeset.py.updateRvecs::
+    Undoing PBC for molecules in set 'SDS': box = [ 6.80280591  6.82926111 10.45586203] & isMolSetPBC = False & isMolPBC = True
+
+DEBUG: functions.py.wrap::
+    function updateRvecs() took: 0.05697 seconds
+
+DEBUG: functions.py.wrap::
+    function updateRvecs() took: 0.05702 seconds
+
+INFO: utils.py._move_structure::
+    MolSys *PBC* Rcom = Vec3[0.0, -5.8e-07, 0.01810125]
+
+INFO: utils.py._move_structure::
+    MolSys *PBC* Rcog = Vec3[0.0, -2.3e-07, 0.02527775]
+
+INFO: utils.py._move_structure::
+    MolSys placing structure COG at [3.40140296 3.41463056 5.22793102] ...
+
+INFO: protomoleculeset.py.updateRvecs::
+    Undoing PBC for molecules in set 'SDS': box = [ 6.80280591  6.82926111 10.45586203] & isMolSetPBC = False & isMolPBC = True
+
+DEBUG: functions.py.wrap::
+    function updateRvecs() took: 0.06131 seconds
+
+DEBUG: functions.py.wrap::
+    function updateRvecs() took: 0.06136 seconds
+
+DEBUG: utils.py._move_structure::
+    MolSys *PBC* Rcom = Vec3[-0.0, -3.5e-07, -0.0071765]
+
+DEBUG: utils.py._move_structure::
+    MolSys *PBC* Rcog = Vec3[-0.0, 0.0, -0.0]
+
+DEBUG: utils.py._move_structure::
+    MolSys final Rcob = Vec3[3.42793102, 3.41463079, 5.20265327]
+
+DEBUG: utils.py._move_structure::
+    MolSys final Rcom = Vec3[3.40140296, 3.41463021, 5.22075451]
+
+DEBUG: utils.py._move_structure::
+    MolSys final Rcog = Vec3[3.40140296, 3.41463056, 5.22793102]
+
+DEBUG: utils.py._move_structure::
+    MolSys cell after solvbuffer = 
+CellParameters(a = 6.803, b = 6.829, c = 10.456; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = False)
+
+DEBUG: iogro.py.writeOutMols::
+    Ready for writing GRO file './YAML_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro' ...
+
+INFO: iogro.py.writeOutMols::
+    Writing GRO file './YAML_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro' from line # 0 with 8736 atoms in total ...
+
+DEBUG: iogro.py.writeOutMols::
+    Writing molecule '1SDS' into GRO file './YAML_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    Appending molecule '2SDS' to file './YAML_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    Appending molecule '3SDS' to file './YAML_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    Appending molecule '4SDS' to file './YAML_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    Appending molecule '5SDS' to file './YAML_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    Appending molecule '6SDS' to file './YAML_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    Appending molecule '7SDS' to file './YAML_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    Appending molecule '8SDS' to file './YAML_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    Appending molecule '9SDS' to file './YAML_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    Appending molecule '10SDS' to file './YAML_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    Appending molecule '20SDS' to file './YAML_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    Appending molecule '30SDS' to file './YAML_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    Appending molecule '40SDS' to file './YAML_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    Appending molecule '50SDS' to file './YAML_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    Appending molecule '60SDS' to file './YAML_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    Appending molecule '70SDS' to file './YAML_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    Appending molecule '80SDS' to file './YAML_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    Appending molecule '90SDS' to file './YAML_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    Appending molecule '100SDS' to file './YAML_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    Appending molecule '200SDS' to file './YAML_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    Appending molecule '208SDS' to file './YAML_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    File './YAML_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro' successfully written: lines = 8739, nmols = 208, natms = 8736 / 8736
+
+DEBUG: functions.py.wrap::
+    function writeOutMols() took: 0.14376 seconds

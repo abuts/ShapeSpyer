@@ -39,7 +39,7 @@ considered the reference for a NEW TEST and stored in './ref/'.
 2. If relevant outputs are found in './ref/' (e.g. CLI_*.gro, YAML_*.gro), the current
 outputs in './' are compared with those in './ref/' by using 'diff' command.
 If 'diff' produces empty output(s), 'TEST PASSED' message is produced, and all
-the current outputs (CLI_*.gro, YAML_*.gro, dumpC*yaml, dumpY*yaml) are removed.
+the current outputs (CLI_*.gro, YAML_*.gro, CLI*.inp.yaml, YAML*.inp.yaml etc.) are removed.
 
 3. Produce 'TEST FAILED' message if any argument is missing or anything goes wrong.
 In the case of failure all the produced output files are moved to './fails/' for checking.
@@ -66,7 +66,7 @@ EOF
 fi
 
 # check the script arguments
-# Produce 'TEST FAILED' if anything is missing
+# Produce 'TEST FAILED' if anything is missing or diffs on main outputs not empty
 if [ $# -lt 5 ]; then
   echo
   echo 'Five parameters are expected: <inp_file> <out_ext> <rname(s)> <shape> "<options>"! - TEST FAILED'
@@ -80,12 +80,13 @@ MNAME="$3"
 SHAPE=$4
 OTHER="$5"
 
-#CONFINP="${BNAME}.gro"
 CONFINP="${FNAME}"
 BNAME="${FNAME%.*}"
 
 INPDIR="inp"
 REFDIR="ref"
+
+[[ ! -d ${REFDIR} ]] && mkdir -v ./${REFDIR}
 
 DOJOB="smiles"
 if [ ${SHAPE} != "smiles" ]; then
@@ -93,46 +94,38 @@ if [ ${SHAPE} != "smiles" ]; then
   OTHER="-s $SHAPE $OTHER"
 fi
 
-
+PREFIX=""
+SUFFIX=""
 if [ -f ${INPDIR}/${CONFINP} ]; then
 
   echo
-  echo "> ${DOJOB} -v --dio=${INPDIR},. -i ${CONFINP} -o CLI_${BNAME} -x ${OFEXT} -r ${MNAME} ${OTHER} > ${BNAME}.log"
-  ${DOJOB} -v --dio=${INPDIR},. -i ${CONFINP} -o CLI_${BNAME} -x ${OFEXT} -r ${MNAME} ${OTHER} > ${BNAME}.log
-
-#  if [ ${SHAPE} == "smiles" ]; then
-#      echo "> smiles -v --dio=${INPDIR},. -i ${CONFINP} -o CLI_${BNAME} -x ${OFEXT} -r ${MNAME} ${OTHER} > ${BNAME}.log"
-#      smiles -v --dio=${INPDIR},. -i ${CONFINP} -o CLI_${BNAME} -x ${OFEXT} -r ${MNAME} ${OTHER} > ${BNAME}.log
-#  else
-#      echo "> shape -v --dio=${INPDIR},. -i ${CONFINP} -o CLI_${BNAME} -x ${OFEXT} -s ${SHAPE} -r ${MNAME} ${OTHER} > ${BNAME}.log"
-#      shape -v --dio=${INPDIR},. -i ${CONFINP} -o CLI_${BNAME} -x ${OFEXT} -s ${SHAPE} -r ${MNAME} ${OTHER} > ${BNAME}.log
-#  fi
+  echo "> ${DOJOB} -v --dio=${INPDIR},. -i ${CONFINP} -o CLI_${BNAME} -x ${OFEXT} -r ${MNAME} ${OTHER} # > ${BNAME}.log"
+  ${DOJOB} -v --dio=${INPDIR},. -i ${CONFINP} -o CLI_${BNAME} -x ${OFEXT} -r ${MNAME} ${OTHER} 
 
   if [ ${OFEXT} == ".dlp" ] || [ ${OFEXT} == ".dlm" ]; then
-      PATTERN="$(sed 's/\,/-/g' <<< CONFIG_CLI_${BNAME}_${MNAME}* | sed -e 's/\[//g' -e 's/\]//g')"
-      echo "Looking for pattern: 'CONFIG_CLI_${BNAME}_${MNAME}*' -> ${PATTERN} ..."
-      CONFOUT="$(ls ${PATTERN})"
-      echo "CONFOUT = ${CONFOUT}"
-      SUFFIX="$( echo ${CONFOUT%.*} | sed 's/'CONFIG_CLI_${BNAME}'//g' )"
-  else
-      PATTERN="$(sed 's/\,/-/g' <<< CLI_${BNAME}_${MNAME}*${OFEXT} | sed -e 's/\[//g' -e 's/\]//g')"
-      echo "Looking for pattern: 'CLI_${BNAME}_${MNAME}*${OFEXT}' -> ${PATTERN} ..."
-      CONFOUT="$(ls ${PATTERN})"
-      echo "CONFOUT = ${CONFOUT}"
-      SUFFIX="$( echo ${CONFOUT%.*} | sed 's/'CLI_${BNAME}'//g' )"
+      PREFIX="CONFIG_"
+      OFEXT=""
   fi
+
+  PATTERN="$(sed 's/\,/-/g' <<< ${PREFIX}CLI_${BNAME}_${MNAME}*${OFEXT} | sed -e 's/\[//g' -e 's/\]//g')"
+  echo
+  echo "Looking for pattern: '${PREFIX}CLI_${BNAME}_${MNAME}*${OFEXT}' =?= ${PATTERN} ..."
+  CONFOUT="$(ls ${PATTERN})"
+  # AB: in case of multiple matching files, take the first one only (not to hit any .yaml file)
+  CONFOUT="$(echo ${CONFOUT} | cut -d' ' -f1)"
+  echo "CONFOUT = ${CONFOUT}"
+  SUFFIX="$( echo ${CONFOUT} | sed 's/'${PREFIX}CLI_${BNAME}'//g' )"
 
   SUFFIX="${SUFFIX:1:${#SUFFIX}}"
   echo "SUFFIX = ${SUFFIX}"
-  mv -v ${BNAME}.log CLI_${BNAME}_${SUFFIX}.log
-  # [[ -f ./input-dump.yaml ]] && mv -v input-dump.yaml dumpC_${BNAME}_${SUFFIX}.yaml
-  if [[ -f ./input-dump.yaml ]]; then
-      mv -v input-dump.yaml dumpC_${BNAME}_${SUFFIX}.yaml
-  else
+
+  # AB: the generated log file name is supposed to contain the output suffix and extension
+  # AB  so, the next line is only for compatibility with the earlier versions of the script(s)
+  [[ -f ${BNAME}.log ]] && mv -v ${BNAME}.log ${PREFIX}CLI_${BNAME}_${SUFFIX}.log
+
+  if [[ ! -f ./${PREFIX}CLI_${BNAME}_${SUFFIX}.inp.yaml ]]; then
       echo
-      echo "WARNING: YAML file './input-dump.yaml' is missing! - TEST INCOMPLETE"
-      # echo "YAML file './input-dump.yaml' is missing! - TEST INCOMPLETE"
-      # exit 0
+      echo "*WARNING* './${PREFIX}CLI_${BNAME}_${SUFFIX}.inp.yaml' is missing! - TEST INCOMPLETE"
   fi
 
 else
@@ -143,77 +136,75 @@ else
     exit 1
 fi
 
-[[ ! -d ${REFDIR} ]] && mkdir ./${REFDIR}
+[[ ! -d ${REFDIR} ]] && mkdir -v ./${REFDIR}
 
-if [ -f ./"${INPDIR}/input_${BNAME}_${SUFFIX}.yaml" ]; then
+if [ -f ./"${INPDIR}/${BNAME}_${SUFFIX}.inp.yaml" ]; then
 
-  cp -v ${INPDIR}/input_${BNAME}_${SUFFIX}.yaml ./
+  # AB: copy the input YAML file from inp/ to ./ (for pre-existing tests)
+  cp -v ${INPDIR}/${BNAME}_${SUFFIX}.inp.yaml ./
 
-elif [ -f ./"input_${BNAME}_${SUFFIX}.yaml" ]; then
+elif [ -f ./"${BNAME}_${SUFFIX}.inp.yaml" ]; then
 
-  cp -v input_${BNAME}_${SUFFIX}.yaml ${INPDIR}
+  # AB: copy the newly created input YAML file to inp/ (when creating a new test)
+  cp -v ${BNAME}_${SUFFIX}.inp.yaml ${INPDIR}
 
-elif [ -f ./input_${BNAME}_${MNAME}_${SHAPE}.yaml ]; then
+elif [ -f ./${BNAME}_${MNAME}_${SHAPE}.inp.yaml ]; then
 
-  cp -v input_${BNAME}_${MNAME}_${SHAPE}.yaml input_${BNAME}_${SUFFIX}.yaml
-  cp -v input_${BNAME}_${SUFFIX}.yaml ${INPDIR}
+  # AB: possibly, deprecated! - copy the new input YAML file to inp/ (when creating a new test)
+  cp -v ${BNAME}_${MNAME}_${SHAPE}.inp.yaml ${BNAME}_${SUFFIX}.inp.yaml
+  cp -v ${BNAME}_${SUFFIX}.inp.yaml ${INPDIR}
 
 else
-#if [ ! -f ./"${INPDIR}/input_${BNAME}_${SUFFIX}.yaml" ]; then
     echo
-    echo "Input file 'input_${BNAME}_${SUFFIX}.yaml' not found in ./ nor './${INPDIR}'!"
-    echo "Input file 'input_${BNAME}_${SHAPE}.yaml'  not found in ./ neither!"
+    echo "Input file '${BNAME}_${SUFFIX}.inp.yaml' not found in ./ nor './${INPDIR}'!"
+    echo "Input file '${BNAME}_${MNAME}_${SHAPE}.inp.yaml'  not found in ./ neither!"
     echo
 
-    if [ -f ./dumpC_${BNAME}_${SUFFIX}.yaml ]; then
+    if [ -f ./${PREFIX}CLI_${BNAME}_${SUFFIX}.inp.yaml ]; then
         echo
-        echo "Will use 'dumpC_${BNAME}_${SUFFIX}.yaml' found in ./' ..."
+        echo "Will use '${PREFIX}CLI_${BNAME}_${SUFFIX}.inp.yaml' found in ./' ..."
         echo
 
-        cp -v ./dumpC_${BNAME}_${SUFFIX}.yaml input_${BNAME}_${SUFFIX}.yaml
+        cp -v ./${PREFIX}CLI_${BNAME}_${SUFFIX}.inp.yaml ${BNAME}_${SUFFIX}.inp.yaml
 
-        if [ ${OFEXT} == ".dlp" ] || [ ${OFEXT} == ".dlm" ]; then
-          sed 's/CONFIG_CLI_/CONFIG_YAML_/g' input_${BNAME}_${SUFFIX}.yaml > input_${BNAME}_${SUFFIX}.yamlN
-  	      mv input_${BNAME}_${SUFFIX}.yamlN input_${BNAME}_${SUFFIX}.yaml
-        else
-          sed 's/CLI_/YAML_/g' input_${BNAME}_${SUFFIX}.yaml > input_${BNAME}_${SUFFIX}.yamlN
-          mv input_${BNAME}_${SUFFIX}.yamlN input_${BNAME}_${SUFFIX}.yaml
-        fi
-
-        cp -v input_${BNAME}_${SUFFIX}.yaml ${INPDIR}
+        sed 's/CLI_/YAML_/g' ${BNAME}_${SUFFIX}.inp.yaml > ${BNAME}_${SUFFIX}.inp.yamlN
+        mv ${BNAME}_${SUFFIX}.inp.yamlN ${BNAME}_${SUFFIX}.inp.yaml
+        
+        cp -v ${BNAME}_${SUFFIX}.inp.yaml ${INPDIR}
     else
+        echo
+        echo "Input file '${PREFIX}CLI_${BNAME}_${SUFFIX}.inp.yaml' has not been generated! - TEST INCOMPLETE"
         exit 1
     fi
 fi
 
-if [  ! -f inp/input_${BNAME}_${SUFFIX}.yaml ]; then
+if [  ! -f inp/${BNAME}_${SUFFIX}.inp.yaml ]; then
   echo
-  echo "ERROR: YAML file 'inp/input_${BNAME}_${SUFFIX}.yaml' is missing! - TEST FAILED"
+  echo "ERROR: YAML file 'inp/${BNAME}_${SUFFIX}.inp.yaml' is missing! - TEST FAILED"
   exit 1
 else
   echo
-  echo "> ${DOJOB} -v -y input_${BNAME}_${SUFFIX}.yaml > YAML_${BNAME}_${SUFFIX}.log"
-  ${DOJOB} -v -y input_${BNAME}_${SUFFIX}.yaml > YAML_${BNAME}_${SUFFIX}.log
+  echo "> ${DOJOB} -v -y ${BNAME}_${SUFFIX}.inp.yaml # > ${PREFIX}YAML_${BNAME}_${SUFFIX}.log"
+  ${DOJOB} -v -y ${BNAME}_${SUFFIX}.inp.yaml 
 
-  #[[ -f ./input-dump.yaml ]] && mv -v input-dump.yaml dumpY_${BNAME}_${SUFFIX}.yaml
-  if [[ -f ./input-dump.yaml ]]; then
-      mv -v input-dump.yaml dumpY_${BNAME}_${SUFFIX}.yaml
+  if [[ -f ./${BNAME}_${SUFFIX}.inp.yaml ]]; then
+      mv -v ${BNAME}_${SUFFIX}.inp.yaml ${PREFIX}YAML_${BNAME}_${SUFFIX}.inp.yaml
   else
       echo
-      echo "WARNING: YAML file './input-dump.yaml' is missing! - TEST INCOMPLETE"
-      # echo "YAML file './input-dump.yaml' is missing! - TEST FAILED"
-      #exit 0
+      echo "WARNING: YAML file '${BNAME}_${SUFFIX}.inp.yaml' has not been generated! - TEST FAILED"
+      exit 1
   fi
 
-  diff dumpC_${BNAME}_${SUFFIX}.yaml dumpY_${BNAME}_${SUFFIX}.yaml > CLI_YAML.diff
-
-  if [ ${OFEXT} == ".dlp" ] || [ ${OFEXT} == ".dlm" ]; then
-    CLIOUT="CONFIG_CLI_${BNAME}_${SUFFIX}"
-    YAMLOUT="CONFIG_YAML_${BNAME}_${SUFFIX}"
-  else
-    CLIOUT="CLI_${BNAME}_${SUFFIX}${OFEXT}"
-    YAMLOUT="YAML_${BNAME}_${SUFFIX}${OFEXT}"
+  if [[ ! -f ./${PREFIX}YAML_${BNAME}_${SUFFIX}.inp.yaml ]]; then
+      echo
+      echo "*WARNING* './${PREFIX}YAML_${BNAME}_${SUFFIX}.inp.yaml' is missing! - TEST FAILED"
+      exit 1
   fi
+
+  diff ${PREFIX}CLI_${BNAME}_${SUFFIX}.inp.yaml ${PREFIX}YAML_${BNAME}_${SUFFIX}.inp.yaml > ${PREFIX}CLI_YAML.diff
+
+  CLIOUT="${PREFIX}CLI_${BNAME}_${SUFFIX}"
+  YAMLOUT="${PREFIX}YAML_${BNAME}_${SUFFIX}"  
 fi
 
 if [ -f ./${CLIOUT} ] && [ -f ./${YAMLOUT} ]; then
@@ -245,9 +236,6 @@ fi
 
 NEWTEST1="FALSE"
 NEWTEST2="FALSE"
-
-#[[ ! -d ${REFDIR} ]] && mkdir ./${REFDIR}
-
 
 if [ -f ./${REFDIR}/${CLIOUT} ]; then
 
@@ -299,18 +287,12 @@ fi
 
 if [[ "${NEWTEST1}" == "TRUE" ]] && [[ "${NEWTEST2}" == "TRUE" ]]; then
 
-  if [ ${OFEXT} == ".dlp" ] || [ ${OFEXT} == ".dlm" ]; then
-    echo
-    echo "Output files '${REFDIR}/CONFIG_*_${BNAME}_${SUFFIX}' not found! - NEW TEST CASE CREATED"
-    echo
-  else
-    echo
-    echo "Output files '${REFDIR}/*_${BNAME}_${SUFFIX}${OFEXT}' not found! - NEW TEST CASE CREATED"
-    echo
-  fi
-  mv -v *C*${BNAME}_${SUFFIX}* ./${REFDIR}/
-  mv -v *Y*${BNAME}_${SUFFIX}* ./${REFDIR}/
-  rm -v *yaml *diff
+  echo
+  echo "Output files '${REFDIR}/${PREFIX}*_${BNAME}_${SUFFIX}' not found! - NEW TEST CASE CREATED"
+  echo
+  
+  mv -v *${BNAME}_${SUFFIX}* ./${REFDIR}/
+  rm -v *diff
 
   exit 0
 fi

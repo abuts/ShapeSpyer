@@ -1,143 +1,185 @@
-from scripts.bash_cli import gmx_add_ions_solv
-from shapes.basics.options import InputOptions, Options, OutputOptions
-from shapes.basics.utils import Generator
-from shapes.project.core import BaseCollection, BaseItem, Component, Components
-from shapes.project.files import FileManager
+"""This module defines the `SampleModel` class.
+
+The `SampleModel` class represents a molecular system composed of a structure, a pair
+of ions, and a solvent. It provides functionality to initialize, validate, and assemble
+the molecular system for simulation purposes.
+
+Usage
+-----
+Typical usage example:
+
+    model = SampleModel(structure=my_structure, ion1, ion2, name="example")
+    model.assemble()
+"""
+
+from pathlib import Path
+
+from scripts.bash_cli import call_script
+from shapes.project.core import (
+    BaseAsset,
+    Ion,
+    Ions,
+    Solvent,
+)
+from shapes.project.structure import DiscreteStructure, LatticeStructure, RingStructure, Structure
 
 
-class Layer(BaseItem):
-    DEFAULT_FRACTION = 100
+class SampleModel(BaseAsset):
+    """A molecular system composed of a structure, ions pair, and a solvent.
+    Parameters
+    ----------
+    structure : Structure or None, optional
+        The molecular structure to use. If None, a default Ring structure is used.
+    *ions : Ion
+        Variable number (up to 2) of Ion objects to include in the model.
+    name : str or None, optional
+        Name of the sample model.
+    paths : list of str or Path, optional
+        List of file paths associated with the model.
 
-    def __init__(self, components: Components, idx):
-        super().__init__(idx)
-        self._fractions = {}
-        self.fractions = components
+    Attributes
+    ----------
+    ions : Ions
+        Collection of ions (up to 2) included in the model.
+    structure : Structure
+        The molecular structure of the model.
+    solvent : Solvent
+        The solvent used in the model.
 
-    def __str__(self):
-        return f"Layer {self.name}: {self.fractions}"
+    Methods
+    -------
+    assemble()
+        Validates the model components and assembles the molecular system, preparing it
+        for simulation.
+    """
 
-    def __repr__(self):
-        return str(self)
+    def __init__(
+        self,
+        structure: Structure | None = None,
+        *ions: Ion,
+        name: str | None = None,
+        paths: list[str | Path] | None = None,
+    ) -> None:
+        """Initializes the model with the given structure, ions, name, and paths.
 
-    def add_component(self, component: Component):
-        self.fractions[component] = 100
+        If no structure is provided, a default `Ring` is used. Loads the default solvent
+        ("TIP3") and appends any provided ions to the model.
 
-    def remove_component(self, name: str):
-        del self.fractions[name]
+        Parameters
+        ----------
+        structure : Structure or None, optional
+            The structure to use for the model. If None, a default `Ring` structure is
+            used.
+        *ions : Ion
+            Variable number of `Ion` objects (up to 2) to be added to the model.
+        name : str or None, optional
+            The name of the model.
+        paths : list of str or Path, optional
+            List of file paths associated with the model.
+        """
+        super().__init__(name=name, paths=paths)
+        self.ions = Ions()
 
-    @property
-    def fractions(self):
-        return self._fractions
+        self.structure: Structure = structure if structure else RingStructure()
 
-    @fractions.setter
-    def fractions(self, values):
-        self._fractions = {}
-        for value in values:
-            if isinstance(value, Component):
-                value = value.name
-            self._fractions[value] = self.DEFAULT_FRACTION
+        self.solvent = Solvent.load("TIP3")
+        for ion in ions:
+            if isinstance(ion, Ion):
+                self.ions.append(ion)
 
+    def assemble(self):
+        """Assemble the sample model.
 
-class Layers(BaseCollection):
-    # TODO typhint it's a collection of `Layer`
-    def __init__(self, components: Components):
-        super().__init__()
-        self._components = components
+        This method prepares the molecular system for simulation by validating the
+        structure and components, extracting component properties, configuring ions,
+        and invoking the assembly script.
 
-    def add(self, amount=None):
-        if amount is None:
-            amount = 1
-        for _ in range(amount):
-            self.append(Layer(self._components, str(len(self))))
+        Raises
+        ------
+        TypeError
+            If the structure is neither a DiscreteStructure nor a Lattice with a
+            substructure.
+        ValueError
+            If no components are present, if any component lacks sufficient paths,
+            if atom numbers are missing or zero, or if counter-ions are not defined
+            for all components.
+        FileNotFoundError
+            If topology or structure files are missing for any component (fewer than
+            2 paths).
+        NotImplementedError
+            If the number of ions is not 0 or 2.
+        RuntimeError
+            If the structure was assembled but the path cannot be found.
 
-    def add_component_to_all(self, component: Component):
-        for item in self._items:
-            item.add_component(component)
+        Notes
+        -----
+        The method performs the following steps:
+        1. Validates structure type and extracts components
+        2. Validates component paths, atom numbers, and counter-ions
+        3. Prepares solute and ion parameters
+        4. Assembles the structure
+        5. Invokes the gmx-setup-multi.bsh script with appropriate arguments
+        6. Finalizes the sample model in the manager
+        """
 
-    def remove_from_each(self, component: Component):
-        for item in self._items:
-            item.remove_component(component)
+        # validations
+        if isinstance(self.structure, DiscreteStructure):
+            components = self.structure.components
+        elif (
+            isinstance(self.structure, LatticeStructure)
+            and self.structure.substructure is not None
+        ):
+            components = self.structure.substructure.components
+        else:
+            raise TypeError("Unexpected structure type in the SampleModel.")
 
-    @property
-    def amount(self):
-        # TODO setter to add multiple at once
-        raise NotImplementedError
+        if len(components) == 0:
+            raise ValueError("Can't assemble without any components.")
 
-
-class Structure(BaseItem, Options):
-    def __init__(self, *components: Component):
-        super().__init__()
-        self.components = Components()
         for component in components:
-            if isinstance(component, Component):
-                self.components.append(component)
+            if len(component.paths) < 2:
+                raise FileNotFoundError(
+                    "Make sure that both topology and structure files are present. "
+                    f"{component.paths} is not enough to assemble."
+                )
 
-        self._layers = Layers(self.components)
+        solute_names = [comp.name for comp in components]
+        solute_names = ",".join(solute_names)
+        solute_atom_nums = [comp.number_of_atoms for comp in components]
+        if len(solute_atom_nums) < len(components) or 0 in solute_atom_nums:
+            raise ValueError("Can't assemble without all the components' atom numbers.")
+        solute_atom_nums = ",".join(map(str, solute_atom_nums))
+        c_ions = [comp.counter_ion for comp in components]
+        if None in c_ions:
+            raise ValueError("Can't assemble without all the components' counter-ions.")
+        c_ion_names = [c_ion.name for c_ion in c_ions if c_ion is not None]
+        if len(c_ion_names) < len(components):
+            raise ValueError("Can't assemble without all the components' counter-ions.")
+        c_ion_names = ",".join(map(str, c_ion_names))
 
-    @property
-    def layers(self):
-        # At the moment is_spherical == is layered
-        if not self.shape.stype.is_spherical:
-            raise KeyError(f"Layers are not available for Shape {self.shape.stype}")
-        return self._layers
+        if self.ions.match_structure_components:
+            salt_pairs_num = -1
+        else:
+            salt_pairs_num = self.ions.amount_of_pairs
 
-    def assemble(self):
-        generator = Generator(self)
+        args = [solute_names, solute_atom_nums, c_ion_names, salt_pairs_num]
 
-        self.molecule.resnames = [component.name for component in self.components]
-        self.shape.layers.quantity = len(self.layers)
-        fracs = []
-        for layer in self.layers:
-            layer_fracs = [
-                layer.fractions.get(component.name, 0) for component in self.components
-            ]
-            fracs.append(layer_fracs)
-        self.molecule.fracs = fracs
+        if len(self.ions) == 2:
+            args.append(self.ions[0].name)
+            args.append(self.ions[1].name)
+        elif len(self.ions) != 0:
+            raise NotImplementedError("Can only add pairs of ions or use the default.")
 
-        for component in self.components:
-            input_opts = InputOptions(component.structure_file_path)
-            generator.read_input(input_opts, (component.name,))
-
-        generator.generate_shape()
-        generator.dump_file()
-
-        self.output_file = generator.writer_handler.dfout
-
-
-class Structures(BaseCollection):
-    def __init__(self):
-        super().__init__()
-
-
-class SampleModels(BaseCollection):
-    pass
-
-
-class SampleModel(BaseItem):
-    def __init__(self, solution, structure, *args, **kwargs):
-        super().__init__(*args, **kwargs)
-        self.solution = solution
-        self.structure = structure
-        self._file_manager = FileManager()
-        self.output = OutputOptions()
-
-    def assemble(self):
-        self.structure.output.path = self._file_manager.locate("Structure")
-        self.structure.output.base = self.structure.name
-
+        # assembly
         self.structure.assemble()
+        struct_path = self.structure.path
 
-        add_ions_input = self._file_manager.init_ionized(
-            self.structure.output_file, sample_model_name=self.name
-        )
+        args.insert(0, str(struct_path))
 
-        for ion in self.solution.ions:
-            gmx_add_ions_solv(add_ions_input,str(ion.amount), ion.structure_file_path)
-            add_ions_input = self._file_manager.locate_ionized(
-                add_ions_input, str(ion.amount)
-            )
+        if struct_path is None:
+            raise RuntimeError("Structure was assembled but not found")
+        temp_setup_dir = self._manager.setup_sample_model(struct_path)
 
-        gmx_add_ions_solv(add_ions_input, "0", "single-ions.gro", "solvate")
-        self.output.full_path = self._file_manager.finalize_solution(
-            add_ions_input, self.name
-        )
+        call_script("gmx-setup-multi.bsh", *args, cwd=temp_setup_dir)
+
+        self._manager.finalize_sample_model(temp_setup_dir, self.name)

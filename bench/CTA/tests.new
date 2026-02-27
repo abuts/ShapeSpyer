@@ -1,22 +1,43 @@
 
-> smiles -v --dio=inp,. -i DTA.sml -o CLI_DTA -x .gro -r NC15H34  > DTA.log
-Looking for pattern: 'CLI_DTA_NC15H34*.gro' -> CLI_DTA_NC15H34*.gro ...
+> smiles -v --dio=inp,. -i DTA.sml -o CLI_DTA -x .gro -r NC15H34  # > DTA.log
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.3 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+
+Looking for pattern: 'CLI_DTA_NC15H34*.gro' =?= CLI_DTA_NC15H34*.gro ...
 CONFOUT = CLI_DTA_NC15H34_smiles.gro
-SUFFIX = NC15H34_smiles
-renamed 'DTA.log' -> 'CLI_DTA_NC15H34_smiles.log'
-renamed 'input-dump.yaml' -> 'dumpC_DTA_NC15H34_smiles.yaml'
+SUFFIX = NC15H34_smiles.gro
 
-Input file 'input_DTA_NC15H34_smiles.yaml' not found in ./ nor './inp'!
-Input file 'input_DTA_smiles.yaml'  not found in ./ neither!
+Input file 'DTA_NC15H34_smiles.gro.inp.yaml' not found in ./ nor './inp'!
+Input file 'DTA_NC15H34_smiles.inp.yaml'  not found in ./ neither!
 
 
-Will use 'dumpC_DTA_NC15H34_smiles.yaml' found in ./' ...
+Will use 'CLI_DTA_NC15H34_smiles.gro.inp.yaml' found in ./' ...
 
-'./dumpC_DTA_NC15H34_smiles.yaml' -> 'input_DTA_NC15H34_smiles.yaml'
-'input_DTA_NC15H34_smiles.yaml' -> 'inp/input_DTA_NC15H34_smiles.yaml'
+'./CLI_DTA_NC15H34_smiles.gro.inp.yaml' -> 'DTA_NC15H34_smiles.gro.inp.yaml'
+'DTA_NC15H34_smiles.gro.inp.yaml' -> 'inp/DTA_NC15H34_smiles.gro.inp.yaml'
 
-> smiles -v -y input_DTA_NC15H34_smiles.yaml > YAML_DTA_NC15H34_smiles.log
-renamed 'input-dump.yaml' -> 'dumpY_DTA_NC15H34_smiles.yaml'
+> smiles -v -y DTA_NC15H34_smiles.gro.inp.yaml # > YAML_DTA_NC15H34_smiles.gro.log
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.3 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+renamed 'DTA_NC15H34_smiles.gro.inp.yaml' -> 'YAML_DTA_NC15H34_smiles.gro.inp.yaml'
 
 Output file 'ref/CLI_DTA_NC15H34_smiles.gro' not found! - NEW CLI TEST PENDING
 
@@ -27,32 +48,54 @@ Output file 'ref/YAML_DTA_NC15H34_smiles.gro' not found! - NEW YAML TEST PENDING
 Output files 'ref/*_DTA_NC15H34_smiles.gro' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_DTA_NC15H34_smiles.gro' -> './ref/CLI_DTA_NC15H34_smiles.gro'
-renamed 'CLI_DTA_NC15H34_smiles.log' -> './ref/CLI_DTA_NC15H34_smiles.log'
-renamed 'dumpC_DTA_NC15H34_smiles.yaml' -> './ref/dumpC_DTA_NC15H34_smiles.yaml'
-renamed 'dumpY_DTA_NC15H34_smiles.yaml' -> './ref/dumpY_DTA_NC15H34_smiles.yaml'
+renamed 'CLI_DTA_NC15H34_smiles.gro.inp.yaml' -> './ref/CLI_DTA_NC15H34_smiles.gro.inp.yaml'
+renamed 'CLI_DTA_NC15H34_smiles.gro.log' -> './ref/CLI_DTA_NC15H34_smiles.gro.log'
+renamed 'CLI_DTA_NC15H34_smiles.gro.yaml' -> './ref/CLI_DTA_NC15H34_smiles.gro.yaml'
 renamed 'YAML_DTA_NC15H34_smiles.gro' -> './ref/YAML_DTA_NC15H34_smiles.gro'
-renamed 'YAML_DTA_NC15H34_smiles.log' -> './ref/YAML_DTA_NC15H34_smiles.log'
-removed 'input_DTA_NC15H34_smiles.yaml'
+renamed 'YAML_DTA_NC15H34_smiles.gro.inp.yaml' -> './ref/YAML_DTA_NC15H34_smiles.gro.inp.yaml'
+renamed 'YAML_DTA_NC15H34_smiles.gro.log' -> './ref/YAML_DTA_NC15H34_smiles.gro.log'
+renamed 'YAML_DTA_NC15H34_smiles.gro.yaml' -> './ref/YAML_DTA_NC15H34_smiles.gro.yaml'
 removed 'CLI_YAML.diff'
 
-> smiles -v --dio=inp,. -i DTA.sml -o CLI_DTA -x .gro -r NC15H34 --alignz > DTA.log
-Looking for pattern: 'CLI_DTA_NC15H34*.gro' -> CLI_DTA_NC15H34*.gro ...
+> smiles -v --dio=inp,. -i DTA.sml -o CLI_DTA -x .gro -r NC15H34 --alignz # > DTA.log
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.3 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+
+Looking for pattern: 'CLI_DTA_NC15H34*.gro' =?= CLI_DTA_NC15H34*.gro ...
 CONFOUT = CLI_DTA_NC15H34_smiles_az.gro
-SUFFIX = NC15H34_smiles_az
-renamed 'DTA.log' -> 'CLI_DTA_NC15H34_smiles_az.log'
-renamed 'input-dump.yaml' -> 'dumpC_DTA_NC15H34_smiles_az.yaml'
+SUFFIX = NC15H34_smiles_az.gro
 
-Input file 'input_DTA_NC15H34_smiles_az.yaml' not found in ./ nor './inp'!
-Input file 'input_DTA_smiles.yaml'  not found in ./ neither!
+Input file 'DTA_NC15H34_smiles_az.gro.inp.yaml' not found in ./ nor './inp'!
+Input file 'DTA_NC15H34_smiles.inp.yaml'  not found in ./ neither!
 
 
-Will use 'dumpC_DTA_NC15H34_smiles_az.yaml' found in ./' ...
+Will use 'CLI_DTA_NC15H34_smiles_az.gro.inp.yaml' found in ./' ...
 
-'./dumpC_DTA_NC15H34_smiles_az.yaml' -> 'input_DTA_NC15H34_smiles_az.yaml'
-'input_DTA_NC15H34_smiles_az.yaml' -> 'inp/input_DTA_NC15H34_smiles_az.yaml'
+'./CLI_DTA_NC15H34_smiles_az.gro.inp.yaml' -> 'DTA_NC15H34_smiles_az.gro.inp.yaml'
+'DTA_NC15H34_smiles_az.gro.inp.yaml' -> 'inp/DTA_NC15H34_smiles_az.gro.inp.yaml'
 
-> smiles -v -y input_DTA_NC15H34_smiles_az.yaml > YAML_DTA_NC15H34_smiles_az.log
-renamed 'input-dump.yaml' -> 'dumpY_DTA_NC15H34_smiles_az.yaml'
+> smiles -v -y DTA_NC15H34_smiles_az.gro.inp.yaml # > YAML_DTA_NC15H34_smiles_az.gro.log
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.3 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+renamed 'DTA_NC15H34_smiles_az.gro.inp.yaml' -> 'YAML_DTA_NC15H34_smiles_az.gro.inp.yaml'
 
 Output file 'ref/CLI_DTA_NC15H34_smiles_az.gro' not found! - NEW CLI TEST PENDING
 
@@ -63,32 +106,54 @@ Output file 'ref/YAML_DTA_NC15H34_smiles_az.gro' not found! - NEW YAML TEST PEND
 Output files 'ref/*_DTA_NC15H34_smiles_az.gro' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_DTA_NC15H34_smiles_az.gro' -> './ref/CLI_DTA_NC15H34_smiles_az.gro'
-renamed 'CLI_DTA_NC15H34_smiles_az.log' -> './ref/CLI_DTA_NC15H34_smiles_az.log'
-renamed 'dumpC_DTA_NC15H34_smiles_az.yaml' -> './ref/dumpC_DTA_NC15H34_smiles_az.yaml'
-renamed 'dumpY_DTA_NC15H34_smiles_az.yaml' -> './ref/dumpY_DTA_NC15H34_smiles_az.yaml'
+renamed 'CLI_DTA_NC15H34_smiles_az.gro.inp.yaml' -> './ref/CLI_DTA_NC15H34_smiles_az.gro.inp.yaml'
+renamed 'CLI_DTA_NC15H34_smiles_az.gro.log' -> './ref/CLI_DTA_NC15H34_smiles_az.gro.log'
+renamed 'CLI_DTA_NC15H34_smiles_az.gro.yaml' -> './ref/CLI_DTA_NC15H34_smiles_az.gro.yaml'
 renamed 'YAML_DTA_NC15H34_smiles_az.gro' -> './ref/YAML_DTA_NC15H34_smiles_az.gro'
-renamed 'YAML_DTA_NC15H34_smiles_az.log' -> './ref/YAML_DTA_NC15H34_smiles_az.log'
-removed 'input_DTA_NC15H34_smiles_az.yaml'
+renamed 'YAML_DTA_NC15H34_smiles_az.gro.inp.yaml' -> './ref/YAML_DTA_NC15H34_smiles_az.gro.inp.yaml'
+renamed 'YAML_DTA_NC15H34_smiles_az.gro.log' -> './ref/YAML_DTA_NC15H34_smiles_az.gro.log'
+renamed 'YAML_DTA_NC15H34_smiles_az.gro.yaml' -> './ref/YAML_DTA_NC15H34_smiles_az.gro.yaml'
 removed 'CLI_YAML.diff'
 
-> smiles -v --dio=inp,. -i DTA.sml -o CLI_DTA -x .gro -r C15H34N   > DTA.log
-Looking for pattern: 'CLI_DTA_C15H34N*.gro' -> CLI_DTA_C15H34N*.gro ...
+> smiles -v --dio=inp,. -i DTA.sml -o CLI_DTA -x .gro -r C15H34N   # > DTA.log
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.3 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+
+Looking for pattern: 'CLI_DTA_C15H34N*.gro' =?= CLI_DTA_C15H34N*.gro ...
 CONFOUT = CLI_DTA_C15H34N_smiles.gro
-SUFFIX = C15H34N_smiles
-renamed 'DTA.log' -> 'CLI_DTA_C15H34N_smiles.log'
-renamed 'input-dump.yaml' -> 'dumpC_DTA_C15H34N_smiles.yaml'
+SUFFIX = C15H34N_smiles.gro
 
-Input file 'input_DTA_C15H34N_smiles.yaml' not found in ./ nor './inp'!
-Input file 'input_DTA_smiles.yaml'  not found in ./ neither!
+Input file 'DTA_C15H34N_smiles.gro.inp.yaml' not found in ./ nor './inp'!
+Input file 'DTA_C15H34N_smiles.inp.yaml'  not found in ./ neither!
 
 
-Will use 'dumpC_DTA_C15H34N_smiles.yaml' found in ./' ...
+Will use 'CLI_DTA_C15H34N_smiles.gro.inp.yaml' found in ./' ...
 
-'./dumpC_DTA_C15H34N_smiles.yaml' -> 'input_DTA_C15H34N_smiles.yaml'
-'input_DTA_C15H34N_smiles.yaml' -> 'inp/input_DTA_C15H34N_smiles.yaml'
+'./CLI_DTA_C15H34N_smiles.gro.inp.yaml' -> 'DTA_C15H34N_smiles.gro.inp.yaml'
+'DTA_C15H34N_smiles.gro.inp.yaml' -> 'inp/DTA_C15H34N_smiles.gro.inp.yaml'
 
-> smiles -v -y input_DTA_C15H34N_smiles.yaml > YAML_DTA_C15H34N_smiles.log
-renamed 'input-dump.yaml' -> 'dumpY_DTA_C15H34N_smiles.yaml'
+> smiles -v -y DTA_C15H34N_smiles.gro.inp.yaml # > YAML_DTA_C15H34N_smiles.gro.log
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.3 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+renamed 'DTA_C15H34N_smiles.gro.inp.yaml' -> 'YAML_DTA_C15H34N_smiles.gro.inp.yaml'
 
 Output file 'ref/CLI_DTA_C15H34N_smiles.gro' not found! - NEW CLI TEST PENDING
 
@@ -99,32 +164,54 @@ Output file 'ref/YAML_DTA_C15H34N_smiles.gro' not found! - NEW YAML TEST PENDING
 Output files 'ref/*_DTA_C15H34N_smiles.gro' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_DTA_C15H34N_smiles.gro' -> './ref/CLI_DTA_C15H34N_smiles.gro'
-renamed 'CLI_DTA_C15H34N_smiles.log' -> './ref/CLI_DTA_C15H34N_smiles.log'
-renamed 'dumpC_DTA_C15H34N_smiles.yaml' -> './ref/dumpC_DTA_C15H34N_smiles.yaml'
-renamed 'dumpY_DTA_C15H34N_smiles.yaml' -> './ref/dumpY_DTA_C15H34N_smiles.yaml'
+renamed 'CLI_DTA_C15H34N_smiles.gro.inp.yaml' -> './ref/CLI_DTA_C15H34N_smiles.gro.inp.yaml'
+renamed 'CLI_DTA_C15H34N_smiles.gro.log' -> './ref/CLI_DTA_C15H34N_smiles.gro.log'
+renamed 'CLI_DTA_C15H34N_smiles.gro.yaml' -> './ref/CLI_DTA_C15H34N_smiles.gro.yaml'
 renamed 'YAML_DTA_C15H34N_smiles.gro' -> './ref/YAML_DTA_C15H34N_smiles.gro'
-renamed 'YAML_DTA_C15H34N_smiles.log' -> './ref/YAML_DTA_C15H34N_smiles.log'
-removed 'input_DTA_C15H34N_smiles.yaml'
+renamed 'YAML_DTA_C15H34N_smiles.gro.inp.yaml' -> './ref/YAML_DTA_C15H34N_smiles.gro.inp.yaml'
+renamed 'YAML_DTA_C15H34N_smiles.gro.log' -> './ref/YAML_DTA_C15H34N_smiles.gro.log'
+renamed 'YAML_DTA_C15H34N_smiles.gro.yaml' -> './ref/YAML_DTA_C15H34N_smiles.gro.yaml'
 removed 'CLI_YAML.diff'
 
-> smiles -v --dio=inp,. -i DTA.sml -o CLI_DTA -x .gro -r C15H34N --alignz > DTA.log
-Looking for pattern: 'CLI_DTA_C15H34N*.gro' -> CLI_DTA_C15H34N*.gro ...
+> smiles -v --dio=inp,. -i DTA.sml -o CLI_DTA -x .gro -r C15H34N --alignz # > DTA.log
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.3 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+
+Looking for pattern: 'CLI_DTA_C15H34N*.gro' =?= CLI_DTA_C15H34N*.gro ...
 CONFOUT = CLI_DTA_C15H34N_smiles_az.gro
-SUFFIX = C15H34N_smiles_az
-renamed 'DTA.log' -> 'CLI_DTA_C15H34N_smiles_az.log'
-renamed 'input-dump.yaml' -> 'dumpC_DTA_C15H34N_smiles_az.yaml'
+SUFFIX = C15H34N_smiles_az.gro
 
-Input file 'input_DTA_C15H34N_smiles_az.yaml' not found in ./ nor './inp'!
-Input file 'input_DTA_smiles.yaml'  not found in ./ neither!
+Input file 'DTA_C15H34N_smiles_az.gro.inp.yaml' not found in ./ nor './inp'!
+Input file 'DTA_C15H34N_smiles.inp.yaml'  not found in ./ neither!
 
 
-Will use 'dumpC_DTA_C15H34N_smiles_az.yaml' found in ./' ...
+Will use 'CLI_DTA_C15H34N_smiles_az.gro.inp.yaml' found in ./' ...
 
-'./dumpC_DTA_C15H34N_smiles_az.yaml' -> 'input_DTA_C15H34N_smiles_az.yaml'
-'input_DTA_C15H34N_smiles_az.yaml' -> 'inp/input_DTA_C15H34N_smiles_az.yaml'
+'./CLI_DTA_C15H34N_smiles_az.gro.inp.yaml' -> 'DTA_C15H34N_smiles_az.gro.inp.yaml'
+'DTA_C15H34N_smiles_az.gro.inp.yaml' -> 'inp/DTA_C15H34N_smiles_az.gro.inp.yaml'
 
-> smiles -v -y input_DTA_C15H34N_smiles_az.yaml > YAML_DTA_C15H34N_smiles_az.log
-renamed 'input-dump.yaml' -> 'dumpY_DTA_C15H34N_smiles_az.yaml'
+> smiles -v -y DTA_C15H34N_smiles_az.gro.inp.yaml # > YAML_DTA_C15H34N_smiles_az.gro.log
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.3 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+renamed 'DTA_C15H34N_smiles_az.gro.inp.yaml' -> 'YAML_DTA_C15H34N_smiles_az.gro.inp.yaml'
 
 Output file 'ref/CLI_DTA_C15H34N_smiles_az.gro' not found! - NEW CLI TEST PENDING
 
@@ -135,32 +222,54 @@ Output file 'ref/YAML_DTA_C15H34N_smiles_az.gro' not found! - NEW YAML TEST PEND
 Output files 'ref/*_DTA_C15H34N_smiles_az.gro' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_DTA_C15H34N_smiles_az.gro' -> './ref/CLI_DTA_C15H34N_smiles_az.gro'
-renamed 'CLI_DTA_C15H34N_smiles_az.log' -> './ref/CLI_DTA_C15H34N_smiles_az.log'
-renamed 'dumpC_DTA_C15H34N_smiles_az.yaml' -> './ref/dumpC_DTA_C15H34N_smiles_az.yaml'
-renamed 'dumpY_DTA_C15H34N_smiles_az.yaml' -> './ref/dumpY_DTA_C15H34N_smiles_az.yaml'
+renamed 'CLI_DTA_C15H34N_smiles_az.gro.inp.yaml' -> './ref/CLI_DTA_C15H34N_smiles_az.gro.inp.yaml'
+renamed 'CLI_DTA_C15H34N_smiles_az.gro.log' -> './ref/CLI_DTA_C15H34N_smiles_az.gro.log'
+renamed 'CLI_DTA_C15H34N_smiles_az.gro.yaml' -> './ref/CLI_DTA_C15H34N_smiles_az.gro.yaml'
 renamed 'YAML_DTA_C15H34N_smiles_az.gro' -> './ref/YAML_DTA_C15H34N_smiles_az.gro'
-renamed 'YAML_DTA_C15H34N_smiles_az.log' -> './ref/YAML_DTA_C15H34N_smiles_az.log'
-removed 'input_DTA_C15H34N_smiles_az.yaml'
+renamed 'YAML_DTA_C15H34N_smiles_az.gro.inp.yaml' -> './ref/YAML_DTA_C15H34N_smiles_az.gro.inp.yaml'
+renamed 'YAML_DTA_C15H34N_smiles_az.gro.log' -> './ref/YAML_DTA_C15H34N_smiles_az.gro.log'
+renamed 'YAML_DTA_C15H34N_smiles_az.gro.yaml' -> './ref/YAML_DTA_C15H34N_smiles_az.gro.yaml'
 removed 'CLI_YAML.diff'
 
-> smiles -v --dio=inp,. -i SDS-DTA.sml -o CLI_SDS-DTA -x .gro -r SDS,DTA  > SDS-DTA.log
-Looking for pattern: 'CLI_SDS-DTA_SDS,DTA*.gro' -> CLI_SDS-DTA_SDS-DTA*.gro ...
+> smiles -v --dio=inp,. -i SDS-DTA.sml -o CLI_SDS-DTA -x .gro -r SDS,DTA  # > SDS-DTA.log
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.3 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+
+Looking for pattern: 'CLI_SDS-DTA_SDS,DTA*.gro' =?= CLI_SDS-DTA_SDS-DTA*.gro ...
 CONFOUT = CLI_SDS-DTA_SDS-DTA_smiles.gro
-SUFFIX = SDS-DTA_smiles
-renamed 'SDS-DTA.log' -> 'CLI_SDS-DTA_SDS-DTA_smiles.log'
-renamed 'input-dump.yaml' -> 'dumpC_SDS-DTA_SDS-DTA_smiles.yaml'
+SUFFIX = SDS-DTA_smiles.gro
 
-Input file 'input_SDS-DTA_SDS-DTA_smiles.yaml' not found in ./ nor './inp'!
-Input file 'input_SDS-DTA_smiles.yaml'  not found in ./ neither!
+Input file 'SDS-DTA_SDS-DTA_smiles.gro.inp.yaml' not found in ./ nor './inp'!
+Input file 'SDS-DTA_SDS,DTA_smiles.inp.yaml'  not found in ./ neither!
 
 
-Will use 'dumpC_SDS-DTA_SDS-DTA_smiles.yaml' found in ./' ...
+Will use 'CLI_SDS-DTA_SDS-DTA_smiles.gro.inp.yaml' found in ./' ...
 
-'./dumpC_SDS-DTA_SDS-DTA_smiles.yaml' -> 'input_SDS-DTA_SDS-DTA_smiles.yaml'
-'input_SDS-DTA_SDS-DTA_smiles.yaml' -> 'inp/input_SDS-DTA_SDS-DTA_smiles.yaml'
+'./CLI_SDS-DTA_SDS-DTA_smiles.gro.inp.yaml' -> 'SDS-DTA_SDS-DTA_smiles.gro.inp.yaml'
+'SDS-DTA_SDS-DTA_smiles.gro.inp.yaml' -> 'inp/SDS-DTA_SDS-DTA_smiles.gro.inp.yaml'
 
-> smiles -v -y input_SDS-DTA_SDS-DTA_smiles.yaml > YAML_SDS-DTA_SDS-DTA_smiles.log
-renamed 'input-dump.yaml' -> 'dumpY_SDS-DTA_SDS-DTA_smiles.yaml'
+> smiles -v -y SDS-DTA_SDS-DTA_smiles.gro.inp.yaml # > YAML_SDS-DTA_SDS-DTA_smiles.gro.log
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.3 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+renamed 'SDS-DTA_SDS-DTA_smiles.gro.inp.yaml' -> 'YAML_SDS-DTA_SDS-DTA_smiles.gro.inp.yaml'
 
 Output file 'ref/CLI_SDS-DTA_SDS-DTA_smiles.gro' not found! - NEW CLI TEST PENDING
 
@@ -171,32 +280,54 @@ Output file 'ref/YAML_SDS-DTA_SDS-DTA_smiles.gro' not found! - NEW YAML TEST PEN
 Output files 'ref/*_SDS-DTA_SDS-DTA_smiles.gro' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_SDS-DTA_SDS-DTA_smiles.gro' -> './ref/CLI_SDS-DTA_SDS-DTA_smiles.gro'
-renamed 'CLI_SDS-DTA_SDS-DTA_smiles.log' -> './ref/CLI_SDS-DTA_SDS-DTA_smiles.log'
-renamed 'dumpC_SDS-DTA_SDS-DTA_smiles.yaml' -> './ref/dumpC_SDS-DTA_SDS-DTA_smiles.yaml'
-renamed 'dumpY_SDS-DTA_SDS-DTA_smiles.yaml' -> './ref/dumpY_SDS-DTA_SDS-DTA_smiles.yaml'
+renamed 'CLI_SDS-DTA_SDS-DTA_smiles.gro.inp.yaml' -> './ref/CLI_SDS-DTA_SDS-DTA_smiles.gro.inp.yaml'
+renamed 'CLI_SDS-DTA_SDS-DTA_smiles.gro.log' -> './ref/CLI_SDS-DTA_SDS-DTA_smiles.gro.log'
+renamed 'CLI_SDS-DTA_SDS-DTA_smiles.gro.yaml' -> './ref/CLI_SDS-DTA_SDS-DTA_smiles.gro.yaml'
 renamed 'YAML_SDS-DTA_SDS-DTA_smiles.gro' -> './ref/YAML_SDS-DTA_SDS-DTA_smiles.gro'
-renamed 'YAML_SDS-DTA_SDS-DTA_smiles.log' -> './ref/YAML_SDS-DTA_SDS-DTA_smiles.log'
-removed 'input_SDS-DTA_SDS-DTA_smiles.yaml'
+renamed 'YAML_SDS-DTA_SDS-DTA_smiles.gro.inp.yaml' -> './ref/YAML_SDS-DTA_SDS-DTA_smiles.gro.inp.yaml'
+renamed 'YAML_SDS-DTA_SDS-DTA_smiles.gro.log' -> './ref/YAML_SDS-DTA_SDS-DTA_smiles.gro.log'
+renamed 'YAML_SDS-DTA_SDS-DTA_smiles.gro.yaml' -> './ref/YAML_SDS-DTA_SDS-DTA_smiles.gro.yaml'
 removed 'CLI_YAML.diff'
 
-> smiles -v --dio=inp,. -i SDS-DTA.sml -o CLI_SDS-DTA -x .gro -r SO4C12,NC15H34  > SDS-DTA.log
-Looking for pattern: 'CLI_SDS-DTA_SO4C12,NC15H34*.gro' -> CLI_SDS-DTA_SO4C12-NC15H34*.gro ...
+> smiles -v --dio=inp,. -i SDS-DTA.sml -o CLI_SDS-DTA -x .gro -r SO4C12,NC15H34  # > SDS-DTA.log
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.3 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+
+Looking for pattern: 'CLI_SDS-DTA_SO4C12,NC15H34*.gro' =?= CLI_SDS-DTA_SO4C12-NC15H34*.gro ...
 CONFOUT = CLI_SDS-DTA_SO4C12-NC15H34_smiles.gro
-SUFFIX = SO4C12-NC15H34_smiles
-renamed 'SDS-DTA.log' -> 'CLI_SDS-DTA_SO4C12-NC15H34_smiles.log'
-renamed 'input-dump.yaml' -> 'dumpC_SDS-DTA_SO4C12-NC15H34_smiles.yaml'
+SUFFIX = SO4C12-NC15H34_smiles.gro
 
-Input file 'input_SDS-DTA_SO4C12-NC15H34_smiles.yaml' not found in ./ nor './inp'!
-Input file 'input_SDS-DTA_smiles.yaml'  not found in ./ neither!
+Input file 'SDS-DTA_SO4C12-NC15H34_smiles.gro.inp.yaml' not found in ./ nor './inp'!
+Input file 'SDS-DTA_SO4C12,NC15H34_smiles.inp.yaml'  not found in ./ neither!
 
 
-Will use 'dumpC_SDS-DTA_SO4C12-NC15H34_smiles.yaml' found in ./' ...
+Will use 'CLI_SDS-DTA_SO4C12-NC15H34_smiles.gro.inp.yaml' found in ./' ...
 
-'./dumpC_SDS-DTA_SO4C12-NC15H34_smiles.yaml' -> 'input_SDS-DTA_SO4C12-NC15H34_smiles.yaml'
-'input_SDS-DTA_SO4C12-NC15H34_smiles.yaml' -> 'inp/input_SDS-DTA_SO4C12-NC15H34_smiles.yaml'
+'./CLI_SDS-DTA_SO4C12-NC15H34_smiles.gro.inp.yaml' -> 'SDS-DTA_SO4C12-NC15H34_smiles.gro.inp.yaml'
+'SDS-DTA_SO4C12-NC15H34_smiles.gro.inp.yaml' -> 'inp/SDS-DTA_SO4C12-NC15H34_smiles.gro.inp.yaml'
 
-> smiles -v -y input_SDS-DTA_SO4C12-NC15H34_smiles.yaml > YAML_SDS-DTA_SO4C12-NC15H34_smiles.log
-renamed 'input-dump.yaml' -> 'dumpY_SDS-DTA_SO4C12-NC15H34_smiles.yaml'
+> smiles -v -y SDS-DTA_SO4C12-NC15H34_smiles.gro.inp.yaml # > YAML_SDS-DTA_SO4C12-NC15H34_smiles.gro.log
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.3 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+renamed 'SDS-DTA_SO4C12-NC15H34_smiles.gro.inp.yaml' -> 'YAML_SDS-DTA_SO4C12-NC15H34_smiles.gro.inp.yaml'
 
 Output file 'ref/CLI_SDS-DTA_SO4C12-NC15H34_smiles.gro' not found! - NEW CLI TEST PENDING
 
@@ -207,32 +338,54 @@ Output file 'ref/YAML_SDS-DTA_SO4C12-NC15H34_smiles.gro' not found! - NEW YAML T
 Output files 'ref/*_SDS-DTA_SO4C12-NC15H34_smiles.gro' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_SDS-DTA_SO4C12-NC15H34_smiles.gro' -> './ref/CLI_SDS-DTA_SO4C12-NC15H34_smiles.gro'
-renamed 'CLI_SDS-DTA_SO4C12-NC15H34_smiles.log' -> './ref/CLI_SDS-DTA_SO4C12-NC15H34_smiles.log'
-renamed 'dumpC_SDS-DTA_SO4C12-NC15H34_smiles.yaml' -> './ref/dumpC_SDS-DTA_SO4C12-NC15H34_smiles.yaml'
-renamed 'dumpY_SDS-DTA_SO4C12-NC15H34_smiles.yaml' -> './ref/dumpY_SDS-DTA_SO4C12-NC15H34_smiles.yaml'
+renamed 'CLI_SDS-DTA_SO4C12-NC15H34_smiles.gro.inp.yaml' -> './ref/CLI_SDS-DTA_SO4C12-NC15H34_smiles.gro.inp.yaml'
+renamed 'CLI_SDS-DTA_SO4C12-NC15H34_smiles.gro.log' -> './ref/CLI_SDS-DTA_SO4C12-NC15H34_smiles.gro.log'
+renamed 'CLI_SDS-DTA_SO4C12-NC15H34_smiles.gro.yaml' -> './ref/CLI_SDS-DTA_SO4C12-NC15H34_smiles.gro.yaml'
 renamed 'YAML_SDS-DTA_SO4C12-NC15H34_smiles.gro' -> './ref/YAML_SDS-DTA_SO4C12-NC15H34_smiles.gro'
-renamed 'YAML_SDS-DTA_SO4C12-NC15H34_smiles.log' -> './ref/YAML_SDS-DTA_SO4C12-NC15H34_smiles.log'
-removed 'input_SDS-DTA_SO4C12-NC15H34_smiles.yaml'
+renamed 'YAML_SDS-DTA_SO4C12-NC15H34_smiles.gro.inp.yaml' -> './ref/YAML_SDS-DTA_SO4C12-NC15H34_smiles.gro.inp.yaml'
+renamed 'YAML_SDS-DTA_SO4C12-NC15H34_smiles.gro.log' -> './ref/YAML_SDS-DTA_SO4C12-NC15H34_smiles.gro.log'
+renamed 'YAML_SDS-DTA_SO4C12-NC15H34_smiles.gro.yaml' -> './ref/YAML_SDS-DTA_SO4C12-NC15H34_smiles.gro.yaml'
 removed 'CLI_YAML.diff'
 
-> smiles -v --dio=inp,. -i SDS-DTA.sml -o CLI_SDS-DTA -x .gro -r [SO4C12,NC15H34] --alignz > SDS-DTA.log
-Looking for pattern: 'CLI_SDS-DTA_[SO4C12,NC15H34]*.gro' -> CLI_SDS-DTA_SO4C12-NC15H34*.gro ...
+> smiles -v --dio=inp,. -i SDS-DTA.sml -o CLI_SDS-DTA -x .gro -r [SO4C12,NC15H34] --alignz # > SDS-DTA.log
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.3 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+
+Looking for pattern: 'CLI_SDS-DTA_[SO4C12,NC15H34]*.gro' =?= CLI_SDS-DTA_SO4C12-NC15H34*.gro ...
 CONFOUT = CLI_SDS-DTA_SO4C12-NC15H34_smiles_az.gro
-SUFFIX = SO4C12-NC15H34_smiles_az
-renamed 'SDS-DTA.log' -> 'CLI_SDS-DTA_SO4C12-NC15H34_smiles_az.log'
-renamed 'input-dump.yaml' -> 'dumpC_SDS-DTA_SO4C12-NC15H34_smiles_az.yaml'
+SUFFIX = SO4C12-NC15H34_smiles_az.gro
 
-Input file 'input_SDS-DTA_SO4C12-NC15H34_smiles_az.yaml' not found in ./ nor './inp'!
-Input file 'input_SDS-DTA_smiles.yaml'  not found in ./ neither!
+Input file 'SDS-DTA_SO4C12-NC15H34_smiles_az.gro.inp.yaml' not found in ./ nor './inp'!
+Input file 'SDS-DTA_[SO4C12,NC15H34]_smiles.inp.yaml'  not found in ./ neither!
 
 
-Will use 'dumpC_SDS-DTA_SO4C12-NC15H34_smiles_az.yaml' found in ./' ...
+Will use 'CLI_SDS-DTA_SO4C12-NC15H34_smiles_az.gro.inp.yaml' found in ./' ...
 
-'./dumpC_SDS-DTA_SO4C12-NC15H34_smiles_az.yaml' -> 'input_SDS-DTA_SO4C12-NC15H34_smiles_az.yaml'
-'input_SDS-DTA_SO4C12-NC15H34_smiles_az.yaml' -> 'inp/input_SDS-DTA_SO4C12-NC15H34_smiles_az.yaml'
+'./CLI_SDS-DTA_SO4C12-NC15H34_smiles_az.gro.inp.yaml' -> 'SDS-DTA_SO4C12-NC15H34_smiles_az.gro.inp.yaml'
+'SDS-DTA_SO4C12-NC15H34_smiles_az.gro.inp.yaml' -> 'inp/SDS-DTA_SO4C12-NC15H34_smiles_az.gro.inp.yaml'
 
-> smiles -v -y input_SDS-DTA_SO4C12-NC15H34_smiles_az.yaml > YAML_SDS-DTA_SO4C12-NC15H34_smiles_az.log
-renamed 'input-dump.yaml' -> 'dumpY_SDS-DTA_SO4C12-NC15H34_smiles_az.yaml'
+> smiles -v -y SDS-DTA_SO4C12-NC15H34_smiles_az.gro.inp.yaml # > YAML_SDS-DTA_SO4C12-NC15H34_smiles_az.gro.log
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.3 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+renamed 'SDS-DTA_SO4C12-NC15H34_smiles_az.gro.inp.yaml' -> 'YAML_SDS-DTA_SO4C12-NC15H34_smiles_az.gro.inp.yaml'
 
 Output file 'ref/CLI_SDS-DTA_SO4C12-NC15H34_smiles_az.gro' not found! - NEW CLI TEST PENDING
 
@@ -243,32 +396,54 @@ Output file 'ref/YAML_SDS-DTA_SO4C12-NC15H34_smiles_az.gro' not found! - NEW YAM
 Output files 'ref/*_SDS-DTA_SO4C12-NC15H34_smiles_az.gro' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_SDS-DTA_SO4C12-NC15H34_smiles_az.gro' -> './ref/CLI_SDS-DTA_SO4C12-NC15H34_smiles_az.gro'
-renamed 'CLI_SDS-DTA_SO4C12-NC15H34_smiles_az.log' -> './ref/CLI_SDS-DTA_SO4C12-NC15H34_smiles_az.log'
-renamed 'dumpC_SDS-DTA_SO4C12-NC15H34_smiles_az.yaml' -> './ref/dumpC_SDS-DTA_SO4C12-NC15H34_smiles_az.yaml'
-renamed 'dumpY_SDS-DTA_SO4C12-NC15H34_smiles_az.yaml' -> './ref/dumpY_SDS-DTA_SO4C12-NC15H34_smiles_az.yaml'
+renamed 'CLI_SDS-DTA_SO4C12-NC15H34_smiles_az.gro.inp.yaml' -> './ref/CLI_SDS-DTA_SO4C12-NC15H34_smiles_az.gro.inp.yaml'
+renamed 'CLI_SDS-DTA_SO4C12-NC15H34_smiles_az.gro.log' -> './ref/CLI_SDS-DTA_SO4C12-NC15H34_smiles_az.gro.log'
+renamed 'CLI_SDS-DTA_SO4C12-NC15H34_smiles_az.gro.yaml' -> './ref/CLI_SDS-DTA_SO4C12-NC15H34_smiles_az.gro.yaml'
 renamed 'YAML_SDS-DTA_SO4C12-NC15H34_smiles_az.gro' -> './ref/YAML_SDS-DTA_SO4C12-NC15H34_smiles_az.gro'
-renamed 'YAML_SDS-DTA_SO4C12-NC15H34_smiles_az.log' -> './ref/YAML_SDS-DTA_SO4C12-NC15H34_smiles_az.log'
-removed 'input_SDS-DTA_SO4C12-NC15H34_smiles_az.yaml'
+renamed 'YAML_SDS-DTA_SO4C12-NC15H34_smiles_az.gro.inp.yaml' -> './ref/YAML_SDS-DTA_SO4C12-NC15H34_smiles_az.gro.inp.yaml'
+renamed 'YAML_SDS-DTA_SO4C12-NC15H34_smiles_az.gro.log' -> './ref/YAML_SDS-DTA_SO4C12-NC15H34_smiles_az.gro.log'
+renamed 'YAML_SDS-DTA_SO4C12-NC15H34_smiles_az.gro.yaml' -> './ref/YAML_SDS-DTA_SO4C12-NC15H34_smiles_az.gro.yaml'
 removed 'CLI_YAML.diff'
 
-> smiles -v --dio=inp,. -i SDS-DTA.sml -o CLI_SDS-DTA -x .gro -r [NC15H34,SO4C12] --alignz > SDS-DTA.log
-Looking for pattern: 'CLI_SDS-DTA_[NC15H34,SO4C12]*.gro' -> CLI_SDS-DTA_NC15H34-SO4C12*.gro ...
+> smiles -v --dio=inp,. -i SDS-DTA.sml -o CLI_SDS-DTA -x .gro -r [NC15H34,SO4C12] --alignz # > SDS-DTA.log
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.3 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+
+Looking for pattern: 'CLI_SDS-DTA_[NC15H34,SO4C12]*.gro' =?= CLI_SDS-DTA_NC15H34-SO4C12*.gro ...
 CONFOUT = CLI_SDS-DTA_NC15H34-SO4C12_smiles_az.gro
-SUFFIX = NC15H34-SO4C12_smiles_az
-renamed 'SDS-DTA.log' -> 'CLI_SDS-DTA_NC15H34-SO4C12_smiles_az.log'
-renamed 'input-dump.yaml' -> 'dumpC_SDS-DTA_NC15H34-SO4C12_smiles_az.yaml'
+SUFFIX = NC15H34-SO4C12_smiles_az.gro
 
-Input file 'input_SDS-DTA_NC15H34-SO4C12_smiles_az.yaml' not found in ./ nor './inp'!
-Input file 'input_SDS-DTA_smiles.yaml'  not found in ./ neither!
+Input file 'SDS-DTA_NC15H34-SO4C12_smiles_az.gro.inp.yaml' not found in ./ nor './inp'!
+Input file 'SDS-DTA_[NC15H34,SO4C12]_smiles.inp.yaml'  not found in ./ neither!
 
 
-Will use 'dumpC_SDS-DTA_NC15H34-SO4C12_smiles_az.yaml' found in ./' ...
+Will use 'CLI_SDS-DTA_NC15H34-SO4C12_smiles_az.gro.inp.yaml' found in ./' ...
 
-'./dumpC_SDS-DTA_NC15H34-SO4C12_smiles_az.yaml' -> 'input_SDS-DTA_NC15H34-SO4C12_smiles_az.yaml'
-'input_SDS-DTA_NC15H34-SO4C12_smiles_az.yaml' -> 'inp/input_SDS-DTA_NC15H34-SO4C12_smiles_az.yaml'
+'./CLI_SDS-DTA_NC15H34-SO4C12_smiles_az.gro.inp.yaml' -> 'SDS-DTA_NC15H34-SO4C12_smiles_az.gro.inp.yaml'
+'SDS-DTA_NC15H34-SO4C12_smiles_az.gro.inp.yaml' -> 'inp/SDS-DTA_NC15H34-SO4C12_smiles_az.gro.inp.yaml'
 
-> smiles -v -y input_SDS-DTA_NC15H34-SO4C12_smiles_az.yaml > YAML_SDS-DTA_NC15H34-SO4C12_smiles_az.log
-renamed 'input-dump.yaml' -> 'dumpY_SDS-DTA_NC15H34-SO4C12_smiles_az.yaml'
+> smiles -v -y SDS-DTA_NC15H34-SO4C12_smiles_az.gro.inp.yaml # > YAML_SDS-DTA_NC15H34-SO4C12_smiles_az.gro.log
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.3 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+renamed 'SDS-DTA_NC15H34-SO4C12_smiles_az.gro.inp.yaml' -> 'YAML_SDS-DTA_NC15H34-SO4C12_smiles_az.gro.inp.yaml'
 
 Output file 'ref/CLI_SDS-DTA_NC15H34-SO4C12_smiles_az.gro' not found! - NEW CLI TEST PENDING
 
@@ -279,32 +454,54 @@ Output file 'ref/YAML_SDS-DTA_NC15H34-SO4C12_smiles_az.gro' not found! - NEW YAM
 Output files 'ref/*_SDS-DTA_NC15H34-SO4C12_smiles_az.gro' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_SDS-DTA_NC15H34-SO4C12_smiles_az.gro' -> './ref/CLI_SDS-DTA_NC15H34-SO4C12_smiles_az.gro'
-renamed 'CLI_SDS-DTA_NC15H34-SO4C12_smiles_az.log' -> './ref/CLI_SDS-DTA_NC15H34-SO4C12_smiles_az.log'
-renamed 'dumpC_SDS-DTA_NC15H34-SO4C12_smiles_az.yaml' -> './ref/dumpC_SDS-DTA_NC15H34-SO4C12_smiles_az.yaml'
-renamed 'dumpY_SDS-DTA_NC15H34-SO4C12_smiles_az.yaml' -> './ref/dumpY_SDS-DTA_NC15H34-SO4C12_smiles_az.yaml'
+renamed 'CLI_SDS-DTA_NC15H34-SO4C12_smiles_az.gro.inp.yaml' -> './ref/CLI_SDS-DTA_NC15H34-SO4C12_smiles_az.gro.inp.yaml'
+renamed 'CLI_SDS-DTA_NC15H34-SO4C12_smiles_az.gro.log' -> './ref/CLI_SDS-DTA_NC15H34-SO4C12_smiles_az.gro.log'
+renamed 'CLI_SDS-DTA_NC15H34-SO4C12_smiles_az.gro.yaml' -> './ref/CLI_SDS-DTA_NC15H34-SO4C12_smiles_az.gro.yaml'
 renamed 'YAML_SDS-DTA_NC15H34-SO4C12_smiles_az.gro' -> './ref/YAML_SDS-DTA_NC15H34-SO4C12_smiles_az.gro'
-renamed 'YAML_SDS-DTA_NC15H34-SO4C12_smiles_az.log' -> './ref/YAML_SDS-DTA_NC15H34-SO4C12_smiles_az.log'
-removed 'input_SDS-DTA_NC15H34-SO4C12_smiles_az.yaml'
+renamed 'YAML_SDS-DTA_NC15H34-SO4C12_smiles_az.gro.inp.yaml' -> './ref/YAML_SDS-DTA_NC15H34-SO4C12_smiles_az.gro.inp.yaml'
+renamed 'YAML_SDS-DTA_NC15H34-SO4C12_smiles_az.gro.log' -> './ref/YAML_SDS-DTA_NC15H34-SO4C12_smiles_az.gro.log'
+renamed 'YAML_SDS-DTA_NC15H34-SO4C12_smiles_az.gro.yaml' -> './ref/YAML_SDS-DTA_NC15H34-SO4C12_smiles_az.gro.yaml'
 removed 'CLI_YAML.diff'
 
-> smiles -v --dio=inp,. -i CTA.sml -o CLI_CTA -x .gro -r CTA10  > CTA.log
-Looking for pattern: 'CLI_CTA_CTA10*.gro' -> CLI_CTA_CTA10*.gro ...
+> smiles -v --dio=inp,. -i CTA.sml -o CLI_CTA -x .gro -r CTA10  # > CTA.log
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.3 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+
+Looking for pattern: 'CLI_CTA_CTA10*.gro' =?= CLI_CTA_CTA10*.gro ...
 CONFOUT = CLI_CTA_CTA10_smiles.gro
-SUFFIX = CTA10_smiles
-renamed 'CTA.log' -> 'CLI_CTA_CTA10_smiles.log'
-renamed 'input-dump.yaml' -> 'dumpC_CTA_CTA10_smiles.yaml'
+SUFFIX = CTA10_smiles.gro
 
-Input file 'input_CTA_CTA10_smiles.yaml' not found in ./ nor './inp'!
-Input file 'input_CTA_smiles.yaml'  not found in ./ neither!
+Input file 'CTA_CTA10_smiles.gro.inp.yaml' not found in ./ nor './inp'!
+Input file 'CTA_CTA10_smiles.inp.yaml'  not found in ./ neither!
 
 
-Will use 'dumpC_CTA_CTA10_smiles.yaml' found in ./' ...
+Will use 'CLI_CTA_CTA10_smiles.gro.inp.yaml' found in ./' ...
 
-'./dumpC_CTA_CTA10_smiles.yaml' -> 'input_CTA_CTA10_smiles.yaml'
-'input_CTA_CTA10_smiles.yaml' -> 'inp/input_CTA_CTA10_smiles.yaml'
+'./CLI_CTA_CTA10_smiles.gro.inp.yaml' -> 'CTA_CTA10_smiles.gro.inp.yaml'
+'CTA_CTA10_smiles.gro.inp.yaml' -> 'inp/CTA_CTA10_smiles.gro.inp.yaml'
 
-> smiles -v -y input_CTA_CTA10_smiles.yaml > YAML_CTA_CTA10_smiles.log
-renamed 'input-dump.yaml' -> 'dumpY_CTA_CTA10_smiles.yaml'
+> smiles -v -y CTA_CTA10_smiles.gro.inp.yaml # > YAML_CTA_CTA10_smiles.gro.log
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.3 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+renamed 'CTA_CTA10_smiles.gro.inp.yaml' -> 'YAML_CTA_CTA10_smiles.gro.inp.yaml'
 
 Output file 'ref/CLI_CTA_CTA10_smiles.gro' not found! - NEW CLI TEST PENDING
 
@@ -315,32 +512,54 @@ Output file 'ref/YAML_CTA_CTA10_smiles.gro' not found! - NEW YAML TEST PENDING
 Output files 'ref/*_CTA_CTA10_smiles.gro' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_CTA_CTA10_smiles.gro' -> './ref/CLI_CTA_CTA10_smiles.gro'
-renamed 'CLI_CTA_CTA10_smiles.log' -> './ref/CLI_CTA_CTA10_smiles.log'
-renamed 'dumpC_CTA_CTA10_smiles.yaml' -> './ref/dumpC_CTA_CTA10_smiles.yaml'
-renamed 'dumpY_CTA_CTA10_smiles.yaml' -> './ref/dumpY_CTA_CTA10_smiles.yaml'
+renamed 'CLI_CTA_CTA10_smiles.gro.inp.yaml' -> './ref/CLI_CTA_CTA10_smiles.gro.inp.yaml'
+renamed 'CLI_CTA_CTA10_smiles.gro.log' -> './ref/CLI_CTA_CTA10_smiles.gro.log'
+renamed 'CLI_CTA_CTA10_smiles.gro.yaml' -> './ref/CLI_CTA_CTA10_smiles.gro.yaml'
 renamed 'YAML_CTA_CTA10_smiles.gro' -> './ref/YAML_CTA_CTA10_smiles.gro'
-renamed 'YAML_CTA_CTA10_smiles.log' -> './ref/YAML_CTA_CTA10_smiles.log'
-removed 'input_CTA_CTA10_smiles.yaml'
+renamed 'YAML_CTA_CTA10_smiles.gro.inp.yaml' -> './ref/YAML_CTA_CTA10_smiles.gro.inp.yaml'
+renamed 'YAML_CTA_CTA10_smiles.gro.log' -> './ref/YAML_CTA_CTA10_smiles.gro.log'
+renamed 'YAML_CTA_CTA10_smiles.gro.yaml' -> './ref/YAML_CTA_CTA10_smiles.gro.yaml'
 removed 'CLI_YAML.diff'
 
-> smiles -v --dio=inp,. -i CTA.sml -o CLI_CTA -x .gro -r C13H30N  > CTA.log
-Looking for pattern: 'CLI_CTA_C13H30N*.gro' -> CLI_CTA_C13H30N*.gro ...
+> smiles -v --dio=inp,. -i CTA.sml -o CLI_CTA -x .gro -r C13H30N  # > CTA.log
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.3 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+
+Looking for pattern: 'CLI_CTA_C13H30N*.gro' =?= CLI_CTA_C13H30N*.gro ...
 CONFOUT = CLI_CTA_C13H30N_smiles.gro
-SUFFIX = C13H30N_smiles
-renamed 'CTA.log' -> 'CLI_CTA_C13H30N_smiles.log'
-renamed 'input-dump.yaml' -> 'dumpC_CTA_C13H30N_smiles.yaml'
+SUFFIX = C13H30N_smiles.gro
 
-Input file 'input_CTA_C13H30N_smiles.yaml' not found in ./ nor './inp'!
-Input file 'input_CTA_smiles.yaml'  not found in ./ neither!
+Input file 'CTA_C13H30N_smiles.gro.inp.yaml' not found in ./ nor './inp'!
+Input file 'CTA_C13H30N_smiles.inp.yaml'  not found in ./ neither!
 
 
-Will use 'dumpC_CTA_C13H30N_smiles.yaml' found in ./' ...
+Will use 'CLI_CTA_C13H30N_smiles.gro.inp.yaml' found in ./' ...
 
-'./dumpC_CTA_C13H30N_smiles.yaml' -> 'input_CTA_C13H30N_smiles.yaml'
-'input_CTA_C13H30N_smiles.yaml' -> 'inp/input_CTA_C13H30N_smiles.yaml'
+'./CLI_CTA_C13H30N_smiles.gro.inp.yaml' -> 'CTA_C13H30N_smiles.gro.inp.yaml'
+'CTA_C13H30N_smiles.gro.inp.yaml' -> 'inp/CTA_C13H30N_smiles.gro.inp.yaml'
 
-> smiles -v -y input_CTA_C13H30N_smiles.yaml > YAML_CTA_C13H30N_smiles.log
-renamed 'input-dump.yaml' -> 'dumpY_CTA_C13H30N_smiles.yaml'
+> smiles -v -y CTA_C13H30N_smiles.gro.inp.yaml # > YAML_CTA_C13H30N_smiles.gro.log
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.3 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+renamed 'CTA_C13H30N_smiles.gro.inp.yaml' -> 'YAML_CTA_C13H30N_smiles.gro.inp.yaml'
 
 Output file 'ref/CLI_CTA_C13H30N_smiles.gro' not found! - NEW CLI TEST PENDING
 
@@ -351,32 +570,54 @@ Output file 'ref/YAML_CTA_C13H30N_smiles.gro' not found! - NEW YAML TEST PENDING
 Output files 'ref/*_CTA_C13H30N_smiles.gro' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_CTA_C13H30N_smiles.gro' -> './ref/CLI_CTA_C13H30N_smiles.gro'
-renamed 'CLI_CTA_C13H30N_smiles.log' -> './ref/CLI_CTA_C13H30N_smiles.log'
-renamed 'dumpC_CTA_C13H30N_smiles.yaml' -> './ref/dumpC_CTA_C13H30N_smiles.yaml'
-renamed 'dumpY_CTA_C13H30N_smiles.yaml' -> './ref/dumpY_CTA_C13H30N_smiles.yaml'
+renamed 'CLI_CTA_C13H30N_smiles.gro.inp.yaml' -> './ref/CLI_CTA_C13H30N_smiles.gro.inp.yaml'
+renamed 'CLI_CTA_C13H30N_smiles.gro.log' -> './ref/CLI_CTA_C13H30N_smiles.gro.log'
+renamed 'CLI_CTA_C13H30N_smiles.gro.yaml' -> './ref/CLI_CTA_C13H30N_smiles.gro.yaml'
 renamed 'YAML_CTA_C13H30N_smiles.gro' -> './ref/YAML_CTA_C13H30N_smiles.gro'
-renamed 'YAML_CTA_C13H30N_smiles.log' -> './ref/YAML_CTA_C13H30N_smiles.log'
-removed 'input_CTA_C13H30N_smiles.yaml'
+renamed 'YAML_CTA_C13H30N_smiles.gro.inp.yaml' -> './ref/YAML_CTA_C13H30N_smiles.gro.inp.yaml'
+renamed 'YAML_CTA_C13H30N_smiles.gro.log' -> './ref/YAML_CTA_C13H30N_smiles.gro.log'
+renamed 'YAML_CTA_C13H30N_smiles.gro.yaml' -> './ref/YAML_CTA_C13H30N_smiles.gro.yaml'
 removed 'CLI_YAML.diff'
 
-> smiles -v --dio=inp,. -i CTA.sml -o CLI_CTA -x .gro -r NC13H30 --alignz > CTA.log
-Looking for pattern: 'CLI_CTA_NC13H30*.gro' -> CLI_CTA_NC13H30*.gro ...
+> smiles -v --dio=inp,. -i CTA.sml -o CLI_CTA -x .gro -r NC13H30 --alignz # > CTA.log
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.3 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+
+Looking for pattern: 'CLI_CTA_NC13H30*.gro' =?= CLI_CTA_NC13H30*.gro ...
 CONFOUT = CLI_CTA_NC13H30_smiles_az.gro
-SUFFIX = NC13H30_smiles_az
-renamed 'CTA.log' -> 'CLI_CTA_NC13H30_smiles_az.log'
-renamed 'input-dump.yaml' -> 'dumpC_CTA_NC13H30_smiles_az.yaml'
+SUFFIX = NC13H30_smiles_az.gro
 
-Input file 'input_CTA_NC13H30_smiles_az.yaml' not found in ./ nor './inp'!
-Input file 'input_CTA_smiles.yaml'  not found in ./ neither!
+Input file 'CTA_NC13H30_smiles_az.gro.inp.yaml' not found in ./ nor './inp'!
+Input file 'CTA_NC13H30_smiles.inp.yaml'  not found in ./ neither!
 
 
-Will use 'dumpC_CTA_NC13H30_smiles_az.yaml' found in ./' ...
+Will use 'CLI_CTA_NC13H30_smiles_az.gro.inp.yaml' found in ./' ...
 
-'./dumpC_CTA_NC13H30_smiles_az.yaml' -> 'input_CTA_NC13H30_smiles_az.yaml'
-'input_CTA_NC13H30_smiles_az.yaml' -> 'inp/input_CTA_NC13H30_smiles_az.yaml'
+'./CLI_CTA_NC13H30_smiles_az.gro.inp.yaml' -> 'CTA_NC13H30_smiles_az.gro.inp.yaml'
+'CTA_NC13H30_smiles_az.gro.inp.yaml' -> 'inp/CTA_NC13H30_smiles_az.gro.inp.yaml'
 
-> smiles -v -y input_CTA_NC13H30_smiles_az.yaml > YAML_CTA_NC13H30_smiles_az.log
-renamed 'input-dump.yaml' -> 'dumpY_CTA_NC13H30_smiles_az.yaml'
+> smiles -v -y CTA_NC13H30_smiles_az.gro.inp.yaml # > YAML_CTA_NC13H30_smiles_az.gro.log
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.3 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+renamed 'CTA_NC13H30_smiles_az.gro.inp.yaml' -> 'YAML_CTA_NC13H30_smiles_az.gro.inp.yaml'
 
 Output file 'ref/CLI_CTA_NC13H30_smiles_az.gro' not found! - NEW CLI TEST PENDING
 
@@ -387,32 +628,54 @@ Output file 'ref/YAML_CTA_NC13H30_smiles_az.gro' not found! - NEW YAML TEST PEND
 Output files 'ref/*_CTA_NC13H30_smiles_az.gro' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_CTA_NC13H30_smiles_az.gro' -> './ref/CLI_CTA_NC13H30_smiles_az.gro'
-renamed 'CLI_CTA_NC13H30_smiles_az.log' -> './ref/CLI_CTA_NC13H30_smiles_az.log'
-renamed 'dumpC_CTA_NC13H30_smiles_az.yaml' -> './ref/dumpC_CTA_NC13H30_smiles_az.yaml'
-renamed 'dumpY_CTA_NC13H30_smiles_az.yaml' -> './ref/dumpY_CTA_NC13H30_smiles_az.yaml'
+renamed 'CLI_CTA_NC13H30_smiles_az.gro.inp.yaml' -> './ref/CLI_CTA_NC13H30_smiles_az.gro.inp.yaml'
+renamed 'CLI_CTA_NC13H30_smiles_az.gro.log' -> './ref/CLI_CTA_NC13H30_smiles_az.gro.log'
+renamed 'CLI_CTA_NC13H30_smiles_az.gro.yaml' -> './ref/CLI_CTA_NC13H30_smiles_az.gro.yaml'
 renamed 'YAML_CTA_NC13H30_smiles_az.gro' -> './ref/YAML_CTA_NC13H30_smiles_az.gro'
-renamed 'YAML_CTA_NC13H30_smiles_az.log' -> './ref/YAML_CTA_NC13H30_smiles_az.log'
-removed 'input_CTA_NC13H30_smiles_az.yaml'
+renamed 'YAML_CTA_NC13H30_smiles_az.gro.inp.yaml' -> './ref/YAML_CTA_NC13H30_smiles_az.gro.inp.yaml'
+renamed 'YAML_CTA_NC13H30_smiles_az.gro.log' -> './ref/YAML_CTA_NC13H30_smiles_az.gro.log'
+renamed 'YAML_CTA_NC13H30_smiles_az.gro.yaml' -> './ref/YAML_CTA_NC13H30_smiles_az.gro.yaml'
 removed 'CLI_YAML.diff'
 
-> smiles -v --dio=inp,. -i CTA.sml -o CLI_CTA -x .gro -r NC19H42 --alignz > CTA.log
-Looking for pattern: 'CLI_CTA_NC19H42*.gro' -> CLI_CTA_NC19H42*.gro ...
+> smiles -v --dio=inp,. -i CTA.sml -o CLI_CTA -x .gro -r NC19H42 --alignz # > CTA.log
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.3 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+
+Looking for pattern: 'CLI_CTA_NC19H42*.gro' =?= CLI_CTA_NC19H42*.gro ...
 CONFOUT = CLI_CTA_NC19H42_smiles_az.gro
-SUFFIX = NC19H42_smiles_az
-renamed 'CTA.log' -> 'CLI_CTA_NC19H42_smiles_az.log'
-renamed 'input-dump.yaml' -> 'dumpC_CTA_NC19H42_smiles_az.yaml'
+SUFFIX = NC19H42_smiles_az.gro
 
-Input file 'input_CTA_NC19H42_smiles_az.yaml' not found in ./ nor './inp'!
-Input file 'input_CTA_smiles.yaml'  not found in ./ neither!
+Input file 'CTA_NC19H42_smiles_az.gro.inp.yaml' not found in ./ nor './inp'!
+Input file 'CTA_NC19H42_smiles.inp.yaml'  not found in ./ neither!
 
 
-Will use 'dumpC_CTA_NC19H42_smiles_az.yaml' found in ./' ...
+Will use 'CLI_CTA_NC19H42_smiles_az.gro.inp.yaml' found in ./' ...
 
-'./dumpC_CTA_NC19H42_smiles_az.yaml' -> 'input_CTA_NC19H42_smiles_az.yaml'
-'input_CTA_NC19H42_smiles_az.yaml' -> 'inp/input_CTA_NC19H42_smiles_az.yaml'
+'./CLI_CTA_NC19H42_smiles_az.gro.inp.yaml' -> 'CTA_NC19H42_smiles_az.gro.inp.yaml'
+'CTA_NC19H42_smiles_az.gro.inp.yaml' -> 'inp/CTA_NC19H42_smiles_az.gro.inp.yaml'
 
-> smiles -v -y input_CTA_NC19H42_smiles_az.yaml > YAML_CTA_NC19H42_smiles_az.log
-renamed 'input-dump.yaml' -> 'dumpY_CTA_NC19H42_smiles_az.yaml'
+> smiles -v -y CTA_NC19H42_smiles_az.gro.inp.yaml # > YAML_CTA_NC19H42_smiles_az.gro.log
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.3 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+renamed 'CTA_NC19H42_smiles_az.gro.inp.yaml' -> 'YAML_CTA_NC19H42_smiles_az.gro.inp.yaml'
 
 Output file 'ref/CLI_CTA_NC19H42_smiles_az.gro' not found! - NEW CLI TEST PENDING
 
@@ -423,32 +686,54 @@ Output file 'ref/YAML_CTA_NC19H42_smiles_az.gro' not found! - NEW YAML TEST PEND
 Output files 'ref/*_CTA_NC19H42_smiles_az.gro' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_CTA_NC19H42_smiles_az.gro' -> './ref/CLI_CTA_NC19H42_smiles_az.gro'
-renamed 'CLI_CTA_NC19H42_smiles_az.log' -> './ref/CLI_CTA_NC19H42_smiles_az.log'
-renamed 'dumpC_CTA_NC19H42_smiles_az.yaml' -> './ref/dumpC_CTA_NC19H42_smiles_az.yaml'
-renamed 'dumpY_CTA_NC19H42_smiles_az.yaml' -> './ref/dumpY_CTA_NC19H42_smiles_az.yaml'
+renamed 'CLI_CTA_NC19H42_smiles_az.gro.inp.yaml' -> './ref/CLI_CTA_NC19H42_smiles_az.gro.inp.yaml'
+renamed 'CLI_CTA_NC19H42_smiles_az.gro.log' -> './ref/CLI_CTA_NC19H42_smiles_az.gro.log'
+renamed 'CLI_CTA_NC19H42_smiles_az.gro.yaml' -> './ref/CLI_CTA_NC19H42_smiles_az.gro.yaml'
 renamed 'YAML_CTA_NC19H42_smiles_az.gro' -> './ref/YAML_CTA_NC19H42_smiles_az.gro'
-renamed 'YAML_CTA_NC19H42_smiles_az.log' -> './ref/YAML_CTA_NC19H42_smiles_az.log'
-removed 'input_CTA_NC19H42_smiles_az.yaml'
+renamed 'YAML_CTA_NC19H42_smiles_az.gro.inp.yaml' -> './ref/YAML_CTA_NC19H42_smiles_az.gro.inp.yaml'
+renamed 'YAML_CTA_NC19H42_smiles_az.gro.log' -> './ref/YAML_CTA_NC19H42_smiles_az.gro.log'
+renamed 'YAML_CTA_NC19H42_smiles_az.gro.yaml' -> './ref/YAML_CTA_NC19H42_smiles_az.gro.yaml'
 removed 'CLI_YAML.diff'
 
-> smiles -v --dio=inp,. -i CTA.sml -o CLI_CTA -x .gro -r CTA16  > CTA.log
-Looking for pattern: 'CLI_CTA_CTA16*.gro' -> CLI_CTA_CTA16*.gro ...
+> smiles -v --dio=inp,. -i CTA.sml -o CLI_CTA -x .gro -r CTA16  # > CTA.log
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.3 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+
+Looking for pattern: 'CLI_CTA_CTA16*.gro' =?= CLI_CTA_CTA16*.gro ...
 CONFOUT = CLI_CTA_CTA16_smiles.gro
-SUFFIX = CTA16_smiles
-renamed 'CTA.log' -> 'CLI_CTA_CTA16_smiles.log'
-renamed 'input-dump.yaml' -> 'dumpC_CTA_CTA16_smiles.yaml'
+SUFFIX = CTA16_smiles.gro
 
-Input file 'input_CTA_CTA16_smiles.yaml' not found in ./ nor './inp'!
-Input file 'input_CTA_smiles.yaml'  not found in ./ neither!
+Input file 'CTA_CTA16_smiles.gro.inp.yaml' not found in ./ nor './inp'!
+Input file 'CTA_CTA16_smiles.inp.yaml'  not found in ./ neither!
 
 
-Will use 'dumpC_CTA_CTA16_smiles.yaml' found in ./' ...
+Will use 'CLI_CTA_CTA16_smiles.gro.inp.yaml' found in ./' ...
 
-'./dumpC_CTA_CTA16_smiles.yaml' -> 'input_CTA_CTA16_smiles.yaml'
-'input_CTA_CTA16_smiles.yaml' -> 'inp/input_CTA_CTA16_smiles.yaml'
+'./CLI_CTA_CTA16_smiles.gro.inp.yaml' -> 'CTA_CTA16_smiles.gro.inp.yaml'
+'CTA_CTA16_smiles.gro.inp.yaml' -> 'inp/CTA_CTA16_smiles.gro.inp.yaml'
 
-> smiles -v -y input_CTA_CTA16_smiles.yaml > YAML_CTA_CTA16_smiles.log
-renamed 'input-dump.yaml' -> 'dumpY_CTA_CTA16_smiles.yaml'
+> smiles -v -y CTA_CTA16_smiles.gro.inp.yaml # > YAML_CTA_CTA16_smiles.gro.log
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.3 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+renamed 'CTA_CTA16_smiles.gro.inp.yaml' -> 'YAML_CTA_CTA16_smiles.gro.inp.yaml'
 
 Output file 'ref/CLI_CTA_CTA16_smiles.gro' not found! - NEW CLI TEST PENDING
 
@@ -459,32 +744,54 @@ Output file 'ref/YAML_CTA_CTA16_smiles.gro' not found! - NEW YAML TEST PENDING
 Output files 'ref/*_CTA_CTA16_smiles.gro' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_CTA_CTA16_smiles.gro' -> './ref/CLI_CTA_CTA16_smiles.gro'
-renamed 'CLI_CTA_CTA16_smiles.log' -> './ref/CLI_CTA_CTA16_smiles.log'
-renamed 'dumpC_CTA_CTA16_smiles.yaml' -> './ref/dumpC_CTA_CTA16_smiles.yaml'
-renamed 'dumpY_CTA_CTA16_smiles.yaml' -> './ref/dumpY_CTA_CTA16_smiles.yaml'
+renamed 'CLI_CTA_CTA16_smiles.gro.inp.yaml' -> './ref/CLI_CTA_CTA16_smiles.gro.inp.yaml'
+renamed 'CLI_CTA_CTA16_smiles.gro.log' -> './ref/CLI_CTA_CTA16_smiles.gro.log'
+renamed 'CLI_CTA_CTA16_smiles.gro.yaml' -> './ref/CLI_CTA_CTA16_smiles.gro.yaml'
 renamed 'YAML_CTA_CTA16_smiles.gro' -> './ref/YAML_CTA_CTA16_smiles.gro'
-renamed 'YAML_CTA_CTA16_smiles.log' -> './ref/YAML_CTA_CTA16_smiles.log'
-removed 'input_CTA_CTA16_smiles.yaml'
+renamed 'YAML_CTA_CTA16_smiles.gro.inp.yaml' -> './ref/YAML_CTA_CTA16_smiles.gro.inp.yaml'
+renamed 'YAML_CTA_CTA16_smiles.gro.log' -> './ref/YAML_CTA_CTA16_smiles.gro.log'
+renamed 'YAML_CTA_CTA16_smiles.gro.yaml' -> './ref/YAML_CTA_CTA16_smiles.gro.yaml'
 removed 'CLI_YAML.diff'
 
-> smiles -v --dio=inp,. -i CTA.sml -o CLI_CTA -x .gro -r C19H42N  > CTA.log
-Looking for pattern: 'CLI_CTA_C19H42N*.gro' -> CLI_CTA_C19H42N*.gro ...
+> smiles -v --dio=inp,. -i CTA.sml -o CLI_CTA -x .gro -r C19H42N  # > CTA.log
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.3 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+
+Looking for pattern: 'CLI_CTA_C19H42N*.gro' =?= CLI_CTA_C19H42N*.gro ...
 CONFOUT = CLI_CTA_C19H42N_smiles.gro
-SUFFIX = C19H42N_smiles
-renamed 'CTA.log' -> 'CLI_CTA_C19H42N_smiles.log'
-renamed 'input-dump.yaml' -> 'dumpC_CTA_C19H42N_smiles.yaml'
+SUFFIX = C19H42N_smiles.gro
 
-Input file 'input_CTA_C19H42N_smiles.yaml' not found in ./ nor './inp'!
-Input file 'input_CTA_smiles.yaml'  not found in ./ neither!
+Input file 'CTA_C19H42N_smiles.gro.inp.yaml' not found in ./ nor './inp'!
+Input file 'CTA_C19H42N_smiles.inp.yaml'  not found in ./ neither!
 
 
-Will use 'dumpC_CTA_C19H42N_smiles.yaml' found in ./' ...
+Will use 'CLI_CTA_C19H42N_smiles.gro.inp.yaml' found in ./' ...
 
-'./dumpC_CTA_C19H42N_smiles.yaml' -> 'input_CTA_C19H42N_smiles.yaml'
-'input_CTA_C19H42N_smiles.yaml' -> 'inp/input_CTA_C19H42N_smiles.yaml'
+'./CLI_CTA_C19H42N_smiles.gro.inp.yaml' -> 'CTA_C19H42N_smiles.gro.inp.yaml'
+'CTA_C19H42N_smiles.gro.inp.yaml' -> 'inp/CTA_C19H42N_smiles.gro.inp.yaml'
 
-> smiles -v -y input_CTA_C19H42N_smiles.yaml > YAML_CTA_C19H42N_smiles.log
-renamed 'input-dump.yaml' -> 'dumpY_CTA_C19H42N_smiles.yaml'
+> smiles -v -y CTA_C19H42N_smiles.gro.inp.yaml # > YAML_CTA_C19H42N_smiles.gro.log
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.3 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+renamed 'CTA_C19H42N_smiles.gro.inp.yaml' -> 'YAML_CTA_C19H42N_smiles.gro.inp.yaml'
 
 Output file 'ref/CLI_CTA_C19H42N_smiles.gro' not found! - NEW CLI TEST PENDING
 
@@ -495,32 +802,71 @@ Output file 'ref/YAML_CTA_C19H42N_smiles.gro' not found! - NEW YAML TEST PENDING
 Output files 'ref/*_CTA_C19H42N_smiles.gro' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_CTA_C19H42N_smiles.gro' -> './ref/CLI_CTA_C19H42N_smiles.gro'
-renamed 'CLI_CTA_C19H42N_smiles.log' -> './ref/CLI_CTA_C19H42N_smiles.log'
-renamed 'dumpC_CTA_C19H42N_smiles.yaml' -> './ref/dumpC_CTA_C19H42N_smiles.yaml'
-renamed 'dumpY_CTA_C19H42N_smiles.yaml' -> './ref/dumpY_CTA_C19H42N_smiles.yaml'
+renamed 'CLI_CTA_C19H42N_smiles.gro.inp.yaml' -> './ref/CLI_CTA_C19H42N_smiles.gro.inp.yaml'
+renamed 'CLI_CTA_C19H42N_smiles.gro.log' -> './ref/CLI_CTA_C19H42N_smiles.gro.log'
+renamed 'CLI_CTA_C19H42N_smiles.gro.yaml' -> './ref/CLI_CTA_C19H42N_smiles.gro.yaml'
 renamed 'YAML_CTA_C19H42N_smiles.gro' -> './ref/YAML_CTA_C19H42N_smiles.gro'
-renamed 'YAML_CTA_C19H42N_smiles.log' -> './ref/YAML_CTA_C19H42N_smiles.log'
-removed 'input_CTA_C19H42N_smiles.yaml'
+renamed 'YAML_CTA_C19H42N_smiles.gro.inp.yaml' -> './ref/YAML_CTA_C19H42N_smiles.gro.inp.yaml'
+renamed 'YAML_CTA_C19H42N_smiles.gro.log' -> './ref/YAML_CTA_C19H42N_smiles.gro.log'
+renamed 'YAML_CTA_C19H42N_smiles.gro.yaml' -> './ref/YAML_CTA_C19H42N_smiles.gro.yaml'
 removed 'CLI_YAML.diff'
 
-> shape -v --dio=inp,. -i NC15H34_smiles_az.gro -o CLI_NC15H34_smiles_az -x .gro -r DTA -s ring -l 15 > NC15H34_smiles_az.log
-Looking for pattern: 'CLI_NC15H34_smiles_az_DTA*.gro' -> CLI_NC15H34_smiles_az_DTA*.gro ...
+> shape -v --dio=inp,. -i NC15H34_smiles_az.gro -o CLI_NC15H34_smiles_az -x .gro -r DTA -s ring -l 15 # > NC15H34_smiles_az.log
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.3 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+Parsing input parameters (from CLI or YAML) ...
+
+WARNING! utils.py.update::
+    Attribute rmin was auto-updated to 1.1936620731892151 due to the changes in one of it's prime attributes
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 1 (number of species read in) - resetting ...
+
+Looking for pattern: 'CLI_NC15H34_smiles_az_DTA*.gro' =?= CLI_NC15H34_smiles_az_DTA*.gro ...
 CONFOUT = CLI_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.gro
-SUFFIX = DTA_ring_lr15_cr11.94A
-renamed 'NC15H34_smiles_az.log' -> 'CLI_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.log'
-renamed 'input-dump.yaml' -> 'dumpC_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.yaml'
+SUFFIX = DTA_ring_lr15_cr11.94A.gro
 
-Input file 'input_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.yaml' not found in ./ nor './inp'!
-Input file 'input_NC15H34_smiles_az_ring.yaml'  not found in ./ neither!
+Input file 'NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.gro.inp.yaml' not found in ./ nor './inp'!
+Input file 'NC15H34_smiles_az_DTA_ring.inp.yaml'  not found in ./ neither!
 
 
-Will use 'dumpC_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.yaml' found in ./' ...
+Will use 'CLI_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.gro.inp.yaml' found in ./' ...
 
-'./dumpC_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.yaml' -> 'input_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.yaml'
-'input_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.yaml' -> 'inp/input_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.yaml'
+'./CLI_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.gro.inp.yaml' -> 'NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.gro.inp.yaml'
+'NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.gro.inp.yaml' -> 'inp/NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.gro.inp.yaml'
 
-> shape -v -y input_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.yaml > YAML_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.log
-renamed 'input-dump.yaml' -> 'dumpY_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.yaml'
+> shape -v -y NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.gro.inp.yaml # > YAML_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.gro.log
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.3 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+Parsing input parameters (from CLI or YAML) ...
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 1 (number of species read in) - resetting ...
+renamed 'NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.gro.inp.yaml' -> 'YAML_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.gro.inp.yaml'
 
 Output file 'ref/CLI_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.gro' not found! - NEW CLI TEST PENDING
 
@@ -531,32 +877,71 @@ Output file 'ref/YAML_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.gro' not found! -
 Output files 'ref/*_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.gro' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.gro' -> './ref/CLI_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.gro'
-renamed 'CLI_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.log' -> './ref/CLI_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.log'
-renamed 'dumpC_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.yaml' -> './ref/dumpC_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.yaml'
-renamed 'dumpY_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.yaml' -> './ref/dumpY_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.yaml'
+renamed 'CLI_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.gro.inp.yaml' -> './ref/CLI_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.gro.inp.yaml'
+renamed 'CLI_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.gro.log' -> './ref/CLI_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.gro.log'
+renamed 'CLI_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.gro.yaml' -> './ref/CLI_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.gro.yaml'
 renamed 'YAML_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.gro' -> './ref/YAML_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.gro'
-renamed 'YAML_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.log' -> './ref/YAML_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.log'
-removed 'input_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.yaml'
+renamed 'YAML_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.gro.inp.yaml' -> './ref/YAML_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.gro.inp.yaml'
+renamed 'YAML_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.gro.log' -> './ref/YAML_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.gro.log'
+renamed 'YAML_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.gro.yaml' -> './ref/YAML_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.gro.yaml'
 removed 'CLI_YAML.diff'
 
-> shape -v --dio=inp,. -i NC15H34_smiles_az.gro -o CLI_NC15H34_smiles_az -x .gro -r DTA -s ring -l 15 --rev > NC15H34_smiles_az.log
-Looking for pattern: 'CLI_NC15H34_smiles_az_DTA*.gro' -> CLI_NC15H34_smiles_az_DTA*.gro ...
+> shape -v --dio=inp,. -i NC15H34_smiles_az.gro -o CLI_NC15H34_smiles_az -x .gro -r DTA -s ring -l 15 --rev # > NC15H34_smiles_az.log
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.3 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+Parsing input parameters (from CLI or YAML) ...
+
+WARNING! utils.py.update::
+    Attribute rmin was auto-updated to 1.1936620731892151 due to the changes in one of it's prime attributes
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 1 (number of species read in) - resetting ...
+
+Looking for pattern: 'CLI_NC15H34_smiles_az_DTA*.gro' =?= CLI_NC15H34_smiles_az_DTA*.gro ...
 CONFOUT = CLI_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A_rev.gro
-SUFFIX = DTA_ring_lr15_cr11.94A_rev
-renamed 'NC15H34_smiles_az.log' -> 'CLI_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A_rev.log'
-renamed 'input-dump.yaml' -> 'dumpC_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A_rev.yaml'
+SUFFIX = DTA_ring_lr15_cr11.94A_rev.gro
 
-Input file 'input_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A_rev.yaml' not found in ./ nor './inp'!
-Input file 'input_NC15H34_smiles_az_ring.yaml'  not found in ./ neither!
+Input file 'NC15H34_smiles_az_DTA_ring_lr15_cr11.94A_rev.gro.inp.yaml' not found in ./ nor './inp'!
+Input file 'NC15H34_smiles_az_DTA_ring.inp.yaml'  not found in ./ neither!
 
 
-Will use 'dumpC_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A_rev.yaml' found in ./' ...
+Will use 'CLI_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A_rev.gro.inp.yaml' found in ./' ...
 
-'./dumpC_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A_rev.yaml' -> 'input_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A_rev.yaml'
-'input_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A_rev.yaml' -> 'inp/input_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A_rev.yaml'
+'./CLI_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A_rev.gro.inp.yaml' -> 'NC15H34_smiles_az_DTA_ring_lr15_cr11.94A_rev.gro.inp.yaml'
+'NC15H34_smiles_az_DTA_ring_lr15_cr11.94A_rev.gro.inp.yaml' -> 'inp/NC15H34_smiles_az_DTA_ring_lr15_cr11.94A_rev.gro.inp.yaml'
 
-> shape -v -y input_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A_rev.yaml > YAML_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A_rev.log
-renamed 'input-dump.yaml' -> 'dumpY_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A_rev.yaml'
+> shape -v -y NC15H34_smiles_az_DTA_ring_lr15_cr11.94A_rev.gro.inp.yaml # > YAML_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A_rev.gro.log
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.3 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+Parsing input parameters (from CLI or YAML) ...
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 1 (number of species read in) - resetting ...
+renamed 'NC15H34_smiles_az_DTA_ring_lr15_cr11.94A_rev.gro.inp.yaml' -> 'YAML_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A_rev.gro.inp.yaml'
 
 Output file 'ref/CLI_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A_rev.gro' not found! - NEW CLI TEST PENDING
 
@@ -567,32 +952,59 @@ Output file 'ref/YAML_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A_rev.gro' not foun
 Output files 'ref/*_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A_rev.gro' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A_rev.gro' -> './ref/CLI_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A_rev.gro'
-renamed 'CLI_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A_rev.log' -> './ref/CLI_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A_rev.log'
-renamed 'dumpC_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A_rev.yaml' -> './ref/dumpC_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A_rev.yaml'
-renamed 'dumpY_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A_rev.yaml' -> './ref/dumpY_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A_rev.yaml'
+renamed 'CLI_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A_rev.gro.inp.yaml' -> './ref/CLI_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A_rev.gro.inp.yaml'
+renamed 'CLI_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A_rev.gro.log' -> './ref/CLI_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A_rev.gro.log'
+renamed 'CLI_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A_rev.gro.yaml' -> './ref/CLI_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A_rev.gro.yaml'
 renamed 'YAML_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A_rev.gro' -> './ref/YAML_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A_rev.gro'
-renamed 'YAML_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A_rev.log' -> './ref/YAML_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A_rev.log'
-removed 'input_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A_rev.yaml'
+renamed 'YAML_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A_rev.gro.inp.yaml' -> './ref/YAML_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A_rev.gro.inp.yaml'
+renamed 'YAML_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A_rev.gro.log' -> './ref/YAML_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A_rev.gro.log'
+renamed 'YAML_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A_rev.gro.yaml' -> './ref/YAML_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A_rev.gro.yaml'
 removed 'CLI_YAML.diff'
 
-> shape -v --dio=inp,. -i NC15H34_smiles_az.gro -o CLI_NC15H34_smiles_az -x .gro -r DTA -s ring -l 15 --mint=0 --mext=46 > NC15H34_smiles_az.log
-Looking for pattern: 'CLI_NC15H34_smiles_az_DTA*.gro' -> CLI_NC15H34_smiles_az_DTA*.gro ...
+> shape -v --dio=inp,. -i NC15H34_smiles_az.gro -o CLI_NC15H34_smiles_az -x .gro -r DTA -s ring -l 15 --mint=0 --mext=46 # > NC15H34_smiles_az.log
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.3 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+Parsing input parameters (from CLI or YAML) ...
+
+WARNING! utils.py.update::
+    Attribute rmin was auto-updated to 1.1936620731892151 due to the changes in one of it's prime attributes
+
+Looking for pattern: 'CLI_NC15H34_smiles_az_DTA*.gro' =?= CLI_NC15H34_smiles_az_DTA*.gro ...
 CONFOUT = CLI_NC15H34_smiles_az_DTA_mi0_mx46_ring_lr15_cr11.94A.gro
-SUFFIX = DTA_mi0_mx46_ring_lr15_cr11.94A
-renamed 'NC15H34_smiles_az.log' -> 'CLI_NC15H34_smiles_az_DTA_mi0_mx46_ring_lr15_cr11.94A.log'
-renamed 'input-dump.yaml' -> 'dumpC_NC15H34_smiles_az_DTA_mi0_mx46_ring_lr15_cr11.94A.yaml'
+SUFFIX = DTA_mi0_mx46_ring_lr15_cr11.94A.gro
 
-Input file 'input_NC15H34_smiles_az_DTA_mi0_mx46_ring_lr15_cr11.94A.yaml' not found in ./ nor './inp'!
-Input file 'input_NC15H34_smiles_az_ring.yaml'  not found in ./ neither!
+Input file 'NC15H34_smiles_az_DTA_mi0_mx46_ring_lr15_cr11.94A.gro.inp.yaml' not found in ./ nor './inp'!
+Input file 'NC15H34_smiles_az_DTA_ring.inp.yaml'  not found in ./ neither!
 
 
-Will use 'dumpC_NC15H34_smiles_az_DTA_mi0_mx46_ring_lr15_cr11.94A.yaml' found in ./' ...
+Will use 'CLI_NC15H34_smiles_az_DTA_mi0_mx46_ring_lr15_cr11.94A.gro.inp.yaml' found in ./' ...
 
-'./dumpC_NC15H34_smiles_az_DTA_mi0_mx46_ring_lr15_cr11.94A.yaml' -> 'input_NC15H34_smiles_az_DTA_mi0_mx46_ring_lr15_cr11.94A.yaml'
-'input_NC15H34_smiles_az_DTA_mi0_mx46_ring_lr15_cr11.94A.yaml' -> 'inp/input_NC15H34_smiles_az_DTA_mi0_mx46_ring_lr15_cr11.94A.yaml'
+'./CLI_NC15H34_smiles_az_DTA_mi0_mx46_ring_lr15_cr11.94A.gro.inp.yaml' -> 'NC15H34_smiles_az_DTA_mi0_mx46_ring_lr15_cr11.94A.gro.inp.yaml'
+'NC15H34_smiles_az_DTA_mi0_mx46_ring_lr15_cr11.94A.gro.inp.yaml' -> 'inp/NC15H34_smiles_az_DTA_mi0_mx46_ring_lr15_cr11.94A.gro.inp.yaml'
 
-> shape -v -y input_NC15H34_smiles_az_DTA_mi0_mx46_ring_lr15_cr11.94A.yaml > YAML_NC15H34_smiles_az_DTA_mi0_mx46_ring_lr15_cr11.94A.log
-renamed 'input-dump.yaml' -> 'dumpY_NC15H34_smiles_az_DTA_mi0_mx46_ring_lr15_cr11.94A.yaml'
+> shape -v -y NC15H34_smiles_az_DTA_mi0_mx46_ring_lr15_cr11.94A.gro.inp.yaml # > YAML_NC15H34_smiles_az_DTA_mi0_mx46_ring_lr15_cr11.94A.gro.log
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.3 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+Parsing input parameters (from CLI or YAML) ...
+renamed 'NC15H34_smiles_az_DTA_mi0_mx46_ring_lr15_cr11.94A.gro.inp.yaml' -> 'YAML_NC15H34_smiles_az_DTA_mi0_mx46_ring_lr15_cr11.94A.gro.inp.yaml'
 
 Output file 'ref/CLI_NC15H34_smiles_az_DTA_mi0_mx46_ring_lr15_cr11.94A.gro' not found! - NEW CLI TEST PENDING
 
@@ -603,32 +1015,71 @@ Output file 'ref/YAML_NC15H34_smiles_az_DTA_mi0_mx46_ring_lr15_cr11.94A.gro' not
 Output files 'ref/*_NC15H34_smiles_az_DTA_mi0_mx46_ring_lr15_cr11.94A.gro' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_NC15H34_smiles_az_DTA_mi0_mx46_ring_lr15_cr11.94A.gro' -> './ref/CLI_NC15H34_smiles_az_DTA_mi0_mx46_ring_lr15_cr11.94A.gro'
-renamed 'CLI_NC15H34_smiles_az_DTA_mi0_mx46_ring_lr15_cr11.94A.log' -> './ref/CLI_NC15H34_smiles_az_DTA_mi0_mx46_ring_lr15_cr11.94A.log'
-renamed 'dumpC_NC15H34_smiles_az_DTA_mi0_mx46_ring_lr15_cr11.94A.yaml' -> './ref/dumpC_NC15H34_smiles_az_DTA_mi0_mx46_ring_lr15_cr11.94A.yaml'
-renamed 'dumpY_NC15H34_smiles_az_DTA_mi0_mx46_ring_lr15_cr11.94A.yaml' -> './ref/dumpY_NC15H34_smiles_az_DTA_mi0_mx46_ring_lr15_cr11.94A.yaml'
+renamed 'CLI_NC15H34_smiles_az_DTA_mi0_mx46_ring_lr15_cr11.94A.gro.inp.yaml' -> './ref/CLI_NC15H34_smiles_az_DTA_mi0_mx46_ring_lr15_cr11.94A.gro.inp.yaml'
+renamed 'CLI_NC15H34_smiles_az_DTA_mi0_mx46_ring_lr15_cr11.94A.gro.log' -> './ref/CLI_NC15H34_smiles_az_DTA_mi0_mx46_ring_lr15_cr11.94A.gro.log'
+renamed 'CLI_NC15H34_smiles_az_DTA_mi0_mx46_ring_lr15_cr11.94A.gro.yaml' -> './ref/CLI_NC15H34_smiles_az_DTA_mi0_mx46_ring_lr15_cr11.94A.gro.yaml'
 renamed 'YAML_NC15H34_smiles_az_DTA_mi0_mx46_ring_lr15_cr11.94A.gro' -> './ref/YAML_NC15H34_smiles_az_DTA_mi0_mx46_ring_lr15_cr11.94A.gro'
-renamed 'YAML_NC15H34_smiles_az_DTA_mi0_mx46_ring_lr15_cr11.94A.log' -> './ref/YAML_NC15H34_smiles_az_DTA_mi0_mx46_ring_lr15_cr11.94A.log'
-removed 'input_NC15H34_smiles_az_DTA_mi0_mx46_ring_lr15_cr11.94A.yaml'
+renamed 'YAML_NC15H34_smiles_az_DTA_mi0_mx46_ring_lr15_cr11.94A.gro.inp.yaml' -> './ref/YAML_NC15H34_smiles_az_DTA_mi0_mx46_ring_lr15_cr11.94A.gro.inp.yaml'
+renamed 'YAML_NC15H34_smiles_az_DTA_mi0_mx46_ring_lr15_cr11.94A.gro.log' -> './ref/YAML_NC15H34_smiles_az_DTA_mi0_mx46_ring_lr15_cr11.94A.gro.log'
+renamed 'YAML_NC15H34_smiles_az_DTA_mi0_mx46_ring_lr15_cr11.94A.gro.yaml' -> './ref/YAML_NC15H34_smiles_az_DTA_mi0_mx46_ring_lr15_cr11.94A.gro.yaml'
 removed 'CLI_YAML.diff'
 
-> shape -v --dio=inp,. -i NC15H34_smiles_az.gro -o CLI_NC15H34_smiles_az -x .gro -r DTA -s ball -l 15 > NC15H34_smiles_az.log
-Looking for pattern: 'CLI_NC15H34_smiles_az_DTA*.gro' -> CLI_NC15H34_smiles_az_DTA*.gro ...
+> shape -v --dio=inp,. -i NC15H34_smiles_az.gro -o CLI_NC15H34_smiles_az -x .gro -r DTA -s ball -l 15 # > NC15H34_smiles_az.log
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.3 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+Parsing input parameters (from CLI or YAML) ...
+
+WARNING! utils.py.update::
+    Attribute rmin was auto-updated to 1.1936620731892151 due to the changes in one of it's prime attributes
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 1 (number of species read in) - resetting ...
+
+Looking for pattern: 'CLI_NC15H34_smiles_az_DTA*.gro' =?= CLI_NC15H34_smiles_az_DTA*.gro ...
 CONFOUT = CLI_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A.gro
-SUFFIX = DTA_ball_nmr64_lr15_cr11.94A
-renamed 'NC15H34_smiles_az.log' -> 'CLI_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A.log'
-renamed 'input-dump.yaml' -> 'dumpC_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A.yaml'
+SUFFIX = DTA_ball_nmr64_lr15_cr11.94A.gro
 
-Input file 'input_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A.yaml' not found in ./ nor './inp'!
-Input file 'input_NC15H34_smiles_az_ball.yaml'  not found in ./ neither!
+Input file 'NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A.gro.inp.yaml' not found in ./ nor './inp'!
+Input file 'NC15H34_smiles_az_DTA_ball.inp.yaml'  not found in ./ neither!
 
 
-Will use 'dumpC_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A.yaml' found in ./' ...
+Will use 'CLI_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A.gro.inp.yaml' found in ./' ...
 
-'./dumpC_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A.yaml' -> 'input_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A.yaml'
-'input_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A.yaml' -> 'inp/input_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A.yaml'
+'./CLI_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A.gro.inp.yaml' -> 'NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A.gro.inp.yaml'
+'NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A.gro.inp.yaml' -> 'inp/NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A.gro.inp.yaml'
 
-> shape -v -y input_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A.yaml > YAML_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A.log
-renamed 'input-dump.yaml' -> 'dumpY_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A.yaml'
+> shape -v -y NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A.gro.inp.yaml # > YAML_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A.gro.log
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.3 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+Parsing input parameters (from CLI or YAML) ...
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 1 (number of species read in) - resetting ...
+renamed 'NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A.gro.inp.yaml' -> 'YAML_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A.gro.inp.yaml'
 
 Output file 'ref/CLI_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A.gro' not found! - NEW CLI TEST PENDING
 
@@ -639,32 +1090,71 @@ Output file 'ref/YAML_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A.gro' not fo
 Output files 'ref/*_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A.gro' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A.gro' -> './ref/CLI_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A.gro'
-renamed 'CLI_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A.log' -> './ref/CLI_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A.log'
-renamed 'dumpC_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A.yaml' -> './ref/dumpC_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A.yaml'
-renamed 'dumpY_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A.yaml' -> './ref/dumpY_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A.yaml'
+renamed 'CLI_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A.gro.inp.yaml' -> './ref/CLI_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A.gro.inp.yaml'
+renamed 'CLI_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A.gro.log' -> './ref/CLI_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A.gro.log'
+renamed 'CLI_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A.gro.yaml' -> './ref/CLI_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A.gro.yaml'
 renamed 'YAML_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A.gro' -> './ref/YAML_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A.gro'
-renamed 'YAML_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A.log' -> './ref/YAML_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A.log'
-removed 'input_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A.yaml'
+renamed 'YAML_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A.gro.inp.yaml' -> './ref/YAML_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A.gro.inp.yaml'
+renamed 'YAML_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A.gro.log' -> './ref/YAML_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A.gro.log'
+renamed 'YAML_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A.gro.yaml' -> './ref/YAML_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A.gro.yaml'
 removed 'CLI_YAML.diff'
 
-> shape -v --dio=inp,. -i NC15H34_smiles_az.gro -o CLI_NC15H34_smiles_az -x .gro -r DTA -s ball -l 15 --rev > NC15H34_smiles_az.log
-Looking for pattern: 'CLI_NC15H34_smiles_az_DTA*.gro' -> CLI_NC15H34_smiles_az_DTA*.gro ...
+> shape -v --dio=inp,. -i NC15H34_smiles_az.gro -o CLI_NC15H34_smiles_az -x .gro -r DTA -s ball -l 15 --rev # > NC15H34_smiles_az.log
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.3 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+Parsing input parameters (from CLI or YAML) ...
+
+WARNING! utils.py.update::
+    Attribute rmin was auto-updated to 1.1936620731892151 due to the changes in one of it's prime attributes
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 1 (number of species read in) - resetting ...
+
+Looking for pattern: 'CLI_NC15H34_smiles_az_DTA*.gro' =?= CLI_NC15H34_smiles_az_DTA*.gro ...
 CONFOUT = CLI_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.gro
-SUFFIX = DTA_ball_nmr64_lr15_cr11.94A_rev
-renamed 'NC15H34_smiles_az.log' -> 'CLI_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.log'
-renamed 'input-dump.yaml' -> 'dumpC_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.yaml'
+SUFFIX = DTA_ball_nmr64_lr15_cr11.94A_rev.gro
 
-Input file 'input_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.yaml' not found in ./ nor './inp'!
-Input file 'input_NC15H34_smiles_az_ball.yaml'  not found in ./ neither!
+Input file 'NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.gro.inp.yaml' not found in ./ nor './inp'!
+Input file 'NC15H34_smiles_az_DTA_ball.inp.yaml'  not found in ./ neither!
 
 
-Will use 'dumpC_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.yaml' found in ./' ...
+Will use 'CLI_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.gro.inp.yaml' found in ./' ...
 
-'./dumpC_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.yaml' -> 'input_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.yaml'
-'input_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.yaml' -> 'inp/input_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.yaml'
+'./CLI_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.gro.inp.yaml' -> 'NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.gro.inp.yaml'
+'NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.gro.inp.yaml' -> 'inp/NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.gro.inp.yaml'
 
-> shape -v -y input_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.yaml > YAML_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.log
-renamed 'input-dump.yaml' -> 'dumpY_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.yaml'
+> shape -v -y NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.gro.inp.yaml # > YAML_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.gro.log
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.3 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+Parsing input parameters (from CLI or YAML) ...
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 1 (number of species read in) - resetting ...
+renamed 'NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.gro.inp.yaml' -> 'YAML_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.gro.inp.yaml'
 
 Output file 'ref/CLI_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.gro' not found! - NEW CLI TEST PENDING
 
@@ -675,32 +1165,59 @@ Output file 'ref/YAML_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.gro' no
 Output files 'ref/*_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.gro' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.gro' -> './ref/CLI_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.gro'
-renamed 'CLI_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.log' -> './ref/CLI_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.log'
-renamed 'dumpC_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.yaml' -> './ref/dumpC_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.yaml'
-renamed 'dumpY_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.yaml' -> './ref/dumpY_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.yaml'
+renamed 'CLI_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.gro.inp.yaml' -> './ref/CLI_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.gro.inp.yaml'
+renamed 'CLI_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.gro.log' -> './ref/CLI_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.gro.log'
+renamed 'CLI_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.gro.yaml' -> './ref/CLI_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.gro.yaml'
 renamed 'YAML_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.gro' -> './ref/YAML_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.gro'
-renamed 'YAML_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.log' -> './ref/YAML_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.log'
-removed 'input_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.yaml'
+renamed 'YAML_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.gro.inp.yaml' -> './ref/YAML_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.gro.inp.yaml'
+renamed 'YAML_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.gro.log' -> './ref/YAML_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.gro.log'
+renamed 'YAML_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.gro.yaml' -> './ref/YAML_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.gro.yaml'
 removed 'CLI_YAML.diff'
 
-> shape -v --dio=inp,. -i NC15H34_smiles_az.gro -o CLI_NC15H34_smiles_az -x .gro -r DTA -s ball -l 15 --mint=0 --mext=46 > NC15H34_smiles_az.log
-Looking for pattern: 'CLI_NC15H34_smiles_az_DTA*.gro' -> CLI_NC15H34_smiles_az_DTA*.gro ...
+> shape -v --dio=inp,. -i NC15H34_smiles_az.gro -o CLI_NC15H34_smiles_az -x .gro -r DTA -s ball -l 15 --mint=0 --mext=46 # > NC15H34_smiles_az.log
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.3 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+Parsing input parameters (from CLI or YAML) ...
+
+WARNING! utils.py.update::
+    Attribute rmin was auto-updated to 1.1936620731892151 due to the changes in one of it's prime attributes
+
+Looking for pattern: 'CLI_NC15H34_smiles_az_DTA*.gro' =?= CLI_NC15H34_smiles_az_DTA*.gro ...
 CONFOUT = CLI_NC15H34_smiles_az_DTA_mi0_mx46_ball_nmr64_lr15_cr11.94A.gro
-SUFFIX = DTA_mi0_mx46_ball_nmr64_lr15_cr11.94A
-renamed 'NC15H34_smiles_az.log' -> 'CLI_NC15H34_smiles_az_DTA_mi0_mx46_ball_nmr64_lr15_cr11.94A.log'
-renamed 'input-dump.yaml' -> 'dumpC_NC15H34_smiles_az_DTA_mi0_mx46_ball_nmr64_lr15_cr11.94A.yaml'
+SUFFIX = DTA_mi0_mx46_ball_nmr64_lr15_cr11.94A.gro
 
-Input file 'input_NC15H34_smiles_az_DTA_mi0_mx46_ball_nmr64_lr15_cr11.94A.yaml' not found in ./ nor './inp'!
-Input file 'input_NC15H34_smiles_az_ball.yaml'  not found in ./ neither!
+Input file 'NC15H34_smiles_az_DTA_mi0_mx46_ball_nmr64_lr15_cr11.94A.gro.inp.yaml' not found in ./ nor './inp'!
+Input file 'NC15H34_smiles_az_DTA_ball.inp.yaml'  not found in ./ neither!
 
 
-Will use 'dumpC_NC15H34_smiles_az_DTA_mi0_mx46_ball_nmr64_lr15_cr11.94A.yaml' found in ./' ...
+Will use 'CLI_NC15H34_smiles_az_DTA_mi0_mx46_ball_nmr64_lr15_cr11.94A.gro.inp.yaml' found in ./' ...
 
-'./dumpC_NC15H34_smiles_az_DTA_mi0_mx46_ball_nmr64_lr15_cr11.94A.yaml' -> 'input_NC15H34_smiles_az_DTA_mi0_mx46_ball_nmr64_lr15_cr11.94A.yaml'
-'input_NC15H34_smiles_az_DTA_mi0_mx46_ball_nmr64_lr15_cr11.94A.yaml' -> 'inp/input_NC15H34_smiles_az_DTA_mi0_mx46_ball_nmr64_lr15_cr11.94A.yaml'
+'./CLI_NC15H34_smiles_az_DTA_mi0_mx46_ball_nmr64_lr15_cr11.94A.gro.inp.yaml' -> 'NC15H34_smiles_az_DTA_mi0_mx46_ball_nmr64_lr15_cr11.94A.gro.inp.yaml'
+'NC15H34_smiles_az_DTA_mi0_mx46_ball_nmr64_lr15_cr11.94A.gro.inp.yaml' -> 'inp/NC15H34_smiles_az_DTA_mi0_mx46_ball_nmr64_lr15_cr11.94A.gro.inp.yaml'
 
-> shape -v -y input_NC15H34_smiles_az_DTA_mi0_mx46_ball_nmr64_lr15_cr11.94A.yaml > YAML_NC15H34_smiles_az_DTA_mi0_mx46_ball_nmr64_lr15_cr11.94A.log
-renamed 'input-dump.yaml' -> 'dumpY_NC15H34_smiles_az_DTA_mi0_mx46_ball_nmr64_lr15_cr11.94A.yaml'
+> shape -v -y NC15H34_smiles_az_DTA_mi0_mx46_ball_nmr64_lr15_cr11.94A.gro.inp.yaml # > YAML_NC15H34_smiles_az_DTA_mi0_mx46_ball_nmr64_lr15_cr11.94A.gro.log
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.3 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+Parsing input parameters (from CLI or YAML) ...
+renamed 'NC15H34_smiles_az_DTA_mi0_mx46_ball_nmr64_lr15_cr11.94A.gro.inp.yaml' -> 'YAML_NC15H34_smiles_az_DTA_mi0_mx46_ball_nmr64_lr15_cr11.94A.gro.inp.yaml'
 
 Output file 'ref/CLI_NC15H34_smiles_az_DTA_mi0_mx46_ball_nmr64_lr15_cr11.94A.gro' not found! - NEW CLI TEST PENDING
 
@@ -711,32 +1228,83 @@ Output file 'ref/YAML_NC15H34_smiles_az_DTA_mi0_mx46_ball_nmr64_lr15_cr11.94A.gr
 Output files 'ref/*_NC15H34_smiles_az_DTA_mi0_mx46_ball_nmr64_lr15_cr11.94A.gro' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_NC15H34_smiles_az_DTA_mi0_mx46_ball_nmr64_lr15_cr11.94A.gro' -> './ref/CLI_NC15H34_smiles_az_DTA_mi0_mx46_ball_nmr64_lr15_cr11.94A.gro'
-renamed 'CLI_NC15H34_smiles_az_DTA_mi0_mx46_ball_nmr64_lr15_cr11.94A.log' -> './ref/CLI_NC15H34_smiles_az_DTA_mi0_mx46_ball_nmr64_lr15_cr11.94A.log'
-renamed 'dumpC_NC15H34_smiles_az_DTA_mi0_mx46_ball_nmr64_lr15_cr11.94A.yaml' -> './ref/dumpC_NC15H34_smiles_az_DTA_mi0_mx46_ball_nmr64_lr15_cr11.94A.yaml'
-renamed 'dumpY_NC15H34_smiles_az_DTA_mi0_mx46_ball_nmr64_lr15_cr11.94A.yaml' -> './ref/dumpY_NC15H34_smiles_az_DTA_mi0_mx46_ball_nmr64_lr15_cr11.94A.yaml'
+renamed 'CLI_NC15H34_smiles_az_DTA_mi0_mx46_ball_nmr64_lr15_cr11.94A.gro.inp.yaml' -> './ref/CLI_NC15H34_smiles_az_DTA_mi0_mx46_ball_nmr64_lr15_cr11.94A.gro.inp.yaml'
+renamed 'CLI_NC15H34_smiles_az_DTA_mi0_mx46_ball_nmr64_lr15_cr11.94A.gro.log' -> './ref/CLI_NC15H34_smiles_az_DTA_mi0_mx46_ball_nmr64_lr15_cr11.94A.gro.log'
+renamed 'CLI_NC15H34_smiles_az_DTA_mi0_mx46_ball_nmr64_lr15_cr11.94A.gro.yaml' -> './ref/CLI_NC15H34_smiles_az_DTA_mi0_mx46_ball_nmr64_lr15_cr11.94A.gro.yaml'
 renamed 'YAML_NC15H34_smiles_az_DTA_mi0_mx46_ball_nmr64_lr15_cr11.94A.gro' -> './ref/YAML_NC15H34_smiles_az_DTA_mi0_mx46_ball_nmr64_lr15_cr11.94A.gro'
-renamed 'YAML_NC15H34_smiles_az_DTA_mi0_mx46_ball_nmr64_lr15_cr11.94A.log' -> './ref/YAML_NC15H34_smiles_az_DTA_mi0_mx46_ball_nmr64_lr15_cr11.94A.log'
-removed 'input_NC15H34_smiles_az_DTA_mi0_mx46_ball_nmr64_lr15_cr11.94A.yaml'
+renamed 'YAML_NC15H34_smiles_az_DTA_mi0_mx46_ball_nmr64_lr15_cr11.94A.gro.inp.yaml' -> './ref/YAML_NC15H34_smiles_az_DTA_mi0_mx46_ball_nmr64_lr15_cr11.94A.gro.inp.yaml'
+renamed 'YAML_NC15H34_smiles_az_DTA_mi0_mx46_ball_nmr64_lr15_cr11.94A.gro.log' -> './ref/YAML_NC15H34_smiles_az_DTA_mi0_mx46_ball_nmr64_lr15_cr11.94A.gro.log'
+renamed 'YAML_NC15H34_smiles_az_DTA_mi0_mx46_ball_nmr64_lr15_cr11.94A.gro.yaml' -> './ref/YAML_NC15H34_smiles_az_DTA_mi0_mx46_ball_nmr64_lr15_cr11.94A.gro.yaml'
 removed 'CLI_YAML.diff'
 
-> shape -v --dio=inp,. -i NC15H34_smiles_az.gro -o CLI_NC15H34_smiles_az -x .gro -r DTA -s rod -l 16 --fxz > NC15H34_smiles_az.log
-Looking for pattern: 'CLI_NC15H34_smiles_az_DTA*.gro' -> CLI_NC15H34_smiles_az_DTA*.gro ...
+> shape -v --dio=inp,. -i NC15H34_smiles_az.gro -o CLI_NC15H34_smiles_az -x .gro -r DTA -s rod -l 16 --fxz # > NC15H34_smiles_az.log
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.3 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+Parsing input parameters (from CLI or YAML) ...
+
+WARNING! utils.py.update::
+    Attribute rmin was auto-updated to 1.2732395447351628 due to the changes in one of it's prime attributes
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! protoshape.py.makeNew::
+    Number of turns per cap in a rod 0 too small - reset to 9
+
+WARNING! protoshape.py.makeNew::
+    Number of rings in a rod 0 too small - reset to 1
+
+Looking for pattern: 'CLI_NC15H34_smiles_az_DTA*.gro' =?= CLI_NC15H34_smiles_az_DTA*.gro ...
 CONFOUT = CLI_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.gro
-SUFFIX = DTA_rod_nmr80_lr16_cr12.73A_fxz
-renamed 'NC15H34_smiles_az.log' -> 'CLI_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.log'
-renamed 'input-dump.yaml' -> 'dumpC_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.yaml'
+SUFFIX = DTA_rod_nmr80_lr16_cr12.73A_fxz.gro
 
-Input file 'input_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.yaml' not found in ./ nor './inp'!
-Input file 'input_NC15H34_smiles_az_rod.yaml'  not found in ./ neither!
+Input file 'NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.gro.inp.yaml' not found in ./ nor './inp'!
+Input file 'NC15H34_smiles_az_DTA_rod.inp.yaml'  not found in ./ neither!
 
 
-Will use 'dumpC_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.yaml' found in ./' ...
+Will use 'CLI_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.gro.inp.yaml' found in ./' ...
 
-'./dumpC_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.yaml' -> 'input_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.yaml'
-'input_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.yaml' -> 'inp/input_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.yaml'
+'./CLI_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.gro.inp.yaml' -> 'NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.gro.inp.yaml'
+'NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.gro.inp.yaml' -> 'inp/NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.gro.inp.yaml'
 
-> shape -v -y input_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.yaml > YAML_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.log
-renamed 'input-dump.yaml' -> 'dumpY_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.yaml'
+> shape -v -y NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.gro.inp.yaml # > YAML_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.gro.log
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.3 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+Parsing input parameters (from CLI or YAML) ...
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! protoshape.py.makeNew::
+    Number of turns per cap in a rod 0 too small - reset to 9
+
+WARNING! protoshape.py.makeNew::
+    Number of rings in a rod 0 too small - reset to 1
+renamed 'NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.gro.inp.yaml' -> 'YAML_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.gro.inp.yaml'
 
 Output file 'ref/CLI_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.gro' not found! - NEW CLI TEST PENDING
 
@@ -747,32 +1315,83 @@ Output file 'ref/YAML_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.gro' not
 Output files 'ref/*_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.gro' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.gro' -> './ref/CLI_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.gro'
-renamed 'CLI_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.log' -> './ref/CLI_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.log'
-renamed 'dumpC_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.yaml' -> './ref/dumpC_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.yaml'
-renamed 'dumpY_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.yaml' -> './ref/dumpY_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.yaml'
+renamed 'CLI_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.gro.inp.yaml' -> './ref/CLI_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.gro.inp.yaml'
+renamed 'CLI_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.gro.log' -> './ref/CLI_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.gro.log'
+renamed 'CLI_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.gro.yaml' -> './ref/CLI_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.gro.yaml'
 renamed 'YAML_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.gro' -> './ref/YAML_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.gro'
-renamed 'YAML_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.log' -> './ref/YAML_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.log'
-removed 'input_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.yaml'
+renamed 'YAML_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.gro.inp.yaml' -> './ref/YAML_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.gro.inp.yaml'
+renamed 'YAML_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.gro.log' -> './ref/YAML_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.gro.log'
+renamed 'YAML_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.gro.yaml' -> './ref/YAML_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.gro.yaml'
 removed 'CLI_YAML.diff'
 
-> shape -v --dio=inp,. -i NC15H34_smiles_az.gro -o CLI_NC15H34_smiles_az -x .gro -r DTA -s rod -l 16 --fxz --rev > NC15H34_smiles_az.log
-Looking for pattern: 'CLI_NC15H34_smiles_az_DTA*.gro' -> CLI_NC15H34_smiles_az_DTA*.gro ...
+> shape -v --dio=inp,. -i NC15H34_smiles_az.gro -o CLI_NC15H34_smiles_az -x .gro -r DTA -s rod -l 16 --fxz --rev # > NC15H34_smiles_az.log
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.3 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+Parsing input parameters (from CLI or YAML) ...
+
+WARNING! utils.py.update::
+    Attribute rmin was auto-updated to 1.2732395447351628 due to the changes in one of it's prime attributes
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! protoshape.py.makeNew::
+    Number of turns per cap in a rod 0 too small - reset to 9
+
+WARNING! protoshape.py.makeNew::
+    Number of rings in a rod 0 too small - reset to 1
+
+Looking for pattern: 'CLI_NC15H34_smiles_az_DTA*.gro' =?= CLI_NC15H34_smiles_az_DTA*.gro ...
 CONFOUT = CLI_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz_rev.gro
-SUFFIX = DTA_rod_nmr80_lr16_cr12.73A_fxz_rev
-renamed 'NC15H34_smiles_az.log' -> 'CLI_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz_rev.log'
-renamed 'input-dump.yaml' -> 'dumpC_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz_rev.yaml'
+SUFFIX = DTA_rod_nmr80_lr16_cr12.73A_fxz_rev.gro
 
-Input file 'input_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz_rev.yaml' not found in ./ nor './inp'!
-Input file 'input_NC15H34_smiles_az_rod.yaml'  not found in ./ neither!
+Input file 'NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz_rev.gro.inp.yaml' not found in ./ nor './inp'!
+Input file 'NC15H34_smiles_az_DTA_rod.inp.yaml'  not found in ./ neither!
 
 
-Will use 'dumpC_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz_rev.yaml' found in ./' ...
+Will use 'CLI_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz_rev.gro.inp.yaml' found in ./' ...
 
-'./dumpC_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz_rev.yaml' -> 'input_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz_rev.yaml'
-'input_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz_rev.yaml' -> 'inp/input_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz_rev.yaml'
+'./CLI_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz_rev.gro.inp.yaml' -> 'NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz_rev.gro.inp.yaml'
+'NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz_rev.gro.inp.yaml' -> 'inp/NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz_rev.gro.inp.yaml'
 
-> shape -v -y input_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz_rev.yaml > YAML_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz_rev.log
-renamed 'input-dump.yaml' -> 'dumpY_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz_rev.yaml'
+> shape -v -y NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz_rev.gro.inp.yaml # > YAML_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz_rev.gro.log
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.3 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+Parsing input parameters (from CLI or YAML) ...
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! protoshape.py.makeNew::
+    Number of turns per cap in a rod 0 too small - reset to 9
+
+WARNING! protoshape.py.makeNew::
+    Number of rings in a rod 0 too small - reset to 1
+renamed 'NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz_rev.gro.inp.yaml' -> 'YAML_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz_rev.gro.inp.yaml'
 
 Output file 'ref/CLI_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz_rev.gro' not found! - NEW CLI TEST PENDING
 
@@ -783,32 +1402,71 @@ Output file 'ref/YAML_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz_rev.gro'
 Output files 'ref/*_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz_rev.gro' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz_rev.gro' -> './ref/CLI_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz_rev.gro'
-renamed 'CLI_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz_rev.log' -> './ref/CLI_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz_rev.log'
-renamed 'dumpC_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz_rev.yaml' -> './ref/dumpC_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz_rev.yaml'
-renamed 'dumpY_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz_rev.yaml' -> './ref/dumpY_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz_rev.yaml'
+renamed 'CLI_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz_rev.gro.inp.yaml' -> './ref/CLI_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz_rev.gro.inp.yaml'
+renamed 'CLI_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz_rev.gro.log' -> './ref/CLI_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz_rev.gro.log'
+renamed 'CLI_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz_rev.gro.yaml' -> './ref/CLI_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz_rev.gro.yaml'
 renamed 'YAML_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz_rev.gro' -> './ref/YAML_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz_rev.gro'
-renamed 'YAML_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz_rev.log' -> './ref/YAML_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz_rev.log'
-removed 'input_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz_rev.yaml'
+renamed 'YAML_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz_rev.gro.inp.yaml' -> './ref/YAML_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz_rev.gro.inp.yaml'
+renamed 'YAML_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz_rev.gro.log' -> './ref/YAML_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz_rev.gro.log'
+renamed 'YAML_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz_rev.gro.yaml' -> './ref/YAML_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz_rev.gro.yaml'
 removed 'CLI_YAML.diff'
 
-> shape -v --dio=inp,. -i NC15H34_smiles_az.gro -o CLI_NC15H34_smiles_az -x .gro -r DTA -s rod -l 16 --fxz  --mint=0 --mext=46 > NC15H34_smiles_az.log
-Looking for pattern: 'CLI_NC15H34_smiles_az_DTA*.gro' -> CLI_NC15H34_smiles_az_DTA*.gro ...
+> shape -v --dio=inp,. -i NC15H34_smiles_az.gro -o CLI_NC15H34_smiles_az -x .gro -r DTA -s rod -l 16 --fxz  --mint=0 --mext=46 # > NC15H34_smiles_az.log
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.3 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+Parsing input parameters (from CLI or YAML) ...
+
+WARNING! utils.py.update::
+    Attribute rmin was auto-updated to 1.2732395447351628 due to the changes in one of it's prime attributes
+
+WARNING! protoshape.py.makeNew::
+    Number of turns per cap in a rod 0 too small - reset to 9
+
+WARNING! protoshape.py.makeNew::
+    Number of rings in a rod 0 too small - reset to 1
+
+Looking for pattern: 'CLI_NC15H34_smiles_az_DTA*.gro' =?= CLI_NC15H34_smiles_az_DTA*.gro ...
 CONFOUT = CLI_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.gro
-SUFFIX = DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz
-renamed 'NC15H34_smiles_az.log' -> 'CLI_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.log'
-renamed 'input-dump.yaml' -> 'dumpC_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.yaml'
+SUFFIX = DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.gro
 
-Input file 'input_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.yaml' not found in ./ nor './inp'!
-Input file 'input_NC15H34_smiles_az_rod.yaml'  not found in ./ neither!
+Input file 'NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.gro.inp.yaml' not found in ./ nor './inp'!
+Input file 'NC15H34_smiles_az_DTA_rod.inp.yaml'  not found in ./ neither!
 
 
-Will use 'dumpC_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.yaml' found in ./' ...
+Will use 'CLI_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.gro.inp.yaml' found in ./' ...
 
-'./dumpC_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.yaml' -> 'input_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.yaml'
-'input_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.yaml' -> 'inp/input_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.yaml'
+'./CLI_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.gro.inp.yaml' -> 'NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.gro.inp.yaml'
+'NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.gro.inp.yaml' -> 'inp/NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.gro.inp.yaml'
 
-> shape -v -y input_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.yaml > YAML_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.log
-renamed 'input-dump.yaml' -> 'dumpY_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.yaml'
+> shape -v -y NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.gro.inp.yaml # > YAML_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.gro.log
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.3 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+Parsing input parameters (from CLI or YAML) ...
+
+WARNING! protoshape.py.makeNew::
+    Number of turns per cap in a rod 0 too small - reset to 9
+
+WARNING! protoshape.py.makeNew::
+    Number of rings in a rod 0 too small - reset to 1
+renamed 'NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.gro.inp.yaml' -> 'YAML_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.gro.inp.yaml'
 
 Output file 'ref/CLI_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.gro' not found! - NEW CLI TEST PENDING
 
@@ -819,32 +1477,71 @@ Output file 'ref/YAML_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz
 Output files 'ref/*_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.gro' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.gro' -> './ref/CLI_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.gro'
-renamed 'CLI_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.log' -> './ref/CLI_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.log'
-renamed 'dumpC_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.yaml' -> './ref/dumpC_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.yaml'
-renamed 'dumpY_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.yaml' -> './ref/dumpY_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.yaml'
+renamed 'CLI_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.gro.inp.yaml' -> './ref/CLI_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.gro.inp.yaml'
+renamed 'CLI_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.gro.log' -> './ref/CLI_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.gro.log'
+renamed 'CLI_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.gro.yaml' -> './ref/CLI_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.gro.yaml'
 renamed 'YAML_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.gro' -> './ref/YAML_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.gro'
-renamed 'YAML_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.log' -> './ref/YAML_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.log'
-removed 'input_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.yaml'
+renamed 'YAML_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.gro.inp.yaml' -> './ref/YAML_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.gro.inp.yaml'
+renamed 'YAML_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.gro.log' -> './ref/YAML_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.gro.log'
+renamed 'YAML_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.gro.yaml' -> './ref/YAML_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.gro.yaml'
 removed 'CLI_YAML.diff'
 
-> shape -v --dio=inp,. -i NC15H34_smiles_az.gro -o CLI_NC15H34_smiles_az -x .gro -r DTA -s ves -l 16 --fxz > NC15H34_smiles_az.log
-Looking for pattern: 'CLI_NC15H34_smiles_az_DTA*.gro' -> CLI_NC15H34_smiles_az_DTA*.gro ...
+> shape -v --dio=inp,. -i NC15H34_smiles_az.gro -o CLI_NC15H34_smiles_az -x .gro -r DTA -s ves -l 16 --fxz # > NC15H34_smiles_az.log
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.3 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+Parsing input parameters (from CLI or YAML) ...
+
+WARNING! utils.py.update::
+    Attribute rmin was auto-updated to 1.2732395447351628 due to the changes in one of it's prime attributes
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 1 (number of species read in) - resetting ...
+
+Looking for pattern: 'CLI_NC15H34_smiles_az_DTA*.gro' =?= CLI_NC15H34_smiles_az_DTA*.gro ...
 CONFOUT = CLI_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.gro
-SUFFIX = DTA_ves_nmr588_lr16_cr12.73A_fxz
-renamed 'NC15H34_smiles_az.log' -> 'CLI_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.log'
-renamed 'input-dump.yaml' -> 'dumpC_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.yaml'
+SUFFIX = DTA_ves_nmr588_lr16_cr12.73A_fxz.gro
 
-Input file 'input_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.yaml' not found in ./ nor './inp'!
-Input file 'input_NC15H34_smiles_az_ves.yaml'  not found in ./ neither!
+Input file 'NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.gro.inp.yaml' not found in ./ nor './inp'!
+Input file 'NC15H34_smiles_az_DTA_ves.inp.yaml'  not found in ./ neither!
 
 
-Will use 'dumpC_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.yaml' found in ./' ...
+Will use 'CLI_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.gro.inp.yaml' found in ./' ...
 
-'./dumpC_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.yaml' -> 'input_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.yaml'
-'input_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.yaml' -> 'inp/input_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.yaml'
+'./CLI_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.gro.inp.yaml' -> 'NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.gro.inp.yaml'
+'NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.gro.inp.yaml' -> 'inp/NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.gro.inp.yaml'
 
-> shape -v -y input_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.yaml > YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.log
-renamed 'input-dump.yaml' -> 'dumpY_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.yaml'
+> shape -v -y NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.gro.inp.yaml # > YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.gro.log
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.3 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+Parsing input parameters (from CLI or YAML) ...
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 1 (number of species read in) - resetting ...
+renamed 'NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.gro.inp.yaml' -> 'YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.gro.inp.yaml'
 
 Output file 'ref/CLI_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.gro' not found! - NEW CLI TEST PENDING
 
@@ -855,32 +1552,71 @@ Output file 'ref/YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.gro' no
 Output files 'ref/*_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.gro' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.gro' -> './ref/CLI_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.gro'
-renamed 'CLI_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.log' -> './ref/CLI_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.log'
-renamed 'dumpC_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.yaml' -> './ref/dumpC_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.yaml'
-renamed 'dumpY_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.yaml' -> './ref/dumpY_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.yaml'
+renamed 'CLI_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.gro.inp.yaml' -> './ref/CLI_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.gro.inp.yaml'
+renamed 'CLI_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.gro.log' -> './ref/CLI_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.gro.log'
+renamed 'CLI_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.gro.yaml' -> './ref/CLI_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.gro.yaml'
 renamed 'YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.gro' -> './ref/YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.gro'
-renamed 'YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.log' -> './ref/YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.log'
-removed 'input_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.yaml'
+renamed 'YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.gro.inp.yaml' -> './ref/YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.gro.inp.yaml'
+renamed 'YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.gro.log' -> './ref/YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.gro.log'
+renamed 'YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.gro.yaml' -> './ref/YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.gro.yaml'
 removed 'CLI_YAML.diff'
 
-> shape -v --dio=inp,. -i NC15H34_smiles_az.gro -o CLI_NC15H34_smiles_az -x .gro -r DTA -s ves -l 16 --fxz --rev > NC15H34_smiles_az.log
-Looking for pattern: 'CLI_NC15H34_smiles_az_DTA*.gro' -> CLI_NC15H34_smiles_az_DTA*.gro ...
+> shape -v --dio=inp,. -i NC15H34_smiles_az.gro -o CLI_NC15H34_smiles_az -x .gro -r DTA -s ves -l 16 --fxz --rev # > NC15H34_smiles_az.log
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.3 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+Parsing input parameters (from CLI or YAML) ...
+
+WARNING! utils.py.update::
+    Attribute rmin was auto-updated to 1.2732395447351628 due to the changes in one of it's prime attributes
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 1 (number of species read in) - resetting ...
+
+Looking for pattern: 'CLI_NC15H34_smiles_az_DTA*.gro' =?= CLI_NC15H34_smiles_az_DTA*.gro ...
 CONFOUT = CLI_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz_rev.gro
-SUFFIX = DTA_ves_nmr588_lr16_cr12.73A_fxz_rev
-renamed 'NC15H34_smiles_az.log' -> 'CLI_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz_rev.log'
-renamed 'input-dump.yaml' -> 'dumpC_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz_rev.yaml'
+SUFFIX = DTA_ves_nmr588_lr16_cr12.73A_fxz_rev.gro
 
-Input file 'input_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz_rev.yaml' not found in ./ nor './inp'!
-Input file 'input_NC15H34_smiles_az_ves.yaml'  not found in ./ neither!
+Input file 'NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz_rev.gro.inp.yaml' not found in ./ nor './inp'!
+Input file 'NC15H34_smiles_az_DTA_ves.inp.yaml'  not found in ./ neither!
 
 
-Will use 'dumpC_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz_rev.yaml' found in ./' ...
+Will use 'CLI_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz_rev.gro.inp.yaml' found in ./' ...
 
-'./dumpC_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz_rev.yaml' -> 'input_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz_rev.yaml'
-'input_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz_rev.yaml' -> 'inp/input_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz_rev.yaml'
+'./CLI_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz_rev.gro.inp.yaml' -> 'NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz_rev.gro.inp.yaml'
+'NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz_rev.gro.inp.yaml' -> 'inp/NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz_rev.gro.inp.yaml'
 
-> shape -v -y input_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz_rev.yaml > YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz_rev.log
-renamed 'input-dump.yaml' -> 'dumpY_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz_rev.yaml'
+> shape -v -y NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz_rev.gro.inp.yaml # > YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz_rev.gro.log
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.3 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+Parsing input parameters (from CLI or YAML) ...
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 1 (number of species read in) - resetting ...
+renamed 'NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz_rev.gro.inp.yaml' -> 'YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz_rev.gro.inp.yaml'
 
 Output file 'ref/CLI_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz_rev.gro' not found! - NEW CLI TEST PENDING
 
@@ -891,32 +1627,59 @@ Output file 'ref/YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz_rev.gro
 Output files 'ref/*_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz_rev.gro' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz_rev.gro' -> './ref/CLI_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz_rev.gro'
-renamed 'CLI_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz_rev.log' -> './ref/CLI_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz_rev.log'
-renamed 'dumpC_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz_rev.yaml' -> './ref/dumpC_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz_rev.yaml'
-renamed 'dumpY_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz_rev.yaml' -> './ref/dumpY_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz_rev.yaml'
+renamed 'CLI_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz_rev.gro.inp.yaml' -> './ref/CLI_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz_rev.gro.inp.yaml'
+renamed 'CLI_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz_rev.gro.log' -> './ref/CLI_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz_rev.gro.log'
+renamed 'CLI_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz_rev.gro.yaml' -> './ref/CLI_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz_rev.gro.yaml'
 renamed 'YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz_rev.gro' -> './ref/YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz_rev.gro'
-renamed 'YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz_rev.log' -> './ref/YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz_rev.log'
-removed 'input_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz_rev.yaml'
+renamed 'YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz_rev.gro.inp.yaml' -> './ref/YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz_rev.gro.inp.yaml'
+renamed 'YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz_rev.gro.log' -> './ref/YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz_rev.gro.log'
+renamed 'YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz_rev.gro.yaml' -> './ref/YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz_rev.gro.yaml'
 removed 'CLI_YAML.diff'
 
-> shape -v --dio=inp,. -i NC15H34_smiles_az.gro -o CLI_NC15H34_smiles_az -x .gro -r DTA -s ves -l 16 --fxz --mint=0 --mext=46 > NC15H34_smiles_az.log
-Looking for pattern: 'CLI_NC15H34_smiles_az_DTA*.gro' -> CLI_NC15H34_smiles_az_DTA*.gro ...
+> shape -v --dio=inp,. -i NC15H34_smiles_az.gro -o CLI_NC15H34_smiles_az -x .gro -r DTA -s ves -l 16 --fxz --mint=0 --mext=46 # > NC15H34_smiles_az.log
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.3 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+Parsing input parameters (from CLI or YAML) ...
+
+WARNING! utils.py.update::
+    Attribute rmin was auto-updated to 1.2732395447351628 due to the changes in one of it's prime attributes
+
+Looking for pattern: 'CLI_NC15H34_smiles_az_DTA*.gro' =?= CLI_NC15H34_smiles_az_DTA*.gro ...
 CONFOUT = CLI_NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_cr12.73A_fxz.gro
-SUFFIX = DTA_mi0_mx46_ves_nmr588_lr16_cr12.73A_fxz
-renamed 'NC15H34_smiles_az.log' -> 'CLI_NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_cr12.73A_fxz.log'
-renamed 'input-dump.yaml' -> 'dumpC_NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_cr12.73A_fxz.yaml'
+SUFFIX = DTA_mi0_mx46_ves_nmr588_lr16_cr12.73A_fxz.gro
 
-Input file 'input_NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_cr12.73A_fxz.yaml' not found in ./ nor './inp'!
-Input file 'input_NC15H34_smiles_az_ves.yaml'  not found in ./ neither!
+Input file 'NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_cr12.73A_fxz.gro.inp.yaml' not found in ./ nor './inp'!
+Input file 'NC15H34_smiles_az_DTA_ves.inp.yaml'  not found in ./ neither!
 
 
-Will use 'dumpC_NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_cr12.73A_fxz.yaml' found in ./' ...
+Will use 'CLI_NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_cr12.73A_fxz.gro.inp.yaml' found in ./' ...
 
-'./dumpC_NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_cr12.73A_fxz.yaml' -> 'input_NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_cr12.73A_fxz.yaml'
-'input_NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_cr12.73A_fxz.yaml' -> 'inp/input_NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_cr12.73A_fxz.yaml'
+'./CLI_NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_cr12.73A_fxz.gro.inp.yaml' -> 'NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_cr12.73A_fxz.gro.inp.yaml'
+'NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_cr12.73A_fxz.gro.inp.yaml' -> 'inp/NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_cr12.73A_fxz.gro.inp.yaml'
 
-> shape -v -y input_NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_cr12.73A_fxz.yaml > YAML_NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_cr12.73A_fxz.log
-renamed 'input-dump.yaml' -> 'dumpY_NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_cr12.73A_fxz.yaml'
+> shape -v -y NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_cr12.73A_fxz.gro.inp.yaml # > YAML_NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_cr12.73A_fxz.gro.log
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.3 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+Parsing input parameters (from CLI or YAML) ...
+renamed 'NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_cr12.73A_fxz.gro.inp.yaml' -> 'YAML_NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_cr12.73A_fxz.gro.inp.yaml'
 
 Output file 'ref/CLI_NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_cr12.73A_fxz.gro' not found! - NEW CLI TEST PENDING
 
@@ -927,10 +1690,11 @@ Output file 'ref/YAML_NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_cr12.73A_fx
 Output files 'ref/*_NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_cr12.73A_fxz.gro' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_cr12.73A_fxz.gro' -> './ref/CLI_NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_cr12.73A_fxz.gro'
-renamed 'CLI_NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_cr12.73A_fxz.log' -> './ref/CLI_NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_cr12.73A_fxz.log'
-renamed 'dumpC_NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_cr12.73A_fxz.yaml' -> './ref/dumpC_NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_cr12.73A_fxz.yaml'
-renamed 'dumpY_NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_cr12.73A_fxz.yaml' -> './ref/dumpY_NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_cr12.73A_fxz.yaml'
+renamed 'CLI_NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_cr12.73A_fxz.gro.inp.yaml' -> './ref/CLI_NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_cr12.73A_fxz.gro.inp.yaml'
+renamed 'CLI_NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_cr12.73A_fxz.gro.log' -> './ref/CLI_NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_cr12.73A_fxz.gro.log'
+renamed 'CLI_NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_cr12.73A_fxz.gro.yaml' -> './ref/CLI_NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_cr12.73A_fxz.gro.yaml'
 renamed 'YAML_NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_cr12.73A_fxz.gro' -> './ref/YAML_NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_cr12.73A_fxz.gro'
-renamed 'YAML_NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_cr12.73A_fxz.log' -> './ref/YAML_NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_cr12.73A_fxz.log'
-removed 'input_NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_cr12.73A_fxz.yaml'
+renamed 'YAML_NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_cr12.73A_fxz.gro.inp.yaml' -> './ref/YAML_NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_cr12.73A_fxz.gro.inp.yaml'
+renamed 'YAML_NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_cr12.73A_fxz.gro.log' -> './ref/YAML_NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_cr12.73A_fxz.gro.log'
+renamed 'YAML_NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_cr12.73A_fxz.gro.yaml' -> './ref/YAML_NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_cr12.73A_fxz.gro.yaml'
 removed 'CLI_YAML.diff'

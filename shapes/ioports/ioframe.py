@@ -275,13 +275,13 @@ class CellParameters:
 
         Parameters
         ----------
-        cell_matrix : list[Vec3] or np.ndarray
+        cell_matrix: list[Vec3] or np.ndarray
             Cell matrix given in either of the following formats:
-            1. list[Vec3, Vec3, Vec3] or list[Vec3, Vec3, Vec3, float]
-               where Vec3 stand for the cell vectors and an optional float 
-               is the simulation time
-            2. numpy.array([[float]*3, [float]*3, [float]*3, float])
-            3. numpy.array([[float]*9, float])
+            - list[Vec3, Vec3, Vec3] or list[Vec3, Vec3, Vec3, float]
+            where Vec3 stand for the cell vectors and an optional float 
+            is the simulation time
+            - numpy.array([[float]*3, [float]*3, [float]*3, float])
+            - numpy.array([[float]*9, float])
 
             In all three cases a flattened (1D) matrix of either 9 or 10 elements
             is created and then converted to the triclinic (P1) representation:
@@ -297,7 +297,7 @@ class CellParameters:
         """
 
         if self._populated:
-            print(f"\nWARNING: resetting cell parameters from matrix!")
+            logger.warning("Resetting cell parameters from matrix!")
 
         # assume 1D matrix of 9 or 10 floats
         cm0 = cell_matrix.copy()
@@ -400,7 +400,7 @@ class CellParameters:
         cmatrix = [avec, bvec, cvec]
         if as_nda:
             cmatrix = np.array([ np.array(vec) for vec in cmatrix])
-        print(f"\nThe cell converted to matrix -> {cmatrix}")
+        logger.debug(f"The cell converted to matrix -> {cmatrix}")
         return cmatrix  # [avec, bvec, cvec]
 
     def to_dict(self) -> dict[str, float]:
@@ -547,7 +547,7 @@ class Frame(ABC):
             if cmins[2] > float(fcoords[2]): cmins[2] = float(fcoords[2])
             if cmaxs[2] < float(fcoords[2]): cmaxs[2] = float(fcoords[2])
         cdims = cmaxs - cmins
-        # print(f"Max - Min coords => Bounds : {cmaxs} - {cmins} => {cdims}\n")
+        # logger.debug(f"Max - Min coords => Bounds : {cmaxs} - {cmins} => {cdims}")
         return ( cmins, cmaxs, cdims )
 
     @staticmethod
@@ -558,7 +558,7 @@ class Frame(ABC):
             if zmin > float(fcoords[2]): zmin = float(fcoords[2])
             if zmax < float(fcoords[2]): zmax = float(fcoords[2])
         zdim = zmax - zmin
-        # print(f"Max - Min coords => Bounds : {zmax} - {zmin} => {zdim}\n")
+        # logger.debug(f"Max - Min coords => Bounds : {zmax} - {zmin} => {zdim}")
         return ( zmin, zmax, zdim )
 
     @property
@@ -731,7 +731,7 @@ class FrameMolSys(object):
             elif self._molsys_shift_flag == 0:
                 # cord_min = min(np.reshape(self.frame.coordinates,(self.frame.coordinates.size)))
                 cmins, cmaxs, cdims = self.frame.min_max_dims(self.frame.coordinates)
-                print(f"Max - Min coords => Bounds : {cmaxs} - {cmins} => {cdims}\n")
+                logger.debug(f"Max - Min coords => Bounds : {cmaxs} - {cmins} => {cdims}")
 
                 # AB: Any scenario where applying PBC atom-wise would be necessary - ???
                 # if any( ( cdim - cbox[ic] > TINY ) for ic, cdim in enumerate(cdims) ):
@@ -763,30 +763,29 @@ class FrameMolSys(object):
                 if max(cmaxs) > 0.75*bmax:
                     hbox = 0.5*Vec3(*cbox)
                     self._molsys_shift_flag = 1
-                    print(f"Centering the system at the origin is ON (required)\n")
+                    logger.debug("Centering the system at the origin is ON (required)")
                 else:
                     hbox = Vec3(0.0, 0.0, 0.0)
                     self._molsys_shift_flag = -1
-                    print(f"Centering the system at the origin is OFF (unnecessary)\n")
+                    logger.debug("Centering the system at the origin is OFF (unnecessary)")
         else:
-            raise ValueError(f"Cannot proceed: CellParameters object is undefined!")
+            raise ValueError("Cannot proceed: CellParameters object is undefined!")
 
         # try to assign atom masses to their elements' masses
         if tryMassElems:
             self.molsys.setMassElems()
 
-        # is_update_all  = ('ALL' in self.self.rnames or
-        #                   'All' in self.self.rnames or
-        #                   'all' in self.self.rnames )
+        # is_update_all  = ('ALL' in self.rnames or
+        #                   'All' in self.rnames or
+        #                   'all' in self.rnames )
 
         if is_MolPBC:
-            print(f"Applying Mol.COM.PBC: {is_MolPBC}, "
-                  f"box shift = {hbox}")
             atom_idx  = 0
             scaledBox = lscale*(Vec3(*cbox))
+            logger.debug(f"Applying Mol.COM.PBC: {is_MolPBC}, box shift = {hbox}")
             for molset in self.molsys.items:
                 # AB: Only keep a subset of molecules
-                # if is_update_all or molset.items[0].name in self.self.rnames:
+                # if is_update_all or molset.items[0].name in self.rnames:
                 if molset.items[0].name in self.rnames:
                     for mol in molset:
                         for atom in mol:
@@ -796,19 +795,18 @@ class FrameMolSys(object):
                         # and re-apply PBC molecule-wise
                         mol.refresh(box=scaledBox, isMolPBC=is_MolPBC)
                 else:
-                    print(f"\n Skipping unrecognised residue: {molset.items[0].name} "
+                    logger.debug(f"Skipping unrecognised residue: {molset.items[0].name} "
                           f"not in {self.rnames}")
 
             # self.molsys.refresh()
         else:
-            print(f"Skipping Mol.COM.PBC: {not is_MolPBC}, "
-                  f"box shift = {hbox}")
             atom_idx  = 0
             scaledBox = lscale*(Vec3(*cbox))
+            logger.debug(f"Skipping Mol.COM.PBC: {not is_MolPBC}, box shift = {hbox}")
             for molset in self.molsys.items:
                 # AB: Only keep a subset of molecules
-                # if is_update_all or molset.items[0].name in self.self.rnames:
-                if molset.items[0].name in self.self.rnames:
+                # if is_update_all or molset.items[0].name in self.rnames:
+                if molset.items[0].name in self.rnames:
                     for mol in molset:
                         for atom in mol:
                             atom.setRvec(lscale*(Vec3(*self.frame.coordinates[atom_idx]) - hbox))
@@ -816,8 +814,10 @@ class FrameMolSys(object):
                         # AB: keep original atom-wise PBC intact
                         mol.refresh()  # box=scaledBox)
                 else:
-                    print(f"\n Skipping unrecognised residue: {molset.items[0].name} "
-                          f"not in {self.rnames}")
+                    logger.debug(
+                        f"Skipping unrecognised residue: {molset.items[0].name} "
+                        f"not in {self.rnames}"
+                    )
             # self.molsys.refresh()
 
         return self.molsys

@@ -1,23 +1,43 @@
 
+> smiles -v --dio=inp,. -i SDS.sml -o CLI_SDS -x .dlp -r C12SO4 --alignz # > SDS.log
 
-> smiles -v --dio=inp,. -i SDS.sml -o CLI_SDS -x .dlp -r C12SO4 --alignz > SDS.log
-Looking for pattern: 'CONFIG_CLI_SDS_C12SO4*' -> CONFIG_CLI_SDS_C12SO4* ...
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.3 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+
+Looking for pattern: 'CONFIG_CLI_SDS_C12SO4*' =?= CONFIG_CLI_SDS_C12SO4* ...
 CONFOUT = CONFIG_CLI_SDS_C12SO4_smiles_az
 SUFFIX = C12SO4_smiles_az
-renamed 'SDS.log' -> 'CLI_SDS_C12SO4_smiles_az.log'
-renamed 'input-dump.yaml' -> 'dumpC_SDS_C12SO4_smiles_az.yaml'
 
-Input file 'input_SDS_C12SO4_smiles_az.yaml' not found in ./ nor './inp'!
-Input file 'input_SDS_smiles.yaml'  not found in ./ neither!
+Input file 'SDS_C12SO4_smiles_az.inp.yaml' not found in ./ nor './inp'!
+Input file 'SDS_C12SO4_smiles.inp.yaml'  not found in ./ neither!
 
 
-Will use 'dumpC_SDS_C12SO4_smiles_az.yaml' found in ./' ...
+Will use 'CONFIG_CLI_SDS_C12SO4_smiles_az.inp.yaml' found in ./' ...
 
-'./dumpC_SDS_C12SO4_smiles_az.yaml' -> 'input_SDS_C12SO4_smiles_az.yaml'
-'input_SDS_C12SO4_smiles_az.yaml' -> 'inp/input_SDS_C12SO4_smiles_az.yaml'
+'./CONFIG_CLI_SDS_C12SO4_smiles_az.inp.yaml' -> 'SDS_C12SO4_smiles_az.inp.yaml'
+'SDS_C12SO4_smiles_az.inp.yaml' -> 'inp/SDS_C12SO4_smiles_az.inp.yaml'
 
-> smiles -v -y input_SDS_C12SO4_smiles_az.yaml > YAML_SDS_C12SO4_smiles_az.log
-renamed 'input-dump.yaml' -> 'dumpY_SDS_C12SO4_smiles_az.yaml'
+> smiles -v -y SDS_C12SO4_smiles_az.inp.yaml # > CONFIG_YAML_SDS_C12SO4_smiles_az.log
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.3 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+renamed 'SDS_C12SO4_smiles_az.inp.yaml' -> 'CONFIG_YAML_SDS_C12SO4_smiles_az.inp.yaml'
 
 Output file 'ref/CONFIG_CLI_SDS_C12SO4_smiles_az' not found! - NEW CLI TEST PENDING
 
@@ -27,34 +47,55 @@ Output file 'ref/CONFIG_YAML_SDS_C12SO4_smiles_az' not found! - NEW YAML TEST PE
 
 Output files 'ref/CONFIG_*_SDS_C12SO4_smiles_az' not found! - NEW TEST CASE CREATED
 
-renamed 'CLI_SDS_C12SO4_smiles_az.log' -> './ref/CLI_SDS_C12SO4_smiles_az.log'
 renamed 'CONFIG_CLI_SDS_C12SO4_smiles_az' -> './ref/CONFIG_CLI_SDS_C12SO4_smiles_az'
+renamed 'CONFIG_CLI_SDS_C12SO4_smiles_az.inp.yaml' -> './ref/CONFIG_CLI_SDS_C12SO4_smiles_az.inp.yaml'
+renamed 'CONFIG_CLI_SDS_C12SO4_smiles_az.log' -> './ref/CONFIG_CLI_SDS_C12SO4_smiles_az.log'
+renamed 'CONFIG_CLI_SDS_C12SO4_smiles_az.yaml' -> './ref/CONFIG_CLI_SDS_C12SO4_smiles_az.yaml'
 renamed 'CONFIG_YAML_SDS_C12SO4_smiles_az' -> './ref/CONFIG_YAML_SDS_C12SO4_smiles_az'
-renamed 'dumpC_SDS_C12SO4_smiles_az.yaml' -> './ref/dumpC_SDS_C12SO4_smiles_az.yaml'
-renamed 'dumpY_SDS_C12SO4_smiles_az.yaml' -> './ref/dumpY_SDS_C12SO4_smiles_az.yaml'
-renamed 'YAML_SDS_C12SO4_smiles_az.log' -> './ref/YAML_SDS_C12SO4_smiles_az.log'
-removed 'input_SDS_C12SO4_smiles_az.yaml'
-removed 'CLI_YAML.diff'
+renamed 'CONFIG_YAML_SDS_C12SO4_smiles_az.inp.yaml' -> './ref/CONFIG_YAML_SDS_C12SO4_smiles_az.inp.yaml'
+renamed 'CONFIG_YAML_SDS_C12SO4_smiles_az.log' -> './ref/CONFIG_YAML_SDS_C12SO4_smiles_az.log'
+renamed 'CONFIG_YAML_SDS_C12SO4_smiles_az.yaml' -> './ref/CONFIG_YAML_SDS_C12SO4_smiles_az.yaml'
+removed 'CONFIG_CLI_YAML.diff'
+
+> smiles -v --dio=inp,. -i SDS.sml -o CLI_SDS -x .dlp -r SO4C12 --alignz # > SDS.log
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.3 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
 
 
-> smiles -v --dio=inp,. -i SDS.sml -o CLI_SDS -x .dlp -r SO4C12 --alignz > SDS.log
-Looking for pattern: 'CONFIG_CLI_SDS_SO4C12*' -> CONFIG_CLI_SDS_SO4C12* ...
+Looking for pattern: 'CONFIG_CLI_SDS_SO4C12*' =?= CONFIG_CLI_SDS_SO4C12* ...
 CONFOUT = CONFIG_CLI_SDS_SO4C12_smiles_az
 SUFFIX = SO4C12_smiles_az
-renamed 'SDS.log' -> 'CLI_SDS_SO4C12_smiles_az.log'
-renamed 'input-dump.yaml' -> 'dumpC_SDS_SO4C12_smiles_az.yaml'
 
-Input file 'input_SDS_SO4C12_smiles_az.yaml' not found in ./ nor './inp'!
-Input file 'input_SDS_smiles.yaml'  not found in ./ neither!
+Input file 'SDS_SO4C12_smiles_az.inp.yaml' not found in ./ nor './inp'!
+Input file 'SDS_SO4C12_smiles.inp.yaml'  not found in ./ neither!
 
 
-Will use 'dumpC_SDS_SO4C12_smiles_az.yaml' found in ./' ...
+Will use 'CONFIG_CLI_SDS_SO4C12_smiles_az.inp.yaml' found in ./' ...
 
-'./dumpC_SDS_SO4C12_smiles_az.yaml' -> 'input_SDS_SO4C12_smiles_az.yaml'
-'input_SDS_SO4C12_smiles_az.yaml' -> 'inp/input_SDS_SO4C12_smiles_az.yaml'
+'./CONFIG_CLI_SDS_SO4C12_smiles_az.inp.yaml' -> 'SDS_SO4C12_smiles_az.inp.yaml'
+'SDS_SO4C12_smiles_az.inp.yaml' -> 'inp/SDS_SO4C12_smiles_az.inp.yaml'
 
-> smiles -v -y input_SDS_SO4C12_smiles_az.yaml > YAML_SDS_SO4C12_smiles_az.log
-renamed 'input-dump.yaml' -> 'dumpY_SDS_SO4C12_smiles_az.yaml'
+> smiles -v -y SDS_SO4C12_smiles_az.inp.yaml # > CONFIG_YAML_SDS_SO4C12_smiles_az.log
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.3 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+renamed 'SDS_SO4C12_smiles_az.inp.yaml' -> 'CONFIG_YAML_SDS_SO4C12_smiles_az.inp.yaml'
 
 Output file 'ref/CONFIG_CLI_SDS_SO4C12_smiles_az' not found! - NEW CLI TEST PENDING
 
@@ -64,34 +105,72 @@ Output file 'ref/CONFIG_YAML_SDS_SO4C12_smiles_az' not found! - NEW YAML TEST PE
 
 Output files 'ref/CONFIG_*_SDS_SO4C12_smiles_az' not found! - NEW TEST CASE CREATED
 
-renamed 'CLI_SDS_SO4C12_smiles_az.log' -> './ref/CLI_SDS_SO4C12_smiles_az.log'
 renamed 'CONFIG_CLI_SDS_SO4C12_smiles_az' -> './ref/CONFIG_CLI_SDS_SO4C12_smiles_az'
+renamed 'CONFIG_CLI_SDS_SO4C12_smiles_az.inp.yaml' -> './ref/CONFIG_CLI_SDS_SO4C12_smiles_az.inp.yaml'
+renamed 'CONFIG_CLI_SDS_SO4C12_smiles_az.log' -> './ref/CONFIG_CLI_SDS_SO4C12_smiles_az.log'
+renamed 'CONFIG_CLI_SDS_SO4C12_smiles_az.yaml' -> './ref/CONFIG_CLI_SDS_SO4C12_smiles_az.yaml'
 renamed 'CONFIG_YAML_SDS_SO4C12_smiles_az' -> './ref/CONFIG_YAML_SDS_SO4C12_smiles_az'
-renamed 'dumpC_SDS_SO4C12_smiles_az.yaml' -> './ref/dumpC_SDS_SO4C12_smiles_az.yaml'
-renamed 'dumpY_SDS_SO4C12_smiles_az.yaml' -> './ref/dumpY_SDS_SO4C12_smiles_az.yaml'
-renamed 'YAML_SDS_SO4C12_smiles_az.log' -> './ref/YAML_SDS_SO4C12_smiles_az.log'
-removed 'input_SDS_SO4C12_smiles_az.yaml'
-removed 'CLI_YAML.diff'
+renamed 'CONFIG_YAML_SDS_SO4C12_smiles_az.inp.yaml' -> './ref/CONFIG_YAML_SDS_SO4C12_smiles_az.inp.yaml'
+renamed 'CONFIG_YAML_SDS_SO4C12_smiles_az.log' -> './ref/CONFIG_YAML_SDS_SO4C12_smiles_az.log'
+renamed 'CONFIG_YAML_SDS_SO4C12_smiles_az.yaml' -> './ref/CONFIG_YAML_SDS_SO4C12_smiles_az.yaml'
+removed 'CONFIG_CLI_YAML.diff'
 
+> shape -v --dio=inp,. -i SDS-single2.gro -o CLI_SDS-single2 -x .dlp -r SDS -s ring -l 15 --fxz # > SDS-single2.log
 
-> shape -v --dio=inp,. -i SDS-single2.gro -o CLI_SDS-single2 -x .dlp -r SDS -s ring -l 15 --fxz > SDS-single2.log
-Looking for pattern: 'CONFIG_CLI_SDS-single2_SDS*' -> CONFIG_CLI_SDS-single2_SDS* ...
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.3 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+Parsing input parameters (from CLI or YAML) ...
+
+WARNING! utils.py.update::
+    Attribute rmin was auto-updated to 1.1936620731892151 due to the changes in one of it's prime attributes
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 1 (number of species read in) - resetting ...
+
+Looking for pattern: 'CONFIG_CLI_SDS-single2_SDS*' =?= CONFIG_CLI_SDS-single2_SDS* ...
 CONFOUT = CONFIG_CLI_SDS-single2_SDS_ring_lr15_cr11.94A_fxz
 SUFFIX = SDS_ring_lr15_cr11.94A_fxz
-renamed 'SDS-single2.log' -> 'CLI_SDS-single2_SDS_ring_lr15_cr11.94A_fxz.log'
-renamed 'input-dump.yaml' -> 'dumpC_SDS-single2_SDS_ring_lr15_cr11.94A_fxz.yaml'
 
-Input file 'input_SDS-single2_SDS_ring_lr15_cr11.94A_fxz.yaml' not found in ./ nor './inp'!
-Input file 'input_SDS-single2_ring.yaml'  not found in ./ neither!
+Input file 'SDS-single2_SDS_ring_lr15_cr11.94A_fxz.inp.yaml' not found in ./ nor './inp'!
+Input file 'SDS-single2_SDS_ring.inp.yaml'  not found in ./ neither!
 
 
-Will use 'dumpC_SDS-single2_SDS_ring_lr15_cr11.94A_fxz.yaml' found in ./' ...
+Will use 'CONFIG_CLI_SDS-single2_SDS_ring_lr15_cr11.94A_fxz.inp.yaml' found in ./' ...
 
-'./dumpC_SDS-single2_SDS_ring_lr15_cr11.94A_fxz.yaml' -> 'input_SDS-single2_SDS_ring_lr15_cr11.94A_fxz.yaml'
-'input_SDS-single2_SDS_ring_lr15_cr11.94A_fxz.yaml' -> 'inp/input_SDS-single2_SDS_ring_lr15_cr11.94A_fxz.yaml'
+'./CONFIG_CLI_SDS-single2_SDS_ring_lr15_cr11.94A_fxz.inp.yaml' -> 'SDS-single2_SDS_ring_lr15_cr11.94A_fxz.inp.yaml'
+'SDS-single2_SDS_ring_lr15_cr11.94A_fxz.inp.yaml' -> 'inp/SDS-single2_SDS_ring_lr15_cr11.94A_fxz.inp.yaml'
 
-> shape -v -y input_SDS-single2_SDS_ring_lr15_cr11.94A_fxz.yaml > YAML_SDS-single2_SDS_ring_lr15_cr11.94A_fxz.log
-renamed 'input-dump.yaml' -> 'dumpY_SDS-single2_SDS_ring_lr15_cr11.94A_fxz.yaml'
+> shape -v -y SDS-single2_SDS_ring_lr15_cr11.94A_fxz.inp.yaml # > CONFIG_YAML_SDS-single2_SDS_ring_lr15_cr11.94A_fxz.log
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.3 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+Parsing input parameters (from CLI or YAML) ...
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 1 (number of species read in) - resetting ...
+renamed 'SDS-single2_SDS_ring_lr15_cr11.94A_fxz.inp.yaml' -> 'CONFIG_YAML_SDS-single2_SDS_ring_lr15_cr11.94A_fxz.inp.yaml'
 
 Output file 'ref/CONFIG_CLI_SDS-single2_SDS_ring_lr15_cr11.94A_fxz' not found! - NEW CLI TEST PENDING
 
@@ -101,34 +180,72 @@ Output file 'ref/CONFIG_YAML_SDS-single2_SDS_ring_lr15_cr11.94A_fxz' not found! 
 
 Output files 'ref/CONFIG_*_SDS-single2_SDS_ring_lr15_cr11.94A_fxz' not found! - NEW TEST CASE CREATED
 
-renamed 'CLI_SDS-single2_SDS_ring_lr15_cr11.94A_fxz.log' -> './ref/CLI_SDS-single2_SDS_ring_lr15_cr11.94A_fxz.log'
 renamed 'CONFIG_CLI_SDS-single2_SDS_ring_lr15_cr11.94A_fxz' -> './ref/CONFIG_CLI_SDS-single2_SDS_ring_lr15_cr11.94A_fxz'
+renamed 'CONFIG_CLI_SDS-single2_SDS_ring_lr15_cr11.94A_fxz.inp.yaml' -> './ref/CONFIG_CLI_SDS-single2_SDS_ring_lr15_cr11.94A_fxz.inp.yaml'
+renamed 'CONFIG_CLI_SDS-single2_SDS_ring_lr15_cr11.94A_fxz.log' -> './ref/CONFIG_CLI_SDS-single2_SDS_ring_lr15_cr11.94A_fxz.log'
+renamed 'CONFIG_CLI_SDS-single2_SDS_ring_lr15_cr11.94A_fxz.yaml' -> './ref/CONFIG_CLI_SDS-single2_SDS_ring_lr15_cr11.94A_fxz.yaml'
 renamed 'CONFIG_YAML_SDS-single2_SDS_ring_lr15_cr11.94A_fxz' -> './ref/CONFIG_YAML_SDS-single2_SDS_ring_lr15_cr11.94A_fxz'
-renamed 'dumpC_SDS-single2_SDS_ring_lr15_cr11.94A_fxz.yaml' -> './ref/dumpC_SDS-single2_SDS_ring_lr15_cr11.94A_fxz.yaml'
-renamed 'dumpY_SDS-single2_SDS_ring_lr15_cr11.94A_fxz.yaml' -> './ref/dumpY_SDS-single2_SDS_ring_lr15_cr11.94A_fxz.yaml'
-renamed 'YAML_SDS-single2_SDS_ring_lr15_cr11.94A_fxz.log' -> './ref/YAML_SDS-single2_SDS_ring_lr15_cr11.94A_fxz.log'
-removed 'input_SDS-single2_SDS_ring_lr15_cr11.94A_fxz.yaml'
-removed 'CLI_YAML.diff'
+renamed 'CONFIG_YAML_SDS-single2_SDS_ring_lr15_cr11.94A_fxz.inp.yaml' -> './ref/CONFIG_YAML_SDS-single2_SDS_ring_lr15_cr11.94A_fxz.inp.yaml'
+renamed 'CONFIG_YAML_SDS-single2_SDS_ring_lr15_cr11.94A_fxz.log' -> './ref/CONFIG_YAML_SDS-single2_SDS_ring_lr15_cr11.94A_fxz.log'
+renamed 'CONFIG_YAML_SDS-single2_SDS_ring_lr15_cr11.94A_fxz.yaml' -> './ref/CONFIG_YAML_SDS-single2_SDS_ring_lr15_cr11.94A_fxz.yaml'
+removed 'CONFIG_CLI_YAML.diff'
 
+> shape -v --dio=inp,. -i SDS-single2.gro -o CLI_SDS-single2 -x .dlp -r SDS -s ball -l 15 --fxz # > SDS-single2.log
 
-> shape -v --dio=inp,. -i SDS-single2.gro -o CLI_SDS-single2 -x .dlp -r SDS -s ball -l 15 --fxz > SDS-single2.log
-Looking for pattern: 'CONFIG_CLI_SDS-single2_SDS*' -> CONFIG_CLI_SDS-single2_SDS* ...
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.3 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+Parsing input parameters (from CLI or YAML) ...
+
+WARNING! utils.py.update::
+    Attribute rmin was auto-updated to 1.1936620731892151 due to the changes in one of it's prime attributes
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 1 (number of species read in) - resetting ...
+
+Looking for pattern: 'CONFIG_CLI_SDS-single2_SDS*' =?= CONFIG_CLI_SDS-single2_SDS* ...
 CONFOUT = CONFIG_CLI_SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz
 SUFFIX = SDS_ball_nmr64_lr15_cr11.94A_fxz
-renamed 'SDS-single2.log' -> 'CLI_SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz.log'
-renamed 'input-dump.yaml' -> 'dumpC_SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz.yaml'
 
-Input file 'input_SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz.yaml' not found in ./ nor './inp'!
-Input file 'input_SDS-single2_ball.yaml'  not found in ./ neither!
+Input file 'SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz.inp.yaml' not found in ./ nor './inp'!
+Input file 'SDS-single2_SDS_ball.inp.yaml'  not found in ./ neither!
 
 
-Will use 'dumpC_SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz.yaml' found in ./' ...
+Will use 'CONFIG_CLI_SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz.inp.yaml' found in ./' ...
 
-'./dumpC_SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz.yaml' -> 'input_SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz.yaml'
-'input_SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz.yaml' -> 'inp/input_SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz.yaml'
+'./CONFIG_CLI_SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz.inp.yaml' -> 'SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz.inp.yaml'
+'SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz.inp.yaml' -> 'inp/SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz.inp.yaml'
 
-> shape -v -y input_SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz.yaml > YAML_SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz.log
-renamed 'input-dump.yaml' -> 'dumpY_SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz.yaml'
+> shape -v -y SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz.inp.yaml # > CONFIG_YAML_SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz.log
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.3 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+Parsing input parameters (from CLI or YAML) ...
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 1 (number of species read in) - resetting ...
+renamed 'SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz.inp.yaml' -> 'CONFIG_YAML_SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz.inp.yaml'
 
 Output file 'ref/CONFIG_CLI_SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz' not found! - NEW CLI TEST PENDING
 
@@ -138,34 +255,78 @@ Output file 'ref/CONFIG_YAML_SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz' not f
 
 Output files 'ref/CONFIG_*_SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz' not found! - NEW TEST CASE CREATED
 
-renamed 'CLI_SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz.log' -> './ref/CLI_SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz.log'
 renamed 'CONFIG_CLI_SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz' -> './ref/CONFIG_CLI_SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz'
+renamed 'CONFIG_CLI_SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz.inp.yaml' -> './ref/CONFIG_CLI_SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz.inp.yaml'
+renamed 'CONFIG_CLI_SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz.log' -> './ref/CONFIG_CLI_SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz.log'
+renamed 'CONFIG_CLI_SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz.yaml' -> './ref/CONFIG_CLI_SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz.yaml'
 renamed 'CONFIG_YAML_SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz' -> './ref/CONFIG_YAML_SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz'
-renamed 'dumpC_SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz.yaml' -> './ref/dumpC_SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz.yaml'
-renamed 'dumpY_SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz.yaml' -> './ref/dumpY_SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz.yaml'
-renamed 'YAML_SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz.log' -> './ref/YAML_SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz.log'
-removed 'input_SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz.yaml'
-removed 'CLI_YAML.diff'
+renamed 'CONFIG_YAML_SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz.inp.yaml' -> './ref/CONFIG_YAML_SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz.inp.yaml'
+renamed 'CONFIG_YAML_SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz.log' -> './ref/CONFIG_YAML_SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz.log'
+renamed 'CONFIG_YAML_SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz.yaml' -> './ref/CONFIG_YAML_SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz.yaml'
+removed 'CONFIG_CLI_YAML.diff'
 
+> shape -v --dio=inp,. -i SDS-single2.gro -o CLI_SDS-single2 -x .dlp -r SDS -s rod -l 15 -t 10 --fxz # > SDS-single2.log
 
-> shape -v --dio=inp,. -i SDS-single2.gro -o CLI_SDS-single2 -x .dlp -r SDS -s rod -l 15 -t 10 --fxz > SDS-single2.log
-Looking for pattern: 'CONFIG_CLI_SDS-single2_SDS*' -> CONFIG_CLI_SDS-single2_SDS* ...
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.3 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+Parsing input parameters (from CLI or YAML) ...
+
+WARNING! utils.py.update::
+    Attribute rmin was auto-updated to 1.1936620731892151 due to the changes in one of it's prime attributes
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! protoshape.py.makeNew::
+    Number of turns per cap in a rod 0 too small - reset to 9
+
+Looking for pattern: 'CONFIG_CLI_SDS-single2_SDS*' =?= CONFIG_CLI_SDS-single2_SDS* ...
 CONFOUT = CONFIG_CLI_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz
 SUFFIX = SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz
-renamed 'SDS-single2.log' -> 'CLI_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.log'
-renamed 'input-dump.yaml' -> 'dumpC_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.yaml'
 
-Input file 'input_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.yaml' not found in ./ nor './inp'!
-Input file 'input_SDS-single2_rod.yaml'  not found in ./ neither!
+Input file 'SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.inp.yaml' not found in ./ nor './inp'!
+Input file 'SDS-single2_SDS_rod.inp.yaml'  not found in ./ neither!
 
 
-Will use 'dumpC_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.yaml' found in ./' ...
+Will use 'CONFIG_CLI_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.inp.yaml' found in ./' ...
 
-'./dumpC_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.yaml' -> 'input_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.yaml'
-'input_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.yaml' -> 'inp/input_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.yaml'
+'./CONFIG_CLI_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.inp.yaml' -> 'SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.inp.yaml'
+'SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.inp.yaml' -> 'inp/SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.inp.yaml'
 
-> shape -v -y input_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.yaml > YAML_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.log
-renamed 'input-dump.yaml' -> 'dumpY_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.yaml'
+> shape -v -y SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.inp.yaml # > CONFIG_YAML_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.log
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.3 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+Parsing input parameters (from CLI or YAML) ...
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! protoshape.py.makeNew::
+    Number of turns per cap in a rod 0 too small - reset to 9
+renamed 'SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.inp.yaml' -> 'CONFIG_YAML_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.inp.yaml'
 
 Output file 'ref/CONFIG_CLI_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz' not found! - NEW CLI TEST PENDING
 
@@ -175,34 +336,72 @@ Output file 'ref/CONFIG_YAML_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz' 
 
 Output files 'ref/CONFIG_*_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz' not found! - NEW TEST CASE CREATED
 
-renamed 'CLI_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.log' -> './ref/CLI_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.log'
 renamed 'CONFIG_CLI_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz' -> './ref/CONFIG_CLI_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz'
+renamed 'CONFIG_CLI_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.inp.yaml' -> './ref/CONFIG_CLI_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.inp.yaml'
+renamed 'CONFIG_CLI_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.log' -> './ref/CONFIG_CLI_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.log'
+renamed 'CONFIG_CLI_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.yaml' -> './ref/CONFIG_CLI_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.yaml'
 renamed 'CONFIG_YAML_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz' -> './ref/CONFIG_YAML_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz'
-renamed 'dumpC_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.yaml' -> './ref/dumpC_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.yaml'
-renamed 'dumpY_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.yaml' -> './ref/dumpY_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.yaml'
-renamed 'YAML_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.log' -> './ref/YAML_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.log'
-removed 'input_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.yaml'
-removed 'CLI_YAML.diff'
+renamed 'CONFIG_YAML_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.inp.yaml' -> './ref/CONFIG_YAML_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.inp.yaml'
+renamed 'CONFIG_YAML_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.log' -> './ref/CONFIG_YAML_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.log'
+renamed 'CONFIG_YAML_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.yaml' -> './ref/CONFIG_YAML_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.yaml'
+removed 'CONFIG_CLI_YAML.diff'
 
+> shape -v --dio=inp,. -i SDS-single2.gro -o CLI_SDS-single2 -x .dlp -r SDS -s ves -l 15 --fxz # > SDS-single2.log
 
-> shape -v --dio=inp,. -i SDS-single2.gro -o CLI_SDS-single2 -x .dlp -r SDS -s ves -l 15 --fxz > SDS-single2.log
-Looking for pattern: 'CONFIG_CLI_SDS-single2_SDS*' -> CONFIG_CLI_SDS-single2_SDS* ...
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.3 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+Parsing input parameters (from CLI or YAML) ...
+
+WARNING! utils.py.update::
+    Attribute rmin was auto-updated to 1.1936620731892151 due to the changes in one of it's prime attributes
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 1 (number of species read in) - resetting ...
+
+Looking for pattern: 'CONFIG_CLI_SDS-single2_SDS*' =?= CONFIG_CLI_SDS-single2_SDS* ...
 CONFOUT = CONFIG_CLI_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz
 SUFFIX = SDS_ves_nmr532_lr15_cr11.94A_fxz
-renamed 'SDS-single2.log' -> 'CLI_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz.log'
-renamed 'input-dump.yaml' -> 'dumpC_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz.yaml'
 
-Input file 'input_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz.yaml' not found in ./ nor './inp'!
-Input file 'input_SDS-single2_ves.yaml'  not found in ./ neither!
+Input file 'SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz.inp.yaml' not found in ./ nor './inp'!
+Input file 'SDS-single2_SDS_ves.inp.yaml'  not found in ./ neither!
 
 
-Will use 'dumpC_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz.yaml' found in ./' ...
+Will use 'CONFIG_CLI_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz.inp.yaml' found in ./' ...
 
-'./dumpC_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz.yaml' -> 'input_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz.yaml'
-'input_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz.yaml' -> 'inp/input_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz.yaml'
+'./CONFIG_CLI_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz.inp.yaml' -> 'SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz.inp.yaml'
+'SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz.inp.yaml' -> 'inp/SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz.inp.yaml'
 
-> shape -v -y input_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz.yaml > YAML_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz.log
-renamed 'input-dump.yaml' -> 'dumpY_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz.yaml'
+> shape -v -y SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz.inp.yaml # > CONFIG_YAML_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz.log
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.3 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+Parsing input parameters (from CLI or YAML) ...
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 1 (number of species read in) - resetting ...
+renamed 'SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz.inp.yaml' -> 'CONFIG_YAML_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz.inp.yaml'
 
 Output file 'ref/CONFIG_CLI_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz' not found! - NEW CLI TEST PENDING
 
@@ -212,34 +411,72 @@ Output file 'ref/CONFIG_YAML_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz' not f
 
 Output files 'ref/CONFIG_*_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz' not found! - NEW TEST CASE CREATED
 
-renamed 'CLI_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz.log' -> './ref/CLI_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz.log'
 renamed 'CONFIG_CLI_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz' -> './ref/CONFIG_CLI_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz'
+renamed 'CONFIG_CLI_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz.inp.yaml' -> './ref/CONFIG_CLI_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz.inp.yaml'
+renamed 'CONFIG_CLI_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz.log' -> './ref/CONFIG_CLI_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz.log'
+renamed 'CONFIG_CLI_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz.yaml' -> './ref/CONFIG_CLI_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz.yaml'
 renamed 'CONFIG_YAML_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz' -> './ref/CONFIG_YAML_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz'
-renamed 'dumpC_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz.yaml' -> './ref/dumpC_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz.yaml'
-renamed 'dumpY_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz.yaml' -> './ref/dumpY_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz.yaml'
-renamed 'YAML_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz.log' -> './ref/YAML_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz.log'
-removed 'input_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz.yaml'
-removed 'CLI_YAML.diff'
+renamed 'CONFIG_YAML_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz.inp.yaml' -> './ref/CONFIG_YAML_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz.inp.yaml'
+renamed 'CONFIG_YAML_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz.log' -> './ref/CONFIG_YAML_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz.log'
+renamed 'CONFIG_YAML_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz.yaml' -> './ref/CONFIG_YAML_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz.yaml'
+removed 'CONFIG_CLI_YAML.diff'
 
+> shape -v --dio=inp,. -i CONFIG_SO4C12_smiles_az -o CLI_CONFIG_SO4C12_smiles_az -x .dlp -r SDS -s ring -l 15 # > CONFIG_SO4C12_smiles_az.log
 
-> shape -v --dio=inp,. -i CONFIG_SO4C12_smiles_az -o CLI_CONFIG_SO4C12_smiles_az -x .dlp -r SDS -s ring -l 15 > CONFIG_SO4C12_smiles_az.log
-Looking for pattern: 'CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS*' -> CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS* ...
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.3 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+Parsing input parameters (from CLI or YAML) ...
+
+WARNING! utils.py.update::
+    Attribute rmin was auto-updated to 1.1936620731892151 due to the changes in one of it's prime attributes
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 1 (number of species read in) - resetting ...
+
+Looking for pattern: 'CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS*' =?= CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS* ...
 CONFOUT = CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A
 SUFFIX = SDS_ring_lr15_cr11.94A
-renamed 'CONFIG_SO4C12_smiles_az.log' -> 'CLI_CONFIG_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.log'
-renamed 'input-dump.yaml' -> 'dumpC_CONFIG_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.yaml'
 
-Input file 'input_CONFIG_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.yaml' not found in ./ nor './inp'!
-Input file 'input_CONFIG_SO4C12_smiles_az_ring.yaml'  not found in ./ neither!
+Input file 'CONFIG_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.inp.yaml' not found in ./ nor './inp'!
+Input file 'CONFIG_SO4C12_smiles_az_SDS_ring.inp.yaml'  not found in ./ neither!
 
 
-Will use 'dumpC_CONFIG_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.yaml' found in ./' ...
+Will use 'CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.inp.yaml' found in ./' ...
 
-'./dumpC_CONFIG_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.yaml' -> 'input_CONFIG_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.yaml'
-'input_CONFIG_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.yaml' -> 'inp/input_CONFIG_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.yaml'
+'./CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.inp.yaml' -> 'CONFIG_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.inp.yaml'
+'CONFIG_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.inp.yaml' -> 'inp/CONFIG_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.inp.yaml'
 
-> shape -v -y input_CONFIG_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.yaml > YAML_CONFIG_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.log
-renamed 'input-dump.yaml' -> 'dumpY_CONFIG_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.yaml'
+> shape -v -y CONFIG_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.inp.yaml # > CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.log
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.3 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+Parsing input parameters (from CLI or YAML) ...
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 1 (number of species read in) - resetting ...
+renamed 'CONFIG_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.inp.yaml' -> 'CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.inp.yaml'
 
 Output file 'ref/CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A' not found! - NEW CLI TEST PENDING
 
@@ -249,34 +486,72 @@ Output file 'ref/CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A' not
 
 Output files 'ref/CONFIG_*_CONFIG_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A' not found! - NEW TEST CASE CREATED
 
-renamed 'CLI_CONFIG_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.log' -> './ref/CLI_CONFIG_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.log'
 renamed 'CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A' -> './ref/CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A'
+renamed 'CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.inp.yaml' -> './ref/CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.inp.yaml'
+renamed 'CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.log' -> './ref/CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.log'
+renamed 'CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.yaml' -> './ref/CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.yaml'
 renamed 'CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A' -> './ref/CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A'
-renamed 'dumpC_CONFIG_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.yaml' -> './ref/dumpC_CONFIG_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.yaml'
-renamed 'dumpY_CONFIG_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.yaml' -> './ref/dumpY_CONFIG_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.yaml'
-renamed 'YAML_CONFIG_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.log' -> './ref/YAML_CONFIG_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.log'
-removed 'input_CONFIG_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.yaml'
-removed 'CLI_YAML.diff'
+renamed 'CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.inp.yaml' -> './ref/CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.inp.yaml'
+renamed 'CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.log' -> './ref/CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.log'
+renamed 'CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.yaml' -> './ref/CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.yaml'
+removed 'CONFIG_CLI_YAML.diff'
 
+> shape -v --dio=inp,. -i CONFIG_SO4C12_smiles_az -o CLI_CONFIG_SO4C12_smiles_az -x .dlp -r SDS -s ball -l 16 --fxz # > CONFIG_SO4C12_smiles_az.log
 
-> shape -v --dio=inp,. -i CONFIG_SO4C12_smiles_az -o CLI_CONFIG_SO4C12_smiles_az -x .dlp -r SDS -s ball -l 16 --fxz > CONFIG_SO4C12_smiles_az.log
-Looking for pattern: 'CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS*' -> CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS* ...
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.3 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+Parsing input parameters (from CLI or YAML) ...
+
+WARNING! utils.py.update::
+    Attribute rmin was auto-updated to 1.2732395447351628 due to the changes in one of it's prime attributes
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 1 (number of species read in) - resetting ...
+
+Looking for pattern: 'CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS*' =?= CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS* ...
 CONFOUT = CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz
 SUFFIX = SDS_ball_nmr80_lr16_cr12.73A_fxz
-renamed 'CONFIG_SO4C12_smiles_az.log' -> 'CLI_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.log'
-renamed 'input-dump.yaml' -> 'dumpC_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.yaml'
 
-Input file 'input_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.yaml' not found in ./ nor './inp'!
-Input file 'input_CONFIG_SO4C12_smiles_az_ball.yaml'  not found in ./ neither!
+Input file 'CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.inp.yaml' not found in ./ nor './inp'!
+Input file 'CONFIG_SO4C12_smiles_az_SDS_ball.inp.yaml'  not found in ./ neither!
 
 
-Will use 'dumpC_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.yaml' found in ./' ...
+Will use 'CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.inp.yaml' found in ./' ...
 
-'./dumpC_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.yaml' -> 'input_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.yaml'
-'input_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.yaml' -> 'inp/input_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.yaml'
+'./CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.inp.yaml' -> 'CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.inp.yaml'
+'CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.inp.yaml' -> 'inp/CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.inp.yaml'
 
-> shape -v -y input_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.yaml > YAML_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.log
-renamed 'input-dump.yaml' -> 'dumpY_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.yaml'
+> shape -v -y CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.inp.yaml # > CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.log
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.3 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+Parsing input parameters (from CLI or YAML) ...
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 1 (number of species read in) - resetting ...
+renamed 'CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.inp.yaml' -> 'CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.inp.yaml'
 
 Output file 'ref/CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz' not found! - NEW CLI TEST PENDING
 
@@ -286,34 +561,72 @@ Output file 'ref/CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73
 
 Output files 'ref/CONFIG_*_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz' not found! - NEW TEST CASE CREATED
 
-renamed 'CLI_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.log' -> './ref/CLI_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.log'
 renamed 'CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz' -> './ref/CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz'
+renamed 'CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.inp.yaml' -> './ref/CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.inp.yaml'
+renamed 'CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.log' -> './ref/CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.log'
+renamed 'CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.yaml' -> './ref/CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.yaml'
 renamed 'CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz' -> './ref/CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz'
-renamed 'dumpC_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.yaml' -> './ref/dumpC_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.yaml'
-renamed 'dumpY_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.yaml' -> './ref/dumpY_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.yaml'
-renamed 'YAML_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.log' -> './ref/YAML_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.log'
-removed 'input_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.yaml'
-removed 'CLI_YAML.diff'
+renamed 'CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.inp.yaml' -> './ref/CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.inp.yaml'
+renamed 'CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.log' -> './ref/CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.log'
+renamed 'CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.yaml' -> './ref/CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.yaml'
+removed 'CONFIG_CLI_YAML.diff'
 
+> shape -v --dio=inp,. -i CONFIG_SO4C12_smiles_az -o CLI_CONFIG_SO4C12_smiles_az -x .dlp -r SDS -s ves -l 16 --fxz --rev # > CONFIG_SO4C12_smiles_az.log
 
-> shape -v --dio=inp,. -i CONFIG_SO4C12_smiles_az -o CLI_CONFIG_SO4C12_smiles_az -x .dlp -r SDS -s ves -l 16 --fxz --rev > CONFIG_SO4C12_smiles_az.log
-Looking for pattern: 'CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS*' -> CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS* ...
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.3 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+Parsing input parameters (from CLI or YAML) ...
+
+WARNING! utils.py.update::
+    Attribute rmin was auto-updated to 1.2732395447351628 due to the changes in one of it's prime attributes
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 1 (number of species read in) - resetting ...
+
+Looking for pattern: 'CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS*' =?= CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS* ...
 CONFOUT = CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev
 SUFFIX = SDS_ves_nmr644_lr16_cr12.73A_fxz_rev
-renamed 'CONFIG_SO4C12_smiles_az.log' -> 'CLI_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.log'
-renamed 'input-dump.yaml' -> 'dumpC_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.yaml'
 
-Input file 'input_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.yaml' not found in ./ nor './inp'!
-Input file 'input_CONFIG_SO4C12_smiles_az_ves.yaml'  not found in ./ neither!
+Input file 'CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.inp.yaml' not found in ./ nor './inp'!
+Input file 'CONFIG_SO4C12_smiles_az_SDS_ves.inp.yaml'  not found in ./ neither!
 
 
-Will use 'dumpC_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.yaml' found in ./' ...
+Will use 'CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.inp.yaml' found in ./' ...
 
-'./dumpC_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.yaml' -> 'input_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.yaml'
-'input_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.yaml' -> 'inp/input_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.yaml'
+'./CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.inp.yaml' -> 'CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.inp.yaml'
+'CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.inp.yaml' -> 'inp/CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.inp.yaml'
 
-> shape -v -y input_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.yaml > YAML_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.log
-renamed 'input-dump.yaml' -> 'dumpY_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.yaml'
+> shape -v -y CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.inp.yaml # > CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.log
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.3 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+Parsing input parameters (from CLI or YAML) ...
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 1 (number of species read in) - resetting ...
+renamed 'CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.inp.yaml' -> 'CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.inp.yaml'
 
 Output file 'ref/CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev' not found! - NEW CLI TEST PENDING
 
@@ -323,34 +636,69 @@ Output file 'ref/CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73
 
 Output files 'ref/CONFIG_*_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev' not found! - NEW TEST CASE CREATED
 
-renamed 'CLI_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.log' -> './ref/CLI_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.log'
 renamed 'CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev' -> './ref/CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev'
+renamed 'CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.inp.yaml' -> './ref/CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.inp.yaml'
+renamed 'CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.log' -> './ref/CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.log'
+renamed 'CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.yaml' -> './ref/CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.yaml'
 renamed 'CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev' -> './ref/CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev'
-renamed 'dumpC_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.yaml' -> './ref/dumpC_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.yaml'
-renamed 'dumpY_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.yaml' -> './ref/dumpY_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.yaml'
-renamed 'YAML_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.log' -> './ref/YAML_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.log'
-removed 'input_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.yaml'
-removed 'CLI_YAML.diff'
+renamed 'CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.inp.yaml' -> './ref/CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.inp.yaml'
+renamed 'CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.log' -> './ref/CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.log'
+renamed 'CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.yaml' -> './ref/CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.yaml'
+removed 'CONFIG_CLI_YAML.diff'
 
+> shape -v --dio=inp,. -i CONFIG_SO4C12_smiles_az -o CLI_CONFIG_SO4C12_smiles_az -x .dlp -r SDS -s rod -l 15 -t 10 --mint=41 --mext=5 --dmin=0.4 --sbuff=2.0 # > CONFIG_SO4C12_smiles_az.log
 
-> shape -v --dio=inp,. -i CONFIG_SO4C12_smiles_az -o CLI_CONFIG_SO4C12_smiles_az -x .dlp -r SDS -s rod -l 15 -t 10 --mint=41 --mext=5 --dmin=0.4 --sbuff=2.0 > CONFIG_SO4C12_smiles_az.log
-Looking for pattern: 'CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS*' -> CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS* ...
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.3 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+Parsing input parameters (from CLI or YAML) ...
+
+WARNING! utils.py.update::
+    Attribute dmin was auto-updated to 0.4 due to the changes in one of it's prime attributes
+
+WARNING! utils.py.update::
+    Attribute rmin was auto-updated to 0.954929658551372 due to the changes in one of it's prime attributes
+
+WARNING! protoshape.py.makeNew::
+    Number of turns per cap in a rod 0 too small - reset to 9
+
+Looking for pattern: 'CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS*' =?= CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS* ...
 CONFOUT = CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A
 SUFFIX = SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A
-renamed 'CONFIG_SO4C12_smiles_az.log' -> 'CLI_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.log'
-renamed 'input-dump.yaml' -> 'dumpC_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml'
 
-Input file 'input_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml' not found in ./ nor './inp'!
-Input file 'input_CONFIG_SO4C12_smiles_az_rod.yaml'  not found in ./ neither!
+Input file 'CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.inp.yaml' not found in ./ nor './inp'!
+Input file 'CONFIG_SO4C12_smiles_az_SDS_rod.inp.yaml'  not found in ./ neither!
 
 
-Will use 'dumpC_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml' found in ./' ...
+Will use 'CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.inp.yaml' found in ./' ...
 
-'./dumpC_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml' -> 'input_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml'
-'input_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml' -> 'inp/input_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml'
+'./CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.inp.yaml' -> 'CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.inp.yaml'
+'CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.inp.yaml' -> 'inp/CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.inp.yaml'
 
-> shape -v -y input_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml > YAML_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.log
-renamed 'input-dump.yaml' -> 'dumpY_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml'
+> shape -v -y CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.inp.yaml # > CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.log
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.3 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+Parsing input parameters (from CLI or YAML) ...
+
+WARNING! protoshape.py.makeNew::
+    Number of turns per cap in a rod 0 too small - reset to 9
+renamed 'CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.inp.yaml' -> 'CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.inp.yaml'
 
 Output file 'ref/CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A' not found! - NEW CLI TEST PENDING
 
@@ -360,71 +708,127 @@ Output file 'ref/CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr1
 
 Output files 'ref/CONFIG_*_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A' not found! - NEW TEST CASE CREATED
 
-renamed 'CLI_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.log' -> './ref/CLI_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.log'
 renamed 'CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A' -> './ref/CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A'
+renamed 'CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.inp.yaml' -> './ref/CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.inp.yaml'
+renamed 'CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.log' -> './ref/CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.log'
+renamed 'CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml' -> './ref/CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml'
 renamed 'CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A' -> './ref/CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A'
-renamed 'dumpC_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml' -> './ref/dumpC_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml'
-renamed 'dumpY_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml' -> './ref/dumpY_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml'
-renamed 'YAML_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.log' -> './ref/YAML_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.log'
-removed 'input_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml'
-removed 'CLI_YAML.diff'
+renamed 'CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.inp.yaml' -> './ref/CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.inp.yaml'
+renamed 'CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.log' -> './ref/CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.log'
+renamed 'CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml' -> './ref/CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml'
+removed 'CONFIG_CLI_YAML.diff'
+
+> shape -v --dio=inp,. -i POPC-single.pdb -o CLI_POPC-single -x .dlp -r POPC -s bilayer --nside 10 --origin=cob # > POPC-single.log
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.3 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+Parsing input parameters (from CLI or YAML) ...
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 1 (number of species read in) - resetting ...
+
+Looking for pattern: 'CONFIG_CLI_POPC-single_POPC*' =?= CONFIG_CLI_POPC-single_POPC* ...
+CONFOUT = CONFIG_CLI_POPC-single_POPC_bilayer_ns10_zs0A_cob
+SUFFIX = POPC_bilayer_ns10_zs0A_cob
+
+Input file 'POPC-single_POPC_bilayer_ns10_zs0A_cob.inp.yaml' not found in ./ nor './inp'!
+Input file 'POPC-single_POPC_bilayer.inp.yaml'  not found in ./ neither!
 
 
-> shape -v --dio=inp,. -i POPC-single.pdb -o CLI_POPC-single -x .dlp -r POPC -s bilayer --nside 10 --origin=cob > POPC-single.log
-Looking for pattern: 'CONFIG_CLI_POPC-single_POPC*' -> CONFIG_CLI_POPC-single_POPC* ...
-CONFOUT = CONFIG_CLI_POPC-single_POPC_bilayer_ns10_zsep0A
-SUFFIX = POPC_bilayer_ns10_zsep0A
-renamed 'POPC-single.log' -> 'CLI_POPC-single_POPC_bilayer_ns10_zsep0A.log'
-renamed 'input-dump.yaml' -> 'dumpC_POPC-single_POPC_bilayer_ns10_zsep0A.yaml'
+Will use 'CONFIG_CLI_POPC-single_POPC_bilayer_ns10_zs0A_cob.inp.yaml' found in ./' ...
 
-Input file 'input_POPC-single_POPC_bilayer_ns10_zsep0A.yaml' not found in ./ nor './inp'!
-Input file 'input_POPC-single_bilayer.yaml'  not found in ./ neither!
+'./CONFIG_CLI_POPC-single_POPC_bilayer_ns10_zs0A_cob.inp.yaml' -> 'POPC-single_POPC_bilayer_ns10_zs0A_cob.inp.yaml'
+'POPC-single_POPC_bilayer_ns10_zs0A_cob.inp.yaml' -> 'inp/POPC-single_POPC_bilayer_ns10_zs0A_cob.inp.yaml'
 
+> shape -v -y POPC-single_POPC_bilayer_ns10_zs0A_cob.inp.yaml # > CONFIG_YAML_POPC-single_POPC_bilayer_ns10_zs0A_cob.log
 
-Will use 'dumpC_POPC-single_POPC_bilayer_ns10_zsep0A.yaml' found in ./' ...
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.3 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
 
-'./dumpC_POPC-single_POPC_bilayer_ns10_zsep0A.yaml' -> 'input_POPC-single_POPC_bilayer_ns10_zsep0A.yaml'
-'input_POPC-single_POPC_bilayer_ns10_zsep0A.yaml' -> 'inp/input_POPC-single_POPC_bilayer_ns10_zsep0A.yaml'
+Parsing input parameters (from CLI or YAML) ...
 
-> shape -v -y input_POPC-single_POPC_bilayer_ns10_zsep0A.yaml > YAML_POPC-single_POPC_bilayer_ns10_zsep0A.log
-renamed 'input-dump.yaml' -> 'dumpY_POPC-single_POPC_bilayer_ns10_zsep0A.yaml'
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 1 (number of species read in) - resetting ...
 
-Output file 'ref/CONFIG_CLI_POPC-single_POPC_bilayer_ns10_zsep0A' not found! - NEW CLI TEST PENDING
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 1 (number of species read in) - resetting ...
+renamed 'POPC-single_POPC_bilayer_ns10_zs0A_cob.inp.yaml' -> 'CONFIG_YAML_POPC-single_POPC_bilayer_ns10_zs0A_cob.inp.yaml'
 
-
-Output file 'ref/CONFIG_YAML_POPC-single_POPC_bilayer_ns10_zsep0A' not found! - NEW YAML TEST PENDING
-
-
-Output files 'ref/CONFIG_*_POPC-single_POPC_bilayer_ns10_zsep0A' not found! - NEW TEST CASE CREATED
-
-renamed 'CLI_POPC-single_POPC_bilayer_ns10_zsep0A.log' -> './ref/CLI_POPC-single_POPC_bilayer_ns10_zsep0A.log'
-renamed 'CONFIG_CLI_POPC-single_POPC_bilayer_ns10_zsep0A' -> './ref/CONFIG_CLI_POPC-single_POPC_bilayer_ns10_zsep0A'
-renamed 'CONFIG_YAML_POPC-single_POPC_bilayer_ns10_zsep0A' -> './ref/CONFIG_YAML_POPC-single_POPC_bilayer_ns10_zsep0A'
-renamed 'dumpC_POPC-single_POPC_bilayer_ns10_zsep0A.yaml' -> './ref/dumpC_POPC-single_POPC_bilayer_ns10_zsep0A.yaml'
-renamed 'dumpY_POPC-single_POPC_bilayer_ns10_zsep0A.yaml' -> './ref/dumpY_POPC-single_POPC_bilayer_ns10_zsep0A.yaml'
-renamed 'YAML_POPC-single_POPC_bilayer_ns10_zsep0A.log' -> './ref/YAML_POPC-single_POPC_bilayer_ns10_zsep0A.log'
-removed 'input_POPC-single_POPC_bilayer_ns10_zsep0A.yaml'
-removed 'CLI_YAML.diff'
+Output file 'ref/CONFIG_CLI_POPC-single_POPC_bilayer_ns10_zs0A_cob' not found! - NEW CLI TEST PENDING
 
 
-> smiles -v --dio=inp,. -i DTA.sml -o CLI_DTA -x .dlp -r NC15H34  > DTA.log
-Looking for pattern: 'CONFIG_CLI_DTA_NC15H34*' -> CONFIG_CLI_DTA_NC15H34* ...
+Output file 'ref/CONFIG_YAML_POPC-single_POPC_bilayer_ns10_zs0A_cob' not found! - NEW YAML TEST PENDING
+
+
+Output files 'ref/CONFIG_*_POPC-single_POPC_bilayer_ns10_zs0A_cob' not found! - NEW TEST CASE CREATED
+
+renamed 'CONFIG_CLI_POPC-single_POPC_bilayer_ns10_zs0A_cob' -> './ref/CONFIG_CLI_POPC-single_POPC_bilayer_ns10_zs0A_cob'
+renamed 'CONFIG_CLI_POPC-single_POPC_bilayer_ns10_zs0A_cob.inp.yaml' -> './ref/CONFIG_CLI_POPC-single_POPC_bilayer_ns10_zs0A_cob.inp.yaml'
+renamed 'CONFIG_CLI_POPC-single_POPC_bilayer_ns10_zs0A_cob.log' -> './ref/CONFIG_CLI_POPC-single_POPC_bilayer_ns10_zs0A_cob.log'
+renamed 'CONFIG_CLI_POPC-single_POPC_bilayer_ns10_zs0A_cob.yaml' -> './ref/CONFIG_CLI_POPC-single_POPC_bilayer_ns10_zs0A_cob.yaml'
+renamed 'CONFIG_YAML_POPC-single_POPC_bilayer_ns10_zs0A_cob' -> './ref/CONFIG_YAML_POPC-single_POPC_bilayer_ns10_zs0A_cob'
+renamed 'CONFIG_YAML_POPC-single_POPC_bilayer_ns10_zs0A_cob.inp.yaml' -> './ref/CONFIG_YAML_POPC-single_POPC_bilayer_ns10_zs0A_cob.inp.yaml'
+renamed 'CONFIG_YAML_POPC-single_POPC_bilayer_ns10_zs0A_cob.log' -> './ref/CONFIG_YAML_POPC-single_POPC_bilayer_ns10_zs0A_cob.log'
+renamed 'CONFIG_YAML_POPC-single_POPC_bilayer_ns10_zs0A_cob.yaml' -> './ref/CONFIG_YAML_POPC-single_POPC_bilayer_ns10_zs0A_cob.yaml'
+removed 'CONFIG_CLI_YAML.diff'
+
+> smiles -v --dio=inp,. -i DTA.sml -o CLI_DTA -x .dlp -r NC15H34  # > DTA.log
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.3 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+
+Looking for pattern: 'CONFIG_CLI_DTA_NC15H34*' =?= CONFIG_CLI_DTA_NC15H34* ...
 CONFOUT = CONFIG_CLI_DTA_NC15H34_smiles
 SUFFIX = NC15H34_smiles
-renamed 'DTA.log' -> 'CLI_DTA_NC15H34_smiles.log'
-renamed 'input-dump.yaml' -> 'dumpC_DTA_NC15H34_smiles.yaml'
 
-Input file 'input_DTA_NC15H34_smiles.yaml' not found in ./ nor './inp'!
-Input file 'input_DTA_smiles.yaml'  not found in ./ neither!
+Input file 'DTA_NC15H34_smiles.inp.yaml' not found in ./ nor './inp'!
+Input file 'DTA_NC15H34_smiles.inp.yaml'  not found in ./ neither!
 
 
-Will use 'dumpC_DTA_NC15H34_smiles.yaml' found in ./' ...
+Will use 'CONFIG_CLI_DTA_NC15H34_smiles.inp.yaml' found in ./' ...
 
-'./dumpC_DTA_NC15H34_smiles.yaml' -> 'input_DTA_NC15H34_smiles.yaml'
-'input_DTA_NC15H34_smiles.yaml' -> 'inp/input_DTA_NC15H34_smiles.yaml'
+'./CONFIG_CLI_DTA_NC15H34_smiles.inp.yaml' -> 'DTA_NC15H34_smiles.inp.yaml'
+'DTA_NC15H34_smiles.inp.yaml' -> 'inp/DTA_NC15H34_smiles.inp.yaml'
 
-> smiles -v -y input_DTA_NC15H34_smiles.yaml > YAML_DTA_NC15H34_smiles.log
-renamed 'input-dump.yaml' -> 'dumpY_DTA_NC15H34_smiles.yaml'
+> smiles -v -y DTA_NC15H34_smiles.inp.yaml # > CONFIG_YAML_DTA_NC15H34_smiles.log
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.3 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+renamed 'DTA_NC15H34_smiles.inp.yaml' -> 'CONFIG_YAML_DTA_NC15H34_smiles.inp.yaml'
 
 Output file 'ref/CONFIG_CLI_DTA_NC15H34_smiles' not found! - NEW CLI TEST PENDING
 
@@ -434,34 +838,55 @@ Output file 'ref/CONFIG_YAML_DTA_NC15H34_smiles' not found! - NEW YAML TEST PEND
 
 Output files 'ref/CONFIG_*_DTA_NC15H34_smiles' not found! - NEW TEST CASE CREATED
 
-renamed 'CLI_DTA_NC15H34_smiles.log' -> './ref/CLI_DTA_NC15H34_smiles.log'
 renamed 'CONFIG_CLI_DTA_NC15H34_smiles' -> './ref/CONFIG_CLI_DTA_NC15H34_smiles'
+renamed 'CONFIG_CLI_DTA_NC15H34_smiles.inp.yaml' -> './ref/CONFIG_CLI_DTA_NC15H34_smiles.inp.yaml'
+renamed 'CONFIG_CLI_DTA_NC15H34_smiles.log' -> './ref/CONFIG_CLI_DTA_NC15H34_smiles.log'
+renamed 'CONFIG_CLI_DTA_NC15H34_smiles.yaml' -> './ref/CONFIG_CLI_DTA_NC15H34_smiles.yaml'
 renamed 'CONFIG_YAML_DTA_NC15H34_smiles' -> './ref/CONFIG_YAML_DTA_NC15H34_smiles'
-renamed 'dumpC_DTA_NC15H34_smiles.yaml' -> './ref/dumpC_DTA_NC15H34_smiles.yaml'
-renamed 'dumpY_DTA_NC15H34_smiles.yaml' -> './ref/dumpY_DTA_NC15H34_smiles.yaml'
-renamed 'YAML_DTA_NC15H34_smiles.log' -> './ref/YAML_DTA_NC15H34_smiles.log'
-removed 'input_DTA_NC15H34_smiles.yaml'
-removed 'CLI_YAML.diff'
+renamed 'CONFIG_YAML_DTA_NC15H34_smiles.inp.yaml' -> './ref/CONFIG_YAML_DTA_NC15H34_smiles.inp.yaml'
+renamed 'CONFIG_YAML_DTA_NC15H34_smiles.log' -> './ref/CONFIG_YAML_DTA_NC15H34_smiles.log'
+renamed 'CONFIG_YAML_DTA_NC15H34_smiles.yaml' -> './ref/CONFIG_YAML_DTA_NC15H34_smiles.yaml'
+removed 'CONFIG_CLI_YAML.diff'
+
+> smiles -v --dio=inp,. -i DTA.sml -o CLI_DTA -x .dlp -r C15H34N --alignz # > DTA.log
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.3 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
 
 
-> smiles -v --dio=inp,. -i DTA.sml -o CLI_DTA -x .dlp -r C15H34N --alignz > DTA.log
-Looking for pattern: 'CONFIG_CLI_DTA_C15H34N*' -> CONFIG_CLI_DTA_C15H34N* ...
+Looking for pattern: 'CONFIG_CLI_DTA_C15H34N*' =?= CONFIG_CLI_DTA_C15H34N* ...
 CONFOUT = CONFIG_CLI_DTA_C15H34N_smiles_az
 SUFFIX = C15H34N_smiles_az
-renamed 'DTA.log' -> 'CLI_DTA_C15H34N_smiles_az.log'
-renamed 'input-dump.yaml' -> 'dumpC_DTA_C15H34N_smiles_az.yaml'
 
-Input file 'input_DTA_C15H34N_smiles_az.yaml' not found in ./ nor './inp'!
-Input file 'input_DTA_smiles.yaml'  not found in ./ neither!
+Input file 'DTA_C15H34N_smiles_az.inp.yaml' not found in ./ nor './inp'!
+Input file 'DTA_C15H34N_smiles.inp.yaml'  not found in ./ neither!
 
 
-Will use 'dumpC_DTA_C15H34N_smiles_az.yaml' found in ./' ...
+Will use 'CONFIG_CLI_DTA_C15H34N_smiles_az.inp.yaml' found in ./' ...
 
-'./dumpC_DTA_C15H34N_smiles_az.yaml' -> 'input_DTA_C15H34N_smiles_az.yaml'
-'input_DTA_C15H34N_smiles_az.yaml' -> 'inp/input_DTA_C15H34N_smiles_az.yaml'
+'./CONFIG_CLI_DTA_C15H34N_smiles_az.inp.yaml' -> 'DTA_C15H34N_smiles_az.inp.yaml'
+'DTA_C15H34N_smiles_az.inp.yaml' -> 'inp/DTA_C15H34N_smiles_az.inp.yaml'
 
-> smiles -v -y input_DTA_C15H34N_smiles_az.yaml > YAML_DTA_C15H34N_smiles_az.log
-renamed 'input-dump.yaml' -> 'dumpY_DTA_C15H34N_smiles_az.yaml'
+> smiles -v -y DTA_C15H34N_smiles_az.inp.yaml # > CONFIG_YAML_DTA_C15H34N_smiles_az.log
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.3 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+renamed 'DTA_C15H34N_smiles_az.inp.yaml' -> 'CONFIG_YAML_DTA_C15H34N_smiles_az.inp.yaml'
 
 Output file 'ref/CONFIG_CLI_DTA_C15H34N_smiles_az' not found! - NEW CLI TEST PENDING
 
@@ -471,34 +896,55 @@ Output file 'ref/CONFIG_YAML_DTA_C15H34N_smiles_az' not found! - NEW YAML TEST P
 
 Output files 'ref/CONFIG_*_DTA_C15H34N_smiles_az' not found! - NEW TEST CASE CREATED
 
-renamed 'CLI_DTA_C15H34N_smiles_az.log' -> './ref/CLI_DTA_C15H34N_smiles_az.log'
 renamed 'CONFIG_CLI_DTA_C15H34N_smiles_az' -> './ref/CONFIG_CLI_DTA_C15H34N_smiles_az'
+renamed 'CONFIG_CLI_DTA_C15H34N_smiles_az.inp.yaml' -> './ref/CONFIG_CLI_DTA_C15H34N_smiles_az.inp.yaml'
+renamed 'CONFIG_CLI_DTA_C15H34N_smiles_az.log' -> './ref/CONFIG_CLI_DTA_C15H34N_smiles_az.log'
+renamed 'CONFIG_CLI_DTA_C15H34N_smiles_az.yaml' -> './ref/CONFIG_CLI_DTA_C15H34N_smiles_az.yaml'
 renamed 'CONFIG_YAML_DTA_C15H34N_smiles_az' -> './ref/CONFIG_YAML_DTA_C15H34N_smiles_az'
-renamed 'dumpC_DTA_C15H34N_smiles_az.yaml' -> './ref/dumpC_DTA_C15H34N_smiles_az.yaml'
-renamed 'dumpY_DTA_C15H34N_smiles_az.yaml' -> './ref/dumpY_DTA_C15H34N_smiles_az.yaml'
-renamed 'YAML_DTA_C15H34N_smiles_az.log' -> './ref/YAML_DTA_C15H34N_smiles_az.log'
-removed 'input_DTA_C15H34N_smiles_az.yaml'
-removed 'CLI_YAML.diff'
+renamed 'CONFIG_YAML_DTA_C15H34N_smiles_az.inp.yaml' -> './ref/CONFIG_YAML_DTA_C15H34N_smiles_az.inp.yaml'
+renamed 'CONFIG_YAML_DTA_C15H34N_smiles_az.log' -> './ref/CONFIG_YAML_DTA_C15H34N_smiles_az.log'
+renamed 'CONFIG_YAML_DTA_C15H34N_smiles_az.yaml' -> './ref/CONFIG_YAML_DTA_C15H34N_smiles_az.yaml'
+removed 'CONFIG_CLI_YAML.diff'
+
+> smiles -v --dio=inp,. -i SDS-DTA.sml -o CLI_SDS-DTA -x .dlp -r SDS,DTA  # > SDS-DTA.log
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.3 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
 
 
-> smiles -v --dio=inp,. -i SDS-DTA.sml -o CLI_SDS-DTA -x .dlp -r SDS,DTA  > SDS-DTA.log
-Looking for pattern: 'CONFIG_CLI_SDS-DTA_SDS,DTA*' -> CONFIG_CLI_SDS-DTA_SDS-DTA* ...
+Looking for pattern: 'CONFIG_CLI_SDS-DTA_SDS,DTA*' =?= CONFIG_CLI_SDS-DTA_SDS-DTA* ...
 CONFOUT = CONFIG_CLI_SDS-DTA_SDS-DTA_smiles
 SUFFIX = SDS-DTA_smiles
-renamed 'SDS-DTA.log' -> 'CLI_SDS-DTA_SDS-DTA_smiles.log'
-renamed 'input-dump.yaml' -> 'dumpC_SDS-DTA_SDS-DTA_smiles.yaml'
 
-Input file 'input_SDS-DTA_SDS-DTA_smiles.yaml' not found in ./ nor './inp'!
-Input file 'input_SDS-DTA_smiles.yaml'  not found in ./ neither!
+Input file 'SDS-DTA_SDS-DTA_smiles.inp.yaml' not found in ./ nor './inp'!
+Input file 'SDS-DTA_SDS,DTA_smiles.inp.yaml'  not found in ./ neither!
 
 
-Will use 'dumpC_SDS-DTA_SDS-DTA_smiles.yaml' found in ./' ...
+Will use 'CONFIG_CLI_SDS-DTA_SDS-DTA_smiles.inp.yaml' found in ./' ...
 
-'./dumpC_SDS-DTA_SDS-DTA_smiles.yaml' -> 'input_SDS-DTA_SDS-DTA_smiles.yaml'
-'input_SDS-DTA_SDS-DTA_smiles.yaml' -> 'inp/input_SDS-DTA_SDS-DTA_smiles.yaml'
+'./CONFIG_CLI_SDS-DTA_SDS-DTA_smiles.inp.yaml' -> 'SDS-DTA_SDS-DTA_smiles.inp.yaml'
+'SDS-DTA_SDS-DTA_smiles.inp.yaml' -> 'inp/SDS-DTA_SDS-DTA_smiles.inp.yaml'
 
-> smiles -v -y input_SDS-DTA_SDS-DTA_smiles.yaml > YAML_SDS-DTA_SDS-DTA_smiles.log
-renamed 'input-dump.yaml' -> 'dumpY_SDS-DTA_SDS-DTA_smiles.yaml'
+> smiles -v -y SDS-DTA_SDS-DTA_smiles.inp.yaml # > CONFIG_YAML_SDS-DTA_SDS-DTA_smiles.log
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.3 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+renamed 'SDS-DTA_SDS-DTA_smiles.inp.yaml' -> 'CONFIG_YAML_SDS-DTA_SDS-DTA_smiles.inp.yaml'
 
 Output file 'ref/CONFIG_CLI_SDS-DTA_SDS-DTA_smiles' not found! - NEW CLI TEST PENDING
 
@@ -508,34 +954,72 @@ Output file 'ref/CONFIG_YAML_SDS-DTA_SDS-DTA_smiles' not found! - NEW YAML TEST 
 
 Output files 'ref/CONFIG_*_SDS-DTA_SDS-DTA_smiles' not found! - NEW TEST CASE CREATED
 
-renamed 'CLI_SDS-DTA_SDS-DTA_smiles.log' -> './ref/CLI_SDS-DTA_SDS-DTA_smiles.log'
 renamed 'CONFIG_CLI_SDS-DTA_SDS-DTA_smiles' -> './ref/CONFIG_CLI_SDS-DTA_SDS-DTA_smiles'
+renamed 'CONFIG_CLI_SDS-DTA_SDS-DTA_smiles.inp.yaml' -> './ref/CONFIG_CLI_SDS-DTA_SDS-DTA_smiles.inp.yaml'
+renamed 'CONFIG_CLI_SDS-DTA_SDS-DTA_smiles.log' -> './ref/CONFIG_CLI_SDS-DTA_SDS-DTA_smiles.log'
+renamed 'CONFIG_CLI_SDS-DTA_SDS-DTA_smiles.yaml' -> './ref/CONFIG_CLI_SDS-DTA_SDS-DTA_smiles.yaml'
 renamed 'CONFIG_YAML_SDS-DTA_SDS-DTA_smiles' -> './ref/CONFIG_YAML_SDS-DTA_SDS-DTA_smiles'
-renamed 'dumpC_SDS-DTA_SDS-DTA_smiles.yaml' -> './ref/dumpC_SDS-DTA_SDS-DTA_smiles.yaml'
-renamed 'dumpY_SDS-DTA_SDS-DTA_smiles.yaml' -> './ref/dumpY_SDS-DTA_SDS-DTA_smiles.yaml'
-renamed 'YAML_SDS-DTA_SDS-DTA_smiles.log' -> './ref/YAML_SDS-DTA_SDS-DTA_smiles.log'
-removed 'input_SDS-DTA_SDS-DTA_smiles.yaml'
-removed 'CLI_YAML.diff'
+renamed 'CONFIG_YAML_SDS-DTA_SDS-DTA_smiles.inp.yaml' -> './ref/CONFIG_YAML_SDS-DTA_SDS-DTA_smiles.inp.yaml'
+renamed 'CONFIG_YAML_SDS-DTA_SDS-DTA_smiles.log' -> './ref/CONFIG_YAML_SDS-DTA_SDS-DTA_smiles.log'
+renamed 'CONFIG_YAML_SDS-DTA_SDS-DTA_smiles.yaml' -> './ref/CONFIG_YAML_SDS-DTA_SDS-DTA_smiles.yaml'
+removed 'CONFIG_CLI_YAML.diff'
 
+> shape -v --dio=inp,. -i CONFIG_NC15H34_smiles_az -o CLI_CONFIG_NC15H34_smiles_az -x .dlp -r DTA -s ring -l 15 # > CONFIG_NC15H34_smiles_az.log
 
-> shape -v --dio=inp,. -i CONFIG_NC15H34_smiles_az -o CLI_CONFIG_NC15H34_smiles_az -x .dlp -r DTA -s ring -l 15 > CONFIG_NC15H34_smiles_az.log
-Looking for pattern: 'CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA*' -> CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA* ...
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.3 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+Parsing input parameters (from CLI or YAML) ...
+
+WARNING! utils.py.update::
+    Attribute rmin was auto-updated to 1.1936620731892151 due to the changes in one of it's prime attributes
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 1 (number of species read in) - resetting ...
+
+Looking for pattern: 'CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA*' =?= CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA* ...
 CONFOUT = CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A
 SUFFIX = DTA_ring_lr15_cr11.94A
-renamed 'CONFIG_NC15H34_smiles_az.log' -> 'CLI_CONFIG_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.log'
-renamed 'input-dump.yaml' -> 'dumpC_CONFIG_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.yaml'
 
-Input file 'input_CONFIG_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.yaml' not found in ./ nor './inp'!
-Input file 'input_CONFIG_NC15H34_smiles_az_ring.yaml'  not found in ./ neither!
+Input file 'CONFIG_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.inp.yaml' not found in ./ nor './inp'!
+Input file 'CONFIG_NC15H34_smiles_az_DTA_ring.inp.yaml'  not found in ./ neither!
 
 
-Will use 'dumpC_CONFIG_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.yaml' found in ./' ...
+Will use 'CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.inp.yaml' found in ./' ...
 
-'./dumpC_CONFIG_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.yaml' -> 'input_CONFIG_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.yaml'
-'input_CONFIG_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.yaml' -> 'inp/input_CONFIG_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.yaml'
+'./CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.inp.yaml' -> 'CONFIG_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.inp.yaml'
+'CONFIG_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.inp.yaml' -> 'inp/CONFIG_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.inp.yaml'
 
-> shape -v -y input_CONFIG_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.yaml > YAML_CONFIG_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.log
-renamed 'input-dump.yaml' -> 'dumpY_CONFIG_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.yaml'
+> shape -v -y CONFIG_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.inp.yaml # > CONFIG_YAML_CONFIG_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.log
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.3 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+Parsing input parameters (from CLI or YAML) ...
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 1 (number of species read in) - resetting ...
+renamed 'CONFIG_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.inp.yaml' -> 'CONFIG_YAML_CONFIG_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.inp.yaml'
 
 Output file 'ref/CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A' not found! - NEW CLI TEST PENDING
 
@@ -545,34 +1029,72 @@ Output file 'ref/CONFIG_YAML_CONFIG_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A' no
 
 Output files 'ref/CONFIG_*_CONFIG_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A' not found! - NEW TEST CASE CREATED
 
-renamed 'CLI_CONFIG_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.log' -> './ref/CLI_CONFIG_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.log'
 renamed 'CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A' -> './ref/CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A'
+renamed 'CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.inp.yaml' -> './ref/CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.inp.yaml'
+renamed 'CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.log' -> './ref/CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.log'
+renamed 'CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.yaml' -> './ref/CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.yaml'
 renamed 'CONFIG_YAML_CONFIG_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A' -> './ref/CONFIG_YAML_CONFIG_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A'
-renamed 'dumpC_CONFIG_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.yaml' -> './ref/dumpC_CONFIG_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.yaml'
-renamed 'dumpY_CONFIG_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.yaml' -> './ref/dumpY_CONFIG_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.yaml'
-renamed 'YAML_CONFIG_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.log' -> './ref/YAML_CONFIG_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.log'
-removed 'input_CONFIG_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.yaml'
-removed 'CLI_YAML.diff'
+renamed 'CONFIG_YAML_CONFIG_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.inp.yaml' -> './ref/CONFIG_YAML_CONFIG_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.inp.yaml'
+renamed 'CONFIG_YAML_CONFIG_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.log' -> './ref/CONFIG_YAML_CONFIG_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.log'
+renamed 'CONFIG_YAML_CONFIG_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.yaml' -> './ref/CONFIG_YAML_CONFIG_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.yaml'
+removed 'CONFIG_CLI_YAML.diff'
 
+> shape -v --dio=inp,. -i CONFIG_NC15H34_smiles_az -o CLI_CONFIG_NC15H34_smiles_az -x .dlp -r DTA -s ball -l 15 --rev # > CONFIG_NC15H34_smiles_az.log
 
-> shape -v --dio=inp,. -i CONFIG_NC15H34_smiles_az -o CLI_CONFIG_NC15H34_smiles_az -x .dlp -r DTA -s ball -l 15 --rev > CONFIG_NC15H34_smiles_az.log
-Looking for pattern: 'CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA*' -> CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA* ...
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.3 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+Parsing input parameters (from CLI or YAML) ...
+
+WARNING! utils.py.update::
+    Attribute rmin was auto-updated to 1.1936620731892151 due to the changes in one of it's prime attributes
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 1 (number of species read in) - resetting ...
+
+Looking for pattern: 'CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA*' =?= CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA* ...
 CONFOUT = CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev
 SUFFIX = DTA_ball_nmr64_lr15_cr11.94A_rev
-renamed 'CONFIG_NC15H34_smiles_az.log' -> 'CLI_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.log'
-renamed 'input-dump.yaml' -> 'dumpC_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.yaml'
 
-Input file 'input_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.yaml' not found in ./ nor './inp'!
-Input file 'input_CONFIG_NC15H34_smiles_az_ball.yaml'  not found in ./ neither!
+Input file 'CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.inp.yaml' not found in ./ nor './inp'!
+Input file 'CONFIG_NC15H34_smiles_az_DTA_ball.inp.yaml'  not found in ./ neither!
 
 
-Will use 'dumpC_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.yaml' found in ./' ...
+Will use 'CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.inp.yaml' found in ./' ...
 
-'./dumpC_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.yaml' -> 'input_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.yaml'
-'input_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.yaml' -> 'inp/input_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.yaml'
+'./CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.inp.yaml' -> 'CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.inp.yaml'
+'CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.inp.yaml' -> 'inp/CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.inp.yaml'
 
-> shape -v -y input_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.yaml > YAML_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.log
-renamed 'input-dump.yaml' -> 'dumpY_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.yaml'
+> shape -v -y CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.inp.yaml # > CONFIG_YAML_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.log
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.3 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+Parsing input parameters (from CLI or YAML) ...
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 1 (number of species read in) - resetting ...
+renamed 'CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.inp.yaml' -> 'CONFIG_YAML_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.inp.yaml'
 
 Output file 'ref/CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev' not found! - NEW CLI TEST PENDING
 
@@ -582,34 +1104,72 @@ Output file 'ref/CONFIG_YAML_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.9
 
 Output files 'ref/CONFIG_*_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev' not found! - NEW TEST CASE CREATED
 
-renamed 'CLI_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.log' -> './ref/CLI_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.log'
 renamed 'CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev' -> './ref/CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev'
+renamed 'CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.inp.yaml' -> './ref/CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.inp.yaml'
+renamed 'CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.log' -> './ref/CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.log'
+renamed 'CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.yaml' -> './ref/CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.yaml'
 renamed 'CONFIG_YAML_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev' -> './ref/CONFIG_YAML_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev'
-renamed 'dumpC_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.yaml' -> './ref/dumpC_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.yaml'
-renamed 'dumpY_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.yaml' -> './ref/dumpY_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.yaml'
-renamed 'YAML_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.log' -> './ref/YAML_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.log'
-removed 'input_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.yaml'
-removed 'CLI_YAML.diff'
+renamed 'CONFIG_YAML_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.inp.yaml' -> './ref/CONFIG_YAML_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.inp.yaml'
+renamed 'CONFIG_YAML_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.log' -> './ref/CONFIG_YAML_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.log'
+renamed 'CONFIG_YAML_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.yaml' -> './ref/CONFIG_YAML_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.yaml'
+removed 'CONFIG_CLI_YAML.diff'
 
+> shape -v --dio=inp,. -i CONFIG_NC15H34_smiles_az -o CLI_CONFIG_NC15H34_smiles_az -x .dlp -r DTA -s rod -l 16 --fxz  --mint=0 --mext=46 # > CONFIG_NC15H34_smiles_az.log
 
-> shape -v --dio=inp,. -i CONFIG_NC15H34_smiles_az -o CLI_CONFIG_NC15H34_smiles_az -x .dlp -r DTA -s rod -l 16 --fxz  --mint=0 --mext=46 > CONFIG_NC15H34_smiles_az.log
-Looking for pattern: 'CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA*' -> CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA* ...
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.3 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+Parsing input parameters (from CLI or YAML) ...
+
+WARNING! utils.py.update::
+    Attribute rmin was auto-updated to 1.2732395447351628 due to the changes in one of it's prime attributes
+
+WARNING! protoshape.py.makeNew::
+    Number of turns per cap in a rod 0 too small - reset to 9
+
+WARNING! protoshape.py.makeNew::
+    Number of rings in a rod 0 too small - reset to 1
+
+Looking for pattern: 'CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA*' =?= CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA* ...
 CONFOUT = CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz
 SUFFIX = DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz
-renamed 'CONFIG_NC15H34_smiles_az.log' -> 'CLI_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.log'
-renamed 'input-dump.yaml' -> 'dumpC_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.yaml'
 
-Input file 'input_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.yaml' not found in ./ nor './inp'!
-Input file 'input_CONFIG_NC15H34_smiles_az_rod.yaml'  not found in ./ neither!
+Input file 'CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.inp.yaml' not found in ./ nor './inp'!
+Input file 'CONFIG_NC15H34_smiles_az_DTA_rod.inp.yaml'  not found in ./ neither!
 
 
-Will use 'dumpC_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.yaml' found in ./' ...
+Will use 'CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.inp.yaml' found in ./' ...
 
-'./dumpC_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.yaml' -> 'input_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.yaml'
-'input_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.yaml' -> 'inp/input_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.yaml'
+'./CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.inp.yaml' -> 'CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.inp.yaml'
+'CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.inp.yaml' -> 'inp/CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.inp.yaml'
 
-> shape -v -y input_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.yaml > YAML_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.log
-renamed 'input-dump.yaml' -> 'dumpY_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.yaml'
+> shape -v -y CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.inp.yaml # > CONFIG_YAML_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.log
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.3 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+Parsing input parameters (from CLI or YAML) ...
+
+WARNING! protoshape.py.makeNew::
+    Number of turns per cap in a rod 0 too small - reset to 9
+
+WARNING! protoshape.py.makeNew::
+    Number of rings in a rod 0 too small - reset to 1
+renamed 'CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.inp.yaml' -> 'CONFIG_YAML_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.inp.yaml'
 
 Output file 'ref/CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz' not found! - NEW CLI TEST PENDING
 
@@ -619,34 +1179,72 @@ Output file 'ref/CONFIG_YAML_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr1
 
 Output files 'ref/CONFIG_*_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz' not found! - NEW TEST CASE CREATED
 
-renamed 'CLI_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.log' -> './ref/CLI_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.log'
 renamed 'CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz' -> './ref/CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz'
+renamed 'CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.inp.yaml' -> './ref/CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.inp.yaml'
+renamed 'CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.log' -> './ref/CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.log'
+renamed 'CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.yaml' -> './ref/CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.yaml'
 renamed 'CONFIG_YAML_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz' -> './ref/CONFIG_YAML_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz'
-renamed 'dumpC_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.yaml' -> './ref/dumpC_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.yaml'
-renamed 'dumpY_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.yaml' -> './ref/dumpY_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.yaml'
-renamed 'YAML_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.log' -> './ref/YAML_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.log'
-removed 'input_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.yaml'
-removed 'CLI_YAML.diff'
+renamed 'CONFIG_YAML_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.inp.yaml' -> './ref/CONFIG_YAML_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.inp.yaml'
+renamed 'CONFIG_YAML_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.log' -> './ref/CONFIG_YAML_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.log'
+renamed 'CONFIG_YAML_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.yaml' -> './ref/CONFIG_YAML_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.yaml'
+removed 'CONFIG_CLI_YAML.diff'
 
+> shape -v --dio=inp,. -i NC15H34_smiles_az.gro -o CLI_NC15H34_smiles_az -x .dlp -r DTA -s ves -l 16 --fxz # > NC15H34_smiles_az.log
 
-> shape -v --dio=inp,. -i NC15H34_smiles_az.gro -o CLI_NC15H34_smiles_az -x .dlp -r DTA -s ves -l 16 --fxz > NC15H34_smiles_az.log
-Looking for pattern: 'CONFIG_CLI_NC15H34_smiles_az_DTA*' -> CONFIG_CLI_NC15H34_smiles_az_DTA* ...
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.3 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+Parsing input parameters (from CLI or YAML) ...
+
+WARNING! utils.py.update::
+    Attribute rmin was auto-updated to 1.2732395447351628 due to the changes in one of it's prime attributes
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 1 (number of species read in) - resetting ...
+
+Looking for pattern: 'CONFIG_CLI_NC15H34_smiles_az_DTA*' =?= CONFIG_CLI_NC15H34_smiles_az_DTA* ...
 CONFOUT = CONFIG_CLI_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz
 SUFFIX = DTA_ves_nmr588_lr16_cr12.73A_fxz
-renamed 'NC15H34_smiles_az.log' -> 'CLI_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.log'
-renamed 'input-dump.yaml' -> 'dumpC_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.yaml'
 
-Input file 'input_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.yaml' not found in ./ nor './inp'!
-Input file 'input_NC15H34_smiles_az_ves.yaml'  not found in ./ neither!
+Input file 'NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.inp.yaml' not found in ./ nor './inp'!
+Input file 'NC15H34_smiles_az_DTA_ves.inp.yaml'  not found in ./ neither!
 
 
-Will use 'dumpC_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.yaml' found in ./' ...
+Will use 'CONFIG_CLI_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.inp.yaml' found in ./' ...
 
-'./dumpC_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.yaml' -> 'input_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.yaml'
-'input_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.yaml' -> 'inp/input_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.yaml'
+'./CONFIG_CLI_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.inp.yaml' -> 'NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.inp.yaml'
+'NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.inp.yaml' -> 'inp/NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.inp.yaml'
 
-> shape -v -y input_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.yaml > YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.log
-renamed 'input-dump.yaml' -> 'dumpY_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.yaml'
+> shape -v -y NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.inp.yaml # > CONFIG_YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.log
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.3 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+Parsing input parameters (from CLI or YAML) ...
+
+WARNING! utils.py._backbone_director::
+    The number of mint indices 0 < 1 (number of species read in) - resetting ...
+
+WARNING! utils.py._backbone_director::
+    The number of mext indices 0 < 1 (number of species read in) - resetting ...
+renamed 'NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.inp.yaml' -> 'CONFIG_YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.inp.yaml'
 
 Output file 'ref/CONFIG_CLI_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz' not found! - NEW CLI TEST PENDING
 
@@ -656,11 +1254,12 @@ Output file 'ref/CONFIG_YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz'
 
 Output files 'ref/CONFIG_*_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz' not found! - NEW TEST CASE CREATED
 
-renamed 'CLI_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.log' -> './ref/CLI_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.log'
 renamed 'CONFIG_CLI_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz' -> './ref/CONFIG_CLI_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz'
+renamed 'CONFIG_CLI_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.inp.yaml' -> './ref/CONFIG_CLI_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.inp.yaml'
+renamed 'CONFIG_CLI_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.log' -> './ref/CONFIG_CLI_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.log'
+renamed 'CONFIG_CLI_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.yaml' -> './ref/CONFIG_CLI_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.yaml'
 renamed 'CONFIG_YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz' -> './ref/CONFIG_YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz'
-renamed 'dumpC_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.yaml' -> './ref/dumpC_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.yaml'
-renamed 'dumpY_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.yaml' -> './ref/dumpY_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.yaml'
-renamed 'YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.log' -> './ref/YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.log'
-removed 'input_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.yaml'
-removed 'CLI_YAML.diff'
+renamed 'CONFIG_YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.inp.yaml' -> './ref/CONFIG_YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.inp.yaml'
+renamed 'CONFIG_YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.log' -> './ref/CONFIG_YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.log'
+renamed 'CONFIG_YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.yaml' -> './ref/CONFIG_YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.yaml'
+removed 'CONFIG_CLI_YAML.diff'

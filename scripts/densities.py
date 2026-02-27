@@ -1,15 +1,15 @@
-import logging
 import os
 import sys
 
 from shapes.basics.input import InputParser
 from shapes.basics.options import Options
-from shapes.basics.utils import Generator, LogListener, configure_logging
+from shapes.basics.utils import Generator, LogListener, LogConfiguration
 
 
 def main(argv: list[str] = sys.argv):
-    
-    logger = configure_logging()
+    log_file = "densities.log"
+    logger = LogConfiguration(file_name=log_file).logger
+    #logger = LogConfiguration().logger
 
     options = Options()
     inpPars = InputParser()
@@ -17,6 +17,7 @@ def main(argv: list[str] = sys.argv):
     options.shape.add_listener(listener)
     options.molecule.add_listener(listener)
 
+    logger.info("Parsing input parameters (from CLI or YAML) ...")
     try:
         options = inpPars.parseCLI(argv, options)
         listener = LogListener()
@@ -24,7 +25,7 @@ def main(argv: list[str] = sys.argv):
     except Exception as e:
         logger.exception(e)
         logger.error("FULL STOP!!!")
-        logger.error(f"Try '{os.path.basename(argv[0])} --help'\n")
+        logger.error(f"Try '{os.path.basename(argv[0])} --help'")
         sys.exit(1)
 
     try:
@@ -37,6 +38,7 @@ def main(argv: list[str] = sys.argv):
         logger.exception(e)
         sys.exit(2)
 
+    os.rename(log_file, f"{gen.writer_handler.dfout}.log")
 
 if __name__ == "__main__":
     main()

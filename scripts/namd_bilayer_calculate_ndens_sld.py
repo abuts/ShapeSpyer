@@ -27,14 +27,14 @@ Options:
 #                                                #
 #  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
-#  Contrib: Dr Valeria Losasso (c) 2024          #
-#           BSc Saul Beck (c) 2024               #
+#  Contrib: Dr Valeria Losasso (c) 2024 - 2025   #
+#          BSc Saul Beck (c) Sep 2024 - Feb 2025 #
 #                                                #
 ##################################################
 
 ##from __future__ import absolute_import
 __author__ = "Andrey Brukhno"
-__version__ = "0.2.2 (Beta)"
+__version__ = "0.2.3 (Beta)"
 
 import os, os.path
 import logging
@@ -46,8 +46,8 @@ from collections import defaultdict
 # from shapes.ioports.iogro import groFile
 # from shapes.ioports.iopdb import pdbFile
 from shapes.basics.globals import TINY
-from shapes.basics.functions import pbc_dim, nint
-from shapes.basics.utils import configure_logging
+from shapes.basics.functions import pbc_dim #, nint
+from shapes.basics.utils import LogConfiguration
 from shapes.stage.protovector import Vec3
 from shapes.ioports.iotop import ITPTopology, PSFTopology
 from shapes.ioports.ioframe import Frame
@@ -71,8 +71,8 @@ class NumberDensityCalculator:
     
     def __init__(self,
                  ref_file: str = None,
-                 dcd_file: str or DCDTrajectory = None,
-                 top_file: str or PSFTopology or ITPTopology = None,
+                 dcd_file: str | DCDTrajectory = None,
+                 top_file: str | PSFTopology | ITPTopology = None,
                  bin_size=0.5):
         """
         Initialise a NumberDensityCalculator object.
@@ -196,7 +196,7 @@ class NumberDensityCalculator:
         self.z_lengths = zdims
         self.total_bins = num_bins
         logger.info(f"Total number of bins = {num_bins} of {self.bin_size} (A) "
-              f"in Z-max range [-{z_mid}, {z_mid}], z_min/max = {z_min} / {z_max}\n")
+              f"in Z-max range [-{z_mid}, {z_mid}], z_min/max = {z_min} / {z_max}")
 
         self.atom_residue_pairs = self.get_atom_residue_pairs()
 
@@ -232,7 +232,7 @@ class NumberDensityCalculator:
                 if zmax > 1.5*hdim:
                     zorg = hdim
                 logger.info(f"Max - Min Z-coords => Z-dim : {zmax} - {zmin} "
-                      f"=> {zmax - zmin} (of {len(zcoords)} atoms)\n")
+                            f"=> {zmax - zmin} (of {len(zcoords)} atoms)")
                 npbc = 0
                 ncrd = 0
                 for icrd in range(len(zcoords)):
@@ -255,7 +255,7 @@ class NumberDensityCalculator:
             zmin = min(zcoords)
             zmax = max(zcoords)
             logger.info(f"Max - Min Z-coords => Z-dim : {zmax} - {zmin} "
-                  f"=> {zmax-zmin}, zmid = {zmid} (updated)\n")
+                        f"=> {zmax-zmin}, zmid = {zmid} (updated)")
 
             # AB: is_MolPBC=True puts whole molecules back into the primary cell
             # but here we are not after this (and it's costly)!
@@ -359,7 +359,7 @@ def main():
     """
     Main function to parse command line arguments and run the number density calculation.
     """
-    configure_logging()
+    LogConfiguration()
 
     args = docopt(__doc__)  # Parse arguments using docopt
 
@@ -412,7 +412,7 @@ def main():
         calculator = NumberDensityCalculator(ref_fname, dcd_input,
                                              top_file=top_input, bin_size=bsize)
     else:
-        logger.info(f"No topology file specified!\n")
+        logger.info("No topology file specified!")
         # Initialise the number density calculator
         calculator = NumberDensityCalculator(ref_fname, dcd_input,
                                              bin_size=bsize)

@@ -1,0 +1,57 @@
+angle:
+  alpha: 0.0
+  theta: 0.0
+base:
+  ldpd: 0.1
+  offset: []
+  origin: cog
+  sbuff: 1.0
+density:
+  names:
+  - NONE
+flags:
+  alignz: false
+  fxz: false
+  rev: false
+input:
+  base: CONFIG_NC15H34_smiles_az
+  ext: ''
+  file: CONFIG_NC15H34_smiles_az
+  path: inp
+lattice:
+  nlatt:
+  - 0
+  - 0
+  - 0
+membrane:
+  nside: 10
+  zsep: 0.0
+molecule:
+  fracs: []
+  mext: []
+  mint: []
+  molids:
+  - 1
+  resnames:
+  - DTA
+output:
+  base: CONFIG_CLI_CONFIG_NC15H34_smiles_az
+  ext: ''
+  file: null
+  path: .
+shape:
+  dmin:
+  - 0.5
+  fill: rings0
+  layers:
+  - 1
+  - 1.0
+  - 1.0
+  lring: 15
+  nmols: 0
+  rmin:
+  - 1.1936620731892151
+  stype: ring
+  turns: 0
+smiles:
+  dbcis: []

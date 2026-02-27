@@ -1,4 +1,11 @@
-"""Storing, automatically validating options used for shapes generation.
+"""
+.. module:: options
+   :platform: Linux - tested, Windows (WSL Ubuntu) - tested
+   :synopsis: module contains classes for handling user-specified options.
+
+.. moduleauthor:: Dr Ales Kutsepau <ales.kutsepau[@]dtu.dk>
+
+Storing and auto-validating options used for shapes generation.
 
 The module contains `*Options` classes (such as `ShapeOptions`, `InputOptions`,
 etc.) that contain user input for generation.
@@ -38,6 +45,12 @@ Creates an `*Options` container with default options values and a shared
 Creates an `*Options` container with values specified in a yaml file.
 """
 
+# This software is provided under The Modified BSD-3-Clause License 
+# (Consistent with Python 3 licenses).
+# Refer to and abide by the Copyright detailed in LICENSE file found in the root 
+# directory of the library.
+
+
 import logging
 import os
 from abc import ABC, abstractmethod
@@ -63,7 +76,7 @@ from shapes.basics.defaults import (
     VALIDATED_OPTIONS_FILE_NAME,
     Defaults,
     Fill,
-    ShapeOrigin,
+    Origin,
 )
 from shapes.basics.defaults import SerDesKeys as keys
 from shapes.basics.globals import TINY
@@ -458,6 +471,10 @@ class Layers(ValidatedAttrs):
                 and self.cavr_scaling == other.cavr_scaling
             )
 
+    def __repr__(self) -> None:
+        return f"[{self.quantity}, {self.dmin_scaling}, {self.cavr_scaling}]"
+        #return f"Layers(quantity={self.quantity}, dmin_scaling={self.dmin_scaling}, cavr_scaling={self.cavr_scaling})"
+
     @property
     def as_list(self) -> list[float | int]:
         """Provides `Layers` attributes as a list for compatibility.
@@ -493,8 +510,6 @@ class ShapeType(ValidatedAttrs, Enum):
         Is shape type `bilayer`.
     is_monolayer : bool
         Is shape type `monolayer`.
-    is_pinned : bool
-        Is shape type `balp`, `vesp`, `lat2` or `waves`.
     is_lattice : bool
         Is shape type `lat`, `lat2` or `lat3`.
     is_backboned : bool
@@ -646,22 +661,6 @@ class ShapeType(ValidatedAttrs, Enum):
         return self.name == "MONOLAYER"
 
     @property
-    def is_pinned(self) -> bool:
-        """Check if the shape type contains pins.
-
-        Returns
-        -------
-        bool
-            Is shape type `balp`, `vesp`, `lat2`, `waves` or `smiles`.
-        """
-        return self.name in (
-            "BALP",
-            "VESP",
-            "LAT2",
-            "WAVES",
-        )
-
-    @property
     def is_lattice(self) -> bool:
         """Check if the shape type is `lat`, `lat2` or `lat3`.
 
@@ -782,8 +781,9 @@ class ShapeOptions(ValidatedAttrs):
         self._layers: Layers = Layers()
         self._rmin: list[float] = [Defaults.Shape.RMIN]
         self._turns: int = Defaults.Shape.TURNS
-        self._offset = Defaults.Shape.OFFSET
-        self.sbuff: float = Defaults.Shape.SBUFF
+        # self._origin = Defaults.Base.ORIGIN
+        # self._offset = Defaults.Base.OFFSET
+        # self.sbuff: float = Defaults.Base.SBUFF
 
     def __eq__(self, other: any) -> bool:
         """Compares the instances of the `ShapeOptions` class.
@@ -808,8 +808,9 @@ class ShapeOptions(ValidatedAttrs):
             and self.layers == other.layers
             and self.rmin_list == other.rmin_list
             and self.turns == other.turns
-            and self.offset == other.offset
-            and self.sbuff == other.sbuff
+            # and self.origin == other.origin
+            # and self.offset == other.offset
+            # and self.sbuff == other.sbuff
         )
 
     @property
@@ -1159,8 +1160,6 @@ class ShapeOptions(ValidatedAttrs):
                 or self.stype.is_bilayer
                 or self.stype.is_monolayer
             )
-            # not (self.type.is_vesicle and not self.type.is_pinned)
-            # AB: the above condition does not make sense!
         ):
             new_layers.quantity = 1
         elif (
@@ -1169,8 +1168,6 @@ class ShapeOptions(ValidatedAttrs):
                 self.stype.is_bilayer or 
                 self.stype.is_monolayer
             )
-            # self.type.is_vesicle and not self.type.is_pinned
-            # AB: the above condition does not make sense!
         ):
             new_layers.quantity = 2
 
@@ -1242,21 +1239,6 @@ class ShapeOptions(ValidatedAttrs):
             return [self._rmin[0], 0.0, self._rmin[1]]
         else:
             return [self._rmin[0], 0.0, 0.1]
-
-    @property
-    def offset(self) -> list[float]:
-        return self._offset
-
-    @offset.setter
-    def offset(self, value: list[float]) -> None:
-        if value:
-            while len(value) < 3:
-                value.append(0.0)
-        self._offset: list[float] = value[:3]
-
-    @property
-    def abs_slv_buff(self) -> float:
-        return abs(self.sbuff)
 
 
 class MoleculeOptions(ValidatedAttrs):
@@ -1455,7 +1437,7 @@ class FlagsOptions:
         picked-up molecules
     alignz : bool
         Align initial molecule configuration along Z axis (only valid with
-        'smiles' input for shape)
+        'smiles' and 'latt' input for shape)
     """
 
     def __init__(self):
@@ -1661,7 +1643,7 @@ class OutputOptions:
         self.must_add_shape_sfx = False
 
         logger.info(
-            f"User-provided output file name '{self.file}' => extension '{self._ext}'\n"
+            f"User-provided output file name '{self.file}' => extension '{self._ext}'"
         )
 
     @property
@@ -1779,16 +1761,36 @@ class DensityOptions:
             value = [value]
         self._names = value
 
+class SmilesOptions:
+    def __init__(self):
+        # AB: option dbcis/dbkinks belong to 'smiles'
+        self.dbcis: list[str] = Defaults.Smiles.DBCIS
 
 class BaseOptions:
     def __init__(self):
         self.ldpd = Defaults.Base.LDPD
+        self.sbuff = Defaults.Base.SBUFF
         self.origin = Defaults.Base.ORIGIN
-        self.cis: list[str] = []
+        self._offset = Defaults.Base.OFFSET
+
+    @property
+    def offset(self) -> list[float]:
+        return self._offset
+
+    @offset.setter
+    def offset(self, value: list[float]) -> None:
+        if value:
+            while len(value) < 3:
+                value.append(0.0)
+        self._offset: list[float] = value[:3]
+
+    @property
+    def abs_slv_buff(self) -> float:
+        return abs(self.sbuff)
 
 
 class Options:
-    """A container for other *Options classes"""
+    """A container for other (prefixed) Options classes (see above)."""
 
     def __init__(
         self,
@@ -1802,7 +1804,9 @@ class Options:
         out: OutputOptions | None = None,
         dens: DensityOptions | None = None,
         base: BaseOptions | None = None,
+        smiles: SmilesOptions | None = None,
     ) -> None:
+        super().__init__()
         self.shape = ShapeOptions() if shape is None else shape
         self.molecule = MoleculeOptions(self.shape) if mol is None else mol
         self.lattice = LatticeOptions() if lat is None else lat
@@ -1813,6 +1817,7 @@ class Options:
         self.output = OutputOptions() if out is None else out
         self.density = DensityOptions() if dens is None else dens
         self.base = BaseOptions() if base is None else base
+        self.smiles = SmilesOptions() if smiles is None else smiles
 
         val = Validator()
         val.set_dependency("name", "stype", self.shape.stype, self.shape)
@@ -1842,7 +1847,7 @@ class Options:
 
 
 class OptionsSerDes:
-    """Serialize and deserialize options objects"""
+    """Serialize and deserialize Options objects"""
 
     @staticmethod
     def serialize(
@@ -1889,8 +1894,6 @@ class OptionsSerDes:
                 keys.Shape.NMOLS: opts.shape.nmols,
                 keys.Shape.LAYERS: opts.shape.layers.as_list,
                 keys.Shape.FILL: str(opts.shape.fill),
-                keys.Shape.OFFSET: opts.shape.offset,
-                keys.Shape.SBUFF: opts.shape.sbuff,
             },
             keys.ANGLE: {
                 keys.Angle.ALPHA: opts.angle.alpha,
@@ -1905,7 +1908,9 @@ class OptionsSerDes:
             },
             keys.BASE: {
                 keys.Base.LDPD: opts.base.ldpd,
+                keys.Base.SBUFF: opts.base.sbuff,
                 keys.Base.ORIGIN: str(opts.base.origin),
+                keys.Base.OFFSET: opts.base.offset,
             },
             keys.FLAGS: {
                 keys.Flags.FXZ: opts.flags.fxz,
@@ -1913,6 +1918,7 @@ class OptionsSerDes:
                 keys.Flags.ALIGNZ: opts.flags.alignz,
             },
             keys.DENSITY: {keys.Density.NAMES: opts.density.names},
+            keys.SMILES: {keys.Smiles.DBCIS: opts.smiles.dbcis},
         }
 
     @classmethod
@@ -1932,8 +1938,16 @@ class OptionsSerDes:
         """
         options = cls.serialize(opts)
 
+        # AB: ensure the last dot in the file name is not a floating point in a number
+        file_name, ext = os.path.splitext(file_name)
+        # if len(ext) > 1 and ext[1].isdigit():
+        #     file_name += ext
+        if len(ext) > 1 and ext != ".yaml":
+            file_name += ext
+        file_name = f"{file_name}.yaml"
+
         if os.path.isfile(file_name):
-            logger.warning(f"dump Yaml file {file_name} exists, overwriting!")
+            logger.debug(f"dump Yaml file {file_name} exists, overwriting!")
 
         with open(file_name, "w", encoding="utf-8") as fstream:
             yaml.dump(options, fstream, default_flow_style=False)
@@ -1999,7 +2013,7 @@ class OptionsSerDes:
         # AB: To read 'dmin'/'cavr' as lists and not trigger errors in Layer.__init__()
         # AB: we need to set opts.shape.dmin and opts.shape.cavr before opts.shape.layers
         other = options.get(keys.BASE, {})
-        print(f"\nDEBUG: Yaml read options.other = {other} ...\n" )
+        logger.debug(f"Yaml read options.other = {other} ...")
 
         shape = options.get(keys.SHAPE, {})
         if shape.get(keys.Shape.STYPE):
@@ -2010,7 +2024,7 @@ class OptionsSerDes:
         layers = shape.get(keys.Shape.LAYERS, Defaults.Shape.LAYERS)
         layers[1] = float(layers[1])
         layers[2] = float(layers[2])
-        # print(f"\nDEBUG: Yaml read options.shape.layers = {layers} ...\n" )
+        # logger.debug(f"Yaml read options.shape.layers = {layers} ...")
         opts.shape.layers = layers
 
         # AB: when reading YAML input it's important to set layers before fracs!
@@ -2018,9 +2032,7 @@ class OptionsSerDes:
 
         if shape.get(keys.Shape.FILL):
             opts.shape.fill = Fill[shape.get(keys.Shape.FILL).upper()]
-        opts.shape.offset = shape.get(keys.Shape.OFFSET, Defaults.Shape.OFFSET)
-        opts.shape.sbuff = shape.get(keys.Shape.SBUFF, Defaults.Shape.SBUFF)
-
+        
         angle = options.get(keys.ANGLE, {})
         opts.angle.alpha = angle.get(keys.Angle.ALPHA, Defaults.Angle.ALPHA)
         opts.angle.theta = angle.get(keys.Angle.THETA, Defaults.Angle.THETA)
@@ -2038,8 +2050,11 @@ class OptionsSerDes:
 
         base = options.get(keys.BASE, {})
         opts.base.ldpd = base.get(keys.Base.LDPD, Defaults.Base.LDPD)
+        opts.base.sbuff = base.get(keys.Base.SBUFF, Defaults.Base.SBUFF)
         if base.get(keys.Base.ORIGIN):
-            opts.base.origin = ShapeOrigin[base.get(keys.Base.ORIGIN).upper()]
+            opts.base.origin = Origin[base.get(keys.Base.ORIGIN).upper()]
+        if base.get(keys.Base.OFFSET):
+            opts.base.offset = base.get(keys.Base.OFFSET, Defaults.Base.OFFSET)
 
         flags = options.get(keys.FLAGS, {})
         opts.flags.fxz = flags.get(keys.Flags.FXZ, Defaults.Flags.FXZ)
@@ -2048,6 +2063,9 @@ class OptionsSerDes:
 
         density = options.get(keys.DENSITY, {})
         opts.density.names = density.get(keys.Density.NAMES, Defaults.Density.NAMES)
+
+        smiles = options.get(keys.SMILES, {})
+        opts.smiles.dbcis = smiles.get(keys.Smiles.DBCIS, Defaults.Smiles.DBCIS)
 
         return opts
 

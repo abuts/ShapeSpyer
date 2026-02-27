@@ -8,8 +8,10 @@
 The module contains class Layer(object)
 """
 
-# This software is provided under The Modified BSD-3-Clause License (Consistent with Python 3 licenses).
-# Refer to and abide by the Copyright detailed in LICENSE file found in the root directory of the library!
+# This software is provided under The Modified BSD-3-Clause License 
+# (Consistent with Python 3 licenses).
+# Refer to and abide by the Copyright detailed in LICENSE file found 
+# in the root directory of the library.
 
 ##################################################
 #                                                #
@@ -26,26 +28,15 @@ The module contains class Layer(object)
 
 ##from __future__ import absolute_import
 __author__ = "Andrey Brukhno"
-__version__ = "0.2.0 (Beta)"
-
-# TODO: unify the coding style:
-# TODO: CamelNames for Classes, camelNames for functions/methods & variables (where meaningful)
-# TODO: hint on method/function return data type(s), same for the interface arguments
-# TODO: one empty line between functions/methods & groups of interrelated imports
-# TODO: two empty lines between Classes & after all the imports done
-# TODO: classes and (lengthy) methods/functions must finish with a closing comment: '# end of <its name>'
-# TODO: meaningful DocStrings right after the definition (def) of Class/method/function/module
-# TODO: comments must be meaningful and start with '# ' (hash symbol followed by a space)
-# TODO: insightful, especially lengthy, comments must be prefixed by develoer's initials as follows:
 
 # from math import sqrt, sin, cos  #, acos, asin
 import logging
-from numpy import array, ndarray  # , arange, dot, random, arccos  #, cross, double
-from shapes.basics.globals import TINY  # , Pi, TwoPi, Degs2Rad, PiOver2  #, Rad2Degs
+from numpy import array, ndarray
+from shapes.basics.globals import TINY
 from shapes.stage.protovector import Vec3
 from shapes.stage.protoatom import Atom
 from shapes.stage.protomolecule import Molecule
-# from shapes.stage.protomoleculeset import MoleculeSet #as MolSet
+from shapes.stage.protomoleculeset import MoleculeSet
 import random
 
 logger = logging.getLogger("__main__")
@@ -53,7 +44,7 @@ logger = logging.getLogger("__main__")
 
 class Layer(object):
     """
-    Class **Layer(object)** - generates a set of molecules arranged in a 'bilayer' or 'monolayer' configuration.
+    Class **Layer** - generates a set of molecules arranged in a 'bilayer' or 'monolayer' configuration.
 
     If `zsep = 0` (default), the two leaflets are separated by distance `dmin` (nm)
     between the *interior* atoms defined by `mint` indices for each species.
@@ -89,8 +80,8 @@ class Layer(object):
         dmin: float = 0.5,
         nside: int = 0,
         layer_type: str = None,
-        mols_inp: list = None,
-        mols_out: list = None,
+        mols_inp: list[MoleculeSet] = None,
+        mols_out: list[MoleculeSet] = None,
         frcs: list = None,
     ):
         self.zsep = zsep
@@ -121,7 +112,8 @@ class Layer(object):
     ):
         """
         Takes a minimal set of distinct molecules as input and populates
-        a Layer object (``self``) with molecules placed accordingly.
+        a planar Layer instance where molecules are placed so that their 
+        bone vectors are normal to XY plane.
 
         :param zsep:
             Z separation within the bilayer to be generated
@@ -138,7 +130,7 @@ class Layer(object):
         :param inv_vec:
             List of multiplyers for 3D coordinates in the second layer
 
-        :return: None (`mols_out = self.mols_out`)
+        :return: None (molecules are appended to ``mols_out`` in-place)
         """
 
         # AB: reset attributes of self if meaningful input is provided
@@ -176,7 +168,7 @@ class Layer(object):
                 self.frcs = frcs
             elif isinstance(self.frcs, list):
                 frcs = self.frcs
-            logger.info(f"\nNOTE: The given list of fractions: {self.frcs}")
+            logger.info(f"The given list of fractions: {self.frcs}")
             # If frcs is nested, flatten it
             if self.frcs and isinstance(self.frcs[0], list):
                 frcs = self.frcs[0]
@@ -266,7 +258,7 @@ class Layer(object):
                 # align the molecule to the z axis
                 # upon alignment mint-th atom is placed at the origin
                 mols_inp[m][n].alignBoneToVec(z_axis)
-                #print(f"\nZ-aligned molecule Rvec() = {mols_inp[m][n].getRvec()} ")
+                #logger.debug(f"Z-aligned molecule Rvec() = {mols_inp[m][n].getRvec()} ")
                 # AB: get the Z shift
                 if layer_type == 'monolayer':
                     z_mint = -zini - (mols_inp[m][n].items[mref].rvec[2])
@@ -278,7 +270,7 @@ class Layer(object):
                 # AB: this works in general:
                 # mols_inp[m][n].moveBy(Vec3(0.0, 0.0, z_mint))
 
-        logger.info(f"\nNOTE: Fractions in leaflet 1: {frcs}")
+        logger.info(f"NOTE: Fractions in leaflet 1: {frcs}")
 
         # create upper monolayer from single molecule input
         # this relies on full inversion:
@@ -300,15 +292,15 @@ class Layer(object):
                     mols_inp[m][n][i].rvec[2] = (
                             inv_vec[2] * mols_inp[m][n][i].rvec[2]
                     )
-                #print(f"Z-aligned molecule' Rvec() = {mols_inp[m][n].getRvec()}\n")
+                #logger.debug(f"Z-aligned molecule' Rvec() = {mols_inp[m][n].getRvec()}")
 
         if self.frcs and isinstance(self.frcs[0], list) and len(self.frcs) > 1:
             frcs = self.frcs[1]
 
         nmols1 = [ len(mols) for mols in mols_out]
-        logger.info(f"NOTE: Molecules in leaflet 1: {nmols1}")
+        logger.info(f"Molecules in leaflet 1: {nmols1}")
 
-        logger.info(f"\nNOTE: Fractions in leaflet 2: {frcs}")
+        logger.info(f"Fractions in leaflet 2: {frcs}")
 
         # create second layer
         # AB: this relies on full inversion:
@@ -318,7 +310,7 @@ class Layer(object):
         # self.create_monolayer(nside, dmin, -offset, mols_inp, mols_out, frcs)
 
         nmols2 = [ len(mols)-nmols1[im] for im, mols in enumerate(mols_out)]
-        logger.info(f"NOTE: Molecules in leaflet 2: {nmols2}\n")
+        logger.info(f"Molecules in leaflet 2: {nmols2}")
 
     # end of make()
 
@@ -330,12 +322,12 @@ class Layer(object):
             # based on their proportion
             if frcs is None or len(frcs) == 0:
                 frcs = [1.0 / len(mols_inp)] * len(mols_inp)
-                logger.info(f"NOTE: using fractions (uniform): {frcs}\n")
+                logger.info(f"using fractions (uniform): {frcs}")
             else:
                 # ensure flat list
                 # if isinstance(frcs, list) and len(frcs) > 0 and isinstance(frcs[0], list):
                 #     frcs = frcs[0]
-                logger.info(f"NOTE: using fractions (given): {frcs}\n")
+                logger.info(f"using fractions (given): {frcs}")
 
             # counts that sum exactly to total_mols
             mol_counts = [round(f * total_mols) for f in frcs]

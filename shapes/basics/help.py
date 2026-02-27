@@ -17,8 +17,10 @@ The module contains classes: beauty & help
 #                                                #
 ##################################################
 
-# This software is provided under The Modified BSD-3-Clause License (Consistent with Python 3 licenses).
-# Refer to and abide by the Copyright detailed in LICENSE file found in the root directory of the library!
+# This software is provided under The Modified BSD-3-Clause License 
+# (Consistent with Python 3 licenses).
+# Refer to and abide by the Copyright detailed in LICENSE file found 
+# in the root directory of the library.
 
 # The origin of this software must not be misrepresented. If you redistribute or
 # alter and redistribute the source code in any practically usable form, you must
@@ -29,16 +31,6 @@ The module contains classes: beauty & help
 
 ##from __future__ import absolute_import
 __author__ = "Andrey Brukhno"
-
-# TODO: unify the coding style:
-# TODO: CamelNames for Classes, camelNames for functions/methods & variables (where meaningful)
-# TODO: hint on method/function return data type(s), same for the interface arguments
-# TODO: one empty line between functions/methods & groups of interrelated imports
-# TODO: two empty lines between Classes & after all the imports done
-# TODO: classes and (lengthy) methods/functions must finish with a closing comment: '# end of <its name>'
-# TODO: meaningful DocStrings right after the definition (def) of Class/method/function/module
-# TODO: comments must be meaningful and start with '# ' (hash symbol followed by a space)
-# TODO: insightful, especially lengthy, comments must be prefixed by develoer's initials as follows:
 
 class beauty:
     END     = '\033[0m' # STOP BEAUTIFYING
@@ -138,34 +130,32 @@ class help:
     BOXINP     = "input file specifying box dimensions (3 values) or cell matrix (9 values) {shape.box*/<name>.box}"
     opt_finp   = "-i <IFILE>  | --inp=<IFILE>     : "
     FINAME     = "input configuration file containing molecule(s) coordinates {config_inp.gro*/<name>.gro/<name>.xyz/CONFIG(*)/FIELD(*)}"
-    #opt_xinp   = "-xi | --xinp   : "
-    #FIEXT      = "input configuration file extension {.gro*/.xyz/.pdb?/.dlp?/.dlm?/.dpd?}"
     opt_fout   = "-o <ONAME>  | --out=<ONAME>     : "
     FONAME     = "base name of the output configuration file without extension {config_out*}"
     opt_xout   = "-x <OEXT>   | --xout=<OEXT>     : "
     FOEXT      = "output configuration file extension {.gro*/.xyz/.pdb/.dlp/.dlm}; .dlp/.dlm not used in filename"
     # parameters
-    # shapes = ['ring', 'rod', 'band', 'ball', 'ves', 'balp', 'vesp', 'mix', 'lat', 'lat2', 'lat3']
-    opt_shape  = "    n/a     | --shape=<SHAPE>   : "
-    SHAPE      = "DEPRECATED. Use --stype instead. geometrical shape to create {ring*/rod/ball/ves/lat/lat2/lat3/smiles/dens}"
+    # shapes = ['ring', 'rod', 'ball', 'ves', 'lat', 'lat2', 'lat3']
+    #opt_shape  = "    n/a     | --shape=<SHAPE>   : "
+    #SHAPE      = "DEPRECATED. Use --stype instead. geometrical shape to create {ring*/rod/ball/ves/lat/lat2/lat3/bilayer/monolayer}"
     opt_stype  = "-s <STYPE>  | --stype=<STYPE>   : "
-    STYPE      = "geometrical shape to create {ring*/rod/ball/ves/lat/lat2/lat3/smiles/dens}"
+    STYPE      = "geometrical shape to create {ring*/rod/ball/ves/lat/lat2/lat3/bilayer/monolayer}"
     opt_fill   = "-f <FILL>   | --fill=<FILL>     : "
-    FILL       = "type of molecules' placement for filling in the shape {rings*/area/fibo/mesh}"
+    FILL       = "type of molecules' placement for filling in the 'ball' or 'ves' structures {rings*/fibo/mesh}"
     opt_npick  = "-p <NPICK>  | --npick=<NPICK>   : "
     NPICK      = "number of molecules to pick up from input {1*}"
     opt_lring  = "-l <LRING>  | --lring=<LRING>   : "
     LRING      = "number of molecules in the largest ring within the output structure (>9) {0*}"
     opt_nmols  = "-n <NMOLS>  | --nmols=<NMOLS>   : "
-    NMOLS      = "number of molecules in the (inner) ball for 'ball' or 'ves' structures (>9) {0*}"
+    NMOLS      = "number of molecules in the (inner) ball for 'ball' or 'ves' structures, for 'fibo' filling only (>9) {0*}"
     opt_molids = "-m <MOLIDS> | --molids=<MOLIDS> : "
     MOLIDS     = "list of molecule (residue) indices to pick up from input {1*}; example: '1,3'"
     opt_rnames = "--rnames=<RNAMES> : "
-    RNAMES     = "DEPRECATED. Use --resnames instead. list of residue (molecule) names to pick up from input {ANY*}; example: 'SDS,CTAB'"
+    RNAMES     = "DEPRECATED. Use '--resnames' instead. List of residue (molecule) names to pick up from input {ANY*}; example: 'SDS,CTAB'"
     opt_resnames = "-r <RESNAMES> | --resnames=<RESNAMES> : "
     RESNAMES     = "list of residue (molecule) names to pick up from input {ANY*}; example: 'SDS,CTAB'"
     opt_turns  = "-t <TURNS>  | --turns=<TURNS>   : "
-    TURNS      = "number of full turns in a 'rod', i.e. stack of rings, or a band spiral (>0) {0*}"
+    TURNS      = "number of full turns in a 'rod', i.e. stack of rings {0*}"
     opt_dnames = "    n/a     | --dnames=<DNAMES> : "
     DNAMES     = "list of density names to calculate {NONE*} (using '--shape=dens'); example: '[CH2,C,H,O]'"
     opt_layers = "    n/a     | --layers=<LAYERS> : "
@@ -173,21 +163,19 @@ class help:
     opt_nside  = "    n/a     | --nside=NSIDE>    : "
     NSIDE      = "number of molecules on the side of a bilayer"
     opt_zsep   = "    n/a     | --zsep=<ZSEP>     : "
-    ZSEP       = "xy distance between molecules in a bilayer" #HERE
+    ZSEP       = "xy distance between molecules in a bilayer"
     opt_origin = "    n/a     | --origin=<ORIGIN> : "
     ORIGIN     = "either COG, COM or COB (center of bounding box) is placed at the origin {'cog'*,'com','cob'}"
     opt_offset = "    n/a     | --offset=<OFFSET> : "
     OFFSET     = "offset (shift) for the structure's origin {[0,0,0]*}"
-    #opt_tstep  = "    n/a     | --tstep=<TSTEP>   : "
-    #TSTEP      = "number of steps (open rings) per a full turn in a band spiral {1* => a single ring}"
     opt_alpha  = "    n/a     | --alpha=<ALPHA>   : "
     ALPHA      = "initial azimuth angle (in XY plane), for molecules on the 'equator' ring (0,...,360) {0.0* degrees}"
     opt_theta  = "    n/a     | --theta=<THETA>   : "
     THETA      = "initial altitude angle (w.r.t. OZ axis), for molecules on the 'equator' ring (0,...,180) {0.0* degrees}"
     opt_cavr   = "-c <CAVR>   | --cavr=<CAVR>     : "
-    CAVR       = "DEPRECATED. Use --rmin instead. radius of internal cavity in the centre of the generated structure {0.25* nm}"
+    CAVR       = "DEPRECATED. Use '--rmin' instead. minimum radius of internal cavity in the center of the generated structure {0.25* nm}"
     opt_rmin   = "    n/a     | --rmin=<RMIN>     : "
-    RMIN       = "radius of internal cavity in the centre of the generated structure {0.25* nm}"
+    RMIN       = "minimum radius of internal cavity in the center of the generated structure {0.25* nm}"
     opt_sbuff  = "    n/a     | --sbuff=<SBUFF>   : "
     SBUFF      = "solvation buffer size around the generated structure {1.0* nm}"
     opt_dmin   = "    n/a     | --dmin=<DMIN>     : "
@@ -195,11 +183,11 @@ class help:
     opt_ldpd   = "    n/a     | --linp=<LINP>     : "
     LDPD         = "DPD length scale of input/output configuration files in nm {0.1 nm}; only needed for DL_MESO"
     opt_mint   = "    n/a     | --mint=<MINT>     : "
-    MINT       = "'interior' atom indices (one per input species), closer to the centre {1*}; example: '41,40'"
+    MINT       = "'interior' atom indices (one per input species), closer to the structure center {1*}; example: '41,40'"
     opt_mext   = "    n/a     | --mext=<MEXT>     : "
-    MEXT       = "'exterior' atom indices (one per input species), farther from the centre {2*}; example: '0,16'"
+    MEXT       = "'exterior' atom indices (one per input species), farther from the structure center {2*}; example: '0,16'"
     opt_frc    = "    n/a     | --frc=<FRC>       : "
-    FRC        = "DEPRECATED (use --fracs instead) average fractions of the compounds in the structure; example: [0.4,0.6]"
+    FRC        = "DEPRECATED. Use '--fracs' instead. Average fractions of the compounds in the structure; example: [0.4,0.6]"
     opt_fracs    = "    n/a     | --fracs=<FRACS>       : "
     FRACS        = "average fractions of the compounds in the structure; example: [0.4,0.6]"
     opt_nlat   = "    n/a     | --nl=<NL>         : "
@@ -210,13 +198,8 @@ class help:
     NY         = "DEPRECATED. Use --nl instead. lattice number in Y, i.e. number of nodes in Y dimension on a rectangular 3D lattice {1*}"
     opt_nlatz  = "    n/a     | --nz=<NZ>         : "
     NZ         = "DEPRECATED. Use --nl instead. lattice number in Z, i.e. number of nodes in Z dimension on a rectangular 3D lattice {1*}"
-    #opt_smiles = "    n/a     | --smiles=<SMILES>  : "
-    #SMILES     = "list of SMILES string(s) for molecule(s) to be generated from scratch {None*}"
-    #switches
     opt_rev    = "    n/a     | --rev             : "
     REVERSE    = "reverse 'internal' <-> 'external' atom indexing in each of the picked-up molecules"
-    # opt_pin    = "    n/a     | --pin             : "
-    # PINNED     = "create a 'pinned-through' ball or vesicle, i.e. with holes on its sides (ad hoc)"
     opt_fxz    = "    n/a     | --fxz             : "
     FLATTEN    = "use 'XZ-flattened' initial molecule orientation to minimise its 'spread' along Y axis"
     opt_alignz = "    n/a     | --alignz          : "
@@ -249,7 +232,6 @@ class help:
         print(self.opt_fill + self.FILL)
         print(self.opt_resnames + self.RESNAMES)
         print(self.opt_molids + self.MOLIDS)
-        #print(self.opt_npick + self.NPICK)
         print(self.opt_rmin + self.RMIN)
         print(self.opt_nmols + self.NMOLS)
         print(self.opt_lring + self.LRING)
@@ -259,9 +241,6 @@ class help:
         print(self.opt_nside + self.NSIDE)
         print(self.opt_origin + self.ORIGIN)
         print(self.opt_offset + self.OFFSET)
-        #print(self.opt_shift + self.SHIFT)
-        #print(self.opt_smiles + self.SMILES)
-        #print(self.opt_tstep + self.TSTEP)
         print(self.opt_alpha + self.ALPHA)
         print(self.opt_theta + self.THETA)
         print(self.opt_sbuff + self.SBUFF)
@@ -282,8 +261,7 @@ class help:
         print(">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>><<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<")
         print(">                                                               <")
         print(">  This software is provided under the BSD-3-Clause License     <")
-        print(">  consistent with Python 3 licensing conventions, please see:  <")
-        print(">  https://docs.python.org/3/license.html#bsd0.                 <")
+        print(">  consistent with Python 3 licensing conventions.              <")
         print(">                                                               <")
         print(">  For details, refer to the licensing terms set out in         <")
         print(">  file LICENSE found in the root directory of the package.     <")
@@ -300,10 +278,10 @@ class help:
         print(">    Contrib: Dr Valeria Losasso (c) 2024 - 2025                <")
         print(">            Daresbury Laboratory, SCD, STFC/UKRI               <")
         print(">                                                               <")
-        print(">    Contrib: MSci Mariam Demir (c) 2023 - 2024                 <")
+        print(">    Contrib: MSci Mariam Demir (c) Sept 2023 - Feb 2024        <")
         print(">            Daresbury Laboratory, SCD, STFC/UKRI               <")
         print(">                                                               <")
-        print(">    Contrib: MSci Saul Beck (c) 2024 - 2025                    <")
+        print(">    Contrib: BSci Saul Beck (c) Sept 2024 - Feb 2025           <")
         print(">            Daresbury Laboratory, SCD, STFC/UKRI               <")
         print(">                                                               <")
         print(">    Contrib: Dr Ales Kutsepau (c) 2025                         <")
@@ -312,7 +290,6 @@ class help:
         print(">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>><<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\n")
 
     def header(self, script = "shape"):
-        self.disclaimer()
         tb = beauty()
         print("============")
         print(tb.ITALIC + " Notation :")
@@ -326,3 +303,7 @@ class help:
         print("{*}         - no default value assumed")
         print("============")
         print(tb.END)
+
+    def header_long(self, script = "shape"):
+        self.disclaimer()
+        self.header(script)

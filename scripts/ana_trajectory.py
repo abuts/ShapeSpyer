@@ -273,6 +273,7 @@ def ana_traj(
     if "grid" in scheme_keys:
         grid = scheme["grid"]
 
+    cls_ana  = False
     cls_out  = False
     cls_dmax = 1.5
     ana_dmax = 1.5
@@ -283,6 +284,11 @@ def ana_traj(
         if len(scheme["dmax"]) < 2 or len(spc_names) < 1 or spc_names == ["ALL"]:
             ana_dmax = 0.0
             cls_out  = False
+            cls_ana  = False
+        else:
+            cls_ana = True
+            logger.info(f"Will perform cluster analysis for solutes in '{spc_names}' "
+                        f"with dmax = {ana_dmax} nm ...")
 
     den_error = False
     den_names = None
@@ -352,7 +358,7 @@ def ana_traj(
             stime = time()
 
             logger.info(f"Processing frame {iframe} for {len(res_names)} "
-                  f"residues {res_names} ...")
+                        f"residues {res_names} ...")
 
             box_out = Vec3(cell_params.a, cell_params.b, cell_params.c)
             cg_molsys = None
@@ -388,11 +394,15 @@ def ana_traj(
             box_out *= 0.1  # convert to nm
             solutes  = MoleculeSet(sname="Solutes")
             solnames = ""
+            clsnames = ""
             for mset in molsys.items:
-                # if (mset.name in spc_names or
-                #     "ALL" in spc_names or
-                #     "All" in spc_names or
-                #     "all" in spc_names):
+                if (mset.name in spc_names or
+                    "ALL" in spc_names or
+                    "All" in spc_names or
+                    "all" in spc_names):
+                    logger.debug(f"Adding solute '{mset.name}' (from '{spc_names}') "
+                                 f"to the list for sub-cluster analysis ...")
+                    clsnames += f"_{mset.name}"
                 if (mset.name in ctr_names or
                     "ALL" in ctr_names or
                     "All" in ctr_names or
@@ -403,12 +413,24 @@ def ana_traj(
                     for mol in mset:
                         solutes.addItem(mol)
             solutes.name = solnames[1:]
+            if cls_ana and len(clsnames) < 1:
+                logger.warning(f"No solutes from list {spc_names} found in the system! "
+                                "- no sub-cluster analysis will be done ...")
+                cls_ana = False
+
+            if not cls_ana and not den_names:
+                logger.error("Inconsistent input: "
+                             "neither sub-cluster analysis "
+                             "nor density calculations will be performed ...")
+                raise ValueError("Inconsistent input: "
+                                 "neither sub-cluster analysis "
+                                 "nor density calculations will be performed ...")
 
             if origin:
                 logger.info(f"Elapsed time before moving solutes '{solutes.name}' =?= {ctr_names} "
-                      f"of length {len(solutes.items)} "
-                      f"to the origin = {origin}: "
-                      f"{sec2hms(time()-stime)}")
+                            f"of length {len(solutes.items)} "
+                            f"to the origin = {origin}: "
+                            f"{sec2hms(time()-stime)}")
                 sstime = time()
                 rcom, rcog = solutes.getRvecs(isupdate=True,
                                               box=box_out,
@@ -460,7 +482,8 @@ def ana_traj(
                     )
                 )
 
-            if ana_dmax > TINY:
+            # if ana_dmax > TINY:
+            if cls_ana:
                 clsnames = ""
                 # clusters_tot = MoleculeSet(sname="CLS-TOT")
                 clusters_int = MoleculeSet(sname="CLS-INT")

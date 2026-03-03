@@ -1087,9 +1087,17 @@ class ShapeOptions(ValidatedAttrs):
                     new_dmin.append(float(np.sqrt(self._rmin[idx]**2 * 3.04 * np.pi / val)))
                     # AB: conversion to float prevents having scrambled numpy types in Yaml files!
             logger.info(f"NOTE: Resetting Nmols = {self.nmols_list} -> {new_nmols}")
-            logger.info(f"NOTE: Resetting Dmin  = {self.dmin_list} -> {new_dmin}")
-            self._nmols = new_nmols
-            self._dmin  = new_dmin
+
+            # AB: make sure dmin value is not less than the minimum allowed (2 nm)
+            if new_dmin[0] >= Defaults.Shape.DMIN*0.5:
+                logger.info(f"NOTE: Resetting Dmin  = {self.dmin_list} -> {new_dmin}")
+                self._dmin  = new_dmin
+                self._nmols = new_nmols
+                self._notify_updated_attributes("dmin")
+            # else:
+            #     self.rmin = new_cavr
+            #     self._nmols = new_nmols
+            # self._dmin  = new_dmin
             # AB: no need to create a recursive loop here since
             # AB: Dmin and Rmin are (re)set here based on Nmols 
             # self._notify_updated_attributes("dmin")
@@ -1109,11 +1117,12 @@ class ShapeOptions(ValidatedAttrs):
 
         # AB: conversion to float prevents having scrambled numpy types in Yaml files!
         new_cavr = float(np.sqrt(self.dmin**2 * first_value / (3.04 * np.pi)))
+        logger.info(f"NOTE: Resetting Rmin  = {self.rmin_list} -> {new_cavr}")
         if abs(self.rmin - new_cavr) > TINY:
             self.rmin = new_cavr
             # AB: no need to create a recursive loop here since
             # AB: Dmin and Rmin are (re)set here based on Nmols 
-            # self._notify_updated_attributes("rmin")
+            self._notify_updated_attributes("rmin")
 
     # @nmols.setter
     # def nmols_dmin2rmin(self, value: int) -> None:

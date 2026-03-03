@@ -896,7 +896,8 @@ class MoleculeSet(object):
 
         self.maxcluster = None
 
-        if len(clusters) < 3:
+        if len(clusters) < 1:
+            logger.warning(f"No clusters found: {len(clusters)} - try to increase dmax value!")
             return clusters
 
         maxclist = []

@@ -217,18 +217,12 @@ removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i SDS-single2.gro -o CLI_SDS-single2 -x .gro -r SDS -s ves --cavr 1.275 --fxz --fill fibo # > SDS-single2.log
 
-WARNING! protoshape.py.makeFibo::
-    Estimated number of molecules for 'ball' of Rmin = 3.2122285830722985 : 0 -> 394
-
 Looking for pattern: 'CLI_SDS-single2_SDS*.gro' =?= CLI_SDS-single2_SDS*.gro ...
 CONFOUT = CLI_SDS-single2_SDS_ves_nmf456_cr12.75A_fxz.gro
 SUFFIX = SDS_ves_nmf456_cr12.75A_fxz.gro
 'inp/SDS-single2_SDS_ves_nmf456_cr12.75A_fxz.gro.inp.yaml' -> './SDS-single2_SDS_ves_nmf456_cr12.75A_fxz.gro.inp.yaml'
 
 > shape -v -y SDS-single2_SDS_ves_nmf456_cr12.75A_fxz.gro.inp.yaml # > YAML_SDS-single2_SDS_ves_nmf456_cr12.75A_fxz.gro.log
-
-WARNING! protoshape.py.makeFibo::
-    Estimated number of molecules for 'ball' of Rmin = 3.2122285830722985 : 0 -> 394
 renamed 'SDS-single2_SDS_ves_nmf456_cr12.75A_fxz.gro.inp.yaml' -> 'YAML_SDS-single2_SDS_ves_nmf456_cr12.75A_fxz.gro.inp.yaml'
 
 TEST PASSED
@@ -799,29 +793,23 @@ removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -r SDS -s ves --cavr=[1.274,3.4033] --dmin=[0.5,0.6] --fxz --rev --fill=fibo # > SO4C12_smiles_az.log
 
-WARNING! protoshape.py.makeFibo::
-    Estimated number of molecules for 'ball' of Rmin = 3.4033 : 0 -> 307
-
 Looking for pattern: 'CLI_SO4C12_smiles_az_SDS*.gro' =?= CLI_SO4C12_smiles_az_SDS*.gro ...
-CONFOUT = CLI_SO4C12_smiles_az_SDS_ves_nmf369_cr34.03A_dm5-6A_fxz_rev.gro
-SUFFIX = SDS_ves_nmf369_cr34.03A_dm5-6A_fxz_rev.gro
-'inp/SO4C12_smiles_az_SDS_ves_nmf369_cr34.03A_dm5-6A_fxz_rev.gro.inp.yaml' -> './SO4C12_smiles_az_SDS_ves_nmf369_cr34.03A_dm5-6A_fxz_rev.gro.inp.yaml'
+CONFOUT = CLI_SO4C12_smiles_az_SDS_ves_nmf369_cr12.74-34.03A_dm5-6A_fxz_rev.gro
+SUFFIX = SDS_ves_nmf369_cr12.74-34.03A_dm5-6A_fxz_rev.gro
+'inp/SO4C12_smiles_az_SDS_ves_nmf369_cr12.74-34.03A_dm5-6A_fxz_rev.gro.inp.yaml' -> './SO4C12_smiles_az_SDS_ves_nmf369_cr12.74-34.03A_dm5-6A_fxz_rev.gro.inp.yaml'
 
-> shape -v -y SO4C12_smiles_az_SDS_ves_nmf369_cr34.03A_dm5-6A_fxz_rev.gro.inp.yaml # > YAML_SO4C12_smiles_az_SDS_ves_nmf369_cr34.03A_dm5-6A_fxz_rev.gro.log
-
-WARNING! protoshape.py.makeFibo::
-    Estimated number of molecules for 'ball' of Rmin = 3.4033 : 0 -> 307
-renamed 'SO4C12_smiles_az_SDS_ves_nmf369_cr34.03A_dm5-6A_fxz_rev.gro.inp.yaml' -> 'YAML_SO4C12_smiles_az_SDS_ves_nmf369_cr34.03A_dm5-6A_fxz_rev.gro.inp.yaml'
+> shape -v -y SO4C12_smiles_az_SDS_ves_nmf369_cr12.74-34.03A_dm5-6A_fxz_rev.gro.inp.yaml # > YAML_SO4C12_smiles_az_SDS_ves_nmf369_cr12.74-34.03A_dm5-6A_fxz_rev.gro.log
+renamed 'SO4C12_smiles_az_SDS_ves_nmf369_cr12.74-34.03A_dm5-6A_fxz_rev.gro.inp.yaml' -> 'YAML_SO4C12_smiles_az_SDS_ves_nmf369_cr12.74-34.03A_dm5-6A_fxz_rev.gro.inp.yaml'
 
 TEST PASSED
-removed 'CLI_SO4C12_smiles_az_SDS_ves_nmf369_cr34.03A_dm5-6A_fxz_rev.gro'
-removed 'CLI_SO4C12_smiles_az_SDS_ves_nmf369_cr34.03A_dm5-6A_fxz_rev.gro.inp.yaml'
-removed 'CLI_SO4C12_smiles_az_SDS_ves_nmf369_cr34.03A_dm5-6A_fxz_rev.gro.log'
-removed 'CLI_SO4C12_smiles_az_SDS_ves_nmf369_cr34.03A_dm5-6A_fxz_rev.gro.yaml'
-removed 'YAML_SO4C12_smiles_az_SDS_ves_nmf369_cr34.03A_dm5-6A_fxz_rev.gro'
-removed 'YAML_SO4C12_smiles_az_SDS_ves_nmf369_cr34.03A_dm5-6A_fxz_rev.gro.inp.yaml'
-removed 'YAML_SO4C12_smiles_az_SDS_ves_nmf369_cr34.03A_dm5-6A_fxz_rev.gro.log'
-removed 'YAML_SO4C12_smiles_az_SDS_ves_nmf369_cr34.03A_dm5-6A_fxz_rev.gro.yaml'
+removed 'CLI_SO4C12_smiles_az_SDS_ves_nmf369_cr12.74-34.03A_dm5-6A_fxz_rev.gro'
+removed 'CLI_SO4C12_smiles_az_SDS_ves_nmf369_cr12.74-34.03A_dm5-6A_fxz_rev.gro.inp.yaml'
+removed 'CLI_SO4C12_smiles_az_SDS_ves_nmf369_cr12.74-34.03A_dm5-6A_fxz_rev.gro.log'
+removed 'CLI_SO4C12_smiles_az_SDS_ves_nmf369_cr12.74-34.03A_dm5-6A_fxz_rev.gro.yaml'
+removed 'YAML_SO4C12_smiles_az_SDS_ves_nmf369_cr12.74-34.03A_dm5-6A_fxz_rev.gro'
+removed 'YAML_SO4C12_smiles_az_SDS_ves_nmf369_cr12.74-34.03A_dm5-6A_fxz_rev.gro.inp.yaml'
+removed 'YAML_SO4C12_smiles_az_SDS_ves_nmf369_cr12.74-34.03A_dm5-6A_fxz_rev.gro.log'
+removed 'YAML_SO4C12_smiles_az_SDS_ves_nmf369_cr12.74-34.03A_dm5-6A_fxz_rev.gro.yaml'
 removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -r SDS -s ves --layers [2,1.25,0.975] --cavr 1.275 --fxz --rev # > SO4C12_smiles_az.log

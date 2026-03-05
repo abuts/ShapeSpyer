@@ -781,6 +781,7 @@ class ShapeOptions(ValidatedAttrs):
         self._layers: Layers = Layers()
         self._rmin: list[float] = [Defaults.Shape.RMIN]
         self._turns: int = Defaults.Shape.TURNS
+        self._nmols: list[int] = [Defaults.Shape.NMOLS]
         # self._origin = Defaults.Base.ORIGIN
         # self._offset = Defaults.Base.OFFSET
         # self.sbuff: float = Defaults.Base.SBUFF
@@ -808,6 +809,7 @@ class ShapeOptions(ValidatedAttrs):
             and self.layers == other.layers
             and self.rmin_list == other.rmin_list
             and self.turns == other.turns
+            and self.nmols == other.nmols
             # and self.origin == other.origin
             # and self.offset == other.offset
             # and self.sbuff == other.sbuff
@@ -875,14 +877,15 @@ class ShapeOptions(ValidatedAttrs):
         """
 
         if isinstance(value, list) or isinstance(value, tuple):
+            self._dmin = list(value)
             first_value = value[0]
         elif self.stype.is_waves:
             first_value = 0.7
         else:
             first_value = value
 
-        if isinstance(value, list) or isinstance(value, tuple):
-            self._dmin = list(value[:])
+        # if isinstance(value, list) or isinstance(value, tuple):
+        #     self._dmin = list(value[:])
         if self._dmin[0] != first_value:
             self._dmin[0] = first_value
 
@@ -919,7 +922,7 @@ class ShapeOptions(ValidatedAttrs):
 
         Parameters
         ----------
-        value : float
+        value : float | list[float] | tuple[float, ...]
             The radius of internal cavity in the centre of the generated
             structure.
         """
@@ -1002,44 +1005,60 @@ class ShapeOptions(ValidatedAttrs):
 
     @property
     def nmols(self) -> int:
-        """Number of molecules in the inner ball for 'ball' or 'ves' structures.
-        Is supposed to be used with `FIBO` `fill`, defaults to 0 otherwise.
+        """Number of molecules in the inner layer for 'ball' or 'ves' structures.
+        Can only be used with self._fill=`FIBO`, defaults to 0 otherwise.
 
         Returns
         -------
         int
             Number of molecules in the inner ball for 'ball' or 'ves' structures.
         """
+        # if self.fill is not Fill.FIBO:
+        #     return Defaults.Shape.NMOLS
+        #     #return 0
+        # return int(TINY + 3.04 * np.pi * self.rmin**2 / self.dmin**2)
+        
+        # AB: Upon promoting self._nmols to a list, the logic of this getter 
+        # AB: should be similar to that of self._dmin and self._rmin so that 
+        # AB: the number of molecules in each layer can be set explicitly. 
+
         if self.fill is not Fill.FIBO:
-            return 0
-        return int(TINY + 3.04 * np.pi * self.rmin**2 / self.dmin**2)
+            return Defaults.Shape.NMOLS
+        elif self.stype.is_waves:
+            return Defaults.Shape.NMOLS
+        elif len(self._nmols) < 2 and self._nmols[0] < self.MINIMUM_NMOLS:
+            self._nmols = [int(TINY + 3.04 * np.pi * self.rmin**2 / self.dmin**2)]
+            #return int(TINY + 3.04 * np.pi * self.rmin**2 / self.dmin**2)
+        return self._nmols[0]
+
+    @property
+    def nmols_list(self) -> list[int]:
+        """Number of molecules packed in the layers for 'ball' or 'ves' structures.
+        Can only be used with self._fill=`FIBO`, defaults to 0 otherwise.
+
+        Returns
+        -------
+        list[int]
+            Number of molecules in each layer for 'ball' or 'ves' structures.
+        """
+        return self._nmols[:]
+
+    @property
+    def nmols_item(self, i: int = 0) -> float:
+        if -1 < i < len(self._nmols):
+            return self._nmols[i]
+        else:
+            raise IndexError(f"Nmols index out of range: {i} / {len(self._nmols)}")
 
     @nmols.setter
-    def nmols(self, value: int) -> None:
-        """Number of molecules in the inner ball for 'ball' or 'ves' structures.
+    def nmols(self, value: int | list[int] | tuple[int, ...]) -> None:
+        """Setter for the number of molecules in each layer for `ball` or `ves` shapes.
 
         Parameters
         ----------
-        value : int
-            Number of molecules in the (inner) ball for 'ball' or 'ves'
-            structures.
-
-        Raises
-        ------
-        ValueError
-            Raised if the number specified is less than required by `dmin`/
-            `cavr` (see the formula in the getter and assume `cavr` can't be
-            less than `dmin`).
-        ValueError
-            Raised if `Fill` is not correct to use with `nmols`.
-        ValueError
-            Raised if `ShapeType` is not correct to use with `nmols`.
+        value : int | list[int] | tuple[int, ...]
+            Number of molecules in each layer.
         """
-        if value < self.MINIMUM_NMOLS:
-            raise ValueError(
-                f"Nmols cannot be less than {self.MINIMUM_NMOLS} due to Dmin "
-                "/ Cavr constraints!"
-            )
 
         if self.fill is not Fill.FIBO:
             raise ValueError("Nmols cannot be set for Fill values other than FIBO.")
@@ -1049,10 +1068,104 @@ class ShapeOptions(ValidatedAttrs):
                 "Nmols can only be set for a spherical or a partially spherical shape."
             )
 
-        new_cavr = np.sqrt(self.dmin**2 * value / (3.04 * np.pi))
-        if self.rmin != new_cavr:
+        if isinstance(value, list) or isinstance(value, tuple):
+            if len(value) != len(self._rmin):
+                raise ValueError(
+                    f"Length of nmols list should be {len(self._rmin)} to match the number "
+                    f"of layers due to [Rmin]."
+                )
+            first_value = value[0]
+            new_nmols = []
+            new_dmin = []
+            for idx, val in enumerate(value):
+                if val < self.MINIMUM_NMOLS:
+                    raise ValueError(
+                        f"Nmols cannot be less than {self.MINIMUM_NMOLS} due to constraints!"
+                    )
+                else:
+                    new_nmols.append(val)
+                    new_dmin.append(float(np.sqrt(self._rmin[idx]**2 * 3.04 * np.pi / val)))
+                    # AB: conversion to float prevents having scrambled numpy types in Yaml files!
+            logger.info(f"NOTE: Resetting Nmols = {self.nmols_list} -> {new_nmols}")
+
+            # AB: make sure dmin value is not less than the minimum allowed (2 nm)
+            if new_dmin[0] >= Defaults.Shape.DMIN*0.5:
+                logger.info(f"NOTE: Resetting Dmin  = {self.dmin_list} -> {new_dmin}")
+                self._dmin  = new_dmin
+                self._nmols = new_nmols
+                self._notify_updated_attributes("dmin")
+            # else:
+            #     self.rmin = new_cavr
+            #     self._nmols = new_nmols
+            # self._dmin  = new_dmin
+            # AB: no need to create a recursive loop here since
+            # AB: Dmin and Rmin are (re)set here based on Nmols 
+            # self._notify_updated_attributes("dmin")
+        elif self.stype.is_waves:
+            first_value = Defaults.Shape.NMOLS
+        else:
+            first_value = value
+
+        if first_value < self.MINIMUM_NMOLS:
+            raise ValueError(
+                f"Nmols cannot be less than {self.MINIMUM_NMOLS} due to Dmin "
+                "/ Cavr constraints!"
+            )
+
+        if self._nmols[0] != first_value:
+            self._nmols[0] = first_value
+
+        # AB: conversion to float prevents having scrambled numpy types in Yaml files!
+        new_cavr = float(np.sqrt(self.dmin**2 * first_value / (3.04 * np.pi)))
+        logger.info(f"NOTE: Resetting Rmin  = {self.rmin_list} -> {new_cavr}")
+        if abs(self.rmin - new_cavr) > TINY:
             self.rmin = new_cavr
+            # AB: no need to create a recursive loop here since
+            # AB: Dmin and Rmin are (re)set here based on Nmols 
             self._notify_updated_attributes("rmin")
+
+    # @nmols.setter
+    # def nmols_dmin2rmin(self, value: int) -> None:
+    #     """Number of molecules in the inner ball for 'ball' or 'ves' structures.
+    #
+    #     Parameters
+    #     ----------
+    #     value : int
+    #         Number of molecules in the (inner) ball for 'ball' or 'ves'
+    #         structures.
+    #
+    #     Raises
+    #     ------
+    #     ValueError
+    #         Raised if the number specified is less than required by `dmin`/
+    #         `cavr` (see the formula in the getter and assume `cavr` can't be
+    #         less than `dmin`).
+    #     ValueError
+    #         Raised if `Fill` is not correct to use with `nmols`.
+    #     ValueError
+    #         Raised if `ShapeType` is not correct to use with `nmols`.
+    #     """
+    #     if value < self.MINIMUM_NMOLS:
+    #         raise ValueError(
+    #             f"Nmols cannot be less than {self.MINIMUM_NMOLS} due to Dmin "
+    #             "/ Cavr constraints!"
+    #         )
+    #
+    #     if self.fill is not Fill.FIBO:
+    #         raise ValueError("Nmols cannot be set for Fill values other than FIBO.")
+    #
+    #     if not self.stype.is_partially_spherical:
+    #         raise ValueError(
+    #             "Nmols can only be set for a spherical or a partially spherical shape."
+    #         )
+    #
+    #     self._nmols = value
+    #
+    #     # AB: conversion to float prevents having scrambled numpy types in Yaml files!
+    #     new_cavr = float(np.sqrt(self.dmin**2 * value / (3.04 * np.pi)))
+    #     if self.rmin != new_cavr:
+    #         self.rmin = new_cavr
+    #         self._notify_updated_attributes("rmin")
 
     @property
     def lring(self) -> int:
@@ -1129,7 +1242,7 @@ class ShapeOptions(ValidatedAttrs):
         """Setter for the parameters to create a layered structure.
 
         Anumber of (mono-)`layer`s in the output `ves` structure and scaling
-        factors for dmin and `layer `radii {1*}.
+        factors for `dmin` and `layer` radii {1*}.
 
         Parameters
         ----------
@@ -1171,9 +1284,17 @@ class ShapeOptions(ValidatedAttrs):
         ):
             new_layers.quantity = 2
 
+        lnmol = len(self._nmols)
         ldmin = len(self._dmin)
         lcavr = len(self._rmin)
-        if ldmin == new_layers.quantity > 1:
+        if lnmol == new_layers.quantity > 1:
+            new_layers.quantity = lnmol
+            new_layers.dmin_scaling = -1.0
+            logger.info(
+                f"NOTE: Resetting Layers -> {new_layers.as_list} "
+                f"(due to nmols = {self._nmols} given explicitly)"
+            )
+        elif ldmin == new_layers.quantity > 1:
             new_layers.dmin_scaling = -1.0
             logger.info(
                 f"NOTE: Resetting Layers -> {new_layers.as_list} "
@@ -1891,7 +2012,7 @@ class OptionsSerDes:
                 keys.Shape.RMIN: opts.shape.rmin_list,
                 keys.Shape.LRING: opts.shape.lring,
                 keys.Shape.TURNS: opts.shape.turns,
-                keys.Shape.NMOLS: opts.shape.nmols,
+                keys.Shape.NMOLS: opts.shape.nmols_list,
                 keys.Shape.LAYERS: opts.shape.layers.as_list,
                 keys.Shape.FILL: str(opts.shape.fill),
             },
@@ -2018,9 +2139,27 @@ class OptionsSerDes:
         shape = options.get(keys.SHAPE, {})
         if shape.get(keys.Shape.STYPE):
             opts.shape.stype = ShapeType[shape.get(keys.Shape.STYPE).upper()]
-        opts.shape.dmin = shape.get(keys.Shape.DMIN, Defaults.Shape.DMIN)
-        opts.shape.rmin = shape.get(keys.Shape.RMIN, Defaults.Shape.RMIN)
+        opts.shape.dmin = shape.get(keys.Shape.DMIN, [Defaults.Shape.DMIN])
+        opts.shape.rmin = shape.get(keys.Shape.RMIN, [Defaults.Shape.RMIN])
         opts.shape.turns = shape.get(keys.Shape.TURNS, Defaults.Shape.TURNS)
+
+        if shape.get(keys.Shape.FILL):
+            opts.shape.fill = Fill[shape.get(keys.Shape.FILL).upper()]
+        if shape.get(keys.Shape.NMOLS) and opts.shape.fill == Fill.FIBO:
+            # AB: Convert single int to list[int] for backward compatibility 
+            # AB: with old YAML files where nmols was a single int value
+            if isinstance(shape.get(keys.Shape.NMOLS), int):
+                shape[keys.Shape.NMOLS] = [shape.get(keys.Shape.NMOLS)]
+            if len(shape.get(keys.Shape.NMOLS)) > 1:
+                opts.shape.nmols = shape.get(keys.Shape.NMOLS)
+                # AB: reset Dmin values by recalculating them from nmols_list, 
+                # AB: if nmols is given explicitly as a list of values for each layer 
+                # AB: for FIBO vesicles only!
+                #if len(opts.shape.nmols_list) > 1:
+                shape[keys.Shape.DMIN] = opts.shape.dmin_list
+        # else:
+        #     opts.shape.nmols = [Defaults.Shape.NMOLS]
+
         layers = shape.get(keys.Shape.LAYERS, Defaults.Shape.LAYERS)
         layers[1] = float(layers[1])
         layers[2] = float(layers[2])
@@ -2030,8 +2169,8 @@ class OptionsSerDes:
         # AB: when reading YAML input it's important to set layers before fracs!
         opts.molecule.fracs = molecule.get(keys.Molecule.FRACS, Defaults.Molecule.FRACS)
 
-        if shape.get(keys.Shape.FILL):
-            opts.shape.fill = Fill[shape.get(keys.Shape.FILL).upper()]
+        # if shape.get(keys.Shape.FILL):
+        #     opts.shape.fill = Fill[shape.get(keys.Shape.FILL).upper()]
         
         angle = options.get(keys.ANGLE, {})
         opts.angle.alpha = angle.get(keys.Angle.ALPHA, Defaults.Angle.ALPHA)

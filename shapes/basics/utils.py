@@ -228,7 +228,7 @@ class WriterHandler:
                             scavrs += str(f"-{sfx_rval(cavr * 10.0)}")
                         suffixes.append(f"cr{scavrs[1:]}A")
                     #else:
-                    elif not  is_density:
+                    elif not is_density:
                         suffixes.append(f"cr{sfx_rval(shape_opts.rmin * 10.0)}A")
 
                 # non-default shape_opts.dmin
@@ -291,15 +291,21 @@ class WriterHandler:
         # AB: since it's encoded in nmr/nmx/nmf suffix
         # if self.opts.shape.fill is Fill.RINGS0:
         sfx = "nmr"  # filling with latitudinal rings - symmetric w.r.t. XY plane
+        slmols = ""
         if self.opts.shape.fill is Fill.RINGS:
             sfx = (
                 "nmx"  # filling with latitudinal rings - possibly asymmetric and denser
             )
         elif self.opts.shape.fill is Fill.FIBO:
             sfx = "nmf"
+            if len(self.opts.shape.nmols_list) > 1:
+                for i in range(len(self.opts.shape.nmols_list)):
+                    slmols += "-" + str(self.opts.shape.nmols_list[i])
 
         sub: str = "_" + str(self.opts.shape.stype)  # +'_'
         sfx += str(mols)
+        if len(slmols) > 0:
+            sfx += slmols
         self.dfout = self.dfout.replace(sub, sub + "_" + sfx)  # )
 
         logger.info(
@@ -326,11 +332,12 @@ class WriterHandler:
                 elif idx2 < 0:
                     idx2 = self.dfout[idx1 + 1 :].rfind(".") + idx1 + 1
                 subr = self.dfout[idx1:idx2]
-                subn = "_cr" + srm + "A"
-                logger.info(
-                    f"Replacing '{subr}' -> '{subn}' in the output file name ..."
-                )
-                self.dfout = self.dfout.replace(subr, subn)
+                if '-' not in subr:
+                    subn = "_cr" + srm + "A"
+                    logger.info(
+                        f"Replacing '{subr}' -> '{subn}' in the output file name ..."
+                    )
+                    self.dfout = self.dfout.replace(subr, subn)
 
     def _set_writer(self):
         pre_rem = ""

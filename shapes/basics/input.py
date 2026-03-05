@@ -71,7 +71,7 @@ class InputParser(object):
         ("-i", "--inp"): {"metavar": "IFILE", "help": help.FINAME,},
         ("-o", "--out"): {"metavar": "ONAME", "help": help.FONAME,},
         ("-x", "--xout"): {"metavar": "OEXT", "help": help.FOEXT,},
-        #("--shape",): {"help": help.SHAPE},
+        ("--shape",): {"help": help.SHAPE},
         ("-s", "--stype"): {"help": help.STYPE},
         ("-f", "--fill"): {"help": help.FILL},
         ("-l", "--lring"): {"help": help.LRING},
@@ -210,7 +210,7 @@ class InputParser(object):
         # parser.add_argument("sname")
 
         selected_args = {}
-        if sname == "shape_structure.py" or sname == "shape":
+        if sname == "shape_structure.py" or sname == "shape.py" or sname == "shape":
             selected_args = self.SHAPE_ARGS
         elif sname == "smiles.py" or sname == "smiles":
             selected_args = self.SMILES_ARGS
@@ -365,7 +365,8 @@ class InputParser(object):
             options.shape.lring = int(args.lring.strip())
 
         if getattr(args, "nmols", False):
-            options.shape.nmols = int(args.nmols.strip())
+            options.shape.nmols = self.list_of_abs_ints(args.nmols)
+            #options.shape.nmols = int(args.nmols.strip())
 
         if getattr(args, "nside", False):
             options.membrane.nside = abs(int(args.nside))

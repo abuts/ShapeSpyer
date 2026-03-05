@@ -381,10 +381,11 @@ class Molecule(AtomSet):
             rvec = self.items[self.bone_ext].getRvec(be_verbose) - self.items[
                 self.bone_int
             ].getRvec(be_verbose)
-            logger.debug(
-                f"({self.bone_int} -> {self.bone_ext}): Rvec[{self.indx}] "
-                f"= {rvec}"
-            )
+            if be_verbose:
+                logger.debug(
+                    f"({self.bone_int} -> {self.bone_ext}): Rvec[{self.indx}] "
+                    f"= {rvec}"
+                )
         else:
             logger.debug(
                 f"({self.bone_int} -> {self.bone_ext}): no items set yet"
@@ -398,11 +399,11 @@ class Molecule(AtomSet):
             rvec = self.items[self.bone_int].getRvec(be_verbose) - self.items[
                 self.bone_ext
             ].getRvec(be_verbose)
-
-            logger.debug(
-                f"({self.bone_ext} <- {self.bone_int}): "
-                f"Rvec[{self.indx}] = {rvec}"
-            )
+            if be_verbose:
+                logger.debug(
+                    f"({self.bone_ext} <- {self.bone_int}): "
+                    f"Rvec[{self.indx}] = {rvec}"
+                )
         else:
             logger.debug(
                 f"({self.bone_ext} <- {self.bone_int}): no items set "
@@ -444,7 +445,8 @@ class Molecule(AtomSet):
                 pmax = pox2
                 vmax[1] = vec2[1]
                 vmax[2] = vec2[2]
-        logger.debug(f"Vmax = {vmax}; Pmax = {sqrt(pmax)}")
+        if be_verbose:
+            logger.debug(f"Vmax = {vmax}; Pmax = {sqrt(pmax)}")
         if is_flatxz:
             # cos & sin of rotation angle towards OZ, to reorient the molecule as flat in the XZ plane as possible
             cmax = dot(vmax, [0.0, 0.0, 1.0]) / norm(vmax)

@@ -38,7 +38,7 @@ else
   EDIT=""
 fi
 
-IDIR="./"
+IDIR="$(pwd)"
 [[ "$1" != "" ]] && IDIR="$1"
 
 if [[ "${IDIR}" != "" ]] && [[ -d "${IDIR}" ]]; then
@@ -47,7 +47,7 @@ if [[ "${IDIR}" != "" ]] && [[ -d "${IDIR}" ]]; then
   PIPV="$(python -V 2>&1 | grep -Po '(?<=Python )(.+)')"
   #PIPV="$(pip --version | grep 'python ')"
   #PIPV="$(pip --version | grep 'pip ')"
-  PIP3="pip"
+  PIP3="pip3"
   if [[ "${PIPV}" == "" ]]; then
     PIPV="$(python3 -V 2>&1 | grep -Po '(?<=Python )(.+)')"
     #PIPV="$(pip3 --version | grep 'python3 ')"

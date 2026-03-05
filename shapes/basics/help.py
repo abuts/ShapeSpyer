@@ -136,8 +136,8 @@ class help:
     FOEXT      = "output configuration file extension {.gro*/.xyz/.pdb/.dlp/.dlm}; .dlp/.dlm not used in filename"
     # parameters
     # shapes = ['ring', 'rod', 'ball', 'ves', 'lat', 'lat2', 'lat3']
-    #opt_shape  = "    n/a     | --shape=<SHAPE>   : "
-    #SHAPE      = "DEPRECATED. Use --stype instead. geometrical shape to create {ring*/rod/ball/ves/lat/lat2/lat3/bilayer/monolayer}"
+    opt_shape  = "    n/a     | --shape=<SHAPE>   : "
+    SHAPE      = "DEPRECATED. Use --stype instead. geometrical shape to create {ring*/rod/ball/ves/lat/lat2/lat3/bilayer/monolayer}"
     opt_stype  = "-s <STYPE>  | --stype=<STYPE>   : "
     STYPE      = "geometrical shape to create {ring*/rod/ball/ves/lat/lat2/lat3/bilayer/monolayer}"
     opt_fill   = "-f <FILL>   | --fill=<FILL>     : "

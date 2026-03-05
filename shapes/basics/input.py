@@ -210,7 +210,7 @@ class InputParser(object):
         #parser.add_argument("sname")
 
         selected_args = {}
-        if sname == "shape_structure.py" or sname == "shape":
+        if sname == "shape_structure.py" or sname == "shape.py" or sname == "shape":
             selected_args = self.SHAPE_ARGS
         elif sname == "smiles.py" or sname == "smiles":
             selected_args = self.SMILES_ARGS

@@ -694,13 +694,31 @@ class CoarseGrainer(object):
             # bead_charge = bead_mol.getCharge() # the charge comes from mapping!
             cg_atom = Atom(bead_name, bead_type, bead_mass, bead_charge, i, bead_rvec)
 
+            # cg_atom.setElems(bead["atoms"])
+            # print(f"setMassElems {bead_name} : \n{bead['atoms']} -> {cg_atom.getElems()}"
+            #       f"\n{bead['weights']}..."
+            #       f"\n{cg_atom.getMass()} : {canSetElemCSL}...")
+
             # AB: set elements and CSL for the bead
             if canSetElemCSL and cg_atom.setElems(bead["atoms"]):
+                # logger.debug(f"\nsetMassElems {bead_name} : "
+                #       f"\n{bead['atoms']}"
+                #       f"\n{cg_atom.getElems()}"
+                #       f"\n{bead['weights']} ->\n"
+                #       f"{cg_atom.getMass()} (au) : isMassElems = {canSetElemCSL}...")
+
                 cg_atom.setElemCSL(bead["weights"])
+
+                #print(f"Set ElemCSL {bead_name}\n {bead['atoms']}\n{bead['weights']} :"
+                #      f"\n {cg_atom.getElemCSL()} ...")
+
                 if not cg_atom.isElemCSL:
                     logger.warning(
-                        f"Failed to set ElemCSL {bead_name} : "
-                        f"{cg_atom.getElemCSL()} ..."
+                        f"\nFailed to set ElemCSL {bead_name} - check the mapping:\n"
+                        f"{bead_atoms}\n"
+                        f"{cg_atom.getElems()}\n"
+                        f"{bead['weights']} ->\n"
+                        f"{cg_atom.getElemCSL()}"
                     )
                 else:
                     n_elem_csl += 1
@@ -712,8 +730,11 @@ class CoarseGrainer(object):
                 #           f"{bead['weights']} -> {sum(bead['weights'])}")
             else:
                 logger.warning(
-                    f"Failed to set atom Elems {bead_name} : {bead_atoms} ..."
-                )
+                    f"\nFailed to set atom Elements {bead_name} - check the mapping:\n"
+                    f"{bead_atoms}\n"
+                    f"{cg_atom.getElems()}\n"
+                    f"{bead['weights']}")
+                
             cg_mol.addItem(cg_atom)
             # logger.debug(f"Added CG {cg_atom}")
             # logger.debug(f"Added CG {cg_atom} with calculated mass {bead_mass}")
@@ -734,7 +755,8 @@ class CoarseGrainer(object):
             # print(f"All bead CSL in {cg_mol.name} "
             #       f"were set based on elements...")
         elif 0 < n_elem_csl < len(beads):
-            raise Exception(
+            #raise Exception(
+            logger.warning(
                 f"Bead CSL are inconsistent: "
                 f"only {n_elem_csl} / {len(beads)} "
                 f"were set based on elements)"

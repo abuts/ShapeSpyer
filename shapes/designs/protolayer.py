@@ -148,7 +148,7 @@ class Layer(object):
                 f"{self.__class__.__name__}.make(): "
                 f"Incorrect type of 'mols_inp' - must be non-empty list"
             )
-
+        print ("mols inp=", mols_inp)
         if isinstance(mols_out, list) and len(mols_out) > 0:
             # reset self.mols_out with the current input
             self.mols_out = mols_out

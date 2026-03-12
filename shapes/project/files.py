@@ -32,7 +32,7 @@ from typing import Any
 import platformdirs
 import yaml
 
-from shapes.project.assets import Assets
+from shapes.project.assets_lib import AssetsLib
 
 
 class BaseFileManager:
@@ -555,7 +555,7 @@ class AppFileManager(BaseFileManager):
     - Assets library is downloaded on first initialization
     - Temporary directory is automatically cleaned on instance deletion
     """
-    def __init__(self, app_path: Path | str | None = None, assets: Assets | None = None):
+    def __init__(self, app_path: Path | str | None = None, assets: AssetsLib | None = None):
         """Initialize the AppFileManager singleton with application paths and assets.
         
         Sets up the directory structure for the application including Temp, Projects,
@@ -632,7 +632,7 @@ class AppFileManager(BaseFileManager):
         if assets is not None:
             self._assets_lib = assets
         else:
-            self._assets_lib = Assets(path=app_path)
+            self._assets_lib = AssetsLib(path=app_path)
             self._assets_lib.download_all()
         self._initialized = True
 

@@ -3,7 +3,7 @@ from pathlib import Path
 import pytest
 import yaml
 
-from shapes.project.assets import Assets, Index
+from shapes.project.assets_lib import AssetsLib, Index
 from shapes.project.files import ProjectFileManager, AppFileManager
 
 
@@ -81,12 +81,14 @@ def local_index(tmp_path):
 @pytest.fixture
 def assets(tmp_path, remote_index, local_index):
     assets_path = tmp_path / "tempAssets"
-    return Assets(remote_index, local_index, assets_path)
+    return AssetsLib(remote_index, local_index, assets_path)
 
 
 @pytest.fixture
 def file_manager(tmp_path, assets):
     fm_path = tmp_path / "FMinnerTestPath"
+    if hasattr(AppFileManager, "_instance"):
+        delattr(AppFileManager, "_instance")
     fm = AppFileManager(fm_path, assets)
     return fm
 

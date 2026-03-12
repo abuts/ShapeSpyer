@@ -14,21 +14,21 @@
 # directory of the library.
 
 
-from collections.abc import Iterable
 import logging
 import os
 import random
 import sys
+from collections.abc import Iterable
 from typing import Optional
 
 import numpy as np
 
 from shapes.basics.defaults import (
     FWAV,
+    NL_INDENT,
     SPDB,
     Defaults,
     Fill,
-    NL_INDENT,
     Origin,
 )
 from shapes.basics.functions import sfx_rval
@@ -73,7 +73,7 @@ class WriterHandler:
 
         logger.info(f"Initial user-provided output name = {options.output.file}")
 
-        logger.info(f"Flags: options.must_add_suffixes / shape_sfx / mol_suffixes = " +
+        logger.info("Flags: options.must_add_suffixes / shape_sfx / mol_suffixes = " +
                      f"{options.output.must_add_suffixes} / " +
                      f"{options.output.must_add_shape_sfx} / " +
                      f"{options.output.must_add_mol_sfx}")
@@ -1824,6 +1824,7 @@ class LogConfiguration:
         if logger is None:
             logger = logging.getLogger("__main__")
         self.logger = logger
+        logging.captureWarnings(True)
 
         while self.logger.handlers:
             self.logger.removeHandler(self.logger.handlers[0])

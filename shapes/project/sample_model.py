@@ -12,16 +12,20 @@ Typical usage example:
     model.assemble()
 """
 
-from pathlib import Path
+from typing import Any
 
 from scripts.bash_cli import call_script
 from shapes.project.core import (
     BaseAsset,
-    Ion,
     Ions,
     Solvent,
 )
-from shapes.project.structure import DiscreteStructure, LatticeStructure, RingStructure, Structure
+from shapes.project.structure import (
+    DiscreteStructure,
+    LatticeStructure,
+    RingStructure,
+    Structure,
+)
 
 
 class SampleModel(BaseAsset):
@@ -32,10 +36,6 @@ class SampleModel(BaseAsset):
         The molecular structure to use. If None, a default Ring structure is used.
     *ions : Ion
         Variable number (up to 2) of Ion objects to include in the model.
-    name : str or None, optional
-        Name of the sample model.
-    paths : list of str or Path, optional
-        List of file paths associated with the model.
 
     Attributes
     ----------
@@ -56,9 +56,9 @@ class SampleModel(BaseAsset):
     def __init__(
         self,
         structure: Structure | None = None,
-        *ions: Ion,
-        name: str | None = None,
-        paths: list[str | Path] | None = None,
+        solvent: Solvent | None = None,
+        ions: Ions | None = None,
+        **kwargs: Any,
     ) -> None:
         """Initializes the model with the given structure, ions, name, and paths.
 
@@ -70,22 +70,26 @@ class SampleModel(BaseAsset):
         structure : Structure or None, optional
             The structure to use for the model. If None, a default `Ring` structure is
             used.
-        *ions : Ion
-            Variable number of `Ion` objects (up to 2) to be added to the model.
-        name : str or None, optional
-            The name of the model.
-        paths : list of str or Path, optional
-            List of file paths associated with the model.
+        solvent : Solvent or None, optional
+            The solvent to use for the model. If None, a default `TIP3` is used.
+        ions : Ions
+            Collection of ions (up to 2) included in the model.
+        **kwargs
+            Arbitrary keyword arguments for the parent class and/or Serializer yse.
         """
-        super().__init__(name=name, paths=paths)
-        self.ions = Ions()
+        super().__init__(**kwargs)
+        if ions is not None:
+            if isinstance(ions, Ions):
+                self.ions = ions
+            else:
+                raise TypeError(
+                    f"Got an unexpected type {type(ions).__name__} as Ions."
+                )
+        else:
+            self.ions = Ions(length_limit=2)
 
         self.structure: Structure = structure if structure else RingStructure()
-
-        self.solvent = Solvent.load("TIP3")
-        for ion in ions:
-            if isinstance(ion, Ion):
-                self.ions.append(ion)
+        self.solvent: Solvent = solvent if solvent else Solvent.load("TIP3")
 
     def assemble(self):
         """Assemble the sample model.

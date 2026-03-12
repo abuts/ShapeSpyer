@@ -21,14 +21,15 @@ Classes:
 import logging
 from abc import abstractmethod
 from pathlib import Path
+from typing import Any
 
 import nglview
 
-from shapes.basics.defaults import Defaults, Fill
-from shapes.basics.options import InputOptions, Options, ShapeType
-from shapes.basics.utils import Generator
-from shapes.project.core import BaseAsset, Component, Components
-from shapes.project.layers import Fractions, Lamellae, Layers
+from ..basics.defaults import Defaults, Fill
+from ..basics.options import InputOptions, Options, ShapeType
+from ..basics.utils import Generator
+from .core import BaseAsset, Components
+from .layers import Fractions, Lamellae, Layers
 
 logger = logging.getLogger("__main__")
 
@@ -39,13 +40,6 @@ class Structure(BaseAsset):
 
     This abstract base class provides the interface and basic initialization
     for structural assets, requiring subclasses to implement the `assemble` method.
-
-    Parameters
-    ----------
-    name : str or None, optional
-        The name of the structure. If None, a default name may be assigned.
-    paths : list of str or Path, optional
-        A list of file system paths associated with the structure.
 
     Attributes
     ----------
@@ -58,19 +52,16 @@ class Structure(BaseAsset):
         Abstract method to assemble the structure. Must be implemented by subclasses.
     """
 
-    def __init__(self, name: str | None = None, paths: list[str | Path] | None = None):
+    def __init__(self, **kwargs: Any):
         """
         Initialize the object with a name and a list of paths.
 
         Parameters
         ----------
-        name : str or None, optional
-            The name of the object. Defaults to None.
-        paths : list of str or Path, optional
-            A list of file or directory paths. Each element can be a string or a
-            Path object. Defaults to None.
+        **kwargs
+            Arbitrary keyword arguments for the parent class and/or Serializer to use.
         """
-        super().__init__(name, paths)
+        super().__init__(**kwargs)
         self._options = Options()
 
     @abstractmethod
@@ -171,15 +162,6 @@ class DiscreteStructure(Structure):
     component properties, generates assembly options, and provides visualization
     capabilities.
 
-    Parameters
-    ----------
-    *components : Component
-        Variable length argument list of Component objects to be added to the structure.
-    name : str, optional
-        Name identifier for the structure instance.
-    paths : list of str or Path, optional
-        List of file paths associated with the structure.
-
     Attributes
     ----------
     _options : Options
@@ -211,9 +193,8 @@ class DiscreteStructure(Structure):
 
     def __init__(
         self,
-        *components: Component,
-        name: str | None = None,
-        paths: list[str | Path] | None = None,
+        components: Components | None = None,
+        **kwargs: Any,
     ) -> None:
         """
         Initialize a Discrete Structure instance.
@@ -225,19 +206,21 @@ class DiscreteStructure(Structure):
 
         Parameters
         ----------
-        *components : Component
-            Variable length argument list of Component objects to be added to the
-            structure.
-        name : str, optional
-            Name identifier for the structure instance. Default is None.
-        paths : list of str or Path, optional
-            List of file paths associated with the structure. Default is None.
+        components : Components
+            Component container to be added to the structure.
+        **kwargs
+            Arbitrary keyword arguments for the parent class and/or Serializer to use.
         """
-        super().__init__(name, paths)
-        self.components = Components()
-        for component in components:
-            if isinstance(component, Component):
-                self.components.append(component)
+        super().__init__(**kwargs)
+
+        if components is not None:
+            if isinstance(components, Components):
+                self.components = components
+            else:
+                raise TypeError(f"Got an unexpected type {type(components).__name__} "
+                                "as Components.")
+        else:
+            self.components = Components()
 
     def _to_options(self) -> None:
         """Convert internal structure configuration to CLI options format.
@@ -333,31 +316,53 @@ class RingStructure(DiscreteStructure):
 
     def __init__(
         self,
-        *components: Component,
-        name: str | None = None,
-        paths: list[str | Path] | None = None,
+        alpha: float = Defaults.Angle.ALPHA,
+        theta: float = Defaults.Angle.THETA,
+        dmin: float = Defaults.Shape.DMIN,
+        rmin: float = Defaults.Shape.RMIN,
+        fractions: Fractions | None = None,
+        fxz: bool = Defaults.Flags.FXZ,
+        rev: bool = Defaults.Flags.REV,
+        **kwargs: Any
     ) -> None:
         """
         Initialize a Ring object with components and configuration parameters.
 
         Parameters
         ----------
-        *components : Component
-            Variable length argument list of Component objects to be added to this shape.
-        name : str or None, optional
-            Name identifier for the shape instance. Default is None.
-        paths : list of str or Path or None, optional
-            List of file paths associated with the shape. Default is None.
+        alpha : float
+            Initial azimuth angle (in XY plane), for molecules on the 'equator' ring
+            (0,...,360) {0.0* degrees}.
+        theta : float
+            Initial altitude angle (w.r.t. OZ axis), for molecules on the 'equator' ring
+            (0,...,180) {0.0* degrees}.
+        dmin : float
+            Minimum distance between 'bone' atoms in the generated structure {0.5 * nm}.
+        rmin : float
+            Radius of internal cavity in the centre of the generated structure {0.25* nm}
+        fractions : Fractions or None, optional
+            Fractions object managing component fractions.
+        fxz : bool
+            Use 'XZ-flattened' initial molecule orientation to minimize its 'spread' along
+            Y axis.
+        rev : bool
+            Reverse 'internal' <-> 'external' atom indexing in each of the picked-up
+            molecules.
+        **kwargs
+            Arbitrary keyword arguments for the parent class and/or Serializer to use.
         """
-        super().__init__(*components, name=name, paths=paths)
+        super().__init__(**kwargs)
 
-        self.alpha: float = Defaults.Angle.ALPHA
-        self.theta: float = Defaults.Angle.THETA
-        self.dmin = Defaults.Shape.DMIN
-        self.rmin = Defaults.Shape.RMIN
-        self.fractions = Fractions(self.components, empty=False)
-        self.fxz = Defaults.Flags.FXZ
-        self.rev = Defaults.Flags.REV
+        self.alpha: float = alpha
+        self.theta: float = theta
+        self.dmin: float = dmin
+        self.rmin: float = rmin
+        if fractions is not None:
+            self.fractions = fractions 
+        else:
+            self.fractions = Fractions(self.components, empty=False)
+        self.fxz: bool = fxz
+        self.rev: bool = rev
 
     def _to_options(self) -> None:
         """Convert internal structure configuration to CLI options format."""
@@ -369,13 +374,7 @@ class RingStructure(DiscreteStructure):
         self._options.angle.theta = float(self.theta)
         self._options.shape.dmin = float(self.dmin)
         self._options.shape.rmin = float(self.rmin)
-        fracs = [
-            self.fractions.get(component.name, 0.0) for component in self.components
-        ]
-        if sum(fracs) == 0 and len(self.components) > 0:
-            raise ValueError("Component fractions were not set correctly.")
-        else:
-            self._options.molecule.fracs = [fracs]
+        self._options.molecule.fracs = [self.fractions.as_list()]
         self._options.flags.fxz = self.fxz
         self._options.flags.rev = self.rev
 
@@ -416,35 +415,55 @@ class BallStructure(DiscreteStructure):
 
     def __init__(
         self,
-        *components: Component,
-        name: str | None = None,
-        paths: list[str | Path] | None = None,
+        dmin: float = Defaults.Shape.DMIN,
+        rmin: float = Defaults.Shape.RMIN,
+        fxz: bool = Defaults.Flags.FXZ,
+        rev: bool = Defaults.Flags.REV,
+        fill: Fill = Defaults.Shape.FILL,
+        layers: Layers | None = None,
+        **kwargs: Any,
     ) -> None:
         """
         Initialize a Ball object with components and configuration parameters.
 
         Parameters
         ----------
-        *components : Component
-            Variable length argument list of Component objects to be added to this shape.
-        name : str or None, optional
-            Name identifier for the shape instance. Default is None.
-        paths : list of str or Path or None, optional
-            List of file paths associated with the shape. Default is None.
+        dmin : float
+            Minimum distance between 'bone' atoms in the generated structure {0.5 * nm}.
+        rmin : float
+            Radius of internal cavity in the centre of the generated structure {0.25* nm}.
+        fxz : bool
+            Use 'XZ-flattened' initial molecule orientation to minimize its 'spread' along
+            Y axis.
+        rev : bool
+            Reverse 'internal' <-> 'external' atom indexing in each of the picked-up
+            molecules.
+        fill : Fill
+            Type of molecules' placement for filling in the shape {rings*/area/fibo/mesh}.
+        layers : Layers or None, optional
+            Container managing the concentric layers of the ball structure.
+        **kwargs
+            Arbitrary keyword arguments for the parent class and/or Serializer to use.
         """
-        super().__init__(*components, name=name, paths=paths)
+        super().__init__(**kwargs)
 
-        self.dmin = Defaults.Shape.DMIN
-        self.rmin = Defaults.Shape.RMIN
-        self.fxz = Defaults.Flags.FXZ
-        self.rev = Defaults.Flags.REV
-        self.fill = Defaults.Shape.FILL
-        self.layers = Layers(self.components)
-        self.layers.add(empty=False)
+        self.dmin: float = dmin
+        self.rmin: float = rmin
+        self.fxz: bool = fxz
+        self.rev: bool = rev
+        self.fill = fill
+        if layers is not None:
+            self.layers: Layers = layers
+        else:
+            self.layers = Layers(self.components)
+            self.layers.add(empty=False)
 
     @property
     def fill(self) -> Fill:
-        """Type of molecules' placement for filling in the shape {rings*/area/fibo/mesh}."""
+        """Type of molecules' placement for filling in the shape.
+        
+        {rings*/area/fibo/mesh}.
+        """
         return self._fill
 
     @fill.setter
@@ -479,12 +498,7 @@ class BallStructure(DiscreteStructure):
         dmins = []
         rmins = []
         for layer in self.layers.as_list:
-            layer_fracs = [
-                layer.fractions.get(component.name, 0.0) for component in self.components
-            ]
-            if sum(layer_fracs) == 0 and len(self.components) > 0:
-                raise ValueError("Component fractions were not set correctly.")
-            fracs.append(layer_fracs)
+            fracs.append(layer.fractions.as_list())
             dmins.append(layer.dmin)
             rmins.append(layer.rmin)
         self._options.shape.layers.rmin_scaling = self.layers.rmin_scaling
@@ -540,31 +554,49 @@ class VesicleStructure(DiscreteStructure):
 
     def __init__(
         self,
-        *components: Component,
-        name: str | None = None,
-        paths: list[str | Path] | None = None,
+        dmin: float = Defaults.Shape.DMIN,
+        rmin: float = Defaults.Shape.RMIN,
+        fxz: bool = Defaults.Flags.FXZ,
+        rev: bool = Defaults.Flags.REV,
+        fill: Fill = Defaults.Shape.FILL,
+        lamellae: Lamellae | None = None,
+        **kwargs: Any,
     ) -> None:
         """
         Initialize a Vesicle object with components and configuration parameters.
 
         Parameters
         ----------
-        *components : Component
-            Variable length argument list of Component objects to be added to this shape.
-        name : str or None, optional
-            Name identifier for the shape instance. Default is None.
-        paths : list of str or Path or None, optional
-            List of file paths associated with the shape. Default is None.
+        dmin : float
+            Minimum distance between 'bone' atoms in the generated structure {0.5 * nm}.
+        rmin : float
+            Radius of internal cavity in the centre of the generated structure {0.25* nm}.
+        fxz : bool
+            Use 'XZ-flattened' initial molecule orientation to minimize its 'spread' along
+            Y axis.
+        rev : bool
+            Reverse 'internal' <-> 'external' atom indexing in each of the picked-up
+            molecules.
+        fill : Fill
+            Type of molecules' placement for filling in the shape {rings*/area/fibo/mesh}.
+        lamellae : Lamellae or None, optional
+            Container managing the concentric lamellae of the vesicle structure, containing
+            an outer and an inner leaflets.
+        **kwargs
+            Arbitrary keyword arguments for the parent class and/or Serializer to use.
         """
-        super().__init__(*components, name=name, paths=paths)
+        super().__init__(**kwargs)
 
-        self.dmin = Defaults.Shape.DMIN
-        self.rmin = Defaults.Shape.RMIN
-        self.fxz = Defaults.Flags.FXZ
-        self.rev = Defaults.Flags.REV
-        self.fill = Defaults.Shape.FILL
-        self.lamellae = Lamellae(self.components)
-        self.lamellae.add(empty=False)
+        self.dmin: float = dmin
+        self.rmin: float = rmin
+        self.fxz: bool = fxz
+        self.rev: bool = rev
+        self.fill = fill
+        if lamellae is not None:
+            self.lamellae = lamellae
+        else:
+            self.lamellae = Lamellae(self.components)
+            self.lamellae.add(empty=False)
 
     @property
     def fill(self) -> Fill:
@@ -603,13 +635,7 @@ class VesicleStructure(DiscreteStructure):
         dmins = []
         rmins = []
         for leaflet in self.lamellae.as_list:
-            leaflet_fracs = [
-                leaflet.fractions.get(component.name, 0.0)
-                for component in self.components
-            ]
-            if sum(leaflet_fracs) == 0 and len(self.components) > 0:
-                raise ValueError("Component fractions were not set correctly.")
-            fracs.append(leaflet_fracs)
+            fracs.append(leaflet.fractions.as_list())
             dmins.append(leaflet.dmin)
             rmins.append(leaflet.rmin)
         self._options.shape.layers.rmin_scaling = self.lamellae.rmin_scaling
@@ -662,30 +688,50 @@ class RodStructure(DiscreteStructure):
 
     def __init__(
         self,
-        *components: Component,
-        name: str | None = None,
-        paths: list[str | Path] | None = None,
+        turns: int = Defaults.Shape.TURNS,
+        dmin: float = Defaults.Shape.DMIN,
+        rmin: float = Defaults.Shape.RMIN,
+        fractions: Fractions | None = None,
+        fxz: bool = Defaults.Flags.FXZ,
+        rev: bool = Defaults.Flags.REV,
+        **kwargs: Any,
     ) -> None:
         """
         Initialize a Rod object with components and configuration parameters.
 
         Parameters
         ----------
-        *components : Component
-            Variable length argument list of Component objects to be added to this shape.
-        name : str or None, optional
-            Name identifier for the shape instance. Default is None.
-        paths : list of str or Path or None, optional
-            List of file paths associated with the shape. Default is None.
+        turns : int
+            Number of full turns in a 'rod', i.e. stack of rings, or a band spiral 
+            (>0) {0*}.
+        dmin : float
+            Minimum distance between 'bone' atoms in the generated structure 
+            {0.5 * nm}.
+        rmin : float
+            Radius of internal cavity in the centre of the generated structure 
+            {0.25* nm}.
+        fractions : Fractions or None, optional
+            Object managing the fractional composition of components in the rod.
+        fxz : bool
+            Use 'XZ-flattened' initial molecule orientation to minimize its 'spread' 
+            along Y axis.
+        rev : bool
+            Reverse 'internal' <-> 'external' atom indexing in each of the picked-up
+            molecules.
+        **kwargs
+            Arbitrary keyword arguments for the parent class and/or Serializer to use.
         """
-        super().__init__(*components, name=name, paths=paths)
+        super().__init__(**kwargs)
 
-        self.turns = Defaults.Shape.TURNS
-        self.dmin = Defaults.Shape.DMIN
-        self.rmin = Defaults.Shape.RMIN
-        self.fractions = Fractions(self.components, empty=False)
-        self.fxz = Defaults.Flags.FXZ
-        self.rev = Defaults.Flags.REV
+        self.turns: int = turns
+        self.dmin: float = dmin
+        self.rmin: float = rmin
+        if fractions is not None:
+            self.fractions: Fractions = fractions
+        else:
+            self.fractions = Fractions(self.components, empty=False)
+        self.fxz: bool = fxz
+        self.rev: bool = rev
 
     def _to_options(self) -> None:
         """Convert internal structure configuration to CLI options format."""
@@ -696,13 +742,7 @@ class RodStructure(DiscreteStructure):
         self._options.shape.turns = int(self.turns)
         self._options.shape.dmin = float(self.dmin)
         self._options.shape.rmin = float(self.rmin)
-        fracs = [
-            self.fractions.get(component.name, 0.0) for component in self.components
-        ]
-        if sum(fracs) == 0 and len(self.components) > 0:
-            raise ValueError("Component fractions were not set correctly.")
-        else:
-            self._options.molecule.fracs = [fracs]
+        self._options.molecule.fracs = [self.fractions.as_list()]
         self._options.flags.fxz = self.fxz
         self._options.flags.rev = self.rev
 
@@ -735,28 +775,37 @@ class BilayerStructure(DiscreteStructure):
 
     def __init__(
         self,
-        *components: Component,
-        name: str | None = None,
-        paths: list[str | Path] | None = None,
+        dmin: float = Defaults.Shape.DMIN,
+        zsep: float = Defaults.Membrane.ZSEP,
+        nside: int = Defaults.Membrane.NSIDE,
+        fractions: Fractions | None = None,
+        **kwargs: Any,
     ) -> None:
         """
         Initialize a Bilayer object with components and configuration parameters.
 
         Parameters
         ----------
-        *components : Component
-            Variable length argument list of Component objects to be added to this shape.
-        name : str or None, optional
-            Name identifier for the shape instance. Default is None.
-        paths : list of str or Path or None, optional
-            List of file paths associated with the shape. Default is None.
+        dmin : float
+            Minimum distance between 'bone' atoms in the generated structure {0.5 * nm}.
+        zsep : float
+            XY distance between molecules in a bilayer.
+        nside : int
+            Number of molecules on the side of a bilayer.
+        fractions : Fractions or None, optional
+            Object managing the fractional composition of components in the bilayer.
+        **kwargs
+            Arbitrary keyword arguments for the parent class and/or Serializer to use.
         """
-        super().__init__(*components, name=name, paths=paths)
+        super().__init__(**kwargs)
 
-        self.dmin = Defaults.Shape.DMIN
-        self.zsep = Defaults.Membrane.ZSEP
-        self.nside = Defaults.Membrane.NSIDE
-        self.fractions = Fractions(self.components, empty=False)
+        self.dmin: float = dmin
+        self.zsep: float = zsep
+        self.nside: int = nside
+        if fractions is not None:
+            self.fractions = fractions
+        else:
+            self.fractions = Fractions(self.components, empty=False)
 
     def _to_options(self) -> None:
         """Convert internal structure configuration to CLI options format."""
@@ -767,14 +816,7 @@ class BilayerStructure(DiscreteStructure):
         self._options.shape.dmin = float(self.dmin)
         self._options.membrane.zsep = float(self.zsep)
         self._options.membrane.nside = int(self.nside)
-
-        fracs = [
-            self.fractions.get(component.name, 0.0) for component in self.components
-        ]
-        if sum(fracs) == 0 and len(self.components) > 0:
-            raise ValueError("Component fractions were not set correctly.")
-        else:
-            self._options.molecule.fracs = [fracs]
+        self._options.molecule.fracs = [self.fractions.as_list()]
 
 
 class MonolayerStructure(DiscreteStructure):
@@ -805,28 +847,37 @@ class MonolayerStructure(DiscreteStructure):
 
     def __init__(
         self,
-        *components: Component,
-        name: str | None = None,
-        paths: list[str | Path] | None = None,
+        dmin: float = Defaults.Shape.DMIN,
+        zsep: float = Defaults.Membrane.ZSEP,
+        nside: int = Defaults.Membrane.NSIDE,
+        fractions: Fractions | None = None,
+        **kwargs: Any,
     ) -> None:
         """
         Initialize a Monolayer object with components and configuration parameters.
 
         Parameters
         ----------
-        *components : Component
-            Variable length argument list of Component objects to be added to this shape.
-        name : str or None, optional
-            Name identifier for the shape instance. Default is None.
-        paths : list of str or Path or None, optional
-            List of file paths associated with the shape. Default is None.
+        dmin : float
+            Minimum distance between 'bone' atoms in the generated structure {0.5 * nm}.
+        zsep : float
+            XY distance between molecules in a monolayer.
+        nside : int
+            Number of molecules on the side of a monolayer.
+        fractions : Fractions or None, optional
+            Object managing the fractional composition of components in the monolayer.
+        **kwargs
+            Arbitrary keyword arguments for the parent class and/or Serializer to use.
         """
-        super().__init__(*components, name=name, paths=paths)
+        super().__init__(**kwargs)
 
-        self.dmin = Defaults.Shape.DMIN
-        self.zsep = Defaults.Membrane.ZSEP
-        self.nside = Defaults.Membrane.NSIDE
-        self.fractions = Fractions(self.components, empty=False)
+        self.dmin: float = dmin
+        self.zsep: float = zsep
+        self.nside: int = nside
+        if fractions is not None:
+            self.fractions = fractions
+        else:
+            self.fractions = Fractions(self.components, empty=False)
 
     def _to_options(self) -> None:
         """Convert internal structure configuration to CLI options format."""
@@ -837,14 +888,7 @@ class MonolayerStructure(DiscreteStructure):
         self._options.shape.dmin = float(self.dmin)
         self._options.membrane.zsep = float(self.zsep)
         self._options.membrane.nside = int(self.nside)
-
-        fracs = [
-            self.fractions.get(component.name, 0.0) for component in self.components
-        ]
-        if sum(fracs) == 0 and len(self.components) > 0:
-            raise ValueError("Component fractions were not set correctly.")
-        else:
-            self._options.molecule.fracs = [fracs]
+        self._options.molecule.fracs = [self.fractions.as_list()]
 
 
 class LatticeStructure(Structure):
@@ -869,10 +913,10 @@ class LatticeStructure(Structure):
         3D lattice {1*}.
     sbuff : float
         Solvation buffer size around the generated structure {1.0* nm}.
+    lattice_type: ShapeType
+        Lattice type, the only allowed values are LAT, LAT2 and LAT3.
     substructure : DiscreteStructure
         A discrete substructure to use as a node in the lattice.
-    type: ShapeType
-        Lattice type, the only allowed values are LAT, LAT2 and LAT3.
 
     Methods
     -------
@@ -886,33 +930,59 @@ class LatticeStructure(Structure):
 
     def __init__(
         self,
+        alpha: float = Defaults.Angle.ALPHA,
+        theta: float = Defaults.Angle.THETA,
+        nlatx: int = Defaults.Lattice.NLATT[0],
+        nlaty: int = Defaults.Lattice.NLATT[1],
+        nlatz: int = Defaults.Lattice.NLATT[2],
+        sbuff: float = Defaults.Base.SBUFF,
+        lattice_type: ShapeType = ShapeType.LAT,
         substructure: DiscreteStructure | None = None,
-        name: str | None = None,
-        paths: list[str | Path] | None = None,
+        **kwargs: Any,
     ) -> None:
         """
         Initialize a Lattice object with a substructure and configuration parameters.
 
         Parameters
         ----------
-        substructure : DiscreteStructure
+        alpha : float
+            Initial azimuth angle (in XY plane), for molecules on the 'equator' ring
+            (0,...,360) {0.0* degrees}.
+        theta : float
+            Initial altitude angle (w.r.t. OZ axis), for molecules on the 'equator' ring
+            (0,...,180) {0.0* degrees}.
+        nlatx : int
+            Lattice number in X, i.e. number of nodes in X dimension on a rectangular
+            3D lattice {1*}.
+        nlaty : int
+            Lattice number in Y, i.e. number of nodes in Y dimension on a rectangular
+            3D lattice {1*}.
+        nlatz : int
+            Lattice number in Z, i.e. number of nodes in Z dimension on a rectangular
+            3D lattice {1*}.
+        sbuff : float
+            Solvation buffer size around the generated structure {1.0* nm}.
+        lattice_type: ShapeType
+            Lattice type, the only allowed values are LAT, LAT2 and LAT3.
+        substructure : DiscreteStructure or None, optional
             A discrete substructure to use as a node in the lattice.
-        name : str or None, optional
-            Name identifier for the shape instance. Default is None.
-        paths : list of str or Path or None, optional
-            List of file paths associated with the shape. Default is None.
+        **kwargs
+            Arbitrary keyword arguments for the parent class and/or Serializer to use.
         """
-        super().__init__(name=name, paths=paths)
+        super().__init__(**kwargs)
         self._options = Options()
 
-        self.alpha: float = Defaults.Angle.ALPHA
-        self.theta: float = Defaults.Angle.THETA
-        self.nlatx: int = Defaults.Lattice.NLATT[0]
-        self.nlaty: int = Defaults.Lattice.NLATT[1]
-        self.nlatz: int = Defaults.Lattice.NLATT[2]
-        self.sbuff: float = Defaults.Base.SBUFF
-        self.substructure: DiscreteStructure | None = substructure
-        self.type = ShapeType.LAT
+        self.alpha: float = alpha
+        self.theta: float = theta
+        self.nlatx: int = nlatx
+        self.nlaty: int = nlaty
+        self.nlatz: int = nlatz
+        self.sbuff: float = sbuff
+        self.lattice_type = lattice_type
+        if substructure is not None:
+            self.substructure: DiscreteStructure = substructure
+        else:
+            self.substructure: DiscreteStructure = RingStructure()
 
     def __str__(self):
         return (
@@ -924,7 +994,7 @@ class LatticeStructure(Structure):
         return str(self)
 
     @property
-    def type(self) -> ShapeType:
+    def lattice_type(self) -> ShapeType:
         """The lattice type.
 
         Returns
@@ -934,8 +1004,8 @@ class LatticeStructure(Structure):
         """
         return self._type
 
-    @type.setter
-    def type(self, value: str | ShapeType) -> None:
+    @lattice_type.setter
+    def lattice_type(self, value: str | ShapeType) -> None:
         """Set the type of the lattice.
 
         Parameters
@@ -961,7 +1031,7 @@ class LatticeStructure(Structure):
 
     def _to_options(self) -> None:
         """Convert internal structure configuration to CLI options format."""
-        self._options.shape.stype = self.type
+        self._options.shape.stype = self.lattice_type
 
         self._options.output.path = str(
             self._manager.prepare_path(self.__class__.__name__, self.name)

@@ -9,7 +9,7 @@ from shapes.project.structure import RodStructure as Rod
 from shapes.project.structure import MonolayerStructure as Monolayer
 from shapes.project.structure import BilayerStructure as Bilayer
 from shapes.project.structure import LatticeStructure as Lattice
-from shapes.project.assets import Assets
+from shapes.project.assets_lib import AssetsLib
 
 
 from shapes.project.files import AppFileManager

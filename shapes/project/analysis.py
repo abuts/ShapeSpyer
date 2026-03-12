@@ -1,4 +1,5 @@
 import sys
+from typing import Any
 
 from scripts.bash_cli import call_script
 from shapes.project.core import BaseAsset
@@ -6,26 +7,31 @@ from shapes.project.files import ProjectFileManager
 from shapes.project.sample_model import SampleModel
 
 
-class AnalysisConfiguration(BaseAsset):
-    pass
+
+class AnalysisConfiguration(BaseAsset): ...
 
 
-class ForceField(BaseAsset):
-    pass
+class ForceField(BaseAsset): ...
 
 
 class Analysis(BaseAsset):
-    def __init__(self, sample_model: SampleModel | None = None):
-        super().__init__()
-        self.force_field = ForceField.load("CHARMM36")
+    def __init__(
+            self, 
+            sample_model: SampleModel | None = None, 
+            force_field: ForceField | None = None, 
+            configuration: AnalysisConfiguration | None = None,
+            steps: int = 6,
+            **kwargs: Any,
+        ):
+        super().__init__(**kwargs)
 
         # TODO update to default when it's available from assets
         # self.configuration = AnalysisConfiguration.load("default")
-        self.configuration = AnalysisConfiguration()
+        self.configuration = configuration if configuration else AnalysisConfiguration()
+        self.force_field = force_field if force_field else ForceField.load("CHARMM36")
+        self.steps = steps
 
-        self.steps = 6
-
-        self.sample_model = sample_model
+        self.sample_model =  sample_model
 
     def equilibrate(self, sample_model_name: str | None = None):
         if sample_model_name is not None:

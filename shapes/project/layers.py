@@ -31,7 +31,13 @@ class Layer(BaseItem):
 
     @typechecked
     def __init__(
-        self, components: Components, empty: bool = True, idx: str | None = None
+        self, 
+        components: Components, 
+        empty: bool = True, 
+        fractions: Fractions | None = None, 
+        dmin: float | None = None,
+        rmin: float | None = None,
+        **kwargs
     ) -> None:
         """Initialize the object.
 
@@ -42,14 +48,22 @@ class Layer(BaseItem):
         empty : bool, optional
             A flag to create fractions empty (if True), or fill it with the contents of
             the `Components` object otherwise, by default True.
-        idx : str | None, optional
-            The layer's index/name, referring to its position, by default None.
+        fractions : Fractions, optional
+            A map of components and their corresponding fractions.
+        dmin : float, optional
+            A minimum distance between 'bone' atoms in the structure.
+        rmin : float, optional
+            A radius of internal cavity in the centre of the structure.
         """
 
-        super().__init__(idx)
-        self.fractions = Fractions(components, empty)
-        self.dmin: float | None = None
-        self.rmin: float | None = None
+        super().__init__(**kwargs)
+        self.components = components
+        if fractions is None:
+            self.fractions = Fractions(self.components, empty)
+        else:
+            self.fractions = fractions
+        self.dmin = dmin
+        self.rmin = rmin
 
     def __str__(self) -> str:
         """Custom casting of the object to `str`"""
@@ -112,6 +126,14 @@ class Lamella(BaseItem):
         The inner leaflet of the lamella.
     outer_leaflet : Layer
         The outer leaflet of the lamella.
+    components : Components
+        A collection of structure components.
+    empty : bool, optional
+        A flag to create fractions empty (if True), or fill it with the contents of
+        the `Components` object otherwise, by default True.
+    symmetric : bool, optional
+        A flag indicating if the layer should act as symmetric or asymmetric,
+        by default True
     """
 
     @typechecked
@@ -119,27 +141,39 @@ class Lamella(BaseItem):
         self,
         components: Components,
         empty: bool = True,
-        idx: str | None = None,
         symmetric: bool = True,
+        inner_leaflet: Layer | None = None,
+        outer_leaflet: Layer | None = None,
+        **kwargs,
     ) -> None:
         """Initialize the object.
 
         Parameters
         ----------
+        inner_leaflet : Layer
+            The inner leaflet of the lamella.
+        outer_leaflet : Layer
+            The outer leaflet of the lamella.
         components : Components
             A collection of structure components.
         empty : bool, optional
             A flag to create fractions empty (if True), or fill it with the contents of
             the `Components` object otherwise, by default True.
-        idx : str | None, optional
-            The layer's index/name, referring to its position, by default None.
         symmetric : bool, optional
             A flag indicating if the layer should act as symmetric or asymmetric,
             by default True
         """
-        super().__init__(idx)
-        self.inner_leaflet = Layer(components, empty, f"inner_{self.name}")
-        self.outer_leaflet = Layer(components, empty, f"outer_{self.name}")
+        super().__init__(**kwargs)
+        self.components = components
+        self.empty = empty
+        if inner_leaflet is None:
+            self.inner_leaflet = Layer(components, empty, name=f"inner_{self.name}")
+        else:
+            self.inner_leaflet = inner_leaflet
+        if outer_leaflet is None:
+            self.outer_leaflet = Layer(components, empty, name=f"outer_{self.name}")
+        else:
+            self.outer_leaflet = outer_leaflet
         self.symmetric = symmetric
 
     def __str__(self) -> str:
@@ -203,23 +237,31 @@ class Layers(BaseCollection[Layer]):
         A scaling value to use in place of manually set dmin values for each layer.
     _components : Components
         A collection of structure components.
-    _cursor : int
-        A cursor for the iterator.
     """
 
     @typechecked
-    def __init__(self, components: Components, **kwargs) -> None:
+    def __init__(
+        self, 
+        components: Components,
+        rmin_scaling: float = Defaults.Shape.LAYERS[1],
+        dmin_scaling: float = Defaults.Shape.LAYERS[2],
+        **kwargs
+    ) -> None:
         """Initialize the object.
 
         Parameters
         ----------
         components : Components
             A collection of structure components.
+        rmin_scaling : float
+            A scaling value to use in place of manually set rmin values for each layer.
+        dmin_scaling : float
+            A scaling value to use in place of manually set dmin values for each layer.
         """
         super().__init__(**kwargs)
         self._components: Components = components
-        self.rmin_scaling: float = Defaults.Shape.LAYERS[1]
-        self.dmin_scaling: float = Defaults.Shape.LAYERS[2]
+        self.rmin_scaling: float = rmin_scaling
+        self.dmin_scaling: float = dmin_scaling
 
     @typechecked
     def add(self, value: int | None = None, empty: bool = True) -> None:
@@ -240,7 +282,7 @@ class Layers(BaseCollection[Layer]):
         else:
             amount = 0
         for _ in range(amount):
-            self.append(Layer(self._components, empty, f"lr_{len(self)}"))
+            self.append(Layer(self._components, empty, name=f"lr_{len(self)}"))
 
     @typechecked
     def add_component_to_all(self, component: Component) -> None:
@@ -277,6 +319,12 @@ class Layers(BaseCollection[Layer]):
         """
         return self._items
 
+    @property
+    def _attr_param_map(self) -> dict[str, str]:
+        attrs = super()._attr_param_map
+        attrs["_components"] = "components"
+        return attrs
+
 
 class Lamellae(BaseCollection[Lamella]):
     """A collection of lamellae for spherical structures.
@@ -289,23 +337,31 @@ class Lamellae(BaseCollection[Lamella]):
         A scaling value to use in place of manually set dmin values for each layer.
     _components : Components
         A collection of structure components.
-    _cursor : int
-        A cursor for the iterator.
     """
 
     @typechecked
-    def __init__(self, components: Components, **kwargs) -> None:
+    def __init__(
+        self, 
+        components: Components, 
+        rmin_scaling: float = Defaults.Shape.LAYERS[1],
+        dmin_scaling: float = Defaults.Shape.LAYERS[2],
+        **kwargs
+    ) -> None:
         """Initialize the object.
 
         Parameters
         ----------
         components : Components
             A collection of structure components.
+        rmin_scaling : float
+            A scaling value to use in place of manually set rmin values for each layer.
+        dmin_scaling : float
+            A scaling value to use in place of manually set dmin values for each layer.
         """
         super().__init__(**kwargs)
         self._components: Components = components
-        self.rmin_scaling: float = Defaults.Shape.LAYERS[1]
-        self.dmin_scaling: float = Defaults.Shape.LAYERS[2]
+        self.rmin_scaling: float = rmin_scaling
+        self.dmin_scaling: float = dmin_scaling
 
     @typechecked
     def add(self, value: int | None = None, empty: bool = True) -> None:
@@ -326,7 +382,7 @@ class Lamellae(BaseCollection[Lamella]):
         else:
             amount = 0
         for _ in range(amount):
-            self.append(Lamella(self._components, empty, f"lr_{len(self)}"))
+            self.append(Lamella(self._components, empty, name=f"lr_{len(self)}"))
 
     @typechecked
     def add_component_to_all(self, component: Component) -> None:
@@ -369,3 +425,8 @@ class Lamellae(BaseCollection[Lamella]):
             leaflets_list.append(layer.outer_leaflet)
         return leaflets_list
 
+    @property
+    def _attr_param_map(self) -> dict[str, str]:
+        attrs = super()._attr_param_map
+        attrs["_components"] = "components"
+        return attrs

@@ -534,6 +534,7 @@ class ShapeType(ValidatedAttrs, Enum):
     LAT = 6
     LAT2 = -6
     LAT3 = 7
+    LAT13 = -7
     WAVES = -2
     BILAYER = 8
     MONOLAYER = -8

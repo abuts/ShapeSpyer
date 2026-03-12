@@ -175,7 +175,7 @@ class WriterHandler:
 
         elif shape_opts.stype.is_lattice:
             suffixes.append(
-                f"lat{self.opts.lattice.nlatx}"
+                f"nl-{self.opts.lattice.nlatx}"
                 f"x{self.opts.lattice.nlaty}"
                 f"x{self.opts.lattice.nlatz}"
             )
@@ -279,8 +279,10 @@ class WriterHandler:
 
         # non-default shape_opts.abs_slv_buff
         if abs(self.opts.base.abs_slv_buff - Defaults.Base.SBUFF) > TINY:
-        # or self.opts.shape.stype.is_smiles:
-            suffixes.append(f"sb{sfx_rval(self.opts.base.abs_slv_buff * 10)}A")
+            if self.opts.shape.stype.is_lattice:
+                suffixes.append(f"sb{sfx_rval(self.opts.base.sbuff * 10)}A") 
+            else:
+                suffixes.append(f"sb{sfx_rval(self.opts.base.abs_slv_buff * 10)}A")
 
         logger.info(f"Suffixes to add to base file name = {suffixes}\n")
 
@@ -638,48 +640,59 @@ class StructurePlacer:
         sbuf = self.opts.base.abs_slv_buff  # abs(shape_options.slv_buff)
         if sbuf > TINY:
             # AB: add solvation buffer to the bounding box dimensions
-            #if self.opts.shape.stype.is_lattice: sbuf *= 0.5
-            if not self.opts.shape.stype.is_lattice:
+            if self.opts.shape.stype.is_lattice: 
+                # sbuf = self.opts.base.abs_slv_buff * 0.5
+                # cbox += np.array([sbuf, sbuf, sbuf]) * self.rlen
+                if self.opts.shape.stype == self.opts.shape.stype.LAT:
+                    sbox = cbox*0.5 #+ np.array([sbuf, sbuf, sbuf]) * self.rlen
+                    cbox += sbox
+                elif self.opts.shape.stype == self.opts.shape.stype.LAT2:
+                    sbox = cbox*0.125 #+ np.array([sbuf, sbuf, sbuf]) * self.rlen
+                    cbox += sbox
+                else:
+                    cbox += np.array([sbuf*0.25, 0.0, sbuf*0.866025403784]) * self.rlen
+            else:
+            # if not self.opts.shape.stype.is_lattice:
                 cbox += np.array([sbuf, sbuf, sbuf]) * self.rlen
 
-            is_planar = (self.opts.shape.stype.is_bilayer or 
-                         self.opts.shape.stype.is_monolayer)
-            if is_planar:
-                # AB: for bilayer/monolayer systems set XY box dimensions as (dmin * nside)
-                cbox_xy = (
-                    self.opts.shape.dmin
-                    * float(self.opts.membrane.nside)
-                    * self.rlen
-                )
-                cbox[0] = cbox_xy
-                cbox[1] = cbox_xy
-                # AB: Z dimension already has buffer added above
-                #cbox[2] += sbuf * self.rlen 
-            else:
-                # AB: non-planar shape geometry, including smiles
-                maxb = max(cbox)
-
-                # AB: keep the two if-blocks separate (!) even though they repeat the same action
-                if self.opts.input.is_smiles:
-                    # AB: in case of SMILES input, ensure cubic box with max dimensions
-                    cbox[0] = maxb
-                    cbox[1] = maxb
-                    cbox[2] = maxb
-                elif self.opts.base.sbuff < -TINY:
-                    # AB: negative input for solvation buffer => cubic box with max dimensions
-                    cbox[0] = maxb
-                    cbox[1] = maxb
-                    cbox[2] = maxb
+                is_planar = (self.opts.shape.stype.is_bilayer or 
+                            self.opts.shape.stype.is_monolayer)
+                if is_planar:
+                    # AB: for bilayer/monolayer systems set XY box dimensions as (dmin * nside)
+                    cbox_xy = (
+                        self.opts.shape.dmin
+                        * float(self.opts.membrane.nside)
+                        * self.rlen
+                    )
+                    cbox[0] = cbox_xy
+                    cbox[1] = cbox_xy
+                    # AB: Z dimension already has buffer added above
+                    #cbox[2] += sbuf * self.rlen 
                 else:
-                #elif not is_planar:
-                    # AB: set box size(s) to max dimension if box lengths differ by < 1%
-                    maxr = 1.01
-                    if maxb / cbox[0] < maxr:
+                    # AB: non-planar shape geometry, including smiles
+                    maxb = max(cbox)
+
+                    # AB: keep the two if-blocks separate (!) even though they repeat the same action
+                    if self.opts.input.is_smiles:
+                        # AB: in case of SMILES input, ensure cubic box with max dimensions
                         cbox[0] = maxb
-                    if maxb / cbox[1] < maxr:
                         cbox[1] = maxb
-                    if maxb / cbox[2] < maxr:
                         cbox[2] = maxb
+                    elif self.opts.base.sbuff < -TINY:
+                        # AB: negative input for solvation buffer => cubic box with max dimensions
+                        cbox[0] = maxb
+                        cbox[1] = maxb
+                        cbox[2] = maxb
+                    else:
+                    #elif not is_planar:
+                        # AB: set box size(s) to max dimension if box lengths differ by < 1%
+                        maxr = 1.01
+                        if maxb / cbox[0] < maxr:
+                            cbox[0] = maxb
+                        if maxb / cbox[1] < maxr:
+                            cbox[1] = maxb
+                        if maxb / cbox[2] < maxr:
+                            cbox[2] = maxb
 
         logger.info(f"MolSys cbox after solvbuffer = {cbox}")
 
@@ -830,7 +843,7 @@ class Generator:
             # AB: reset output file name (to update rnames suffix)
             self.opts.molecule.resnames = names_upd
             if self.opts.output.must_add_suffixes:
-                self.writer_handler = WriterHandler(self.options)
+                self.writer_handler = WriterHandler(self.opts)
 
             # AB: repopulate mols_out with the number of molecules found in input
             self.mols_out = []
@@ -1172,7 +1185,8 @@ class Generator:
                 self.opts.lattice.nlatz,
             ]
         )
-        shape.make(
+        shape.makeOld(
+        # shape.makeNew(
             gbox=self.cell.dims_vec(),
             mols_inp=self.mols_in,
             mols_out=self.mols_out,

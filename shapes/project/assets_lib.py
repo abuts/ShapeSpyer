@@ -115,7 +115,7 @@ class Index:
                 pooch.retrieve(
                     url=url,
                     known_hash=None,
-                    fname=file_name,
+                    fname=str(file_name),
                     path=path,
                 )
             except (HTTPError, ConnectionError):
@@ -234,7 +234,7 @@ class Index:
         return new_local_item
 
 
-class Assets:
+class AssetsLib:
     """Manage and query a local and remote collection of asset metadata.
 
     This is a registry-and-cache utility: I/O (downloads, file writes) functionality is
@@ -293,12 +293,10 @@ class Assets:
         if remote_index is not None:
             self.remote_index: Index = remote_index
         else:
-            # TODO change the url to main after it has index.yml
-            # url="https://gitlab.com/simnavi/shapespyer/-/raw/main/assets/index.yml",
             self.remote_index = Index(
                 file_name="remote_index.yml",
                 path=self.path,
-                url="https://gitlab.com/simnavi/shapespyer/-/raw/14_assets_class/assets/index.yml",
+                url="https://gitlab.com/simnavi/shapespyer/-/raw/main/assets/index.yml",
             )
 
         if local_index is not None:

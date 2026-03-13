@@ -73,7 +73,7 @@ class Layer(BaseItem):
         )
 
     def __repr__(self) -> str:
-        """Custom representation of the object"""
+        """Custom representation of the object."""
         return str(self)
 
     def __eq__(self, other: Any) -> bool:
@@ -118,7 +118,8 @@ class Layer(BaseItem):
 
 
 class Lamella(BaseItem):
-    """A lamella containing two leaflets with a symmetric or asymmetric composition.
+    """A lamella containing two leaflets with a symmetric or asymmetric
+    composition.
 
     Parameters
     ----------
@@ -182,7 +183,7 @@ class Lamella(BaseItem):
                 f"\n    {self.outer_leaflet}\n  )")
 
     def __repr__(self) -> str:
-        """Custom representation of the object"""
+        """Custom representation of the object."""
         return str(self)
 
     @property
@@ -206,7 +207,7 @@ class Lamella(BaseItem):
         ----------
         value : bool
             If True, the inner leaflet's fractions are assigned to the outer leaflet.
-            If False, creates a copy from the inner leaflet's fractions and assigns 
+            If False, creates a copy from the inner leaflet's fractions and assigns
             to the outer one.
         """
         if value:
@@ -412,7 +413,8 @@ class Lamellae(BaseCollection[Lamella]):
 
     @property
     def as_list(self) -> list[Layer]:
-        """A property that provides a list of all lamellae leaflets in the collection.
+        """A property that provides a list of all lamellae leaflets in the
+        collection.
 
         Returns
         -------

@@ -81,10 +81,7 @@ class Fractions(BaseItem):
         str
             A component's name.
         """
-        if isinstance(key, Component):
-            name = key.name
-        else:
-            name = key
+        name = key.name if isinstance(key, Component) else key
         if (
             name not in self._structure_components.names
             and name in self._component_fraction_map
@@ -180,8 +177,7 @@ class Fractions(BaseItem):
         name = self._ensure_components_alignment(key)
         if name not in self._component_fraction_map:
             return default
-        else:
-            return self[name]
+        return self[name]
 
     @typechecked
     def remove(self, key: Component | str) -> None:
@@ -198,19 +194,18 @@ class Fractions(BaseItem):
     
     @property
     def _attr_param_map(self) -> dict[str, str]:
-        """
-        Maps attribute names to parameter names for the class.
+        """Maps attribute names to parameter names for the class.
 
         Used for serialization.
-        This method overrides the parent class's `_attr_param_map` method to 
-        customize the mapping of attribute names to parameter names. It adds 
-        a mapping for `_structure_components` to `components` and removes 
+        This method overrides the parent class's `_attr_param_map` method to
+        customize the mapping of attribute names to parameter names. It adds
+        a mapping for `_structure_components` to `components` and removes
         the mapping for `DEFAULT_FRACTION`.
 
         Returns
         -------
         dict[str, str]
-            A dictionary where keys are attribute names and values are the 
+            A dictionary where keys are attribute names and values are the
             corresponding parameter names.
         """
         attrs = super()._attr_param_map
@@ -219,8 +214,7 @@ class Fractions(BaseItem):
         return attrs
     
     def as_list(self):
-        """
-        Generate a list of fractions corresponding to the structure components.
+        """Generate a list of fractions corresponding to the structure components.
 
         This method creates a list of fractions based on the `self._structure_components`.
         If the sum of the fractions is zero and there are structure components, it defaults
@@ -242,6 +236,4 @@ class Fractions(BaseItem):
             frac_list = [
                 self.DEFAULT_FRACTION for component in self._structure_components
             ]
-        return frac_list
-
-    
+        return frac_list   

@@ -30,6 +30,7 @@ from shapes.project.structure import (
 
 class SampleModel(BaseAsset):
     """A molecular system composed of a structure, ions pair, and a solvent.
+
     Parameters
     ----------
     structure : Structure or None, optional
@@ -161,10 +162,7 @@ class SampleModel(BaseAsset):
             raise ValueError("Can't assemble without all the components' counter-ions.")
         c_ion_names = ",".join(map(str, c_ion_names))
 
-        if self.ions.match_structure_components:
-            salt_pairs_num = -1
-        else:
-            salt_pairs_num = self.ions.amount_of_pairs
+        salt_pairs_num = -1 if self.ions.match_structure_components else self.ions.amount_of_pairs
 
         args = [solute_names, solute_atom_nums, c_ion_names, salt_pairs_num]
 

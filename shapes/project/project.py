@@ -31,7 +31,7 @@ class Project(BaseItem):
         if (
             name != "_manager"
             and hasattr(self, "_manager")
-            and (isinstance(value, BaseAsset) or isinstance(value, BaseAssetCollection))
+            and (isinstance(value, (BaseAsset, BaseAssetCollection)))
         ):
             value.change_manager(self._manager)
         return object.__setattr__(self, name, value)

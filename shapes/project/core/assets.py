@@ -1,7 +1,7 @@
-"""
-This module defines the core asset management system for handling various types of assets 
-such as solvents, ions, components, and their collections. It provides a base class for 
-assets and collections, along with specific implementations for different asset types.
+"""This module defines the core asset management system for handling various types
+of assets such as solvents, ions, components, and their collections. It provides a
+base class for assets and collections, along with specific implementations for
+different asset types.
 
 Classes
 -------
@@ -12,7 +12,7 @@ Solvent
 Ion
     A subclass of BaseAsset representing an ion.
 Component
-    A subclass of BaseAsset representing a component with additional attributes like 
+    A subclass of BaseAsset representing a component with additional attributes like
     number of atoms, counter ions, and file paths for structure and topology.
 Lipid
     A subclass of Component representing a lipid.
@@ -45,8 +45,7 @@ _BaseAsset = TypeVar("_BaseAsset", bound="BaseAsset")
 
 
 class BaseAsset(BaseItem):
-    """
-    Base class for managing assets with file management capabilities.
+    """Base class for managing assets with file management capabilities.
 
     This class provides functionality for managing assets, including loading,
     saving, exporting, and managing file paths. It integrates with a file
@@ -76,8 +75,8 @@ class BaseAsset(BaseItem):
         paths: list[str | Path] | tuple[str | Path, ...] | None = None,
         **kwargs: Any,
     ) -> None:
-        """
-        Initialize the object with optional paths and additional keyword arguments.
+        """Initialize the object with optional paths and additional keyword
+        arguments.
 
         Parameters
         ----------
@@ -95,8 +94,7 @@ class BaseAsset(BaseItem):
             self.paths = [item for item in paths]
 
     def __str__(self) -> str:
-        """
-        Generate a string representation of the object.
+        """Generate a string representation of the object.
 
         This method constructs a string that includes the class name, the object's
         name, and its attributes. Attributes that are instances of `BaseCollection`
@@ -120,8 +118,7 @@ class BaseAsset(BaseItem):
         return f"{self.__class__.__name__}({self.name}){attrs_msg}"
 
     def __setattr__(self, name: str, value: Any) -> None:
-        """
-        Overrides the default behavior of setting an attribute on the object.
+        """Overrides the default behavior of setting an attribute on the object.
 
         The method ensures that the value's manager is updated to the current object's manager.
 
@@ -135,15 +132,15 @@ class BaseAsset(BaseItem):
         if (
             name != "_manager"
             and hasattr(self, "_manager")
-            and (isinstance(value, BaseAsset) or isinstance(value, BaseAssetCollection))
+            and (isinstance(value, (BaseAsset, BaseAssetCollection)))
         ):
             value.change_manager(self._manager)
         return object.__setattr__(self, name, value)
 
     @classmethod
     def load(cls: type[_BaseAsset], name: str) -> _BaseAsset:
-        """
-        Load an asset by its name and initialize an instance with the asset's metadata.
+        """Load an asset by its name and initialize an instance with the asset's
+        metadata.
 
         Parameters
         ----------
@@ -162,8 +159,8 @@ class BaseAsset(BaseItem):
         raise NotImplementedError("The object has to be serializable to implement .save")
 
     def change_manager(self, manager: BaseFileManager) -> None:
-        """
-        Updates the file manager for the current asset and its attribute assets.
+        """Updates the file manager for the current asset and its attribute
+        assets.
 
         This method changes the file manager used by the current asset and ensures
         that all associated assets (if any) also update their file manager. It moves
@@ -181,13 +178,13 @@ class BaseAsset(BaseItem):
         manager.move_from_custom(self.__class__.__name__, self.name, old_paths)
         for attr_name in self._attr_param_map:
             value = getattr(self, attr_name)
-            if isinstance(value, BaseAsset) or isinstance(value, BaseAssetCollection):
+            if isinstance(value, (BaseAsset, BaseAssetCollection)):
                 value.change_manager(self._manager)
 
     @property
     def paths(self) -> tuple[Path, ...]:
-        """
-        Retrieve the file paths associated with the current class and instance name.
+        """Retrieve the file paths associated with the current class and instance
+        name.
 
         Returns
         -------
@@ -199,8 +196,7 @@ class BaseAsset(BaseItem):
 
     @paths.setter
     def paths(self, value: list[str | Path]) -> None:
-        """
-        Sets the paths for the current Asset.
+        """Sets the paths for the current Asset.
 
         Parameters
         ----------
@@ -214,8 +210,7 @@ class BaseAsset(BaseItem):
         self._manager.copy_from_custom(self.__class__.__name__, self.name, value)
 
     def export(self, export_path: Path | str) -> None:
-        """
-        Export the asset to a specified file path.
+        """Export the asset to a specified file path.
 
         Parameters
         ----------
@@ -231,8 +226,7 @@ class BaseAsset(BaseItem):
 
     @property
     def name(self) -> str:
-        """
-        Get the name of the asset.
+        """Get the name of the asset.
 
         Returns
         -------
@@ -243,9 +237,8 @@ class BaseAsset(BaseItem):
 
     @name.setter
     def name(self, value: str) -> None:
-        """
-        Updates the name of the current object and moves associated assets 
-        to the new name's location.
+        """Updates the name of the current object and moves associated assets to
+        the new name's location.
 
         Parameters
         ----------
@@ -258,39 +251,37 @@ class BaseAsset(BaseItem):
 
 
 class Solvent(BaseAsset): ...
-"""
-Solvent asset class.
+"""Solvent asset class.
 
-This class represents a solvent asset, inheriting from the BaseAsset class. It does not add any 
-additional attributes or methods, but serves as a specific type of asset that can be used within 
-the asset management system. The Solvent class can be instantiated and managed like any other 
-asset, with the ability to load, save, export, and manage file paths through the inherited 
-functionality from BaseAsset.
+This class represents a solvent asset, inheriting from the BaseAsset class. It
+does not add any additional attributes or methods, but serves as a specific type
+of asset that can be used within the asset management system. The Solvent class
+can be instantiated and managed like any other asset, with the ability to load,
+save, export, and manage file paths through the inherited functionality from
+BaseAsset.
 """
 
 
 class Ion(BaseAsset): ...
-"""
-Ion asset class.
+"""Ion asset class.
 
-This class represents an ion asset, inheriting from the BaseAsset class. It does not add any 
-additional attributes or methods, but serves as a specific type of asset that can be used within 
-the asset management system. The Ion class can be instantiated and managed like any other 
-asset, with the ability to load, save, export, and manage file paths through the inherited 
-functionality from BaseAsset.
+This class represents an ion asset, inheriting from the BaseAsset class. It does
+not add any additional attributes or methods, but serves as a specific type of
+asset that can be used within the asset management system. The Ion class can be
+instantiated and managed like any other asset, with the ability to load, save,
+export, and manage file paths through the inherited functionality from BaseAsset.
 """
 
 class Component(BaseAsset):
-    """
-    Represents a component with associated structural and topological data.
+    """Represents a component with associated structural and topological data.
 
     Parameters
     ----------
     number_of_atoms : int, optional
         The number of atoms in the component. Default is 0.
     counter_ion : Ion or str or None, optional
-        The counter ion associated with the component. Can be an `Ion` object, 
-        a string representing the ion, or None. If a string is provided, it will 
+        The counter ion associated with the component. Can be an `Ion` object,
+        a string representing the ion, or None. If a string is provided, it will
         be loaded as an `Ion` object. Default is None.
     mint : int, optional
         Minimum value for some property (specific context not provided). Default is 0.
@@ -310,17 +301,17 @@ class Component(BaseAsset):
     counter_ion : Ion or None
         The counter ion associated with the component.
     structure_file_path : pathlib.Path or None
-        The path to the structure file, if available. Returns None if no structure 
+        The path to the structure file, if available. Returns None if no structure
         file is found.
     topology_file_path : pathlib.Path or None
-        The path to the topology file (with `.itp` extension), if available. Returns 
+        The path to the topology file (with `.itp` extension), if available. Returns
         None if no topology file is found.
 
     Methods
     -------
     show()
-        Displays the structure of the component using NGLView if a structure file 
-        is available. Supports Jupyter Notebook environments. Logs a warning if 
+        Displays the structure of the component using NGLView if a structure file
+        is available. Supports Jupyter Notebook environments. Logs a warning if
         no structure file is found.
     """
     def __init__(
@@ -331,8 +322,7 @@ class Component(BaseAsset):
         mext: int = 0,
         **kwargs: Any,
     ) -> None:
-        """
-        Initialize the object with specified parameters.
+        """Initialize the object with specified parameters.
 
         Parameters
         ----------
@@ -360,13 +350,13 @@ class Component(BaseAsset):
 
     @property
     def structure_file_path(self) -> Path | None:
-        """
-        The object's first file path with a suffix matching the allowed structure extensions.
+        """The object's first file path with a suffix matching the allowed
+        structure extensions.
 
         Returns
         -------
         Path or None
-            The first file path with a suffix in `STRUCTURE_EXTENSIONS`, or None if no such path 
+            The first file path with a suffix in `STRUCTURE_EXTENSIONS`, or None if no such path
             exists.
         """
         for path in self.paths:
@@ -376,8 +366,8 @@ class Component(BaseAsset):
 
     @property
     def topology_file_path(self) -> Path | None:
-        """
-        Retrieve the first file path with an ".itp" suffix from the list of paths.
+        """Retrieve the first file path with an ".itp" suffix from the list of
+        paths.
 
         Returns
         -------
@@ -390,37 +380,36 @@ class Component(BaseAsset):
         return None
 
     def show(self) -> nglview.NGLWidget | None:
-        """
-        Display the molecular structure using NGLView.
+        """Display the molecular structure using NGLView.
 
-        This method visualizes the molecular structure file specified by 
-        `self.structure_file_path` using NGLView. It supports rendering 
-        within Jupyter notebooks (ZMQInteractiveShell). If the method is 
+        This method visualizes the molecular structure file specified by
+        `self.structure_file_path` using NGLView. It supports rendering
+        within Jupyter notebooks (ZMQInteractiveShell). If the method is
         called in an unsupported environment, a warning or exception is raised.
 
         Returns
         -------
         nglview.NGLWidget or None
-            The NGLView widget displaying the molecular structure if successful, 
+            The NGLView widget displaying the molecular structure if successful,
             or None if `self.structure_file_path` is not set or an error occurs.
 
         Raises
         ------
         NotImplementedError
-            If the method is called in a terminal interactive shell or an 
+            If the method is called in a terminal interactive shell or an
             unsupported environment.
         NameError
             If the `get_ipython` function is not available in the current context.
 
         Notes
         -----
-        - The method clears any existing representations in the NGLView widget 
+        - The method clears any existing representations in the NGLView widget
           and adds a "ball+stick" representation with a specified radius.
         - This method is designed to work in Jupyter notebook environments.
         """
         if self.structure_file_path is None:
             logger.warning("Nothing to show")
-            return
+            return None
         try:
             shell = get_ipython().__class__.__name__
             if shell == "ZMQInteractiveShell":
@@ -433,31 +422,30 @@ class Component(BaseAsset):
             else:
                 raise NotImplementedError
         except NameError:
-            return
+            return None
 
 
 class Lipid(Component): ...
-"""
-Lipid class representing a specific type of component.
+"""Lipid class representing a specific type of component.
 
-This class is used to model lipids within the system. This class is used when loading lipids from 
-the library, allowing for specialized handling of lipid-related data and functionality.
+This class is used to model lipids within the system. This class is used when
+loading lipids from the library, allowing for specialized handling of lipid-
+related data and functionality.
 """
 
 
 class Surfactant(Component): ...
-"""
-Surfactant class representing a specific type of component.
+"""Surfactant class representing a specific type of component.
 
-This class is used to model surfactants within the system. This class is used when loading 
-surfactants from the library, allowing for specialized handling of surfactant-related data and 
-functionality.
+This class is used to model surfactants within the system. This class is used when
+loading surfactants from the library, allowing for specialized handling of
+surfactant- related data and functionality.
 """
 
 
 class BaseAssetCollection(BaseCollection[_BaseAsset]):
-    """
-    A collection class for managing `_BaseAsset` objects with an associated file manager.
+    """A collection class for managing `_BaseAsset` objects with an associated
+    file manager.
 
     This class extends `BaseCollection` and provides additional functionality to manage
     `_BaseAsset` objects, ensuring that each asset is associated with a file manager.
@@ -479,12 +467,11 @@ class BaseAssetCollection(BaseCollection[_BaseAsset]):
     Attributes
     ----------
     _manager : AppFileManager or None
-        The file manager associated with the collection. Defaults to an instance of 
+        The file manager associated with the collection. Defaults to an instance of
         `AppFileManager`.
     """
     def __init__(self, **kwargs: Any) -> None:
-        """
-        Initializes the instance and sets up the application file manager.
+        """Initializes the instance and sets up the application file manager.
 
         Parameters
         ----------
@@ -495,8 +482,8 @@ class BaseAssetCollection(BaseCollection[_BaseAsset]):
         self._manager = AppFileManager()
 
     def __setitem__(self, idx: int | str, value: _BaseAsset) -> None:
-        """
-        Sets an item in the collection at the specified index and updates its manager.
+        """Sets an item in the collection at the specified index and updates its
+        manager.
 
         Parameters
         ----------
@@ -510,8 +497,8 @@ class BaseAssetCollection(BaseCollection[_BaseAsset]):
             value.change_manager(self._manager)
 
     def append(self, value: _BaseAsset) -> None:
-        """
-        Appends a new asset to the collection and updates its manager if applicable.
+        """Appends a new asset to the collection and updates its manager if
+        applicable.
 
         Parameters
         ----------
@@ -523,8 +510,8 @@ class BaseAssetCollection(BaseCollection[_BaseAsset]):
             value.change_manager(self._manager)
 
     def insert(self, idx: int, value: _BaseAsset) -> None:
-        """
-        Inserts a value into the list at the specified index and updates its manager.
+        """Inserts a value into the list at the specified index and updates its
+        manager.
 
         Parameters
         ----------
@@ -538,9 +525,8 @@ class BaseAssetCollection(BaseCollection[_BaseAsset]):
             value.change_manager(self._manager)
 
     def change_manager(self, manager: BaseFileManager) -> None:
-        """
-        Updates the file manager for the current object and propagates the change 
-        to all associated items.
+        """Updates the file manager for the current object and propagates the
+        change to all associated items.
 
         Parameters
         ----------
@@ -553,28 +539,26 @@ class BaseAssetCollection(BaseCollection[_BaseAsset]):
 
 
 class Components(BaseAssetCollection[Component]):
-    """
-    A collection of `Component` objects, inheriting from `BaseAssetCollection`.
+    """A collection of `Component` objects, inheriting from `BaseAssetCollection`.
 
-    This class provides functionality to manage a collection of unique `Component` 
+    This class provides functionality to manage a collection of unique `Component`
     objects.
 
     Parameters
     ----------
     **kwargs : dict
         Additional keyword arguments passed to the parent class initializer.
-        The `uniques` keyword argument determines whether the collection 
+        The `uniques` keyword argument determines whether the collection
         enforces unique elements. Defaults to `True`.
     """
     def __init__(self, **kwargs: Any) -> None:
-        """
-        Initializes the object with the given keyword arguments.
+        """Initializes the object with the given keyword arguments.
 
         Parameters
         ----------
         **kwargs : dict
-            Arbitrary keyword arguments. The "uniques" key is optional and 
-            defaults to True. All other keyword arguments are passed to the 
+            Arbitrary keyword arguments. The "uniques" key is optional and
+            defaults to True. All other keyword arguments are passed to the
             superclass initializer.
         """
         uniques = kwargs.pop("uniques", True)
@@ -582,8 +566,7 @@ class Components(BaseAssetCollection[Component]):
 
 
 class Ions(BaseAssetCollection[Ion]):
-    """
-    A collection of Ion objects with additional configuration options.
+    """A collection of Ion objects with additional configuration options.
 
     Parameters
     ----------
@@ -592,7 +575,7 @@ class Ions(BaseAssetCollection[Ion]):
     match_structure_components : bool, optional
         If True, ensures that the amount matches the structure components. Default is False.
     **kwargs : dict
-        Additional keyword arguments passed to the parent class initializer. 
+        Additional keyword arguments passed to the parent class initializer.
         Includes `uniques` which defaults to True.
 
     Attributes
@@ -608,8 +591,7 @@ class Ions(BaseAssetCollection[Ion]):
             match_structure_components: bool = False,
             **kwargs: Any,
         ) -> None:
-        """
-        Initialize the object with the specified parameters.
+        """Initialize the object with the specified parameters.
 
         Parameters
         ----------
@@ -618,7 +600,7 @@ class Ions(BaseAssetCollection[Ion]):
         match_structure_components : bool, optional
             Whether to match structure components. Default is False.
         **kwargs : Any
-            Additional keyword arguments passed to the superclass initializer. Includes `uniques` 
+            Additional keyword arguments passed to the superclass initializer. Includes `uniques`
             to indicate whether unique elements should be used. Default is True.
         """
         uniques = kwargs.pop("uniques", True)

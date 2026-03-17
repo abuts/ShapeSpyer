@@ -19,7 +19,6 @@
    shape
    examples
    example-sds-gmx
-   example-cta-gmx
    example-sds-cta-gmx
    example-dppc-tails
    example-popc-chol-gmx

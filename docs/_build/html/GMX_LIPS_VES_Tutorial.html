@@ -3,7 +3,7 @@
 <html lang="en">
 <head><meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>GMX_LIPS_VES_Tutorial</title><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
+<title>GMX_LIPS_VES_TutorialW</title><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
 <style type="text/css">
     pre { line-height: 125%; }
 td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
@@ -7721,6 +7721,9 @@ options:
   -x OEXT, --xout OEXT  output configuration file extension
                         {.gro*/.xyz/.pdb/.dlp/.dlm}; .dlp/.dlm not used in
                         filename
+  --shape SHAPE         DEPRECATED. Use --stype instead. geometrical shape to
+                        create
+                        {ring*/rod/ball/ves/lat/lat2/lat3/bilayer/monolayer}
   -s STYPE, --stype STYPE
                         geometrical shape to create
                         {ring*/rod/ball/ves/lat/lat2/lat3/bilayer/monolayer}
@@ -7955,8 +7958,7 @@ config_DOPC-DPPC-CHL_ring_lr38_cr30A.gro
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>mkdir: cannot create directory ‘usr-out/’: File exists
-config_DOPC-DPPC-CHL_mi88-84-70_mx19-19-2_ring_lr38_cr30A.gro.inp.yaml
+<pre>config_DOPC-DPPC-CHL_mi88-84-70_mx19-19-2_ring_lr38_cr30A.gro.inp.yaml
 config_DOPC-DPPC-CHL_mi88-84-70_mx19-19-2_ring_lr38_cr30A.gro.yaml
 config_DOPC-DPPC-CHL_mi88-84-70_mx19-19-2_ring_lr38_cr30A.gro.log
 config_DOPC-DPPC-CHL_mi88-84-70_mx19-19-2_ring_lr38_cr30A.gro
@@ -7970,7 +7972,7 @@ config_DOPC-DPPC-CHL_mi88-84-70_mx19-19-2_ring_lr38_cr30A.gro
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [9]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [8]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Let's check the generated structure</span>
@@ -8022,7 +8024,7 @@ config_DOPC-DPPC-CHL_mi88-84-70_mx19-19-2_ring_lr38_cr30A.gro
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [10]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [9]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>mv<span class="w"> </span>config*<span class="w"> </span>usr-out/
@@ -8078,7 +8080,7 @@ config_DOPC-DPPC-CHL_mi19-19-2_mx88-84-70_frc33x33x33_ves_nmr1483_ml2x1.22x0.97_
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [11]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [10]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># This cell produces empty view due to too many atoms in the structure (memory limitation!)</span>
@@ -8121,7 +8123,7 @@ config_DOPC-DPPC-CHL_mi19-19-2_mx88-84-70_frc33x33x33_ves_nmr1483_ml2x1.22x0.97_
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [12]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [11]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>gmx-setup-multi<span class="w"> </span>-h
@@ -8193,7 +8195,7 @@ Command 'gmx-setup-multi.bsh -h' terminated with code 0
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [13]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [12]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>gmx-setup-multi<span class="w"> </span>config_DOPC-DPPC-CHL_mi19-19-2_mx88-84-70_frc33x33x33_ves_nmr1483_ml2x1.22x0.97_cr40A_dm6.5A_fxz_sb20A.gro<span class="w"> </span><span class="o">[</span>DOPC,DPPC,CHL<span class="o">]</span><span class="w"> </span><span class="o">[</span><span class="m">138</span>,130,74<span class="o">]</span>
@@ -8213,7 +8215,7 @@ Command 'gmx-setup-multi.bsh -h' terminated with code 0
 ////////////////////////////////////////////////////////////////////////////////
 //                                                                            //
 //   Workflow for creating Gromacs inputs for complex multicomponent systems //
-//   by Dr Andrey Brukhno - 2020-2024, Daresbury Laboratory, SCD, STFC, UKRI  //
+//   by Dr Andrey Brukhno - 2020-2025, Daresbury Laboratory, SCD, STFC, UKRI  //
 //                                                                            //
 ////////////////////////////////////////////////////////////////////////////////
 
@@ -8245,7 +8247,7 @@ Now working on configuration file DOPC494-DPPC494-CHL495.gro ...
 //                                                                            //
 //   Workflow for creating Gromacs inputs for a one-component solute system   //
 //   Adding ionic species and, optionally, solvent to initial configuration   //
-//   by Dr Andrey Brukhno - 2020-2023, Daresbury Laboratory, SCD, STFC, UKRI  //
+//   by Dr Andrey Brukhno - 2020-2025, Daresbury Laboratory, SCD, STFC, UKRI  //
 //                                                                            //
 ////////////////////////////////////////////////////////////////////////////////
 
@@ -8302,7 +8304,7 @@ Density                :     976.557 (g/l)
 Number of solvent molecules:  365242
 
 
-GROMACS reminds you: "Out Of Register Space (Ugh)" (Vi)
+GROMACS reminds you: "set: No match." (tcsh)
 
 renamed 'DOPC494-DPPC494-CHL495-wspce.gro' -&gt; 'DOPC494-DPPC494-CHL495-wTIP3.gro'
 renamed 'DOPC494-DPPC494-CHL495-wTIP3.gro-bak' -&gt; 'DOPC494-DPPC494-CHL495-wspce.gro'
@@ -8319,7 +8321,6 @@ renamed 'template.top' -&gt; 'DOPC494-DPPC494-CHL495-wTIP3.top'
 
 
 gmx-setup-multi.bsh : ALL DONE!
-
 
 
 Command 'gmx-setup-multi.bsh config_DOPC-DPPC-CHL_mi19-19-2_mx88-84-70_frc33x33x33_ves_nmr1483_ml2x1.22x0.97_cr40A_dm6.5A_fxz_sb20A.gro [DOPC,DPPC,CHL] [138,130,74]' terminated with code 0
@@ -8345,7 +8346,7 @@ Command 'gmx-setup-multi.bsh config_DOPC-DPPC-CHL_mi19-19-2_mx88-84-70_frc33x33x
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [14]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [13]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># store the initial configuration away:</span>
@@ -8403,7 +8404,7 @@ DOPC494-DPPC494-CHL495-wTIP3-eq3.mdp
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [15]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [14]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># check the restraining force constants in (kJ/mol)/nm^2:</span>
@@ -8437,7 +8438,7 @@ DOPC494-DPPC494-CHL495-wTIP3-eq6.mdp:define                  = -DPOSRES -DPOSRES
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [16]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [15]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># check the simulation length (number of time steps):</span>
@@ -8471,7 +8472,7 @@ DOPC494-DPPC494-CHL495-wTIP3-eq6.mdp:nsteps                  = 5000000
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [17]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [16]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># check the MD timestep (ps):</span>
@@ -8504,7 +8505,7 @@ DOPC494-DPPC494-CHL495-wTIP3-eq6.mdp:dt                      = 0.002
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [18]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [17]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># copy solutes-posres.txt</span>
@@ -8548,7 +8549,7 @@ DOPC494-DPPC494-CHL495-wTIP3-eq6.mdp:dt                      = 0.002
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [19]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [18]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># uncomment to use the data from ref-equil/eq5</span>
@@ -8611,7 +8612,7 @@ DOPC494-DPPC494-CHL495-wTIP3-eq5.tpr
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [20]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [19]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>ana-trajectory<span class="w"> </span>-h
@@ -8642,26 +8643,39 @@ options:
                         Index of first frame to take from trajectory {0*}
   -q FREQ, --freq FREQ  Frequency of frames taken from trajectory (stride)
                         {1*}
-  -s SNAMES, --snames SNAMES
-                        List of solute residues to center at the origin {*}
-  --rnames RNAMES       List of residue names to include in analysis {*}
   -d DTYPES, --dtypes DTYPES
                         List of density types {hist,nden,mden,nsld;
-                        'mden,nsld'*}
-  --dmax DMAX           Max distance (nm) for cluster neighbour search {1.5*}
-  --clustout            Flag to output configs for clusters
+                        'mden,nsld'*}; if skipped, no density calculations are
+                        performed.
+  --rnames RNAMES       List of solute residues to read from trajectory and
+                        include in density analysis {*}. Use '--wname' option
+                        to add water for density analysis. In the latter case
+                        only the list of solutes is used for centering the
+                        system at the origin.
+  -s SNAMES, --snames SNAMES
+                        List of solute residues to include in sub-cluster
+                        analysis {*} (only used if `--dmax` specifies two
+                        values).
+  --dmax DMAX           Max distance (nm) for global neighbour/cluster search
+                        used for centering the system at the origin {1.5*}.
+                        Giving two values (e.g. '1.6,0.6' or '[1.6,0.6]')
+                        invokes sub-cluster analysis for residues from '--
+                        snames' list.
+  --clustout            Flag to output configurations for largest internal and
+                        external clusters (only used if `--dmax` specifies two
+                        values).
   -z ZBIN, --zbin ZBIN  Z-bin size {-1*}, if greater than zero then
                         Z-densities are calculated
-  -g GRID, --grid GRID  List of floats for R-grid: [min,max,bin]
-  --origin ORIGIN       List of floats for origin: [X_o,Y_o,Z_o]
+  -g GRID, --grid GRID  List of floats for R-grid: [min,max,bin] {*}
+  --origin ORIGIN       List of floats for origin: [X_o,Y_o,Z_o] {[0.,0.,0.]*}
   -c, --cg              Flag to turn coarse-graining on
   -m MAP, --map MAP     Path to .map AA-CG mapping file
   -t ITP, --itp ITP     Path to .itp topology file (requires --map)
   -j JSON, --json JSON  Path to .json AA-CG mapping file
   -w WNAME, --wname WNAME
-                        Water residue name
+                        Water residue name {*}
   -p WNMAP, --wnmap WNMAP
-                        Number of water molecules per CG bead
+                        Number of water molecules per CG bead {4*}
   -n WNMAX, --wnmax WNMAX
                         Max number of molecules for water neighbour search
                         {8*}
@@ -8680,12 +8694,12 @@ End of help (nothing done)
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><code>ana-trajectory</code> tool allows for calculating radial density profiles of the following types:</p>
+<h3 id="Calculation-of-radial-densities.">Calculation of radial densities.<a class="anchor-link" href="#Calculation-of-radial-densities.">¶</a></h3><p><code>ana-trajectory</code> tool allows for calculating radial density profiles of the following types:</p>
 <ul>
-<li>bare histograms (number of hits in each bin)</li>
-<li>number densities (number of hits scaled by the bin volume)</li>
-<li>mass densities</li>
-<li>scattering length densities</li>
+<li><strong>hist</strong> - bare histograms (number of hits in each bin)</li>
+<li><strong>nden</strong> - number densities (number of hits scaled by the bin volume)</li>
+<li><strong>mden</strong> - mass densities</li>
+<li><strong>nsld</strong> - scattering length densities</li>
 </ul>
 <p>The following density contributions are collected in one go:</p>
 <ul>
@@ -8693,8 +8707,11 @@ End of help (nothing done)
 <li>united-atom groups contributions (suffix <code>UAGR</code>)</li>
 <li>molecule COMs (suffix <code>MCOM</code>)</li>
 </ul>
-<p>The tool can also be used for solute-wise cluster analysis if two (comma-delimited) values are given in <code>--dmax</code> option, e.g. <code>--dmax=[1.6,0.7]</code>, where the second value is a cutoff in neighbourlist/cluster search for the (single!) solute specified by <code>--rnames</code> option.</p>
-<p>If flag <code>--clustout</code> is included, the largest clusters found in <strong>internal and external layers (leaflets)</strong> in each frame are saved in .gro files, which can be used for visual inspection in VMD.</p>
+<p><strong>NOTE:</strong> The densities are only calculated when option <code>--dtypes</code> is used with non-empty list of density types, e.g. <code>--dtypes=[nden,mden]</code>.</p>
+<p><strong>NOTE:</strong> Calculation of radial densities only makes sense when the overall solutes' distribution is expected to be largely spherically symmetric (e.g. for a micelle or a vescile). However, even in this case, the aggregate moves during simulation and its center of mass (COM) cannot be expected to stay in the center of the simulation box (CSB). Therefore, before each round of collecting statistics into histograms, one has to translate the aggregate so its COM coincides with CSB. This is automatically done for all solutes specified by option <code>--rnames</code>, which is achieved by a global neighbour-list / cluster search followed by placing the COM of the largest cluster at the center of the box (after unwrapping the periodic boundary conditions (PBC) for all molecules in the system, i.e. restoring all PBC-wrapped bonds in the molecules).</p>
+<h3 id="Cluster-analysis.">Cluster analysis.<a class="anchor-link" href="#Cluster-analysis.">¶</a></h3><p><code>ana-trajectory</code> tool can also be used for solute-wise (sub-)cluster analysis if two (comma-delimited) values are fed to <code>--dmax</code> option, e.g. <code>--dmax=[1.6,0.7]</code>, where the second value is a cutoff in neighbourlist/cluster search for the solute(s) specified by option <code>--snames</code>.</p>
+<p><strong>NOTE:</strong> The (sub-)sluster search is only invoked when the second value in <code>--dmax</code> option is combined with the non-empty solute names fed to option <code>--snames</code>, e.g. <code>--snames=[DPPC,CHL] --dmax=[1.6,0.7]</code>.</p>
+<p><strong>NOTE:</strong> If flag <code>--clustout</code> is included, the largest clusters found in <strong>internal and external layers (leaflets)</strong> in each frame are saved in .gro files, which can be used for visual inspection in VMD.</p>
 <p>Below we illustrate the usage of the tool.</p>
 <p><strong>NOTE:</strong> Each run of <code>ana-trajectory</code> may take a few minutes to finish, so please be patient.</p>
 <h3 id="4.1-Density-profiles">4.1 Density profiles<a class="anchor-link" href="#4.1-Density-profiles">¶</a></h3><hr/>
@@ -8707,10 +8724,10 @@ End of help (nothing done)
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [21]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [20]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>ana-trajectory<span class="w"> </span>-i<span class="w"> </span>DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5.dcd<span class="w"> </span>-r<span class="w"> </span>DOPC494-DPPC494-CHL495-nowTIP3-eq5.gro<span class="w"> </span>--snames<span class="w"> </span><span class="o">[</span>DOPC,DPPC,CHL<span class="o">]</span><span class="w"> </span>--rnames<span class="o">=</span><span class="s1">'DOPC,DPPC,CHL'</span><span class="w"> </span>-d<span class="w"> </span><span class="o">[</span>nden,mden,nsld<span class="o">]</span><span class="w"> </span>-g<span class="w"> </span><span class="o">[</span><span class="m">0</span>.0,12.0,0.1<span class="o">]</span><span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="w"> </span>&gt;<span class="w"> </span>ana-traj_OPC494-DPPC494-CHL495-nowTIP3-eq5_skip5.log
+<div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>ana-trajectory<span class="w"> </span>-i<span class="w"> </span>DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5.dcd<span class="w"> </span>-r<span class="w"> </span>DOPC494-DPPC494-CHL495-nowTIP3-eq5.gro<span class="w"> </span>--rnames<span class="o">=</span><span class="s1">'DOPC,DPPC,CHL'</span><span class="w"> </span>-d<span class="w"> </span><span class="o">[</span>nden,mden,nsld<span class="o">]</span><span class="w"> </span>-g<span class="w"> </span><span class="o">[</span><span class="m">0</span>.0,12.0,0.1<span class="o">]</span><span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="w"> </span>&gt;<span class="w"> </span>ana-traj_OPC494-DPPC494-CHL495-nowTIP3-eq5_skip5.log
 </pre></div>
 </div>
 </div>
@@ -8732,7 +8749,7 @@ End of help (nothing done)
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [22]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [21]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>ls<span class="w"> </span>*dat
@@ -8912,7 +8929,7 @@ DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nsld_UAGRS_avr.dat
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [23]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [22]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>ls<span class="w"> </span>*_DOPC*dat
@@ -8986,7 +9003,7 @@ DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nsld_UAGR_P_DOPC_avr.dat
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [25]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [23]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">N</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">loadtxt</span><span class="p">(</span><span class="s2">"DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nden_ATOM_N_DOPC_avr.dat"</span><span class="p">,</span> <span class="n">comments</span><span class="o">=</span><span class="p">(</span><span class="s2">"@"</span><span class="p">,</span> <span class="s2">"#"</span><span class="p">)</span> <span class="p">,</span><span class="n">unpack</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
@@ -9045,7 +9062,7 @@ DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nsld_UAGR_P_DOPC_avr.dat
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [30]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [24]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">N</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">loadtxt</span><span class="p">(</span><span class="s2">"DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nden_ATOM_N_DPPC_avr.dat"</span><span class="p">,</span> <span class="n">comments</span><span class="o">=</span><span class="p">(</span><span class="s2">"@"</span><span class="p">,</span> <span class="s2">"#"</span><span class="p">)</span> <span class="p">,</span><span class="n">unpack</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
@@ -9104,7 +9121,7 @@ DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nsld_UAGR_P_DOPC_avr.dat
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [27]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [25]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>ls<span class="w"> </span>*_CHL*dat
@@ -9166,7 +9183,7 @@ DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nsld_UAGR_OH1_CHL_avr.dat
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [29]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [26]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1">#N = np.loadtxt("DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nden_ATOM_N_DPPC_avr.dat", comments=("@", "#") ,unpack=True)</span>
@@ -9228,7 +9245,7 @@ DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nsld_UAGR_OH1_CHL_avr.dat
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [31]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [27]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>ls<span class="w"> </span>*_nsld_ATOMS*.dat<span class="w"> </span>*_nsld_UAGRS*dat
@@ -9256,7 +9273,7 @@ DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nsld_UAGRS_avr.dat
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [32]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [28]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1">#N = np.loadtxt("DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nden_ATOM_N_DPPC_avr.dat", comments=("@", "#") ,unpack=True)</span>
@@ -9307,13 +9324,13 @@ DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nsld_UAGRS_avr.dat
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [33]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [29]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Clean it up in eq5 (alternatively create a subdir and move the data files there):</span>
-<span class="c1">#!mkdir usr-ana-dens-ALL</span>
-<span class="c1">#!mv *dat *frm* ana-trajectory.log usr-ana-dens-ALL/</span>
-<span class="o">!</span>rm<span class="w"> </span>*dat<span class="w"> </span>*frm*<span class="w"> </span>ana-trajectory.log
+<span class="o">!</span>mkdir<span class="w"> </span>usr-ana-dens-ALL
+<span class="o">!</span>mv<span class="w"> </span>*dat<span class="w"> </span>*frm*<span class="w"> </span>ana-trajectory.log<span class="w"> </span>usr-ana-dens-ALL/
+<span class="c1">#!rm *dat *frm* ana-trajectory.log</span>
 
 <span class="o">!</span>ls<span class="w"> </span>
 </pre></div>
@@ -9328,11 +9345,7 @@ DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nsld_UAGRS_avr.dat
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>ana-traj-clust-CHL_dmax1.6-0.7nm
-ana-traj-clust-CHL_dmax1.6-0.8nm
-ana-traj-clust-DOPC_dmax1.6-0.7nm
-ana-traj-clust-DPPC_dmax1.6-0.7nm
-ana-traj-dens-ALL
+<pre>analysis-prev
 ana-traj_OPC494-DPPC494-CHL495-nowTIP3-eq5_skip5.log
 DOPC494-DPPC494-CHL495-nowTIP3-eq5.gro
 DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5.dcd
@@ -9343,6 +9356,7 @@ DOPC494-DPPC494-CHL495-wTIP3-eq5.mdp
 DOPC494-DPPC494-CHL495-wTIP3-eq5.ndx
 DOPC494-DPPC494-CHL495-wTIP3-eq5.top
 DOPC494-DPPC494-CHL495-wTIP3-eq5.tpr
+usr-ana-dens-ALL
 </pre>
 </div>
 </div>
@@ -9357,7 +9371,7 @@ DOPC494-DPPC494-CHL495-wTIP3-eq5.tpr
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h3 id="4.2-Cluster-analysis">4.2 Cluster analysis<a class="anchor-link" href="#4.2-Cluster-analysis">¶</a></h3><hr/>
 <p>Let us now run the cluster analysis for Cholesterol (as the most likely to segregate):</p>
-<p><strong>NOTE:</strong> One can only perform cluster analysis for a single solute at a time!</p>
+<p><strong>NOTE:</strong> Using option <code>--snames</code>, one can specify any combination of species given in <code>--rnames</code> list, e.g. perform cluster analysis for a single solute at a time.</p>
 </div>
 </div>
 </div>
@@ -9366,10 +9380,10 @@ DOPC494-DPPC494-CHL495-wTIP3-eq5.tpr
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [34]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [30]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>ana-trajectory<span class="w"> </span>-i<span class="w"> </span>DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5.dcd<span class="w"> </span>-r<span class="w"> </span>DOPC494-DPPC494-CHL495-nowTIP3-eq5.gro<span class="w"> </span>--snames<span class="w"> </span><span class="o">[</span>DOPC,DPPC,CHL<span class="o">]</span><span class="w"> </span>--rnames<span class="o">=</span><span class="s1">'CHL'</span><span class="w"> </span>--dmax<span class="o">=[</span><span class="m">1</span>.6,0.8<span class="o">]</span><span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="w"> </span>&gt;<span class="w"> </span>ana-traj_OPC494-DPPC494-CHL495-nowTIP3-eq5_skip5.log
+<div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>ana-trajectory<span class="w"> </span>-i<span class="w"> </span>DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5.dcd<span class="w"> </span>-r<span class="w"> </span>DOPC494-DPPC494-CHL495-nowTIP3-eq5.gro<span class="w"> </span>--snames<span class="w"> </span><span class="o">[</span>CHL<span class="o">]</span><span class="w"> </span>--rnames<span class="o">=</span><span class="s1">'DOPC,DPPC,CHL'</span><span class="w"> </span>--dmax<span class="o">=[</span><span class="m">1</span>.6,0.8<span class="o">]</span><span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="w"> </span>&gt;<span class="w"> </span>ana-traj_OPC494-DPPC494-CHL495-nowTIP3-eq5_skip5.log
 </pre></div>
 </div>
 </div>
@@ -9391,12 +9405,12 @@ DOPC494-DPPC494-CHL495-wTIP3-eq5.tpr
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [35]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [31]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># uncomment for a fresh run!</span>
-<span class="c1">#!mkdir ana-traj-dens-ALL</span>
-<span class="c1">#mv *dat ana-trajectory.log ana-traj-dens-ALL/</span>
+<span class="c1">#!mkdir ana-traj-clust-CHL_dmax1.6-0.8nm/</span>
+<span class="c1">#mv *dat *frm*gro ana-trajectory.log ana-traj-clust-CHL_dmax1.6-0.8nm/</span>
 
 <span class="o">!</span>ls<span class="w"> </span>*.dat<span class="w"> </span>*frm*
 </pre></div>
@@ -9439,7 +9453,7 @@ DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_frm20_org.gro
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [47]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [33]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">INT</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">loadtxt</span><span class="p">(</span><span class="s2">"ana-traj-clust-CHL_dmax1.6-0.8nm/DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_dmax1.6-0.8_xcls_int_CHL_evol.dat"</span><span class="p">,</span> <span class="n">comments</span><span class="o">=</span><span class="p">(</span><span class="s2">"@"</span><span class="p">,</span> <span class="s2">"#"</span><span class="p">)</span> <span class="p">,</span><span class="n">unpack</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>

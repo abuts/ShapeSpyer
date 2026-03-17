@@ -3,6 +3,8 @@
 **GROMACS Workflow for CTAB micelles**
 ======================================
 
+**Author: Andrey Brukhno**
+
 First, change to ``shapespyer/examples/GMX_CTAB_Ball``. If starting from ``shapespyer`` directory:
 
 .. code-block:: text

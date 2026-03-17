@@ -3,6 +3,8 @@
 **NAMD Workflow for Lipid Bilayers**
 ====================================
 
+**Author: Valeria Losasso**
+
 .. note::
   **The Interactive Jupyter notebooks** for these two examples can be found in ``shapespyer/examples/NAMD_POPC_Bilayer`` 
   and ``shapespyer/examples/NAMD_Mixed_Bi-Monolayer``.

@@ -3,13 +3,41 @@
 **Introduction**
 ================
 
+Started in April 2020, the Shapespyer project is a thriving collaboration between 
+**SCD (the Shapespyer team)**, **ISIS (James Doutch, Arwel Highes)** and **Diamond (Tim Snow),**
+funded by and developed under the umbrella of the **Ada Lovelace Centre (ALC)**, aiming 
+to support and facilitate interdisciplinary research by bridging between theoretical 
+analysis, computer simulation and experimental studies.
+
+Project objectives
+------------------
+
+The primary goal of the project is to equip Small Angle Scattering (SAS) and Neutron 
+Reflectometry (NR) experimentalists at ISIS and Diamond facilities in RAL with a set 
+of simulation and analytical protocols allowing for the verification of hypotheses and 
+theoretical models of complex molecular nanoaggregates via direct correlation of SAS and 
+NR experiments to detailed computer simulations.
+
+In turn, it is anticipated that this would facilitate the automation of common, routine,
+tasks associated with the creation, simulation and analysis of complex multicomponent
+aggregates, which would both simplify and standardise the use of simulations in analyses
+of SAS and NR experiments. With this in mind, the Shapespyer software package has been
+developed as an experimentalist-oriented Python framework providing a straightforward
+workflow to facilitate the analysis of self-assembled nanostructures, ubiquitous in
+soft condensed matter, and specifically those with biomolecular applications.
+
+Package description
+-------------------
+
+Repository: https://gitlab.com/simnavi/shapespyer
+
+Documentation: https://simnavi.gitlab.io/shapespyer.io/
+
 **Shapespyer** package provides a *Python library* (APIs) and *Python/Bash scripts*
 for automating highly parallel simulation workflows to facilitate preparation and
 running atomistic and/or coarse-grain molecular simulations with the focus on
 condensed soft matter systems. The package also includes tools for post-simulation
 analyses.
-
-GitLab repository: https://gitlab.com/simnavi/shapespyer
 
 Motivation
 ----------
@@ -23,7 +51,7 @@ pre-equilibration into and further relaxation of a specific molecular complex
 can easily require simulation times way beyond what is reachable in a practical
 simulation scenario. Therefore, *it is vital to have efficient tools facilitating
 the generation and initial equilibration of pre-assembled molecular complexes with
-predetermined composition and structure.* This is exactly the purpose of the
+predetermined composition and structure.* This is precisely the purpose of the
 **Shapespyer** package.
 
 Key features
@@ -36,14 +64,46 @@ Key features
 
 * **Python Library with APIs** for creation and manipulation of homo- and hetero-
   geneous molecular aggregates (complexes). The library provides general-purpose
-  APIs tailored for 'ease-of-use' in stand-alone (external) scripts.
+  APIs tailored for 'ease-of-use' in Jupiter-notebooks and stand-alone scripts.
 
-* **Automated highly parallel workflows** for preparation and running of MD simulations
-  (mostly using Gromacs MD engine, but extendable for using other engines).
+* **Automated highly parallel workflows** for preparation and running of MD simulations,
+  mostly using Gromacs and NAMD engines, but extendable for using other engines, 
+  e.g. DL_MESO and DL_POLY.
 
 * **Helper tools** for semi-automated analyses of cluster formation
   and evolution, including cluster number and size distributions, but also
   gyration radii and momenta of inertia projected onto the three principal axes.
+
+Contributors
+------------
+
+**Andrey Brukhno** (Scientific Computing, Daresbury Laboratory, STFS/UKRI) - the code 
+originator and lead of the development team; AB has a wealth of experience in condensed 
+soft matter modelling, including Monte Carlo and molecular dynamics simulation on both 
+atomistic and coarse-grain levels; in the past AB contributed to DL_MONTE and DL_POLY 
+packages.
+
+**Michael Seaton** (Scientific Computing, Daresbury Laboratory, STFS/UKRI) - expert 
+in mesoscale simulation and Lattice Boltzmann methodology. As the author of DL_MESO 
+package, MS introduced in Shapespyer the workflows for DPD simulations.
+
+**Valeria Losasso** (Scientific Computing, Daresbury Laboratory, STFS/UKRI) - expert 
+in atomistic and coarse-grain simulations of biomolecular membranes; VL introduced 
+the workflows for NAMD simulations of planar lipid mono- and bi-layers.
+
+**Mariam Demir** (Scientific Computing, Daresbury Laboratory, STFS/UKRI) - postgraduate 
+student who worked on Shapespyer between September 2023 - February 2024; MD refactored 
+the inputs in OOP style and introduced YAML-based input/output for the workflows, 
+but also worked on the development of APIs for collecting molecular topology metadata.
+
+**Saul Beck** (Scientific Computing, Daresbury Laboratory, STFS/UKRI) - postgraduate 
+student who worked on Shapespyer between September 2024 - February 2025; SB introduced 
+DCD trajectory IO ports and atomistic to coarse-grain conversion capabilities. 
+
+**Ales Kutsepau** (Datascience Centre, DMSC, ESS, Copenhagen, Denmark) - computer scientist, 
+since January 2025 working on the development of a graphical user interface (GUI) for 
+the Shapespyer package; AK greatly refactored IO workflows and APIs for detangling and 
+validating user inputs but also introduced user project workflows for the backend.
 
 ..
   For more details see *README.md*.

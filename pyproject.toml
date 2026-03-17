@@ -44,9 +44,6 @@ license-files = ["LICENSE"]
 
 [project.optional-dependencies]
 extras = [
-  "jupyter>=1.1.1",
-  "ipywidgets>=8.1.7",
-  "nglview>3.1.4",
 ]
 
 [project.urls]
@@ -87,7 +84,7 @@ namd-bilayer-postprocessing = "scripts.namd_bilayer_postprocessing:main"
 namd-setup-equil = "scripts.namd_setup_equil:main"
 namd-setup-psf = "scripts.namd_setup_psf:main"
 namd-solvate = "scripts.namd_solvate:main"
-shape = "scripts.shape_structure:main"
+shape = "scripts.shape:main"
 smiles = "scripts.smiles:main"
 densities = "scripts.densities:main"
 

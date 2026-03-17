@@ -6,20 +6,20 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GROMACS Workflow for SDS micelle &mdash; shapespyer 0.2.0 (Beta) documentation</title>
+  <title>GROMACS Workflow for SDS micelle &mdash; shapespyer 0.2.5.dev documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=55b73dce" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
 
   
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=0499e64e"></script>
+      <script src="_static/documentation_options.js?v=57faca0e"></script>
       <script src="_static/doctools.js?v=9bcbadda"></script>
       <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="_static/js/theme.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="GROMACS Workflow for CTAB micelles" href="example-cta-gmx.html" />
+    <link rel="next" title="GROMACS Workflow for SDS-CTAB mix" href="example-sds-cta-gmx.html" />
     <link rel="prev" title="Examples" href="examples.html" /> 
 </head>
 
@@ -47,7 +47,7 @@
 <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="intro.html"><strong>Introduction</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="installation.html"><strong>Installation</strong></a></li>
-<li class="toctree-l1"><a class="reference internal" href="workflow.html"><strong>Workflow</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="workflow.html"><strong>Workflows</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="shape.html"><strong>shape</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="examples.html"><strong>Examples</strong></a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#"><strong>GROMACS Workflow for SDS micelle</strong></a><ul>
@@ -64,9 +64,10 @@
 </li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="example-cta-gmx.html"><strong>GROMACS Workflow for CTAB micelles</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="example-sds-cta-gmx.html"><strong>GROMACS Workflow for SDS-CTAB mix</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="example-dppc-tails.html"><strong>GROMACS Workflow for Lipid Tails</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-popc-chol-gmx.html"><strong>Aligning tails on POPC and CHOL in a mix</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-lips-ves-gmx.html"><strong>Gromacs Workflow for Lipid Vesicles</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="example-dppc-dlf2gmx.html"><strong>Creating Gromacs topology inputs using DL_FIELD</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="example-sds-dpd.html"><strong>DL_MESO DPD Workflow for SDS micelle</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="example-popc-namd.html"><strong>NAMD Workflow for Lipid Bilayers</strong></a></li>
@@ -93,7 +94,7 @@
       </li>
   </ul><div class="rst-breadcrumbs-buttons" role="navigation" aria-label="Sequential page navigation">
         <a href="examples.html" class="btn btn-neutral float-left" title="Examples" accesskey="p"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="example-cta-gmx.html" class="btn btn-neutral float-right" title="GROMACS Workflow for CTAB micelles" accesskey="n">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="example-sds-cta-gmx.html" class="btn btn-neutral float-right" title="GROMACS Workflow for SDS-CTAB mix" accesskey="n">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
   </div>
   <hr/>
 </div>
@@ -102,6 +103,7 @@
              
   <section id="gromacs-workflow-for-sds-micelle">
 <span id="gmx-sds-ball"></span><h1><strong>GROMACS Workflow for SDS micelle</strong><a class="headerlink" href="#gromacs-workflow-for-sds-micelle" title="Link to this heading"></a></h1>
+<p><strong>Author: Andrey Brukhno</strong></p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p><strong>Interactive Jupyter notebooks</strong> for this example can be found in <code class="docutils literal notranslate"><span class="pre">shapespyer/examples/GMX_SDS_Ball</span></code>.
@@ -866,7 +868,7 @@ at stages <code class="docutils literal notranslate"><span class="pre">eq0</span
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2020-2025, Dr Andrey Brukhno.</p>
+    <p>&#169; Copyright 2020-2026, Dr Andrey V Brukhno.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

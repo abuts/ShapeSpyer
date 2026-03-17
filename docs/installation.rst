@@ -3,6 +3,8 @@
 **Installation**
 ================
 
+**Authors: Andrey Brukhno, Ales Kutsepau**
+
 This section provides information about the Shapespyer package installation and management.
 
 Prerequisites
@@ -61,7 +63,14 @@ or any other script found in ``shapespyer/scripts``, e.g.:
 
 .. code-block:: text
 
-  $ shape_structure.py --help
+  $ shape.py --help
+
+.. note::
+
+  If the user opts for standard installation route via ``pip install`` (i.e. *not using ``uv``* 
+  descibed below), all scripts found in ``shapespyer/scripts`` folder must be called by 
+  their full names with extensions (e.g., ``smiles.py`` or ``shape.py``) and *not as tool aliases* 
+  (without extensions).
 
 
 Installation using `pip`
@@ -128,7 +137,7 @@ environmemt*, run:
   shape --help
 
 .. note::
-  The tool named ``shape`` is actually an alias for the script ``shape_structure.py`` found 
+  The tool named ``shape`` is actually an alias for the script ``shape.py`` found 
   in ``shapespyer/scripts``.
 
 

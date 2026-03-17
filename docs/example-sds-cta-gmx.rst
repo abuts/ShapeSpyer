@@ -3,6 +3,8 @@
 **GROMACS Workflow for SDS-CTAB mix**
 =====================================
 
+**Author: Andrey Brukhno**
+
 First, change to ``shapespyer/examples/GMX_SDS-CTAB_Mix``. 
 If starting from ``shapespyer/examples``:
 

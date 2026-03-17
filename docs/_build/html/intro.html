@@ -6,14 +6,14 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Introduction &mdash; shapespyer 0.2.0 (Beta) documentation</title>
+  <title>Introduction &mdash; shapespyer 0.2.5.dev documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=55b73dce" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
 
   
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=0499e64e"></script>
+      <script src="_static/documentation_options.js?v=57faca0e"></script>
       <script src="_static/doctools.js?v=9bcbadda"></script>
       <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="_static/js/theme.js"></script>
@@ -46,18 +46,22 @@
               <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
 <ul class="current">
 <li class="toctree-l1 current"><a class="current reference internal" href="#"><strong>Introduction</strong></a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#project-objectives">Project objectives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#package-description">Package description</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#motivation">Motivation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#key-features">Key features</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#contributors">Contributors</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="installation.html"><strong>Installation</strong></a></li>
-<li class="toctree-l1"><a class="reference internal" href="workflow.html"><strong>Workflow</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="workflow.html"><strong>Workflows</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="shape.html"><strong>shape</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="examples.html"><strong>Examples</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="example-sds-gmx.html"><strong>GROMACS Workflow for SDS micelle</strong></a></li>
-<li class="toctree-l1"><a class="reference internal" href="example-cta-gmx.html"><strong>GROMACS Workflow for CTAB micelles</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="example-sds-cta-gmx.html"><strong>GROMACS Workflow for SDS-CTAB mix</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="example-dppc-tails.html"><strong>GROMACS Workflow for Lipid Tails</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-popc-chol-gmx.html"><strong>Aligning tails on POPC and CHOL in a mix</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-lips-ves-gmx.html"><strong>Gromacs Workflow for Lipid Vesicles</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="example-dppc-dlf2gmx.html"><strong>Creating Gromacs topology inputs using DL_FIELD</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="example-sds-dpd.html"><strong>DL_MESO DPD Workflow for SDS micelle</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="example-popc-namd.html"><strong>NAMD Workflow for Lipid Bilayers</strong></a></li>
@@ -93,12 +97,36 @@
              
   <section id="introduction">
 <span id="intro"></span><h1><strong>Introduction</strong><a class="headerlink" href="#introduction" title="Link to this heading"></a></h1>
+<p>Started in April 2020, the Shapespyer project is a thriving collaboration between
+<strong>SCD (the Shapespyer team)</strong>, <strong>ISIS (James Doutch, Arwel Highes)</strong> and <strong>Diamond (Tim Snow),</strong>
+funded by and developed under the umbrella of the <strong>Ada Lovelace Centre (ALC)</strong>, aiming
+to support and facilitate interdisciplinary research by bridging between theoretical
+analysis, computer simulation and experimental studies.</p>
+<section id="project-objectives">
+<h2>Project objectives<a class="headerlink" href="#project-objectives" title="Link to this heading"></a></h2>
+<p>The primary goal of the project is to equip Small Angle Scattering (SAS) and Neutron
+Reflectometry (NR) experimentalists at ISIS and Diamond facilities in RAL with a set
+of simulation and analytical protocols allowing for the verification of hypotheses and
+theoretical models of complex molecular nanoaggregates via direct correlation of SAS and
+NR experiments to detailed computer simulations.</p>
+<p>In turn, it is anticipated that this would facilitate the automation of common, routine,
+tasks associated with the creation, simulation and analysis of complex multicomponent
+aggregates, which would both simplify and standardise the use of simulations in analyses
+of SAS and NR experiments. With this in mind, the Shapespyer software package has been
+developed as an experimentalist-oriented Python framework providing a straightforward
+workflow to facilitate the analysis of self-assembled nanostructures, ubiquitous in
+soft condensed matter, and specifically those with biomolecular applications.</p>
+</section>
+<section id="package-description">
+<h2>Package description<a class="headerlink" href="#package-description" title="Link to this heading"></a></h2>
+<p>Repository: <a class="reference external" href="https://gitlab.com/simnavi/shapespyer">https://gitlab.com/simnavi/shapespyer</a></p>
+<p>Documentation: <a class="reference external" href="https://simnavi.gitlab.io/shapespyer.io/">https://simnavi.gitlab.io/shapespyer.io/</a></p>
 <p><strong>Shapespyer</strong> package provides a <em>Python library</em> (APIs) and <em>Python/Bash scripts</em>
 for automating highly parallel simulation workflows to facilitate preparation and
 running atomistic and/or coarse-grain molecular simulations with the focus on
 condensed soft matter systems. The package also includes tools for post-simulation
 analyses.</p>
-<p>GitLab repository: <a class="reference external" href="https://gitlab.com/simnavi/shapespyer">https://gitlab.com/simnavi/shapespyer</a></p>
+</section>
 <section id="motivation">
 <h2>Motivation<a class="headerlink" href="#motivation" title="Link to this heading"></a></h2>
 <p>In the domain of soft matter and biomolecular simulation, the task of preparing
@@ -110,7 +138,7 @@ pre-equilibration into and further relaxation of a specific molecular complex
 can easily require simulation times way beyond what is reachable in a practical
 simulation scenario. Therefore, <em>it is vital to have efficient tools facilitating
 the generation and initial equilibration of pre-assembled molecular complexes with
-predetermined composition and structure.</em> This is exactly the purpose of the
+predetermined composition and structure.</em> This is precisely the purpose of the
 <strong>Shapespyer</strong> package.</p>
 </section>
 <section id="key-features">
@@ -122,13 +150,39 @@ Monte Carlo (MC) simulations aimed at studying equilibration and relaxation proc
 in soft matter and biomolecular systems.</p></li>
 <li><p><strong>Python Library with APIs</strong> for creation and manipulation of homo- and hetero-
 geneous molecular aggregates (complexes). The library provides general-purpose
-APIs tailored for ‘ease-of-use’ in stand-alone (external) scripts.</p></li>
-<li><p><strong>Automated highly parallel workflows</strong> for preparation and running of MD simulations
-(mostly using Gromacs MD engine, but extendable for using other engines).</p></li>
+APIs tailored for ‘ease-of-use’ in Jupiter-notebooks and stand-alone scripts.</p></li>
+<li><p><strong>Automated highly parallel workflows</strong> for preparation and running of MD simulations,
+mostly using Gromacs and NAMD engines, but extendable for using other engines,
+e.g. DL_MESO and DL_POLY.</p></li>
 <li><p><strong>Helper tools</strong> for semi-automated analyses of cluster formation
 and evolution, including cluster number and size distributions, but also
 gyration radii and momenta of inertia projected onto the three principal axes.</p></li>
 </ul>
+</section>
+<section id="contributors">
+<h2>Contributors<a class="headerlink" href="#contributors" title="Link to this heading"></a></h2>
+<p><strong>Andrey Brukhno</strong> (Scientific Computing, Daresbury Laboratory, STFS/UKRI) - the code
+originator and lead of the development team; AB has a wealth of experience in condensed
+soft matter modelling, including Monte Carlo and molecular dynamics simulation on both
+atomistic and coarse-grain levels; in the past AB contributed to DL_MONTE and DL_POLY
+packages.</p>
+<p><strong>Michael Seaton</strong> (Scientific Computing, Daresbury Laboratory, STFS/UKRI) - expert
+in mesoscale simulation and Lattice Boltzmann methodology. As the author of DL_MESO
+package, MS introduced in Shapespyer the workflows for DPD simulations.</p>
+<p><strong>Valeria Losasso</strong> (Scientific Computing, Daresbury Laboratory, STFS/UKRI) - expert
+in atomistic and coarse-grain simulations of biomolecular membranes; VL introduced
+the workflows for NAMD simulations of planar lipid mono- and bi-layers.</p>
+<p><strong>Mariam Demir</strong> (Scientific Computing, Daresbury Laboratory, STFS/UKRI) - postgraduate
+student who worked on Shapespyer between September 2023 - February 2024; MD refactored
+the inputs in OOP style and introduced YAML-based input/output for the workflows,
+but also worked on the development of APIs for collecting molecular topology metadata.</p>
+<p><strong>Saul Beck</strong> (Scientific Computing, Daresbury Laboratory, STFS/UKRI) - postgraduate
+student who worked on Shapespyer between September 2024 - February 2025; SB introduced
+DCD trajectory IO ports and atomistic to coarse-grain conversion capabilities.</p>
+<p><strong>Ales Kutsepau</strong> (Datascience Centre, DMSC, ESS, Copenhagen, Denmark) - computer scientist,
+since January 2025 working on the development of a graphical user interface (GUI) for
+the Shapespyer package; AK greatly refactored IO workflows and APIs for detangling and
+validating user inputs but also introduced user project workflows for the backend.</p>
 </section>
 </section>
 
@@ -140,7 +194,7 @@ gyration radii and momenta of inertia projected onto the three principal axes.</
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2020-2025, Dr Andrey Brukhno.</p>
+    <p>&#169; Copyright 2020-2026, Dr Andrey V Brukhno.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

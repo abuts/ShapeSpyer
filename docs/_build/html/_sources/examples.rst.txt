@@ -3,6 +3,8 @@
 **Examples**
 ============
 
+**Author: Andrey Brukhno**
+
 The provided hands-on examples can be found in directory ``shapespyer/examples``.
 
 
@@ -118,8 +120,6 @@ GROMACS workflow
 Test-bed case studies are provided for surfactants in aqueous solution:
 
 - :doc:`GMX_SDS_Ball <example-sds-gmx>`
-
-- :doc:`GMX_CTAB_Ball <example-cta-gmx>`
 
 - :doc:`GMX_SDS-CTAB_Mix <example-sds-cta-gmx>`
 

@@ -3,6 +3,8 @@
 **Creating Gromacs topology inputs using DL_FIELD**
 ===================================================
 
+**Author: Andrey Brukhno**
+
 DL_FIELD is a software package that can generate seeding molecular setups, including topology 
 and force-field inputs, starting with a single molecule configuration in PDB or XYZ format.
 DL_FIELD provides script ``dlf2gmx.bsh`` for creating input files for Gromacs. To be able to

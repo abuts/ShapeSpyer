@@ -3,6 +3,8 @@
 **GROMACS Workflow for Lipid Tails**
 ====================================
 
+**Author: Andrey Brukhno**
+
 .. note::
   **Interactive Jupyter notebooks** for this example can be found in ``shapespyer/examples/GMX_DPPC_Tails/``.
   In case the user alters and/or breaks the code in iPython code blocks, **reference HTML pages**

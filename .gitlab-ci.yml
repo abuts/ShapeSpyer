@@ -28,7 +28,6 @@ stages:
  - versioning
  - build
  - release
- - backmerge
 
 shapes:
   stage: heartbeat

@@ -19,7 +19,7 @@
     <script src="_static/js/theme.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="GROMACS Workflow for SDS micelle" href="example-sds-gmx.html" />
+    <link rel="next" title="GMX: SDS micelle" href="example-sds-gmx.html" />
     <link rel="prev" title="shape" href="shape.html" /> 
 </head>
 
@@ -56,18 +56,19 @@
 <li class="toctree-l2"><a class="reference internal" href="#file-naming-convention">File naming convention</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#examples-sub-directory-structure">Examples’ (sub)directory structure</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#gromacs-workflow">GROMACS workflow</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#dl-meso-dpd-workflow">DL_MESO (DPD) workflow</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#namd-workflow">NAMD workflow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#dl-meso-dpd-workflow">DL_MESO (DPD) workflow</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="example-sds-gmx.html"><strong>GROMACS Workflow for SDS micelle</strong></a></li>
-<li class="toctree-l1"><a class="reference internal" href="example-sds-cta-gmx.html"><strong>GROMACS Workflow for SDS-CTAB mix</strong></a></li>
-<li class="toctree-l1"><a class="reference internal" href="example-dppc-tails.html"><strong>GROMACS Workflow for Lipid Tails</strong></a></li>
-<li class="toctree-l1"><a class="reference internal" href="example-popc-chol-gmx.html"><strong>Aligning tails on POPC and CHOL in a mix</strong></a></li>
-<li class="toctree-l1"><a class="reference internal" href="example-lips-ves-gmx.html"><strong>Gromacs Workflow for Lipid Vesicles</strong></a></li>
-<li class="toctree-l1"><a class="reference internal" href="example-dppc-dlf2gmx.html"><strong>Creating Gromacs topology inputs using DL_FIELD</strong></a></li>
-<li class="toctree-l1"><a class="reference internal" href="example-sds-dpd.html"><strong>DL_MESO DPD Workflow for SDS micelle</strong></a></li>
-<li class="toctree-l1"><a class="reference internal" href="example-popc-namd.html"><strong>NAMD Workflow for Lipid Bilayers</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-sds-gmx.html"><strong>GMX: SDS micelle</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-sds-cta-gmx.html"><strong>GMX: SDS-CTAB mixed micelles</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-dppc-tails-gmx.html"><strong>GMX: Aligning Lipid Tails</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-popc-chol-gmx.html"><strong>GMX: Relative Placement of Lipids</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-lips-ves-gmx.html"><strong>GMX: Mixed Lipid Vesicle</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-dopc-etoh-gmx.html"><strong>GMX: DOPC vesicle in Water + Ethanol</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-dppc-dlf2gmx.html"><strong>GMX: Inputs from DL_FIELD</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-popc-namd.html"><strong>NAMD: Planar Lipid Bilayers</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-sds-dpd.html"><strong>DL_MESO DPD: SDS micelle</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="modules.html"><strong>Library / API</strong></a></li>
 </ul>
 
@@ -91,7 +92,7 @@
       </li>
   </ul><div class="rst-breadcrumbs-buttons" role="navigation" aria-label="Sequential page navigation">
         <a href="shape.html" class="btn btn-neutral float-left" title="shape" accesskey="p"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="example-sds-gmx.html" class="btn btn-neutral float-right" title="GROMACS Workflow for SDS micelle" accesskey="n">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="example-sds-gmx.html" class="btn btn-neutral float-right" title="GMX: SDS micelle" accesskey="n">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
   </div>
   <hr/>
 </div>
@@ -193,10 +194,18 @@ but also seeding coordinate files for ionic species (<code class="docutils liter
 <ul class="simple">
 <li><p><a class="reference internal" href="example-sds-gmx.html"><span class="doc">GMX_SDS_Ball</span></a></p></li>
 <li><p><a class="reference internal" href="example-sds-cta-gmx.html"><span class="doc">GMX_SDS-CTAB_Mix</span></a></p></li>
-<li><p><a class="reference internal" href="example-dppc-tails.html"><span class="doc">GMX_DPPC_tails</span></a></p></li>
-<li><p><a class="reference internal" href="example-popc-chol-gmx.html"><span class="doc">GMX_POPC_CHOL_MIX</span></a></p></li>
-<li><p><a class="reference internal" href="example-lips-ves-gmx.html"><span class="doc">GMX_LIPS_MIX_VES</span></a></p></li>
+<li><p><a class="reference internal" href="example-dppc-tails-gmx.html"><span class="doc">GMX_DPPC_Tails</span></a></p></li>
+<li><p><a class="reference internal" href="example-popc-chol-gmx.html"><span class="doc">GMX_POPC_CHOL_Mix</span></a></p></li>
+<li><p><a class="reference internal" href="example-lips-ves-gmx.html"><span class="doc">GMX_LIPS_VES_Mix</span></a></p></li>
+<li><p><a class="reference internal" href="example-dopc-etoh-gmx.html"><span class="doc">GMX_DOPC_ETOH</span></a></p></li>
 <li><p><a class="reference internal" href="example-dppc-dlf2gmx.html"><span class="doc">DLF2GMX_DPPC</span></a></p></li>
+</ul>
+</section>
+<section id="namd-workflow">
+<h2>NAMD workflow<a class="headerlink" href="#namd-workflow" title="Link to this heading"></a></h2>
+<p>Test-bed case study is provided for POPC bilayer in aqueous solution:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="example-popc-namd.html"><span class="doc">NAMD_Bilayers</span></a></p></li>
 </ul>
 </section>
 <section id="dl-meso-dpd-workflow">
@@ -204,13 +213,6 @@ but also seeding coordinate files for ionic species (<code class="docutils liter
 <p>Test-bed case study is provided for DPD (coarse-grained) surfactants in aqueous solution:</p>
 <ul class="simple">
 <li><p><a class="reference internal" href="example-sds-dpd.html"><span class="doc">DPD_SDS_Ball</span></a></p></li>
-</ul>
-</section>
-<section id="namd-workflow">
-<h2>NAMD workflow<a class="headerlink" href="#namd-workflow" title="Link to this heading"></a></h2>
-<p>Test-bed case study is provided for POPC bilayer in aqueous solution:</p>
-<ul class="simple">
-<li><p><a class="reference internal" href="example-popc-namd.html"><span class="doc">NAMD_POPC_Bilayer</span></a></p></li>
 </ul>
 </section>
 </section>

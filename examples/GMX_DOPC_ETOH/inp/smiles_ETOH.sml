@@ -1,0 +1,12 @@
+#
+# SMILES for ETHANOL molecule
+#
+C2H5OH ETOH CCO    % (CH3-CH2-OH)
+C2H5OH ETOH1 OCC   % (OH-CH2)-CH3)
+C2H5OH ETOH2 C(O)C % (CH2(-OH)-CH3)
+#
+# END OF SMILES
+#
+Box
+2.0 2.0 2.0
+

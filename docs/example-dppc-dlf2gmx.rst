@@ -1,7 +1,10 @@
 .. _DLF2GMX_DPPC:
 
-**Creating Gromacs topology inputs using DL_FIELD**
-===================================================
+.. sectionauthor:: 
+  Andrey Brukhno
+
+**GMX: Inputs from DL_FIELD**
+=============================
 
 **Author: Andrey Brukhno**
 

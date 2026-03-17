@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gromacs Workflow for Lipid Vesicles &mdash; shapespyer 0.2.5.dev documentation</title>
+  <title>GMX: Mixed Lipid Vesicle &mdash; shapespyer 0.2.5.dev documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=55b73dce" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
 
@@ -19,8 +19,8 @@
     <script src="_static/js/theme.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="Creating Gromacs topology inputs using DL_FIELD" href="example-dppc-dlf2gmx.html" />
-    <link rel="prev" title="Aligning tails on POPC and CHOL in a mix" href="example-popc-chol-gmx.html" /> 
+    <link rel="next" title="GMX: DOPC vesicle in Water + Ethanol" href="example-dopc-etoh-gmx.html" />
+    <link rel="prev" title="GMX: Relative placement of lipids" href="example-popc-chol-gmx.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -50,14 +50,15 @@
 <li class="toctree-l1"><a class="reference internal" href="workflow.html"><strong>Workflows</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="shape.html"><strong>shape</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="examples.html"><strong>Examples</strong></a></li>
-<li class="toctree-l1"><a class="reference internal" href="example-sds-gmx.html"><strong>GROMACS Workflow for SDS micelle</strong></a></li>
-<li class="toctree-l1"><a class="reference internal" href="example-sds-cta-gmx.html"><strong>GROMACS Workflow for SDS-CTAB mix</strong></a></li>
-<li class="toctree-l1"><a class="reference internal" href="example-dppc-tails.html"><strong>GROMACS Workflow for Lipid Tails</strong></a></li>
-<li class="toctree-l1"><a class="reference internal" href="example-popc-chol-gmx.html"><strong>Aligning tails on POPC and CHOL in a mix</strong></a></li>
-<li class="toctree-l1 current"><a class="current reference internal" href="#"><strong>Gromacs Workflow for Lipid Vesicles</strong></a></li>
-<li class="toctree-l1"><a class="reference internal" href="example-dppc-dlf2gmx.html"><strong>Creating Gromacs topology inputs using DL_FIELD</strong></a></li>
-<li class="toctree-l1"><a class="reference internal" href="example-sds-dpd.html"><strong>DL_MESO DPD Workflow for SDS micelle</strong></a></li>
-<li class="toctree-l1"><a class="reference internal" href="example-popc-namd.html"><strong>NAMD Workflow for Lipid Bilayers</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-sds-gmx.html"><strong>GMX: SDS micelle</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-sds-cta-gmx.html"><strong>GMX: SDS-CTAB mixed micelles</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-dppc-tails-gmx.html"><strong>GMX: Aligning Lipid Tails</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-popc-chol-gmx.html"><strong>GMX: Relative placement of lipids</strong></a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#"><strong>GMX: Mixed Lipid Vesicle</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-dopc-etoh-gmx.html"><strong>GMX: DOPC vesicle in Water + Ethanol</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-dppc-dlf2gmx.html"><strong>GMX: Inputs from DL_FIELD</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-popc-namd.html"><strong>NAMD: Planar Lipid Bilayers</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-sds-dpd.html"><strong>DL_MESO DPD: SDS micelle</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="modules.html"><strong>Library / API</strong></a></li>
 </ul>
 
@@ -75,27 +76,27 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
-      <li class="breadcrumb-item active"><strong>Gromacs Workflow for Lipid Vesicles</strong></li>
+      <li class="breadcrumb-item active"><strong>GMX: Mixed Lipid Vesicle</strong></li>
       <li class="wy-breadcrumbs-aside">
             <a href="_sources/example-lips-ves-gmx.rst.txt" rel="nofollow"> View page source</a>
       </li>
   </ul><div class="rst-breadcrumbs-buttons" role="navigation" aria-label="Sequential page navigation">
-        <a href="example-popc-chol-gmx.html" class="btn btn-neutral float-left" title="Aligning tails on POPC and CHOL in a mix" accesskey="p"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="example-dppc-dlf2gmx.html" class="btn btn-neutral float-right" title="Creating Gromacs topology inputs using DL_FIELD" accesskey="n">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="example-popc-chol-gmx.html" class="btn btn-neutral float-left" title="GMX: Relative placement of lipids" accesskey="p"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="example-dopc-etoh-gmx.html" class="btn btn-neutral float-right" title="GMX: DOPC vesicle in Water + Ethanol" accesskey="n">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
   </div>
   <hr/>
 </div>
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <section id="gromacs-workflow-for-lipid-vesicles">
-<span id="gmx-lips-mix-ves"></span><h1><strong>Gromacs Workflow for Lipid Vesicles</strong><a class="headerlink" href="#gromacs-workflow-for-lipid-vesicles" title="Link to this heading"></a></h1>
+  <section id="gmx-mixed-lipid-vesicle">
+<span id="gmx-lips-ves-mix"></span><h1><strong>GMX: Mixed Lipid Vesicle</strong><a class="headerlink" href="#gmx-mixed-lipid-vesicle" title="Link to this heading"></a></h1>
 <p><strong>Author: Andrey Brukhno</strong></p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p><strong>The Interactive Jupyter notebook</strong> for this example can be found in <code class="docutils literal notranslate"><span class="pre">shapespyer/examples/GMX_LIPS_VES</span></code>.
 In case the user alters and/or breaks the code in iPython code blocks, the <strong>reference HTML page</strong>
-can be found in the same folder or here: <a class="reference external" href="./GMX_LIPS_VES_Tutorial.html">GMX_LIPS_VES</a></p>
+can be found in the same folder or here: <a class="reference external" href="./GMX_LIPS_VES_Tutorial.html">GMX_LIPS_VES_Tut</a></p>
 </div>
 </section>
 

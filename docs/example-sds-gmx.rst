@@ -1,9 +1,10 @@
 .. _GMX_SDS_Ball:
 
-.. sectionauthor:: Andrey Brukhno
+.. sectionauthor:: 
+  Andrey Brukhno
 
-**GROMACS Workflow for SDS micelle**
-====================================
+**GMX: SDS micelle**
+====================
 
 **Author: Andrey Brukhno**
 

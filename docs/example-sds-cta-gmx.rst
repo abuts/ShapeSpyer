@@ -1,7 +1,10 @@
 .. _GMX_SDS-CTAB_Mix:
 
-**GROMACS Workflow for SDS-CTAB mix**
-=====================================
+.. sectionauthor:: 
+  Andrey Brukhno
+
+**GMX: SDS-CTAB mixed micelles**
+================================
 
 **Author: Andrey Brukhno**
 

@@ -1,9 +1,10 @@
 .. _DPD_SDS_Ball:
 
-.. sectionauthor:: Michael Seaton
+.. sectionauthor:: 
+  Michael Seaton
 
-**DL_MESO DPD Workflow for SDS micelle**
-========================================
+**DL_MESO DPD: SDS micelle**
+============================
 
 **Author: Michael Seaton**
 

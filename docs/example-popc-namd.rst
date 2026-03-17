@@ -1,7 +1,10 @@
 .. _NAMD_Bilayers:
 
-**NAMD Workflow for Lipid Bilayers**
-====================================
+.. sectionauthor:: 
+  Valeria Losasso
+
+**NAMD: Planar Lipid Bilayers**
+===============================
 
 **Author: Valeria Losasso**
 

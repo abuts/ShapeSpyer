@@ -123,13 +123,22 @@ Test-bed case studies are provided for surfactants in aqueous solution:
 
 - :doc:`GMX_SDS-CTAB_Mix <example-sds-cta-gmx>`
 
-- :doc:`GMX_DPPC_tails <example-dppc-tails>`
+- :doc:`GMX_DPPC_Tails <example-dppc-tails-gmx>`
 
-- :doc:`GMX_POPC_CHOL_MIX <example-popc-chol-gmx>`
+- :doc:`GMX_POPC_CHOL_Mix <example-popc-chol-gmx>`
 
-- :doc:`GMX_LIPS_MIX_VES <example-lips-ves-gmx>`
+- :doc:`GMX_LIPS_VES_Mix <example-lips-ves-gmx>`
+
+- :doc:`GMX_DOPC_ETOH <example-dopc-etoh-gmx>`
 
 - :doc:`DLF2GMX_DPPC <example-dppc-dlf2gmx>`
+
+NAMD workflow
+-------------
+
+Test-bed case study is provided for POPC bilayer in aqueous solution:
+
+- :doc:`NAMD_Bilayers <example-popc-namd>`
 
 DL_MESO (DPD) workflow
 ----------------------
@@ -137,11 +146,4 @@ DL_MESO (DPD) workflow
 Test-bed case study is provided for DPD (coarse-grained) surfactants in aqueous solution:
 
 - :doc:`DPD_SDS_Ball <example-sds-dpd>`
-
-NAMD workflow
--------------
-
-Test-bed case study is provided for POPC bilayer in aqueous solution:
-
-- :doc:`NAMD_POPC_Bilayer <example-popc-namd>`
 

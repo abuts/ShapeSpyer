@@ -20,12 +20,13 @@
    examples
    example-sds-gmx
    example-sds-cta-gmx
-   example-dppc-tails
+   example-dppc-tails-gmx
    example-popc-chol-gmx
    example-lips-ves-gmx
+   example-dopc-etoh-gmx
    example-dppc-dlf2gmx
-   example-sds-dpd
    example-popc-namd
+   example-sds-dpd
    modules
 
 ..

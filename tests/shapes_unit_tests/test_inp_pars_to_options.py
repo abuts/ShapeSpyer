@@ -62,7 +62,7 @@ class TestCLItoOutputOptions:
 
         options = inp_pars.parseCLI(cli_opts)
 
-        assert options.output.base == test_file.split(".")[0]
+        assert options.output.base == test_file.split(".", maxsplit=1)[0]
         assert options.output.ext == test_ext
         assert options.output.file is None
         assert options.output.must_add_suffixes

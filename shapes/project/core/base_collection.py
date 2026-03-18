@@ -1,8 +1,7 @@
-"""
-This module defines the `BaseCollection` class, which is a generic collection 
-class for managing a collection of items that extend the `BaseItem` class. 
-It provides functionality for managing unique items, enforcing length limits, 
-and maintaining references between items.
+"""This module defines the `BaseCollection` class, which is a generic collection
+class for managing a collection of items that extend the `BaseItem` class. It
+provides functionality for managing unique items, enforcing length limits, and
+maintaining references between items.
 
 Classes
 -------
@@ -22,9 +21,8 @@ _BaseItem = TypeVar("_BaseItem", bound="BaseItem")
 
 
 class BaseCollection(Generic[_BaseItem], BaseItem):
-    """
-    A generic collection class that manages a list of BaseItems.
-     
+    """A generic collection class that manages a list of BaseItems.
+
     Can be instantiated with optional uniqueness and length constraints. It provides methods for 
     adding, removing, and accessing items by index or BaseItem's name.
 
@@ -109,18 +107,17 @@ class BaseCollection(Generic[_BaseItem], BaseItem):
             items: list[_BaseItem] | None = None, 
             **kwargs: Any
         ) -> None:
-        """
-        Initialize a BaseCollection instance.
+        """Initialize a BaseCollection instance.
 
         Parameters
         ----------
         uniques : bool, optional
             If True, ensures that all items in the collection are unique. Default is False.
         length_limit : int, optional
-            The maximum number of items allowed in the collection. If None, no limit is enforced. 
+            The maximum number of items allowed in the collection. If None, no limit is enforced.
             Default is None.
         items : list[_BaseItem] or None, optional
-            A list of initial items to populate the collection. If None, the collection starts 
+            A list of initial items to populate the collection. If None, the collection starts
             empty. Default is None.
         **kwargs : Any
             Additional keyword arguments passed to the superclass initializer.
@@ -149,8 +146,7 @@ class BaseCollection(Generic[_BaseItem], BaseItem):
         self.length_limit = length_limit
 
     def __str__(self) -> str:
-        """
-        Return a string representation of the collection.
+        """Return a string representation of the collection.
 
         The string representation includes the class name and a formatted list
         of items in the collection, where each item is indented for readability.
@@ -166,10 +162,9 @@ class BaseCollection(Generic[_BaseItem], BaseItem):
         return f"{self.__class__.__name__}: {items}"
 
     def __repr__(self) -> str:
-        """
-        Return a string representation of the object.
+        """Return a string representation of the object.
 
-        This method provides a developer-friendly string representation of the 
+        This method provides a developer-friendly string representation of the
         object, including its class name and the `names` attribute.
 
         Returns
@@ -180,8 +175,7 @@ class BaseCollection(Generic[_BaseItem], BaseItem):
         return f"{self.__class__.__name__}({self._items})"
 
     def __iter__(self) -> Iterator[_BaseItem]:
-        """
-        Returns an iterator over the items in the collection.
+        """Returns an iterator over the items in the collection.
 
         Returns
         -------
@@ -191,8 +185,7 @@ class BaseCollection(Generic[_BaseItem], BaseItem):
         return iter(self._items)
 
     def __len__(self) -> int:
-        """
-        Return the number of items in the collection.
+        """Return the number of items in the collection.
 
         Returns
         -------
@@ -202,8 +195,7 @@ class BaseCollection(Generic[_BaseItem], BaseItem):
         return len(self._items)
 
     def __getitem__(self, idx: int | str) -> _BaseItem:
-        """
-        Retrieve an item from the collection by index or name.
+        """Retrieve an item from the collection by index or name.
 
         Parameters
         ----------
@@ -229,14 +221,13 @@ class BaseCollection(Generic[_BaseItem], BaseItem):
         return self._items[idx]
 
     def _find(self, marker: str | int) -> tuple[int, str]:
-        """
-        Retrieve the index and name of an item based on the given marker.
+        """Retrieve the index and name of an item based on the given marker.
 
         Parameters
         ----------
         marker : str or int
-            The identifier for the item. If an integer is provided, it is treated 
-            as the index of the item. If a string is provided, it is treated as 
+            The identifier for the item. If an integer is provided, it is treated
+            as the index of the item. If a string is provided, it is treated as
             the name of the item.
 
         Returns
@@ -260,8 +251,7 @@ class BaseCollection(Generic[_BaseItem], BaseItem):
         return idx, name
 
     def _reset_name_map(self) -> None:
-        """
-        Rebuilds the internal name-to-index mapping for the collection.
+        """Rebuilds the internal name-to-index mapping for the collection.
 
         This method iterates over the items in the collection and creates
         a new mapping (`_name_map`) where each item's name is associated
@@ -274,10 +264,9 @@ class BaseCollection(Generic[_BaseItem], BaseItem):
         self._name_map = new_map
 
     def __delitem__(self, idx: int | str) -> None:
-        """
-        Remove an item from the collection by its index or name.
+        """Remove an item from the collection by its index or name.
 
-        This method removes the item from both `_name_map` and `_items`. It also ensures that any 
+        This method removes the item from both `_name_map` and `_items`. It also ensures that any
         references to the removed item in `_references` are deleted from their respective holders.
 
         Parameters
@@ -302,8 +291,8 @@ class BaseCollection(Generic[_BaseItem], BaseItem):
             del ref_holder[ref_key]
 
     def __setitem__(self, idx: int | str, value: _BaseItem) -> None:
-        """
-        Sets an item in the collection at the specified index or with the specified name.
+        """Sets an item in the collection at the specified index or with the
+        specified name.
 
         Parameters
         ----------
@@ -327,8 +316,7 @@ class BaseCollection(Generic[_BaseItem], BaseItem):
         self._name_map[value.name] = idx
 
     def append(self, value: _BaseItem) -> None:
-        """
-        Append a new item to the collection.
+        """Append a new item to the collection.
 
         Parameters
         ----------
@@ -351,8 +339,7 @@ class BaseCollection(Generic[_BaseItem], BaseItem):
         self._name_map[value.name] = idx
 
     def insert(self, idx: int, value: _BaseItem) -> None:
-        """
-        Insert an item into the collection at the specified index.
+        """Insert an item into the collection at the specified index.
 
         Parameters
         ----------
@@ -374,15 +361,14 @@ class BaseCollection(Generic[_BaseItem], BaseItem):
         self._reset_name_map()
 
     def add_reference(self, ref_holder: BaseItem, ref_key: str, item: BaseItem) -> None:
-        """
-        Adds a reference to the internal references dictionary.
+        """Adds a reference to the internal references dictionary.
 
         If a mapping was added as a reference to this collection, that means that when an item
         is deleted from Self, it will also be deleted from all the ref_holders that reference it.
         This functionality makes some BaseCollection subclasses the main 'holders' for items and
         determine if an item should exist in the project as a whole.
 
-        If any other class uses this collection as a source of truth, `add_reference` should be 
+        If any other class uses this collection as a source of truth, `add_reference` should be
         used.
 
         Parameters
@@ -397,8 +383,7 @@ class BaseCollection(Generic[_BaseItem], BaseItem):
         self._references[item.name].append((ref_holder, ref_key))
 
     def remove(self, marker: int | str | BaseItem) -> None:
-        """
-        Remove an item from the collection.
+        """Remove an item from the collection.
 
         Parameters
         ----------
@@ -419,8 +404,7 @@ class BaseCollection(Generic[_BaseItem], BaseItem):
 
     @property
     def names(self) -> tuple[str, ...]:
-        """
-        Retrieve the names of all items in the collection.
+        """Retrieve the names of all items in the collection.
 
         Returns
         -------
@@ -431,18 +415,17 @@ class BaseCollection(Generic[_BaseItem], BaseItem):
     
     @property
     def _attr_param_map(self) -> dict[str, str]:
-        """
-        Maps internal attribute names to their corresponding parameter names. 
-        
+        """Maps internal attribute names to their corresponding parameter names.
+
         Used for serialization.
-        This method overrides the parent class's `_attr_param_map` method to 
-        include additional mappings specific to this class. It adds a mapping 
+        This method overrides the parent class's `_attr_param_map` method to
+        include additional mappings specific to this class. It adds a mapping
         for the `_items` attribute to the "items" parameter.
 
         Returns
         -------
         dict[str, str]
-            A dictionary where keys are internal attribute names and values 
+            A dictionary where keys are internal attribute names and values
             are their corresponding parameter names.
         """
         attrs = super()._attr_param_map

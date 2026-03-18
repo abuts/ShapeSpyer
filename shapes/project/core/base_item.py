@@ -1,6 +1,8 @@
-"""This module defines the BaseItem class, which serves as a foundational class for all items 
-in the project package. It provides common functionality such as serialization, deserialization, 
-hashing, and equality comparison.
+"""This module defines the BaseItem class, which serves as a foundational class
+for all items in the project package.
+
+It provides common functionality such as serialization, deserialization, hashing,
+and equality comparison.
 """
 
 import logging
@@ -17,19 +19,19 @@ TBaseItem = TypeVar("TBaseItem", bound="BaseItem")
 
 
 class BaseItem:
-    """The foundational class for all items in the project package. It provides common 
-    functionality such as serialization, deserialization, hashing, and equality comparison. 
-    Each item has a unique name and can be initialized with optional attributes that are defined 
-    in the _attr_param_map property.
+    """The foundational class for all items in the project package. It provides
+    common functionality such as serialization, deserialization, hashing, and
+    equality comparison. Each item has a unique name and can be initialized with
+    optional attributes that are defined in the _attr_param_map property.
 
     Parameters
     ----------
     name : str, optional
         The name of the item. If not provided, a unique name will be generated automatically.
     **kwargs : Any
-        Additional attributes that can be passed to the initializer. These attributes should be 
-        defined in the _attr_param_map property of the class. If any attributes are passed that 
-        are not defined in the _attr_param_map, a warning will be issued indicating that some 
+        Additional attributes that can be passed to the initializer. These attributes should be
+        defined in the _attr_param_map property of the class. If any attributes are passed that
+        are not defined in the _attr_param_map, a warning will be issued indicating that some
         attributes were not assigned.
 
     Attributes
@@ -43,21 +45,20 @@ class BaseItem:
          attributes that need to be passed to the initializer with different names, this property
          should return a dictionary that maps the attribute name of the private attribute to the
          corresponding parameter name in the initializer.
-    
+
     Methods
     -------
-    
     """
     def __init__(self, name: str | None = None, **kwargs: Any) -> None:
-        """ Initialize a BaseItem instance.
+        """Initialize a BaseItem instance.
 
-        If a name is not provided, a unique name will be generated automatically using the class 
-        name and a portion of a UUID. The initializer also accepts additional keyword arguments 
-        that can be used to set attributes defined in the _attr_param_map property. If any 
-        attributes are passed that are not defined in the _attr_param_map, a warning will be 
+        If a name is not provided, a unique name will be generated automatically using the class
+        name and a portion of a UUID. The initializer also accepts additional keyword arguments
+        that can be used to set attributes defined in the _attr_param_map property. If any
+        attributes are passed that are not defined in the _attr_param_map, a warning will be
         issued indicating that some attributes were not assigned.
 
-        It is expected, that anything passed to parents from children classes is passed through 
+        It is expected, that anything passed to parents from children classes is passed through
         **kwargs.
 
         Parameters
@@ -67,7 +68,7 @@ class BaseItem:
         **kwargs : Any
             Additional attributes that can be passed to the initializer. These attributes should be
             defined in the _attr_param_map property of the class. If any attributes are passed that
-            are not defined in the _attr_param_map, a warning will be issued indicating that some 
+            are not defined in the _attr_param_map, a warning will be issued indicating that some
             attributes were not assigned.
         """
         
@@ -82,8 +83,7 @@ class BaseItem:
             )
 
     def __str__(self) -> str:
-        """
-        Return a string representation of the object.
+        """Return a string representation of the object.
 
         The string representation includes the class name and the object name.
 
@@ -96,10 +96,9 @@ class BaseItem:
         return f"{self.__class__.__name__}({self.name})"
 
     def __repr__(self) -> str:
-        """
-        Return a string representation of the object.
+        """Return a string representation of the object.
 
-        This method provides a developer-friendly string representation of the 
+        This method provides a developer-friendly string representation of the
         object, including its class name and the `names` attribute.
 
         Returns
@@ -135,9 +134,7 @@ class BaseItem:
 
             self_attr = getattr(self, attr_name)
             other_attr = getattr(other, attr_name)
-            if isinstance(self_attr, Path):
-                continue
-            elif isinstance(other_attr, Path):
+            if isinstance(self_attr, Path) or isinstance(other_attr, Path):
                 continue
             elif isinstance(self_attr, dict) and isinstance(other_attr, dict):
                 if len(self_attr) != len(other_attr):
@@ -165,8 +162,7 @@ class BaseItem:
 
     @staticmethod
     def _import_class(class_name: str, module_name: str) -> type:
-        """
-        Dynamically import a class from a module.
+        """Dynamically import a class from a module.
 
         Parameters
         ----------
@@ -191,10 +187,11 @@ class BaseItem:
         return getattr(module, class_name)
 
     def _serialize_attr_value(self, attr_value: Any, skip_id: bool = False) -> SerializedObj:
-        """Serialize an attribute value for the serialized representation of the object.
+        """Serialize an attribute value for the serialized representation of the
+        object.
 
         This method handles the serialization of various types of attribute values, including
-        instances of BaseItem, Enum, Path, lists, tuples, sets, and dictionaries. It also includes 
+        instances of BaseItem, Enum, Path, lists, tuples, sets, and dictionaries. It also includes
         type information in the serialized output to facilitate deserialization.
 
         Parameters
@@ -202,15 +199,15 @@ class BaseItem:
         attr_value : Any
             The attribute value to serialize.
         skip_id : bool, optional
-            A flag indicating whether to skip including the unique identifier of the object in 
-            the serialized output. This is useful for comparisons and some tests where the unique 
-            identifier may cause issues, comparing serialized data of different objects. 
+            A flag indicating whether to skip including the unique identifier of the object in
+            the serialized output. This is useful for comparisons and some tests where the unique
+            identifier may cause issues, comparing serialized data of different objects.
             Default is False.
-        
+
         Returns
         -------
         SerializedObj
-            A dictionary containing the serialized representation of the attribute value, 
+            A dictionary containing the serialized representation of the attribute value,
             including its type information and data.
         """
         attr_type = type(attr_value).__name__
@@ -237,9 +234,7 @@ class BaseItem:
             ser_data = {
                 key: self._serialize_attr_value(val, skip_id) for key, val in attr_value.items()
             }
-        elif isinstance(attr_value, (str, int, float)):
-            ser_data = attr_value
-        elif attr_value is None:
+        elif isinstance(attr_value, (str, int, float)) or attr_value is None:
             ser_data = attr_value
         else:
             raise ValueError(f"Unexpected type {type(attr_value).__name__} to serialize")
@@ -253,21 +248,21 @@ class BaseItem:
     def to_dict(self, skip_id: bool = False) -> SerializedObj:
         """Serialize the object to a dictionary representation.
 
-        This method constructs a dictionary representation of the object, including its type 
-        information and data. It iterates over the attributes defined in the _attr_param_map 
-        property and serializes their values using the _serialize_attr_value method. The resulting 
-        dictionary includes the module and class name of the object, as well as the serialized 
-        data for each attribute. If the skip_id flag is set to True, the unique identifier of the 
-        object will not be included in the serialized output, which can be useful for comparisons 
-        and some tests where the unique identifier may cause issues when comparing serialized data 
+        This method constructs a dictionary representation of the object, including its type
+        information and data. It iterates over the attributes defined in the _attr_param_map
+        property and serializes their values using the _serialize_attr_value method. The resulting
+        dictionary includes the module and class name of the object, as well as the serialized
+        data for each attribute. If the skip_id flag is set to True, the unique identifier of the
+        object will not be included in the serialized output, which can be useful for comparisons
+        and some tests where the unique identifier may cause issues when comparing serialized data
         of different objects.
 
         Parameters
         ----------
         skip_id : bool, optional
-            A flag indicating whether to skip including the unique identifier of the object in 
-            the serialized output. This is useful for comparisons and some tests where the unique 
-            identifier may cause issues when comparing serialized data of different objects. 
+            A flag indicating whether to skip including the unique identifier of the object in
+            the serialized output. This is useful for comparisons and some tests where the unique
+            identifier may cause issues when comparing serialized data of different objects.
             Default is False.
 
         Returns
@@ -308,31 +303,30 @@ class BaseItem:
         attr_value: SerializedObj, 
         obj_map: dict[str, Any] | None = None
     ) -> Any:
-        """
-        Deserialize an attribute value from its serialized representation.
+        """Deserialize an attribute value from its serialized representation.
 
         This method handles the deserialization of various types of attribute values, including
-        instances of BaseItem, Enum, Path, lists, tuples, sets, and dictionaries. It uses the 
-        type information included in the serialized representation to determine how to deserialize 
-        the attribute value. If the deserialization process encounters an unexpected type or data 
-        format, it raises a ValueError with an appropriate error message. The obj_map parameter is 
-        used to keep track of deserialized objects and their unique identifiers, which helps to 
-        handle cyclic dependencies during deserialization. If an object is encountered that has 
-        already been deserialized (i.e., its unique identifier is present in the obj_map), 
-        the method returns the existing deserialized object instead of attempting to deserialize 
+        instances of BaseItem, Enum, Path, lists, tuples, sets, and dictionaries. It uses the
+        type information included in the serialized representation to determine how to deserialize
+        the attribute value. If the deserialization process encounters an unexpected type or data
+        format, it raises a ValueError with an appropriate error message. The obj_map parameter is
+        used to keep track of deserialized objects and their unique identifiers, which helps to
+        handle cyclic dependencies during deserialization. If an object is encountered that has
+        already been deserialized (i.e., its unique identifier is present in the obj_map),
+        the method returns the existing deserialized object instead of attempting to deserialize
         it again, thus preventing infinite recursion in cases of cyclic dependencies.
 
         Parameters
         ----------
         attr_value : SerializedObj
-            A dictionary containing the serialized representation of the attribute value, 
+            A dictionary containing the serialized representation of the attribute value,
             including its type information and data.
         obj_map : dict[str, Any], optional
-            A mapping of unique identifiers to deserialized objects, used to handle cyclic 
-            dependencies during deserialization. If an object is encountered that has already been 
-            deserialized (i.e., its unique identifier is present in the obj_map), the method 
-            returns the existing deserialized object instead of attempting to deserialize it 
-            again. Default is None.    
+            A mapping of unique identifiers to deserialized objects, used to handle cyclic
+            dependencies during deserialization. If an object is encountered that has already been
+            deserialized (i.e., its unique identifier is present in the obj_map), the method
+            returns the existing deserialized object instead of attempting to deserialize it
+            again. Default is None.
 
         Returns
         -------
@@ -387,30 +381,29 @@ class BaseItem:
         ser_data: SerializedObj, 
         obj_map: dict[str, Any] | None = None
     ) -> TBaseItem:
-        """
-        Deserialize an object from its serialized dictionary representation.
+        """Deserialize an object from its serialized dictionary representation.
 
-        This method reconstructs an object from its serialized representation, which includes type 
-        information and data for each attribute. It first checks for the presence of a unique 
-        identifier in the serialized data and uses the obj_map to handle cyclic dependencies. If 
-        the object has already been deserialized (i.e., its unique identifier is present in the 
-        obj_map), it returns the existing deserialized object. Otherwise, it proceeds to import 
-        the class specified in the serialized data, verifies that it matches the expected class, 
-        and then iterates over the serialized attributes to deserialize their values using the 
-        _deserialize_attr_value method. Finally, it constructs a new instance of the class with 
-        the deserialized attributes and updates the obj_map with the new object if a unique 
+        This method reconstructs an object from its serialized representation, which includes type
+        information and data for each attribute. It first checks for the presence of a unique
+        identifier in the serialized data and uses the obj_map to handle cyclic dependencies. If
+        the object has already been deserialized (i.e., its unique identifier is present in the
+        obj_map), it returns the existing deserialized object. Otherwise, it proceeds to import
+        the class specified in the serialized data, verifies that it matches the expected class,
+        and then iterates over the serialized attributes to deserialize their values using the
+        _deserialize_attr_value method. Finally, it constructs a new instance of the class with
+        the deserialized attributes and updates the obj_map with the new object if a unique
         identifier was provided.
 
         Parameters
         ----------
         ser_data : SerializedObj
-            A dictionary containing the serialized representation of the object, including its 
+            A dictionary containing the serialized representation of the object, including its
             type information and data for each attribute.
         obj_map : dict[str, Any], optional
-            A mapping of unique identifiers to deserialized objects, used to handle cyclic 
-            dependencies during deserialization. If an object is encountered that has already 
-            been deserialized (i.e., its unique identifier is present in the obj_map), the method 
-            returns the existing deserialized object instead of attempting to deserialize it 
+            A mapping of unique identifiers to deserialized objects, used to handle cyclic
+            dependencies during deserialization. If an object is encountered that has already
+            been deserialized (i.e., its unique identifier is present in the obj_map), the method
+            returns the existing deserialized object instead of attempting to deserialize it
             again. Default is None.
 
         Returns
@@ -460,8 +453,7 @@ class BaseItem:
 
     @property
     def name(self) -> str:
-        """
-        Get the name of the asset.
+        """Get the name of the asset.
 
         Returns
         -------
@@ -472,8 +464,7 @@ class BaseItem:
 
     @name.setter
     def name(self, value: str) -> None:
-        """
-        Updates the name of the current object.
+        """Updates the name of the current object.
 
         Parameters
         ----------
@@ -484,22 +475,21 @@ class BaseItem:
 
     @property
     def _attr_param_map(self) -> dict[str, str]:
-        """
-        Maps internal attribute names to their corresponding parameter names. 
-        
+        """Maps internal attribute names to their corresponding parameter names.
+
         Used for serialization. The attribute names (keys) are used when reading attributes for
         serialization and the parameter names (values) are used in the serialized output and sent
-        as **kwargs to the initializer during deserialization. The parameter names are also used 
+        as **kwargs to the initializer during deserialization. The parameter names are also used
         in the string representation of the object.
-        
+
         This method provides basic functionality, including public attributes into the map
-        and it can be used to modify in child classes by calling super()_attr_param_map first and 
+        and it can be used to modify in child classes by calling super()_attr_param_map first and
         updating the returned dictionary.
 
         Returns
         -------
         dict[str, str]
-            A dictionary where keys are internal attribute names and values 
+            A dictionary where keys are internal attribute names and values
             are their corresponding parameter names.
         """
         attrs = {}

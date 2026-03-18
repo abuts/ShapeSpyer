@@ -29,13 +29,13 @@ sys.path.insert(0, pathlib.Path(__file__).parents[2].resolve().as_posix())
 # -- Project information -----------------------------------------------------
 
 project = 'shapespyer'
-copyright = '2020-2025, Dr Andrey Brukhno'
-author = 'Dr Andrey Brukhno'
+copyright = '2020-2026, Dr Andrey V Brukhno'
+author = 'Dr Andrey Brukhno, Dr Michael Seaton, Dr Valeria Losasso, Dr Ales Kutsepau'
 
 # The short X.Y version
-version = '0.2.0.dev'
+version = '0.2.5.dev'
 # The full version, including alpha/beta/rc tags
-release = '0.2.0 (Beta)'
+release = '0.2.5.dev'
 
 
 # -- General configuration ---------------------------------------------------
@@ -54,6 +54,8 @@ extensions = [
     #'sphinx.ext.intersphinx',
     'sphinx.ext.coverage',
     'sphinx.ext.imgmath',
+    'sphinx.ext.imgmath',
+    'sphinx.ext.mathjax',
     'sphinx.ext.ifconfig',
     'sphinx.ext.napoleon',
     'sphinx_rtd_theme',
@@ -182,13 +184,13 @@ latex_elements = {
 
     # The font size ('10pt', '11pt' or '12pt').
     #
-    'pointsize': '12pt',
+    'pointsize': '11pt',
 
     # Additional stuff for the LaTeX preamble.
     #
     # 'preamble': '',
 
-    # Latex figure (float) alignment
+    # LaTeX figure (float) alignment
     #
     # 'figure_align': 'htbp',
 }

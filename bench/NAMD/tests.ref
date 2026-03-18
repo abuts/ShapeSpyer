@@ -95,11 +95,7 @@ removed 'YAML_POPC_single_POPC_bilayer_ns10_zs0A.pdb.log'
 removed 'YAML_POPC_single_POPC_bilayer_ns10_zs0A.pdb.yaml'
 removed 'CLI_YAML.diff'
 
-> namd-setup-psf --inp ref/YAML_POPC_single_POPC_bilayer_ns10_zs0A.pdb --out YAML_POPC_single_POPC_bilayer_ns10_zs0A.psf
-function parse_pdb() took: 0.05105 seconds
-function parse_rtf() took: 0.04601 seconds
-function write_psf() took: 0.74816 seconds
-function main() took: 0.85389 seconds
+> namd-setup-psf --inp ref/YAML_POPC_single_POPC_bilayer_ns10_zs0A.pdb --out YAML_POPC_single_POPC_bilayer_ns10_zs0A.psf > namd-setup-psf.log 2>&1
 
 Checking output file 'YAML_POPC_single_POPC_bilayer_ns10_zs0A.psf' ...
 TEST PASSED for output file 'YAML_POPC_single_POPC_bilayer_ns10_zs0A.psf'
@@ -107,32 +103,28 @@ removed 'YAML_POPC_single_POPC_bilayer_ns10_zs0A.psf'
 
 TEST PASSED
 
-> namd-solvate --inp ref/YAML_POPC_single_POPC_bilayer_ns10_zs0A.pdb,ref/YAML_POPC_single_POPC_bilayer_ns10_zs0A.psf --layer_type bilayer --out YAML_POPC_single_POPC_bilayer_ns10_zs0A_solvated.pdb --zlayer 20 --saltconc 0.15
-function replace_water_with_ions() took: 0.18172 seconds
-function main() took: 1.18688 seconds
+> namd-solvate --inp ref/YAML_POPC_single_POPC_bilayer_ns10_zs0A.pdb,ref/YAML_POPC_single_POPC_bilayer_ns10_zs0A.psf --layer_type bilayer --out YAML_POPC_single_POPC_bilayer_ns10_zs0A_solvated.pdb --zlayer 20 --saltconc 0.15 > namd-solvate.log 2>&1
 
 Checking output file 'YAML_POPC_single_POPC_bilayer_ns10_zs0A_solvated.pdb' ...
 TEST PASSED for output file 'YAML_POPC_single_POPC_bilayer_ns10_zs0A_solvated.pdb'
 removed 'YAML_POPC_single_POPC_bilayer_ns10_zs0A_solvated.pdb'
 
 TEST PASSED
+removed 'namd-setup-psf.log'
 
-> namd-setup-psf --inp ref/YAML_POPC_single_POPC_bilayer_ns10_zs0A_solvated.pdb --out YAML_POPC_single_POPC_bilayer_ns10_zs0A_solvated.psf
-function parse_pdb() took: 0.07435 seconds
-function parse_rtf() took: 0.04580 seconds
-function write_psf() took: 0.88645 seconds
-function main() took: 1.02033 seconds
+> namd-setup-psf --inp ref/YAML_POPC_single_POPC_bilayer_ns10_zs0A_solvated.pdb --out YAML_POPC_single_POPC_bilayer_ns10_zs0A_solvated.psf >> namd-setup.log 2>&1
 
 Checking output file 'YAML_POPC_single_POPC_bilayer_ns10_zs0A_solvated.psf' ...
 TEST PASSED for output file 'YAML_POPC_single_POPC_bilayer_ns10_zs0A_solvated.psf'
 removed 'YAML_POPC_single_POPC_bilayer_ns10_zs0A_solvated.psf'
 
 TEST PASSED
+removed 'namd-solvate.log'
 
-> namd-setup-equil --struct inp/POPC-NA-CL-TIP3_bilayer --temp 300 --steps_min 10   --steps_equil 10   --steps_prod 10 --out_min POPC-NA-CL-TIP3_bilayer_min.conf --out_equil POPC-NA-CL-TIP3_bilayer_equil.conf --out_prod POPC-NA-CL-TIP3_bilayer_prod.conf > equil_setup.log
+> namd-setup-equil --struct inp/POPC-NA-CL-TIP3_bilayer --temp 300 --steps_min 10 --steps_equil 10 --steps_prod 10 --out_min POPC-NA-CL-TIP3_bilayer_min.conf --out_equil POPC-NA-CL-TIP3_bilayer_equil.conf --out_prod POPC-NA-CL-TIP3_bilayer_prod.conf > equil_setup.log 2>&1
 
 TEST PASSED
-removed 'equil_setup.log'
+removed 'namd-setup.log'
 
 Out-files to check: POPC-NA-CL-TIP3_bilayer_min.conf POPC-NA-CL-TIP3_bilayer_equil.conf POPC-NA-CL-TIP3_bilayer_prod.conf
 Log-file  to check: 
@@ -467,14 +459,11 @@ removed 'YAML_POPC_single_POPC_monolayer_ns10_zs20A.pdb'
 removed 'YAML_POPC_single_POPC_monolayer_ns10_zs20A.pdb.inp.yaml'
 removed 'YAML_POPC_single_POPC_monolayer_ns10_zs20A.pdb.log'
 removed 'YAML_POPC_single_POPC_monolayer_ns10_zs20A.pdb.yaml'
+removed 'equil_setup.log'
 removed 'namd-bilayer-calculate-ndens-sld_POPC-NA-CL-TIP3_bilayer.log'
 removed 'CLI_YAML.diff'
 
-> namd-setup-psf --inp ref/YAML_POPC_single_POPC_monolayer_ns10_zs20A.pdb --out YAML_POPC_single_POPC_monolayer_ns10_zs20A.psf
-function parse_pdb() took: 0.05010 seconds
-function parse_rtf() took: 0.04598 seconds
-function write_psf() took: 0.80926 seconds
-function main() took: 0.91672 seconds
+> namd-setup-psf --inp ref/YAML_POPC_single_POPC_monolayer_ns10_zs20A.pdb --out YAML_POPC_single_POPC_monolayer_ns10_zs20A.psf >> namd-setup-psf.log 2>&1
 
 Checking output file 'YAML_POPC_single_POPC_monolayer_ns10_zs20A.psf' ...
 TEST PASSED for output file 'YAML_POPC_single_POPC_monolayer_ns10_zs20A.psf'
@@ -507,13 +496,10 @@ removed 'YAML_POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.pdb'
 removed 'YAML_POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.pdb.inp.yaml'
 removed 'YAML_POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.pdb.log'
 removed 'YAML_POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.pdb.yaml'
+removed 'namd-setup-psf.log'
 removed 'CLI_YAML.diff'
 
-> namd-setup-psf --inp ref/YAML_POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.pdb --out YAML_POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.psf
-function parse_pdb() took: 0.04859 seconds
-function parse_rtf() took: 0.04567 seconds
-function write_psf() took: 0.72276 seconds
-function main() took: 0.82531 seconds
+> namd-setup-psf --inp ref/YAML_POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.pdb --out YAML_POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.psf >> namd-setup-psf.log 2>&1
 
 Checking output file 'YAML_POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.psf' ...
 TEST PASSED for output file 'YAML_POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.psf'
@@ -546,6 +532,7 @@ removed 'YAML_POPC-POPG_singles_POPC-POPG_frc75x25_monolayer_ns10_zs20A.pdb'
 removed 'YAML_POPC-POPG_singles_POPC-POPG_frc75x25_monolayer_ns10_zs20A.pdb.inp.yaml'
 removed 'YAML_POPC-POPG_singles_POPC-POPG_frc75x25_monolayer_ns10_zs20A.pdb.log'
 removed 'YAML_POPC-POPG_singles_POPC-POPG_frc75x25_monolayer_ns10_zs20A.pdb.yaml'
+removed 'namd-setup-psf.log'
 removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i POPE-POPG_singles.pdb -o CLI_POPE-POPG_singles -x .pdb -r POPE,POPG -s bilayer --zsep 3 --fracs [0.75,0.25] # > POPE-POPG_singles.log

@@ -972,8 +972,8 @@ class Generator:
                     self.mols_in[m][0].alignBoneToVec(
                         tvec,
                         is_flatxz=self.opts.flags.fxz,
-                        is_invert=self.opts.flags.rev,
-                        be_verbose=True,
+                        # is_invert=self.opts.flags.rev,
+                        verbose=True,
                     )
                     self.opts.molecule.mint = []
                     self.opts.molecule.mext = []  # Next two lines append to list:
@@ -1402,7 +1402,7 @@ class Generator:
             )
 
         for i in range(len(smiles)):
-            logger.info(f"Processing SMILES: {smiles[i]} ...")
+            logger.info(f"Processing SMILES from {smiles[i]} ...")
 
             smile = ""
             if isinstance(smiles[i], list):
@@ -1414,15 +1414,15 @@ class Generator:
                     smlnm = smiles[i][j][1]
                     chemf = smiles[i][j][2]
 
-                    if j == 0:  
+                    if j == 0:
                         # create only one MoleculeSet per chemical formula
                         self.mols_out.append(
-                            MoleculeSet(i, 0, sname=smlnm, stype="output")
+                            MoleculeSet(i, 0, sname=chemf, stype="output")
+                            # MoleculeSet(i, 0, sname=smlnm, stype="output")
                         )
                         # logger.debug(
                         #     f"Added {self.mols_out[i]} to the output list of species"
                         # )
-
                     logger.debug(
                         f"Calling  Smiles().getMolecule('{smile}', '{smlnm}') ..."
                     )
@@ -1431,7 +1431,7 @@ class Generator:
                             smile=smile,
                             aname=smlnm[:5],
                             dbkinks=self.opts.smiles.dbcis,
-                            putHatoms=True,
+                            addHatoms=True,
                             withTopology=False,  # True,
                             alignZ=self.opts.flags.alignz,
                             is_flatxz=self.opts.flags.fxz,
@@ -1446,38 +1446,6 @@ class Generator:
                     # logger.info(f"Refreshed molecule {i} based on SMILES '{smile}'"
                     #      f" {self.mols_out[i][-1]}', chemf = '{chemf}', natoms = {len(self.mols_out[i][-1])} ...")
                     # sys.exit(0)
-            # else:
-            #     # AB: in case of only one SMILES string (seems to be deprecated)
-            #     smile = smiles[i][0]
-            #     smlnm = smiles[i][1]
-            #     chemf = smiles[i][2]
-            #
-            #     self.mols_out.append(MoleculeSet(0, 0, sname=smlnm, stype="output"))
-            #     logger.info(f"Added {self.mols_out[i]} to the output list of species")
-            #
-            #     logger.debug(
-            #         f"Calling  Smiles().getMolecule('{smile}', '{smlnm}') ..."
-            #     )
-            #     self.mols_out[i].addItem(
-            #         Smiles(smile=smile, name=smlnm).getMolecule(
-            #             smile=smile,
-            #             aname=smlnm[:5],
-            #             sdkinks=self.opts.smiles.dbcis,
-            #             putHatoms=True,
-            #             verbose=False,
-            #         )
-            #     )
-            #     tvec = Vec3(0.0, 0.0, 1.0)
-            #     self.mols_out[i][-1].alignBoneToVec(
-            #         tvec,
-            #         is_flatxz=self.opts.flags.fxz,
-            #         is_invert=self.opts.flags.rev,
-            #         be_verbose=True,
-            #     )
-            #     logger.debug(
-            #         f"Added new molecule {i} based on SMILES '{smile}' - {NL_INDENT}"
-            #         f" name = '{self.mols_out[i][-1].name}', chemf = '{chemf}', natoms = {len(self.mols_out[i][-1])} ..."
-            #     )
         placer = StructurePlacer(self.mols_out, self.cell, self.opts)
         placer.place()
 

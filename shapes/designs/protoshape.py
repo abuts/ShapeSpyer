@@ -261,8 +261,7 @@ class Ring(object):
         tvec=(1.0, 0.0, 0.0),
         mol_inp=None,
         is_flatxz=False,
-        is_invert=False,
-        be_verbose=False,
+        verbose=False,
     ) -> None:
         """
         Align a single molecule's bone vector to the target vector.
@@ -274,10 +273,8 @@ class Ring(object):
         mol_inp : Molecule or None
             The molecule instance to align. If ``None``, nothing is done.
         is_flatxz : bool, optional
-            If True, flatten molecule in the XZ plane after alignment.
-        is_invert : bool, optional
-            If True, invert the bone orientation.
-        be_verbose : bool, optional
+            If ``True``, flatten molecule in the XZ plane after alignment.
+        verbose : bool, optional
             Verbose flag passed to the underlying alignment routine.
         
         Returns
@@ -287,7 +284,7 @@ class Ring(object):
         """
         if mol_inp is not None:
             mol_inp.alignBoneToVec(
-                tvec, is_flatxz=is_flatxz, is_invert=is_invert, be_verbose=be_verbose
+                tvec, is_flatxz=is_flatxz, verbose=verbose
             )
     # end of Ring.alignMolTo()
 
@@ -296,8 +293,7 @@ class Ring(object):
         tvec=(1.0, 0.0, 0.0),
         mols_inp: list[MoleculeSet] = None,
         is_flatxz=False,
-        is_invert=False,
-        be_verbose=False,
+        verbose=False,
     ) -> None:
         """
         Align a list of molecule templates to the provided target vector.
@@ -309,10 +305,8 @@ class Ring(object):
         mols_inp : list
             List of molecular template sets; each entry is a sequence of Molecule objects.
         is_flatxz : bool, optional
-            If True, flatten molecules in the XZ plane after alignment.
-        is_invert : bool, optional
-            If True, invert bone orientation for each molecule.
-        be_verbose : bool, optional
+            If ``True``, flatten molecules in the XZ plane after alignment.
+        verbose : bool, optional
             Verbose flag passed to underlying alignment routines.
 
         Returns
@@ -326,7 +320,7 @@ class Ring(object):
         for m in range(mmols):
             self.rblen.append(norm(mols_inp[m][0].getBoneRvecIntToExt()))
             for n in range(len(mols_inp[m])):
-                mols_inp[m][n].alignBoneToVec(tvec, is_flatxz, is_invert, be_verbose)
+                mols_inp[m][n].alignBoneToVec(tvec, is_flatxz, verbose)
     # end of Ring.alignMolsTo()
 
     def alignMolsToAngs(
@@ -335,8 +329,7 @@ class Ring(object):
         theta=0.0,
         mols_inp: list[MoleculeSet] = None,
         is_flatxz=False,
-        is_invert=False,
-        be_verbose=False,
+        verbose=False,
     ) -> None:
         """
         Align molecules to a direction specified by angular coordinates.
@@ -350,10 +343,8 @@ class Ring(object):
         mols_inp : list
             List of molecular template sets to align.
         is_flatxz : bool, optional
-            If True, flatten molecules in the XZ plane after alignment.
-        is_invert : bool, optional
-            If True, invert bone orientation for each molecule.
-        be_verbose : bool, optional
+            If ``True``, flatten molecules in the XZ plane after alignment.
+        verbose : bool, optional
             Verbose flag passed to underlying alignment routines.
 
         Returns
@@ -369,7 +360,7 @@ class Ring(object):
         cost = cos(trad)
         sint = sin(trad)
         tvec = (cosa * cost, sina * cost, sint)
-        self.alignMolsTo(tvec, mols_inp, is_flatxz, is_invert, be_verbose)
+        self.alignMolsTo(tvec, mols_inp, is_flatxz, verbose)
     # end of Ring.alignMolsToAngs()
 
     def make(
@@ -385,7 +376,7 @@ class Ring(object):
         is_flatxz: bool = False,
         is_invert: bool = False,
         mols_order: list = None,
-        be_verbose: bool = False,
+        verbose: bool = False,
     ) -> None:
         """
         Takes a minimal set of distinct (template) molecules as input
@@ -507,7 +498,7 @@ class Ring(object):
         sint = sin(trad)
         tvec = (cosa * cost, sina * cost, sint)
 
-        self.alignMolsTo(tvec, mols_inp, is_flatxz, is_invert)
+        self.alignMolsTo(tvec, mols_inp, is_flatxz)
         rbmax = max(self.rblen)
 
         # generate the shape (ring)
@@ -690,7 +681,7 @@ class Ball(Ring):
         Parameters
         ----------
         is_vesicle : bool, optional
-            If True, the ball is treated as a vesicle (multi-layered shell).
+            If ``True``, the ball is treated as a vesicle (multi-layered shell).
         layers : int or list, optional
             Number of layers or a list [n_layers, dmin_scale, radii_scale].
         *args, **keys
@@ -720,7 +711,8 @@ class Ball(Ring):
         Returns
         -------
         bool
-            True if the Ball represents a vesicle (multi-layer shell), False otherwise.
+            ``True`` if the Ball represents a vesicle (multi-layer shell), 
+            ``False`` otherwise.
         """
         return self.is_vesicle
 
@@ -844,7 +836,7 @@ class Ball(Ring):
         fill: str = "rings0",
         is_flatxz: bool = False,
         is_invert: bool = False,
-        be_verbose: bool = False,
+        verbose: bool = False,
     ) -> None:
         r"""
         Takes a minimal set of distinct (template) molecules as input and
@@ -1153,7 +1145,7 @@ class Ball(Ring):
         frcl: list = None,
         is_flatxz: bool = False,
         is_invert: bool = False,
-        be_verbose: bool = False,
+        verbose: bool = False,
     ) -> None:
         """
         Populate a Ball using a Fibonacci spiral distribution on the sphere.
@@ -1171,10 +1163,10 @@ class Ball(Ring):
         frcl : list or None
             Fractions for multi-component placement.
         is_flatxz : bool, optional
-            Flatten flag passed to alignment routines.
+            Flag to flatten molecules passed to alignment routines.
         is_invert : bool, optional
-            If True, invert bone orientation.
-        be_verbose : bool, optional
+            If ``True``, invert bone orientation.
+        verbose : bool, optional
             Verbosity flag.
 
         Returns
@@ -1316,9 +1308,7 @@ class Ball(Ring):
         # sdmin2 = (1.25*self.dmin)**2
 
         # initial alignment of molecules
-        self.alignMolsTo(
-            (1.0, 0.0, 0.0), mols_inp, is_flatxz, is_invert
-        )  # , be_verbose)
+        self.alignMolsTo((1.0, 0.0, 0.0), mols_inp, is_flatxz)
         rbmax = max(self.rblen)
 
         # generate the Fibonacci 'spiral'
@@ -1344,9 +1334,7 @@ class Ball(Ring):
             ntot += 1
 
             # initial alignment of molecule
-            self.alignMolTo(
-                (cost, 0.0, sint), mols_inp[m][0], is_flatxz, is_invert
-            )  # , be_verbose)
+            self.alignMolTo((cost, 0.0, sint), mols_inp[m][0], is_flatxz)
 
             mlast = len(mols_out[m].items)
             mols_out[m].addItem(
@@ -1540,7 +1528,7 @@ class Rod(Ring):
         frcl: list = None,
         is_flatxz: bool = False,
         is_invert: bool = False,
-        be_verbose: bool = False,
+        verbose: bool = False,
     ) -> None:
         """
         Construct a rod (cylindrical micelle) assembly of molecules 
@@ -1570,7 +1558,7 @@ class Rod(Ring):
             Flatten molecules in XZ plane when aligning.
         is_invert : bool, optional
             Invert bone orientation for molecules.
-        be_verbose : bool, optional
+        verbose : bool, optional
             Verbose flag.
 
         Returns

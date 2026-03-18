@@ -90,22 +90,22 @@ ${OTIME}./test_shape.bsh POPC_single.pdb ".gro" POPC bilayer "--nside=10 --dmin=
 ${OTIME}./test_shape.bsh POPC_single.pdb ".pdb" POPC bilayer "--nside=10"
 
 # PSF generation test
-${OTIME}./test_namd.bsh "namd-setup-psf --inp ${REFDIR}/YAML_POPC_single_POPC_bilayer_ns10_zs0A.pdb --out YAML_POPC_single_POPC_bilayer_ns10_zs0A.psf" YAML_POPC_single_POPC_bilayer_ns10_zs0A.psf
+${OTIME}./test_namd.bsh "namd-setup-psf --inp ${REFDIR}/YAML_POPC_single_POPC_bilayer_ns10_zs0A.pdb --out YAML_POPC_single_POPC_bilayer_ns10_zs0A.psf > namd-setup-psf.log" YAML_POPC_single_POPC_bilayer_ns10_zs0A.psf
 
 # Solvation/ionisation test
 ${OTIME}./test_namd.bsh "namd-solvate --inp ${REFDIR}/YAML_POPC_single_POPC_bilayer_ns10_zs0A.pdb,${REFDIR}/YAML_POPC_single_POPC_bilayer_ns10_zs0A.psf \
---layer_type bilayer --out YAML_POPC_single_POPC_bilayer_ns10_zs0A_solvated.pdb --zlayer 20 --saltconc 0.15" YAML_POPC_single_POPC_bilayer_ns10_zs0A_solvated.pdb
+--layer_type bilayer --out YAML_POPC_single_POPC_bilayer_ns10_zs0A_solvated.pdb --zlayer 20 --saltconc 0.15 > namd-solvate.log" YAML_POPC_single_POPC_bilayer_ns10_zs0A_solvated.pdb
 
 # PSF generation test of the solvated/ionised structure
-${OTIME}./test_namd.bsh "namd-setup-psf --inp ${REFDIR}/YAML_POPC_single_POPC_bilayer_ns10_zs0A_solvated.pdb --out YAML_POPC_single_POPC_bilayer_ns10_zs0A_solvated.psf" YAML_POPC_single_POPC_bilayer_ns10_zs0A_solvated.psf
+${OTIME}./test_namd.bsh "namd-setup-psf --inp ${REFDIR}/YAML_POPC_single_POPC_bilayer_ns10_zs0A_solvated.pdb --out YAML_POPC_single_POPC_bilayer_ns10_zs0A_solvated.psf >> namd-setup.log" YAML_POPC_single_POPC_bilayer_ns10_zs0A_solvated.psf
 
 # NAMD Input generation test
-./test_namd.bsh "namd-setup-equil --struct ${INPDIR}/POPC-NA-CL-TIP3_bilayer --temp 300 --steps_min 10   --steps_equil 10   --steps_prod 10 --out_min POPC-NA-CL-TIP3_bilayer_min.conf --out_equil POPC-NA-CL-TIP3_bilayer_equil.conf --out_prod POPC-NA-CL-TIP3_bilayer_prod.conf > equil_setup.log"
+./test_namd.bsh "namd-setup-equil --struct ${INPDIR}/POPC-NA-CL-TIP3_bilayer --temp 300 --steps_min 10 --steps_equil 10 --steps_prod 10 --out_min POPC-NA-CL-TIP3_bilayer_min.conf --out_equil POPC-NA-CL-TIP3_bilayer_equil.conf --out_prod POPC-NA-CL-TIP3_bilayer_prod.conf > equil_setup.log"
 
 ./check_output.bsh "POPC-NA-CL-TIP3_bilayer_min.conf POPC-NA-CL-TIP3_bilayer_equil.conf POPC-NA-CL-TIP3_bilayer_prod.conf" 
 
 # test on ND and SLD calculation
-namd-bilayer-calculate-ndens-sld -r ${INPDIR}/POPC-NA-CL-TIP3_bilayer.pdb -d ${REFDIR}/runs/POPC-NA-CL-TIP3_bilayer_prod.dcd -o . --sld > namd-bilayer-calculate-ndens-sld_POPC-NA-CL-TIP3_bilayer.log
+namd-bilayer-calculate-ndens-sld -r ${INPDIR}/POPC-NA-CL-TIP3_bilayer.pdb -d ${REFDIR}/runs/POPC-NA-CL-TIP3_bilayer_prod.dcd -o . --sld 2>&1 > namd-bilayer-calculate-ndens-sld_POPC-NA-CL-TIP3_bilayer.log
 
 ./check_output.bsh '*.dat' "namd-bilayer-calculate-ndens-sld_POPC-NA-CL-TIP3_bilayer_equil.log"
 
@@ -116,7 +116,7 @@ ret=$?
 ${OTIME}./test_shape.bsh POPC_single.pdb ".pdb" POPC monolayer "--nside=10 --zsep 2"
 
 # PSF generation test
-${OTIME}./test_namd.bsh "namd-setup-psf --inp ${REFDIR}/YAML_POPC_single_POPC_monolayer_ns10_zs20A.pdb --out YAML_POPC_single_POPC_monolayer_ns10_zs20A.psf" YAML_POPC_single_POPC_monolayer_ns10_zs20A.psf
+${OTIME}./test_namd.bsh "namd-setup-psf --inp ${REFDIR}/YAML_POPC_single_POPC_monolayer_ns10_zs20A.pdb --out YAML_POPC_single_POPC_monolayer_ns10_zs20A.psf >> namd-setup-psf.log" YAML_POPC_single_POPC_monolayer_ns10_zs20A.psf
 
 # Test on multicomponent monolayer structure generation 
 input_pdb="POPC-DMPC_singles.pdb"
@@ -129,7 +129,7 @@ ret=$?
 [[ $ret -ne 0 ]] && exit $ret
 
 # PSF topology generation
-${OTIME}./test_namd.bsh "namd-setup-psf --inp ${REFDIR}/YAML_POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.pdb --out YAML_POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.psf" YAML_POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.psf
+${OTIME}./test_namd.bsh "namd-setup-psf --inp ${REFDIR}/YAML_POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.pdb --out YAML_POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.psf >> namd-setup-psf.log" YAML_POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.psf
 
 
 ########### TESTS ON BIOLOGICALLY RELEVANT MIXTURES ###################

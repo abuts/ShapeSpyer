@@ -43,6 +43,12 @@ classifiers = [
 ]
 license-files = ["LICENSE"]
 
+# keeping extras commented out 
+# until something can go in here
+# [project.optional-dependencies]
+# extras = [
+# ]
+
 [project.urls]
 Homepage="https://gitlab.com/simnavi/shapespyer"
 Repository="https://gitlab.com/simnavi/shapespyer.git"
@@ -81,7 +87,7 @@ namd-bilayer-postprocessing = "scripts.namd_bilayer_postprocessing:main"
 namd-setup-equil = "scripts.namd_setup_equil:main"
 namd-setup-psf = "scripts.namd_setup_psf:main"
 namd-solvate = "scripts.namd_solvate:main"
-shape = "scripts.shape_structure:main"
+shape = "scripts.shape:main"
 smiles = "scripts.smiles:main"
 densities = "scripts.densities:main"
 

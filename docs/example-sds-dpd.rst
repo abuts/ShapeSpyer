@@ -1,7 +1,12 @@
 .. _DPD_SDS_Ball:
 
-**DL_MESO DPD Workflow for SDS micelle**
-========================================
+.. sectionauthor:: 
+  Michael Seaton
+
+**DL_MESO DPD: SDS micelle**
+============================
+
+**Author: Michael Seaton**
 
 .. note::
   **Interactive Jupyter notebooks** for this example can be found in ``shapespyer/examples/DPD_SDS_Ball``.

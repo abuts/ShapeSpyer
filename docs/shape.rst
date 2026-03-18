@@ -1,7 +1,7 @@
 .. _shape.py:
 
-**shape**
-============
+**shape[.py]**
+==============
 
 The script generates a molecular structure of the requested shape.
 It takes three mandatory arguments:

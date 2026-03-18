@@ -4,10 +4,11 @@
 ================
 
 Started in April 2020, the Shapespyer project is a thriving collaboration between 
-**SCD (the Shapespyer team)**, **ISIS (James Doutch, Arwel Highes)** and **Diamond (Tim Snow),**
-funded by and developed under the umbrella of the **Ada Lovelace Centre (ALC)**, aiming 
-to support and facilitate interdisciplinary research by bridging between theoretical 
-analysis, computer simulation and experimental studies.
+**SCD (Andrey Brukhno, Shapespyer team)**, **ISIS (James Doutch, Arwel Highes)** 
+and **Diamond (Tim Snow, Yuriy Chaban)**, funded by and developed under the umbrella 
+of the **Ada Lovelace Centre (ALC)**, aiming to support and facilitate interdisciplinary 
+research by bridging between theoretical analysis, computer simulation and experimental 
+studies.
 
 Project objectives
 ------------------
@@ -77,30 +78,30 @@ Key features
 Contributors
 ------------
 
-**Andrey Brukhno** (Scientific Computing, Daresbury Laboratory, STFS/UKRI) - the code 
+**Andrey Brukhno** (Scientific Computing, Daresbury Laboratory, STFC/UKRI) - the code 
 originator and lead of the development team; AB has a wealth of experience in condensed 
 soft matter modelling, including Monte Carlo and molecular dynamics simulation on both 
 atomistic and coarse-grain levels; in the past AB contributed to DL_MONTE and DL_POLY 
 packages.
 
-**Michael Seaton** (Scientific Computing, Daresbury Laboratory, STFS/UKRI) - expert 
+**Michael Seaton** (Scientific Computing, Daresbury Laboratory, STFC/UKRI) - expert 
 in mesoscale simulation and Lattice Boltzmann methodology. As the author of DL_MESO 
 package, MS introduced in Shapespyer the workflows for DPD simulations.
 
-**Valeria Losasso** (Scientific Computing, Daresbury Laboratory, STFS/UKRI) - expert 
+**Valeria Losasso** (Scientific Computing, Daresbury Laboratory, STFC/UKRI) - expert 
 in atomistic and coarse-grain simulations of biomolecular membranes; VL introduced 
 the workflows for NAMD simulations of planar lipid mono- and bi-layers.
 
-**Mariam Demir** (Scientific Computing, Daresbury Laboratory, STFS/UKRI) - postgraduate 
+**Mariam Demir** (Scientific Computing, Daresbury Laboratory, STFC/UKRI) - postgraduate 
 student who worked on Shapespyer between September 2023 - February 2024; MD refactored 
 the inputs in OOP style and introduced YAML-based input/output for the workflows, 
 but also worked on the development of APIs for collecting molecular topology metadata.
 
-**Saul Beck** (Scientific Computing, Daresbury Laboratory, STFS/UKRI) - postgraduate 
+**Saul Beck** (Scientific Computing, Daresbury Laboratory, STFC/UKRI) - postgraduate 
 student who worked on Shapespyer between September 2024 - February 2025; SB introduced 
 DCD trajectory IO ports and atomistic to coarse-grain conversion capabilities. 
 
-**Ales Kutsepau** (Datascience Centre, DMSC, ESS, Copenhagen, Denmark) - computer scientist, 
+**Ales Kutsepau** (DataScience Centre, DMSC, ESS, Copenhagen, Denmark) - computer scientist, 
 since January 2025 working on the development of a graphical user interface (GUI) for 
 the Shapespyer package; AK greatly refactored IO workflows and APIs for detangling and 
 validating user inputs but also introduced user project workflows for the backend.

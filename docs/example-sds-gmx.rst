@@ -6,7 +6,7 @@
 **GMX: SDS micelle**
 ====================
 
-**Author: Andrey Brukhno**
+**Authors: Andrey Brukhno, Mariam Demir**
 
 .. note::
   **Interactive Jupyter notebooks** for this example can be found in ``shapespyer/examples/GMX_SDS_Ball``.

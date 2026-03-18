@@ -133,6 +133,8 @@ Test-bed case studies are provided for surfactants in aqueous solution:
 
 - :doc:`DLF2GMX_DPPC <example-dppc-dlf2gmx>`
 
+- :doc:`GMX_CG_DOPC <example-cg-dopc-gmx>`
+
 NAMD workflow
 -------------
 
@@ -147,3 +149,11 @@ Test-bed case study is provided for DPD (coarse-grained) surfactants in aqueous 
 
 - :doc:`DPD_SDS_Ball <example-sds-dpd>`
 
+API workflows
+-------------
+
+- :doc:`API_TRAJ_DCD <example-api-traj-dcd>`
+
+- :doc:`API_TOP_ITP_PSF <example-api-itp-psf>`
+
+- :doc:`API_CG_MAP <example-api-cg-map>`

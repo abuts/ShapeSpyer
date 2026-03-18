@@ -17,7 +17,7 @@ Preparing a molecular system for MD or MC simulation requires three types of inp
 - *initial configuration* file containing the coordinates of all the species present in
   the system as well as the simulation cell specification (3D dimensions or cell matrix);
   3D coordinates of relatively simple (linear and branched) compounds can be generated 
-  based on their SMILES representation by using **smiles** tool.
+  based on their SMILES representation by using ``smiles[.py]`` tool.
 
 - *topology* and *force-field* input files (sometimes combined into a single file) providing
   a detailed description of the intra-molecular structure(s) and standardised interactions
@@ -41,8 +41,8 @@ Preparing a molecular system for MD or MC simulation requires three types of inp
     supplied with general-purpose MD packages, or alternatively they can be generated with 
     the aid of many other popular toolchains.
 
-Generating the initial structure with **shape**
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Generating the initial structure with ``shape[.py]`` tool
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 The **Shapespyer** workflow requires only one input file to start with - an input coordinate
 file. The data in this file should be ordered so that the distinct (i.e. different) molecules

@@ -19,7 +19,7 @@
     <script src="_static/js/theme.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="shape" href="shape.html" />
+    <link rel="next" title="shape[.py]" href="shape.html" />
     <link rel="prev" title="Installation" href="installation.html" /> 
 </head>
 
@@ -49,7 +49,7 @@
 <li class="toctree-l1"><a class="reference internal" href="installation.html"><strong>Installation</strong></a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#"><strong>Workflows</strong></a><ul>
 <li class="toctree-l2"><a class="reference internal" href="#simulation-setup">Simulation setup</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#generating-the-initial-structure-with-shape">Generating the initial structure with <strong>shape</strong></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#generating-the-initial-structure-with-shape-py-tool">Generating the initial structure with <code class="docutils literal notranslate"><span class="pre">shape[.py]</span></code> tool</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#adding-small-ionic-species-and-water">Adding small ionic species and water</a></li>
 </ul>
 </li>
@@ -62,17 +62,21 @@
 </li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="shape.html"><strong>shape</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="shape.html"><strong>shape[.py]</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="examples.html"><strong>Examples</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="example-sds-gmx.html"><strong>GMX: SDS micelle</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="example-sds-cta-gmx.html"><strong>GMX: SDS-CTAB mixed micelles</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="example-dppc-tails-gmx.html"><strong>GMX: Aligning Lipid Tails</strong></a></li>
-<li class="toctree-l1"><a class="reference internal" href="example-popc-chol-gmx.html"><strong>GMX: Relative placement of lipids</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-popc-chol-gmx.html"><strong>GMX: Relative Placement of Lipids</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="example-lips-ves-gmx.html"><strong>GMX: Mixed Lipid Vesicle</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="example-dopc-etoh-gmx.html"><strong>GMX: DOPC vesicle in Water + Ethanol</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="example-dppc-dlf2gmx.html"><strong>GMX: Inputs from DL_FIELD</strong></a></li>
-<li class="toctree-l1"><a class="reference internal" href="example-sds-dpd.html"><strong>DL_MESO DPD: SDS micelle</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-cg-dopc-gmx.html"><strong>GMX: Coarse-grain DOPC Bilayer</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="example-popc-namd.html"><strong>NAMD: Planar Lipid Bilayers</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-sds-dpd.html"><strong>DL_MESO DPD: SDS micelle</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-api-traj-dcd.html"><strong>API: DCD Trajectories</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-api-itp-psf.html"><strong>API: Topologies .ITP and .PSF</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-api-cg-map.html"><strong>API: Coarse-graining</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="modules.html"><strong>Library / API</strong></a></li>
 </ul>
 
@@ -96,7 +100,7 @@
       </li>
   </ul><div class="rst-breadcrumbs-buttons" role="navigation" aria-label="Sequential page navigation">
         <a href="installation.html" class="btn btn-neutral float-left" title="Installation" accesskey="p"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="shape.html" class="btn btn-neutral float-right" title="shape" accesskey="n">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="shape.html" class="btn btn-neutral float-right" title="shape[.py]" accesskey="n">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
   </div>
   <hr/>
 </div>
@@ -117,7 +121,7 @@ comprises the following three major stages:</p>
 <li><p><em>initial configuration</em> file containing the coordinates of all the species present in
 the system as well as the simulation cell specification (3D dimensions or cell matrix);
 3D coordinates of relatively simple (linear and branched) compounds can be generated
-based on their SMILES representation by using <strong>smiles</strong> tool.</p></li>
+based on their SMILES representation by using <code class="docutils literal notranslate"><span class="pre">smiles[.py]</span></code> tool.</p></li>
 <li><p><em>topology</em> and <em>force-field</em> input files (sometimes combined into a single file) providing
 a detailed description of the intra-molecular structure(s) and standardised interactions
 between all the particles (atoms or CG beads) plus other possible force contributions such
@@ -139,8 +143,8 @@ collecting these files is left for the user! Most often they can be found in the
 supplied with general-purpose MD packages, or alternatively they can be generated with
 the aid of many other popular toolchains.</p>
 </div>
-<section id="generating-the-initial-structure-with-shape">
-<h3>Generating the initial structure with <strong>shape</strong><a class="headerlink" href="#generating-the-initial-structure-with-shape" title="Link to this heading"></a></h3>
+<section id="generating-the-initial-structure-with-shape-py-tool">
+<h3>Generating the initial structure with <code class="docutils literal notranslate"><span class="pre">shape[.py]</span></code> tool<a class="headerlink" href="#generating-the-initial-structure-with-shape-py-tool" title="Link to this heading"></a></h3>
 <p>The <strong>Shapespyer</strong> workflow requires only one input file to start with - an input coordinate
 file. The data in this file should be ordered so that the distinct (i.e. different) molecules
 are either present only once or grouped together, which is a common formatting convention with

@@ -1,0 +1,399 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Workflows &mdash; shapespyer 0.2.5.dev documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=55b73dce" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=57faca0e"></script>
+      <script src="_static/doctools.js?v=9bcbadda"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="shape" href="shape.html" />
+    <link rel="prev" title="Installation" href="installation.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            shapespyer
+              <img src="_static/Shapespyer_logo_400px.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="intro.html"><strong>Introduction</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="installation.html"><strong>Installation</strong></a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#"><strong>Workflows</strong></a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#simulation-setup">Simulation setup</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#generating-the-initial-structure-with-shape">Generating the initial structure with <strong>shape</strong></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#adding-small-ionic-species-and-water">Adding small ionic species and water</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#equilibration-stage">Equilibration stage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#post-processing-analyses">Post-processing / analyses</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#gromacs-workflow-by-a-brukhno">Gromacs workflow (by A. Brukhno):</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#namd-workflow-by-v-losasso">NAMD workflow (by V. Losasso):</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#dl-meso-dpd-workflow-by-m-seaton">DL_MESO DPD workflow (by M. Seaton):</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="shape.html"><strong>shape</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples.html"><strong>Examples</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-sds-gmx.html"><strong>GMX: SDS micelle</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-sds-cta-gmx.html"><strong>GMX: SDS-CTAB mixed micelles</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-dppc-tails-gmx.html"><strong>GMX: Aligning Lipid Tails</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-popc-chol-gmx.html"><strong>GMX: Relative Placement of Lipids</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-lips-ves-gmx.html"><strong>GMX: Mixed Lipid Vesicle</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-dopc-etoh-gmx.html"><strong>GMX: DOPC vesicle in Water + Ethanol</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-dppc-dlf2gmx.html"><strong>GMX: Inputs from DL_FIELD</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-popc-namd.html"><strong>NAMD: Planar Lipid Bilayers</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-sds-dpd.html"><strong>DL_MESO DPD: SDS micelle</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-api-traj-dcd.html"><strong>API: DCD Trajectories</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-api-itp-psf.html"><strong>API: Topologies .TOP and .PSF</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-api-cg-map.html"><strong>API: Coarse-graining</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="modules.html"><strong>Library / API</strong></a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">shapespyer</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><strong>Workflows</strong></li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/workflow.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul><div class="rst-breadcrumbs-buttons" role="navigation" aria-label="Sequential page navigation">
+        <a href="installation.html" class="btn btn-neutral float-left" title="Installation" accesskey="p"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="shape.html" class="btn btn-neutral float-right" title="shape" accesskey="n">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+  </div>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="workflows">
+<h1><strong>Workflows</strong><a class="headerlink" href="#workflows" title="Link to this heading"></a></h1>
+<p><strong>Author: Andrey Brukhno</strong></p>
+<p>Below we describe how the package can be used in practice to prepare, run and analyse
+simulations of soft matter systems.</p>
+<p>The underlying semi-automated workflow follows a conventional simulation routine and
+comprises the following three major stages:</p>
+<section id="simulation-setup">
+<h2>Simulation setup<a class="headerlink" href="#simulation-setup" title="Link to this heading"></a></h2>
+<p>Preparing a molecular system for MD or MC simulation requires three types of input:</p>
+<ul class="simple">
+<li><p><em>initial configuration</em> file containing the coordinates of all the species present in
+the system as well as the simulation cell specification (3D dimensions or cell matrix);
+3D coordinates of relatively simple (linear and branched) compounds can be generated
+based on their SMILES representation by using <strong>smiles</strong> tool.</p></li>
+<li><p><em>topology</em> and <em>force-field</em> input files (sometimes combined into a single file) providing
+a detailed description of the intra-molecular structure(s) and standardised interactions
+between all the particles (atoms or CG beads) plus other possible force contributions such
+as external or restraining fields;</p></li>
+<li><p><em>simulation control</em> file that specifies thermodynamic conditions and other simulation
+parameters, such as the temporal length and the number of MD steps, any restraints on
+atomic positions and so on.</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>At this stage the primary objective of the <strong>Shapespyer</strong> package is to facilitate creation
+of a number of predetermined, well-shaped molecular arrangements such as rings (discs), rods
+(stacks), micelles (single-layer balls), vesicles (multi-layer balls) and lattice structures.
+The generated molecular coordinates are stored into an ‘initial’ configuration file to seed
+a simulation.</p>
+<p>Although template topology, force-field and simulation control files for simple surfactants
+and lipids (e.g. SDS, DTAB/CTAB, DOPC/DPPC/POPC) are provided, in general, the task of
+collecting these files is left for the user! Most often they can be found in the databases
+supplied with general-purpose MD packages, or alternatively they can be generated with
+the aid of many other popular toolchains.</p>
+</div>
+<section id="generating-the-initial-structure-with-shape">
+<h3>Generating the initial structure with <strong>shape</strong><a class="headerlink" href="#generating-the-initial-structure-with-shape" title="Link to this heading"></a></h3>
+<p>The <strong>Shapespyer</strong> workflow requires only one input file to start with - an input coordinate
+file. The data in this file should be ordered so that the distinct (i.e. different) molecules
+are either present only once or grouped together, which is a common formatting convention with
+MD and MC packages, e.g. Gromacs.</p>
+<p>Provided the initial configuration file (<em>.gro</em> or <em>.pdb</em>) containing coordinates of
+the species of interest, one can use the script called <strong>shape</strong> to generate
+a molecular aggregate of a specified shape and size - for all the options and arguments
+of the script see the <a class="reference internal" href="shape.html"><span class="doc">Usage page</span></a>.</p>
+<p>The script takes the template molecules’ coordinates from the input file, say <code class="docutils literal notranslate"><span class="pre">config_inp.gro</span></code>,
+and, based on the user specified options, creates an output file, say <code class="docutils literal notranslate"><span class="pre">config_out.gro</span></code>,
+with coordinates for a molecular structure in one of the following shapes:</p>
+<ul class="simple">
+<li><p><strong>ring</strong> : a planar disk-like configuration with a circular arrangement of molecules around
+the centre (located at the origin)</p></li>
+<li><p><strong>ball</strong> : a spherically shaped molecular arrangement with a small void in the centre (to avoid
+particle clashes in the inner region); this shape corresponds to a single-layered micellar structure
+characteristic of surfactants, where <em>hydrophobic (hydrocarbon dominated) tails</em> normally point
+towards the centre and <em>hydrophilic head-groups</em> stick out towards the exterior</p></li>
+<li><p><strong>vesicle</strong> : also a spherically shaped assembly but with molecules arranged in a multi-layer
+structure around the centre; again, the <em>hydrophobic tails</em> of molecules are supposed to be hidden
+within the interior, effectively screened from the aqueous solution by the <em>hydrophilic heads</em>
+to form both internal and external interfaces</p></li>
+<li><p><strong>rod</strong> : a cylindrically shaped stack of rings finished with semi-spherical caps at the bottom
+and at the top - the cylinder is aligned along the Z axis; this molecular arrangement can seed
+simulations of larger <em>rigid-rod</em> or <em>worm-like</em> micellar structures typically formed in highly
+concentrated solutions of surfactants</p></li>
+<li><p><strong>lattice</strong> : molecules or whole molecular complexes (of the above shapes) are placed in the nodes
+of a 3D lattice - either cubic or hexagonal, which is useful for preparing homogeneous or
+bicontinuous phases</p></li>
+</ul>
+<p><strong>NOTE:</strong> An extended set of less common or more intricate structural units can be added and
+made available on user’s request (for example, ‘conical rod’ shapes, fused ‘bi-vesicles’,
+bicontinuous phases etc).</p>
+<p>To learn how to use the script in practice the user is referred to a few simple but instructive
+<a class="reference internal" href="examples.html"><span class="doc">Examples</span></a>.</p>
+</section>
+<section id="adding-small-ionic-species-and-water">
+<h3>Adding small ionic species and water<a class="headerlink" href="#adding-small-ionic-species-and-water" title="Link to this heading"></a></h3>
+<p>After the initial structure has been prepared, it is usually necessary to add free ions
+(counterions/salt) and water molecules to fill in empty space in the simulation box.
+This can be done with the aid of the following scripts (found in the directory called <code class="docutils literal notranslate"><span class="pre">scripts</span></code>).</p>
+<ul class="simple">
+<li><p><strong>gmx-add-ions-solv</strong> : this helper script allows to add a specified number of ions of
+a particular type (by default specs are taken from file <code class="docutils literal notranslate"><span class="pre">single-ion.gro</span></code>) plus, optionally,
+the necessary amount of water; one has to run the script a few times if several different
+ionic species need to be added before the solvation step.
+Examples of its usage are given below (in the first case we add 1380 ions of a default type):</p></li>
+</ul>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ gmx-add-ions-solv config_out.gro 1380
+$ gmx-add-ions-solv config_out.gro 2130 NA-single-ion.gro
+$ gmx-add-ions-solv config_out.gro 2130 CL-single-ion.gro solvate
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>If the user wants to add an additional solvent species (e.g., a cosolvent),
+it can be done by regular Gromacs tools, e.g. with the help of <strong>gmx insert-molecules</strong>,
+which can be used after adding all the necessary ions with the above script.
+In this case, though, one has to also use <strong>gmx solvate</strong> tool in order to add
+the main solvent (e.g., water) to the system.</p>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>gmx insert-molecules -f config_ini.gro -ci toppar/cosolvent.gro -o config_out.gro -rot xyz -nmol #
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><strong>gmx-setup-multi</strong> : this is the more general script that uses <strong>gmx-add-ions-solv</strong>
+and can add both counterions and salt pairs in a single round, finishing by adding water into
+the system. Below we provide the help page for this script:</p></li>
+</ul>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ gmx-setup-multi -h
+
+- The script generates Gromacs inputs based on initial configuration file -
+
+=============
+Main usage:
+=============
+
+&gt; gmx-setup-multi.bsh -h
+&gt; gmx-setup-multi.bsh --help
+&gt; gmx-setup-multi.bsh &lt;config_name&gt; &lt;solute_names&gt; &lt;solute_atom_nums&gt; [c-ion_names] [salt_pairs_num [salt_ion1 salt_ion2]]
+
+-----------------------
+mandatory parameters:
+-----------------------
+config_name    - initial configuration file name (must be found in the current directory)
+solute_name(s) - solute species names (comma-delimited; must be found in the topology database)
+solute_atom(s) - number of atoms per distinct solute molecule, i.e. species (comma-delimited)
+
+----------------------
+optional parameters:
+----------------------
+c-ion_name(s)  - solute counter-ion names (comma-delimited; must be found in the topology database)
+salt_pairs_num - number of salt pairs to add (-1 =&gt; number of solute molecules;  def: 0)
+salt_ion_name1 - positive salt ion name (must be found in the topology database; def: NAT)
+salt_ion_name2 - negative salt ion name (must be found in the topology database; def: CLA)
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The script will also create the template topology file, e.g. <code class="docutils literal notranslate"><span class="pre">&lt;task_name&gt;.top</span></code>, specific
+for the system thereby created. If all the necessary topology and force-field files (<em>.itp</em>)
+are already present in the directory <code class="docutils literal notranslate"><span class="pre">tops</span></code> and the file with simulation parameters, e.g.
+&lt;task_name&gt;.mdp is also present in the current (working) directory, the setting up stage
+will be accomplished by this time; otherwise a waring message will be printed advising the
+user to provide the missing input files.</p>
+</div>
+</section>
+</section>
+<section id="equilibration-stage">
+<h2>Equilibration stage<a class="headerlink" href="#equilibration-stage" title="Link to this heading"></a></h2>
+<p>When all the input files are ready, one can start an equilibration simulation by invoking the
+script called <strong>gmx-equilibrate</strong>. Note that for a successful launch all the necessary
+topology/force-field (<em>.itp</em>) files must be found in the directory called <code class="docutils literal notranslate"><span class="pre">tops</span></code>, whereas
+the configuration and simulation parameter files must be located in the current (working)
+directory from where the simulation is launched.</p>
+<p>Below is the help page for the script:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ gmx-equilibrate -h
+
+- The script runs Gromacs with input based on initial .gro, .top and .mdp files -
+
+=============
+Main usage:
+=============
+
+&gt; gmx-equilibrate -h
+&gt; gmx-equilibrate --help
+&gt; gmx-equilibrate [-nohup] &lt;task_name&gt; &lt;stage#1&gt; [&lt;stage#2&gt; &lt;np_tot&gt; &lt;stage_name&gt;]
+
+-----------------------
+optional switch -nohup
+-----------------------
+
+launching terminal-non-binding command &#39;nohup gmx-equilibrate &lt;args&gt; &amp;&#39;
+
+-----------------------
+mandatory parameters:
+-----------------------
+task_name  - the base file name (the prefix before file extensions)
+stage#1/#2 - the stage index or two indeces (initial and final; at least one required)
+
+----------------------
+optional parameters: in cases where exactly 3 mandatory arguments are also given
+----------------------
+
+np_tot     - the total number of threads (combining OpenMPI and OpenMP if possible) [8]
+stage_name - generic stage suffix to add to task_name [&#39;eq&#39;]
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Stage with index <code class="docutils literal notranslate"><span class="pre">0</span></code> must always correspond to energy minimisation of the initial configuration
+in order to remove any possible clashes (VdW overlaps) of particles, which otherwise would result
+in an abrupt termination of the entire simulation. What sort of equilibration stages follow after
+the energy minimisation stage, e.g. equilibration in <em>NVT</em> / <em>NpT</em> ensembles with specific
+thermostat/barostat or additional restraints applied, is fully defined by the simulation
+parameters provided in the corresponding control files (<em>.mdp</em>).</p>
+</div>
+<p>Similar tools are available for preparing and running simulations using DL_MESO DPD package:</p>
+<ul class="simple">
+<li><p><strong>dlm-solvate</strong> : the script solvates configuration previously constructed using
+Shapespyer (shape) by adding solvent, counterion and salt beads to simulation
+box at randomised locations at least a cutoff distance away from the beads in
+the original structure. To see the help page for this script run:
+<code class="docutils literal notranslate"><span class="pre">dlm-solvate</span> <span class="pre">-h</span></code>.</p></li>
+<li><p><strong>dlm-equilibrate</strong> : the script prepares input files for DL_MESO_DPD equilibration run
+calculation - creating CONTROL file for existing CONFIG and FIELD files (obtained after
+solvating structure originally created using Shapespyer) - and runs DL_MESO_DPD.
+The help page for this script can be found by running:
+<code class="docutils literal notranslate"><span class="pre">dlm-equilibrate</span> <span class="pre">-h</span></code>.</p></li>
+</ul>
+</section>
+<section id="post-processing-analyses">
+<h2>Post-processing / analyses<a class="headerlink" href="#post-processing-analyses" title="Link to this heading"></a></h2>
+<p>The following scripts are provided to aid the post-simulation analyses of the generated
+simulation trajectories (see the contents of subdirectory <code class="docutils literal notranslate"><span class="pre">scripts</span></code>).</p>
+<section id="gromacs-workflow-by-a-brukhno">
+<h3>Gromacs workflow (by A. Brukhno):<a class="headerlink" href="#gromacs-workflow-by-a-brukhno" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><strong>ana-solvent</strong></p></li>
+<li><p><strong>ana-solution</strong></p></li>
+<li><p><strong>gmx-ana-solvation</strong></p></li>
+<li><p><strong>gmx-ana-gyration</strong></p></li>
+<li><p><strong>gmx-ana-gyration-pieces</strong></p></li>
+<li><p><strong>gmx-ana-gyration-dirs.bsh</strong></p></li>
+<li><p><strong>gmx-ana-clusters</strong></p></li>
+<li><p><strong>gmx-ana-maxclust-for</strong></p></li>
+<li><p><strong>gmx-center-cluster</strong></p></li>
+<li><p><strong>gmx-clusters-for</strong></p></li>
+<li><p><strong>gmx-clusters-prl</strong></p></li>
+<li><p><strong>gmx-posres-gro</strong></p></li>
+</ul>
+</section>
+<section id="namd-workflow-by-v-losasso">
+<h3>NAMD workflow (by V. Losasso):<a class="headerlink" href="#namd-workflow-by-v-losasso" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><strong>namd-solvate</strong></p></li>
+<li><p><strong>namd-setup-psf</strong></p></li>
+<li><p><strong>namd-setup-equil</strong></p></li>
+<li><p><strong>namd-bilayer-postprocessing</strong></p></li>
+<li><p><strong>namd-bilayer-calculate-ndens-sld</strong></p></li>
+</ul>
+</section>
+<section id="dl-meso-dpd-workflow-by-m-seaton">
+<h3>DL_MESO DPD workflow (by M. Seaton):<a class="headerlink" href="#dl-meso-dpd-workflow-by-m-seaton" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><strong>dlm-production-run</strong></p></li>
+<li><p><strong>dlm-visualise-dcd</strong></p></li>
+<li><p><strong>dlm-visualise-vmd</strong></p></li>
+<li><p><strong>dlm-ana-density</strong></p></li>
+<li><p><strong>dlm-ana-solvation</strong></p></li>
+<li><p><strong>dlm-ana-gyration</strong></p></li>
+<li><p><strong>dlm-atoms2beads</strong></p></li>
+</ul>
+<p>Genrally applicable post-processing scripts (for binary .dcd trajectories):</p>
+<ul class="simple">
+<li><p><strong>ana-trajectory</strong></p></li>
+<li><p><strong>convert-aa2cg</strong></p></li>
+<li><p><strong>densities</strong></p></li>
+</ul>
+<p>To familiarise with the scripts, users are advised to check their help pages!</p>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2020-2026, Dr Andrey V Brukhno.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

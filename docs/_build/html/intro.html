@@ -55,17 +55,21 @@
 </li>
 <li class="toctree-l1"><a class="reference internal" href="installation.html"><strong>Installation</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="workflow.html"><strong>Workflows</strong></a></li>
-<li class="toctree-l1"><a class="reference internal" href="shape.html"><strong>shape</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="shape.html"><strong>shape[.py]</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="examples.html"><strong>Examples</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="example-sds-gmx.html"><strong>GMX: SDS micelle</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="example-sds-cta-gmx.html"><strong>GMX: SDS-CTAB mixed micelles</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="example-dppc-tails-gmx.html"><strong>GMX: Aligning Lipid Tails</strong></a></li>
-<li class="toctree-l1"><a class="reference internal" href="example-popc-chol-gmx.html"><strong>GMX: Relative placement of lipids</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-popc-chol-gmx.html"><strong>GMX: Relative Placement of Lipids</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="example-lips-ves-gmx.html"><strong>GMX: Mixed Lipid Vesicle</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="example-dopc-etoh-gmx.html"><strong>GMX: DOPC vesicle in Water + Ethanol</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="example-dppc-dlf2gmx.html"><strong>GMX: Inputs from DL_FIELD</strong></a></li>
-<li class="toctree-l1"><a class="reference internal" href="example-sds-dpd.html"><strong>DL_MESO DPD: SDS micelle</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-cg-dopc-gmx.html"><strong>GMX: Coarse-grain DOPC Bilayer</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="example-popc-namd.html"><strong>NAMD: Planar Lipid Bilayers</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-sds-dpd.html"><strong>DL_MESO DPD: SDS micelle</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-api-traj-dcd.html"><strong>API: DCD Trajectories</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-api-itp-psf.html"><strong>API: Topologies .ITP and .PSF</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-api-cg-map.html"><strong>API: Coarse-graining</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="modules.html"><strong>Library / API</strong></a></li>
 </ul>
 
@@ -99,10 +103,11 @@
   <section id="introduction">
 <span id="intro"></span><h1><strong>Introduction</strong><a class="headerlink" href="#introduction" title="Link to this heading"></a></h1>
 <p>Started in April 2020, the Shapespyer project is a thriving collaboration between
-<strong>SCD (the Shapespyer team)</strong>, <strong>ISIS (James Doutch, Arwel Highes)</strong> and <strong>Diamond (Tim Snow),</strong>
-funded by and developed under the umbrella of the <strong>Ada Lovelace Centre (ALC)</strong>, aiming
-to support and facilitate interdisciplinary research by bridging between theoretical
-analysis, computer simulation and experimental studies.</p>
+<strong>SCD (Andrey Brukhno, Shapespyer team)</strong>, <strong>ISIS (James Doutch, Arwel Highes)</strong>
+and <strong>Diamond (Tim Snow, Yuriy Chaban)</strong>, funded by and developed under the umbrella
+of the <strong>Ada Lovelace Centre (ALC)</strong>, aiming to support and facilitate interdisciplinary
+research by bridging between theoretical analysis, computer simulation and experimental
+studies.</p>
 <section id="project-objectives">
 <h2>Project objectives<a class="headerlink" href="#project-objectives" title="Link to this heading"></a></h2>
 <p>The primary goal of the project is to equip Small Angle Scattering (SAS) and Neutron
@@ -162,25 +167,25 @@ gyration radii and momenta of inertia projected onto the three principal axes.</
 </section>
 <section id="contributors">
 <h2>Contributors<a class="headerlink" href="#contributors" title="Link to this heading"></a></h2>
-<p><strong>Andrey Brukhno</strong> (Scientific Computing, Daresbury Laboratory, STFS/UKRI) - the code
+<p><strong>Andrey Brukhno</strong> (Scientific Computing, Daresbury Laboratory, STFC/UKRI) - the code
 originator and lead of the development team; AB has a wealth of experience in condensed
 soft matter modelling, including Monte Carlo and molecular dynamics simulation on both
 atomistic and coarse-grain levels; in the past AB contributed to DL_MONTE and DL_POLY
 packages.</p>
-<p><strong>Michael Seaton</strong> (Scientific Computing, Daresbury Laboratory, STFS/UKRI) - expert
+<p><strong>Michael Seaton</strong> (Scientific Computing, Daresbury Laboratory, STFC/UKRI) - expert
 in mesoscale simulation and Lattice Boltzmann methodology. As the author of DL_MESO
 package, MS introduced in Shapespyer the workflows for DPD simulations.</p>
-<p><strong>Valeria Losasso</strong> (Scientific Computing, Daresbury Laboratory, STFS/UKRI) - expert
+<p><strong>Valeria Losasso</strong> (Scientific Computing, Daresbury Laboratory, STFC/UKRI) - expert
 in atomistic and coarse-grain simulations of biomolecular membranes; VL introduced
 the workflows for NAMD simulations of planar lipid mono- and bi-layers.</p>
-<p><strong>Mariam Demir</strong> (Scientific Computing, Daresbury Laboratory, STFS/UKRI) - postgraduate
+<p><strong>Mariam Demir</strong> (Scientific Computing, Daresbury Laboratory, STFC/UKRI) - postgraduate
 student who worked on Shapespyer between September 2023 - February 2024; MD refactored
 the inputs in OOP style and introduced YAML-based input/output for the workflows,
 but also worked on the development of APIs for collecting molecular topology metadata.</p>
-<p><strong>Saul Beck</strong> (Scientific Computing, Daresbury Laboratory, STFS/UKRI) - postgraduate
+<p><strong>Saul Beck</strong> (Scientific Computing, Daresbury Laboratory, STFC/UKRI) - postgraduate
 student who worked on Shapespyer between September 2024 - February 2025; SB introduced
 DCD trajectory IO ports and atomistic to coarse-grain conversion capabilities.</p>
-<p><strong>Ales Kutsepau</strong> (Datascience Centre, DMSC, ESS, Copenhagen, Denmark) - computer scientist,
+<p><strong>Ales Kutsepau</strong> (DataScience Centre, DMSC, ESS, Copenhagen, Denmark) - computer scientist,
 since January 2025 working on the development of a graphical user interface (GUI) for
 the Shapespyer package; AK greatly refactored IO workflows and APIs for detangling and
 validating user inputs but also introduced user project workflows for the backend.</p>

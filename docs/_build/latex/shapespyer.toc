@@ -86,6 +86,11 @@
 \contentsline {subsection}{\numberline {19.4.5}shapes.ioports.iotraj module}{147}{subsection.19.4.5}%
 \contentsline {subsection}{\numberline {19.4.6}shapes.ioports.ioconfig module}{154}{subsection.19.4.6}%
 \contentsline {subsection}{\numberline {19.4.7}shapes.ioports.iofield module}{154}{subsection.19.4.7}%
-\contentsline {chapter}{\numberline {20}Indices and tables}{157}{chapter.20}%
-\contentsline {chapter}{Python Module Index}{159}{section*.477}%
-\contentsline {chapter}{Index}{161}{section*.478}%
+\contentsline {section}{\numberline {19.5}shapes.basics package}{155}{section.19.5}%
+\contentsline {subsection}{\numberline {19.5.1}shapes.basics.input module}{155}{subsection.19.5.1}%
+\contentsline {subsection}{\numberline {19.5.2}shapes.basics.options module}{157}{subsection.19.5.2}%
+\contentsline {subsection}{\numberline {19.5.3}shapes.basics.defaults module}{171}{subsection.19.5.3}%
+\contentsline {subsection}{\numberline {19.5.4}shapes.basics.utils module}{176}{subsection.19.5.4}%
+\contentsline {chapter}{\numberline {20}Indices and tables}{179}{chapter.20}%
+\contentsline {chapter}{Python Module Index}{181}{section*.770}%
+\contentsline {chapter}{Index}{183}{section*.771}%

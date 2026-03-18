@@ -529,3 +529,307 @@
 \indexentry{FIELDFile (class in shapes.ioports.iofield)@\spxentry{FIELDFile}\spxextra{class in shapes.ioports.iofield}|hyperpage}{154}
 \indexentry{readInMols() (shapes.ioports.iofield.FIELDFile method)@\spxentry{readInMols()}\spxextra{shapes.ioports.iofield.FIELDFile method}|hyperpage}{155}
 \indexentry{close() (shapes.ioports.iofield.FIELDFile method)@\spxentry{close()}\spxextra{shapes.ioports.iofield.FIELDFile method}|hyperpage}{155}
+\indexentry{module@\spxentry{module}!shapes.basics.input@\spxentry{shapes.basics.input}|hyperpage}{155}
+\indexentry{shapes.basics.input@\spxentry{shapes.basics.input}!module@\spxentry{module}|hyperpage}{155}
+\indexentry{module@\spxentry{module}!input@\spxentry{input}|hyperpage}{155}
+\indexentry{input@\spxentry{input}!module@\spxentry{module}|hyperpage}{155}
+\indexentry{InputParser (class in shapes.basics.input)@\spxentry{InputParser}\spxextra{class in shapes.basics.input}|hyperpage}{155}
+\indexentry{ARGUMENTS (shapes.basics.input.InputParser attribute)@\spxentry{ARGUMENTS}\spxextra{shapes.basics.input.InputParser attribute}|hyperpage}{155}
+\indexentry{SHAPE\_ARGS (shapes.basics.input.InputParser attribute)@\spxentry{SHAPE\_ARGS}\spxextra{shapes.basics.input.InputParser attribute}|hyperpage}{157}
+\indexentry{SMILES\_ARGS (shapes.basics.input.InputParser attribute)@\spxentry{SMILES\_ARGS}\spxextra{shapes.basics.input.InputParser attribute}|hyperpage}{157}
+\indexentry{DENSITIES\_ARGS (shapes.basics.input.InputParser attribute)@\spxentry{DENSITIES\_ARGS}\spxextra{shapes.basics.input.InputParser attribute}|hyperpage}{157}
+\indexentry{list\_of\_strings() (shapes.basics.input.InputParser static method)@\spxentry{list\_of\_strings()}\spxextra{shapes.basics.input.InputParser static method}|hyperpage}{157}
+\indexentry{list\_of\_ints() (shapes.basics.input.InputParser class method)@\spxentry{list\_of\_ints()}\spxextra{shapes.basics.input.InputParser class method}|hyperpage}{157}
+\indexentry{list\_of\_abs\_ints() (shapes.basics.input.InputParser class method)@\spxentry{list\_of\_abs\_ints()}\spxextra{shapes.basics.input.InputParser class method}|hyperpage}{157}
+\indexentry{list\_of\_floats() (shapes.basics.input.InputParser class method)@\spxentry{list\_of\_floats()}\spxextra{shapes.basics.input.InputParser class method}|hyperpage}{157}
+\indexentry{list\_of\_list\_of\_floats() (shapes.basics.input.InputParser class method)@\spxentry{list\_of\_list\_of\_floats()}\spxextra{shapes.basics.input.InputParser class method}|hyperpage}{157}
+\indexentry{parseCLI() (shapes.basics.input.InputParser method)@\spxentry{parseCLI()}\spxextra{shapes.basics.input.InputParser method}|hyperpage}{157}
+\indexentry{module@\spxentry{module}!shapes.basics.options@\spxentry{shapes.basics.options}|hyperpage}{157}
+\indexentry{shapes.basics.options@\spxentry{shapes.basics.options}!module@\spxentry{module}|hyperpage}{157}
+\indexentry{module@\spxentry{module}!options@\spxentry{options}|hyperpage}{157}
+\indexentry{options@\spxentry{options}!module@\spxentry{module}|hyperpage}{157}
+\indexentry{Listener (class in shapes.basics.options)@\spxentry{Listener}\spxextra{class in shapes.basics.options}|hyperpage}{158}
+\indexentry{update() (shapes.basics.options.Listener method)@\spxentry{update()}\spxextra{shapes.basics.options.Listener method}|hyperpage}{158}
+\indexentry{ValidatedAttrs (class in shapes.basics.options)@\spxentry{ValidatedAttrs}\spxextra{class in shapes.basics.options}|hyperpage}{158}
+\indexentry{add\_validator() (shapes.basics.options.ValidatedAttrs method)@\spxentry{add\_validator()}\spxextra{shapes.basics.options.ValidatedAttrs method}|hyperpage}{159}
+\indexentry{register\_invalid\_attributes() (shapes.basics.options.ValidatedAttrs method)@\spxentry{register\_invalid\_attributes()}\spxextra{shapes.basics.options.ValidatedAttrs method}|hyperpage}{159}
+\indexentry{add\_listener() (shapes.basics.options.ValidatedAttrs method)@\spxentry{add\_listener()}\spxextra{shapes.basics.options.ValidatedAttrs method}|hyperpage}{159}
+\indexentry{invalid\_attributes (shapes.basics.options.ValidatedAttrs property)@\spxentry{invalid\_attributes}\spxextra{shapes.basics.options.ValidatedAttrs property}|hyperpage}{159}
+\indexentry{Validator (class in shapes.basics.options)@\spxentry{Validator}\spxextra{class in shapes.basics.options}|hyperpage}{159}
+\indexentry{set\_dependency() (shapes.basics.options.Validator method)@\spxentry{set\_dependency()}\spxextra{shapes.basics.options.Validator method}|hyperpage}{160}
+\indexentry{validate\_dependencies() (shapes.basics.options.Validator method)@\spxentry{validate\_dependencies()}\spxextra{shapes.basics.options.Validator method}|hyperpage}{160}
+\indexentry{Layers (class in shapes.basics.options)@\spxentry{Layers}\spxextra{class in shapes.basics.options}|hyperpage}{160}
+\indexentry{as\_list (shapes.basics.options.Layers property)@\spxentry{as\_list}\spxextra{shapes.basics.options.Layers property}|hyperpage}{161}
+\indexentry{ShapeType (class in shapes.basics.options)@\spxentry{ShapeType}\spxextra{class in shapes.basics.options}|hyperpage}{161}
+\indexentry{SMILES (shapes.basics.options.ShapeType attribute)@\spxentry{SMILES}\spxextra{shapes.basics.options.ShapeType attribute}|hyperpage}{161}
+\indexentry{RING (shapes.basics.options.ShapeType attribute)@\spxentry{RING}\spxextra{shapes.basics.options.ShapeType attribute}|hyperpage}{162}
+\indexentry{ROD (shapes.basics.options.ShapeType attribute)@\spxentry{ROD}\spxextra{shapes.basics.options.ShapeType attribute}|hyperpage}{162}
+\indexentry{BALL (shapes.basics.options.ShapeType attribute)@\spxentry{BALL}\spxextra{shapes.basics.options.ShapeType attribute}|hyperpage}{162}
+\indexentry{BALP (shapes.basics.options.ShapeType attribute)@\spxentry{BALP}\spxextra{shapes.basics.options.ShapeType attribute}|hyperpage}{162}
+\indexentry{VES (shapes.basics.options.ShapeType attribute)@\spxentry{VES}\spxextra{shapes.basics.options.ShapeType attribute}|hyperpage}{162}
+\indexentry{VESP (shapes.basics.options.ShapeType attribute)@\spxentry{VESP}\spxextra{shapes.basics.options.ShapeType attribute}|hyperpage}{162}
+\indexentry{LAT (shapes.basics.options.ShapeType attribute)@\spxentry{LAT}\spxextra{shapes.basics.options.ShapeType attribute}|hyperpage}{162}
+\indexentry{LAT2 (shapes.basics.options.ShapeType attribute)@\spxentry{LAT2}\spxextra{shapes.basics.options.ShapeType attribute}|hyperpage}{162}
+\indexentry{LAT3 (shapes.basics.options.ShapeType attribute)@\spxentry{LAT3}\spxextra{shapes.basics.options.ShapeType attribute}|hyperpage}{162}
+\indexentry{WAVES (shapes.basics.options.ShapeType attribute)@\spxentry{WAVES}\spxextra{shapes.basics.options.ShapeType attribute}|hyperpage}{162}
+\indexentry{BILAYER (shapes.basics.options.ShapeType attribute)@\spxentry{BILAYER}\spxextra{shapes.basics.options.ShapeType attribute}|hyperpage}{162}
+\indexentry{MONOLAYER (shapes.basics.options.ShapeType attribute)@\spxentry{MONOLAYER}\spxextra{shapes.basics.options.ShapeType attribute}|hyperpage}{162}
+\indexentry{MIX (shapes.basics.options.ShapeType attribute)@\spxentry{MIX}\spxextra{shapes.basics.options.ShapeType attribute}|hyperpage}{162}
+\indexentry{is\_smiles (shapes.basics.options.ShapeType property)@\spxentry{is\_smiles}\spxextra{shapes.basics.options.ShapeType property}|hyperpage}{162}
+\indexentry{is\_ball (shapes.basics.options.ShapeType property)@\spxentry{is\_ball}\spxextra{shapes.basics.options.ShapeType property}|hyperpage}{162}
+\indexentry{is\_vesicle (shapes.basics.options.ShapeType property)@\spxentry{is\_vesicle}\spxextra{shapes.basics.options.ShapeType property}|hyperpage}{162}
+\indexentry{can\_have\_fracs (shapes.basics.options.ShapeType property)@\spxentry{can\_have\_fracs}\spxextra{shapes.basics.options.ShapeType property}|hyperpage}{162}
+\indexentry{is\_spherical (shapes.basics.options.ShapeType property)@\spxentry{is\_spherical}\spxextra{shapes.basics.options.ShapeType property}|hyperpage}{163}
+\indexentry{is\_partially\_spherical (shapes.basics.options.ShapeType property)@\spxentry{is\_partially\_spherical}\spxextra{shapes.basics.options.ShapeType property}|hyperpage}{163}
+\indexentry{is\_bilayer (shapes.basics.options.ShapeType property)@\spxentry{is\_bilayer}\spxextra{shapes.basics.options.ShapeType property}|hyperpage}{163}
+\indexentry{is\_monolayer (shapes.basics.options.ShapeType property)@\spxentry{is\_monolayer}\spxextra{shapes.basics.options.ShapeType property}|hyperpage}{163}
+\indexentry{is\_lattice (shapes.basics.options.ShapeType property)@\spxentry{is\_lattice}\spxextra{shapes.basics.options.ShapeType property}|hyperpage}{163}
+\indexentry{is\_backboned (shapes.basics.options.ShapeType property)@\spxentry{is\_backboned}\spxextra{shapes.basics.options.ShapeType property}|hyperpage}{163}
+\indexentry{is\_waves (shapes.basics.options.ShapeType property)@\spxentry{is\_waves}\spxextra{shapes.basics.options.ShapeType property}|hyperpage}{163}
+\indexentry{is\_rod (shapes.basics.options.ShapeType property)@\spxentry{is\_rod}\spxextra{shapes.basics.options.ShapeType property}|hyperpage}{164}
+\indexentry{is\_ring (shapes.basics.options.ShapeType property)@\spxentry{is\_ring}\spxextra{shapes.basics.options.ShapeType property}|hyperpage}{164}
+\indexentry{ishape (shapes.basics.options.ShapeType property)@\spxentry{ishape}\spxextra{shapes.basics.options.ShapeType property}|hyperpage}{164}
+\indexentry{ShapeOptions (class in shapes.basics.options)@\spxentry{ShapeOptions}\spxextra{class in shapes.basics.options}|hyperpage}{164}
+\indexentry{MINIMUM\_NMOLS (shapes.basics.options.ShapeOptions attribute)@\spxentry{MINIMUM\_NMOLS}\spxextra{shapes.basics.options.ShapeOptions attribute}|hyperpage}{165}
+\indexentry{MINIMUM\_LRING (shapes.basics.options.ShapeOptions attribute)@\spxentry{MINIMUM\_LRING}\spxextra{shapes.basics.options.ShapeOptions attribute}|hyperpage}{165}
+\indexentry{stype (shapes.basics.options.ShapeOptions property)@\spxentry{stype}\spxextra{shapes.basics.options.ShapeOptions property}|hyperpage}{165}
+\indexentry{dmin\_list (shapes.basics.options.ShapeOptions property)@\spxentry{dmin\_list}\spxextra{shapes.basics.options.ShapeOptions property}|hyperpage}{165}
+\indexentry{dmin\_item (shapes.basics.options.ShapeOptions property)@\spxentry{dmin\_item}\spxextra{shapes.basics.options.ShapeOptions property}|hyperpage}{165}
+\indexentry{dmin (shapes.basics.options.ShapeOptions property)@\spxentry{dmin}\spxextra{shapes.basics.options.ShapeOptions property}|hyperpage}{165}
+\indexentry{rmin\_list (shapes.basics.options.ShapeOptions property)@\spxentry{rmin\_list}\spxextra{shapes.basics.options.ShapeOptions property}|hyperpage}{165}
+\indexentry{rmin\_item (shapes.basics.options.ShapeOptions property)@\spxentry{rmin\_item}\spxextra{shapes.basics.options.ShapeOptions property}|hyperpage}{165}
+\indexentry{rmin (shapes.basics.options.ShapeOptions property)@\spxentry{rmin}\spxextra{shapes.basics.options.ShapeOptions property}|hyperpage}{165}
+\indexentry{fill (shapes.basics.options.ShapeOptions property)@\spxentry{fill}\spxextra{shapes.basics.options.ShapeOptions property}|hyperpage}{165}
+\indexentry{nmols\_list (shapes.basics.options.ShapeOptions property)@\spxentry{nmols\_list}\spxextra{shapes.basics.options.ShapeOptions property}|hyperpage}{166}
+\indexentry{nmols\_item (shapes.basics.options.ShapeOptions property)@\spxentry{nmols\_item}\spxextra{shapes.basics.options.ShapeOptions property}|hyperpage}{166}
+\indexentry{nmols (shapes.basics.options.ShapeOptions property)@\spxentry{nmols}\spxextra{shapes.basics.options.ShapeOptions property}|hyperpage}{166}
+\indexentry{lring (shapes.basics.options.ShapeOptions property)@\spxentry{lring}\spxextra{shapes.basics.options.ShapeOptions property}|hyperpage}{166}
+\indexentry{layers (shapes.basics.options.ShapeOptions property)@\spxentry{layers}\spxextra{shapes.basics.options.ShapeOptions property}|hyperpage}{166}
+\indexentry{turns (shapes.basics.options.ShapeOptions property)@\spxentry{turns}\spxextra{shapes.basics.options.ShapeOptions property}|hyperpage}{166}
+\indexentry{dens\_range (shapes.basics.options.ShapeOptions property)@\spxentry{dens\_range}\spxextra{shapes.basics.options.ShapeOptions property}|hyperpage}{167}
+\indexentry{MoleculeOptions (class in shapes.basics.options)@\spxentry{MoleculeOptions}\spxextra{class in shapes.basics.options}|hyperpage}{167}
+\indexentry{molid (shapes.basics.options.MoleculeOptions property)@\spxentry{molid}\spxextra{shapes.basics.options.MoleculeOptions property}|hyperpage}{167}
+\indexentry{resnm (shapes.basics.options.MoleculeOptions property)@\spxentry{resnm}\spxextra{shapes.basics.options.MoleculeOptions property}|hyperpage}{167}
+\indexentry{molids (shapes.basics.options.MoleculeOptions property)@\spxentry{molids}\spxextra{shapes.basics.options.MoleculeOptions property}|hyperpage}{167}
+\indexentry{resnames (shapes.basics.options.MoleculeOptions property)@\spxentry{resnames}\spxextra{shapes.basics.options.MoleculeOptions property}|hyperpage}{167}
+\indexentry{fracs (shapes.basics.options.MoleculeOptions property)@\spxentry{fracs}\spxextra{shapes.basics.options.MoleculeOptions property}|hyperpage}{167}
+\indexentry{norm\_fracs (shapes.basics.options.MoleculeOptions property)@\spxentry{norm\_fracs}\spxextra{shapes.basics.options.MoleculeOptions property}|hyperpage}{167}
+\indexentry{cumulative\_fracs (shapes.basics.options.MoleculeOptions property)@\spxentry{cumulative\_fracs}\spxextra{shapes.basics.options.MoleculeOptions property}|hyperpage}{167}
+\indexentry{msurf (shapes.basics.options.MoleculeOptions property)@\spxentry{msurf}\spxextra{shapes.basics.options.MoleculeOptions property}|hyperpage}{167}
+\indexentry{LatticeOptions (class in shapes.basics.options)@\spxentry{LatticeOptions}\spxextra{class in shapes.basics.options}|hyperpage}{167}
+\indexentry{nlatt (shapes.basics.options.LatticeOptions property)@\spxentry{nlatt}\spxextra{shapes.basics.options.LatticeOptions property}|hyperpage}{167}
+\indexentry{nlatx (shapes.basics.options.LatticeOptions property)@\spxentry{nlatx}\spxextra{shapes.basics.options.LatticeOptions property}|hyperpage}{167}
+\indexentry{nlaty (shapes.basics.options.LatticeOptions property)@\spxentry{nlaty}\spxextra{shapes.basics.options.LatticeOptions property}|hyperpage}{167}
+\indexentry{nlatz (shapes.basics.options.LatticeOptions property)@\spxentry{nlatz}\spxextra{shapes.basics.options.LatticeOptions property}|hyperpage}{167}
+\indexentry{MembraneOptions (class in shapes.basics.options)@\spxentry{MembraneOptions}\spxextra{class in shapes.basics.options}|hyperpage}{168}
+\indexentry{FlagsOptions (class in shapes.basics.options)@\spxentry{FlagsOptions}\spxextra{class in shapes.basics.options}|hyperpage}{168}
+\indexentry{AngleOptions (class in shapes.basics.options)@\spxentry{AngleOptions}\spxextra{class in shapes.basics.options}|hyperpage}{168}
+\indexentry{InputOptions (class in shapes.basics.options)@\spxentry{InputOptions}\spxextra{class in shapes.basics.options}|hyperpage}{168}
+\indexentry{full\_path (shapes.basics.options.InputOptions property)@\spxentry{full\_path}\spxextra{shapes.basics.options.InputOptions property}|hyperpage}{168}
+\indexentry{path (shapes.basics.options.InputOptions property)@\spxentry{path}\spxextra{shapes.basics.options.InputOptions property}|hyperpage}{168}
+\indexentry{file (shapes.basics.options.InputOptions property)@\spxentry{file}\spxextra{shapes.basics.options.InputOptions property}|hyperpage}{168}
+\indexentry{base (shapes.basics.options.InputOptions property)@\spxentry{base}\spxextra{shapes.basics.options.InputOptions property}|hyperpage}{168}
+\indexentry{ext (shapes.basics.options.InputOptions property)@\spxentry{ext}\spxextra{shapes.basics.options.InputOptions property}|hyperpage}{168}
+\indexentry{is\_smiles (shapes.basics.options.InputOptions property)@\spxentry{is\_smiles}\spxextra{shapes.basics.options.InputOptions property}|hyperpage}{169}
+\indexentry{is\_gro (shapes.basics.options.InputOptions property)@\spxentry{is\_gro}\spxextra{shapes.basics.options.InputOptions property}|hyperpage}{169}
+\indexentry{is\_xyz (shapes.basics.options.InputOptions property)@\spxentry{is\_xyz}\spxextra{shapes.basics.options.InputOptions property}|hyperpage}{169}
+\indexentry{is\_pdb (shapes.basics.options.InputOptions property)@\spxentry{is\_pdb}\spxextra{shapes.basics.options.InputOptions property}|hyperpage}{169}
+\indexentry{is\_dlp (shapes.basics.options.InputOptions property)@\spxentry{is\_dlp}\spxextra{shapes.basics.options.InputOptions property}|hyperpage}{169}
+\indexentry{is\_dlm (shapes.basics.options.InputOptions property)@\spxentry{is\_dlm}\spxextra{shapes.basics.options.InputOptions property}|hyperpage}{169}
+\indexentry{is\_config (shapes.basics.options.InputOptions property)@\spxentry{is\_config}\spxextra{shapes.basics.options.InputOptions property}|hyperpage}{169}
+\indexentry{is\_field (shapes.basics.options.InputOptions property)@\spxentry{is\_field}\spxextra{shapes.basics.options.InputOptions property}|hyperpage}{169}
+\indexentry{OutputOptions (class in shapes.basics.options)@\spxentry{OutputOptions}\spxextra{class in shapes.basics.options}|hyperpage}{169}
+\indexentry{full\_path (shapes.basics.options.OutputOptions property)@\spxentry{full\_path}\spxextra{shapes.basics.options.OutputOptions property}|hyperpage}{169}
+\indexentry{path (shapes.basics.options.OutputOptions property)@\spxentry{path}\spxextra{shapes.basics.options.OutputOptions property}|hyperpage}{169}
+\indexentry{file (shapes.basics.options.OutputOptions property)@\spxentry{file}\spxextra{shapes.basics.options.OutputOptions property}|hyperpage}{169}
+\indexentry{base (shapes.basics.options.OutputOptions property)@\spxentry{base}\spxextra{shapes.basics.options.OutputOptions property}|hyperpage}{169}
+\indexentry{ext (shapes.basics.options.OutputOptions property)@\spxentry{ext}\spxextra{shapes.basics.options.OutputOptions property}|hyperpage}{169}
+\indexentry{has\_config\_prefix (shapes.basics.options.OutputOptions property)@\spxentry{has\_config\_prefix}\spxextra{shapes.basics.options.OutputOptions property}|hyperpage}{169}
+\indexentry{must\_add\_suffixes (shapes.basics.options.OutputOptions property)@\spxentry{must\_add\_suffixes}\spxextra{shapes.basics.options.OutputOptions property}|hyperpage}{169}
+\indexentry{is\_gro (shapes.basics.options.OutputOptions property)@\spxentry{is\_gro}\spxextra{shapes.basics.options.OutputOptions property}|hyperpage}{169}
+\indexentry{is\_xyz (shapes.basics.options.OutputOptions property)@\spxentry{is\_xyz}\spxextra{shapes.basics.options.OutputOptions property}|hyperpage}{169}
+\indexentry{is\_pdb (shapes.basics.options.OutputOptions property)@\spxentry{is\_pdb}\spxextra{shapes.basics.options.OutputOptions property}|hyperpage}{169}
+\indexentry{DensityOptions (class in shapes.basics.options)@\spxentry{DensityOptions}\spxextra{class in shapes.basics.options}|hyperpage}{169}
+\indexentry{names (shapes.basics.options.DensityOptions property)@\spxentry{names}\spxextra{shapes.basics.options.DensityOptions property}|hyperpage}{169}
+\indexentry{SmilesOptions (class in shapes.basics.options)@\spxentry{SmilesOptions}\spxextra{class in shapes.basics.options}|hyperpage}{169}
+\indexentry{BaseOptions (class in shapes.basics.options)@\spxentry{BaseOptions}\spxextra{class in shapes.basics.options}|hyperpage}{169}
+\indexentry{offset (shapes.basics.options.BaseOptions property)@\spxentry{offset}\spxextra{shapes.basics.options.BaseOptions property}|hyperpage}{170}
+\indexentry{abs\_slv\_buff (shapes.basics.options.BaseOptions property)@\spxentry{abs\_slv\_buff}\spxextra{shapes.basics.options.BaseOptions property}|hyperpage}{170}
+\indexentry{Options (class in shapes.basics.options)@\spxentry{Options}\spxextra{class in shapes.basics.options}|hyperpage}{170}
+\indexentry{attributes\_are\_valid (shapes.basics.options.Options property)@\spxentry{attributes\_are\_valid}\spxextra{shapes.basics.options.Options property}|hyperpage}{170}
+\indexentry{OptionsSerDes (class in shapes.basics.options)@\spxentry{OptionsSerDes}\spxextra{class in shapes.basics.options}|hyperpage}{170}
+\indexentry{serialize() (shapes.basics.options.OptionsSerDes static method)@\spxentry{serialize()}\spxextra{shapes.basics.options.OptionsSerDes static method}|hyperpage}{170}
+\indexentry{dump\_validated\_yaml() (shapes.basics.options.OptionsSerDes class method)@\spxentry{dump\_validated\_yaml()}\spxextra{shapes.basics.options.OptionsSerDes class method}|hyperpage}{170}
+\indexentry{deserialize() (shapes.basics.options.OptionsSerDes static method)@\spxentry{deserialize()}\spxextra{shapes.basics.options.OptionsSerDes static method}|hyperpage}{170}
+\indexentry{read\_validated\_yaml() (shapes.basics.options.OptionsSerDes class method)@\spxentry{read\_validated\_yaml()}\spxextra{shapes.basics.options.OptionsSerDes class method}|hyperpage}{171}
+\indexentry{module@\spxentry{module}!shapes.basics.defaults@\spxentry{shapes.basics.defaults}|hyperpage}{171}
+\indexentry{shapes.basics.defaults@\spxentry{shapes.basics.defaults}!module@\spxentry{module}|hyperpage}{171}
+\indexentry{Fill (class in shapes.basics.defaults)@\spxentry{Fill}\spxextra{class in shapes.basics.defaults}|hyperpage}{171}
+\indexentry{RINGS0 (shapes.basics.defaults.Fill attribute)@\spxentry{RINGS0}\spxextra{shapes.basics.defaults.Fill attribute}|hyperpage}{171}
+\indexentry{RINGS (shapes.basics.defaults.Fill attribute)@\spxentry{RINGS}\spxextra{shapes.basics.defaults.Fill attribute}|hyperpage}{171}
+\indexentry{FIBO (shapes.basics.defaults.Fill attribute)@\spxentry{FIBO}\spxextra{shapes.basics.defaults.Fill attribute}|hyperpage}{171}
+\indexentry{MESH (shapes.basics.defaults.Fill attribute)@\spxentry{MESH}\spxextra{shapes.basics.defaults.Fill attribute}|hyperpage}{171}
+\indexentry{Origin (class in shapes.basics.defaults)@\spxentry{Origin}\spxextra{class in shapes.basics.defaults}|hyperpage}{171}
+\indexentry{COG (shapes.basics.defaults.Origin attribute)@\spxentry{COG}\spxextra{shapes.basics.defaults.Origin attribute}|hyperpage}{171}
+\indexentry{COM (shapes.basics.defaults.Origin attribute)@\spxentry{COM}\spxextra{shapes.basics.defaults.Origin attribute}|hyperpage}{171}
+\indexentry{COB (shapes.basics.defaults.Origin attribute)@\spxentry{COB}\spxextra{shapes.basics.defaults.Origin attribute}|hyperpage}{171}
+\indexentry{Defaults (class in shapes.basics.defaults)@\spxentry{Defaults}\spxextra{class in shapes.basics.defaults}|hyperpage}{171}
+\indexentry{Defaults.Input (class in shapes.basics.defaults)@\spxentry{Defaults.Input}\spxextra{class in shapes.basics.defaults}|hyperpage}{171}
+\indexentry{PATH (shapes.basics.defaults.Defaults.Input attribute)@\spxentry{PATH}\spxextra{shapes.basics.defaults.Defaults.Input attribute}|hyperpage}{171}
+\indexentry{FILE (shapes.basics.defaults.Defaults.Input attribute)@\spxentry{FILE}\spxextra{shapes.basics.defaults.Defaults.Input attribute}|hyperpage}{171}
+\indexentry{BASE (shapes.basics.defaults.Defaults.Input attribute)@\spxentry{BASE}\spxextra{shapes.basics.defaults.Defaults.Input attribute}|hyperpage}{171}
+\indexentry{EXT (shapes.basics.defaults.Defaults.Input attribute)@\spxentry{EXT}\spxextra{shapes.basics.defaults.Defaults.Input attribute}|hyperpage}{171}
+\indexentry{BOX (shapes.basics.defaults.Defaults.Input attribute)@\spxentry{BOX}\spxextra{shapes.basics.defaults.Defaults.Input attribute}|hyperpage}{171}
+\indexentry{IS\_BASE (shapes.basics.defaults.Defaults.Input attribute)@\spxentry{IS\_BASE}\spxextra{shapes.basics.defaults.Defaults.Input attribute}|hyperpage}{171}
+\indexentry{IS\_CELL (shapes.basics.defaults.Defaults.Input attribute)@\spxentry{IS\_CELL}\spxextra{shapes.basics.defaults.Defaults.Input attribute}|hyperpage}{172}
+\indexentry{IS\_WAVES (shapes.basics.defaults.Defaults.Input attribute)@\spxentry{IS\_WAVES}\spxextra{shapes.basics.defaults.Defaults.Input attribute}|hyperpage}{172}
+\indexentry{Defaults.Output (class in shapes.basics.defaults)@\spxentry{Defaults.Output}\spxextra{class in shapes.basics.defaults}|hyperpage}{172}
+\indexentry{PATH (shapes.basics.defaults.Defaults.Output attribute)@\spxentry{PATH}\spxextra{shapes.basics.defaults.Defaults.Output attribute}|hyperpage}{172}
+\indexentry{FILE (shapes.basics.defaults.Defaults.Output attribute)@\spxentry{FILE}\spxextra{shapes.basics.defaults.Defaults.Output attribute}|hyperpage}{172}
+\indexentry{BASE (shapes.basics.defaults.Defaults.Output attribute)@\spxentry{BASE}\spxextra{shapes.basics.defaults.Defaults.Output attribute}|hyperpage}{172}
+\indexentry{EXT (shapes.basics.defaults.Defaults.Output attribute)@\spxentry{EXT}\spxextra{shapes.basics.defaults.Defaults.Output attribute}|hyperpage}{172}
+\indexentry{IS\_BASE (shapes.basics.defaults.Defaults.Output attribute)@\spxentry{IS\_BASE}\spxextra{shapes.basics.defaults.Defaults.Output attribute}|hyperpage}{172}
+\indexentry{MUST\_ADD\_MOL\_SUFFIXES (shapes.basics.defaults.Defaults.Output attribute)@\spxentry{MUST\_ADD\_MOL\_SUFFIXES}\spxextra{shapes.basics.defaults.Defaults.Output attribute}|hyperpage}{172}
+\indexentry{MUST\_ADD\_SHAPE\_SUFFIXES (shapes.basics.defaults.Defaults.Output attribute)@\spxentry{MUST\_ADD\_SHAPE\_SUFFIXES}\spxextra{shapes.basics.defaults.Defaults.Output attribute}|hyperpage}{172}
+\indexentry{Defaults.Molecule (class in shapes.basics.defaults)@\spxentry{Defaults.Molecule}\spxextra{class in shapes.basics.defaults}|hyperpage}{172}
+\indexentry{RESNM (shapes.basics.defaults.Defaults.Molecule attribute)@\spxentry{RESNM}\spxextra{shapes.basics.defaults.Defaults.Molecule attribute}|hyperpage}{172}
+\indexentry{NAMES (shapes.basics.defaults.Defaults.Molecule attribute)@\spxentry{NAMES}\spxextra{shapes.basics.defaults.Defaults.Molecule attribute}|hyperpage}{172}
+\indexentry{MINT (shapes.basics.defaults.Defaults.Molecule attribute)@\spxentry{MINT}\spxextra{shapes.basics.defaults.Defaults.Molecule attribute}|hyperpage}{172}
+\indexentry{MEXT (shapes.basics.defaults.Defaults.Molecule attribute)@\spxentry{MEXT}\spxextra{shapes.basics.defaults.Defaults.Molecule attribute}|hyperpage}{172}
+\indexentry{FRACS (shapes.basics.defaults.Defaults.Molecule attribute)@\spxentry{FRACS}\spxextra{shapes.basics.defaults.Defaults.Molecule attribute}|hyperpage}{172}
+\indexentry{MOLIDS (shapes.basics.defaults.Defaults.Molecule attribute)@\spxentry{MOLIDS}\spxextra{shapes.basics.defaults.Defaults.Molecule attribute}|hyperpage}{172}
+\indexentry{MOLID (shapes.basics.defaults.Defaults.Molecule attribute)@\spxentry{MOLID}\spxextra{shapes.basics.defaults.Defaults.Molecule attribute}|hyperpage}{172}
+\indexentry{NPICK (shapes.basics.defaults.Defaults.Molecule attribute)@\spxentry{NPICK}\spxextra{shapes.basics.defaults.Defaults.Molecule attribute}|hyperpage}{172}
+\indexentry{Defaults.Shape (class in shapes.basics.defaults)@\spxentry{Defaults.Shape}\spxextra{class in shapes.basics.defaults}|hyperpage}{172}
+\indexentry{STYPE (shapes.basics.defaults.Defaults.Shape attribute)@\spxentry{STYPE}\spxextra{shapes.basics.defaults.Defaults.Shape attribute}|hyperpage}{172}
+\indexentry{DMIN (shapes.basics.defaults.Defaults.Shape attribute)@\spxentry{DMIN}\spxextra{shapes.basics.defaults.Defaults.Shape attribute}|hyperpage}{172}
+\indexentry{RMIN (shapes.basics.defaults.Defaults.Shape attribute)@\spxentry{RMIN}\spxextra{shapes.basics.defaults.Defaults.Shape attribute}|hyperpage}{172}
+\indexentry{LRING (shapes.basics.defaults.Defaults.Shape attribute)@\spxentry{LRING}\spxextra{shapes.basics.defaults.Defaults.Shape attribute}|hyperpage}{172}
+\indexentry{TURNS (shapes.basics.defaults.Defaults.Shape attribute)@\spxentry{TURNS}\spxextra{shapes.basics.defaults.Defaults.Shape attribute}|hyperpage}{172}
+\indexentry{NMOLS (shapes.basics.defaults.Defaults.Shape attribute)@\spxentry{NMOLS}\spxextra{shapes.basics.defaults.Defaults.Shape attribute}|hyperpage}{172}
+\indexentry{LAYERS (shapes.basics.defaults.Defaults.Shape attribute)@\spxentry{LAYERS}\spxextra{shapes.basics.defaults.Defaults.Shape attribute}|hyperpage}{172}
+\indexentry{NSTEP (shapes.basics.defaults.Defaults.Shape attribute)@\spxentry{NSTEP}\spxextra{shapes.basics.defaults.Defaults.Shape attribute}|hyperpage}{172}
+\indexentry{FILL (shapes.basics.defaults.Defaults.Shape attribute)@\spxentry{FILL}\spxextra{shapes.basics.defaults.Defaults.Shape attribute}|hyperpage}{173}
+\indexentry{Defaults.Angle (class in shapes.basics.defaults)@\spxentry{Defaults.Angle}\spxextra{class in shapes.basics.defaults}|hyperpage}{173}
+\indexentry{ALPHA (shapes.basics.defaults.Defaults.Angle attribute)@\spxentry{ALPHA}\spxextra{shapes.basics.defaults.Defaults.Angle attribute}|hyperpage}{173}
+\indexentry{THETA (shapes.basics.defaults.Defaults.Angle attribute)@\spxentry{THETA}\spxextra{shapes.basics.defaults.Defaults.Angle attribute}|hyperpage}{173}
+\indexentry{Defaults.Membrane (class in shapes.basics.defaults)@\spxentry{Defaults.Membrane}\spxextra{class in shapes.basics.defaults}|hyperpage}{173}
+\indexentry{NSIDE (shapes.basics.defaults.Defaults.Membrane attribute)@\spxentry{NSIDE}\spxextra{shapes.basics.defaults.Defaults.Membrane attribute}|hyperpage}{173}
+\indexentry{ZSEP (shapes.basics.defaults.Defaults.Membrane attribute)@\spxentry{ZSEP}\spxextra{shapes.basics.defaults.Defaults.Membrane attribute}|hyperpage}{173}
+\indexentry{Defaults.Lattice (class in shapes.basics.defaults)@\spxentry{Defaults.Lattice}\spxextra{class in shapes.basics.defaults}|hyperpage}{173}
+\indexentry{NLATT (shapes.basics.defaults.Defaults.Lattice attribute)@\spxentry{NLATT}\spxextra{shapes.basics.defaults.Defaults.Lattice attribute}|hyperpage}{173}
+\indexentry{Defaults.Flags (class in shapes.basics.defaults)@\spxentry{Defaults.Flags}\spxextra{class in shapes.basics.defaults}|hyperpage}{173}
+\indexentry{FXZ (shapes.basics.defaults.Defaults.Flags attribute)@\spxentry{FXZ}\spxextra{shapes.basics.defaults.Defaults.Flags attribute}|hyperpage}{173}
+\indexentry{REV (shapes.basics.defaults.Defaults.Flags attribute)@\spxentry{REV}\spxextra{shapes.basics.defaults.Defaults.Flags attribute}|hyperpage}{173}
+\indexentry{ALIGNZ (shapes.basics.defaults.Defaults.Flags attribute)@\spxentry{ALIGNZ}\spxextra{shapes.basics.defaults.Defaults.Flags attribute}|hyperpage}{173}
+\indexentry{Defaults.Density (class in shapes.basics.defaults)@\spxentry{Defaults.Density}\spxextra{class in shapes.basics.defaults}|hyperpage}{173}
+\indexentry{NAMES (shapes.basics.defaults.Defaults.Density attribute)@\spxentry{NAMES}\spxextra{shapes.basics.defaults.Defaults.Density attribute}|hyperpage}{173}
+\indexentry{Defaults.Smiles (class in shapes.basics.defaults)@\spxentry{Defaults.Smiles}\spxextra{class in shapes.basics.defaults}|hyperpage}{173}
+\indexentry{DBCIS (shapes.basics.defaults.Defaults.Smiles attribute)@\spxentry{DBCIS}\spxextra{shapes.basics.defaults.Defaults.Smiles attribute}|hyperpage}{173}
+\indexentry{Defaults.Base (class in shapes.basics.defaults)@\spxentry{Defaults.Base}\spxextra{class in shapes.basics.defaults}|hyperpage}{173}
+\indexentry{LDPD (shapes.basics.defaults.Defaults.Base attribute)@\spxentry{LDPD}\spxextra{shapes.basics.defaults.Defaults.Base attribute}|hyperpage}{173}
+\indexentry{ORIGIN (shapes.basics.defaults.Defaults.Base attribute)@\spxentry{ORIGIN}\spxextra{shapes.basics.defaults.Defaults.Base attribute}|hyperpage}{173}
+\indexentry{OFFSET (shapes.basics.defaults.Defaults.Base attribute)@\spxentry{OFFSET}\spxextra{shapes.basics.defaults.Defaults.Base attribute}|hyperpage}{173}
+\indexentry{SBUFF (shapes.basics.defaults.Defaults.Base attribute)@\spxentry{SBUFF}\spxextra{shapes.basics.defaults.Defaults.Base attribute}|hyperpage}{173}
+\indexentry{SerDesKeys (class in shapes.basics.defaults)@\spxentry{SerDesKeys}\spxextra{class in shapes.basics.defaults}|hyperpage}{173}
+\indexentry{INPUT (shapes.basics.defaults.SerDesKeys attribute)@\spxentry{INPUT}\spxextra{shapes.basics.defaults.SerDesKeys attribute}|hyperpage}{173}
+\indexentry{SerDesKeys.Input (class in shapes.basics.defaults)@\spxentry{SerDesKeys.Input}\spxextra{class in shapes.basics.defaults}|hyperpage}{173}
+\indexentry{PATH (shapes.basics.defaults.SerDesKeys.Input attribute)@\spxentry{PATH}\spxextra{shapes.basics.defaults.SerDesKeys.Input attribute}|hyperpage}{174}
+\indexentry{FILE (shapes.basics.defaults.SerDesKeys.Input attribute)@\spxentry{FILE}\spxextra{shapes.basics.defaults.SerDesKeys.Input attribute}|hyperpage}{174}
+\indexentry{BASE (shapes.basics.defaults.SerDesKeys.Input attribute)@\spxentry{BASE}\spxextra{shapes.basics.defaults.SerDesKeys.Input attribute}|hyperpage}{174}
+\indexentry{EXT (shapes.basics.defaults.SerDesKeys.Input attribute)@\spxentry{EXT}\spxextra{shapes.basics.defaults.SerDesKeys.Input attribute}|hyperpage}{174}
+\indexentry{BOX (shapes.basics.defaults.SerDesKeys.Input attribute)@\spxentry{BOX}\spxextra{shapes.basics.defaults.SerDesKeys.Input attribute}|hyperpage}{174}
+\indexentry{IS\_BASE (shapes.basics.defaults.SerDesKeys.Input attribute)@\spxentry{IS\_BASE}\spxextra{shapes.basics.defaults.SerDesKeys.Input attribute}|hyperpage}{174}
+\indexentry{OUTPUT (shapes.basics.defaults.SerDesKeys attribute)@\spxentry{OUTPUT}\spxextra{shapes.basics.defaults.SerDesKeys attribute}|hyperpage}{174}
+\indexentry{SerDesKeys.Output (class in shapes.basics.defaults)@\spxentry{SerDesKeys.Output}\spxextra{class in shapes.basics.defaults}|hyperpage}{174}
+\indexentry{PATH (shapes.basics.defaults.SerDesKeys.Output attribute)@\spxentry{PATH}\spxextra{shapes.basics.defaults.SerDesKeys.Output attribute}|hyperpage}{174}
+\indexentry{FILE (shapes.basics.defaults.SerDesKeys.Output attribute)@\spxentry{FILE}\spxextra{shapes.basics.defaults.SerDesKeys.Output attribute}|hyperpage}{174}
+\indexentry{BASE (shapes.basics.defaults.SerDesKeys.Output attribute)@\spxentry{BASE}\spxextra{shapes.basics.defaults.SerDesKeys.Output attribute}|hyperpage}{174}
+\indexentry{EXT (shapes.basics.defaults.SerDesKeys.Output attribute)@\spxentry{EXT}\spxextra{shapes.basics.defaults.SerDesKeys.Output attribute}|hyperpage}{174}
+\indexentry{MOLECULE (shapes.basics.defaults.SerDesKeys attribute)@\spxentry{MOLECULE}\spxextra{shapes.basics.defaults.SerDesKeys attribute}|hyperpage}{174}
+\indexentry{SerDesKeys.Molecule (class in shapes.basics.defaults)@\spxentry{SerDesKeys.Molecule}\spxextra{class in shapes.basics.defaults}|hyperpage}{174}
+\indexentry{RESNM (shapes.basics.defaults.SerDesKeys.Molecule attribute)@\spxentry{RESNM}\spxextra{shapes.basics.defaults.SerDesKeys.Molecule attribute}|hyperpage}{174}
+\indexentry{RESNAMES (shapes.basics.defaults.SerDesKeys.Molecule attribute)@\spxentry{RESNAMES}\spxextra{shapes.basics.defaults.SerDesKeys.Molecule attribute}|hyperpage}{174}
+\indexentry{MINT (shapes.basics.defaults.SerDesKeys.Molecule attribute)@\spxentry{MINT}\spxextra{shapes.basics.defaults.SerDesKeys.Molecule attribute}|hyperpage}{174}
+\indexentry{MEXT (shapes.basics.defaults.SerDesKeys.Molecule attribute)@\spxentry{MEXT}\spxextra{shapes.basics.defaults.SerDesKeys.Molecule attribute}|hyperpage}{174}
+\indexentry{FRACS (shapes.basics.defaults.SerDesKeys.Molecule attribute)@\spxentry{FRACS}\spxextra{shapes.basics.defaults.SerDesKeys.Molecule attribute}|hyperpage}{174}
+\indexentry{MOLIDS (shapes.basics.defaults.SerDesKeys.Molecule attribute)@\spxentry{MOLIDS}\spxextra{shapes.basics.defaults.SerDesKeys.Molecule attribute}|hyperpage}{174}
+\indexentry{MOLID (shapes.basics.defaults.SerDesKeys.Molecule attribute)@\spxentry{MOLID}\spxextra{shapes.basics.defaults.SerDesKeys.Molecule attribute}|hyperpage}{174}
+\indexentry{SHAPE (shapes.basics.defaults.SerDesKeys attribute)@\spxentry{SHAPE}\spxextra{shapes.basics.defaults.SerDesKeys attribute}|hyperpage}{174}
+\indexentry{SerDesKeys.Shape (class in shapes.basics.defaults)@\spxentry{SerDesKeys.Shape}\spxextra{class in shapes.basics.defaults}|hyperpage}{174}
+\indexentry{STYPE (shapes.basics.defaults.SerDesKeys.Shape attribute)@\spxentry{STYPE}\spxextra{shapes.basics.defaults.SerDesKeys.Shape attribute}|hyperpage}{174}
+\indexentry{DMIN (shapes.basics.defaults.SerDesKeys.Shape attribute)@\spxentry{DMIN}\spxextra{shapes.basics.defaults.SerDesKeys.Shape attribute}|hyperpage}{174}
+\indexentry{RMIN (shapes.basics.defaults.SerDesKeys.Shape attribute)@\spxentry{RMIN}\spxextra{shapes.basics.defaults.SerDesKeys.Shape attribute}|hyperpage}{174}
+\indexentry{LRING (shapes.basics.defaults.SerDesKeys.Shape attribute)@\spxentry{LRING}\spxextra{shapes.basics.defaults.SerDesKeys.Shape attribute}|hyperpage}{174}
+\indexentry{TURNS (shapes.basics.defaults.SerDesKeys.Shape attribute)@\spxentry{TURNS}\spxextra{shapes.basics.defaults.SerDesKeys.Shape attribute}|hyperpage}{175}
+\indexentry{NMOLS (shapes.basics.defaults.SerDesKeys.Shape attribute)@\spxentry{NMOLS}\spxextra{shapes.basics.defaults.SerDesKeys.Shape attribute}|hyperpage}{175}
+\indexentry{LAYERS (shapes.basics.defaults.SerDesKeys.Shape attribute)@\spxentry{LAYERS}\spxextra{shapes.basics.defaults.SerDesKeys.Shape attribute}|hyperpage}{175}
+\indexentry{FILL (shapes.basics.defaults.SerDesKeys.Shape attribute)@\spxentry{FILL}\spxextra{shapes.basics.defaults.SerDesKeys.Shape attribute}|hyperpage}{175}
+\indexentry{ANGLE (shapes.basics.defaults.SerDesKeys attribute)@\spxentry{ANGLE}\spxextra{shapes.basics.defaults.SerDesKeys attribute}|hyperpage}{175}
+\indexentry{SerDesKeys.Angle (class in shapes.basics.defaults)@\spxentry{SerDesKeys.Angle}\spxextra{class in shapes.basics.defaults}|hyperpage}{175}
+\indexentry{ALPHA (shapes.basics.defaults.SerDesKeys.Angle attribute)@\spxentry{ALPHA}\spxextra{shapes.basics.defaults.SerDesKeys.Angle attribute}|hyperpage}{175}
+\indexentry{THETA (shapes.basics.defaults.SerDesKeys.Angle attribute)@\spxentry{THETA}\spxextra{shapes.basics.defaults.SerDesKeys.Angle attribute}|hyperpage}{175}
+\indexentry{MEMBRANE (shapes.basics.defaults.SerDesKeys attribute)@\spxentry{MEMBRANE}\spxextra{shapes.basics.defaults.SerDesKeys attribute}|hyperpage}{175}
+\indexentry{SerDesKeys.Membrane (class in shapes.basics.defaults)@\spxentry{SerDesKeys.Membrane}\spxextra{class in shapes.basics.defaults}|hyperpage}{175}
+\indexentry{NSIDE (shapes.basics.defaults.SerDesKeys.Membrane attribute)@\spxentry{NSIDE}\spxextra{shapes.basics.defaults.SerDesKeys.Membrane attribute}|hyperpage}{175}
+\indexentry{ZSEP (shapes.basics.defaults.SerDesKeys.Membrane attribute)@\spxentry{ZSEP}\spxextra{shapes.basics.defaults.SerDesKeys.Membrane attribute}|hyperpage}{175}
+\indexentry{LATTICE (shapes.basics.defaults.SerDesKeys attribute)@\spxentry{LATTICE}\spxextra{shapes.basics.defaults.SerDesKeys attribute}|hyperpage}{175}
+\indexentry{SerDesKeys.Lattice (class in shapes.basics.defaults)@\spxentry{SerDesKeys.Lattice}\spxextra{class in shapes.basics.defaults}|hyperpage}{175}
+\indexentry{NLATT (shapes.basics.defaults.SerDesKeys.Lattice attribute)@\spxentry{NLATT}\spxextra{shapes.basics.defaults.SerDesKeys.Lattice attribute}|hyperpage}{175}
+\indexentry{FLAGS (shapes.basics.defaults.SerDesKeys attribute)@\spxentry{FLAGS}\spxextra{shapes.basics.defaults.SerDesKeys attribute}|hyperpage}{175}
+\indexentry{SerDesKeys.Flags (class in shapes.basics.defaults)@\spxentry{SerDesKeys.Flags}\spxextra{class in shapes.basics.defaults}|hyperpage}{175}
+\indexentry{FXZ (shapes.basics.defaults.SerDesKeys.Flags attribute)@\spxentry{FXZ}\spxextra{shapes.basics.defaults.SerDesKeys.Flags attribute}|hyperpage}{175}
+\indexentry{REV (shapes.basics.defaults.SerDesKeys.Flags attribute)@\spxentry{REV}\spxextra{shapes.basics.defaults.SerDesKeys.Flags attribute}|hyperpage}{175}
+\indexentry{WAV (shapes.basics.defaults.SerDesKeys.Flags attribute)@\spxentry{WAV}\spxextra{shapes.basics.defaults.SerDesKeys.Flags attribute}|hyperpage}{175}
+\indexentry{ALIGNZ (shapes.basics.defaults.SerDesKeys.Flags attribute)@\spxentry{ALIGNZ}\spxextra{shapes.basics.defaults.SerDesKeys.Flags attribute}|hyperpage}{175}
+\indexentry{SMILES (shapes.basics.defaults.SerDesKeys.Flags attribute)@\spxentry{SMILES}\spxextra{shapes.basics.defaults.SerDesKeys.Flags attribute}|hyperpage}{175}
+\indexentry{INPBOX (shapes.basics.defaults.SerDesKeys.Flags attribute)@\spxentry{INPBOX}\spxextra{shapes.basics.defaults.SerDesKeys.Flags attribute}|hyperpage}{175}
+\indexentry{RANDOM (shapes.basics.defaults.SerDesKeys.Flags attribute)@\spxentry{RANDOM}\spxextra{shapes.basics.defaults.SerDesKeys.Flags attribute}|hyperpage}{175}
+\indexentry{SMILES (shapes.basics.defaults.SerDesKeys attribute)@\spxentry{SMILES}\spxextra{shapes.basics.defaults.SerDesKeys attribute}|hyperpage}{175}
+\indexentry{SerDesKeys.Smiles (class in shapes.basics.defaults)@\spxentry{SerDesKeys.Smiles}\spxextra{class in shapes.basics.defaults}|hyperpage}{175}
+\indexentry{DBCIS (shapes.basics.defaults.SerDesKeys.Smiles attribute)@\spxentry{DBCIS}\spxextra{shapes.basics.defaults.SerDesKeys.Smiles attribute}|hyperpage}{175}
+\indexentry{DENSITY (shapes.basics.defaults.SerDesKeys attribute)@\spxentry{DENSITY}\spxextra{shapes.basics.defaults.SerDesKeys attribute}|hyperpage}{176}
+\indexentry{SerDesKeys.Density (class in shapes.basics.defaults)@\spxentry{SerDesKeys.Density}\spxextra{class in shapes.basics.defaults}|hyperpage}{176}
+\indexentry{NAMES (shapes.basics.defaults.SerDesKeys.Density attribute)@\spxentry{NAMES}\spxextra{shapes.basics.defaults.SerDesKeys.Density attribute}|hyperpage}{176}
+\indexentry{BASE (shapes.basics.defaults.SerDesKeys attribute)@\spxentry{BASE}\spxextra{shapes.basics.defaults.SerDesKeys attribute}|hyperpage}{176}
+\indexentry{SerDesKeys.Base (class in shapes.basics.defaults)@\spxentry{SerDesKeys.Base}\spxextra{class in shapes.basics.defaults}|hyperpage}{176}
+\indexentry{LDPD (shapes.basics.defaults.SerDesKeys.Base attribute)@\spxentry{LDPD}\spxextra{shapes.basics.defaults.SerDesKeys.Base attribute}|hyperpage}{176}
+\indexentry{SBUFF (shapes.basics.defaults.SerDesKeys.Base attribute)@\spxentry{SBUFF}\spxextra{shapes.basics.defaults.SerDesKeys.Base attribute}|hyperpage}{176}
+\indexentry{ORIGIN (shapes.basics.defaults.SerDesKeys.Base attribute)@\spxentry{ORIGIN}\spxextra{shapes.basics.defaults.SerDesKeys.Base attribute}|hyperpage}{176}
+\indexentry{OFFSET (shapes.basics.defaults.SerDesKeys.Base attribute)@\spxentry{OFFSET}\spxextra{shapes.basics.defaults.SerDesKeys.Base attribute}|hyperpage}{176}
+\indexentry{module@\spxentry{module}!shapes.basics.utils@\spxentry{shapes.basics.utils}|hyperpage}{176}
+\indexentry{shapes.basics.utils@\spxentry{shapes.basics.utils}!module@\spxentry{module}|hyperpage}{176}
+\indexentry{module@\spxentry{module}!utils@\spxentry{utils}|hyperpage}{176}
+\indexentry{utils@\spxentry{utils}!module@\spxentry{module}|hyperpage}{176}
+\indexentry{LogListener (class in shapes.basics.utils)@\spxentry{LogListener}\spxextra{class in shapes.basics.utils}|hyperpage}{176}
+\indexentry{update() (shapes.basics.utils.LogListener method)@\spxentry{update()}\spxextra{shapes.basics.utils.LogListener method}|hyperpage}{176}
+\indexentry{WriterHandler (class in shapes.basics.utils)@\spxentry{WriterHandler}\spxextra{class in shapes.basics.utils}|hyperpage}{176}
+\indexentry{update\_nmr\_suffix() (shapes.basics.utils.WriterHandler method)@\spxentry{update\_nmr\_suffix()}\spxextra{shapes.basics.utils.WriterHandler method}|hyperpage}{176}
+\indexentry{update\_cavr\_suffix() (shapes.basics.utils.WriterHandler method)@\spxentry{update\_cavr\_suffix()}\spxextra{shapes.basics.utils.WriterHandler method}|hyperpage}{176}
+\indexentry{write\_output() (shapes.basics.utils.WriterHandler method)@\spxentry{write\_output()}\spxextra{shapes.basics.utils.WriterHandler method}|hyperpage}{176}
+\indexentry{ReaderHandler (class in shapes.basics.utils)@\spxentry{ReaderHandler}\spxextra{class in shapes.basics.utils}|hyperpage}{176}
+\indexentry{read\_input() (shapes.basics.utils.ReaderHandler method)@\spxentry{read\_input()}\spxextra{shapes.basics.utils.ReaderHandler method}|hyperpage}{176}
+\indexentry{StructurePlacer (class in shapes.basics.utils)@\spxentry{StructurePlacer}\spxextra{class in shapes.basics.utils}|hyperpage}{176}
+\indexentry{place() (shapes.basics.utils.StructurePlacer method)@\spxentry{place()}\spxextra{shapes.basics.utils.StructurePlacer method}|hyperpage}{176}
+\indexentry{Generator (class in shapes.basics.utils)@\spxentry{Generator}\spxextra{class in shapes.basics.utils}|hyperpage}{176}
+\indexentry{order\_species() (shapes.basics.utils.Generator method)@\spxentry{order\_species()}\spxextra{shapes.basics.utils.Generator method}|hyperpage}{177}
+\indexentry{read\_input() (shapes.basics.utils.Generator method)@\spxentry{read\_input()}\spxextra{shapes.basics.utils.Generator method}|hyperpage}{177}
+\indexentry{generate\_smiles() (shapes.basics.utils.Generator method)@\spxentry{generate\_smiles()}\spxextra{shapes.basics.utils.Generator method}|hyperpage}{177}
+\indexentry{generate\_shape() (shapes.basics.utils.Generator method)@\spxentry{generate\_shape()}\spxextra{shapes.basics.utils.Generator method}|hyperpage}{177}
+\indexentry{generate\_densities() (shapes.basics.utils.Generator method)@\spxentry{generate\_densities()}\spxextra{shapes.basics.utils.Generator method}|hyperpage}{177}
+\indexentry{dump\_file() (shapes.basics.utils.Generator method)@\spxentry{dump\_file()}\spxextra{shapes.basics.utils.Generator method}|hyperpage}{177}
+\indexentry{LogConfiguration (class in shapes.basics.utils)@\spxentry{LogConfiguration}\spxextra{class in shapes.basics.utils}|hyperpage}{177}
+\indexentry{LogConfiguration.DebugFilter (class in shapes.basics.utils)@\spxentry{LogConfiguration.DebugFilter}\spxextra{class in shapes.basics.utils}|hyperpage}{177}
+\indexentry{filter() (shapes.basics.utils.LogConfiguration.DebugFilter method)@\spxentry{filter()}\spxextra{shapes.basics.utils.LogConfiguration.DebugFilter method}|hyperpage}{177}
+\indexentry{LogConfiguration.InfoFilter (class in shapes.basics.utils)@\spxentry{LogConfiguration.InfoFilter}\spxextra{class in shapes.basics.utils}|hyperpage}{177}
+\indexentry{filter() (shapes.basics.utils.LogConfiguration.InfoFilter method)@\spxentry{filter()}\spxextra{shapes.basics.utils.LogConfiguration.InfoFilter method}|hyperpage}{178}
+\indexentry{LogConfiguration.WarningFilter (class in shapes.basics.utils)@\spxentry{LogConfiguration.WarningFilter}\spxextra{class in shapes.basics.utils}|hyperpage}{178}
+\indexentry{filter() (shapes.basics.utils.LogConfiguration.WarningFilter method)@\spxentry{filter()}\spxextra{shapes.basics.utils.LogConfiguration.WarningFilter method}|hyperpage}{178}
+\indexentry{LogConfiguration.ErrorFilter (class in shapes.basics.utils)@\spxentry{LogConfiguration.ErrorFilter}\spxextra{class in shapes.basics.utils}|hyperpage}{178}
+\indexentry{filter() (shapes.basics.utils.LogConfiguration.ErrorFilter method)@\spxentry{filter()}\spxextra{shapes.basics.utils.LogConfiguration.ErrorFilter method}|hyperpage}{178}
+\indexentry{set\_console\_handlers() (shapes.basics.utils.LogConfiguration method)@\spxentry{set\_console\_handlers()}\spxextra{shapes.basics.utils.LogConfiguration method}|hyperpage}{178}
+\indexentry{set\_file\_handlers() (shapes.basics.utils.LogConfiguration method)@\spxentry{set\_file\_handlers()}\spxextra{shapes.basics.utils.LogConfiguration method}|hyperpage}{178}
+\indexentry{set\_console\_level() (shapes.basics.utils.LogConfiguration method)@\spxentry{set\_console\_level()}\spxextra{shapes.basics.utils.LogConfiguration method}|hyperpage}{178}
+\indexentry{set\_file\_level() (shapes.basics.utils.LogConfiguration method)@\spxentry{set\_file\_level()}\spxextra{shapes.basics.utils.LogConfiguration method}|hyperpage}{178}
+\indexentry{set\_debug\_formatting\_for\_files() (shapes.basics.utils.LogConfiguration method)@\spxentry{set\_debug\_formatting\_for\_files()}\spxextra{shapes.basics.utils.LogConfiguration method}|hyperpage}{178}
+\indexentry{formatted\_iterable() (shapes.basics.utils.LogConfiguration static method)@\spxentry{formatted\_iterable()}\spxextra{shapes.basics.utils.LogConfiguration static method}|hyperpage}{178}

@@ -4,7 +4,7 @@
 ================
 
 Started in April 2020, the Shapespyer project is a thriving collaboration between 
-**SCD (Andrey Brukhno, Shapespyer team)**, **ISIS (James Doutch, Arwel Highes)** 
+**SCD (Andrey Brukhno, Shapespyer team)**, **ISIS (James Doutch, Arwel Hughes)** 
 and **Diamond (Tim Snow, Yuriy Chaban)**, funded by and developed under the umbrella 
 of the **Ada Lovelace Centre (ALC)**, aiming to support and facilitate interdisciplinary 
 research by bridging between theoretical analysis, computer simulation and experimental 

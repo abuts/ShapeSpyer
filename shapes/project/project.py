@@ -1,29 +1,47 @@
 from pathlib import Path
+from typing import Any
 
-from shapes.project.analysis import Analysis
-from shapes.project.files import ProjectFileManager
-from shapes.project.sample_model import SampleModel, Structure
+from .analysis import Analysis
+from .files import ProjectFileManager
+from .sample_model import SampleModel
+from .core import BaseAssetCollection
+from .core import BaseAsset
+from .core import BaseItem
 
-
-class Project:
-    def __init__(self, path: str | Path | None = None):
-        self.title = None
-        self.description = None
+class Project(BaseItem):
+    def __init__(
+            self,
+            title: str = "",
+            description: str = "",
+            sample_model: SampleModel | None = None,
+            analysis: Analysis | None = None,
+            path: str | Path | None = None,
+            **kwargs,
+        ):
+        super().__init__(**kwargs)
+        self.title: str = title
+        self.description: str = description
 
         self._manager = ProjectFileManager(path)
 
-        self.sample_model = SampleModel(
-            Structure("ring", manager=self._manager),
-            manager=self._manager,
-        )
-        self.analysis = Analysis(sample=self.sample_model, manager=self._manager)
+        self.sample_model = sample_model if sample_model else SampleModel()
+        self.analysis = analysis if analysis else Analysis(self.sample_model)
+
+    def __setattr__(self, name: str, value: Any) -> None:
+        if (
+            name != "_manager"
+            and hasattr(self, "_manager")
+            and (isinstance(value, (BaseAsset, BaseAssetCollection)))
+        ):
+            value.change_manager(self._manager)
+        return object.__setattr__(self, name, value)
 
     def save(self):
         raise NotImplementedError("Can't be implemented without serialization")
 
     def save_as(self, path: str | Path):
-        self._manager.move_all(path)
         raise NotImplementedError("Can't be implemented without serialization")
+        self._manager.move_all(path)
 
     @property
     def summary(self):

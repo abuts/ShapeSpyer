@@ -1,5 +1,4 @@
-"""
-Module for managing local and remote asset metadata and files.
+"""Module for managing local and remote asset metadata and files.
 
 This module provides classes to handle asset registries, including local and remote
 indexes of asset records, synchronization, caching, and querying.
@@ -65,8 +64,7 @@ AssetRecord: TypeAlias = dict[str, Any]
 
 
 class Index:
-    """
-    On-disk and in-memory index of asset records.
+    """On-disk and in-memory index of asset records.
 
     Index stores a mapping from asset type (str) to a list of AssetRecords (dict)
     and synchronizes that mapping with a YAML file on disk. Optionally, when a
@@ -115,7 +113,7 @@ class Index:
                 pooch.retrieve(
                     url=url,
                     known_hash=None,
-                    fname=file_name,
+                    fname=str(file_name),
                     path=path,
                 )
             except (HTTPError, ConnectionError):
@@ -169,7 +167,8 @@ class Index:
     def get(
         self, name: str, default: list[AssetRecord] | None = None
     ) -> list[AssetRecord]:
-        """Get a list of asset records for the given asset type name with a fallback.
+        """Get a list of asset records for the given asset type name with a
+        fallback.
 
         If the fallback was not provided or is None, returns an empty list.
 
@@ -222,7 +221,7 @@ class Index:
         for path in asset["remote"]:
             pooch.retrieve(
                 url=path["url"],
-                known_hash=path["hash"],
+                known_hash=None,
                 fname=path["fname"],
                 path=asset_dir,
             )
@@ -234,7 +233,7 @@ class Index:
         return new_local_item
 
 
-class Assets:
+class AssetsLib:
     """Manage and query a local and remote collection of asset metadata.
 
     This is a registry-and-cache utility: I/O (downloads, file writes) functionality is
@@ -293,12 +292,10 @@ class Assets:
         if remote_index is not None:
             self.remote_index: Index = remote_index
         else:
-            # TODO change the url to main after it has index.yml
-            # url="https://gitlab.com/simnavi/shapespyer/-/raw/main/assets/index.yml",
             self.remote_index = Index(
                 file_name="remote_index.yml",
                 path=self.path,
-                url="https://gitlab.com/simnavi/shapespyer/-/raw/14_assets_class/assets/index.yml",
+                url="https://gitlab.com/simnavi/shapespyer/-/raw/main/assets/index.yml",
             )
 
         if local_index is not None:
@@ -310,7 +307,8 @@ class Assets:
     def add_asset_to_index(
         self, asset_type: str, new_local_asset: AssetRecord, overwrite: bool = False
     ) -> None:
-        """Add or replace an asset record in the local_index for the given asset_type.
+        """Add or replace an asset record in the local_index for the given
+        asset_type.
 
         If an entry with the same "name" exists, it is replaced. The local_index is saved
         after modification.
@@ -383,7 +381,8 @@ class Assets:
 
     @property
     def registry(self) -> dict[str, list[str]]:
-        """A merged registry mapping each asset_type to a list of available asset names.
+        """A merged registry mapping each asset_type to a list of available asset
+        names.
 
         Local names take precedence; remote names are appended even if they're not yet
         cached.
@@ -431,19 +430,20 @@ class Assets:
     def download_all(self) -> None:
         """Download all remote assets indexed by file type.
 
-        Iterates through the remote index, grouping assets by file type,
-        and retrieves each item from the remote source.
+        Iterates through the remote index, grouping assets by file type, and
+        retrieves each item from the remote source.
         """
         for remote_ftype, remote_items in self.remote_index.items():
             for item in remote_items:
                 self._retrieve_remote(remote_ftype, item)
 
     def sync(self) -> None:
-        """Re-download and update the local cached copy to the remote's latest version.
+        """Re-download and update the local cached copy to the remote's latest
+        version.
 
-        Only assets whose names appear in both local & remote indexes are marked for
-        sync, but they're downloaded only if the hash in local is different from the
-        hash of the remote.
+        Only assets whose names appear in both local & remote indexes are marked
+        for sync, but they're downloaded only if the hash in local is different
+        from the hash of the remote.
         """
         for asset_type, local_items in self.local_index.items():
             remote_names = {item["name"] for item in self.remote_index.get(asset_type)}
@@ -456,7 +456,8 @@ class Assets:
                     self._retrieve_remote(asset_type, remote_item)
 
     def find_all(self, asset_type: str, **kwargs) -> list[AssetRecord]:
-        """Search for all assets of the given type that exactly match provided metadata.
+        """Search for all assets of the given type that exactly match provided
+        metadata.
 
         At least one keyword argument is required. Local matches are returned
         immediately. Remote-only matches that satisfy the filter are cached, added to the

@@ -14,8 +14,8 @@
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
       <script src="_static/documentation_options.js?v=57faca0e"></script>
-      <script src="_static/doctools.js?v=9bcbadda"></script>
-      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/js/theme.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
@@ -48,7 +48,7 @@
 <li class="toctree-l1"><a class="reference internal" href="intro.html"><strong>Introduction</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="installation.html"><strong>Installation</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="workflow.html"><strong>Workflows</strong></a></li>
-<li class="toctree-l1"><a class="reference internal" href="shape.html"><strong>shape</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="shape.html"><strong>shape[.py]</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="examples.html"><strong>Examples</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="example-sds-gmx.html"><strong>GMX: SDS micelle</strong></a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#"><strong>GMX: SDS-CTAB mixed micelles</strong></a><ul>
@@ -138,12 +138,12 @@ shape::main(): Molecule distribution = [88, 90]
 <ol class="loweralpha simple">
 <li><p>Along the Z axiz:</p></li>
 </ol>
-<a class="reference internal image-reference" href="_images/SDS-CTAB10-rodS-N15-t8-T178-88x90-z0.png"><img alt="CTAB ring configuration viewed along Z axiz" src="_images/SDS-CTAB10-rodS-N15-t8-T178-88x90-z0.png" style="width: 300px;" />
+<a class="reference internal image-reference" href="_images/SDS-CTAB10-rodS-N15-t8-T178-88x90-z0.png"><img alt="CTAB ring configuration viewed along Z axiz" src="_images/SDS-CTAB10-rodS-N15-t8-T178-88x90-z0.png" width="300" />
 </a>
 <ol class="loweralpha simple" start="2">
 <li><p>In the XY plane (from above):</p></li>
 </ol>
-<a class="reference internal image-reference" href="_images/SDS-CTAB10-rodS-N15-t8-T178-88x90-xy.png"><img alt="CTAB ring configuration - XY in plane view" src="_images/SDS-CTAB10-rodS-N15-t8-T178-88x90-xy.png" style="width: 300px;" />
+<a class="reference internal image-reference" href="_images/SDS-CTAB10-rodS-N15-t8-T178-88x90-xy.png"><img alt="CTAB ring configuration - XY in plane view" src="_images/SDS-CTAB10-rodS-N15-t8-T178-88x90-xy.png" width="300" />
 </a>
 <p>Let’s reduce its inner cavity by alowing for smaller distance between the terminal C-atoms:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ shape --dio=inp,out -i config_smiles_SDS-C10TAB.gro -o configS-dmin04 -x .gro --shape=&#39;rod&#39; -r &#39;SDS,CTA&#39; --frc=[50,50] -l 15 -t 8 --dmin=0.4  &gt; out/shape_SDS-CTA10_rodS_n15_t8-dmin04.log
@@ -156,12 +156,12 @@ shape::main(): Molecule distribution = [83, 85]
 <ol class="loweralpha simple">
 <li><p>Along the Z axiz:</p></li>
 </ol>
-<a class="reference internal image-reference" href="_images/SDS-CTAB10-rodS-N15-t8-T168-83x85-z0.png"><img alt="CTAB ring configuration viewed along Z axiz" src="_images/SDS-CTAB10-rodS-N15-t8-T168-83x85-z0.png" style="width: 300px;" />
+<a class="reference internal image-reference" href="_images/SDS-CTAB10-rodS-N15-t8-T168-83x85-z0.png"><img alt="CTAB ring configuration viewed along Z axiz" src="_images/SDS-CTAB10-rodS-N15-t8-T168-83x85-z0.png" width="300" />
 </a>
 <ol class="loweralpha simple" start="2">
 <li><p>In the XY plane (from above):</p></li>
 </ol>
-<a class="reference internal image-reference" href="_images/SDS-CTAB10-rodS-N15-t8-T168-83x85-xy.png"><img alt="CTAB ring configuration - XY in plane view" src="_images/SDS-CTAB10-rodS-N15-t8-T168-83x85-xy.png" style="width: 300px;" />
+<a class="reference internal image-reference" href="_images/SDS-CTAB10-rodS-N15-t8-T168-83x85-xy.png"><img alt="CTAB ring configuration - XY in plane view" src="_images/SDS-CTAB10-rodS-N15-t8-T168-83x85-xy.png" width="300" />
 </a>
 </section>
 <section id="replicating-the-rod-and-placing-the-replicas-on-a-lattice">
@@ -174,7 +174,7 @@ shape::main(): Molecule distribution = [83, 85]
 <ol class="loweralpha simple">
 <li><p>Along the X axiz:</p></li>
 </ol>
-<a class="reference internal image-reference" href="_images/SDS-CTAB10-rodS-N15-t8-T168-83x85-latC-2x2x2-yz.png"><img alt="mixed SDS-CTAB rods configuration on a cubic lattice - YZ in plane view" src="_images/SDS-CTAB10-rodS-N15-t8-T168-83x85-latC-2x2x2-yz.png" style="width: 500px;" />
+<a class="reference internal image-reference" href="_images/SDS-CTAB10-rodS-N15-t8-T168-83x85-latC-2x2x2-yz.png"><img alt="mixed SDS-CTAB rods configuration on a cubic lattice - YZ in plane view" src="_images/SDS-CTAB10-rodS-N15-t8-T168-83x85-latC-2x2x2-yz.png" width="500" />
 </a>
 <p>…</p>
 </section>

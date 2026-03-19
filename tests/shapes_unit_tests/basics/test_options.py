@@ -519,7 +519,7 @@ class TestShapeOptions:
         #             f"and '--cavr={inpPars.getShapeRadius()}' (empty structure)"
         #             f"- FULL STOP!!!\n")
         #         sys.exit(1)
-        options.shape.stype = mocker.MagicMock(is_spherical=True)
+        options.shape.stype = mocker.MagicMock(is_spherical=True, is_waves=False)
         options.shape.fill = Fill.FIBO
         options.shape.dmin = cavr
 
@@ -605,7 +605,7 @@ class TestShapeOptions:
         #          f"- FULL STOP!!!\n")
         #     sys.exit(1)
 
-        options.shape.stype = mocker.MagicMock(is_spherical=True)
+        options.shape.stype = mocker.MagicMock(is_spherical=True, is_waves=False)
         options.shape.fill = fill
         options.shape.dmin = cavr
 
@@ -857,7 +857,7 @@ def input_params_options() -> dict[str, Any]:
             "fill": "rings0",
             "layers": [1, 1.0, 1.0],
             "lring": 3,
-            "nmols": 0,
+            "nmols": [0],
             "rmin": [0.25],
             "turns": 0,
         },

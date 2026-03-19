@@ -92,8 +92,8 @@ class InputParser(object):
         ("--alpha",): {"help": help.ALPHA},
         ("--theta",): {"help": help.THETA},
         ("--sbuff",): {"help": help.SBUFF},
-        ("--fxz",): {"action": "store_true", "help": help.FLATTEN,},
-        ("--rev",): {"action": "store_true", "help": help.REVERSE,},
+        ("--fxz",): {"action": "store_true", "help": help.FLATTEN},
+        ("--rev",): {"action": "store_true", "help": help.REVERSE},
         ("--frc",): {"help": help.FRC},
         ("--fracs",): {"help": help.FRACS},
         ("--mint",): {"help": help.MINT},
@@ -113,16 +113,16 @@ class InputParser(object):
         "--zsep", "--molids", "--rnames", "--resnames", "--cavr", "--rmin", "--dmin",
         "--ldpd", "--origin", "--offset", "--alpha", "--theta", "--sbuff", "--fxz",
         "--rev", "--frc", "--fracs", "--mint", "--mext", "--nl", "--nx", "--ny", "--nz",
-    ] # fmt: skip
+    ]  # fmt: skip
     SMILES_ARGS = [
         "--yaml", "--verbose", "--dio", "--inp", "--out", "--xout", "--molids", 
         "--rnames", "--resnames", "--dbkinks", "--dbcis", "--origin", "--offset", 
         "--sbuff", "--alignz", "--fxz",
-    ] # fmt: skip
+    ]  # fmt: skip
     DENSITIES_ARGS = [
         "--yaml", "--verbose", "--dio", "--inp", "--out", "--xout", "--molids", 
         "--rnames", "--resnames", "--dnames", "--cavr", "--rmin", "--origin",
-    ] # fmt: skip
+    ]  # fmt: skip
 
     @staticmethod
     def list_of_strings(arg: str) -> list[str]:
@@ -155,10 +155,10 @@ class InputParser(object):
     @classmethod
     def list_of_list_of_floats(cls, arg: str) -> list[list[float]]:
         """
-        Converts a string representation of a list of lists of floats into 
+        Converts a string representation of a list of lists of floats into
         an actual list of lists of floats.
 
-        :param arg: A string representing a list of lists of floats, 
+        :param arg: A string representing a list of lists of floats,
                     e.g. "[[1.0,2.0],[3.0,4.0]]"
         :return: A list of lists of floats
         """
@@ -180,7 +180,7 @@ class InputParser(object):
         """
         Creates the argument parser object, with arguments relevant to the
         script being run (shape_structure.py, smiles.py, densities.py).
-        
+
         :param argv: a list of user-specified CLI arguments (ref ``shape --help``)
         :return: argparse.ArgumentParser object
         """
@@ -207,10 +207,10 @@ class InputParser(object):
         )
 
         # AB: this is not necessary and can be avoided - see parseCLI()
-        #parser.add_argument("sname")
+        # parser.add_argument("sname")
 
         selected_args = {}
-        if sname == "shape_structure.py" or sname == "shape":
+        if sname == "shape_structure.py" or sname == "shape.py" or sname == "shape":
             selected_args = self.SHAPE_ARGS
         elif sname == "smiles.py" or sname == "smiles":
             selected_args = self.SMILES_ARGS
@@ -236,7 +236,7 @@ class InputParser(object):
 
         parser = self._make_parser(argv)
         args = parser.parse_args(argv[1:])
-        
+
         # AK: args may contain different sets of attributes depending on the script that
         # was called, so we have to check args via getattr(obj, attr_name, default)
         # instead of the usual obj.attr_name to ensure parseCLI working if the attribute
@@ -247,7 +247,7 @@ class InputParser(object):
             log_config.set_console_level(logging.WARNING)
             log_config.set_file_level(logging.DEBUG)
             # AB: uncomment to convert INFO into DEBUG:
-            # log_config.set_debug_formatting_for_files() 
+            # log_config.set_debug_formatting_for_files()
             logger.info("Verbose mode is ON")
         else:
             log_config.set_console_level(logging.ERROR)
@@ -365,7 +365,8 @@ class InputParser(object):
             options.shape.lring = int(args.lring.strip())
 
         if getattr(args, "nmols", False):
-            options.shape.nmols = int(args.nmols.strip())
+            options.shape.nmols = self.list_of_abs_ints(args.nmols)
+            #options.shape.nmols = int(args.nmols.strip())
 
         if getattr(args, "nside", False):
             options.membrane.nside = abs(int(args.nside))
@@ -412,7 +413,9 @@ class InputParser(object):
 
         if getattr(args, "frc", False):
             options.molecule.fracs = self.list_of_list_of_floats(args.frc)
-            logger.warning("DEPRECATED flag '--frc' used. Next time use '--fracs' instead.")
+            logger.warning(
+                "DEPRECATED flag '--frc' used. Next time use '--fracs' instead."
+            )
             logger.info(f"Species' fractions = {options.molecule.fracs}")
 
         if getattr(args, "fracs", False):

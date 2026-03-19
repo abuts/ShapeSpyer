@@ -1,12 +1,12 @@
 import pytest
 
 from shapes.project.core import Component, Components
-from shapes.project.sample_model import Fractions, Lamella, Lamellae, Layer, Layers
+from shapes.project.layers import Fractions, Lamella, Lamellae, Layer, Layers
 
 
 @pytest.fixture
 def component() -> Component:
-    return Component("TEST", paths=[])
+    return Component(name="TEST", paths=[])
 
 
 @pytest.fixture

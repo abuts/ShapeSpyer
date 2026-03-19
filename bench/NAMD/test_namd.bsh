@@ -43,18 +43,6 @@ REFDIR="ref"
 INPDIR="inp"
 [[ ! -d ${REFDIR} ]] && mkdir -v ./${REFDIR}
 
-echo
-echo "> ${CMD}"
-eval ${CMD}
-ret=$?
-
-if [[ $ret -ne 0 ]]; then
-  echo
-  echo "Command failed with exit code ${ret} - TEST FAILED"
-  echo
-  exit $ret
-fi
-
 # Attempt to identify or generate a log file name based on the command
 # (e.g. namd-solvate → solvate.log)
 CMDNAME=$(echo "${CMD}" | awk '{print $1}' | awk -F'/' '{print $NF}')
@@ -63,6 +51,18 @@ LOGFILE="${CMDNAME}.log"
 # If a log was redirected elsewhere, fallback to any available *.log file
 if [ ! -f "${LOGFILE}" ]; then
   LOGFILE=$(ls -t *.log 2>/dev/null | head -n 1)
+fi
+
+echo
+echo "> ${CMD} 2>&1"
+eval ${CMD} 2>&1
+ret=$?
+
+if [[ $ret -ne 0 ]]; then
+  echo
+  echo "Command failed with exit code ${ret} - TEST FAILED"
+  echo
+  exit $ret
 fi
 
 NEWTEST="FALSE"

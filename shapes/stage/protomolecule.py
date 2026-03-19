@@ -27,44 +27,66 @@ The module contains class Molecule(AtomSet)
 
 ##from __future__ import absolute_import
 __author__ = "Andrey Brukhno"
-__version__ = "0.2.0 (Beta)"
 
-# TODO: unify the coding style:
-# TODO: CamelNames for Classes, camelNames for functions/methods & variables (where meaningful)
-# TODO: hint on method/function return data type(s), same for the interface arguments
-# TODO: one empty line between functions/methods & groups of interrelated imports
-# TODO: two empty lines between Classes & after all the imports done
-# TODO: classes and (lengthy) methods/functions must finish with a closing comment: '# end of <its name>'
-# TODO: meaningful DocStrings right after the definition (def) of Class/method/function/module
-# TODO: comments must be meaningful and start with '# ' (hash symbol followed by a space)
-# TODO: insightful, especially lengthy, comments must be prefixed by develoer's initials as follows:
+
 import importlib.util
 import logging
 import os
-import re  # , yaml
+import re
 import sys
-from math import cos, sin, sqrt  # , acos
 
-from numpy import array, dot, sum  # , cross, random, double
+from math import cos, sin, sqrt
+from numpy import array, dot, sum
 from numpy.linalg import norm
 
 from shapes.basics.defaults import NL_INDENT
-from shapes.basics.globals import TINY, Pi #, InvM1
-from shapes.basics.functions import pbc_rect, pbc, arr3pbc #, pbc_cube
+from shapes.basics.globals import TINY, Pi
+from shapes.basics.functions import pbc
 from shapes.basics.mendeleyev import Chemistry
 from shapes.stage.protoatomset import AtomSet
 from shapes.stage.protovector import Vec3
 
 logger = logging.getLogger("__main__")
 
-
 class Molecule(AtomSet):
-
+    """
+    Class **Molecule** - extends :class:`AtomSet` and defines a collection of
+    :class:`Atom` instances connected by chemical bonds to form a distinct molecule.
+    """
     def __init__(self,
                  mindx : int = 0,
                  *args,
                  **kwargs
                  ) -> None :
+        """
+        Initialize an instance of :class:`Molecule`.
+
+        This method sets up a :class:`Molecule` object by inheriting from 
+        :class:`AtomSet` and initializing molecule-specific attributes 
+        such as topology lists and bone indices. 
+        
+        If a periodic box is provided, the molecule's positions are 
+        refreshed accordingly.
+
+        Parameters
+        ----------
+        mindx : int, optional
+            Index of the molecule in a molecule set (default 0).
+        *args
+            Positional arguments passed to the parent AtomSet.__init__.
+        **kwargs
+            Keyword arguments passed to the parent AtomSet.__init__.
+            Special keys:
+            - 'box' : Vec3, optional
+                Periodic box for undoing PBC to restore bonds in the molecule.
+            - 'isMolPBC' : bool, optional
+                If ``True``, apply PBC to the molecule's COM
+                by shifting COM back into the primary box.
+
+        Returns
+        -------
+        None
+        """
 
         box = None
         isMolPBC = False
@@ -109,7 +131,22 @@ class Molecule(AtomSet):
 
     def copy(self, mindx: int = -1):
         """
-        **Returns** a new Molecule object with the same attributes as `self`
+        Create a copy of the molecule.
+
+        Generates a new :class:`Molecule` instance with duplicated atoms 
+        and preserved attributes like mass, charge, element composition,
+        and coherent scattering length (CSL). Validates consistency of CSL 
+        across atoms.
+
+        Parameters
+        ----------
+        mindx : int, optional
+            Index for the new molecule (default -1, uses self.indx).
+
+        Returns
+        -------
+        Molecule
+            A new Molecule instance containing copies of all atoms.
         """
         molIndex = mindx
         if molIndex < 0:
@@ -141,6 +178,30 @@ class Molecule(AtomSet):
         return new_mol
 
     def makeWhole(self, box: Vec3 = None, isMolPBC: bool = False) -> None:
+        """
+        Restore molecule integrity by undoing PBC.
+
+        Adjusts atomic positions to remove periodic image artifacts. 
+        Also recalculates centers of mass and geometry (COM and COG).
+        Optionally, repositions the molecule COM back into the primary box.
+
+        Parameters
+        ----------
+        box : Vec3, optional
+            Periodic box dimensions for PBC unwrapping.
+        isMolPBC : bool, optional
+            If ``True``, apply PBC to the molecule's COM
+            by shifting COM back into the primary box.
+
+        Returns
+        -------
+        None
+
+        Raises
+        ------
+        ValueError
+            If box is not provided or invalid.
+        """
         if box is not None:  # AB: restore molecule by 'undoing PBC'
             # dRvecs = [ pbc(self.items[ia+1].getRvec() - self.items[ia].getRvec(), box)
             #              for ia in range(self.nitems-1) ]
@@ -172,7 +233,33 @@ class Molecule(AtomSet):
                              f"box {box} does not qualify as Vec3 - FULL STOP!")
 
     def unwrapPBC(self, box: Vec3 = None, isMolPBC: bool = False) -> None:
-        if box is not None:  # AB: restore molecule by 'undoing PBC'
+        """
+        Alternative method for unwrapping atomic positions 
+        to restore molecule integrity.
+
+        Adjusts atomic positions to remove periodic image artifacts.
+        Also recalculates centers of mass and geometry (COM and COG).
+        Optionally, repositions the molecule COM back into the primary box.
+
+        Parameters
+        ----------
+        box : Vec3, optional
+            Periodic box dimensions for PBC unwrapping.
+        isMolPBC : bool, optional
+            If ``True``, apply PBC to the molecule's COM
+            by shifting COM back into the primary box.
+
+        Returns
+        -------
+        None
+
+        Raises
+        ------
+        ValueError
+            If box is invalid or COM/COG shifts are inconsistent.
+        """
+        if box is not None:
+            # AB: restore molecule by 'undoing PBC'
             self.mass = self.items[0].getMass()
             self.rcog = self.items[0].getRvec().copy()
             self.rvec = self.rcog.copy() * self.items[0].getMass()
@@ -187,7 +274,8 @@ class Molecule(AtomSet):
             self.rvec /= self.mass
             self.rcog /= float(self.nitems)
 
-            if isMolPBC:  # AB: put molecule COM back into box if necessary
+            if isMolPBC:
+                # AB: put molecule COM back into box if necessary
                 dcom = pbc(self.rvec.copy(), box) - self.rvec
                 dcog = pbc(self.rcog.copy(), box) - self.rcog
                 self.moveBy(dcom)
@@ -200,8 +288,23 @@ class Molecule(AtomSet):
 
     def refresh(self, box: Vec3 = None, isMolPBC: bool = False) -> None:
         """
-        **Recalculates** the cumulative attributes:
-        `self.mass`, `self.charge`, `self.rvec` (COM) & `self.rcog` (COG).
+        Recalculate all cumulative attributes for the molecule.
+
+        Recalculates and resets overall mass, charge, COM, and COG. 
+        If a box vector is provided, also unwraps positions and 
+        applies PBC to COM if requested.
+
+        Parameters
+        ----------
+        box : Vec3, optional
+            Periodic box dimensions for PBC unwrapping.
+        isMolPBC : bool, optional
+            If ``True``, apply PBC to the molecule's COM
+            by shifting COM back into the primary box.
+
+        Returns
+        -------
+        None
         """
         self.mass = 0.0
         self.chrg = 0.0
@@ -209,7 +312,8 @@ class Molecule(AtomSet):
         self.rcog = Vec3()
         self.nitems = len(self.items)
         if self.nitems > 0:
-            if box is not None:  # AB: restore molecule by 'undoing PBC'
+            if box is not None:
+                # AB: restore molecule by 'undoing PBC'
                 self.mass = sum([ atom.mass for atom in self.items ])
                 self.chrg = sum([ atom.chrg for atom in self.items ])
                 self.unwrapPBC(box, isMolPBC)
@@ -222,16 +326,33 @@ class Molecule(AtomSet):
                 self.rvec /= self.mass
                 self.rcog /= float(self.nitems)
 
-    def updateRvecs(self, box: Vec3 = None, isMolPBC: bool = False) -> None: # centers of mass / geometry
+    def updateRvecs(self, box: Vec3 = None, isMolPBC: bool = False) -> None:
         """
-        **Updates two Vec3 objects:** `self.rvec` (COM) and `self.rcog` (COG) in one go.
+        Update both COM and COG vectors.
+
+        Recalculates total mass while recalculating COM, and COG. 
+        If a box vector is provided, also unwraps positions and 
+        applies PBC to COM if requested.
+
+        Parameters
+        ----------
+        box : Vec3, optional
+            Periodic box dimensions for PBC unwrapping.
+        isMolPBC : bool, optional
+            If ``True``, apply PBC to the molecule's COM
+            by shifting COM back into the primary box.
+
+        Returns
+        -------
+        None
         """
         self.mass = 0.0
         self.rvec = Vec3()
         self.rcog = Vec3()
         self.nitems = len(self.items)
         if self.nitems > 0:
-            if box is not None:  # AB: restore molecule by 'undoing PBC'
+            if box is not None:
+                # AB: restore molecule by 'undoing PBC'
                 self.unwrapPBC(box, isMolPBC)
             else:
                 for atom in self.items:
@@ -241,23 +362,46 @@ class Molecule(AtomSet):
                 self.rvec /= self.mass
                 self.rcog /= float(self.nitems)
 
-    def getRvecs(self, isupdate=False, **kwargs): # centers of mass / geometry
+    def getRvecs(self, isupdate=False, **kwargs):
         """
-        **Returns two Vec3 objects:** `self.rvec`, `self.rcog` (COM & COG).
+        Retrieve COM and COG vectors.
+
+        Optionally refreshes COM and COG before returning.
 
         Parameters
         ----------
-        isupdate: bool
-            flag to invoke updating `self.rvec` and `self.rcog`.
+        isupdate : bool, optional
+            If ``True``, recalculate the vectors.
+        **kwargs
+            If ``isupdate = True``, 
+            the arguments are passed to :meth:``updateRvecs``.
+
+        Returns
+        -------
+        tuple of Vec3
+            (COM, COG) vectors.
         """
         if isupdate:
             self.updateRvecs(**kwargs)
         return self.rvec, self.rcog
 
-    def updateRcom(self, box: Vec3 = None, isMolPBC: bool = False) -> None: # center of mass
+    def updateRcom(self, box: Vec3 = None, isMolPBC: bool = False) -> None:
         """
-        **Updates Vec3 object:** `self.rvec` (COM),
-        which entails recalculating `self.mass` too.
+        Recalculate the center-of-mass vector.
+
+        Updates ``self.rvec`` using atomic masses and positions,
+        with optional PBC handling (as above).
+
+        Parameters
+        ----------
+        box : Vec3, optional
+            Periodic box dimensions for PBC unwrapping.
+        isMolPBC : bool, optional
+            If ``True``, shift the molecule's COM back into the primary box.
+
+        Returns
+        -------
+        None
         """
         # if self.rvec is not None:
         #     logger.debug(f"Deleting {self.name} # {self.indx} molecule's Rvec = {self.rvec} ...")
@@ -266,7 +410,8 @@ class Molecule(AtomSet):
         self.rvec = Vec3()
         self.nitems = len(self.items)
         if self.nitems > 0:
-            if box is not None:  # AB: restore molecule by 'undoing PBC'
+            if box is not None:
+                # AB: restore molecule by 'undoing PBC'
                 self.rvec = self.items[0].getRvec().copy() * self.items[0].getMass()
                 acom = self.rcog.copy()
                 for atom in self.items[1:]:
@@ -274,7 +419,8 @@ class Molecule(AtomSet):
                     atom.setRvec(acom.copy())
                     self.rvec += atom.getRvec() * atom.getMass()
                 self.rvec /= self.mass
-                if isMolPBC:  # AB: put molecule COM back into box if necessary
+                if isMolPBC:
+                    # AB: put molecule COM back into box if necessary
                     self.moveBy(pbc(self.rvec.copy(), box) - self.rvec)
             else:
                 for atom in self.items:
@@ -284,12 +430,20 @@ class Molecule(AtomSet):
 
     def getRvec(self, isupdate=False, **kwargs) -> Vec3:  # center of mass
         """
-        **Returns Vec3 object:** `self.rvec` (COM).
+        Get the center-of-mass vector.
 
         Parameters
         ----------
-        isupdate: bool
-            flag to invoke updating `self.rvec`
+        isupdate : bool, optional
+            If ``True``, refreshes the COM before returning.
+        **kwargs
+            If ``isupdate = True``, 
+            the arguments are passed to :meth:``updateRvecs``.
+
+        Returns
+        -------
+        Vec3
+            COM vector.
         """
         if isupdate:
             # logger.info(f"{self.__class__.__name__}.getRvec({kwargs}) ... ")
@@ -298,7 +452,19 @@ class Molecule(AtomSet):
 
     def getRcom(self, isupdate=False, **kwargs) -> Vec3:  # center of mass
         """
-        **Calls** self.getRvec(`isupdate`)
+        Alias for getRvec.
+
+        Parameters
+        ----------
+        isupdate : bool, optional
+            Passed to :meth:`getRvec`.
+        **kwargs
+            Forwarded to :meth:`getRvec`.
+
+        Returns
+        -------
+        Vec3
+            COM vector.
         """
         return self.getRvec(isupdate, **kwargs)
 
@@ -306,7 +472,20 @@ class Molecule(AtomSet):
         self, box: Vec3 = None, isMolPBC: bool = False
     ) -> None:  # center of geometry
         """
-        **Updates Vec3 object:** `self.rcog` (COG) only.
+        Recalculate the center-of-geometry vector.
+
+        Updates COG by averaging atomic positions, with optional PBC handling.
+
+        Parameters
+        ----------
+        box : Vec3, optional
+            Periodic box for PBC unwrapping.
+        isMolPBC : bool, optional
+            If ``True``, apply PBC to the molecule's COM.
+
+        Returns
+        -------
+        None
         """
         # if self.rcog is not None:
         #     del self.rcog
@@ -333,12 +512,19 @@ class Molecule(AtomSet):
 
     def getRcog(self, isupdate=False, **kwargs) -> Vec3:  # center of geometry
         """
-        **Returns Vec3 object:** `self.rcog` (COG).
+        Return the center-of-geometry vector.
 
         Parameters
         ----------
-        isupdate: bool
-            flag to invoke updating `self.rcog`
+        isupdate : bool, optional
+            If ``True``, recalculates COG.
+        **kwargs
+            Passed to :meth:`updateRcog`.
+
+        Returns
+        -------
+        Vec3
+            COG vector.
         """
         if isupdate:
             self.updateRcog(**kwargs)
@@ -346,45 +532,131 @@ class Molecule(AtomSet):
 
     def applyAtomsPBC(self, abox: list | Vec3 = None) -> None: # centers of mass / geometry
         """
-        **Returns two Vec3 objects:** `self.rvec`, `self.rcog` (COM & COG).
+        Apply PBC to all atoms of the molecule.
+
+        Wraps each atom's position into the specified periodic box.
+
+        Parameters
+        ----------
+        abox : list or Vec3, optional
+            Box dimensions for PBC wrapping.
+
+        Returns
+        -------
+        None
         """
         for atom in self:
             atom.setRvec(atom.getRvecPBC(Vec3(*abox)))
 
     def getBoneInt(self):
+        """
+        Get the index of the *interior* bone atom (normally on a hydrophobic tail/chain).
+
+        Returns
+        -------
+        int
+            The bone_int index.
+        """
         return self.bone_int
 
     def getBoneExt(self):
+        """
+        Get the index of the *exterior* bone atom (normally on a hydrophilic head-group).
+
+        Returns
+        -------
+        int
+            The bone_ext index.
+        """
         return self.bone_ext
 
     def setBoneOrderEndToBeg(self):
+        """
+        Set the *bone vector direction* (i.e. atom order) 
+        from end (tail) to beginning (head).
+
+        Assigns ``bone_int = bone_end`` and ``bone_ext = bone_beg``.
+
+        Returns
+        -------
+        None
+        """
         self.bone_int = self.bone_end
         self.bone_ext = self.bone_beg
 
-    def setBoneOrderBegToEnd(self, is_inverted=False):
+    def setBoneOrderBegToEnd(self):
+        """
+        Set the *bone vector direction* (i.e. atom order) 
+        from beginning (head) to end (tail).
+
+        Assigns ``bone_int = bone_beg`` and ``bone_ext = bone_end``.
+
+        Returns
+        -------
+        None
+        """
         self.bone_int = self.bone_beg
         self.bone_ext = self.bone_end
 
     def setBoneOrder(self, is_inverted=False):
+        """
+        Set the *bone vector direction* (i.e. atom order) 
+        from end (tail) to beginning (head), optionally inverting it.
+
+        Calls setBoneOrderEndToBeg and inverts if requested.
+
+        Parameters
+        ----------
+        is_inverted : bool, optional
+            If ``True``, inverts the bone order.
+
+        Returns
+        -------
+        None
+        """
         self.setBoneOrderEndToBeg()
-        if is_inverted:  # invert the bone vector
+        if is_inverted:
+            # invert the bone vector
             self.setBoneOrderBegToEnd()
 
     def revBoneOrder(self):
+        """
+        Reverse the *bone director*.
+
+        Swaps ``bone_int`` and ``bone_ext`` indices.
+
+        Returns
+        -------
+        None
+        """
         mint = self.bone_int
         self.bone_int = self.bone_ext
         self.bone_ext = mint
 
-    def getBoneRvecIntToExt(self, be_verbose=False):
+    def getBoneRvecIntToExt(self, verbose=False):
+        """
+        Get the current bone vector between *interior* and *exterior* atoms.
+
+        Parameters
+        ----------
+        verbose : bool, optional
+            If ``True``, logs the vector.
+
+        Returns
+        -------
+        Vec3 or None
+            The bone vector or None if the molecule contains no atoms.
+        """
         rvec = None  # Vec3()
         if len(self.items) > 0:
-            rvec = self.items[self.bone_ext].getRvec(be_verbose) - self.items[
+            rvec = self.items[self.bone_ext].getRvec(verbose) - self.items[
                 self.bone_int
-            ].getRvec(be_verbose)
-            logger.debug(
-                f"({self.bone_int} -> {self.bone_ext}): Rvec[{self.indx}] "
-                f"= {rvec}"
-            )
+            ].getRvec(verbose)
+            if verbose:
+                logger.debug(
+                    f"({self.bone_int} -> {self.bone_ext}): Rvec[{self.indx}] "
+                    f"= {rvec}"
+                )
         else:
             logger.debug(
                 f"({self.bone_int} -> {self.bone_ext}): no items set yet"
@@ -392,17 +664,30 @@ class Molecule(AtomSet):
             )
         return rvec
 
-    def getBoneRvecExtToInt(self, be_verbose=False):
+    def getBoneRvecExtToInt(self, verbose=False):
+        """
+        Get the bone vector btween *exterior* and *interior* atoms.
+
+        Parameters
+        ----------
+        verbose : bool, optional
+            If ``True``, logs the vector.
+
+        Returns
+        -------
+        Vec3 or None
+            The bone vector or None if the molecule contains no atoms.
+        """
         rvec = None  # Vec3()
         if len(self.items) > 0:
-            rvec = self.items[self.bone_int].getRvec(be_verbose) - self.items[
+            rvec = self.items[self.bone_int].getRvec(verbose) - self.items[
                 self.bone_ext
-            ].getRvec(be_verbose)
-
-            logger.debug(
-                f"({self.bone_ext} <- {self.bone_int}): "
-                f"Rvec[{self.indx}] = {rvec}"
-            )
+            ].getRvec(verbose)
+            if verbose:
+                logger.debug(
+                    f"({self.bone_ext} <- {self.bone_int}): "
+                    f"Rvec[{self.indx}] = {rvec}"
+                )
         else:
             logger.debug(
                 f"({self.bone_ext} <- {self.bone_int}): no items set "
@@ -413,8 +698,25 @@ class Molecule(AtomSet):
     def alignBoneToOX(
         self,
         is_flatxz=False,
-        be_verbose=False,
+        verbose=False,
     ):
+        """
+        Align the bone director to the OX axis.
+
+        Orients the molecule so its bone vector points along the X-axis and,
+        optionally, rotates the molecule to flatten its spread in the XZ plane.
+
+        Parameters
+        ----------
+        is_flatxz : bool, optional
+            If ``True``, maximise molecule's projection onto XZ plane.
+        verbose : bool, optional
+            If ``True``, logs rotation details.
+
+        Returns
+        -------
+        None
+        """
         mint = self.bone_int
         # mext = self.bone_ext
         vorg = self.items[mint].getRvec()
@@ -431,7 +733,7 @@ class Molecule(AtomSet):
         for i in range(matms):
             vec1 = self.items[i].getRvec() - vorg
             vec2 = dot(rotM, vec1.arr3())
-            if be_verbose:
+            if verbose:
                 # check the norm of the rotated vector for consistency
                 diff = norm(vec1) - norm(vec2)
                 if diff * diff > TINY:
@@ -444,19 +746,22 @@ class Molecule(AtomSet):
                 pmax = pox2
                 vmax[1] = vec2[1]
                 vmax[2] = vec2[2]
-        logger.debug(f"Vmax = {vmax}; Pmax = {sqrt(pmax)}")
+        if verbose:
+            logger.debug(f"Vmax = {vmax}; Pmax = {sqrt(pmax)}")
         if is_flatxz:
-            # cos & sin of rotation angle towards OZ, to reorient the molecule as flat in the XZ plane as possible
+            # cos & sin of rotation angle towards OZ, to reorient the molecule 
+            # as flat in the XZ plane as possible
             cmax = dot(vmax, [0.0, 0.0, 1.0]) / norm(vmax)
             smax = sqrt(1.0 - cmax**2)
             rotM = array(
                 [[1.0, 0.0, 0.0], [0.0, cmax, smax], [0.0, smax, -cmax]]
             )
-            # rotate molecule so its bone vector is aligned with the OX axis while it max 'thickness' is in XZ plane
+            # rotate molecule so its bone vector is aligned to OX-axis
+            # while maximising its 'thickness' in XZ plane
             for i in range(matms):
                 vec1 = self.items[i].getRvec() - vorg
                 vec2 = dot(rotM, vec1.arr3())
-                if be_verbose:
+                if verbose:
                     # check the norm of the rotated vector for consistency
                     diff = norm(vec1) - norm(vec2)
                     if diff * diff > TINY:
@@ -472,24 +777,40 @@ class Molecule(AtomSet):
         self,
         avec=Vec3(1.0, 0.0, 0.0),
         is_flatxz=False,
-        is_invert=False,
-        be_verbose=False,
+        verbose=False,
     ):
-        self.alignBoneToOX(is_flatxz=is_flatxz, be_verbose=be_verbose)
+        """
+        Align the bone director to a specified vector.
+
+        First aligns to the X-axis, then rotates to the target vector.
+
+        Parameters
+        ----------
+        avec : Vec3, optional
+            Target alignment vector (default OX).
+        is_flatxz : bool, optional
+            If ``True``, flattens the molecule in XZ plane.
+        verbose : bool, optional
+            If ``True``, logs details.
+
+        Returns
+        -------
+        None
+        """
+        self.alignBoneToOX(is_flatxz=is_flatxz, verbose=verbose)
 
         mint  = self.bone_int
         matms = len(self.items)
         # place the molecule in correct orientation
         vorg = self.items[mint].getRvec()
         vec0 = self.getBoneRvecIntToExt()
-        vec2 = array(avec)  # the alignment vector (director)
-        rotM = vec0.getMatrixAligningTo(
-            vec2
-        )  # rotation matrix to align vec0 || vec2 (no stretching)
+        vec2 = array(avec)  # the alignment vector
+        rotM = vec0.getMatrixAligningTo(vec2)
+        # rotation matrix to align vec0 || vec2 (no stretching)
         for i in range(matms):
             vec1 = self.items[i].getRvec() - vorg
             vec2 = dot(rotM, vec1.arr3())
-            if be_verbose:
+            if verbose:
                 # check the norm of the rotated vector for consistency
                 diff = norm(vec1) - norm(vec2)
                 if diff * diff > TINY:
@@ -505,9 +826,28 @@ class Molecule(AtomSet):
         alpha=0.0,
         theta=0.0,
         is_flatxz=False,
-        is_invert=False,
-        be_verbose=False,
+        verbose=False,
     ):
+        """
+        Rotate the bone director to specified angles.
+
+        Converts angles to a direction vector and aligns the bone to it.
+
+        Parameters
+        ----------
+        alpha : float, optional
+            Azimuth angle in degrees (default 0).
+        theta : float, optional
+            Altitude angle in degrees (default 0).
+        is_flatxz : bool, optional
+            If ``True``, flattens in XZ.
+        verbose : bool, optional
+            If ``True``, logs.
+
+        Returns
+        -------
+        None
+        """
         a = (
             alpha * Pi / 180.0
         )  # angle on XY plane         (azimuth)  [radians]
@@ -523,7 +863,7 @@ class Molecule(AtomSet):
             sina * cost,
             sint,
         )  # the alignment vector (director) as tuple
-        self.alignBoneToVec(rvec, is_flatxz, is_invert, be_verbose)
+        self.alignBoneToVec(rvec, is_flatxz, verbose)
 
     #end of rotateBoneTo()
 
@@ -536,6 +876,21 @@ class Molecule(AtomSet):
         )
 
     def guessBondsFromDistances(self, crdScale: float = 1.0):
+        """
+        Guess bonds based on interatomic distances.
+
+        Analyzes distances between atoms and assigns bonds based on
+        standard bond lengths from the Chemistry module.
+
+        Parameters
+        ----------
+        crdScale : float, optional
+            Scaling factor for coordinates (default 1.0 - nm).
+
+        Returns
+        -------
+        None
+        """
         # class_method = f"{self.__class__.__name__}.guessBondsFromDistances()"
         # class_method = f"{self.guessBondsFromDistances.__qualname__}()"
 
@@ -688,6 +1043,21 @@ class Molecule(AtomSet):
     # *** MARIAM's code (refactored by Andrey) - START ***
 
     def guessBondsFromAtomNames(self, crdScale: float = 1.0):
+        """
+        Guess bonds based on atom names and distances.
+
+        Uses atom naming conventions to group atoms and assign bonds
+        within groups, validating against standard distances.
+
+        Parameters
+        ----------
+        crdScale : float, optional
+            Coordinate scaling (default 1.0 - nm).
+
+        Returns
+        -------
+        None
+        """
         # class_method = f"{self.__class__.__name__}.guessBondsFromAtomNames()"
         # class_method = f"{self.guessBondsFromAtomNames.__qualname__}()"
 
@@ -960,6 +1330,21 @@ class Molecule(AtomSet):
     # *** MARIAM's original code (somewhat amended by Andrey) - START ***
 
     def assignBonds(self, crdScale: float = 1.0):
+        """
+        Assign bonds using atom groups and distances.
+
+        Groups atoms by naming patterns and assigns bonds based on
+        valency and distance criteria.
+
+        Parameters
+        ----------
+        crdScale : float, optional
+            Scaling for coordinates (default 1.0 - nm).
+
+        Returns
+        -------
+        None
+        """
         # class_method = f"{self.__class__.__name__}.assignBonds()"
         class_method = f"{self.assignBonds.__qualname__}()"
 
@@ -1153,6 +1538,21 @@ class Molecule(AtomSet):
     # end of assignBonds()
 
     def getBondDist(self, aid1, aid2):
+        """
+        Calculate the distance between two atoms.
+
+        Parameters
+        ----------
+        aid1 : int
+            Index of first atom.
+        aid2 : int
+            Index of second atom.
+
+        Returns
+        -------
+        float
+            Distance between the atoms.
+        """
         dist = self.getRvecBetween(aid1, aid2).norm()
         return dist
 
@@ -1164,6 +1564,21 @@ class Molecule(AtomSet):
     # for printing out the molecular topology in YAML and Gromacs .itp formats (see below)
 
     def setSmlBonds(self, topology: list):
+        """
+        Set bonds from SMILES topology.
+
+        Parses the topology to create bond lists for heavy atoms
+        and hydrogen bonds.
+
+        Parameters
+        ----------
+        topology : list
+            SMILES-derived topology list.
+
+        Returns
+        -------
+        None
+        """
         # class_method = f"{self.__class__.__name__}.setSmlBonds()"
         # class_method = f"{self.setSmlBonds.__qualname__}()"
 
@@ -1221,7 +1636,7 @@ class Molecule(AtomSet):
                         ]
                     )
         self.smileTop = topology
-        self.setBonds(bondsTot)  # , True)
+        self.setBonds(bondsTot)
 
         logger.info(f"Found bonds ({len(self.totalBnd)}) =")
         logger.info(f"{NL_INDENT}".join(map(str, self.totalBnd)))
@@ -1229,9 +1644,32 @@ class Molecule(AtomSet):
     # end of setSmlBonds()
 
     def getSmlBonds(self):
+        """
+        Get the SMILES bonds list.
+
+        Returns
+        -------
+        list
+            All bonds from SMILES.
+        """
         return self.totalBnd
 
     def setSmlAngles(self, topology: list):
+        """
+        Set angles from SMILES topology.
+
+        Derives angle triplets from bond connectivity and assigns
+        standard angles based on geometry.
+
+        Parameters
+        ----------
+        topology : list
+            SMILES topology.
+
+        Returns
+        -------
+        None
+        """
         # class_method = f"{self.__class__.__name__}.setSmlAngles()"
         class_method = f"{self.setSmlAngles.__qualname__}()"
 
@@ -1397,50 +1835,155 @@ class Molecule(AtomSet):
     # end of setSmlAngles()
 
     def getSmlAngles(self):
-        # if self.totalAng is not None:
+        """
+        Get the SMILES angles list.
+
+        Returns
+        -------
+        list
+            All angles from SMILES.
+        """
         return self.totalAng
 
     def setBonds(self, bondList: list, verbose=False):
+        """
+        Set the bonds list.
+
+        Parameters
+        ----------
+        bondList : list
+            List of bonds to assign.
+        verbose : bool, optional
+            If ``True``, logs the bonds.
+
+        Returns
+        -------
+        None
+        """
         self.totalBnd = bondList
         logger.debug(f"Found bonds ({len(self.totalBnd)}) =")
         logger.debug(f"{NL_INDENT}".join(map(str, self.totalBnd)))
 
     def getBonds(self):
-        # if self.totalBnd is not None:
+        """
+        Get the bonds list.
+
+        Returns
+        -------
+        list
+            All bonds in the molecule.
+        """
         return self.totalBnd
 
     def setTopBonds(self, bndDictList: list, verbose=False):
+        """
+        Set the topology bonds dictionary.
+
+        Parameters
+        ----------
+        bndDictList : list
+            List of bond dictionaries.
+        verbose : bool, optional
+            If ``True``, logs debug info.
+
+        Returns
+        -------
+        None
+        """
         self.topBonds = bndDictList
         logger.debug(f"Found TopBonds ({len(self.topBonds)}) =")
         logger.debug(f"{NL_INDENT}".join(map(str, self.topBonds)))
 
     def getTopBonds(self):
-        # if self.totalAng is not None:
+        """
+        Get the topology bonds.
+
+        Returns
+        -------
+        list
+            The top bonds list.
+        """
         return self.topBonds
 
     def setAngles(self, angleList: list, verbose=False):
+        """
+        Set the angles list.
+
+        Parameters
+        ----------
+        angleList : list
+            List of angles.
+        verbose : bool, optional
+            If ``True``, logs debug info.
+
+        Returns
+        -------
+        None
+        """
         self.totalAng = angleList
         logger.debug(f"Found Angles ({len(self.totalAng)}) =")
         logger.debug(f"{NL_INDENT}".join(map(str, self.totalAng)))
 
     def getAngles(self):
-        # if self.totalAng is not None:
+        """
+        Get the angles list.
+
+        Returns
+        -------
+        list
+            All angles in the molecule.
+        """
         return self.totalAng
 
     def setTopAngles(self, angDictList: list, verbose=False):
+        """
+        Set the topology angles dictionary.
+
+        Parameters
+        ----------
+        angDictList : list
+            List of angle dictionaries.
+        verbose : bool, optional
+            If ``True``, logs debug info.
+
+        Returns
+        -------
+        None
+        """
         self.topAngls = angDictList
         logger.debug(f"Found TopAngles ({len(self.topAngls)}) =")
         logger.debug(f"{NL_INDENT}".join(map(str, self.topAngls)))
 
     def getTopAngles(self):
-        # if self.totalAng is not None:
+        """
+        Get the topology angles.
+
+        Returns
+        -------
+        list
+            The top angles list.
+        """
         return self.topAngls
 
     # *** MARIAM's original code (somewhat amended by Andrey) - END ***
 
     def setBonesFromSmiles(self, smilesTopology: list, verbose=False):
-        # class_method = f"{self.__class__.__name__}.setBonesFromSmiles()"
-        # class_method = f"{self.setBonesFromSmiles.__qualname__}()"
+        """
+        Set backbone topology from SMILES.
+
+        Initializes bonesTop from the provided topology list.
+
+        Parameters
+        ----------
+        smilesTopology : list
+            SMILES-derived topology.
+        verbose : bool, optional
+            If ``True``, logs debug info.
+
+        Returns
+        -------
+        None
+        """
         if smilesTopology is None:
             logger.info("Input SMILES topology is None! - skipping ...")
             return
@@ -1501,8 +2044,20 @@ class Molecule(AtomSet):
     # end of setBonesFromSmiles
 
     def setBonesBnd(self, verbose=False):
-        # class_method = f"{self.__class__.__name__}.setBonesFromSmiles()"
-        # class_method = f"{self.setBonesBnd.__qualname__}()"
+        """
+        Set backbone (heavy atom) bonds from topology.
+
+        Populates bonesBnd from bonesTop bond information.
+
+        Parameters
+        ----------
+        verbose : bool, optional
+            If ``True``, logs debug info.
+
+        Returns
+        -------
+        None
+        """
         if self.bonesTop is None:
             logger.info(
                 "Backbone topology has not been set yet, "
@@ -1544,8 +2099,21 @@ class Molecule(AtomSet):
     # end of setBonesBnd
 
     def _AtomGeometry(self, mi: int = 0):
-        # mi = atop['indices'][1]
-        # atom = self.bonesTop[mi]
+        """
+        Determine atom's connection geometry and standard mean angle.
+
+        Based on bond count, returns geometry type and average angle.
+
+        Parameters
+        ----------
+        mi : int, optional
+            Atom index in topology (default 0).
+
+        Returns
+        -------
+        tuple
+            (bond_count, mean_angle).
+        """
         me = self.smileTop[mi]
         if me[0] == "H":
             return 1, 0.0
@@ -1581,8 +2149,20 @@ class Molecule(AtomSet):
     # end of _AtomGeometry():
 
     def setBonesAng(self, verbose=False):
-        # class_method = f"{self.__class__.__name__}.setBonesFromSmiles()"
-        # class_method = f"{self.setBonesAng.__qualname__}()"
+        """
+        Set backbone (heavy atom) angles from bonds.
+
+        Generates angle triplets from bond connectivity.
+
+        Parameters
+        ----------
+        verbose : bool, optional
+            If ``True``, logs debug info.
+
+        Returns
+        -------
+        None
+        """
         if self.bonesTop is None:
             logger.info(
                 "Backbone topology has not been set yet, "
@@ -1656,6 +2236,24 @@ class Molecule(AtomSet):
     def setSmilesTopology(
         self, smilesTopology: list, atomStyle: int = 0, verbose=False
     ):
+        """
+        Set full topology from SMILES.
+
+        Expands backbone (heavy atom) topology to include hydrogens and full atom lists.
+
+        Parameters
+        ----------
+        smilesTopology : list
+            SMILES topology.
+        atomStyle : int, optional
+            Naming style for atoms (default 0).
+        verbose : bool, optional
+            If ``True``, logs debug info.
+
+        Returns
+        -------
+        None
+        """
         # class_method = f"{self.__class__.__name__}.setSmilesTopology()"
         # class_method = f"{self.setSmilesTopology.__qualname__}()"
 
@@ -2040,6 +2638,15 @@ class Molecule(AtomSet):
         return self.topology
 
     def resetAtomNamesFromTop(self):
+        """
+        Reset atom names from topology.
+
+        Updates each atom's name to match the corresponding entry in self.topology.
+
+        Returns
+        -------
+        None
+        """
         # class_method = f"{self.__class__.__name__}.resetAtomNamesFromTop()"
         # class_method = f"{self.resetAtomNamesFromTop.__qualname__}()"
         if self.topology is None:
@@ -2079,6 +2686,21 @@ class Molecule(AtomSet):
     # ; ...
 
     def writeITP(self, fname: str = "") -> None:
+        """
+        Write GROMACS .itp topology file.
+
+        Generates a GROMACS topology file including 
+        moleculetype, atoms, bonds, and angles sections.
+
+        Parameters
+        ----------
+        fname : str, optional
+            Output filename (default uses molecule name + ".tpl").
+
+        Returns
+        -------
+        None
+        """
         tplName = self.getName() + ".tpl"
         if len(fname) > 0:
             tplName = fname  # self.molecule.getName()+".tpl"
@@ -2185,7 +2807,20 @@ class Molecule(AtomSet):
     # end of writeITP()
 
     def writeTop2YAML(self, fname: str = "") -> None:
-        # class_method = f"{self.writeTop2YAML.__qualname__}()"
+        """
+        Write topology to YAML file.
+
+        Exports the molecule's topology, bonds, and angles to a YAML file.
+
+        Parameters
+        ----------
+        fname : str, optional
+            Output filename (default uses molecule name + "-top.yaml").
+
+        Returns
+        -------
+        None
+        """
         if self.getTopology() is not None:
             # AB: making sure the PyYaml module is found and loading correctly!
             pyyaml = "yaml"

@@ -104,7 +104,14 @@ class pdbFile(ioFile):
         lenscale = inp_data["lscale"]
 
         dims = cell.dims_vec()
-        angs = cell.dims_vec()
+        angs = cell.angles_vec()
+        if not cell.is_proper():
+            cell.angs_from_vec(Vec3(90.0,90.0,90.0))
+            # logger.debug(f"{cell} -> proper: {cell.is_proper()}; "
+            #       f"ortho: {cell.is_orthorhombic()}")
+        else:
+            logger.error(f"Ill-defined Cell = {cell} -> proper: {cell.is_proper()} (?); "
+                  f"ortho: {cell.is_orthorhombic()}")
 
         if rems is None:
             rems = []
@@ -140,7 +147,8 @@ class pdbFile(ioFile):
 
         line = ""
         nrems = 0
-        isread = True
+        isread  = True
+        iscryst = False
         if self._lnum == 0:
             line = self._fio.readline().rstrip()
             while line[:6] in {"HEADER", "TITLE ", "REMARK"}:
@@ -175,6 +183,17 @@ class pdbFile(ioFile):
                 logger.info(f"PDB CRYST (dims): '{dims}'")
                 line = self._fio.readline().rstrip()
                 isread = False
+                iscryst = True
+
+        if nrems == 0:
+            # logger.error(f"No HEADER found in PDB file '{self._fname}' "
+            #              f"- FULL STOP!!!")
+            raise Exception(f"No HEADER found in PDB file '{self._fname}' "
+                            f"- FULL STOP!!!")
+        elif not iscryst:
+            logger.warning(f"No CRYST record found in PDB file '{self._fname}' "
+                           f"- cell dimensions will be estimated based "
+                           f"on bounding box!")
 
         matms = 0
         ierr = 0

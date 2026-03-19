@@ -62,7 +62,7 @@ class smlFile(ioFile):
 
     """
 
-    def __init__(self, *args, **keys):
+    def __init__(self, *args, **keys) -> None:
         # def __init__(self, fname: str, fmode='r', try_open=False):
         super(smlFile, self).__init__(*args, **keys)
         if self._ext != ".sml":
@@ -81,16 +81,72 @@ class smlFile(ioFile):
             )
             sys.exit(1)
 
-    def readInSmiles(
-        self,
-        rems=[],
-        mols=[],
-        molnm=[],
-        box=[],
-        smlnames=[],
-        smlids=[],
-        verbose=False,
-    ):
+    def readInSmiles(self,
+        rems: list | None = None,
+        mols: list | None = None,
+        molnm: list | None = None,
+        box: list | None = None,
+        smlnames: list | None = None,
+        smlids: list | None = None,
+        verbose: bool = False,
+    ) -> int:
+        """
+        Read SMILES strings from file and extract molecular species data.
+
+        Parses a SMILES file to extract molecular species information,
+        including SMILES strings, molecule names, and chemical formulas.
+        Filters results based on requested molecule names and indices.
+        Populates provided lists with molecule data and box dimensions.
+
+        Parameters
+        ----------
+        rems : list, optional
+            List to store file remarks/comments. Default is empty list.
+        mols : list, optional
+            List to store molecular species, where each species contains
+            tuples of (smiles_string, molecule_name, chemical_formula).
+            Default is empty list.
+        molnm : list, optional
+            List to store chemical formulas (names) of molecules found.
+            Default is empty list.
+        box : list, optional
+            List to store simulation box dimensions [Lx, Ly, Lz].
+            Default is empty list.
+        smlnames : list, optional
+            List of requested molecule names to filter results.
+            Only molecules in this list will be processed. Default is empty list.
+        smlids : list, optional
+            List of requested SMILES indices to filter results.
+            Default is empty list.
+        verbose : bool, optional
+            Flag to control logging verbosity. Default is False.
+
+        Returns
+        -------
+        None
+            Modifies input lists in-place: rems, mols, molnm, and box.
+
+        Raises
+        ------
+        SystemExit
+            If file is not in read mode, file handle is invalid, or no
+            matching molecules are found.
+
+        Notes
+        -----
+        - The method opens the file automatically if not already open.
+        - Variants and isomers of the same chemical formula are tracked.
+        - Duplicate SMILES strings for the same compound are skipped.
+        - The box dimensions are read from the last line of the file.
+
+        """
+        rems = [] if rems is None else rems
+        mols = [] if mols is None else mols
+        molnm = [] if molnm is None else molnm
+        box = [] if box is None else box
+        smlnames = [] if smlnames is None else smlnames
+        smlids = [] if smlids is None else smlids
+
         if not self.is_open():
             self.open(fmode="r")
             logger.info(f"Ready for reading Smiles file '{self._fname}' ...")
@@ -340,14 +396,16 @@ class smlFile(ioFile):
 
 class Smiles(object):
     """
-    Class **Smiles** - a set of molecules arranged in a 'ring' configuration.
+    Class **Smiles** - parsing a SMILES string for a molecular species and 
+    creating the corresponding 3D configuration (coordinates) of a single molecule.
 
     Parameters
     ----------
     smile : string
         Smile string representing a molecule
     name : string
-        A short name for the Smile string
+        A short name for the Smile string 
+        (can be chemical formula, common name, etc.)
     """
 
     _features = ['bonds', #'sbonds',
@@ -409,7 +467,40 @@ class Smiles(object):
 
     # end of __init__()
 
-    def _parseSbonds(self, ips: int = 0):
+    def _parseSbonds(self, ips: int = 0) -> int:
+        """
+        Parse single bonds in the SMILES string.
+
+        Identifies and catalogues single bond symbols in the SMILES string,
+        distinguishing between bond designations and charge signs. Bonds are
+        stored in self.sbonds with their positions within the string.
+
+        Parameters
+        ----------
+        ips : int, optional
+            Starting position for bond search in the SMILES string.
+            Default is 0 (beginning of string).
+
+        Returns
+        -------
+        int
+            Total number of single bond groups found and stored in self.sbonds.
+
+        Raises
+        ------
+        SystemExit
+            If a bond symbol is found at invalid position (beginning or end of
+            string) or adjacent to invalid characters.
+
+        Notes
+        -----
+        - The method assumes self._spc contains the SMILES string to parse.
+        - self._criteria[0] contains the bond symbols to search for.
+        - Results are accumulated in self.sbonds as lists of [symbol, positions].
+        - Single bonds following other bonds or at string boundaries are rejected.
+        - Charge signs (minus before numeric or bracket) are not treated as bonds.
+
+        """
         ipc = [ips, ips, ips, ips]
         while True:
             nend = len(self.sbonds)
@@ -453,7 +544,40 @@ class Smiles(object):
 
     # end of _parseSbonds()
 
-    def _parseDbonds(self, ips: int = 0):
+    def _parseDbonds(self, ips: int = 0) -> int:
+        """
+        Parse double bonds in the SMILES string.
+
+        Identifies and catalogues double bond symbols in the SMILES string,
+        ensuring they are surrounded by valid alphanumeric characters or
+        parentheses. Double bonds are stored with their positions.
+
+        Parameters
+        ----------
+        ips : int, optional
+            Starting position for bond search in the SMILES string.
+            Default is 0 (beginning of string).
+
+        Returns
+        -------
+        int
+            Total number of double bond occurrences found in the SMILES string.
+
+        Raises
+        ------
+        SystemExit
+            If a double bond symbol is found at invalid position (beginning or
+            end of string) or adjacent to invalid characters.
+
+        Notes
+        -----
+        - The method assumes self._spc contains the SMILES string to parse.
+        - self._criteria[1] contains the double bond symbol.
+        - Double bonds at string boundaries (position 0 or end-1) are rejected.
+        - Characters surrounding a double bond must be alphanumeric or
+          parentheses; other symbols indicate invalid SMILES syntax.
+
+        """
         ip = ips - 1
         while True:
             # ip = self._spc.find(self._criteria[1],ip+1)
@@ -487,7 +611,40 @@ class Smiles(object):
 
     # end of _parseDbonds()
 
-    def _parseTbonds(self, ips: int = 0):
+    def _parseTbonds(self, ips: int = 0) -> int:
+        """
+        Parse triple bonds in the SMILES string.
+
+        Identifies and catalogues triple bond symbols in the SMILES string,
+        ensuring they are surrounded by valid alphanumeric characters or
+        parentheses. Triple bonds are stored with their positions.
+
+        Parameters
+        ----------
+        ips : int, optional
+            Starting position for bond search in the SMILES string.
+            Default is 0 (beginning of string).
+
+        Returns
+        -------
+        int
+            Total number of triple bond occurrences found in the SMILES string.
+
+        Raises
+        ------
+        SystemExit
+            If a triple bond symbol is found at invalid position (beginning or
+            end of string) or adjacent to invalid characters.
+
+        Notes
+        -----
+        - The method assumes self._spc contains the SMILES string to parse.
+        - self._criteria[2] contains the triple bond symbol.
+        - Triple bonds at string boundaries (position 0 or end-1) are rejected.
+        - Characters surrounding a triple bond must be alphanumeric or
+          parentheses; other symbols indicate invalid SMILES syntax.
+
+        """
         ip = ips - 1
         while True:
             # ip = self._spc.find(self._criteria[2],ip+1)
@@ -521,7 +678,40 @@ class Smiles(object):
 
     # end of _parseTbonds()
 
-    def _parseQbonds(self, ips: int = 0):
+    def _parseQbonds(self, ips: int = 0) -> int:
+        """
+        Parse quadruple bonds in the SMILES string.
+
+        Identifies and catalogues quadruple bond symbols in the SMILES string,
+        ensuring they are surrounded by valid alphanumeric characters or
+        parentheses. Quadruple bonds are stored with their positions.
+
+        Parameters
+        ----------
+        ips : int, optional
+            Starting position for bond search in the SMILES string.
+            Default is 0 (beginning of string).
+
+        Returns
+        -------
+        int
+            Total number of quadruple bond occurrences found in the SMILES string.
+
+        Raises
+        ------
+        SystemExit
+            If a quadruple bond symbol is found at invalid position (beginning or
+            end of string) or adjacent to invalid characters.
+
+        Notes
+        -----
+        - The method assumes self._spc contains the SMILES string to parse.
+        - self._criteria[3] contains the quadruple bond symbol.
+        - Quadruple bonds at string boundaries (position 0 or end-1) are rejected.
+        - Characters surrounding a quadruple bond must be alphanumeric or
+          parentheses; other symbols indicate invalid SMILES syntax.
+
+        """
         ip = ips - 1
         while True:
             # ip = self._spc.find(self._criteria[3], ip+1)
@@ -555,7 +745,33 @@ class Smiles(object):
 
     # end of _parseQbonds()
 
-    def _parseNonbonded(self, ips: int = 0):
+    def _parseNonbonded(self, ips: int = 0) -> int:
+        """
+        Parse non-bonded designations in the SMILES string.
+
+        Identifies and catalogues non-bonded symbols (dots) in the SMILES string,
+        which indicate disconnected molecular components or fragments.
+
+        Parameters
+        ----------
+        ips : int, optional
+            Starting position for search in the SMILES string.
+            Default is 0 (beginning of string).
+
+        Returns
+        -------
+        int
+            Total number of non-bonded designations found in the SMILES string.
+
+        Notes
+        -----
+        - The method assumes self._spc contains the SMILES string to parse.
+        - self._criteria[4] contains the non-bonded symbol (dot).
+        - Non-bonded designations separate disconnected molecules in a single
+          SMILES string expression.
+        - Results are stored in self.nobond list.
+
+        """
         ip = ips - 1
         while True:
             ip = self._spc.find(self._criteria[4], ip + 1)
@@ -565,7 +781,42 @@ class Smiles(object):
 
     # end of _parseNonbonded()
 
-    def _setBond(self, iac=0, ian=0):  # , bond=''):
+    def _setBond(self, iac: int = 0, ian: int = 0) -> None:
+        """
+        Set a bond between two atoms in the molecule.
+
+        Establishes a covalent bond between atoms at indices iac and ian,
+        determining bond type based on chemical symbols and SMILES notation.
+        Updates both the atom records and the bonds list.
+
+        Parameters
+        ----------
+        iac : int, optional
+            Index of the first atom (automatically ordered). Default is 0.
+        ian : int, optional
+            Index of the second atom. Default is 0.
+
+        Returns
+        -------
+        None
+            Modifies self.bonds and self.atoms in-place.
+
+        Notes
+        -----
+        - Atom indices are automatically ordered so that iac < ian.
+        - Bond type is determined by self._criteria symbols and Chemistry database.
+        - Aromatic bonds between carbon atoms are treated as 1.5-order bonds.
+        - Single bonds between aromatic carbons use bond rank 1.5 and special notation.
+        - Duplicate bonds (same atom pair) are silently skipped.
+        - Bond distances are retrieved from Chemistry.ebonds dictionary.
+        - No-bond designations (dot notation) cause the method to return early.
+
+        Raises
+        ------
+        SystemExit
+            If bond type cannot be determined for a valid atom pair.
+
+        """
         if iac > ian:
             iat = iac
             iac = ian
@@ -642,7 +893,35 @@ class Smiles(object):
 
     # end of _setBond()
 
-    def _parseBonds(self, ips: int = 0):
+    def _parseBonds(self, ips: int = 0) -> int:
+        """
+        Parse and establish all bonds in the molecule.
+
+        Iterates through atoms, branches, and rings to establish bonds
+        between bonded atoms. Handles branch connectivity, ring closures,
+        and main chain bonds. Sorts resulting bonds by atom indices.
+
+        Parameters
+        ----------
+        ips : int, optional
+            Starting position for parsing (currently unused). Default is 0.
+
+        Returns
+        -------
+        int
+            Total number of bonds established.
+
+        Notes
+        -----
+        - Requires self.atoms, self.branches, and self.rings to be populated first.
+        - Bonds are set using the _setBond method for each atom pair.
+        - Branch connectivity: connects branch root to branch atoms and main chain.
+        - Ring closures: connects ring-opening and ring-closing atoms.
+        - Main chain: bonds consecutive atoms not in branches.
+        - Final sorting ensures bonds are ordered by atom indices.
+        - Repeat units (runits) are identified but no additional bonding is applied.
+
+        """
         # list of self.atoms must be collected first!
         ibeg = 0
         # iend = len(self.atoms)-1
@@ -715,15 +994,40 @@ class Smiles(object):
 
     # end of _parseBonds()
 
-    def _parseAtoms(self, ibeg: int = 0, iend: int = 0):
+    def _parseAtoms(self, ibeg: int = 0, iend: int = 0) -> list[str]:
+        """
+        Parse individual atoms in the SMILES string range.
+
+        Extracts alphabetic characters from the specified range as atom symbols
+        and initializes their topological information (bonds, branches, rings, runits).
+
+        Parameters
+        ----------
+        ibeg : int, optional
+            Starting position index in the SMILES string. Default is 0.
+        iend : int, optional
+            Ending position index in the SMILES string (exclusive). Default is 0.
+
+        Returns
+        -------
+        list
+            The updated self.atoms list containing all parsed atoms.
+
+        Notes
+        -----
+        - Only alphabetic characters at positions [ibeg, iend) are treated as atoms.
+        - For each atom found, a record is created with: [symbol, topology_dict, position].
+        - Topology dictionary includes empty lists for: bonds, branch, rings, runits.
+        - This method is typically called internally by _parseElements.
+        - Must be called before bond and ring parsing.
+
+        """
         for ipc in range(ibeg, iend):
             if self._spc[ipc].isalpha():
                 self.atoms.append(
                     [
                         self._spc[ipc],
-                        dict(  # valency=val[0], charge=0.0, hatoms=0, cbonds=0, geometry=0, isaroma=isAroma,
-                            bonds=[], branch=[], rings=[], runits=[]
-                        ),
+                        dict(bonds=[], branch=[], rings=[], runits=[]),
                         ipc,
                     ]
                 )
@@ -733,7 +1037,39 @@ class Smiles(object):
 
     # end of _parseAtoms()
 
-    def _parseElements(self, ips: int = 0):
+    def _parseElements(self, ips: int = 0) -> int:
+        """
+        Parse explicit element specifications in squared brackets.
+
+        Extracts detailed atom information from bracketed SMILES notation
+        (e.g., [NH+], [C@H]) for atoms with specified properties like charge
+        or chirality. Also processes regular alphabetic atoms outside brackets.
+
+        Parameters
+        ----------
+        ips : int, optional
+            Starting position for search in the SMILES string. Default is 0.
+
+        Returns
+        -------
+        int
+            Total number of atoms found and parsed.
+
+        Raises
+        ------
+        SystemExit
+            If brackets are mismatched (unequal '[' and ']' counts).
+
+        Notes
+        -----
+        - Bracketed elements (e.g., [C@H]) are extracted as single atom entries.
+        - Non-bracketed alphabetic characters are parsed via _parseAtoms.
+        - Each element is stored as: [symbol_or_bracketed_string, topology_dict, position].
+        - Topology includes empty lists for bonds, branch, rings, runits.
+        - Must be called before _parseBonds, _parseBranches, and _parseRings.
+        - Bracket mismatch triggers SystemExit with code 1.
+
+        """
         ipb = ips - 1
         while True:
             ip0 = max(ipb, 0)
@@ -771,7 +1107,34 @@ class Smiles(object):
 
     # end of _parseElements()
 
-    def _parseBranches(self, ips: int = 0):
+    def _parseBranches(self, ips: int = 0) -> int:
+        """
+        Parse branch structures in the SMILES string.
+
+        Identifies and processes branching atoms (atoms with more than two bonds)
+        denoted by parentheses in SMILES notation. Stores branch connectivity
+        information for later bond establishment.
+
+        Parameters
+        ----------
+        ips : int, optional
+            Starting position for search in the SMILES string. Default is 0.
+
+        Returns
+        -------
+        int
+            Total number of branches found in the molecule.
+
+        Notes
+        -----
+        - Branches are denoted by parentheses in SMILES: atom(branch1)(branch2).
+        - Each branch record contains: [branch_root_atom_index, branch_atom_indices].
+        - Branch atoms are identified by their positions in the SMILES string.
+        - Results are stored in self.branches list.
+        - Requires self.atoms to be populated first via _parseElements or _parseAtoms.
+        - Must be called before _parseBonds to establish branch connectivity.
+
+        """
         ipe = ips - 1
         smile = self._spc
         atpos = [atom[-1] for atom in self.atoms]
@@ -860,7 +1223,39 @@ class Smiles(object):
 
     # end of _parseBranches()
 
-    def _listNumbers(self, record: str = "", be_verbose=False):
+    def _listNumbers(self, record: str = "", verbose: bool = False) -> list[int]:
+        """
+        Extract and concatenate digit sequences from SMILES string.
+
+        Finds all numeric characters and groups consecutive numbers into
+        multi-digit numbers for ring closure identification.
+
+        Parameters
+        ----------
+        record : str, optional
+            The SMILES string to parse. If empty, uses self._spc. Default is empty string.
+        verbose : bool, optional
+            Flag to control verbosity (currently unused). Default is False.
+
+        Returns
+        -------
+        list
+            List of [position, concatenated_number_string, preceding_character] tuples.
+
+        Raises
+        ------
+        SystemExit
+            If the SMILES record starts with a digit (invalid SMILES syntax).
+
+        Notes
+        -----
+        - Consecutive digits are concatenated into single multi-digit numbers.
+        - Each entry contains position in string, the number(s), and preceding character.
+        - Numbers are compared and merged if they form consecutive digit sequences.
+        - Used to identify ring closure indices in SMILES notation.
+        - Results stored in self.numbers for use by _parseRings methods.
+
+        """
         if len(record) < 1:
             if len(self._spc) > 0:
                 record = self._spc
@@ -899,13 +1294,43 @@ class Smiles(object):
 
     # end of _listNumbers()
 
-    def _parseRings(self, ips: int = 0):
+    def _parseRings(self, ips: int = 0) -> int:
+        """
+        Parse ring closures using a dedicated algorithm.
+
+        Identifies ring structures in the SMILES string using ring closure
+        indices (numbers). Determines which atoms belong to each ring and
+        handles ring atom ordering and branch exclusions.
+
+        Parameters
+        ----------
+        ips : int, optional
+            Starting position for search (currently unused). Default is 0.
+
+        Returns
+        -------
+        int
+            Total number of distinct rings found in the molecule.
+
+        Notes
+        -----
+        - Requires self.numbers to be populated first via _listNumbers.
+        - Requires self.atoms and self.branches to be populated before parsing.
+        - Ring closure indices are numeric markers in SMILES notation.
+        - Each ring record contains: [ring_number, atom_list, additional_info].
+        - Ring atoms are identified and sorted; branch atoms are excluded.
+        - Results stored in self.rings list.
+        - Uses pre-sorting by subgraph size to minimize overlapping rings.
+        - Final sorting is done by first ring atom index.
+
+        """
+
         if len(self.numbers) < 1:
             if (
-                len(self._listNumbers(be_verbose=True)) < 1
+                len(self._listNumbers(verbose=True)) < 1
             ):  # no numbers => no rings
                 return 0
-            # if len(self._listNumbers(be_verbose=True)) % 2 != 0:
+            # if len(self._listNumbers(verbose=True)) % 2 != 0:
             #    logger.error(f"Invalid specs for rings - "
             #          f"odd number of rings found - FULL STOP!")
             #    sys.exit(1)
@@ -1045,7 +1470,36 @@ class Smiles(object):
 
     # end of _parseRings()
 
-    def _parseRings0(self, ips: int = 0):
+    def _parseRings0(self, ips: int = 0) -> int:
+        """
+        Parse ring closures (alternative algorithm).
+
+        Alternative ring parsing algorithm using a different approach to identify
+        ring structures. Determines which atoms belong to each ring, handles atom
+        ordering, and excludes atoms belonging to branches.
+
+        Parameters
+        ----------
+        ips : int, optional
+            Starting position (currently unused). Default is 0.
+
+        Returns
+        -------
+        int
+            Total number of distinct rings found in the molecule.
+
+        Notes
+        -----
+        - Requires self.numbers, self.atoms, and self.branches to be populated.
+        - Uses ring closure index markers (digits 0-9) in SMILES notation.
+        - Each ring record: [ring_number, atom_list, position_range, SMILES_substring].
+        - Ring atoms are identified, sorted, and deduplicated across overlapping rings.
+        - Branch atoms are explicitly excluded from ring membership.
+        - Pre-sorting by subgraph size optimizes ring identification.
+        - Final sorting by first atom index for consistent ordering.
+
+        """
+
         ipc = [ips, ips, ips, ips, ips, ips, ips, ips, ips, ips]
         while True:
             nend = len(self.rings)
@@ -1165,12 +1619,61 @@ class Smiles(object):
     # end of _parseRings0()
 
     # TODO: add chirality parser
-    def _parseChirality(self):
+    def _parseChirality(self) -> int:
+        """
+        Parse stereochemical information (chirality) from SMILES.
+
+        Placeholder method for parsing chirality indicators (@ and @@ symbols)
+        from SMILES notation for stereochemical assignment.
+
+        Notes
+        -----
+        - Not implemented yet; reserved for future development.
+        - SMILES notation uses @ for counter-clockwise (CCW) and @@ for clockwise (CW).
+        - Would require Integration with atom stereochemistry determination.
+        - Chirality data would need to be assigned to individual atoms.
+
+        """
         pass
 
     # end of _parseChirality()
 
-    def _parseRunits(self, ips: int = 0):
+    def _parseRunits(self, ips: int = 0) -> int:
+        """
+        Parse repeated units (polymer blocks) in SMILES notation.
+
+        Identifies and processes repeat unit (R-unit) blocks in extended SMILES
+        notation (BigSMILES-inspired), denoted by curly braces with repetition counts.
+
+        Parameters
+        ----------
+        ips : int, optional
+            Starting position for search (currently unused). Default is 0.
+
+        Returns
+        -------
+        int
+            Total number of repeat units found in the molecule.
+
+        Raises
+        ------
+        SystemExit
+            If repeat unit syntax is invalid, including:
+            - Missing repetition count after closing brace
+            - Mismatched curly braces
+            - Inconsistent entry and exit atoms
+
+        Notes
+        -----
+        - Repeat units denoted by curly braces: {block}n (e.g., {C}5 for 5 carbons).
+        - Each R-unit record: [root_atom, atom_list, position_info, repeat_count, padding].
+        - Entry and exit atoms of R-units must be of the same element.
+        - Consistency checks ensure valid repeat unit bonding.
+        - Overlapping R-units are detected and deduplicated.
+        - Functions similarly to branches but with repetition semantics.
+        - BigSMILES standard adherence is not fully implemented (could be extended).
+
+        """
         ipe = ips - 1
         smile = self._spc
         atpos = [atom[-1] for atom in self.atoms]
@@ -1346,7 +1849,30 @@ class Smiles(object):
 
     # end of _parseRunits()
 
-    def _parseProperty(self, type=None):
+    def _parseProperty(self, type: str | None = None) -> int:
+        """
+        Count occurrences of a requested feature in the SMILES string.
+
+        This helper dispatches to the appropriate parser based on the
+        feature name (e.g. "bonds", "rings", "elements") and returns
+        the number of items detected.
+
+        Parameters
+        ----------
+        type : str
+            Name of the feature to parse; must be one of ``self._features``.
+
+        Returns
+        -------
+        int
+            Number of occurrences of the requested feature.
+
+        Raises
+        ------
+        SystemExit
+            If ``type`` is missing, unrecognised, or if an internal parser
+            encounters an error.
+        """
         if isinstance(type, str):
             if type in self._features:
                 it = self._features.index(type)
@@ -1397,9 +1923,44 @@ class Smiles(object):
 
     # end of _parseProperty()
 
-    def getTopology(
-        self, smile: str = "", name: str = "", withHatoms=True, verbose=False
-    ):
+    def getTopology(self,
+        smile: str = "", 
+        name: str = "", 
+        withHatoms: bool = True, 
+        verbose: bool = False,
+    ) -> dict:
+        """
+        Parse SMILES notation and build a topology dictionary.
+
+        The topology describes each atom's element type, valency, charge,
+        bonded neighbours, and other structural metadata. If ``smile`` or
+        ``name`` arguments are provided they replace the object's stored
+        specifications before parsing.
+
+        Parameters
+        ----------
+        smile : str, optional
+            SMILES string to parse. If empty, the object's existing string is used.
+        name : str, optional
+            Short identifier for the molecule (formula, common name, etc.).
+            If not provided, the object's stored name is required.
+        withHatoms : bool, optional
+            Include implicit hydrogen counts in the topology. Defaults to True.
+        verbose : bool, optional
+            Enable additional logging. Defaults to False.
+
+        Returns
+        -------
+        dict
+            A topology dictionary where keys are atom indices and values are
+            metadata dictionaries (valency, charge, bonds, rings, etc.).
+
+        Raises
+        ------
+        SystemExit
+            If required SMILES string or name is missing or parsing fails.
+        """
+
         # class_method = f"{self.__class__.__name__}.getTopology()"
         class_method = f"{self.getTopology.__qualname__}()"
 
@@ -1703,79 +2264,152 @@ class Smiles(object):
 
     # end of getTopology()
 
-    def getTetraC(self, xsign=1.0, is_norm=True):
-        rvecs = []  # [Vec3(0.0,0.0,0.0)]
-        rvecs.append(
-            Vec3(xsign, -1.0, -1.0)
-        )  # the 'core' bond looking backwards
+    def getTetraC(self, xsign: float = 1.0, is_norm: bool = True) -> list[Vec3]:
+        """
+        Return relative vectors for a canonical tetrahedral geometry.
+
+        The geometry is oriented with a "primary" bond along the x-axis.
+        Optionally normalises the vectors to unit length.
+
+        Parameters
+        ----------
+        xsign : float, optional
+            Direction sign of the primary bond along x (1.0 or -1.0).
+            Defaults to 1.0.
+        is_norm : bool, optional
+            If True, normalise all output vectors. Defaults to True.
+
+        Returns
+        -------
+        list of Vec3
+            Four `Vec3` objects representing bond directions in 3D space.
+        """
+        rvecs = []
+        # the 'primary' bond pointing backward
+        rvecs.append(Vec3(xsign, -1.0, -1.0))
         rvecs.append(Vec3(-xsign, -1.0, 1.0))
         rvecs.append(Vec3(-xsign, 1.0, -1.0))
-        rvecs.append(Vec3(xsign, 1.0, 1.0))  # the 'core' bond looking forwards
+        rvecs.append(Vec3(xsign, 1.0, 1.0))
+        # the 'primary' bond pointing forward
         if is_norm:
             norm = 2.0 * sqrt(2.0)
             rvecs[0] /= norm
             rvecs[1] /= norm
             rvecs[2] /= norm
             rvecs[3] /= norm
-            # rvecs[4] /= norm
         return rvecs
 
     # end of getTetraC(self):
 
-    def getTetraT(self, zsign=1.0, xsign=1.0, ysign=1.0):
-        rvecs = []  # [Vec3(0.0, 0.0, 0.0)]
+    def getTetraT(self, zsign: float = 1.0, xsign: float = 1.0, ysign: float = 1.0) -> list[Vec3]:
+        """
+        Return rotated tetrahedral bond vectors.
+
+        Similar to :meth:`getTetraC` but with separate sign control for each
+        axis. Useful for generating torsion‐varied bond directions.
+
+        Parameters
+        ----------
+        zsign, xsign, ysign : float, optional
+            Direction multipliers for each axis. Defaults to 1.0.
+
+        Returns
+        -------
+        list of Vec3
+            Four `Vec3` objects representing bond directions.
+        """
+        rvecs = []
         xtetra = 1.0 / 3.0
         ytetra = sqrt(2.0 * xtetra)
         ztetra = sqrt(2.0) * xtetra * zsign
         xtetra *= xsign
         ytetra *= ysign
-        rvecs.append(
-            Vec3(-xtetra, 0.0, ztetra * 2.0)
-        )  # the 'core' bond looking backwards
+        # the 'primary' bond pointing backwards
+        rvecs.append(Vec3(-xtetra, 0.0, ztetra * 2.0)) 
         rvecs.append(Vec3(-xtetra, ytetra, -ztetra))
         rvecs.append(Vec3(-xtetra, -ytetra, -ztetra))
-        rvecs.append(Vec3(xsign, 0.0, 0.0))  # the 'core' bond looking forwards
+        rvecs.append(Vec3(xsign, 0.0, 0.0))
+        # the 'primary' bond pointing forwards
         return rvecs
 
     # end of getTetraT()
 
-    def getTetraO(self, zsign=1.0, xsign=1.0, ysign=1.0):
-        rvecs = []  # [Vec3(0.0, 0.0, 0.0)]
+    def getTetraO(self, zsign: float = 1.0, xsign: float = 1.0, ysign: float = 1.0) -> list[Vec3]:
+        """
+        Return alternative tetrahedral vectors with one bond inverted.
+
+        Parameters
+        ----------
+        zsign, xsign, ysign : float, optional
+            Axis sign multipliers, defaults to 1.0.
+
+        Returns
+        -------
+        list of Vec3
+            Four `Vec3` bond direction vectors.
+        """
+        rvecs = []
         xtetra = 1.0 / 3.0
         ytetra = sqrt(2.0 * xtetra)
         ztetra = sqrt(2.0) * xtetra * zsign
         xtetra *= xsign
         ytetra *= ysign
-        rvecs.append(
-            Vec3(-xtetra, 0.0, ztetra * 2.0)
-        )  # the 'core' bond looking backwards
-        rvecs.append(Vec3(xsign, 0.0, 0.0))  # the 'core' bond looking forwards
+        # the 'primary' bond pointing backwards
+        rvecs.append(Vec3(-xtetra, 0.0, ztetra * 2.0))
+        rvecs.append(Vec3(xsign, 0.0, 0.0))
+        # the 'primary' bond pointing forwards
         rvecs.append(Vec3(-xtetra, ytetra, -ztetra))
         rvecs.append(Vec3(-xtetra, -ytetra, -ztetra))
         return rvecs
 
     # end of getTetraI()
 
-    def getTetraI(self, zsign=1.0, xsign=1.0, ysign=1.0):
+    def getTetraI(self, zsign: float = 1.0, xsign: float = 1.0, ysign: float = 1.0) -> list[Vec3]:
+        """
+        Return tetrahedral vectors with primary bond reversed (interior).
+
+        Parameters
+        ----------
+        zsign, xsign, ysign : float, optional
+            Axis sign multipliers, defaults to 1.0.
+
+        Returns
+        -------
+        list of Vec3
+            Four `Vec3` bond direction vectors.
+        """
         rvecs = []  # [Vec3(0.0, 0.0, 0.0)]
         xtetra = 1.0 / 3.0
         ytetra = sqrt(2.0 * xtetra)
         ztetra = sqrt(2.0) * xtetra * zsign
         xtetra *= xsign
         ytetra *= ysign
-        rvecs.append(
-            Vec3(-xsign, 0.0, 0.0)
-        )  # the 'core' bond looking forwards
-        rvecs.append(
-            Vec3(xtetra, 0.0, -ztetra * 2.0)
-        )  # the 'core' bond looking backwards
+        # the 'primary' bond pointing forwards
+        rvecs.append(Vec3(-xsign, 0.0, 0.0))
+        rvecs.append(Vec3(xtetra, 0.0, -ztetra * 2.0))
+        # the 'primary' bond pointing backwards
         rvecs.append(Vec3(xtetra, ytetra, ztetra))
         rvecs.append(Vec3(xtetra, -ytetra, ztetra))
         return rvecs
 
     # end of getTetraI()
 
-    def getTetraP(self, zsign=1.0, xsign=1.0, ysign=1.0):
+    def getTetraP(self, zsign: float = 1.0, xsign: float = 1.0, ysign: float = 1.0) -> list[Vec3]:
+        """
+        Return perturbed tetrahedral vectors including a pentagonal offset.
+
+        Primarily used for handling penta‑coordinated centres.
+
+        Parameters
+        ----------
+        zsign, xsign, ysign : float, optional
+            Axis sign multipliers, defaults to 1.0.
+
+        Returns
+        -------
+        list of Vec3
+            Four `Vec3` vectors representing bond directions.
+        """
         rvecs = []  # [Vec3(0.0, 0.0, 0.0)]
         xpenta = xsign * cos(108.0 * Pi / 180.0)  # 1.0/3.0
         zpenta = zsign * sin(108.0 * Pi / 180.0)
@@ -1784,66 +2418,124 @@ class Smiles(object):
         ztetra = sqrt(2.0) * xtetra * zsign
         xtetra *= xsign
         ytetra *= ysign
-        # rvecs.append(Vec3(-xtetra,     0.0,  ztetra*2.0))  # the 'core' bond looking backwards
-        rvecs.append(
-            Vec3(xpenta, 0.0, zpenta)
-        )  # the 'core' bond looking backwards
-        rvecs.append(Vec3(xsign, 0.0, 0.0))  # the 'core' bond looking forwards
+        # the 'primary' bond pointing backwards
+        rvecs.append(Vec3(xpenta, 0.0, zpenta))
+        rvecs.append(Vec3(xsign, 0.0, 0.0))
+        # the 'primary' bond pointing forwards
         rvecs.append(Vec3(-xtetra, ytetra, -ztetra))
         rvecs.append(Vec3(-xtetra, -ytetra, -ztetra))
         return rvecs
 
     # end of getTetraI()
 
-    def getTriplet(self, zsign=1.0, xsign=1.0):
+    def getTriplet(self, zsign: float = 1.0, xsign: float = 1.0) -> list[Vec3]:
+        """
+        Return planar triplet bond vectors with specified orientation.
+
+        Parameters
+        ----------
+        zsign, xsign : float, optional
+            Axis sign multipliers used to mirror the arrangement. Defaults 1.0.
+
+        Returns
+        -------
+        list of Vec3
+            Three `Vec3` objects giving directions of the triplet.
+        """
         rvecs = []  # [Vec3(0.0, 0.0, 0.0)]
         Pi2o3 = TwoPi / 3.0  # 120 degrees
-        rvecs.append(
-            Vec3(xsign * cos(Pi2o3), 0.0, zsign * sin(Pi2o3))
-        )  # the default 'core' bond looking backwards
+        # the 'primary' bond pointing backwards
+        rvecs.append(Vec3(xsign * cos(Pi2o3), 0.0, zsign * sin(Pi2o3)))
         rvecs.append(Vec3(xsign * cos(Pi2o3), 0.0, -zsign * sin(Pi2o3)))
-        rvecs.append(
-            Vec3(xsign, 0.0, 0.0)
-        )  # the default 'core' bond looking forwards
+        rvecs.append(Vec3(xsign, 0.0, 0.0))
+        # the 'primary' bond pointing forwards
         return rvecs
 
     # end of getTriplet()
 
-    def getTripletO(self, zsign=1.0, xsign=1.0):
+    def getTripletO(self, zsign: float = 1.0, xsign: float = 1.0) -> list[Vec3]:
+        """
+        Return planar triplet vectors with orientation offset (OX variant).
+
+        Parameters
+        ----------
+        zsign, xsign : float, optional
+            Axis sign multipliers. Defaults to 1.0.
+
+        Returns
+        -------
+        list of Vec3
+            Three `Vec3` bond direction vectors.
+        """
         rvecs = []  # [Vec3(0.0, 0.0, 0.0)]
         Pi2o3 = TwoPi / 3.0  # 120 degrees
-        rvecs.append(
-            Vec3(xsign * cos(Pi2o3), 0.0, zsign * sin(Pi2o3))
-        )  # the default 'core' bond looking backwards
-        rvecs.append(
-            Vec3(xsign, 0.0, 0.0)
-        )  # the default 'core' bond looking forwards
+        # the 'primary' bond pointing backwards
+        rvecs.append(Vec3(xsign * cos(Pi2o3), 0.0, zsign * sin(Pi2o3)))  
+        rvecs.append(Vec3(xsign, 0.0, 0.0))
+        # the 'primary' bond pointing forwards
         rvecs.append(Vec3(xsign * cos(Pi2o3), 0.0, -zsign * sin(Pi2o3)))
         return rvecs
 
     # end of getTriplet()
 
-    def getTripletI(self, zsign=1.0, xsign=1.0):
+    def getTripletI(self, zsign: float = 1.0, xsign: float = 1.0) -> list[Vec3]:
+        """
+        Return inverted planar triplet bond vectors (primary bond reversed).
+
+        Parameters
+        ----------
+        zsign, xsign : float, optional
+            Axis sign multipliers. Defaults to 1.0.
+
+        Returns
+        -------
+        list of Vec3
+            Three `Vec3` vectors representing bond directions.
+        """
         rvecs = []  # [Vec3(0.0, 0.0, 0.0)]
         Pi2o3 = TwoPi / 3.0  # 120 degrees
-        rvecs.append(
-            Vec3(-xsign, 0.0, 0.0)
-        )  # the default 'core' bond looking forwards
-        rvecs.append(
-            Vec3(-xsign * cos(Pi2o3), 0.0, -zsign * sin(Pi2o3))
-        )  # the default 'core' bond looking backwards
+        # the 'primary' bond pointing forwards
+        rvecs.append(Vec3(-xsign, 0.0, 0.0))
+        rvecs.append(Vec3(-xsign * cos(Pi2o3), 0.0, -zsign * sin(Pi2o3)))
+        # the 'primary' bond pointing backwards
         rvecs.append(Vec3(-xsign * cos(Pi2o3), 0.0, zsign * sin(Pi2o3)))
         return rvecs
 
     # end of getTriplet()
 
-    def idBondPair(
-        self,
+    def idBondPair(self,
         atype: str = "",
         btype: str = "",
         brank: float = 1.0,
-        verbose=False,
-    ):
+        verbose: bool = False,
+    ) -> int:
+        """
+        Look up bond type index for a pair of atom species and rank.
+
+        Searches ``Chemistry.ebonds`` for a matching unordered atom pair and
+        bond rank.
+
+        Parameters
+        ----------
+        atype : str
+            Symbol of the first atom (e.g. 'C', 'O').
+        btype : str
+            Symbol of the second atom.
+        brank : float, optional
+            Bond rank/order to match. Defaults to 1.0 (single bond).
+        verbose : bool, optional
+            If True, emit debug logging. Defaults to False.
+
+        Returns
+        -------
+        int
+            Index into the `Chemistry.ebonds` table corresponding to the bond.
+
+        Raises
+        ------
+        SystemExit
+            If no matching bond entry is found.
+        """
         apair = atype + ", " + btype
         blist = list(Chemistry.ebonds.values())
         if verbose:
@@ -1870,7 +2562,27 @@ class Smiles(object):
 
     # end of idBondPair()
 
-    def getBondRank(self, ia: int = 0, ib: int = 0):
+    def getBondRank(self, ia: int = 0, ib: int = 0) -> float:
+        """
+        Retrieve bond order/rank between two atoms by index.
+
+        Parameters
+        ----------
+        ia : int
+            Index of first atom in ``self.atoms``.
+        ib : int
+            Index of second atom.
+
+        Returns
+        -------
+        float
+            Bond rank (e.g. 1.0, 2.0, 1.5) if bond exists.
+
+        Raises
+        ------
+        SystemExit
+            If the specified atom pair is not bonded.
+        """
         if ia > ib:
             ic = ib
             ib = ia
@@ -1890,7 +2602,30 @@ class Smiles(object):
 
     # end of getBondRank()
 
-    def getBondFeatures0(self, ia: int = 0, ja: int = 0, verbose=False):
+    def getBondFeatures0(self, ia: int = 0, ja: int = 0, verbose: bool = False) -> tuple:
+        """
+        Return basic bond features for an atom index pair.
+
+        This low‑level helper obtains types, rank, and distance for the bond.
+
+        Parameters
+        ----------
+        ia : int
+            First atom index.
+        ja : int
+            Second atom index.
+        verbose : bool, optional
+            Enable debug logging. Defaults to False.
+
+        Returns
+        -------
+        tuple
+            ``(atype, btype, rank, distance)`` describing the bond.
+
+        Raises
+        ------
+        (inherited from underlying lookup methods)
+        """
         typei = self.topology[ia][0]
         typej = self.topology[ja][0]
         brank = self.getBondRank(ia, ja)
@@ -1908,7 +2643,27 @@ class Smiles(object):
 
     # end of getBondFeatures0()
 
-    def getBondFeatures(self, ia: int = 0, ib: int = 0, verbose=False):
+    def getBondFeatures(self, ia: int = 0, ib: int = 0, verbose: bool = False) -> tuple:
+        """
+        Return full bond features for a given atom index pair.
+
+        Extracts atom types, bond rank, distance and display string from
+        the internal ``self.bonds`` list.
+
+        Parameters
+        ----------
+        ia : int
+            First atom index.
+        ib : int
+            Second atom index.
+        verbose : bool, optional
+            Enable logging; currently unused. Defaults to False.
+
+        Returns
+        -------
+        tuple
+            ``(atype, btype, rank, distance)`` describing the bond.
+        """
         atype = self.topology[ia][0]
         btype = self.topology[ib][0]
         if ia > ib:
@@ -1929,7 +2684,23 @@ class Smiles(object):
         )
         return atype, btype, brank, bdist
 
-    def genMolRing(self, ir: int = 0):
+    def genMolRing(self, ir: int = 0) -> Molecule:
+        """
+        Generate a `Molecule` object representing a ring structure.
+
+        Converts the internal ring description at index ``ir`` into a
+        `Molecule` instance with appropriate geometry and atom types.
+
+        Parameters
+        ----------
+        ir : int, optional
+            Index of the ring within ``self.rings``. Defaults to 0.
+
+        Returns
+        -------
+        Molecule
+            Newly created molecule object for the specified ring.
+        """
         # class_method = f"{self.__class__.__name__}.genMolRing()"
 
         ringmol = Molecule(ir, aname=self.rings[ir][-1], atype="RING")
@@ -2001,7 +2772,7 @@ class Smiles(object):
                 f" type = {atype}, ibond = {ibond} rvecO = {rvecO}"
             )
 
-            ringvecs.append(rvecO)  # first, put in the current 'core' atom
+            ringvecs.append(rvecO)  # first, put in the current 'primary' atom
             ringmol.addItem(Atom(aname, atype, aindx=nring, arvec=rvecO))
 
             if mbonds == 4 or not isAroma:  # tetrahedral bonding
@@ -2058,7 +2829,7 @@ class Smiles(object):
                 else:
                     logger.error(
                         f"Atom # {mi} ({nring}) of type '{atype}' "
-                        f"(not 'O') with 2 'core' bonds is a member of a "
+                        f"(not 'O') with 2 'primary' bonds is a member of a "
                         f"{mring}-membered ring (not allowed) "
                         "- FULL STOP!"
                     )
@@ -2067,7 +2838,7 @@ class Smiles(object):
                 logger.error(
                     f"Atom # {mi} ({nring}) of type '{atype} "
                     f"found to be a member of a {mring}-membered ring has less"
-                    " than 2 'core' bonds (not allowed) "
+                    " than 2 'primary' bonds (not allowed) "
                     "- FULL STOP!"
                 )
                 sys.exit(-12)
@@ -2111,7 +2882,7 @@ class Smiles(object):
                 irc = ib + 1
                 if (
                     irc < 2
-                ):  # the first bond vector always points at the position of the next 'core' atom
+                ):  # the first bond vector always points at the position of the next 'primary' atom
                     rvecO = rvecsT[irc] * adist + rvecO
                     rvecP = rvecsT[irc]
                 else:  # if ib < hatoms:  # all the bond vectors except the first are 'stubs' for H-toms or branches
@@ -2148,8 +2919,23 @@ class Smiles(object):
 
     # end of genMolRing()
 
-    # Generate a generic in-plane 6 membered ring
-    def genRingC6P(self, ir: int = 0):
+    def genRingC6P(self, ir: int = 0) -> list[Vec3]:
+        """
+        Generate coordinates for a generic planar six-membered ring.
+
+        The ring is constructed in the molecular plane and is not
+        aromatic. Useful as a template for cyclohexane-like rings.
+
+        Parameters
+        ----------
+        ir : int, optional
+            Index of the ring in ``self.rings`` to generate. Defaults to 0.
+
+        Returns
+        -------
+        list of Vec3
+            Cartesian vectors for each atom position in the ring.
+        """
         # class_method = f"{self.__class__.__name__}.genRingC6P()"
 
         ringmol = Molecule(ir, aname=self.rings[ir][-1], atype="ARNG")
@@ -2172,7 +2958,7 @@ class Smiles(object):
                 f"name = {aname}, type = {atype}, ibond = {im+1}, rvecO = {rvecO}"
             )
 
-            ringvecs.append(rvecO)  # first, put in the current 'core' atom
+            ringvecs.append(rvecO)  # first, put in the current 'primary' atom
             ringmol.addItem(Atom(aname, atype, aindx=im, arvec=rvecO))
 
             rvecsT = self.getTripletO()
@@ -2212,7 +2998,7 @@ class Smiles(object):
                 irc = ib + 1
                 if (
                     irc < 2
-                ):  # the first bond vector always points at the position of the next 'core' atom
+                ):  # the first bond vector always points at the position of the next 'primary' atom
                     rvecO = rvecsT[irc] * bdist + rvecO
                     rvecP = rvecsT[irc]
                 # skip H-atom stubs - to be populated later on
@@ -2243,7 +3029,24 @@ class Smiles(object):
 
     # end of genRingC6P()
 
-    def genRingC6A(self, ir: int = 0):
+    def genRingC6A(self, ir: int = 0) -> list[Vec3]:
+        """
+        Generate coordinates for a planar six-membered aromatic ring.
+
+        Produces a typical benzene-like geometry with alternating bond
+        character. The aromatic ring is placed in plane and scaled by
+        average bond lengths.
+
+        Parameters
+        ----------
+        ir : int, optional
+            Index of the ring in ``self.rings`` to generate. Defaults to 0.
+
+        Returns
+        -------
+        list of Vec3
+            Cartesian vectors for each atom position in the ring.
+        """
         # class_method = f"{self.__class__.__name__}.genRingC6A()"
 
         ringmol = Molecule(ir, aname=self.rings[ir][-1], atype="ARNG")
@@ -2265,7 +3068,7 @@ class Smiles(object):
                 f"name = {aname}, type = {atype}, ibond = {im+1}, rvecO = {rvecO}"
             )
 
-            ringvecs.append(rvecO)  # first, put in the current 'core' atom
+            ringvecs.append(rvecO)  # first, put in the current 'primary' atom
             ringmol.addItem(Atom(aname, atype, aindx=im, arvec=rvecO))
 
             rvecsT = self.getTripletO()
@@ -2305,7 +3108,7 @@ class Smiles(object):
                 irc = ib + 1
                 if (
                     irc < 2
-                ):  # the first bond vector always points at the position of the next 'core' atom
+                ):  # the first bond vector always points at the position of the next 'primary' atom
                     rvecO = rvecsT[irc] * bdist + rvecO
                     rvecP = rvecsT[irc]
                 else:  # if ib < hatoms:  # all the bond vectors except the first are 'stubs' for H-toms or branches
@@ -2342,7 +3145,24 @@ class Smiles(object):
 
     # end of genRingC6A()
 
-    def genRingC6B(self, ir: int = 0):
+    def genRingC6B(self, ir: int = 0) -> list[Vec3]:
+        """
+        Generate coordinates for a six-membered boat‑conformation ring.
+
+        The ring departs from planarity to model the "boat" conformer of
+        cyclohexane. Out-of-plane displacements are applied to the atom
+        positions according to the SMILES topology at index ``ir``.
+
+        Parameters
+        ----------
+        ir : int, optional
+            Index of the ring in ``self.rings`` to generate. Defaults to 0.
+
+        Returns
+        -------
+        list of Vec3
+            Cartesian vectors for each atom position in the ring.
+        """
         # class_method = f"{self.__class__.__name__}.genRingC6B()"
 
         ringmol = Molecule(ir, aname=self.rings[ir][-1], atype="BRNG")
@@ -2364,7 +3184,7 @@ class Smiles(object):
                 f"name = {aname}, type = {atype}, ibond = {im+1}, rvecO = {rvecO}"
             )
 
-            ringvecs.append(rvecO)  # first, put in the current 'core' atom
+            ringvecs.append(rvecO)  # first, put in the current 'primary' atom
             ringmol.addItem(Atom(aname, atype, aindx=im, arvec=rvecO))
 
             rvecsT = self.getTetraO()
@@ -2433,7 +3253,7 @@ class Smiles(object):
                 irc = ib + 1
                 if (
                     irc < 2
-                ):  # the first bond vector always points at the position of the next 'core' atom
+                ):  # the first bond vector always points at the position of the next 'primary' atom
                     rvecO = rvecsT[irc] * bdist + rvecO
                     rvecP = rvecsT[irc]
                 else:  # if ib < hatoms:  # all the bond vectors except the first are 'stubs' for H-toms or branches
@@ -2470,7 +3290,23 @@ class Smiles(object):
 
     # end of genRingC6B()
 
-    def genRingC6C(self, ir: int = 0):
+    def genRingC6C(self, ir: int = 0) -> list[Vec3]:
+        """
+        Generate coordinates for a six‑membered chair‑conformation ring.
+
+        Models the low‑energy cyclohexane chair geometry with alternating axial
+        and equatorial bond vectors derived from the SMILES ring topology.
+
+        Parameters
+        ----------
+        ir : int, optional
+            Index of the ring in ``self.rings`` to generate. Defaults to 0.
+
+        Returns
+        -------
+        list of Vec3
+            Cartesian vectors for each atom position in the ring.
+        """
         # class_method = f"{self.__class__.__name__}.genRingC6C()"
 
         ringmol = Molecule(ir, aname=self.rings[ir][-1], atype="CRNG")
@@ -2492,7 +3328,7 @@ class Smiles(object):
                 f"name = {aname}, type = {atype}, ibond = {im+1}, rvecO = {rvecO}"
             )
 
-            ringvecs.append(rvecO)  # first, put in the current 'core' atom
+            ringvecs.append(rvecO)  # first, put in the current 'primary' atom
             ringmol.addItem(Atom(aname, atype, aindx=im, arvec=rvecO))
 
             rvecsT = self.getTetraO()
@@ -2547,7 +3383,7 @@ class Smiles(object):
                 irc = ib + 1
                 if (
                     irc < 2
-                ):  # the first bond vector always points at the position of the next 'core' atom
+                ):  # the first bond vector always points at the position of the next 'primary' atom
                     rvecO = rvecsT[irc] * bdist + rvecO
                     rvecP = rvecsT[irc]
                 else:  # if ib < hatoms:  # all the bond vectors except the first are 'stubs' for H-toms or branches
@@ -2585,7 +3421,23 @@ class Smiles(object):
 
     # end of genRingC6C()
 
-    def genRingC5P(self, ir: int = 0):
+    def genRingC5P(self, ir: int = 0) -> list[Vec3]:
+        """
+        Generate coordinates for a planar five-membered ring.
+
+        Typical for cyclopentane and related structures, the ring is kept
+        in-plane with uniform bond lengths.
+
+        Parameters
+        ----------
+        ir : int, optional
+            Index of the ring in ``self.rings`` to generate. Defaults to 0.
+
+        Returns
+        -------
+        list of Vec3
+            Cartesian vectors for each atom position in the ring.
+        """
         # class_method = f"{self.__class__.__name__}.genRingC5P()"
 
         ringmol = Molecule(ir, aname=self.rings[ir][-1], atype="PENT")
@@ -2608,7 +3460,7 @@ class Smiles(object):
                 f"name = {aname}, type = {atype}, ibond = {im+1}, rvecO = {rvecO}"
             )
 
-            ringvecs.append(rvecO)  # first, put in the current 'core' atom
+            ringvecs.append(rvecO)  # first, put in the current 'primary' atom
             ringmol.addItem(Atom(aname, atype, aindx=im, arvec=rvecO))
 
             rvecsT = self.getTetraP()
@@ -2640,7 +3492,7 @@ class Smiles(object):
                 irc = ib + 1
                 if (
                     irc < 2
-                ):  # the first bond vector always points at the position of the next 'core' atom
+                ):  # the first bond vector always points at the position of the next 'primary' atom
                     rvecO = rvecsT[irc] * bdist + rvecO
                     rvecP = rvecsT[irc]
                 else:  # if ib < hatoms:  # all the bond vectors except the first are 'stubs' for H-toms or branches
@@ -2678,22 +3530,67 @@ class Smiles(object):
 
     # end of genRingC5P()
 
-    def genBranch(
-        self,
+    def genBranch(self,
         ioff: int = 0,
         ib: int = 0,
         ie: int = 0,
-        rvecO: Vec3 = None,
-        rvecP: Vec3 = None,
-        branches=None,
-        dbkinks=[],
-        withHatoms=False,
-        verbose=False,
-        zflip=-1.0,
-    ):  # do nothing by default!
+        rvecO: Vec3 | None = None,
+        rvecP: Vec3 | None = None,
+        branches: list | None = None,
+        dbkinks: list | None = None,
+        withHatoms: bool = False,
+        verbose: bool = False,
+        zflip: float = -1.0,
+    ) -> list[Vec3]:
+        """
+        Generate a molecular branch from a topology sub‑range.
+
+        Walks through the atoms between indices ``ib`` (inclusive) and ``ie``
+        (exclusive) of the current SMILES topology, computing Cartesian
+        coordinates for each atom.  Nested branches specified in
+        ``branches`` are recursively generated.  This is the more robust
+        variant that pre‑computes ring geometry before alignment.
+
+        Parameters
+        ----------
+        ioff : int, optional
+            Offset added to atom indices when naming atoms (default ``0``).
+        ib : int, optional
+            Starting atom index in ``self.topology`` (inclusive).
+        ie : int, optional
+            Ending atom index in ``self.topology`` (exclusive).
+        rvecO : Vec3, optional
+            Origin vector where the first atom of the branch will be placed.
+        rvecP : Vec3, optional
+            Direction vector for the 'primary' bond from the branch root.
+        branches : list, optional
+            Branch specifications; each entry ``[pos, (ibeg, iend)]`` indicates
+            a sub‑branch starting at topology position ``pos``.
+        dbkinks : list, optional
+            Atom types used to introduce kinks around double bonds.
+        withHatoms : bool, optional
+            Whether to explicitly generate hydrogen atoms (default ``False``).
+        verbose : bool, optional
+            Enable detailed logging (default ``False``).
+        zflip : float, optional
+            Sign factor used to flip orientation about the z‑axis (default
+            ``-1.0``).
+
+        Returns
+        -------
+        list of Vec3
+            Updated ``self.molrvecs`` list containing coordinates generated so
+            far.
+        """
+        # do nothing by default!
         # AB: this is the latest variant of the method, pre-generating each ring prior aligning it - more robust but still may fail!
         # class_method = f"{self.__class__.__name__}.genBranch()"
         class_method = f"{self.genBranch.__qualname__}()"
+
+        rvecO = Vec3() if rvecO is None else rvecO
+        rvecP = Vec3() if rvecP is None else rvecP
+        branches = [] if branches is None else branches
+        dbkinks = [] if dbkinks is None else dbkinks
 
         molrings = []
         withKinks = len(dbkinks) > 0
@@ -2880,8 +3777,8 @@ class Smiles(object):
 
                         # mring = len(self.rings[iring][1])  # length of the current ring vector set
                         # nring = int(len(molrings[iring][2]) / mring)  # number of atoms per ring member (group)
-                        # cring = molrings[iring][1]  # index of 'core' atom in focus on the current ring
-                        # catom = cring * nring  # index of 'core' atom vector in the ring vector set
+                        # cring = molrings[iring][1]  # index of 'primary' atom in focus on the current ring
+                        # catom = cring * nring  # index of 'primary' atom vector in the ring vector set
                         # ralign = molrings[iring][2][1] - molrings[iring][2][0]
 
                         # if pring < 0:
@@ -2904,14 +3801,14 @@ class Smiles(object):
                 )  # number of atoms per ring member (group)
                 cring = molrings[iring][
                     1
-                ]  # index of 'core' atom in focus on the current ring
+                ]  # index of 'primary' atom in focus on the current ring
                 catom = (
                     cring * nring
-                )  # index of 'core' atom vector in the ring vector set
+                )  # index of 'primary' atom vector in the ring vector set
                 # ralign = molrings[iring][2][catom+1] - molrings[iring][2][catom]
                 molrings[iring][1] = (
                     cring + 1
-                )  # index of 'core' atom to get in focus next (or bond)
+                )  # index of 'primary' atom to get in focus next (or bond)
 
                 ibond += 1
                 if mip < ie:
@@ -2929,7 +3826,7 @@ class Smiles(object):
 
                 self.molrvecs.append(
                     rvecO
-                )  # first, put in the current 'core' atom
+                )  # first, put in the current 'primary' atom
                 # self.molecule.addItem(Atom(aname, atype, amass=1.0,
                 self.molecule.addItem(
                     Atom(
@@ -3041,7 +3938,7 @@ class Smiles(object):
 
                 self.molrvecs.append(
                     rvecO
-                )  # first, put in the current 'core' atom
+                )  # first, put in the current 'primary' atom
                 # self.molecule.addItem(Atom(aname, atype, amass=1.0,
                 self.molecule.addItem(
                     Atom(
@@ -3060,16 +3957,16 @@ class Smiles(object):
                     # xtetra = 1.0 / 3.0
                     # ytetra = sqrt(2.0 * xtetra)
                     # ztetra = sqrt(2.0) * xtetra * zsign
-                    # rvecs.append(Vec3(-xtetra, 0.0, ztetra * 2.0))  # the 'core' bond looking backwards
+                    # rvecs.append(Vec3(-xtetra, 0.0, ztetra * 2.0))  # the 'primary' bond pointing backwards
                     # rvecs.append(Vec3(-xtetra, ytetra, -ztetra))
                     # rvecs.append(Vec3(-xtetra, -ytetra, -ztetra))
-                    # rvecs.append(Vec3(1.0, 0.0, 0.0))  # the 'core' bond looking forwards
+                    # rvecs.append(Vec3(1.0, 0.0, 0.0))  # the 'primary' bond pointing forwards
                 elif mbonds == 3:  # in-plane triplet bonding
                     rvecsT = self.getTriplet(zsign, xsign)
                     # Pi2o3 = TwoPi / 3.0  # 120 degrees
-                    # rvecs.append(Vec3(cos(Pi2o3), 0.0, zsign * sin(Pi2o3)))  # the default 'core' bond looking backwards
+                    # rvecs.append(Vec3(cos(Pi2o3), 0.0, zsign * sin(Pi2o3)))  # the default 'primary' bond pointing backwards
                     # rvecs.append(Vec3(cos(Pi2o3), 0.0, -zsign * sin(Pi2o3)))
-                    # rvecs.append(Vec3(1.0, 0.0, 0.0))  # the default 'core' bond looking forwards
+                    # rvecs.append(Vec3(1.0, 0.0, 0.0))  # the default 'primary' bond pointing forwards
                 elif (
                     mbonds == 2
                 ):  # linear bonding - might be terminal with hydrogens
@@ -3092,7 +3989,7 @@ class Smiles(object):
                     pass
             # -> if len(rings) > 0: ... else:  # treatment of off-ring atoms
 
-            rvecB = rvecsT[0]  # the current 'core' bond looking backwards
+            rvecB = rvecsT[0]  # the current 'primary' bond pointing backwards
 
             logger.debug(f"Initial  rvecsT = {rvecsT}")
 
@@ -3173,7 +4070,7 @@ class Smiles(object):
                 irc = ir + ic
                 if (
                     ir < hatoms
-                ):  # second, fill in the H-atoms (after the current 'core' atom)
+                ):  # second, fill in the H-atoms (after the current 'primary' atom)
                     if withHatoms:
                         ih += 1
                         natoms += 1
@@ -3218,7 +4115,7 @@ class Smiles(object):
                             )
                 elif (
                     ir >= hatoms
-                ):  # third, store the position of the next 'core' atom
+                ):  # third, store the position of the next 'primary' atom
                     rvecO0 = rvecO
                     rvecP0 = rvecP
                     rvecO = rvecsT[irc] * adist + rvecO
@@ -3342,17 +4239,57 @@ class Smiles(object):
         ioff: int = 0,
         ib: int = 0,
         ie: int = 0,
-        rvecO: Vec3 = None,
-        rvecP: Vec3 = None,
-        branches=None,
-        dbkinks=[],
-        withHatoms=False,
-        verbose=False,
-        zflip=-1.0,
-    ):  # do nothing by default!
+        rvecO: Vec3 | None = None,
+        rvecP: Vec3 | None = None,
+        branches: list | None = None,
+        dbkinks: list | None = None,
+        withHatoms: bool = False,
+        verbose: bool = False,
+        zflip: float = -1.0,
+    ) -> list[Vec3]:
+        """
+        Original branch generator that builds rings on the fly.
+
+        This variant attempts to compute ring geometry dynamically while
+        traversing the branch and may be less robust than :meth:`genBranch`.
+        The parameter semantics are identical to :meth:`genBranch`.
+
+        Parameters
+        ----------
+        ioff : int, optional
+            Offset added to atom indices when naming atoms (default ``0``).
+        ib : int, optional
+            Starting atom index in ``self.topology`` (inclusive).
+        ie : int, optional
+            Ending atom index in ``self.topology`` (exclusive).
+        rvecO : Vec3, optional
+            Origin vector for the branch root.
+        rvecP : Vec3, optional
+            Primary bond direction vector at the branch root.
+        branches : list, optional
+            See :meth:`genBranch`.
+        dbkinks : list, optional
+            Atom types used to introduce kinks around double bonds.
+        withHatoms : bool, optional
+            Include hydrogens if ``True``.
+        verbose : bool, optional
+            Enable detailed logging.
+        zflip : float, optional
+            Orientation flip factor about z‑axis.
+
+        Returns
+        -------
+        list of Vec3
+            Updated ``self.molrvecs`` containing generated coordinates.
+        """
         # AB: this is the original variant of the method, attempting to generate rings 'on the fly' - may fail!
         # class_method = f"{self.__class__.__name__}.genMolBranch()"
         # class_method = f"{self.genMolBranch.__qualname__}()"
+
+        rvecO = Vec3() if rvecO is None else rvecO
+        rvecP = Vec3() if rvecP is None else rvecP
+        branches = [] if branches is None else branches
+        dbkinks = [] if dbkinks is None else dbkinks
 
         withKinks = len(dbkinks) > 0
         ioffset = ioff
@@ -3497,7 +4434,7 @@ class Smiles(object):
 
             self.molrvecs.append(
                 rvecO
-            )  # first, put in the current 'core' atom
+            )  # first, put in the current 'primary' atom
             # self.molecule.addItem(Atom(aname, atype, amass=1.0,
             self.molecule.addItem(
                 Atom(
@@ -3515,10 +4452,10 @@ class Smiles(object):
                 # xtetra = 1.0 / 3.0
                 # ytetra = sqrt(2.0 * xtetra)
                 # ztetra = sqrt(2.0) * xtetra * zsign
-                # rvecs.append(Vec3(-xtetra, 0.0, ztetra * 2.0))  # the 'core' bond looking backwards
+                # rvecs.append(Vec3(-xtetra, 0.0, ztetra * 2.0))  # the 'primary' bond pointing backwards
                 # rvecs.append(Vec3(-xtetra, ytetra, -ztetra))
                 # rvecs.append(Vec3(-xtetra, -ytetra, -ztetra))
-                # rvecs.append(Vec3(1.0, 0.0, 0.0))  # the 'core' bond looking forwards
+                # rvecs.append(Vec3(1.0, 0.0, 0.0))  # the 'primary' bond pointing forwards
                 if iring > -1 and not isAroma:
                     if ibond == 4:
                         rvecsT = self.getTetraT(1.0)
@@ -3550,9 +4487,9 @@ class Smiles(object):
             elif mbonds == 3:  # in-plane triplet bonding
                 rvecsT = self.getTriplet(zsign, xsign)
                 # Pi2o3 = TwoPi / 3.0  # 120 degrees
-                # rvecs.append(Vec3(cos(Pi2o3), 0.0, zsign * sin(Pi2o3)))  # the default 'core' bond looking backwards
+                # rvecs.append(Vec3(cos(Pi2o3), 0.0, zsign * sin(Pi2o3)))  # the default 'primary' bond pointing backwards
                 # rvecs.append(Vec3(cos(Pi2o3), 0.0, -zsign * sin(Pi2o3)))
-                # rvecs.append(Vec3(1.0, 0.0, 0.0))  # the default 'core' bond looking forwards
+                # rvecs.append(Vec3(1.0, 0.0, 0.0))  # the default 'primary' bond pointing forwards
                 if iring > -1 and isAroma and ibond == 1:
                     rvecsT = self.getTriplet(-zsign, -xsign)
                     # rvecsT = self.getTriplet(-1.0, -1.0)
@@ -3591,7 +4528,7 @@ class Smiles(object):
             else:  # no bonds for this atom - ion?
                 pass
 
-            # rvecB = rvecsT[0].arr3()  # the current 'core' bond looking backwards
+            # rvecB = rvecsT[0].arr3()  # the current 'primary' bond pointing backwards
             rvecB = rvecsT[0]
 
             logger.debug(f"Initial  rvecsT = {rvecsT}")
@@ -3675,7 +4612,7 @@ class Smiles(object):
                 irc = ir + ic
                 if (
                     ir < hatoms
-                ):  # second, fill in the H-atoms (after the current 'core' atom)
+                ):  # second, fill in the H-atoms (after the current 'primary' atom)
                     if withHatoms:
                         ih += 1
                         natoms += 1
@@ -3725,7 +4662,7 @@ class Smiles(object):
 
                 elif (
                     ir >= hatoms
-                ):  # third, store the position of the next 'core' atom
+                ):  # third, store the position of the next 'primary' atom
                     rvecO0 = rvecO
                     rvecP0 = rvecP
                     rvecO = rvecsT[irc] * adist + rvecO
@@ -3839,21 +4776,55 @@ class Smiles(object):
 
     # end of genMolBranch()
 
-    def getMolecule(
-        self,
+    def getMolecule(self,
         smile: str = "",
         aname: str = "",
-        dbkinks=[],
-        putHatoms=False,
-        withTopology=False,
-        alignZ=False,
-        is_flatxz=False,
-        verbose=False,
-    ):
+        dbkinks: list | None = None,
+        addHatoms: bool = False,
+        withTopology: bool = False,
+        alignZ: bool = False,
+        is_flatxz: bool = False,
+        verbose: bool = False,
+    ) -> Molecule:
+        """
+        Build and return a :class:`Molecule` corresponding to the SMILES input.
+
+        The result is cached in ``self.molecule``; subsequent calls simply
+        return the existing object.  The method parses the SMILES string,
+        generates any ring/branch coordinates, and can optionally align the
+        molecule or export topology information.
+
+        Parameters
+        ----------
+        smile : str, optional
+            SMILES string to parse. Defaults to ``""``.
+        aname : str, optional
+            Name to assign to the generated molecule.
+        dbkinks : list, optional
+            Atom types that should introduce kinks around double bonds.
+        addHatoms : bool, optional
+            Generate explicit hydrogen atoms if ``True``.
+        withTopology : bool, optional
+            Attach and export topology information if ``True``.
+        alignZ : bool, optional
+            Rotate the molecule so a terminal bond lies along the z-axis.
+        is_flatxz : bool, optional
+            After alignment, flatten the molecule into the XZ plane.
+        verbose : bool, optional
+            Enable verbose logging.
+
+        Returns
+        -------
+        Molecule
+            The generated molecule instance (stored in ``self.molecule``).
+        """
         # class_method = f"{self.__class__.__name__}.getMolecule()"
         # class_method = f"{self.getMolecule.__qualname__}()"
 
+        dbkinks = [] if dbkinks is None else dbkinks
+
         if self.molecule is not None:
+            logger.debug(f"Molecule already generated -> '{self._mol}'")
             return self.molecule
 
         self.getTopology(smile=smile, name=aname, verbose=False)
@@ -3914,50 +4885,39 @@ class Smiles(object):
             rvecPrv,
             blist,
             dbkinks,
-            withHatoms=putHatoms,
+            withHatoms=addHatoms,
             verbose=False,
         )
 
         logger.info(f"Obtained molecule '{self._mol}' coords ...")
 
-        if withTopology:
-            ### Mariam's version - START
-            # self.molecule.setSmlBonds(self.topology)
-            # self.molecule.setSmlAngles(self.topology)
-            ### Mariam's version - END
-
-            # AB's refactor for comprehensive topology setting
-            self.molecule.setSmilesTopology(self.topology)  # , verbose=True)
-
-            # AB: the following is just a test, later will be called from Molecule class
-            if self.molecule.getTopology() is not None:
-                self.molecule.writeITP()
-                self.molecule.writeTop2YAML()
+        # if withTopology:
+        #     ### Mariam's version - START
+        #     # self.molecule.setSmlBonds(self.topology)
+        #     # self.molecule.setSmlAngles(self.topology)
+        #     ### Mariam's version - END
+        #
+        #     # AB's refactor for comprehensive topology setting
+        #     self.molecule.setSmilesTopology(self.topology)  # , verbose=True)
+        #
+        #     # AB: the following is just a test, later should be called from Molecule class
+        #     if self.molecule.getTopology() is not None:
+        #         self.molecule.writeITP()
+        #         self.molecule.writeTop2YAML()
 
         # logger.debug(f"Final SMILES topology ({len(self.topology)}) = {self.topology}")
 
         if alignZ:
             # Align molecule to OZ axis
-            # ovec = self.molecule[-1].getRvec()
-            # bvec = self.molecule[0].getRvec() - ovec
-            # rotM = bvec.getMatrixAligningTo(
-            #     Vec3(0.0, 0.0, 1.0)
-            # )  # rotation matrix to align bvec || zvec
-            # for ia in range(len(self.molecule.items)):
-            #     vec2 = rotM.dot((self.molecule[ia].getRvec() - ovec).arr3())
-            #     self.molecule[ia].setRvec(list(vec2))
-            #tvec = (0.0, 0.0, 1.0)
             self.molecule.alignBoneToVec(
                     avec=Vec3(0.0, 0.0, 1.0),
                     is_flatxz=is_flatxz,
-                    is_invert=False,
-                    be_verbose=verbose,
+                    # is_invert=False,
+                    verbose=verbose,
                     )
             self.molecule.refresh()
-            # self.molecule.moveBy(Vec3(0.5,0.,0.), True)
-            # self.molecule.moveBy(Vec3(-0.5, 0., 0.), True)
 
-        # Output the coordinates to stdout
+        # Output the coordinates to stdout (for debugging)
         # logger.debug(f"# {self.molecule.name} GRO coords from SMILES: {self._spc}")
         # logger.debug(f"{len(self.molecule.items)}")
         # resid = self.molecule.indx+1
@@ -3975,7 +4935,7 @@ class Smiles(object):
             "DLinK",
             "DSPC2",
             "DSPE2",
-            "PASM2",  #'DPPE2',
+            "PASM2",
             "POPI2",
             "POPS2",
             "POPC2",
@@ -3992,6 +4952,21 @@ class Smiles(object):
             "ALC01",
             "ALC31",
         }:
+            """Apply a series of default rotations to align lipid tails.
+
+            Some complex lipid species are defined in the topology without
+            explicit kinks or branch rotations.  When the automatic
+            coordinate generator is used, the two hydrocarbon tails may be
+            oriented arbitrarily, resulting in an unrealistic ``V`` shape or
+            crossed tails.  For a small set of known molecules we remedy
+            this by post‑processing the generated coordinates with a
+            deterministic tail alignment procedure.
+
+            This code only runs when the molecule name matches a hard‑coded
+            list and no explicit kink definitions are provided.  It serves as
+            a fallback to improve the appearance of lipid tails in the
+            absence of more detailed stereochemical information."""
+
             # Align molecule to OZ axis
             ibeg = 0
             iend = -1
@@ -4000,22 +4975,23 @@ class Smiles(object):
                 iend = -8
             logger.debug(
                 f"Start and end = "
-                f"{ibeg} ({self.molecule[ibeg].name}) : {iend} ({self.molecule[iend].name})"
+                f"{ibeg} ({self.molecule[ibeg].name}) : "
+                f"{iend} ({self.molecule[iend].name})"
             )
             ovec = self.molecule[iend].getRvec()
             bvec = self.molecule[ibeg].getRvec() - ovec
-            rotM = bvec.getMatrixAligningTo(
-                Vec3(0.0, 0.0, 1.0)
-            )  # rotation matrix to align bvec || zvec
+            # rotation matrix to align bvec || zvec
+            rotM = bvec.getMatrixAligningTo(Vec3(0.0, 0.0, 1.0))  
             for ia in range(len(self.molecule.items)):
                 vec2 = rotM.dot(
                     (self.molecule[ia].getRvec().arr3() - ovec.arr3())
                 )
                 self.molecule[ia].setRvec(list(vec2))
 
+            # Align tails on the lipid molecule
             rbonds = []
             if self._mol in {"ALC31"}:
-                # rbonds.append((bond_atom1, bond_atom2, end_atom, rot_angle)) -> rotating branch [bond_atom2+1, end_atom]
+                # rbonds.append((bond_atom1, bond_atom2, end_atom, rot_angle))
                 # straighten first tail
                 rbonds.append((5, 6, 29, 120.0))
                 rbonds.append((5, 30, 53, 120.0))
@@ -4035,18 +5011,15 @@ class Smiles(object):
                 rbonds.append((39, 40, 45, -40.0))  # 30.0
                 rbonds.append((39, 46, 53, -120.0))
             elif self._mol in {"ALC01"}:
-                # rbonds.append((bond_atom1, bond_atom2, end_atom, rot_angle)) -> rotating branch [bond_atom2+1, end_atom]
                 # straighten first tail
                 rbonds.append((137, 154, 167, 40.0))
                 rbonds.append((139, 154, 167, -10.0))
             elif self._mol in {"PEGDT"}:
-                # rbonds.append((bond_atom1, bond_atom2, end_atom, rot_angle)) -> rotating branch [bond_atom2+1, end_atom]
                 # straighten first tail
                 rbonds.append((151, 152, 172, 40.0))
                 rbonds.append((152, 153, 172, 60.0))
                 rbonds.append((153, 154, 172, 70.0))
             elif self._mol in {"PEGDS", "PEGDO"}:
-                # rbonds.append((bond_atom1, bond_atom2, end_atom, rot_angle)) -> rotating branch [bond_atom2+1, end_atom]
                 # straighten first tail
                 rbonds.append((31, 32, 52, 100.0))
                 rbonds.append((32, 33, 52, 10.0))
@@ -4057,7 +5030,6 @@ class Smiles(object):
                 rbonds.append((38, 39, 52, -20.0))
                 rbonds.append((39, 40, 52, -20.0))
             elif self._mol == "PEGPO":
-                # rbonds.append((bond_atom1, bond_atom2, end_atom, rot_angle)) -> rotating branch [bond_atom2+1, end_atom]
                 # straighten first tail
                 rbonds.append((31, 32, 50, 100.0))
                 rbonds.append((32, 33, 50, 10.0))
@@ -4068,16 +5040,12 @@ class Smiles(object):
                 rbonds.append((38, 39, 50, -20.0))
                 rbonds.append((39, 40, 50, -20.0))
             elif self._mol == "DLinK":
-                # rbonds.append((bond_atom1, bond_atom2, end_atom, rot_angle)) -> rotating branch [bond_atom2+1, end_atom]
-                # straighten first tail
                 rbonds.append((7, 8, 25, 5.0))
                 rbonds.append((8, 10, 25, 15.0))
                 # rbonds.append((9, 11, 25, -5.0))
                 rbonds.append((26, 28, 43, 20.0))
                 rbonds.append((28, 30, 43, -15.0))
             elif self._mol == "DSPC2":
-                # rbonds.append((bond_atom1, bond_atom2, end_atom, rot_angle)) -> rotating branch [bond_atom2+1, end_atom]
-                # straighten first tail
                 rbonds.append((12, 13, 33, -20.0))
                 rbonds.append((15, 17, 33, -12.0))
                 rbonds.append((18, 19, 33, -12.0))
@@ -4093,7 +5061,6 @@ class Smiles(object):
                 rbonds.append((16, 17, 30, 190.0))
                 rbonds.append((17, 18, 30, -97.0))
             elif self._mol == "POPI2":
-                # avoid bad H-contacts
                 # rbonds.append((0, 1, 1,  90.0))
                 rbonds.append((12, 13, 13, 90.0))
                 # straighten long tail
@@ -4227,22 +5194,13 @@ class Smiles(object):
                     vec2 = rotB.dot(vec1) + ovec.arr3()
                     self.molecule[ia].setRvec(list(vec2))
 
-                # for ia in range(len(self.molecule.items)):
-                #     vec1 = (self.molecule[ia].getRvec() - ovec).arr3()
-                #     vec2 = dot(rotF, vec1)
-                #     self.molecule[ia].setRvec(list(vec2))
-                # ovec = self.molecule[rbm[-1][1]].getRvec()
-                # for ia in range(rbm[-1][1]+1, rbm[-1][2]+1):
-                #     vec2 = (self.molecule[ia].getRvec() - ovec).arr3()
-                #     #vec2 = dot(rotF, vec1)
-                #     vec1 = dot(rotZ, vec2)
-                #     #vec2 = dot(rotB, vec1) + ovec.arr3()
-                #     self.molecule[ia].setRvec(list(vec1))
-                # #ovec = vec0
-                # for ia in range(len(self.molecule.items)):
-                #     vec1 = self.molecule[ia].getRvec().arr3() - ovec
-                #     vec2 = dot(rotB, vec1)
-                #     self.molecule[ia].setRvec(list(vec2))
+                self.molecule.alignBoneToVec(
+                        avec=Vec3(0.0, 0.0, 1.0),
+                        is_flatxz=is_flatxz,
+                        # is_invert=False,
+                        verbose=verbose,
+                        )
+                self.molecule.refresh()
 
         return self.molecule
 

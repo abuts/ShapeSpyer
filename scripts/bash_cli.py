@@ -15,6 +15,7 @@ def call_script(script_name: str, *args, cwd: str | Path | None = None):
         logger.error("The script is not available on Windows")
         return
     
+    script_with_args = script_name + ' ' +  ' '.join(sys.argv[1:])
     scripts_dir = os.path.dirname(os.path.realpath(__file__))
     sys.argv[0] = os.path.join(scripts_dir, script_name)
 
@@ -23,6 +24,8 @@ def call_script(script_name: str, *args, cwd: str | Path | None = None):
         all_args.pop(1)
     all_args.extend(args)
     all_str_args = list(map(str, all_args))
+
+    logger.debug(f"Starting script {all_str_args}")
 
     with Popen(all_str_args, stdout=PIPE, stderr=STDOUT, text=True, cwd=cwd) as process:
         while process.poll() is None:
@@ -33,7 +36,11 @@ def call_script(script_name: str, *args, cwd: str | Path | None = None):
         if stdout is not None:
             logger.info("".join(stdout.readlines()))
 
-        logger.debug(f"Process {all_str_args} terminated with code {process.returncode}")
+        # AB: when used in Jupiter-notebooks this log-message spits the full pwd which
+        # (1) may differ from the target `shapespyer/examples/<UseCase>` 
+        # (2) should not be seen in public repository!
+        #logger.debug(f"Process {all_str_args} terminated with code {process.returncode}")
+        logger.debug(f"Command '{script_with_args}' terminated with code {process.returncode}")
         
 
 def gmx_add_ions_solv(*args):

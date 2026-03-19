@@ -14,21 +14,21 @@
 # directory of the library.
 
 
-from collections.abc import Iterable
 import logging
 import os
 import random
 import sys
+from collections.abc import Iterable
 from typing import Optional
 
 import numpy as np
 
 from shapes.basics.defaults import (
     FWAV,
+    NL_INDENT,
     SPDB,
     Defaults,
     Fill,
-    NL_INDENT,
     Origin,
 )
 from shapes.basics.functions import sfx_rval
@@ -73,6 +73,11 @@ class WriterHandler:
 
         logger.info(f"Initial user-provided output name = {options.output.file}")
 
+        logger.info("Flags: options.must_add_suffixes / shape_sfx / mol_suffixes = " +
+                     f"{options.output.must_add_suffixes} / " +
+                     f"{options.output.must_add_shape_sfx} / " +
+                     f"{options.output.must_add_mol_sfx}")
+        
         if options.output.must_add_suffixes:
             shape_sfx = []
             mol_sfx = []
@@ -132,6 +137,12 @@ class WriterHandler:
         suffixes: list[str] = []
         shape_opts = self.opts.shape
 
+        is_density = len(self.opts.density.names) > 1
+        # if is_density :
+        #     suffixes = ["cluster"]
+        #     #return suffixes
+        #     pass
+
         if shape_opts.stype.is_waves:
             suffixes = ["waves"]
             pass
@@ -177,7 +188,12 @@ class WriterHandler:
             # AB: no need to use extra suffix for the fill method
             # AB: since it's encoded in nmr/nmx/nmf suffix
 
-            if shape_opts.stype.is_smiles:
+            if is_density:
+                suffixes = ["cluster"]
+                #return suffixes
+                pass
+
+            if shape_opts.stype.is_smiles and not is_density:
                 # shape_opts = self.opts.smiles
                 # suffixes = ["smiles"]  # suffixes.append(str(shape_opts.type))
                 pass
@@ -194,19 +210,25 @@ class WriterHandler:
 
                 if sscales or shape_opts.layers.quantity > 2:
                     suffixes.append(f"ml{shape_opts.layers.quantity}{sscales}")
+
                 elif not shape_opts.stype.is_vesicle and shape_opts.layers.quantity > 1:
                     suffixes.append(f"ml{shape_opts.layers.quantity}{sscales}")
 
-                elif shape_opts.lring >= shape_opts.MINIMUM_LRING:
+                elif shape_opts.lring >= shape_opts.MINIMUM_LRING and not is_density:
                     suffixes.append(f"lr{shape_opts.lring}")
 
                 if shape_opts.rmin:  # non-default shape_opts.rmin
+                    if is_density:
+                        den_names = "-".join(self.opts.density.names)
+                        suffixes.append(f"dens-{den_names}")
+                    
                     if len(shape_opts.rmin_list) > 1:
                         scavrs = ""
                         for cavr in shape_opts.rmin_list:
                             scavrs += str(f"-{sfx_rval(cavr * 10.0)}")
                         suffixes.append(f"cr{scavrs[1:]}A")
-                    else:
+                    #else:
+                    elif not is_density:
                         suffixes.append(f"cr{sfx_rval(shape_opts.rmin * 10.0)}A")
 
                 # non-default shape_opts.dmin
@@ -269,15 +291,21 @@ class WriterHandler:
         # AB: since it's encoded in nmr/nmx/nmf suffix
         # if self.opts.shape.fill is Fill.RINGS0:
         sfx = "nmr"  # filling with latitudinal rings - symmetric w.r.t. XY plane
+        slmols = ""
         if self.opts.shape.fill is Fill.RINGS:
             sfx = (
                 "nmx"  # filling with latitudinal rings - possibly asymmetric and denser
             )
         elif self.opts.shape.fill is Fill.FIBO:
             sfx = "nmf"
+            if len(self.opts.shape.nmols_list) > 1:
+                for i in range(len(self.opts.shape.nmols_list)):
+                    slmols += "-" + str(self.opts.shape.nmols_list[i])
 
         sub: str = "_" + str(self.opts.shape.stype)  # +'_'
         sfx += str(mols)
+        if len(slmols) > 0:
+            sfx += slmols
         self.dfout = self.dfout.replace(sub, sub + "_" + sfx)  # )
 
         logger.info(
@@ -304,11 +332,12 @@ class WriterHandler:
                 elif idx2 < 0:
                     idx2 = self.dfout[idx1 + 1 :].rfind(".") + idx1 + 1
                 subr = self.dfout[idx1:idx2]
-                subn = "_cr" + srm + "A"
-                logger.info(
-                    f"Replacing '{subr}' -> '{subn}' in the output file name ..."
-                )
-                self.dfout = self.dfout.replace(subr, subn)
+                if '-' not in subr:
+                    subn = "_cr" + srm + "A"
+                    logger.info(
+                        f"Replacing '{subr}' -> '{subn}' in the output file name ..."
+                    )
+                    self.dfout = self.dfout.replace(subr, subn)
 
     def _set_writer(self):
         pre_rem = ""
@@ -421,6 +450,7 @@ class ReaderHandler:
         fgro.readInMols(self.input_data)
         # logger.debug(f"NOTE: The data read in:{NL_INDENT}{self.input_data}")
         logger.debug(f"Read-in GRO box:{self.input_data['simcell']}")
+        #self.cell = self.input_data["simcell"]
 
     def _read_spdb(
         self,
@@ -492,6 +522,7 @@ class ReaderHandler:
             raise FileNotFoundError(f"input file not found: '{input_options.full_path}'")
 
         self.cell = cell
+        self.input_data["simcell"] = self.cell
 
         if input_options.is_gro:
             self._read_sgro(input_options.full_path, mol_names, mol_ids)
@@ -509,6 +540,9 @@ class ReaderHandler:
                 f"' [no extension => DL_POLY/DL_MESO CONFIG]"
             )
             raise RuntimeError
+
+        self.cell = self.input_data["simcell"]
+        self.mols_in = self.input_data["molsinp"]
 
         return self.mols_in
 
@@ -796,7 +830,7 @@ class Generator:
             # AB: reset output file name (to update rnames suffix)
             self.opts.molecule.resnames = names_upd
             if self.opts.output.must_add_suffixes:
-                self.writer_handler = WriterHandler(self.options)
+                self.writer_handler = WriterHandler(self.opts)
 
             # AB: repopulate mols_out with the number of molecules found in input
             self.mols_out = []
@@ -938,8 +972,8 @@ class Generator:
                     self.mols_in[m][0].alignBoneToVec(
                         tvec,
                         is_flatxz=self.opts.flags.fxz,
-                        is_invert=self.opts.flags.rev,
-                        be_verbose=True,
+                        # is_invert=self.opts.flags.rev,
+                        verbose=True,
                     )
                     self.opts.molecule.mint = []
                     self.opts.molecule.mext = []  # Next two lines append to list:
@@ -1327,6 +1361,7 @@ class Generator:
         self.mols_in = self.reader_handler.read_input(
             self.cell, input_options, mol_names, mol_ids, lenscale
         )
+        #print(f"\nRead-in Cell = {self.cell}\n")
 
     def generate_smiles(self):
         """Modifies mols_out"""
@@ -1367,7 +1402,7 @@ class Generator:
             )
 
         for i in range(len(smiles)):
-            logger.info(f"Processing SMILES: {smiles[i]} ...")
+            logger.info(f"Processing SMILES from {smiles[i]} ...")
 
             smile = ""
             if isinstance(smiles[i], list):
@@ -1379,15 +1414,15 @@ class Generator:
                     smlnm = smiles[i][j][1]
                     chemf = smiles[i][j][2]
 
-                    if j == 0:  
+                    if j == 0:
                         # create only one MoleculeSet per chemical formula
                         self.mols_out.append(
-                            MoleculeSet(i, 0, sname=smlnm, stype="output")
+                            MoleculeSet(i, 0, sname=chemf, stype="output")
+                            # MoleculeSet(i, 0, sname=smlnm, stype="output")
                         )
                         # logger.debug(
                         #     f"Added {self.mols_out[i]} to the output list of species"
                         # )
-
                     logger.debug(
                         f"Calling  Smiles().getMolecule('{smile}', '{smlnm}') ..."
                     )
@@ -1396,7 +1431,7 @@ class Generator:
                             smile=smile,
                             aname=smlnm[:5],
                             dbkinks=self.opts.smiles.dbcis,
-                            putHatoms=True,
+                            addHatoms=True,
                             withTopology=False,  # True,
                             alignZ=self.opts.flags.alignz,
                             is_flatxz=self.opts.flags.fxz,
@@ -1411,38 +1446,6 @@ class Generator:
                     # logger.info(f"Refreshed molecule {i} based on SMILES '{smile}'"
                     #      f" {self.mols_out[i][-1]}', chemf = '{chemf}', natoms = {len(self.mols_out[i][-1])} ...")
                     # sys.exit(0)
-            # else:
-            #     # AB: in case of only one SMILES string (seems to be deprecated)
-            #     smile = smiles[i][0]
-            #     smlnm = smiles[i][1]
-            #     chemf = smiles[i][2]
-            #
-            #     self.mols_out.append(MoleculeSet(0, 0, sname=smlnm, stype="output"))
-            #     logger.info(f"Added {self.mols_out[i]} to the output list of species")
-            #
-            #     logger.debug(
-            #         f"Calling  Smiles().getMolecule('{smile}', '{smlnm}') ..."
-            #     )
-            #     self.mols_out[i].addItem(
-            #         Smiles(smile=smile, name=smlnm).getMolecule(
-            #             smile=smile,
-            #             aname=smlnm[:5],
-            #             sdkinks=self.opts.smiles.dbcis,
-            #             putHatoms=True,
-            #             verbose=False,
-            #         )
-            #     )
-            #     tvec = Vec3(0.0, 0.0, 1.0)
-            #     self.mols_out[i][-1].alignBoneToVec(
-            #         tvec,
-            #         is_flatxz=self.opts.flags.fxz,
-            #         is_invert=self.opts.flags.rev,
-            #         be_verbose=True,
-            #     )
-            #     logger.debug(
-            #         f"Added new molecule {i} based on SMILES '{smile}' - {NL_INDENT}"
-            #         f" name = '{self.mols_out[i][-1].name}', chemf = '{chemf}', natoms = {len(self.mols_out[i][-1])} ..."
-            #     )
         placer = StructurePlacer(self.mols_out, self.cell, self.opts)
         placer.place()
 
@@ -1466,7 +1469,7 @@ class Generator:
         # and len(options.shape.density_names) > 0:
 
         logger.debug(
-            f"DensNames = {self.opts.density.names} - doing density calcs ..."
+            f"DensNames = {self.opts.density.names} - doing density calculations ..."
         )
 
         rgrid = self.opts.shape.dens_range
@@ -1614,7 +1617,7 @@ class Generator:
             mass_mset = 0.0
             for im, molset in enumerate(molsys.items[:-1]):
                 rcom_mset, rcog_mset = molset.getRvecs(
-                    isupdate=True, box=self.cell.dims_vec(), isMolPBC=True
+                    isupdate=True, box=self.cell.dims_vec(), isMolPBC=True, dmax=1.6,
                 )
                 logger.debug(
                     f"MolSet *PBC* Rcom[{im}] (mset tst.calc) = {rcom_mset} "
@@ -1633,7 +1636,7 @@ class Generator:
             logger.info(f"MolSet *PBC* R'cog[:] (msys tst.calc) = {rcog_pbc} - final")
         else:
             rcom_pbc, rcog_pbc = molsys.getRvecs(
-                isupdate=True, box=self.cell.dims_vec(), isMolPBC=True
+                isupdate=True, box=self.cell.dims_vec(), isMolPBC=False, dmax=1.6,
             )
             logger.info(f"MolSys *PBC* R'com (no water all.calc) = {rcom_pbc} - final")
             logger.info(f"MolSys *PBC* R'cog (no water all.calc) = {rcog_pbc} - final")
@@ -1652,7 +1655,7 @@ class Generator:
             inpName = inpName[:iframe]
 
         fsfx = (
-            "Rc"
+            "_Rc"
             + str(rgrid[0])
             + "-"
             + str(rgrid[1])
@@ -1789,6 +1792,7 @@ class LogConfiguration:
         if logger is None:
             logger = logging.getLogger("__main__")
         self.logger = logger
+        logging.captureWarnings(True)
 
         while self.logger.handlers:
             self.logger.removeHandler(self.logger.handlers[0])

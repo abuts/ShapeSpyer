@@ -170,7 +170,6 @@ class SerDesKeys:
     class Flags:
         FXZ = "fxz"
         REV = "rev"
-        PIN = "pin"
         WAV = "wav"
         ALIGNZ = "alignz"
         SMILES = "smiles"

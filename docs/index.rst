@@ -19,11 +19,18 @@
    shape
    examples
    example-sds-gmx
-   example-cta-gmx
    example-sds-cta-gmx
-   example-dppc-tails
-   example-sds-dpd
+   example-dppc-tails-gmx
+   example-popc-chol-gmx
+   example-lips-ves-gmx
+   example-dopc-etoh-gmx
+   example-dppc-dlf2gmx
+   example-cg-dopc-gmx
    example-popc-namd
+   example-sds-dpd
+   example-api-traj-dcd
+   example-api-itp-psf
+   example-api-cg-map
    modules
 
 ..

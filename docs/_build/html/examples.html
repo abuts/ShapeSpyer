@@ -6,21 +6,21 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Examples &mdash; shapespyer 0.2.0 (Beta) documentation</title>
+  <title>Examples &mdash; shapespyer 0.2.5.dev documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=55b73dce" />
-      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
 
   
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=0499e64e"></script>
-      <script src="_static/doctools.js?v=9bcbadda"></script>
-      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="_static/documentation_options.js?v=57faca0e"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/js/theme.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="GROMACS Workflow for SDS micelle" href="example-sds-gmx.html" />
-    <link rel="prev" title="shape" href="shape.html" /> 
+    <link rel="next" title="GMX: SDS micelle" href="example-sds-gmx.html" />
+    <link rel="prev" title="shape[.py]" href="shape.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -47,8 +47,8 @@
 <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="intro.html"><strong>Introduction</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="installation.html"><strong>Installation</strong></a></li>
-<li class="toctree-l1"><a class="reference internal" href="workflow.html"><strong>Workflow</strong></a></li>
-<li class="toctree-l1"><a class="reference internal" href="shape.html"><strong>shape</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="workflow.html"><strong>Workflows</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="shape.html"><strong>shape[.py]</strong></a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#"><strong>Examples</strong></a><ul>
 <li class="toctree-l2"><a class="reference internal" href="#prerequisites">Prerequisites</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#exemplar-workflow-tasks">Exemplar workflow tasks</a></li>
@@ -56,16 +56,24 @@
 <li class="toctree-l2"><a class="reference internal" href="#file-naming-convention">File naming convention</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#examples-sub-directory-structure">Examples’ (sub)directory structure</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#gromacs-workflow">GROMACS workflow</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#dl-meso-dpd-workflow">DL_MESO (DPD) workflow</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#namd-workflow">NAMD workflow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#dl-meso-dpd-workflow">DL_MESO (DPD) workflow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#api-workflows">API workflows</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="example-sds-gmx.html"><strong>GROMACS Workflow for SDS micelle</strong></a></li>
-<li class="toctree-l1"><a class="reference internal" href="example-cta-gmx.html"><strong>GROMACS Workflow for CTAB micelles</strong></a></li>
-<li class="toctree-l1"><a class="reference internal" href="example-sds-cta-gmx.html"><strong>GROMACS Workflow for SDS-CTAB mix</strong></a></li>
-<li class="toctree-l1"><a class="reference internal" href="example-dppc-tails.html"><strong>Gromacs workflow for lipid Tails</strong></a></li>
-<li class="toctree-l1"><a class="reference internal" href="example-sds-dpd.html"><strong>DL_MESO DPD Workflow for SDS micelle</strong></a></li>
-<li class="toctree-l1"><a class="reference internal" href="example-popc-namd.html"><strong>NAMD Workflow for lipid bilayers</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-sds-gmx.html"><strong>GMX: SDS micelle</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-sds-cta-gmx.html"><strong>GMX: SDS-CTAB mixed micelles</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-dppc-tails-gmx.html"><strong>GMX: Aligning Lipid Tails</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-popc-chol-gmx.html"><strong>GMX: Relative Placement of Lipids</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-lips-ves-gmx.html"><strong>GMX: Mixed Lipid Vesicle</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-dopc-etoh-gmx.html"><strong>GMX: DOPC vesicle in Water + Ethanol</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-dppc-dlf2gmx.html"><strong>GMX: Inputs from DL_FIELD</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-cg-dopc-gmx.html"><strong>GMX: Coarse-grain DOPC Bilayer</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-popc-namd.html"><strong>NAMD: Planar Lipid Bilayers</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-sds-dpd.html"><strong>DL_MESO DPD: SDS micelle</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-api-traj-dcd.html"><strong>API: DCD Trajectories</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-api-itp-psf.html"><strong>API: Topologies .ITP and .PSF</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-api-cg-map.html"><strong>API: Coarse-graining</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="modules.html"><strong>Library / API</strong></a></li>
 </ul>
 
@@ -88,8 +96,8 @@
             <a href="_sources/examples.rst.txt" rel="nofollow"> View page source</a>
       </li>
   </ul><div class="rst-breadcrumbs-buttons" role="navigation" aria-label="Sequential page navigation">
-        <a href="shape.html" class="btn btn-neutral float-left" title="shape" accesskey="p"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="example-sds-gmx.html" class="btn btn-neutral float-right" title="GROMACS Workflow for SDS micelle" accesskey="n">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="shape.html" class="btn btn-neutral float-left" title="shape[.py]" accesskey="p"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="example-sds-gmx.html" class="btn btn-neutral float-right" title="GMX: SDS micelle" accesskey="n">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
   </div>
   <hr/>
 </div>
@@ -98,6 +106,7 @@
              
   <section id="examples">
 <span id="id1"></span><h1><strong>Examples</strong><a class="headerlink" href="#examples" title="Link to this heading"></a></h1>
+<p><strong>Author: Andrey Brukhno</strong></p>
 <p>The provided hands-on examples can be found in directory <code class="docutils literal notranslate"><span class="pre">shapespyer/examples</span></code>.</p>
 <section id="prerequisites">
 <h2>Prerequisites<a class="headerlink" href="#prerequisites" title="Link to this heading"></a></h2>
@@ -189,9 +198,20 @@ but also seeding coordinate files for ionic species (<code class="docutils liter
 <p>Test-bed case studies are provided for surfactants in aqueous solution:</p>
 <ul class="simple">
 <li><p><a class="reference internal" href="example-sds-gmx.html"><span class="doc">GMX_SDS_Ball</span></a></p></li>
-<li><p><a class="reference internal" href="example-cta-gmx.html"><span class="doc">GMX_CTAB_Ball</span></a></p></li>
 <li><p><a class="reference internal" href="example-sds-cta-gmx.html"><span class="doc">GMX_SDS-CTAB_Mix</span></a></p></li>
-<li><p><a class="reference internal" href="example-dppc-tails.html"><span class="doc">GMX_DPPC_tails</span></a></p></li>
+<li><p><a class="reference internal" href="example-dppc-tails-gmx.html"><span class="doc">GMX_DPPC_Tails</span></a></p></li>
+<li><p><a class="reference internal" href="example-popc-chol-gmx.html"><span class="doc">GMX_POPC_CHOL_Mix</span></a></p></li>
+<li><p><a class="reference internal" href="example-lips-ves-gmx.html"><span class="doc">GMX_LIPS_VES_Mix</span></a></p></li>
+<li><p><a class="reference internal" href="example-dopc-etoh-gmx.html"><span class="doc">GMX_DOPC_ETOH</span></a></p></li>
+<li><p><a class="reference internal" href="example-dppc-dlf2gmx.html"><span class="doc">DLF2GMX_DPPC</span></a></p></li>
+<li><p><a class="reference internal" href="example-cg-dopc-gmx.html"><span class="doc">GMX_CG_DOPC</span></a></p></li>
+</ul>
+</section>
+<section id="namd-workflow">
+<h2>NAMD workflow<a class="headerlink" href="#namd-workflow" title="Link to this heading"></a></h2>
+<p>Test-bed case study is provided for POPC bilayer in aqueous solution:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="example-popc-namd.html"><span class="doc">NAMD_Bilayers</span></a></p></li>
 </ul>
 </section>
 <section id="dl-meso-dpd-workflow">
@@ -201,11 +221,12 @@ but also seeding coordinate files for ionic species (<code class="docutils liter
 <li><p><a class="reference internal" href="example-sds-dpd.html"><span class="doc">DPD_SDS_Ball</span></a></p></li>
 </ul>
 </section>
-<section id="namd-workflow">
-<h2>NAMD workflow<a class="headerlink" href="#namd-workflow" title="Link to this heading"></a></h2>
-<p>Test-bed case study is provided for POPC bilayer in aqueous solution:</p>
+<section id="api-workflows">
+<h2>API workflows<a class="headerlink" href="#api-workflows" title="Link to this heading"></a></h2>
 <ul class="simple">
-<li><p><a class="reference internal" href="example-popc-namd.html"><span class="doc">NAMD_POPC_Bilayer</span></a></p></li>
+<li><p><a class="reference internal" href="example-api-traj-dcd.html"><span class="doc">API_TRAJ_DCD</span></a></p></li>
+<li><p><a class="reference internal" href="example-api-itp-psf.html"><span class="doc">API_TOP_ITP_PSF</span></a></p></li>
+<li><p><a class="reference internal" href="example-api-cg-map.html"><span class="doc">API_CG_MAP</span></a></p></li>
 </ul>
 </section>
 </section>
@@ -218,7 +239,7 @@ but also seeding coordinate files for ionic species (<code class="docutils liter
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2020-2025, Dr Andrey Brukhno.</p>
+    <p>&#169; Copyright 2020-2026, Dr Andrey V Brukhno.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

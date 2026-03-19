@@ -23,25 +23,12 @@ The module contains class AtomSet(Atom)
 
 ##from __future__ import absolute_import
 __author__ = "Andrey Brukhno"
-__version__ = "0.2.0 (Beta)"
 
-# TODO: unify the coding style:
-# TODO: CamelNames for Classes, camelNames for functions/methods & variables (where meaningful)
-# TODO: hint on method/function return data type(s), same for the interface arguments
-# TODO: one empty line between functions/methods & groups of interrelated imports
-# TODO: two empty lines between Classes & after all the imports done
-# TODO: classes and (lengthy) methods/functions must finish with a closing comment: '# end of <its name>'
-# TODO: meaningful DocStrings right after the definition (def) of Class/method/function/module
-# TODO: comments must be meaningful and start with '# ' (hash symbol followed by a space)
-# TODO: insightful, especially lengthy, comments must be prefixed by develoer's initials as follows:
 
-#from math import sqrt, sin, cos #, acos
-#from numpy import array, dot, sum #, cross, random, double
-#from numpy.linalg import norm
 import logging
 
 from shapes.basics.defaults import NL_INDENT
-from shapes.basics.functions import pbc #, pbc_rect, pbc_cube
+from shapes.basics.functions import pbc
 from shapes.stage.protovector import Vec3
 from shapes.stage.protoatom import Atom
 
@@ -49,67 +36,16 @@ logger = logging.getLogger("__main__")
 
 
 class AtomSet(Atom):
-
     """
     Class **AtomSet** - defines attributes and methods for an `atom set` object.
-    It extends class **Atom** by providing an iterable collection (list) of atoms,
-    each with its own attributes.
+    It extends :class:`Atom` by providing an iterable collection (list) of atoms,
+    each with its own properties.
 
-    **AtomSet** is also a *parent* class for class **Molecule** (see below).
+    **AtomSet** is also a *parent* class for :class:`Molecule` (see below).
     In contrast to Molecule, AtomSet does not assume any internal structure
     or bonding between atoms, so no intrinsic geometrical topology can be
     imposed within an AtomSet object.
-
-    Most of the AtomSet attributes extend the Atom attributes appropriately 'promoted',
-    e.g. by summation over all the atoms present (see `mass`, `charge`, `rvec`).
-
-    **NOTE 1:** AtomSet object can be initiated in four different scenarios:
-
-    1) with a single atom (`atoms` = `Atom`), then `nitems` -> 1 (i.e. reset to 1),
-    more atoms can be added and their positions (re-)set later on. In this case
-    the created AtomSet object and all atom objects added to it can have distinct attributes.
-
-    2) with a list of atoms (`atoms` = [`Atom`, `Atom`, ...],
-    then `nitems` -> len(`atoms`)). In this case the created AtomSet object and all atom objects
-    added to it can have distinct attributes.
-
-    3) with a list of atom positions (`arvecs` = [`Vec3`, `Vec3`, ...] and `atoms = None`),
-    then `nitems` -> len(`arvecs`) and all initially populated atoms will have the same attributes
-    (i.e. `aname`, `atype`, `amass` and `achrg` as in the AtomSet initialisation call);
-    more atoms can be added later on.
-
-    4) if `atoms` = `None` and `arvecs` = `None`, while `nitems` > 0, then
-    all initially populated atoms will have the same attributes (i.e. `aname`, `atype`,
-    `amass` and `achrg` as in the AtomSet initialisation call); more atoms can be added
-    and their positions (re-)set later on.
-
-    **NOTE 2:** AtomSet *rvec* is equivalent to its center of mass (COM),
-    see **getRvec()** and **getRcom()** methods, whereas *rcog* is the center
-    of geometry (COG) which is equivalent to COM with masses of all atoms set
-    to unity, see **getRcog()** and **getRvecs()** methods.
-
-    Parameters
-    ----------
-    aname : str
-            atom (set) name - *either* atom name for the entire set *or* equivalent to `resname` / `molname` for Molecule
-    atype : str
-            atom (set) type - *either* atom type for the entire set *or* equivalent to `restype` / `moltype` for Molecule
-    amass : float
-            atom set mass (a.u.) - sum of atom masses
-    achrg : float
-            atom electrical charge (e) - sum of atom charges
-    nitems: int
-            number of atoms to populate with the same attributes (`atoms = None` and `arvecs = None`)
-    atoms : list / Atom
-            either list of Atom objects or a single Atom object (then `nitems` -> `len(atoms)` or 1)
-    arvecs : list
-            list of *Vec3* objects holding atoms' Cartesian coordinates (`atoms = None`, then `nitems` -> `len(arvecs)`)
-    aindx : int
-            atom set index in a higher level molecular (sub-) set or system it belongs to
-    be_verbose : bool
-            flag to toggle output verbosity [**TODO: check for consistency**]
     """
-
     def __init__(self,
                  aname  : str   = 'empty',
                  atype  : str   = 'empty',
@@ -119,9 +55,74 @@ class AtomSet(Atom):
                  atoms  : list  = None,
                  arvecs : list  = None,
                  aindx  : int   = -1,
-                 do_refresh: bool = False,
-                 be_verbose : bool = False,
+                 isupdate: bool = False,
+                 verbose : bool = False,
                  ) -> None:
+        """
+        Initialize an instance of :class:`AtomSet`.
+
+        This method sets up :class:`AtomSet` by extending :class:`Atom` 
+        to a collectioon of unconnected atoms, possibly of the same type.
+
+        Most of the AtomSet attributes extend the :class:`Atom` attributes 
+        appropriately 'promoted', e.g. by summation over all the atoms present 
+        (see `mass`, `charge`, `rvec`).
+
+        **NOTE 1:** AtomSet object can be initiated in four different scenarios:
+
+        1) with a single atom (`atoms` = `Atom`), then `nitems` -> 1 (i.e. reset to 1),
+        more atoms can be added and their positions (re-)set later on. In this case
+        the created AtomSet object and all atom objects added to it can have distinct attributes.
+
+        2) with a list of atoms (`atoms` = [`Atom`, `Atom`, ...],
+        then `nitems` -> len(`atoms`)). In this case the created AtomSet object and all atom objects
+        added to it can have distinct attributes.
+
+        3) with a list of atom positions (`arvecs` = [`Vec3`, `Vec3`, ...] and `atoms = None`),
+        then `nitems` -> len(`arvecs`) and all initially populated atoms will have the same attributes
+        (i.e. `aname`, `atype`, `amass` and `achrg` as in the AtomSet initialisation call);
+        more atoms can be added later on.
+
+        4) if `atoms` = `None` and `arvecs` = `None`, while `nitems` > 0, then
+        all initially populated atoms will have the same attributes (i.e. `aname`, `atype`,
+        `amass` and `achrg` as in the AtomSet initialisation call); more atoms can be added
+        and their positions (re-)set later on.
+
+        **NOTE 2:** AtomSet *rvec* is equivalent to its center of mass (COM),
+        see **getRvec()** and **getRcom()** methods, whereas *rcog* is the center
+        of geometry (COG) which is equivalent to COM with masses of all atoms set
+        to unity, see **getRcog()** and **getRvecs()** methods.
+
+        Parameters
+        ----------
+        aname : str
+                atom (set) name - *either* atom name 
+                for the entire set *or* equivalent to 
+                `resname` / `molname` for Molecule.
+        atype : str
+                atom (set) type - *either* atom type 
+                for the entire set *or* equivalent to 
+                `restype` / `moltype` for Molecule.
+        amass : float
+                atom set mass (a.u.) - sum of atom masses.
+        achrg : float
+                atom electrical charge (e) - sum of atom charges.
+        nitems: int
+                number of atoms to populate with the same attributes 
+                (`atoms = None` and `arvecs = None`).
+        atoms : list / Atom
+                either list of Atom objects or a single Atom object 
+                (then `nitems` -> `len(atoms)` or 1).
+        arvecs : list
+                list of *Vec3* objects holding atoms' Cartesian coordinates 
+                (`atoms = None`, then `nitems` -> `len(arvecs)`).
+        aindx : int
+                atom set index in a higher level molecular (sub-) set 
+                or system it belongs to.
+        verbose : bool
+                flag to toggle output verbosity 
+                (for debugging purposes).
+        """
         self.name = aname
         self.type = atype
         self.mass = amass
@@ -147,24 +148,24 @@ class AtomSet(Atom):
             if isinstance(arvecs, Vec3) or ( isinstance(arvecs, list) and
                 len(arvecs)==3 and isinstance(arvecs[0], float) ):  # add just one atom if arvecs qualifies
                     self.items.append(Atom(aname, atype, amass, achrg, aindx=0,
-                                           arvec=arvecs, be_verbose=be_verbose))
+                                           arvec=arvecs, verbose=verbose))
             elif isinstance(arvecs, list) and ( isinstance(arvecs[0], Vec3) or
                 (isinstance(arvecs[0], list) and len(arvecs[0])==3 and
                  isinstance(arvecs[0][0], float)) ):
                     if nitems > len(arvecs) : nitems = len(arvecs)
                     for i in range(nitems):  # create a set of same atoms at different positions
                         self.items.append(Atom(aname, atype, amass, achrg, aindx=i,
-                                               arvec=arvecs[i], be_verbose=be_verbose))
+                                               arvec=arvecs[i], verbose=verbose))
         else:  # create a set of same atoms with unspecified positions
             for i in range(nitems):
-                self.items.append(Atom(aname, atype, amass, achrg, aindx=i, be_verbose=be_verbose))
+                self.items.append(Atom(aname, atype, amass, achrg, aindx=i, verbose=verbose))
         self.nitems = len(self.items)
         self.rvec = Vec3()
         self.rcog = Vec3()
-        if do_refresh:
+        if isupdate:
             self.refresh()
         super(AtomSet, self).__init__(self.name, self.type, self.mass, self.chrg, aindx=0,
-                                      arvec=self.rvec, be_verbose=be_verbose)
+                                      arvec=self.rvec, verbose=verbose)
         # rcog = Vec3()
         # rcom = Vec3()
         # mass = 0.0
@@ -177,29 +178,29 @@ class AtomSet(Atom):
         #         mass += self.items[i].getMass()
         #         chrg += self.items[i].getCharge()
         #         ntot += 1
-        #     elif be_verbose:
+        #     elif verbose:
         #         print(f"{self.__class__.__name__}('{aname}', '{atype}'): "
         #               f"atom '{self.items[i].name}' "
         #               f"with undefined 'rvec' does not contribute to totals!")
-        # if ntot < self.nitems and be_verbose:
+        # if ntot < self.nitems and verbose:
         #     print(f"{self.__class__.__name__}('{aname}', '{atype}'): "
         #           f"{self.nitems-ntot} atoms incomplete and do not contribute totals!")
         # if ntot > 0:
         #     rcog /= float(ntot)
         # if mass > 0.0:
         #     rcom /= mass
-        # elif be_verbose:
+        # elif verbose:
         #     print(f"{self.__class__.__name__}('{aname}', '{atype}'): "
         #           f"atom masses sum up to zero!")
         # super(AtomSet, self).__init__(self.name, self.type, self.mass, self.chrg, aindx=0,
-        #                               arvec=self.rvec, be_verbose=be_verbose)
+        #                               arvec=self.rvec, verbose=verbose)
         # self.mass = mass
         # self.chrg = chrg
         # self.rcog = rcog
         # self.rvec = rcom
         self.bone_beg = 0
         self.bone_end = self.nitems-1
-        if be_verbose:
+        if verbose:
             logger.debug(f"('{aname}', '{atype}'):"
                          f" Check: "
                          f" mass = {self.mass},"
@@ -228,17 +229,28 @@ class AtomSet(Atom):
     def __getitem__(self, i):
         return self.items[i]
 
-    def __delslice__(self, i, j, do_refresh=True, be_verbose=True):  # not the most efficient way (for the time being)
+    def __delslice__(self, i, j, isupdate=True, verbose=True):  # not the most efficient way (for the time being)
         if j < len(self.items)-1 and i < j:
             for k in range(len(self.items[i:j+1])):
-                self.popItem(i, do_refresh)
-        elif be_verbose:
+                self.popItem(i, isupdate)
+        elif verbose:
             logger.info(f"cannot remove items [{i}:{j}] "
                         f"outside range [0,{len(self.items)-1}] - skipped!" )
 
     def copy(self):
         """
-        **Returns** a new AtomSet object with the same attributes as `self`
+        Generate a copy of the atom set.
+
+        Each contained :class:`Atom` is duplicated with its own set of
+        attributes.  The returned set preserves the mass, charge, element
+        composition, and CSL state of the original.  Consistency between
+        atom‑level CSL flags is checked and an exception raised if they
+        conflict.
+
+        Returns
+        -------
+        AtomSet
+            A new instance containing copies of all atoms from ``self``.
         """
         new_items = []
         for atom in self.items:
@@ -267,15 +279,26 @@ class AtomSet(Atom):
                                    f"{[atm.isElemCSL for atm in self.items]}")
         return new_set
 
-    def addItem(self, atom: Atom, do_refresh=True) -> None:
+    def addItem(self, atom: Atom, isupdate: bool = True) -> None:
         """
-        **Appends new Atom object** `atom` to the end of `self.items` list;
-        if `do_refresh=True`, then also updates all cumulative attributes:
-        `self.mass`, `self.charge`, `self.rvec` (COM) and `self.rcog` (COG).
+        Append an atom to the atom set and, optionally, 
+        update all cumulative properties.
+
+        Parameters
+        ----------
+        atom : Atom
+            Atom instance to add to the end of ``self.items``.
+        isupdate : bool, optional
+            If ``True`` (default), update aggregated attributes such as
+            total mass, charge, center of mass and center of geometry.
+
+        Returns
+        -------
+        None
         """
         self.items.append(atom)
         self.nitems = len(self.items)
-        if do_refresh:
+        if isupdate:
             self.mass += atom.getMass()
             self.chrg += atom.getCharge()
             if atom.getRvec():
@@ -290,14 +313,29 @@ class AtomSet(Atom):
                     self.rvec = atom.getRvec()
                     self.rcog = atom.getRvec()
 
-    def popItem(self, indx: int, do_refresh=True):
+    def popItem(self, indx: int, isupdate: bool = True) -> Atom:
         """
-        **Removes Atom object** with index `indx` from `self.items` list;
-        if `do_refresh=True`, then also updates all cumulative attributes:
-        `self.mass`, `self.charge`, `self.rvec` (COM) and `self.rcog` (COG).
+        Return the atom at a given index and
+        then remove it from the atom set.
+
+        The atom is removed from ``self.items``.  If ``isupdate`` is
+        ``True`` the set's total mass, charge, center-of-mass, and
+        center-of-geometry are recalculated to reflect the deletion.
+
+        Parameters
+        ----------
+        indx : int
+            Index of the atom to remove.
+        isupdate : bool, optional
+            Whether to update cumulative properties after removal.
+
+        Returns
+        -------
+        Atom
+            The removed atom instance.
         """
         self.nitems = len(self.items)
-        if do_refresh and self.nitems > 0:
+        if isupdate and self.nitems > 0:
             atom = self.items[indx]
             self.mass -= atom.getMass()
             self.chrg -= atom.getCharge()
@@ -317,6 +355,32 @@ class AtomSet(Atom):
                             tuple[list[str] | tuple[str]] = None,
                    weights: list | tuple = None
                    ) -> bool:
+        """
+        Calculate *coherent scattering length* (CSL) for the atom set.
+
+        The method attempts to assign a CSL weight to each atom 
+        in the atom set and, if successful, sums them up to assign 
+        a total CSL weight to the set itself. If setting CSL fails 
+        for any atom, the method returns ``False`` and the overall 
+        CSL is not updated.
+
+        Parameters
+        ----------
+        sanames : list[list[str] | tuple[str]] | tuple[list[str] | tuple[str]],
+                optional
+            Subatom names for each atom in the set. If provided, must match
+            the number of atoms in ``self.items``. Each element can be a list
+            or tuple of strings representing subatomic components.
+        weights : list or tuple, optional
+            CSL weights corresponding to each atom. If provided, must match
+            the number of atoms in ``self.items``.
+
+        Returns
+        -------
+        bool
+            ``True`` if CSL was successfully set for all atoms, ``False`` otherwise.
+
+        """
         if not self.isElemCSL:
             if self.nitems > 0:
                 subatom_names = None
@@ -346,9 +410,19 @@ class AtomSet(Atom):
             self.isElemCSL = isElemCSL
         return self.isElemCSL
 
-    def setBoneBeg(self, ib : int = 0) -> None:
+    def setBoneBeg(self, ib: int = 0) -> None:
         """
-        **Sets atom index** for the `beginning` of AtomSet *bone vector*.
+        Specify the bone vector starting atom index.
+
+        The bone vector is defined by two atom indices ``bone_beg`` 
+        and ``bone_end``. The method updates the beginning index 
+        after validating it lies within the current item list.
+
+        Parameters
+        ----------
+        ib : int, optional
+            New beginning index (default ``0``).  
+            Out-of-range values are mapped to ``0``.
         """
         if -1 < ib < len(self.items):
             self.bone_beg = ib
@@ -358,9 +432,19 @@ class AtomSet(Atom):
     def getBoneBeg(self) -> int:
         return self.bone_beg
 
-    def setBoneEnd(self, ie : int = 0) -> None:
+    def setBoneEnd(self, ie: int = 0) -> None:
         """
-        **Sets atom index** for the `end` of AtomSet *bone vector*.
+        Specify the bone vector ending atom index.
+
+        The bone vector is defined by two atom indices ``bone_beg`` 
+        and ``bone_end``. The method updates the ending index 
+        after validating it lies within the current item list.
+
+        Parameters
+        ----------
+        ie : int, optional
+            New ending index (default ``0``).  Values outside the valid
+            range are mapped to ``len(self.items)-1``.
         """
         if -1 < ie < len(self.items):
             self.bone_end = ie
@@ -372,7 +456,11 @@ class AtomSet(Atom):
 
     def setMass(self, *args, **kwargs) -> None:
         """
-        **Sets the total mass** of an AtomSet object to the sum of atom masses.
+        Recalculate the total mass of the atom set.
+
+        Returns
+        -------
+        None
         """
         self.mass = 0.0
         self.nitems = len(self.items)
@@ -382,17 +470,19 @@ class AtomSet(Atom):
 
     def setMassElems(self) -> bool:
         """
-        **Attempts to assign atom masses** from the periodic table (see module mendeleyev.Chemistry).
-        If any atom is not found in the periodic table (by the first one or two letters of its name),
-        all atom masses are reset to 1.0 and the total mass of AtomSet is set to float(self.nitems).
+        Attempts to assign atom masses from the periodic table.
 
-        If successful, total mass of AtomSet `self.mass` is updated
-        (`self.rvec` and `self.rcog` still need to be updated!).
+        If any atom is not found in the periodic table,
+        all atom masses are reset to 1.0 and the total mass 
+        is set to ``self.nitems``.
+
+        If successful, total mass of atom set is updated
+        (``self.rvec`` and ``self.rcog`` will still need to be updated!).
 
         Returns
         -------
-        True - if the total mass has been successfully (re-)set by summing up the corresponding elements' masses.
-        False - otherwise.
+        ``True``  - if the total mass has been successfully (re-)set by summing up the corresponding elements' masses.
+        ``False`` - otherwise.
         """
         # TODO: similar method for setting atom masses from topology / force-field
         success = False
@@ -421,7 +511,14 @@ class AtomSet(Atom):
 
     def setCharge(self, *args, **kwargs) -> None:
         """
-        **Sets the total charge** of an AtomSet object to the sum of atom charges.
+        Compute the total electrical charge of the atom set.
+
+        All atom charges in ``self.items`` are summed and the result is
+        stored in ``self.chrg``.
+
+        Returns
+        -------
+        None
         """
         self.chrg = 0.0
         self.nitems = len(self.items)
@@ -436,8 +533,20 @@ class AtomSet(Atom):
 
     def refresh(self, box: Vec3 = None) -> None:
         """
-        **Recalculates** the cumulative attributes:
-        `self.mass`, `self.charge`, `self.rvec` (COM) & `self.rcog` (COG).
+        Recalculate all cumulative quantities for the atom set.
+
+        The method resets mass, charge, center-of-mass (``rvec``) and
+        center-of-geometry (``rcog``).  If a PBC ``box`` is provided, 
+        atomic positions are wrapped before accumulation.
+
+        Parameters
+        ----------
+        box : Vec3, optional
+            Periodic box dimensions used for wrapping atom coordinates.
+
+        Returns
+        -------
+        None
         """
         self.mass = 0.0
         self.chrg = 0.0
@@ -463,10 +572,21 @@ class AtomSet(Atom):
                 self.rvec /= self.mass
                 self.rcog /= float(self.nitems)
 
-    def updateRcom(self, box: Vec3 = None) -> None: # center of mass
+    def updateRcom(self, box: Vec3 = None) -> None:
         """
-        **Updates Vec3 object:** `self.rvec` (COM),
-        which entails recalculating `self.mass` too.
+        Recalculate the center-of-mass for the atom set.
+
+        The routine recalculates ``self.rvec`` using current atom masses 
+        and, optionally, applies PBC wrapping if ``box`` vector is supplied.  
+
+        Parameters
+        ----------
+        box : Vec3, optional
+            Simulation box for PBC wrapping positions before averaging.
+
+        Returns
+        -------
+        None
         """
         if self.rvec is not None:
             del self.rvec
@@ -486,28 +606,60 @@ class AtomSet(Atom):
                     self.rvec += atom.getRvec() * atom.getMass()
                 self.rvec /= self.mass
 
-    def getRvec(self, isupdate=False, **kwargs) -> Vec3: # center of mass
+    def getRvec(self, isupdate: bool = False, **kwargs) -> Vec3:
         """
-        **Returns Vec3 object:** `self.rvec` (COM).
+        Return the center-of-mass vector for the atom set, 
+        possibly recalculated.
 
         Parameters
         ----------
-        isupdate: bool
-            flag to invoke updating `self.rvec`
+        isupdate : bool, optional
+            If ``True`` COM is recalculated before returning.
+        **kwargs
+            Additional keyword arguments passed to :meth:`updateRcom`.
+
+        Returns
+        -------
+        Vec3
+            The center-of-mass vector stored in ``self.rvec``.
         """
         if isupdate:
             self.updateRcom(**kwargs)
         return self.rvec
 
-    def getRcom(self, isupdate=False, **kwargs) -> Vec3: # center of mass
+    def getRcom(self, isupdate: bool = False, **kwargs) -> Vec3:
         """
-        **Calls** self.getRvec(`isupdate`)
+        Alias for :meth:`getRvec`.
+
+        Parameters
+        ----------
+        isupdate : bool, optional
+            Passed through to :meth:`getRvec`.
+        **kwargs
+            Additional arguments forwarded to :meth:`getRvec`.
+
+        Returns
+        -------
+        Vec3
+            The center‑of‑mass vector.
         """
         return self.getRvec(isupdate, **kwargs)
 
-    def updateRcog(self, box: Vec3 = None) -> None: # center of geometry
+    def updateRcog(self, box: Vec3 = None) -> None:
         """
-        **Updates Vec3 object:** `self.rcog` (COG) only.
+        Recalculate the center-of-geometry vector for the atom set.
+
+        The method averages atomic positions, upon optional PBC
+        wrapping, and stores the result in ``self.rcog``.
+
+        Parameters
+        ----------
+        box : Vec3, optional
+            Periodic box used to wrap atom coordinates.
+
+        Returns
+        -------
+        None
         """
         if self.rcog is not None:
             del self.rcog
@@ -525,23 +677,39 @@ class AtomSet(Atom):
                     self.rcog += atom.getRvec()
                 self.rcog /= float(self.nitems)
 
-    def getRcog(self, isupdate=False, **kwargs) -> Vec3: # center of geometry
+    def getRcog(self, isupdate: bool = False, **kwargs) -> Vec3:
         """
-        **Returns Vec3 object:** `self.rcog` (COG).
+        Return the center-of-geometry for the atom set, 
+        possibly recalculated.
 
         Parameters
         ----------
-        isupdate: bool
-            flag to invoke updating `self.rcog`
+        isupdate : bool, optional
+            If ``True`` recalculates COG before returning.
+        **kwargs
+            Forwarded to :meth:`updateRcog`.
+
+        Returns
+        -------
+        Vec3
+            The stored center‑of‑geometry vector.
         """
         if isupdate:
             self.updateRcog(**kwargs)
         return self.rcog
 
-    def updateRvecs(self, box: Vec3 = None) -> None: # centers of mass / geometry
+    def updateRvecs(self, box: Vec3 = None) -> None:
         """
-        **Updates two Vec3 objects:** `self.rvec` (COM) and `self.rcog` (COG) in one go,
-        which entails recalculating `self.mass` too.
+        Recalculate both COM and COG along with the total mass.
+
+        Parameters
+        ----------
+        box : Vec3, optional
+            Simulation box for PBC wrapping atomic positions.
+
+        Returns
+        -------
+        None
         """
         if self.rcog is not None:
             del self.rcog
@@ -561,7 +729,8 @@ class AtomSet(Atom):
                     self.rvec += atom.getRvec() * atom.getMass()
                 self.rvec /= self.mass
                 self.rcog /= float(self.nitems)
-                # print(f"{self.__class__.__name__}.updateRvecs(): AtomSet {self.indx} "
+                # print(f"{self.__class__.__name__}.updateRvecs(): "
+                #       f"AtomSet {self.indx} "
                 #       f"has been put back into box w.r.t. PBC ...")
             else:
                 for atom in self.items:
@@ -571,48 +740,94 @@ class AtomSet(Atom):
                 self.rvec /= self.mass
                 self.rcog /= float(self.nitems)
 
-    def getRvecs(self, isupdate=False, **kwargs): # centers of mass / geometry
+    def getRvecs(self, isupdate: bool = False, **kwargs) -> tuple[Vec3, Vec3]: 
         """
-        **Returns two Vec3 objects:** `self.rvec`, `self.rcog` (COM & COG).
+        Get both center-of-mass and center-of-geometry vectors.
 
         Parameters
         ----------
-        isupdate: bool
-            flag to invoke updating `self.rvec` and `self.rcog`.
+        isupdate : bool, optional
+            Flag to invoke updating COM and COG vectors before returning.
+        **kwargs
+            Passed to :meth:`updateRvecs` if ``isupdate = True``.
+
+        Returns
+        -------
+        tuple of Vec3
+            (COM, COG) vectors.
         """
         if isupdate:
             self.updateRvecs(**kwargs)
         return self.rvec, self.rcog
 
-    def getRvecBetween(self, i: int, j: int, be_verbose=False) -> Vec3:
+    def getRvecBetween(self, i: int, j: int, verbose: bool = False) -> Vec3:
         """
-        **Returns Vec3 object** for the vector connecting `i`-th and `j`-th atoms
+        Calculate the vector between two atoms in the atom set.
+
+        Parameters
+        ----------
+        i : int
+            Index of the first atom.
+        j : int
+            Index of the second atom.
+        verbose : bool, optional
+            If ``True`` produce a warning when indices are out of range.
+
+        Returns
+        -------
+        Vec3
+            Vector from atom ``i`` to atom ``j`` (``None`` if invalid indices).
         """
         rvec = None  # Vec3()
         lmax = len(self.items)
         if -1 < j < lmax and -1 < i < lmax:
-            rvec = self.items[j].getRvec(be_verbose) - self.items[i].getRvec(be_verbose)
-        elif be_verbose:
+            rvec = ( self.items[j].getRvec(verbose) 
+                 - self.items[i].getRvec(verbose) )
+        elif verbose:
             logger.info("cannot calculate Rvec "
-                         f"between items {i} & {j} outside range [0,{len(self.items)-1}]"
-                         " - skipped!" )
+                        f"between items {i} & {j} "
+                        f"outside range [0,{len(self.items)-1}]"
+                        " - skipped!" )
         return rvec
 
-    def getBoneRvec(self, be_verbose=False) -> Vec3:
+    def getBoneRvec(self, verbose: bool = False) -> Vec3:
         """
-        **Returns Vec3 object** for the `bone` vector of AtomSet
-        defined by atom indices `self.bone_beg` -> `self.bone_end`
+        Return the bone vector defined by 
+        the current ``bone_beg`` and ``bone_end`` atom indices.
+
+        Parameters
+        ----------
+        verbose : bool, optional
+            If ``True`` warn when the set contains no atoms.
+
+        Returns
+        -------
+        Vec3
+            Vector from ``bone_beg`` to ``bone_end`` (or ``None`` if empty).
         """
         rvec = None  # Vec3()
         if len(self.items) > 0:
-            rvec = self.items[self.bone_end].getRvec(be_verbose) - self.items[self.bone_beg].getRvec(be_verbose)
-        elif be_verbose:
+            rvec = ( self.items[self.bone_end].getRvec(verbose) 
+                 - self.items[self.bone_beg].getRvec(verbose) )
+        elif verbose:
             logger.info("no items set yet - skipped!" )
         return rvec
 
-    def moveBy(self, dvec: Vec3 =Vec3(), be_verbose: bool = False) -> None:
+    def moveBy(self, dvec: Vec3 = Vec3(), verbose: bool = False) -> None:
         """
-        **Translates AtomSet** by `dvec` and updates `self.rvec` and `self.rcog` accordingly
+        Translate the entire atom set by ``dvec`` 
+        and update COM and COG accordingly.
+
+        Parameters
+        ----------
+        dvec : Vec3, optional
+            Displacement vector to apply to every atom (default zero).
+        verbose : bool, optional
+            If ``True`` log a message when input is not a Vec3.
+
+        Returns
+        -------
+        None
         """
         from shapes.basics.globals import TINY
         if isinstance(dvec, Vec3):
@@ -638,55 +853,104 @@ class AtomSet(Atom):
             #           #f"Dev(mass) = {abs(self.mass - mass)} = {self.mass} - {mass} & "
             #           f"Dev(Rcom) = {abs(self.rvec - rvec)} & "
             #           f"Dev(Rcog) = {abs(self.rcog - rcog)}")
-        elif be_verbose:
+        elif verbose:
             logger.info(f"Input {dvec} does not qualify "
                         f"as Vec3(float, float, float) - skipped (no change)!")
 
-    def setRvecAt(self, arvec=None, be_verbose=False) -> None:
+    def setRvecAt(self, arvec=None, verbose: bool = False) -> None:
         """
-        **Translates AtomSet** by (`arvec - self.rvec`) thereby setting COM to `arvec`
-        (also updates `self.rcog` accordingly)
+        Translate the entire atom set so its COM moves to ``arvec``.
+
+        The shift applied is ``arvec - self.rvec`` and the COG is updated
+        accordingly.
+
+        Parameters
+        ----------
+        arvec : Vec3
+            Desired center‑of‑mass location.
+        verbose : bool, optional
+            If ``True`` log a warning when inputs are invalid.
+
+        Returns
+        -------
+        None
         """
         if isinstance(arvec, Vec3) and isinstance(self.rvec, Vec3):
-                self.moveBy(arvec-self.rvec, be_verbose)
-        elif be_verbose:
+                self.moveBy(arvec-self.rvec, verbose)
+        elif verbose:
             logger.info(f"Input {arvec} does not qualify "
                         f"as Vec3(float, float, float) - skipped (no change)!")
 
-    def setRcogAt(self, arcog=None, be_verbose=False) -> None:
+    def setRcogAt(self, arcog=None, verbose: bool = False) -> None:
         """
-        **Translates AtomSet** by (`arcog - self.rcog`) thereby setting COG to `arcog`
-        (also updates `self.rvec` accordingly)
+        Translate the atom set so its center of geometry moves to ``arcog``.
+
+        Parameters
+        ----------
+        arcog : Vec3
+            Desired center‑of‑geometry vector.
+        verbose : bool, optional
+            If ``True`` warn on invalid input types.
+
+        Returns
+        -------
+        None
         """
         if isinstance(arcog, Vec3) and isinstance(self.rcog, Vec3):
-                self.moveBy(arcog-self.rcog, be_verbose)
-        elif be_verbose:
+                self.moveBy(arcog-self.rcog, verbose)
+        elif verbose:
             logger.info(f"Input {arcog} does not qualify "
                         f"as Vec3(float, float, float) - skipped (no change)!")
 
-    def setRvecForAtom(self, ai, arvec=None, be_verbose=False) -> None:
+    def setRvecForAtom(self, ai: int, arvec=None, verbose: bool = False) -> None:
         """
-        **Sets atom coordinates** for `ai`-th atom to `arvec`
-        and updates `self.rvec` and `self.rcog` (COM and COG) accordingly
+        Assign a new position to a single atom and update COM and COG.
+
+        Parameters
+        ----------
+        ai : int
+            Index of the atom to modify.
+        arvec : Vec3
+            New position vector for the atom.
+        verbose : bool, optional
+            If ``True`` log warnings when input is invalid.
+
+        Returns
+        -------
+        None
         """
         if isinstance(arvec, Vec3):
             if isinstance(self.items[ai].getRvec(), Vec3):
-                self.items[ai].setRvec(arvec, be_verbose)
+                self.items[ai].setRvec(arvec, verbose)
                 self.updateRvecs()
-        elif be_verbose:
+        elif verbose:
             logger.info(f"Input {arvec} for atom # {ai} does not qualify as Vec3(float,"
                         f" float, float) - skipped (no change)!")
 
-    def setRvecsForAtoms(self, first, last, arvecs=None, be_verbose=False) -> None:
+    def setRvecsForAtoms(self, first: int, last: int, arvecs=None, verbose: bool = False) -> None:
         """
-        **Sets atom coordinates** for atoms [`first`,..., `last`] to `arvecs`
-        (list of Vec3 objects) and updates `self.rvec` and `self.rcog` (COM and COG) accordingly
+        Update positions of a contiguous slice of atoms and update COM and COG.
+
+        Parameters
+        ----------
+        first : int
+            Index of the first atom in the slice.
+        last : int
+            Index of the last atom in the slice.
+        arvecs : list of Vec3
+            New positions; length must be at least ``last-first+1``.
+        verbose : bool, optional
+            If ``True`` warn when inputs are malformed.
+
+        Returns
+        -------
+        None
         """
         if isinstance(arvecs, list) and len(arvecs) >= (last - first + 1) and isinstance(arvecs[0], Vec3):
             for i in range(last - first + 1):
-                self.items[first + i].setRvec(arvecs[i], be_verbose)
+                self.items[first + i].setRvec(arvecs[i], verbose)
             self.updateRvecs()
-        elif be_verbose:
+        elif verbose:
             logger.info(f"Input {arvecs} for atoms # {first} ... {last} "
                         f"does not qualify as [Vec3(float, float, float)]*"
                         f"{last-first+1} - skipped (no change)!")

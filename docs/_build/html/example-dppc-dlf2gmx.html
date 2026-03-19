@@ -1,0 +1,360 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GMX: Inputs from DL_FIELD &mdash; shapespyer 0.2.5.dev documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=55b73dce" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=57faca0e"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="GMX: Coarse-grain DOPC Bilayer" href="example-cg-dopc-gmx.html" />
+    <link rel="prev" title="GMX: DOPC vesicle in Water + Ethanol" href="example-dopc-etoh-gmx.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            shapespyer
+              <img src="_static/Shapespyer_logo_400px.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="intro.html"><strong>Introduction</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="installation.html"><strong>Installation</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="workflow.html"><strong>Workflows</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="shape.html"><strong>shape[.py]</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples.html"><strong>Examples</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-sds-gmx.html"><strong>GMX: SDS micelle</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-sds-cta-gmx.html"><strong>GMX: SDS-CTAB mixed micelles</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-dppc-tails-gmx.html"><strong>GMX: Aligning Lipid Tails</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-popc-chol-gmx.html"><strong>GMX: Relative Placement of Lipids</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-lips-ves-gmx.html"><strong>GMX: Mixed Lipid Vesicle</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-dopc-etoh-gmx.html"><strong>GMX: DOPC vesicle in Water + Ethanol</strong></a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#"><strong>GMX: Inputs from DL_FIELD</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-cg-dopc-gmx.html"><strong>GMX: Coarse-grain DOPC Bilayer</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-popc-namd.html"><strong>NAMD: Planar Lipid Bilayers</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-sds-dpd.html"><strong>DL_MESO DPD: SDS micelle</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-api-traj-dcd.html"><strong>API: DCD Trajectories</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-api-itp-psf.html"><strong>API: Topologies .ITP and .PSF</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-api-cg-map.html"><strong>API: Coarse-graining</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="modules.html"><strong>Library / API</strong></a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">shapespyer</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><strong>GMX: Inputs from DL_FIELD</strong></li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/example-dppc-dlf2gmx.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul><div class="rst-breadcrumbs-buttons" role="navigation" aria-label="Sequential page navigation">
+        <a href="example-dopc-etoh-gmx.html" class="btn btn-neutral float-left" title="GMX: DOPC vesicle in Water + Ethanol" accesskey="p"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="example-cg-dopc-gmx.html" class="btn btn-neutral float-right" title="GMX: Coarse-grain DOPC Bilayer" accesskey="n">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+  </div>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="gmx-inputs-from-dl-field">
+<span id="dlf2gmx-dppc"></span><h1><strong>GMX: Inputs from DL_FIELD</strong><a class="headerlink" href="#gmx-inputs-from-dl-field" title="Link to this heading"></a></h1>
+<p><strong>Author: Andrey Brukhno</strong></p>
+<p>DL_FIELD is a software package that can generate seeding molecular setups, including topology
+and force-field inputs, starting with a single molecule configuration in PDB or XYZ format.
+DL_FIELD provides script <code class="docutils literal notranslate"><span class="pre">dlf2gmx.bsh</span></code> for creating input files for Gromacs. To be able to
+run the script conveniently from any working directory, users are advised to copy the script
+from the DL_FIELD installation location to their <code class="docutils literal notranslate"><span class="pre">$HOME/bin</span></code> directory.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>DL_FIELD is a separate software developed and maintained by Dr. Chin Yong (SCD, STFC, UKRI).
+Shapespyer does not include DL_FIELD and the user has to obtain and install it separately.
+For installation instructions and license terms, please refer to DL_FIELD webpage on the CCP5 website:
+<a class="reference external" href="https://www.ccp5.ac.uk/dl_field/">DL_FIELD software</a></p>
+</div>
+<p>To follow the tutorial, change to <code class="docutils literal notranslate"><span class="pre">shapespyer/examples/DLF2GMX_DPPC</span></code>.
+If starting from <code class="docutils literal notranslate"><span class="pre">shapespyer/</span></code>:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ cd examples/DLF2GMX_DPPC
+$ ls inp
+DPPC_smiles.pdb  dl_field.control_org  dl_field.control_temp  dl_f_path_temp
+</pre></div>
+</div>
+<p>The directory <code class="docutils literal notranslate"><span class="pre">inp</span></code> contains exemplar input files for this example: the configuration file for
+a DPPC lipid (<code class="docutils literal notranslate"><span class="pre">DPPC_smiles.pdb</span></code>), the <strong>reference</strong> DL_FIELD <em>control</em> file (<code class="docutils literal notranslate"><span class="pre">dl_field.control_org</span></code>)
+and the <strong>template</strong> <em>control</em> and <em>path</em> files for the DL_FIELD run (<code class="docutils literal notranslate"><span class="pre">dl_field.control_temp</span></code>
+and <code class="docutils literal notranslate"><span class="pre">dl_f_path_temp</span></code>).</p>
+<p>Check the help page of the script:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ dlf2gmx.bsh --help
+
+//////////////////////////////////////////////////////////////
+//                                                          //
+//   Script for running &#39;dl_field&#39; tool directly from PWD   //
+//   Author: Dr Andrey Brukhno (c) December 2025,           //
+//           Daresbury Laboratory, SCD, STFC/UKRI           //
+//                                                          //
+//////////////////////////////////////////////////////////////
+
+--------------
+Prerequisites:
+--------------
+
+export DLF=&quot;/path/to/dl_field&quot;
+
+&#39;dl_f_path_temp&#39; - template path file
+must be found in &#39;/path/to/dl_field&#39; (e.g. &#39;$HOME/dl_f_4.13b&#39;)
+
+&#39;dl_field.control_temp&#39; - template control file
+must be found in the current (or target) directory.
+
+------
+Usage:
+------
+&gt; dlf2gmx.bsh -h
+&gt; dlf2gmx.bsh --help
+&gt; dlf2gmx.bsh &lt;config_name.pdb&gt; &lt;output_base_name&gt;
+</pre></div>
+</div>
+<p>As the help indicates, the user needs to set an environment variable <code class="docutils literal notranslate"><span class="pre">DLF</span></code> pointing to
+the DL_FIELD installation directory. For example, if DL_FIELD is installed in user’s home
+directory, set the variable as follows (adjust the command for your installation path):</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ export DLF=$HOME/dl_f_4.13b
+</pre></div>
+</div>
+<p>Two template files need to be present: <code class="docutils literal notranslate"><span class="pre">dl_f_path_temp</span></code> in the DL_FIELD installation
+directory and <code class="docutils literal notranslate"><span class="pre">dl_field.control_temp</span></code> (in the current working directory, if it is not
+found in the installation location).</p>
+<p>The script accepts two input arguments: the input configuration file (PDB or XYZ format)
+and the base name for the output files. Since DL_FIELD uses a generic base name (<cite>gromacs</cite>)
+for Gromacs-style outputs, the script renames the outputs with the user-specified base name
+after the DL_FIELD run is complete.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>For this example the template files are provided in directory <code class="docutils literal notranslate"><span class="pre">inp</span></code> for reference. The user
+<strong>must not modify</strong> the lines containing template keywords starting with the hash symbol <code class="docutils literal notranslate"><span class="pre">#</span></code>
+(e.g. <code class="docutils literal notranslate"><span class="pre">#UWD/#CONF</span></code>) in these files! Instead, the user can copy <code class="docutils literal notranslate"><span class="pre">dl_field.control_temp</span></code>
+to the working directory and make sure that <code class="docutils literal notranslate"><span class="pre">dl_f_path_temp</span></code> is found in the DL_FIELD
+installation location.</p>
+</div>
+<p>It is also important to keep two records in <code class="docutils literal notranslate"><span class="pre">dl_field.control_temp</span></code> unchanged:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>1         * Periodic condition ? 0=no, other number = type of box (see below)
+...
+1         * Position solute at origin? 1 = yes, 0=no
+</pre></div>
+</div>
+<p>so that the solute species are positioned correctly in the simulation box according to the Gromacs convention,
+i.e. the solutes’ center of mass is placed at the origin which coincides with the center of the box.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Even if the template control file is not found in the current directory, the script will
+attempt to proceed with the default template provided with DL_FIELD.</p>
+</div>
+<p>To run the script, use the following command:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ dlf2gmx.bsh inp/DPPC_smiles.pdb DPPC_smiles_dlf
+
+Template input file &#39;dl_field.control_temp&#39; not found in the current directory!
+
+Will use template &#39;dl_field.control_temp&#39; provided with DL_FIELD.
+
+Amending &#39;dl_field.control&#39; based on the user input.
+
+Entering DL_FIELD install location ...
+
+Backing up &#39;dl_f_path&#39; file in DL_FIELD install location.
+renamed &#39;dl_f_path&#39; -&gt; &#39;dl_f_path_bkp&#39;
+
+DLF output path is set to &#39;dlf_output#&#39; in the current directory.
+
+Running &#39;dl_field&#39; ...
+
+
+----------------------------------------------
+                DL_FIELD 4.12
+          Chin W. Yong, STFC (May 2025)
+----------------------------------------------
+DL_FIELD Control file title:
+************************************
+Control file title. For DL_FIELD 4.10
+************************************
+
+Molecular Group summary:
+Group 1  number of different residue: 1  total atoms: 130   residue: DPPC
+
+Total atom = 130
+Set up information for POTENTIAL charmm36_lipid
+Time taken since program starts: 0.05 s
+
+Analysing Molecular Group: 1
+
+Assigning potential parameters...
+For Molecular Group 1 - 1
+Finish assigning.
+
+Structures have been converted successfully.
+
+
+Free up remaining memory...
+
+For DL_POLY: Files created - dl_poly.CONFIG and dl_poly.FIELD
+
+For Gromacs: Number of gromacsX.itp file(s) created: 1
+X = 1
+
+Program executed successfully. Thank you for using DL_FIELD.
+
+Time taken for conversion: 0.13 s
+
+Getting back to the working directory ...
+
+Latest output is in &#39;dlf_output1&#39;
+
+./dlf_output1/gromacs.mdp -&gt; dlf_output1/DPPC_smiles_dlf.mdp
+./dlf_output1/gromacs.top -&gt; dlf_output1/DPPC_smiles_dlf.top
+./dlf_output1/gromacs1.itp -&gt; dlf_output1/DPPC_smiles_dlf.itp
+./dlf_output1/gromacs.gro -&gt; dlf_output1/DPPC_smiles_dlf.gro
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>If the template control file is missing from the DL_FIELD installation directory,
+the user can copy the template from <code class="docutils literal notranslate"><span class="pre">inp</span></code> directory to the current directory
+and re-run the script.</p>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ cp inp/dl_field.control_temp ./
+
+$ dlf2gmx.bsh inp/DPPC_smiles.pdb DPPC_smiles_dlf
+
+Backing up &#39;dl_field.control&#39; file in the current directory.
+renamed &#39;dl_field.control&#39; -&gt; &#39;dl_field.control_bkp&#39;
+
+Amending &#39;dl_field.control&#39; based on the user input.
+
+Entering DL_FIELD install location ...
+
+Backing up &#39;dl_f_path&#39; file in DL_FIELD install location.
+renamed &#39;dl_f_path&#39; -&gt; &#39;dl_f_path_bkp&#39;
+
+DLF output path is set to &#39;dlf_output#&#39; in the current directory.
+
+Running &#39;dl_field&#39; ...
+
+
+----------------------------------------------
+                DL_FIELD 4.12
+          Chin W. Yong, STFC (May 2025)
+----------------------------------------------
+DL_FIELD Control file title:
+************************************
+Control file title. For DL_FIELD 4.10
+************************************
+
+Molecular Group summary:
+Group 1  number of different residue: 1  total atoms: 130   residue: DPPC
+
+Total atom = 130
+Set up information for POTENTIAL charmm36_lipid
+Time taken since program starts: 0.05 s
+
+Analysing Molecular Group: 1
+
+Assigning potential parameters...
+For Molecular Group 1 - 1
+Finish assigning.
+
+Structures have been converted successfully.
+
+
+Free up remaining memory...
+
+For DL_POLY: Files created - dl_poly.CONFIG and dl_poly.FIELD
+
+For Gromacs: Number of gromacsX.itp file(s) created: 1
+X = 1
+
+Program executed successfully. Thank you for using DL_FIELD.
+
+Time taken for conversion: 0.14 s
+
+Getting back to the working directory ...
+
+Latest output is in &#39;dlf_output2&#39;
+
+./dlf_output2/gromacs.mdp -&gt; dlf_output2/DPPC_smiles_dlf.mdp
+./dlf_output2/gromacs.top -&gt; dlf_output2/DPPC_smiles_dlf.top
+./dlf_output2/gromacs1.itp -&gt; dlf_output2/DPPC_smiles_dlf.itp
+./dlf_output2/gromacs.gro -&gt; dlf_output2/DPPC_smiles_dlf.gro
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Every time you run the script in the same directory, new output subdirectories
+(<code class="docutils literal notranslate"><span class="pre">dlf_output1</span></code>, <code class="docutils literal notranslate"><span class="pre">dlf_output2</span></code>, etc.) are created to avoid overwriting previous outputs.</p>
+</div>
+<p>The generated Gromacs-style input files can be found in the created output subdirectory.
+For example, in the latter case, the files are located in <code class="docutils literal notranslate"><span class="pre">dlf_output2</span></code>.</p>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2020-2026, Dr Andrey V Brukhno.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

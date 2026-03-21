@@ -89,7 +89,7 @@ class Lattice(object):
         theta: float = 0.0,
         hbuf: float = 0.0,
         ishape: int = 6,
-        be_verbose = False,
+        verbose = False,
     ):
         mmols = sum(mols.nitems for mols in mols_inp)
         matms = sum(mol.nitems for mols in mols_inp for mol in mols)
@@ -768,7 +768,7 @@ class Lattice(object):
             Buffer distance added to bounding box.
         ishape : int, optional
             Lattice geometry: 6 for cubic, other for hexagonal.
-        be_verbose : bool, optional
+        verbose : bool, optional
             Verbose logging flag.
 
         Returns

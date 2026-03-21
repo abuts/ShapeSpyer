@@ -1,7 +1,12 @@
 .. _GMX_SDS_Ball:
 
-**GROMACS Workflow for SDS micelle**
-====================================
+.. sectionauthor:: 
+  Andrey Brukhno
+
+**GMX: SDS micelle**
+====================
+
+**Authors: Andrey Brukhno, Mariam Demir**
 
 .. note::
   **Interactive Jupyter notebooks** for this example can be found in ``shapespyer/examples/GMX_SDS_Ball``.

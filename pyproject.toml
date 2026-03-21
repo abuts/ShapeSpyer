@@ -15,10 +15,11 @@ authors = [
 description = "Python toolkit for generation and equilibration of complex soft matter systems"
 version = "0.2.4"
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 dependencies = [
     "docopt>=0.6.2",
     "matplotlib>=3.8",
+    "nglview>=4.0",
     "numpy>=2.0.2",
     "pandas>=2.3.0",
     "platformdirs>=4.3.8",
@@ -28,7 +29,7 @@ dependencies = [
     "scipy>=1.15.3",
     "tqdm>=4.67.1",
     "typeguard>=4.4.4",
-    "mdtraj",
+    "mdtraj>=1.11.1",
     "jupyter>=1.1.1",
     "ipywidgets>=8.1.7",
     "nglview>=3.1.4",
@@ -42,12 +43,11 @@ classifiers = [
 ]
 license-files = ["LICENSE"]
 
-[project.optional-dependencies]
-extras = [
-  "jupyter>=1.1.1",
-  "ipywidgets>=8.1.7",
-  "nglview>3.1.4",
-]
+# keeping extras commented out 
+# until the time something goes in here
+# [project.optional-dependencies]
+# extras = [
+# ]
 
 [project.urls]
 Homepage="https://gitlab.com/simnavi/shapespyer"
@@ -87,7 +87,7 @@ namd-bilayer-postprocessing = "scripts.namd_bilayer_postprocessing:main"
 namd-setup-equil = "scripts.namd_setup_equil:main"
 namd-setup-psf = "scripts.namd_setup_psf:main"
 namd-solvate = "scripts.namd_solvate:main"
-shape = "scripts.shape_structure:main"
+shape = "scripts.shape:main"
 smiles = "scripts.smiles:main"
 densities = "scripts.densities:main"
 
@@ -101,15 +101,10 @@ include = [
   "CITATION"
 ]
 
-[tool.ruff]
-target-version = "py310"
-line-length = 89
-
-[tool.ruff.lint]
-extend-select = ["E501", "UP006", "F401"]
-
 [dependency-groups]
 dev = [
+    "docformatter>=1.7.7",
+    "pydoclint>=0.8.3",
     "pytest>=8.4.1",
     "pytest-cov>=7.0.0",
     "pytest-mock>=3.14.1",
@@ -119,6 +114,214 @@ doc = [
     "sphinx>=8.1.3",
     "sphinx_rtd_theme",
 ]
+
+[tool.ruff]
+target-version = "py313"
+line-length = 99
+indent-width = 4
+preview = true    # Enable new rules that are not yet stable, like DOC
+
+[tool.ruff.lint.pylint]
+max-args = 12
+
+[tool.ruff.lint.pycodestyle]
+# PEP 8 line length guidance:
+# https://peps.python.org/pep-0008/#maximum-line-length
+# Use 99 characters as the project-wide maximum.
+max-line-length = 99
+max-doc-length = 99
+
+
+[tool.ruff.lint]
+select = [
+  # Various rules
+  "C90",  # https://docs.astral.sh/ruff/rules/#mccabe-c90
+  "F",    # https://docs.astral.sh/ruff/rules/#pyflakes-f
+  "FLY",  # https://docs.astral.sh/ruff/rules/#flynt-fly
+  "FURB", # https://docs.astral.sh/ruff/rules/#refurb-furb
+  "I",    # https://docs.astral.sh/ruff/rules/#isort-i
+  "N",    # https://docs.astral.sh/ruff/rules/#pep8-naming-n
+  "NPY",  # https://docs.astral.sh/ruff/rules/#numpy-specific-rules-npy
+  "PGH",  # https://docs.astral.sh/ruff/rules/#pygrep-hooks-pgh
+  "PERF", # https://docs.astral.sh/ruff/rules/#perflint-perf
+  "RUF",  # https://docs.astral.sh/ruff/rules/#ruff-specific-rules-ruf
+  "TRY",  # https://docs.astral.sh/ruff/rules/#tryceratops-try
+  "UP",   # https://docs.astral.sh/ruff/rules/#pyupgrade-up
+  # pycodestyle (E, W) rules
+  "E", # https://docs.astral.sh/ruff/rules/#error-e
+  "W", # https://docs.astral.sh/ruff/rules/#warning-w
+  # Pylint (PL) rules
+  "PLC", # https://docs.astral.sh/ruff/rules/#convention-plc
+  "PLE", # https://docs.astral.sh/ruff/rules/#error-ple
+  "PLR", # https://docs.astral.sh/ruff/rules/#refactor-plr
+  "PLW", # https://docs.astral.sh/ruff/rules/#warning-plw
+  # flake8 rules
+  "A",     # https://docs.astral.sh/ruff/rules/#flake8-builtins-a
+  "ANN",   # https://docs.astral.sh/ruff/rules/#flake8-annotations-ann
+  "ARG",   # https://docs.astral.sh/ruff/rules/#flake8-unused-arguments-arg
+  "ASYNC", # https://docs.astral.sh/ruff/rules/#flake8-async-async
+  "B",     # https://docs.astral.sh/ruff/rules/#flake8-bugbear-b
+  "BLE",   # https://docs.astral.sh/ruff/rules/#flake8-blind-except-ble
+  "C4",    # https://docs.astral.sh/ruff/rules/#flake8-comprehensions-c4
+  "COM",   # https://docs.astral.sh/ruff/rules/#flake8-commas-com
+  "DTZ",   # https://docs.astral.sh/ruff/rules/#flake8-datetimez-dtz
+  "EM",    # https://docs.astral.sh/ruff/rules/#flake8-errmsg-em
+  "FA",    # https://docs.astral.sh/ruff/rules/#flake8-future-annotations-fa
+  "FBT",   # https://docs.astral.sh/ruff/rules/#flake8-boolean-trap-fbt
+  "FIX",   # https://docs.astral.sh/ruff/rules/#flake8-fixme-fix
+  "G",     # https://docs.astral.sh/ruff/rules/#flake8-logging-format-g
+  "ICN",   # https://docs.astral.sh/ruff/rules/#flake8-import-conventions-icn
+  "INP",   # https://docs.astral.sh/ruff/rules/#flake8-no-pep420-inp
+  "ISC",   # https://docs.astral.sh/ruff/rules/#flake8-implicit-str-concat-isc
+  "LOG",   # https://docs.astral.sh/ruff/rules/#flake8-logging-log
+  "PIE",   # https://docs.astral.sh/ruff/rules/#flake8-pie-pie
+  "PT",    # https://docs.astral.sh/ruff/rules/#flake8-pytest-style-pt
+  "PTH",   # https://docs.astral.sh/ruff/rules/#flake8-use-pathlib-pth
+  "PYI",   # https://docs.astral.sh/ruff/rules/#flake8-pyi-pyi
+  "RET",   # https://docs.astral.sh/ruff/rules/#flake8-return-ret
+  "RSE",   # https://docs.astral.sh/ruff/rules/#flake8-raise-rse
+  "S",     # https://docs.astral.sh/ruff/rules/#flake8-bandit-s
+  "SIM",   # https://docs.astral.sh/ruff/rules/#flake8-simplify-sim
+  "SLF",   # https://docs.astral.sh/ruff/rules/#flake8-self-slf
+  "SLOT",  # https://docs.astral.sh/ruff/rules/#flake8-slots-slot
+  "T20",   # https://docs.astral.sh/ruff/rules/#flake8-print-t20
+  "TC",    # https://docs.astral.sh/ruff/rules/#flake8-type-checking-tc
+  "TD",    # https://docs.astral.sh/ruff/rules/#flake8-todos-td
+  "TID",   # https://docs.astral.sh/ruff/rules/#flake8-tidy-imports-tid
+]
+
+# Directories to exclude on ruff checks, until they"re being worked on
+
+exclude = [
+  # if a developer decides to fix code style issues in a subpackage, then 
+  # a directory should be moved from `exclude` to `tool.ruff.lint.per-file-ignores`
+  # with a list of rules to ignore at first and then slowly removing the ignored rules
+  # as the subpackage is being fixed
+  "docs/**",
+  "examples/**",
+  "scripts/**",
+  "shapes/basics/**",
+  "shapes/cgmap/**",
+  "shapes/designs/**",
+  "shapes/ioports/**",
+  "shapes/models/**",
+  "shapes/stage/**",
+  # "shapes/project/**",
+  "tests/CG/**",
+  "tests/shapes_unit_tests/test_cell.py",
+  "tests/shapes_unit_tests/test_box_cell.py",
+  "tests/shapes_unit_tests/test_assets_file.py",
+  "tests/shapes_unit_tests/project/**",
+  "tests/shapes_unit_tests/basics/**",
+]
+
+
+# Exceptions to the linting rules
+
+# Ignore specific rules globally
+ignore = [
+  "COM812",  # https://docs.astral.sh/ruff/rules/missing-trailing-comma/
+  "PLC1901", # https://docs.astral.sh/ruff/rules/compare-to-empty-string/
+  # The following covered by [tool.pydoclint] section below
+  "D",       # https://docs.astral.sh/ruff/rules/#pydocstyle-d
+  "DOC",     # https://docs.astral.sh/ruff/rules/#pydoclint-doc
+  # too complex and unnecessary to implement when kwargs are passed to super() and checked there
+  "ANN401",  # https://docs.astral.sh/ruff/rules/any-type
+  # bugged, flags keyword args as positional
+  "PLR0917", # https://docs.astral.sh/ruff/rules/too-many-positional-arguments
+  "FBT001",  # https://docs.astral.sh/ruff/rules/boolean-type-hint-positional-argument
+  # against python dzen: Explicit is better than implicit.
+  "SIM118", # https://docs.astral.sh/ruff/rules/in-dict-keys
+  # if-elif-...-else is easier to read if they check for similar properties/characteristics
+  # even with return/continue statements in between
+  "RET505", # https://docs.astral.sh/ruff/rules/superfluous-else-return
+  "RET507", # https://docs.astral.sh/ruff/rules/superfluous-else-continue
+]
+
+# Ignore specific rules in certain files or directories
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = [
+  "ANN",     # https://docs.astral.sh/ruff/rules/#flake8-annotations-ann
+  "DOC",     # https://docs.astral.sh/ruff/rules/#pydoclint-doc
+  "INP001",  # https://docs.astral.sh/ruff/rules/implicit-namespace-package/
+  "S101",    # https://docs.astral.sh/ruff/rules/assert/
+  "PLR6301", # https://docs.astral.sh/ruff/rules/#refactor-plr
+  "SLF001",  # https://docs.astral.sh/ruff/rules/private-member-access/
+]
+"docs/**" = [
+  "INP001", # https://docs.astral.sh/ruff/rules/implicit-namespace-package/
+  "T201",   # https://docs.astral.sh/ruff/rules/print/
+]
+"shapes/project/**" = [
+  # Various rules
+  "C90",  # https://docs.astral.sh/ruff/rules/#mccabe-c90
+  "F",    # https://docs.astral.sh/ruff/rules/#pyflakes-f
+  "FLY",  # https://docs.astral.sh/ruff/rules/#flynt-fly
+  "FURB", # https://docs.astral.sh/ruff/rules/#refurb-furb
+  "I",    # https://docs.astral.sh/ruff/rules/#isort-i
+  "N",    # https://docs.astral.sh/ruff/rules/#pep8-naming-n
+  "NPY",  # https://docs.astral.sh/ruff/rules/#numpy-specific-rules-npy
+  "PGH",  # https://docs.astral.sh/ruff/rules/#pygrep-hooks-pgh
+  "PERF", # https://docs.astral.sh/ruff/rules/#perflint-perf
+  "RUF",  # https://docs.astral.sh/ruff/rules/#ruff-specific-rules-ruf
+  "TRY",  # https://docs.astral.sh/ruff/rules/#tryceratops-try
+  "UP",   # https://docs.astral.sh/ruff/rules/#pyupgrade-up
+  # pycodestyle (E, W) rules
+  "E", # https://docs.astral.sh/ruff/rules/#error-e
+  "W", # https://docs.astral.sh/ruff/rules/#warning-w
+  # Pylint (PL) rules
+  "PLC", # https://docs.astral.sh/ruff/rules/#convention-plc
+  "PLE", # https://docs.astral.sh/ruff/rules/#error-ple
+  "PLR", # https://docs.astral.sh/ruff/rules/#refactor-plr
+  "PLW", # https://docs.astral.sh/ruff/rules/#warning-plw
+  # flake8 rules
+  "A",     # https://docs.astral.sh/ruff/rules/#flake8-builtins-a
+  "ANN",   # https://docs.astral.sh/ruff/rules/#flake8-annotations-ann
+  "ARG",   # https://docs.astral.sh/ruff/rules/#flake8-unused-arguments-arg
+  "ASYNC", # https://docs.astral.sh/ruff/rules/#flake8-async-async
+  "B",     # https://docs.astral.sh/ruff/rules/#flake8-bugbear-b
+  "BLE",   # https://docs.astral.sh/ruff/rules/#flake8-blind-except-ble
+  "C4",    # https://docs.astral.sh/ruff/rules/#flake8-comprehensions-c4
+  "COM",   # https://docs.astral.sh/ruff/rules/#flake8-commas-com
+  "DTZ",   # https://docs.astral.sh/ruff/rules/#flake8-datetimez-dtz
+  "EM",    # https://docs.astral.sh/ruff/rules/#flake8-errmsg-em
+  "FA",    # https://docs.astral.sh/ruff/rules/#flake8-future-annotations-fa
+  "FBT",   # https://docs.astral.sh/ruff/rules/#flake8-boolean-trap-fbt
+  "FIX",   # https://docs.astral.sh/ruff/rules/#flake8-fixme-fix
+  "G",     # https://docs.astral.sh/ruff/rules/#flake8-logging-format-g
+  "ICN",   # https://docs.astral.sh/ruff/rules/#flake8-import-conventions-icn
+  "INP",   # https://docs.astral.sh/ruff/rules/#flake8-no-pep420-inp
+  "ISC",   # https://docs.astral.sh/ruff/rules/#flake8-implicit-str-concat-isc
+  "LOG",   # https://docs.astral.sh/ruff/rules/#flake8-logging-log
+  "PIE",   # https://docs.astral.sh/ruff/rules/#flake8-pie-pie
+  "PT",    # https://docs.astral.sh/ruff/rules/#flake8-pytest-style-pt
+  "PTH",   # https://docs.astral.sh/ruff/rules/#flake8-use-pathlib-pth
+  "PYI",   # https://docs.astral.sh/ruff/rules/#flake8-pyi-pyi
+  # "RET",   # https://docs.astral.sh/ruff/rules/#flake8-return-ret
+  "SLF",   # https://docs.astral.sh/ruff/rules/#flake8-self-slf
+  "TD",    # https://docs.astral.sh/ruff/rules/#flake8-todos-td
+]
+
+[tool.pydoclint]
+style = "numpy"
+check-style-mismatch = true
+check-arg-defaults = true
+allow-init-docstring = true
+
+################################
+# Configuration for docformatter
+################################
+
+# "docformatter" -- Code formatter for docstrings
+# https://docformatter.readthedocs.io/en/latest/
+
+[tool.docformatter]
+recursive = true
+wrap-summaries = 82
+wrap-descriptions = 82
+close-quotes-on-newline = true
+
+
 
 
 

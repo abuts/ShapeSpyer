@@ -120,6 +120,8 @@ pytest:
     - uv sync
     - echo "Unit tests (pytest) ..."
     - uv run pytest -v
+    - echo "Code style tests (ruff) ..."
+    - uv run ruff check .
     - uv cache prune --ci
   rules:
     - if: $CI_MERGE_REQUEST_TITLE =~ /^(\[Draft\]|\(Draft\)|Draft:)/

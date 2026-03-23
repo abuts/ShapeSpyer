@@ -562,11 +562,12 @@ class StructurePlacer:
         self.rlen = rlen
         self.opts = options
         self.cell = cell
-
         molsys = MolecularSystem(
-            sname=sname, stype=stype, molsets=mols_out, vbox=self.cell.dims_vec()
+            sname = sname, 
+            stype = stype, 
+            molsets = mols_out, 
+            vbox = self.cell.dims_vec()
         )
-
         mtot = molsys.getMass()
         isElemMass = molsys.setMassElems()
         if not isElemMass:
@@ -581,7 +582,6 @@ class StructurePlacer:
                 f"{int(mtot)} atoms -> {molsys.getMass()} "
                 f"(isMassElems = {molsys.isMassElems})"
             )
-
         self.molsys = molsys
 
     def place(self) -> None:
@@ -607,19 +607,11 @@ class StructurePlacer:
         else:
             # MS: if using GRO file as output, retain nm as lengthscale
             #     but still calculate Rcom and Rcog for entire system
-            # rcom = molsys.items[0].getRcom(isupdate=True)
-            # rcog = molsys.items[0].getRcog(isupdate=True)
-            # logger.info(f"MolSys initial Rcom[0] = {rcom}")
-            # logger.info(f"MolSys initial Rcog[0] = {rcog}")
-            # if len(molsys) > 1:
-            #     rcom = molsys.items[1].getRcom(isupdate=True)
-            #     rcog = molsys.items[1].getRcog(isupdate=True)
-            #     logger.info(f"MolSys initial Rcom[1] = {rcom}")
-            #     logger.info(f"MolSys initial Rcog[1] = {rcog}")
             rcom, rcog = self.molsys.getRvecs(isupdate=True)
 
-        # MS: all distances and box sizes from this point onwards using and reporting
-        # in correct units for output file
+        # MS: all distances and box sizes from this point onwards 
+        #     using and reporting in correct units for output file
+
         logger.info(f"MolSys initial Rcom = {rcom}")
         logger.info(f"MolSys initial Rcog = {rcog}")
 
@@ -630,6 +622,11 @@ class StructurePlacer:
         bmin, bmax = self.molsys.getDims()
 
         cbox: np.ndarray = np.array(bmax) - np.array(bmin)
+        if (self.opts.shape.stype.is_lattice and 
+            self.opts.shape.stype in 
+            {self.opts.shape.stype.LAT2, self.opts.shape.stype.LAT3, self.opts.shape.stype.LAT13}
+           ):
+            cbox = np.array(self.cell.dims())
 
         logger.info(f"MolSys cbox before solvbuffer = {cbox}")
 
@@ -640,19 +637,7 @@ class StructurePlacer:
         sbuf = self.opts.base.abs_slv_buff  # abs(shape_options.slv_buff)
         if sbuf > TINY:
             # AB: add solvation buffer to the bounding box dimensions
-            if self.opts.shape.stype.is_lattice: 
-                # sbuf = self.opts.base.abs_slv_buff * 0.5
-                # cbox += np.array([sbuf, sbuf, sbuf]) * self.rlen
-                if self.opts.shape.stype == self.opts.shape.stype.LAT:
-                    sbox = cbox*0.5 #+ np.array([sbuf, sbuf, sbuf]) * self.rlen
-                    cbox += sbox
-                elif self.opts.shape.stype == self.opts.shape.stype.LAT2:
-                    sbox = cbox*0.125 #+ np.array([sbuf, sbuf, sbuf]) * self.rlen
-                    cbox += sbox
-                else:
-                    cbox += np.array([sbuf*0.25, 0.0, sbuf*0.866025403784]) * self.rlen
-            else:
-            # if not self.opts.shape.stype.is_lattice:
+            if not self.opts.shape.stype.is_lattice:
                 cbox += np.array([sbuf, sbuf, sbuf]) * self.rlen
 
                 is_planar = (self.opts.shape.stype.is_bilayer or 
@@ -684,7 +669,6 @@ class StructurePlacer:
                         cbox[1] = maxb
                         cbox[2] = maxb
                     else:
-                    #elif not is_planar:
                         # AB: set box size(s) to max dimension if box lengths differ by < 1%
                         maxr = 1.01
                         if maxb / cbox[0] < maxr:
@@ -696,30 +680,9 @@ class StructurePlacer:
 
         logger.info(f"MolSys cbox after solvbuffer = {cbox}")
 
-        hbox = cbox * 0.5
-        obox = hbox  # set to [0.,0.,0.] in non-Gromacs cases
-        if self.rlen > 1.0:
-            obox = np.array([0.0, 0.0, 0.0])
-
-        if len(self.opts.base.offset) == 3:
-            rvoff = self.opts.base.offset
-            if abs(rvoff[0]) + abs(rvoff[1]) + abs(rvoff[2]) < TINY:
-                shift = -Vec3(*list(obox))
-            else:
-                shift = Vec3(*rvoff)
-            # logger.info("MolSys will move structure "
-            #       f"by offset {np.array(shift)} ...")
-        else:
-            shift = Vec3()
-
-        logger.info(
-            f"MolSys rcob = {list(rcob)}{NL_INDENT}"
-            f"MolSys hbox = {hbox}{NL_INDENT}"
-            f"MolSys orig = {obox} + {list(shift)}"
-        )
-
-        if not self.opts.input.is_smiles:
-            # AB: just a test
+        if not (self.opts.input.is_smiles or 
+                self.opts.shape.stype.is_lattice
+               ):
             rcom_pbc, rcog_pbc = self.molsys.getRvecs(
                 isupdate=True, box=cbox, isMolPBC=True
             )
@@ -727,6 +690,27 @@ class StructurePlacer:
             logger.info(f"MolSys *PBC* Rcog = {rcog_pbc}")
         else:
             rcom, rcog = self.molsys.getRvecs(isupdate=True)
+
+        hbox = cbox * 0.5
+        obox = hbox  # set to [0.,0.,0.] in non-Gromacs cases
+        if self.rlen > 1.0:
+            obox = np.array([0.0, 0.0, 0.0])
+
+        shift = Vec3()
+        if len(self.opts.base.offset) == 3:
+            rvoff = self.opts.base.offset
+            if abs(rvoff[0]) + abs(rvoff[1]) + abs(rvoff[2]) < TINY:
+                shift = -Vec3(*list(obox))
+            else:
+                shift = Vec3(*rvoff)
+            logger.debug("MolSys will move the structure "
+                        f"by offset {np.array(shift)} ...")
+
+        logger.info(
+            f"MolSys rcob = {list(rcob)}{NL_INDENT}"
+            f"MolSys hbox = {hbox}{NL_INDENT}"
+            f"MolSys orig = {obox} + {list(shift)}"
+        )
 
         if self.opts.base.origin is Origin.COB:
             self.molsys.moveBy(shift - rcob)
@@ -744,7 +728,9 @@ class StructurePlacer:
             rcob += shift - rcom
             rcog += shift - rcom
 
-        if not self.opts.input.is_smiles:
+        if not (self.opts.input.is_smiles or 
+                self.opts.shape.stype.is_lattice
+               ):
             rcom, rcog = self.molsys.getRvecs(isupdate=True, box=cbox, isMolPBC=True)
         else:
             rcom, rcog = self.molsys.getRvecs(isupdate=True)
@@ -757,7 +743,6 @@ class StructurePlacer:
         logger.debug(f"MolSys final Rcom = {rcom + obox}")
         logger.debug(f"MolSys final Rcog = {rcog + obox}")
 
-        # self.cell.cbox = cbox
         self.cell.dims_from_vec(Vec3(*list(cbox)))
         logger.debug(f"MolSys cell after solvbuffer = {self.cell}")
 
@@ -1185,8 +1170,7 @@ class Generator:
                 self.opts.lattice.nlatz,
             ]
         )
-        shape.makeOld(
-        # shape.makeNew(
+        cbox, org_rnode = shape.make(
             gbox=self.cell.dims_vec(),
             mols_inp=self.mols_in,
             mols_out=self.mols_out,
@@ -1195,6 +1179,11 @@ class Generator:
             hbuf=self.opts.base.sbuff,
             ishape=self.opts.shape.stype.ishape,
         )
+        self.cell.dims_from_vec(Vec3(*cbox))
+        logger.debug(f"MolSys cell upon lattice setup = {self.cell} <- {cbox}")
+        if len(self.opts.base.offset) < 1 and org_rnode.norm() > TINY:
+            self.opts.base.offset = org_rnode
+            logger.debug(f"MolSys will shift lattice to {org_rnode}")
 
     def _gen_ring(self, ovec: Vec3) -> None:
         shape = Ring(

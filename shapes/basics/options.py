@@ -670,7 +670,8 @@ class ShapeType(ValidatedAttrs, Enum):
         bool
             Is shape type `lat`, `lat2` or `lat3`.
         """
-        return self.name == "LAT" or self.name == "LAT2" or self.name == "LAT3"
+        return ( self.name == "LAT" or self.name == "LAT2" or 
+                 self.name == "LAT3" or self.name == "LAT13" )
 
     @property
     def is_backboned(self) -> bool:
@@ -1488,9 +1489,9 @@ class LatticeOptions:
     def nlatt(self, value: list[int] | int) -> None:
         if isinstance(value, int):
             self._nlatt = [value, value, value]
+        elif len(value) != 3:
+            raise ValueError("nlatt as list must contain exactly 3 numbers")
         else:
-            if len(value) != 3:
-                raise ValueError("nlatt as list must contain exactly 3 numbers")
             self._nlatt = value
 
     @property

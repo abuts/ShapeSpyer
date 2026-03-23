@@ -429,8 +429,13 @@ class InputParser(object):
             options.molecule.mext = self.list_of_abs_ints(args.mext)
 
         if getattr(args, "nl", False):
-            options.lattice.nlatt = self.list_of_abs_ints(args.nl)
-            logger.warning(f"Nlatt ('{args.nl}') overrides options nx, ny, nz")
+            nl = self.list_of_abs_ints(args.nl)
+            if len(args.nl) == 1:
+                nl = abs(int(nl[0]))
+                nl = [nl,nl,nl]
+            options.lattice.nlatt = nl # self.list_of_abs_ints(args.nl)
+
+            logger.warning(f"Nlatt ('{args.nl}' -> {nl}) overrides options nx, ny, nz")
 
         if getattr(args, "dnames", False):
             options.density.names = self.list_of_strings(args.dnames)

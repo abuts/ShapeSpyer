@@ -622,10 +622,11 @@ class StructurePlacer:
         bmin, bmax = self.molsys.getDims()
 
         cbox: np.ndarray = np.array(bmax) - np.array(bmin)
-        if (self.opts.shape.stype.is_lattice and 
-            self.opts.shape.stype in 
-            {self.opts.shape.stype.LAT2, self.opts.shape.stype.LAT3, self.opts.shape.stype.LAT13}
-           ):
+        if self.opts.shape.stype.is_lattice:
+        # if (self.opts.shape.stype.is_lattice and 
+        #     self.opts.shape.stype in 
+        #     {self.opts.shape.stype.LAT2, self.opts.shape.stype.LAT3, self.opts.shape.stype.LAT13}
+        #    ):
             cbox = np.array(self.cell.dims())
 
         logger.info(f"MolSys cbox before solvbuffer = {cbox}")
@@ -1170,6 +1171,12 @@ class Generator:
                 self.opts.lattice.nlatz,
             ]
         )
+        orig_node = []
+        if len(self.opts.base.offset) == 3:
+            orig_node = [int(self.opts.base.offset[0]),
+                         int(self.opts.base.offset[1]), 
+                         int(self.opts.base.offset[2]), 
+                        ]
         cbox, org_rnode = shape.make(
             gbox=self.cell.dims_vec(),
             mols_inp=self.mols_in,
@@ -1178,10 +1185,14 @@ class Generator:
             theta=self.opts.angle.theta,
             hbuf=self.opts.base.sbuff,
             ishape=self.opts.shape.stype.ishape,
+            org_node=orig_node[:],
         )
         self.cell.dims_from_vec(Vec3(*cbox))
         logger.debug(f"MolSys cell upon lattice setup = {self.cell} <- {cbox}")
-        if len(self.opts.base.offset) < 1 and org_rnode.norm() > TINY:
+        if len(self.opts.base.offset) == 3:
+            pass
+        # elif len(self.opts.base.offset) < 1 and org_rnode.norm() > TINY:
+        elif org_rnode.norm() > TINY:
             self.opts.base.offset = org_rnode
             logger.debug(f"MolSys will shift lattice to {org_rnode}")
 

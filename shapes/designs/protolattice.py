@@ -67,6 +67,7 @@ class Lattice(object):
         self.nx = 1
         self.ny = 1
         self.nz = 1
+        self.nlat = nlat
         if nlat[0] > 1:
             self.nx = nlat[0]
         if nlat[1] > 1:
@@ -92,6 +93,7 @@ class Lattice(object):
         theta: float = 0.0,
         hbuf:  float = 0.0,
         ishape:  int = 6,
+        org_node = (0,0,0)
     ):
         """
         Refactor of the lattice(s) generation method.
@@ -129,17 +131,37 @@ class Lattice(object):
         LAT3  = 7  # face-centered cubic (BCC)
         LAT13 =-7  # hexagonal close packing (HCP : {AB}_n)
 
+        M = 0
+        N = self.nx
+
+        if self.nx == 3: # nlat[1] == nlat[2] == 3:
+            M = 1
+            N = 1
+
+        Mrange = list(range(-M, M + N))
+        sclCrd = list(itertools.product(Mrange, repeat=3))
+
+        Mrange2= list(range(-M, M + 2*N))
+        sclCrd2= list(itertools.product(Mrange2, repeat=3))
+
+        #print(f"\nMrange ({M}, {N}) = {Mrange}\n")
+        #print(f"Coords: \n{sorted(sclCrd)}")
+
         is_scl = (ishape == LAT)
         is_bcc = (ishape == LAT2)
         is_fcc = (ishape == LAT3)
         is_hcp = (ishape == LAT13)
 
+        shift = Vec3()
+        dcut = 0.5*self.nx + 1000.0*TINY
         if is_hcp:
             hbuf *= 0.75
+            shift = Vec3(-0.5,-0.5*sqrt(3.0)/2.0,-0.5*sqrt(2.0)/3.0)*(self.nx-1)
         elif not is_scl:
             hbuf *= 2.0
+            shift = Vec3(-0.5,-0.5,-0.5)*(self.nx-1)
 
-        print(f"\nishape = {ishape} ({is_scl,is_bcc,is_fcc,is_hcp}) hbuf = {hbuf}\n")
+        #print(f"\nishape = {ishape} ({is_scl,is_bcc,is_fcc,is_hcp}) hbuf = {hbuf}\n")
 
         hbox = 0.0
         if len(gbox) > 0:
@@ -147,6 +169,11 @@ class Lattice(object):
         else:
             logger.error("Missing box dimensions - FULL STOP!!!")
             sys.exit(5)
+
+        if mols_inp:
+            self.mols_inp = mols_inp
+        if mols_out:
+            self.mols_out = mols_out
 
         mmols = sum(mols.nitems for mols in mols_inp)
         matms = sum(mol.nitems for mols in mols_inp for mol in mols)
@@ -198,22 +225,6 @@ class Lattice(object):
         # Update global box
         gbox = lbox[:]
 
-        M = 0
-        N = self.nx
-
-        if self.nx == 3: # nlat[1] == nlat[2] == 3:
-            M = 1
-            N = 1
-
-        Mrange = list(range(-M, M + N))
-        sclCrd = list(itertools.product(Mrange, repeat=3))
-
-        Mrange2= list(range(-M, M + 2*N))
-        sclCrd2= list(itertools.product(Mrange2, repeat=3))
-
-        print(f"\nMrange ({M}, {N}) = {Mrange}\n")
-        print(f"Coords: \n{sorted(sclCrd)}")
-
         crdPln = []
         bccPln = []
         bccCrd = []
@@ -246,8 +257,8 @@ class Lattice(object):
                     bccPln[-1].append(bcc)
 
             crdNodes = bccCrd
-            print(f"\nBCC coords: \n{sorted(bccCrd)} of {len(bccCrd)} "
-                  f"points\n\n{array(sorted(bccPln))}")
+            #print(f"\nBCC coords: \n{sorted(bccCrd)} of {len(bccCrd)} "
+            #      f"points\n\n{array(sorted(bccPln))}")
         elif is_fcc:
             # SCL -> FCC
             fccCrd = sclCrd[:]
@@ -275,18 +286,14 @@ class Lattice(object):
                 fccCrd3.append(fcc3)
                 if len(crdPln) < 1 or crd[0] != crdPln[-1][-1][0]:
                     crdPln.append([crd])
-                    #bccPln.append([bcc])
                     fccPln.append([fcc1,fcc2,fcc3])
-                    #hcpPln.append([hcp])
                 else:
                     crdPln[-1].append(crd)
-                    #bccPln[-1].append(bcc)
                     fccPln[-1].extend([fcc1,fcc2,fcc3])
-                    #hcpPln[-1].append(hcp)
 
             crdNodes = fccCrd
-            print(f"\nFCC coords: \n{sorted(fccCrd)} of {len(fccCrd)} "
-                    f"points\n\n{array(sorted(fccPln))}")
+            #print(f"\nFCC coords: \n{sorted(fccCrd)} of {len(fccCrd)} "
+            #        f"points\n\n{array(sorted(fccPln))}")
 
         elif is_hcp:
             # HCP
@@ -323,9 +330,19 @@ class Lattice(object):
                   f"points\n\n{array(sorted(crdPln))}")
 
         hbox = gbox*0.5
-        print(f"Boxes: {cbox} -> {lbox} -> {gbox} -> {hbox}")
+        #print(f"Boxes: {cbox} -> {lbox} -> {gbox} -> {hbox}")
 
-        min_rnode = HUGE
+        is_cut = False
+        if org_node and len(org_node) == 3:
+            if any([ ond >  self.nlat[i] for i, ond in enumerate(org_node) ]):
+                #is_cut = False
+                dcut = 0.0
+                print(f"Keeping the lattice intact (no subset extration, {is_cut}).")
+            else:
+                is_cut = True
+                print(f"Extracting lattice subset around {org_node} within {dcut} ({is_cut}).")
+
+        # min_rnode = HUGE
         org_rnode = Vec3()
         natms = 0
         for cn in crdNodes:
@@ -333,20 +350,26 @@ class Lattice(object):
                     cn[0]*cbox[0],
                     cn[1]*cbox[1],
                     cn[2]*cbox[2],
-                 ])
-            # acn_vec = acn #- hbox
-            # len_acn = Vec3(*acn_vec).norm()
-            # if len_acn < min_rnode:
-            #     min_rnode = len_acn
-            #     org_rnode = Vec3(*acn)
-            
-            self._place_mols_inp_at_node(
-                atmsR, acn, mols_inp, mols_out, natms
-            )
+                ])
 
-        return ( gbox, -org_rnode )
+            if is_cut: 
+                #if (Vec3(*cn)).norm() < dcut:
+                if (Vec3(*cn)+shift).norm() <= dcut:
+                    self._place_mols_inp_at_node(
+                        atmsR, acn, mols_inp, mols_out, natms
+                    )
+            else:
+                self._place_mols_inp_at_node(
+                    atmsR, acn, mols_inp, mols_out, natms
+                )
 
-    # end Lattice.makeNew(...)
+        for mols in mols_out:
+            org_rnode += mols.getRcog(isupdate=True)
+        org_rnode /= float(len(mols_out))
+
+        return ( gbox, org_rnode )
+
+    # end Lattice.make(...)
 
     def _rotate_mols_inp(self, axyz, alpha: float, theta: float, 
                             gbox: Vec3 = None, hbox: Vec3 = None) -> None :

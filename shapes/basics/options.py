@@ -501,7 +501,7 @@ class ShapeType(ValidatedAttrs, Enum):
     is_vesicle : bool
         Is shape type `ves` or `vesp`.
     can_have_fracs : bool
-        Is shape type not `smiles`, `mix`, `lat`, `lat2`, `lat3`, `bilayer`, `monolayer`.
+        Is shape type not `smiles`, `mix`, `lcub`, `lbcc`, `lfcc`, `lhcp`, `bilayer`, `monolayer`.
     is_spherical : bool
         Is shape type `ball`, `balp`, `ves` or `vesp`.
     is_partially_spherical : bool
@@ -511,9 +511,9 @@ class ShapeType(ValidatedAttrs, Enum):
     is_monolayer : bool
         Is shape type `monolayer`.
     is_lattice : bool
-        Is shape type `lat`, `lat2` or `lat3`.
+        Is shape type `lcub`, `lbcc`, `lfcc` or `lhcp`.
     is_backboned : bool
-        Is shape type `lat`, `lat2`, `lat3` or `mix`.
+        Is shape type not in {{`lcub`, `lbcc`, `lfcc`, `lhcp` or `mix`}}.
     is_waves : bool
         Is shape type `waves`.
     is_rod : bool
@@ -531,10 +531,10 @@ class ShapeType(ValidatedAttrs, Enum):
     BALP = -3
     VES = 5
     VESP = -5
-    LAT = 6
-    LAT2 = -6
-    LAT3 = 7
-    LAT13 = -7
+    LCUB = 6
+    LBCC = -6
+    LFCC = 7
+    LHCP = -7
     WAVES = -2
     BILAYER = 8
     MONOLAYER = -8
@@ -615,7 +615,7 @@ class ShapeType(ValidatedAttrs, Enum):
             Is shape type not `mix`, `lat`, `lat2`, `lat3`,
             `bilayer` or `monolayer`.
         """
-        return self.name not in ("SMILES", "MIX", "LAT", "LAT2", "LAT3")
+        return self.name not in ("SMILES", "MIX", "LCUB", "LBCC", "LFCC", "LHCP")
 
     @property
     def is_spherical(self) -> bool:
@@ -663,24 +663,24 @@ class ShapeType(ValidatedAttrs, Enum):
 
     @property
     def is_lattice(self) -> bool:
-        """Check if the shape type is `lat`, `lat2` or `lat3`.
+        """Check if the shape type is `lcub`, `lbcc`, `lfcc` or `lhcp`.
 
         Returns
         -------
         bool
-            Is shape type `lat`, `lat2` or `lat3`.
+            Is shape type `lcub`, `lbcc`, `lfcc` or `lhcp`.
         """
-        return ( self.name == "LAT" or self.name == "LAT2" or 
-                 self.name == "LAT3" or self.name == "LAT13" )
+        return ( self.name == "LCUB" or self.name == "LBCC" or 
+                 self.name == "LFCC" or self.name == "LHCP" )
 
     @property
     def is_backboned(self) -> bool:
-        """Check if the shape type is not `lat`, `lat2`, `lat3` or `mix`.
+        """Check if the shape type is not `lcub`, `lbcc`, `lfcc`, `lhcp` or `mix`.
 
         Returns
         -------
         bool
-            Is shape type `lat`, `lat2`, `lat3` or `mix`.
+            Is shape type not in {{`lcub`, `lbcc`, `lfcc`, `lhcp` or `mix`}}.
         """
         return not (self.name == "MIX" or self.is_lattice)
 

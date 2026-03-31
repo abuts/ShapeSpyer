@@ -497,9 +497,10 @@ def ana_traj(
                         for mol in mset:
                             # clusters_tot.addItem(mol)
                             if is_bilayer:
-                                vec1_z = mol.items[0].getRvec()[2]
-                                vec2_z = mol.items[-1].getRvec()[2]
-                                if vec2_z - vec1_z > TINY:
+                                #vec1_z = mol.items[0].getRvec()[2]
+                                #vec2_z = mol.items[-1].getRvec()[2]
+                                #if vec2_z - vec1_z > TINY:
+                                if mol.getRvec()[2] < -TINY:
                                     clusters_int.addItem(mol)
                                 else:
                                     clusters_ext.addItem(mol)

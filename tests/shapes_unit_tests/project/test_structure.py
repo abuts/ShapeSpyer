@@ -257,7 +257,7 @@ class TestBilayer:
 class TestLattice:
     def test_default_to_options(self):
         def_options = Options()
-        def_options.shape.stype = "LAT"
+        def_options.shape.stype = "LCUB"
         def_lat = LatticeStructure()
 
         def_lat._to_options()
@@ -266,7 +266,7 @@ class TestLattice:
 
     def test_full_to_options(self):
         options = Options()
-        options.shape.stype = "LAT"
+        options.shape.stype = "LCUB"
         options.angle.alpha = 10.0
         options.angle.theta = 20.5
         options.lattice.nlatt = [2,3,5]

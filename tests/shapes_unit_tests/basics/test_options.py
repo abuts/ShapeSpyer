@@ -143,9 +143,10 @@ def ishapes():
         ShapeType["MIX"]: 4,
         ShapeType["VES"]: 5,
         ShapeType["VESP"]: -5,
-        ShapeType["LAT"]: 6,
-        ShapeType["LAT2"]: -6,
-        ShapeType["LAT3"]: 7,
+        ShapeType["LCUB"]: 6,
+        ShapeType["LBCC"]: -6,
+        ShapeType["LFCC"]: 7,
+        ShapeType["LHCP"]: -7,
         ShapeType["BILAYER"]: 8,
         ShapeType["MONOLAYER"]: -8,
     }

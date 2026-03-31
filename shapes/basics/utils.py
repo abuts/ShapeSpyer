@@ -179,6 +179,13 @@ class WriterHandler:
                 f"x{self.opts.lattice.nlaty}"
                 f"x{self.opts.lattice.nlatz}"
             )
+            if len(shape_opts.rmin_list) > 1:
+                scavrs = ""
+                for cavr in shape_opts.rmin_list:
+                    scavrs += str(f"-{sfx_rval(cavr)}")
+                suffixes.append(f"cr{scavrs[1:]}CU")
+            elif shape_opts.rmin > 0.5:  # non-default shape_opts.rmin
+                suffixes.append(f"cr{sfx_rval(shape_opts.rmin)}CU")
 
         # elif(shape_opts.lring + shape_opts.nmols >=
         #       shape_opts.MINIMUM_NMOLS + shape_opts.MINIMUM_LRING
@@ -623,10 +630,6 @@ class StructurePlacer:
 
         cbox: np.ndarray = np.array(bmax) - np.array(bmin)
         if self.opts.shape.stype.is_lattice:
-        # if (self.opts.shape.stype.is_lattice and 
-        #     self.opts.shape.stype in 
-        #     {self.opts.shape.stype.LAT2, self.opts.shape.stype.LAT3, self.opts.shape.stype.LAT13}
-        #    ):
             cbox = np.array(self.cell.dims())
 
         logger.info(f"MolSys cbox before solvbuffer = {cbox}")
@@ -1169,14 +1172,16 @@ class Generator:
                 self.opts.lattice.nlatx,
                 self.opts.lattice.nlaty,
                 self.opts.lattice.nlatz,
-            ]
+            ],
+            latt_type = self.opts.shape.stype,
         )
         orig_node = []
         if len(self.opts.base.offset) == 3:
-            orig_node = [int(self.opts.base.offset[0]),
-                         int(self.opts.base.offset[1]), 
-                         int(self.opts.base.offset[2]), 
-                        ]
+            origin_node = [
+                            int(self.opts.base.offset[0]),
+                            int(self.opts.base.offset[1]), 
+                            int(self.opts.base.offset[2]), 
+                          ]
         cbox, org_rnode = shape.make(
             gbox=self.cell.dims_vec(),
             mols_inp=self.mols_in,
@@ -1185,7 +1190,8 @@ class Generator:
             theta=self.opts.angle.theta,
             hbuf=self.opts.base.sbuff,
             ishape=self.opts.shape.stype.ishape,
-            org_node=orig_node[:],
+            org_node=origin_node[:],
+            rcut=self.opts.shape.rmin_list,
         )
         self.cell.dims_from_vec(Vec3(*cbox))
         logger.debug(f"MolSys cell upon lattice setup = {self.cell} <- {cbox}")

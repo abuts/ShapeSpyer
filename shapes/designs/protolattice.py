@@ -35,7 +35,7 @@ from numpy import array, dot
 from numpy.linalg import norm
 
 from shapes.basics.globals import TINY, HUGE, Pi, TwoPi, Degs2Rad, InvM1
-#from shapes.basics.options import ShapeType
+from shapes.basics.options import ShapeType
 from shapes.basics.functions import get_mins, get_maxs
 from shapes.stage.protovector import Vec3
 from shapes.stage.protoatom import Atom
@@ -63,6 +63,7 @@ class Lattice(object):
         nlat: list[int] = [1, 1, 1],
         mols_inp: list[MoleculeSet] = None,
         mols_out: list[MoleculeSet] = None,
+        latt_type: ShapeType = ShapeType.LCUB
     ):
         self.nx = 1
         self.ny = 1
@@ -76,6 +77,13 @@ class Lattice(object):
             self.nz = nlat[2]
         self.mols_inp = mols_inp
         self.mols_out = mols_out
+        self.type = ShapeType.LCUB
+        if latt_type in {
+            ShapeType.LCUB,
+            ShapeType.LBCC,
+            ShapeType.LFCC,
+            ShapeType.LHCP}:
+            self.type = latt_type
 
     def __del__(self):
         if self.mols_inp is not None:
@@ -93,7 +101,8 @@ class Lattice(object):
         theta: float = 0.0,
         hbuf:  float = 0.0,
         ishape:  int = 6,
-        org_node = (0,0,0)
+        org_node: list = [0,0,0],
+        rcut: float | list[float] = 0.0,
     ):
         """
         Refactor of the lattice(s) generation method.
@@ -116,6 +125,8 @@ class Lattice(object):
             Buffer distance added to bounding box.
         ishape : int, optional
             Lattice geometry: 6 for cubic, other for hexagonal.
+        rcut: float | list[float], optional
+            Cutoff radius for lattice node inclusion when extracting subsets.
         verbose : bool, optional
             Verbose logging flag.
 
@@ -124,44 +135,85 @@ class Lattice(object):
         None
             Modifies ``mols_out`` and ``gbox`` in-place.
         """
+        Sqrt3o2 = sqrt(3.0)/2.0
+        Sqrt2o3 = sqrt(2.0/3.0)
 
         # AB: definitions from shapes.options.ShapeType
-        LAT   = 6  # simple cubic lattice (SCL)
-        LAT2  =-6  # body-centered cubic (BCC)
-        LAT3  = 7  # face-centered cubic (BCC)
-        LAT13 =-7  # hexagonal close packing (HCP : {AB}_n)
+        # LCUB = 6  # simple cubic lattice (CUB)
+        # LBCC =-6  # body-centered cubic (BCC)
+        # LFCC = 7  # face-centered cubic (BCC)
+        # LHCP =-7  # hexagonal close packing (HCP : {AB}_n)
+        # is_cub = (ishape == ShapeType.LCUB)
+        # is_bcc = (ishape == ShapeType.LBCC)
+        # is_fcc = (ishape == ShapeType.LFCC)
+        # is_hcp = (ishape == ShapeType.LHCP)
+
+        is_cub = (self.type == ShapeType.LCUB)
+        is_bcc = (self.type == ShapeType.LBCC)
+        is_fcc = (self.type == ShapeType.LFCC)
+        is_hcp = (self.type == ShapeType.LHCP)
 
         M = 0
-        N = self.nx
+        N = max(self.nx, self.ny, self.nz)  # self.nx
 
-        if self.nx == 3: # nlat[1] == nlat[2] == 3:
-            M = 1
-            N = 1
+        # if N % 2 == 1:
+        # offset the lattice to center about the origin 
+        # can be useful for odd M only
+        #     M = int(N/2)
+        #     N = 0
 
+        # AB: unit cell range for all lattices but HCP
         Mrange = list(range(-M, M + N))
-        sclCrd = list(itertools.product(Mrange, repeat=3))
+        cubCrd = list(itertools.product(Mrange, repeat=3))
 
+        # AB: double the range for HCP
         Mrange2= list(range(-M, M + 2*N))
-        sclCrd2= list(itertools.product(Mrange2, repeat=3))
+        cubCrd2= list(itertools.product(Mrange2, repeat=3))
 
-        #print(f"\nMrange ({M}, {N}) = {Mrange}\n")
-        #print(f"Coords: \n{sorted(sclCrd)}")
-
-        is_scl = (ishape == LAT)
-        is_bcc = (ishape == LAT2)
-        is_fcc = (ishape == LAT3)
-        is_hcp = (ishape == LAT13)
+        # print(f"\nMrange ({M}, {N}) = {Mrange}\n")
+        # print(f"Coords: \n{sorted(cubCrd)}")
 
         shift = Vec3()
-        dcut = 0.5*self.nx + 1000.0*TINY
+        rmax = 0.5*float(M+N) - 1000.0*TINY
+        rmin = 0.0
+        if isinstance(rcut, list) and rcut[0] > 0.5:
+            rmax = rcut[0]
+            if len(rcut) > 1 and rcut[1] > 0.5:
+                rmin = rcut[1]
+                if rmin > rmax:
+                    rmax = rcut[1]
+                    rmin = rcut[0]
+        elif isinstance(rcut, float) and rcut > 0.5:
+            rmax = rcut
+
+        # AB: 'rmax' is set to half the box size (in units of the lattice cell length)
+        # for a particular number of cell repetitions (self.nx);
+        # One has to reduce it slightly to exclude artifacts at the box boundaries
+        # upon shifting the lattice to make the 'central node' coincide with the origin.
+        #
+        # AB: Recall that for all lattices (but simple cubic) the repeated cell contains 
+        # even number of nodes (rows & columns), so when origin coincides with a node,
+        # one can only cut out "half-delta" of the lattice in each direction, 
+        # which is what 'rmax' is for.
+        #
+        # 'shift' puts the origin at the center of the aggregate (i.e. the central node)
+
         if is_hcp:
             hbuf *= 0.75
-            shift = Vec3(-0.5,-0.5*sqrt(3.0)/2.0,-0.5*sqrt(2.0)/3.0)*(self.nx-1)
-        elif not is_scl:
+            nodd  = (M + N) % 2
+            shift = Vec3(-1.0,-Sqrt3o2,-Sqrt2o3)*(M+N-nodd)
+            # shift = Vec3(-1.0,-sqrt(3.0)/2.0,-sqrt(2.0)/3.0)*(M+N-1)
+        elif is_fcc:
             hbuf *= 2.0
-            shift = Vec3(-0.5,-0.5,-0.5)*(self.nx-1)
+            nodd  = (M + N) % 2
+            shift = Vec3(-float(M+N-1)*0.5,-float(M+N-1)*0.5,-float(M+N-nodd)*0.5) 
+        elif is_bcc:
+            hbuf *= 2.0
+            shift = Vec3(-float(M+N-1)*0.5,-float(M+N-1)*0.5,-float(M+N-1)*0.5)
+        else:
+            shift = Vec3(-float(M+N-1)*0.5,-float(M+N-1)*0.5,-float(M+N-1)*0.5) 
 
-        #print(f"\nishape = {ishape} ({is_scl,is_bcc,is_fcc,is_hcp}) hbuf = {hbuf}\n")
+        print(f"\nishape = {ishape} ({is_cub,is_bcc,is_fcc,is_hcp}) hbuf = {hbuf}\n")
 
         hbox = 0.0
         if len(gbox) > 0:
@@ -222,7 +274,7 @@ class Lattice(object):
         vmax, _ = get_maxs(atmsR)
         cbox, lbox = self._get_bounds(vmin, vmax, hbuf)
 
-        # Update global box
+        # Update boundary box
         gbox = lbox[:]
 
         crdPln = []
@@ -238,11 +290,11 @@ class Lattice(object):
         hcpPln = []
         hcpCrd = []
 
-        crdNodes = sclCrd
+        crdNodes = cubCrd
         if is_bcc:
-            # SCL -> BCC
-            bccCrd = sclCrd[:]
-            for crd in sclCrd:
+            # CUB -> BCC
+            bccCrd = cubCrd[:]
+            for crd in cubCrd:
                 bcc = (
                     float(crd[0]) + 0.5,
                     float(crd[1]) + 0.5,
@@ -260,9 +312,9 @@ class Lattice(object):
             #print(f"\nBCC coords: \n{sorted(bccCrd)} of {len(bccCrd)} "
             #      f"points\n\n{array(sorted(bccPln))}")
         elif is_fcc:
-            # SCL -> FCC
-            fccCrd = sclCrd[:]
-            for crd in sclCrd:
+            # CUB -> FCC
+            fccCrd = cubCrd[:]
+            for crd in cubCrd:
                 fcc1 = (
                     float(crd[0]),
                     float(crd[1]) + 0.5,
@@ -296,22 +348,20 @@ class Lattice(object):
             #        f"points\n\n{array(sorted(fccPln))}")
 
         elif is_hcp:
-            # HCP
+            # CUB -> HCP
 
             Mrange2= list(range(-M, M + 2*N))
-            sclCrd2= list(itertools.product(Mrange2, repeat=3))
+            cubCrd2= list(itertools.product(Mrange2, repeat=3))
             #print(f"\nMrange2 ({M}, {N}) = {Mrange2}\n")
-            #print(f"Coords ({len(sclCrd2)}): \n{sorted(sclCrd2)}")
+            #print(f"Coords ({len(cubCrd2)}): \n{sorted(cubCrd2)}")
 
-            Sqrt3o2 = sqrt(3.0)/2.0
-            Sqrt2o3 = sqrt(2.0/3.0)
             gbox[0] *= 2.0
             gbox[1] *= Sqrt3o2*2.0
             gbox[2] *= Sqrt2o3*2.0
-            for crd in sclCrd2:
+            for crd in cubCrd2:
                 hcp = (
                     float(crd[0]) + ( (crd[1] + crd[2]) % 2 ) * 0.5,    # x
-                    (float(crd[1]) + ( crd[2] % 2 ) / 3.0 ) * Sqrt3o2,  # y 
+                    (float(crd[1]) + ( crd[2] % 2 ) / 3.0 ) * Sqrt3o2,  # y
                     float(crd[2]) * Sqrt2o3,                            # z
                 )
                 hcpCrd.append(hcp)
@@ -321,13 +371,13 @@ class Lattice(object):
                     hcpPln[-1].append(hcp)
 
             crdNodes = hcpCrd
-            print(f"\nHCP coords: \n{sorted(hcpCrd)} of {len(hcpCrd)} "
-                  f"points\n\n{array(sorted(hcpPln))}")
+            # print(f"\nHCP coords: \n{sorted(hcpCrd)} of {len(hcpCrd)} "
+            #       f"points\n\n{array(sorted(hcpPln))}")
 
-        else:
-            # SCL
-            print(f"\nSCL coords: \n{sorted(sclCrd)} of {len(sclCrd)} "
-                  f"points\n\n{array(sorted(crdPln))}")
+        # else:
+        #     # CUB
+        #     print(f"\nCUB coords: \n{sorted(cubCrd)} of {len(cubCrd)} "
+        #           f"points\n\n{array(sorted(crdPln))}")
 
         hbox = gbox*0.5
         #print(f"Boxes: {cbox} -> {lbox} -> {gbox} -> {hbox}")
@@ -336,29 +386,52 @@ class Lattice(object):
         if org_node and len(org_node) == 3:
             if any([ ond >  self.nlat[i] for i, ond in enumerate(org_node) ]):
                 #is_cut = False
-                dcut = 0.0
+                rmax = 0.0
                 print(f"Keeping the lattice intact (no subset extration, {is_cut}).")
             else:
                 is_cut = True
-                print(f"Extracting lattice subset around {org_node} within {dcut} ({is_cut}).")
+                print(f"Extracting lattice subset around {org_node} within {rmax} ({is_cut}).")
 
-        # min_rnode = HUGE
         org_rnode = Vec3()
         natms = 0
         for cn in crdNodes:
-            acn = array([
-                    cn[0]*cbox[0],
-                    cn[1]*cbox[1],
-                    cn[2]*cbox[2],
-                ])
+            acn = cn*cbox-hbox
 
-            if is_cut: 
-                #if (Vec3(*cn)).norm() < dcut:
-                if (Vec3(*cn)+shift).norm() <= dcut:
+            if is_hcp:
+                ccn = cn * array([0.5, 0.5/Sqrt3o2, 0.5/Sqrt2o3])
+                if is_cut:
+                    if ( 
+                        ccn[0] < self.nlat[0] and 
+                        ccn[1] < self.nlat[1] and 
+                        ccn[2] < self.nlat[2] and
+                        rmin <= (Vec3(*cn)+shift).norm() <= rmax
+                    ):
+                        self._place_mols_inp_at_node(
+                            atmsR, acn, mols_inp, mols_out, natms
+                    )
+                elif (
+                    ccn[0] < self.nlat[0] and 
+                    ccn[1] < self.nlat[1] and 
+                    ccn[2] < self.nlat[2]
+                ):
+                    self._place_mols_inp_at_node(
+                        atmsR, acn, mols_inp, mols_out, natms
+                )
+            elif is_cut: 
+                if (
+                    cn[0] < self.nlat[0] and 
+                    cn[1] < self.nlat[1] and 
+                    cn[2] < self.nlat[2] and
+                    rmin <= (Vec3(*cn)+shift).norm() <= rmax
+                ):
                     self._place_mols_inp_at_node(
                         atmsR, acn, mols_inp, mols_out, natms
                     )
-            else:
+            elif (
+                cn[0] < self.nlat[0] and 
+                cn[1] < self.nlat[1] and 
+                cn[2] < self.nlat[2] 
+            ):
                 self._place_mols_inp_at_node(
                     atmsR, acn, mols_inp, mols_out, natms
                 )

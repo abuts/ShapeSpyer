@@ -3,12 +3,29 @@
 **Introduction**
 ================
 
+**DOI:10.5281/zenodo.19074588**
+
 Started in April 2020, the Shapespyer project is a thriving collaboration between 
 **SCD (Andrey Brukhno, Shapespyer team)**, **ISIS (James Doutch, Arwel Hughes)** 
 and **Diamond (Tim Snow, Yuriy Chaban)**, funded by and developed under the umbrella 
 of the **Ada Lovelace Centre (ALC)**, aiming to support and facilitate interdisciplinary 
 research by bridging between theoretical analysis, computer simulation and experimental 
 studies.
+
+Historical perspective
+----------------------
+
+There have been a number of projects which have set out to embed atomistic modelling 
+approaches into the analysis workflows for small-angle scattering - most significantly 
+the CCP-SAS project funded by the EPSRC and NSF.  This project largely focussed on 
+biological structures such as proteins and protein/RNA complexes.  The software reviews 
+conducted by STFC/UKRI and Diamond SAS groups concluded that something was required for 
+'soft matter' i.e. surfactants, polymersomes, lipid assemblies and so forth.  
+This led James Doutch (ISIS) and Tim Snow (Diamond) to initiate discussion with 
+John Purton (Multiscale Chemistry group, SCD, Daresbury laboratory), who had extensive 
+experience from the CCP5 program and invited their associate Andrey Brukhno to take this 
+work on and lead the team of coding experts at Daresbury to take this work on when it 
+was selected for funding by the Ada Lovelace Centre.
 
 Project objectives
 ------------------
@@ -67,13 +84,13 @@ Key features
   geneous molecular aggregates (complexes). The library provides general-purpose
   APIs tailored for 'ease-of-use' in Jupiter-notebooks and stand-alone scripts.
 
-* **Automated highly parallel workflows** for preparation and running of MD simulations,
-  mostly using Gromacs and NAMD engines, but extendable for using other engines, 
-  e.g. DL_MESO and DL_POLY.
+* **Automated highly parallel workflows** for preparation and running of atomistic 
+  and coarse-grain MD simulations using Gromacs and NAMD engines, but also extensible 
+  for using other engines, e.g. DL_MESO and DL_POLY.
 
-* **Helper tools** for semi-automated analyses of cluster formation
-  and evolution, including cluster number and size distributions, but also
-  gyration radii and momenta of inertia projected onto the three principal axes.
+* **Helper tools** for semi-automated analyses of density distributions, cluster and 
+  subcluster recognition and evolution, including cluster number and size distributions, 
+  gyration radii and moments of inertia projected onto the three principal axes, and more.
 
 Contributors
 ------------
@@ -101,10 +118,61 @@ but also worked on the development of APIs for collecting molecular topology met
 student who worked on Shapespyer between September 2024 - February 2025; SB introduced 
 DCD trajectory IO ports and atomistic to coarse-grain conversion capabilities. 
 
-**Ales Kutsepau** (DataScience Centre, DMSC, ESS, Copenhagen, Denmark) - computer scientist, 
-since January 2025 working on the development of a graphical user interface (GUI) for 
-the Shapespyer package; AK greatly refactored IO workflows and APIs for detangling and 
-validating user inputs but also introduced user project workflows for the backend.
+**Ales Kutsepau** (Data Management and Scientific Computing, ESS, DTU, Denmark) - 
+computer scientist, since January 2025 working on the development of a graphical user 
+interface (GUI) for the Shapespyer package; AK greatly refactored IO workflows and APIs 
+for detangling and validating user inputs but also introduced user project workflows 
+for the backend.
+
+LICENSE
+-------
+
+This software is provided under the BSD-3-Clause License, see *shapespyer/LICENSE*.
+
+Copyright (C) April 2020 - March 2026, Dr Andrey Brukhno, Daresbury Laboratory,
+Science and Technologies Facilities Research Council (UKRI). All rights reserved.
+
+Copyright (C) January 2024 - March 2026, Dr Michael Seaton, Daresbury Laboratory,
+Science and Technologies Facilities Research Council (UKRI). All rights reserved.
+
+Copyright (C) January 2024 - March 2026, Dr Valeria Losasso, Daresbury Laboratory,
+Science and Technologies Facilities Research Council (UKRI). All rights reserved.
+
+Copyright (C) September 2023 - February 2024, MSc Mariam Demir, Daresbury Laboratory,
+Science and Technologies Facilities Research Council (UKRI). All rights reserved.
+
+Copyright (C) September 2024 - February 2025, MSc Saul Beck, Daresbury Laboratory,
+Science and Technologies Facilities Research Council (UKRI). All rights reserved.
+
+Copyright (C) January 2025 - March 2026, Dr Ales Kutsepau, DMSC, ESS, Technical 
+University of Denmark (DTU). All rights reserved.
+
+For attribution of contributions see the code and the documentation.
+
+Redistribution and use in source and binary forms, with or without modification, 
+are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, 
+   this list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice, 
+   this list of conditions and the following disclaimer in the documentation
+   and/or other materials provided with the distribution.
+
+3. Neither the name of the copyright holder nor the names of the contributors
+   may be used to endorse or promote products derived from this software without
+   specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY
+EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT,
+INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT
+NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR
+PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY,
+WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY
+OF SUCH DAMAGE.
 
 ..
   For more details see *README.md*.

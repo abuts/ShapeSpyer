@@ -1672,7 +1672,8 @@ class Rod(Ring):
             mmols = nturns * int(TINY + TwoPiOverDmin * rmin)
             nmols += nmols + mmols
             logger.info(
-                f"Estimated molecule number in the rod = {nmols} = {ntmol} + {mmols}"
+                f"Estimated molecule number in the rod (caps & cylinder) of Rmin = {rmin} :"
+                f" {nmols} = {ntmol} + {mmols}"
             )
             self.nmols += nmols
             # self.lnmols[-1] = nmols

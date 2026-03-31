@@ -290,9 +290,11 @@ class Lattice(object):
         hcpPln = []
         hcpCrd = []
 
+        offset = array([0.5, 0.5, 0.5])
         crdNodes = cubCrd
         if is_bcc:
             # CUB -> BCC
+            offset = array([0.25, 0.25, 0.25])
             bccCrd = cubCrd[:]
             for crd in cubCrd:
                 bcc = (
@@ -313,6 +315,7 @@ class Lattice(object):
             #      f"points\n\n{array(sorted(bccPln))}")
         elif is_fcc:
             # CUB -> FCC
+            offset = array([0.25, 0.25, 0.25])
             fccCrd = cubCrd[:]
             for crd in cubCrd:
                 fcc1 = (
@@ -349,6 +352,8 @@ class Lattice(object):
 
         elif is_hcp:
             # CUB -> HCP
+            # offset = array([0.0, 0.0, 0.0])
+            offset = array([0.25, Sqrt3o2*0.333333, Sqrt2o3*0.5])
 
             Mrange2= list(range(-M, M + 2*N))
             cubCrd2= list(itertools.product(Mrange2, repeat=3))
@@ -395,7 +400,7 @@ class Lattice(object):
         org_rnode = Vec3()
         natms = 0
         for cn in crdNodes:
-            acn = cn*cbox-hbox
+            acn = (cn+offset)*cbox-hbox
 
             if is_hcp:
                 ccn = cn * array([0.5, 0.5/Sqrt3o2, 0.5/Sqrt2o3])

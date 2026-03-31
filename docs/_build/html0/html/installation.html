@@ -1,0 +1,321 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Installation &mdash; shapespyer 0.2.5.dev documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=55b73dce" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=57faca0e"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Workflows" href="workflow.html" />
+    <link rel="prev" title="Introduction" href="intro.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            shapespyer
+              <img src="_static/Shapespyer_logo_400px.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="intro.html"><strong>Introduction</strong></a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#"><strong>Installation</strong></a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#prerequisites">Prerequisites</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#installation-from-source-scripts-and-apis">Installation from source (scripts and APIs)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#installation-using-pip">Installation using <cite>pip</cite></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#installation-using-uv">Installation using <cite>uv</cite></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#installing-scripts-as-uv-tools-no-api">Installing scripts as <cite>uv tools</cite> (no API)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#project-environment-setup-with-uv">Project environment setup with <cite>uv</cite></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#installing-shapespyer-as-a-dependency-with-uv">Installing Shapespyer as a dependency with <cite>uv</cite></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="workflow.html"><strong>Workflows</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="shape.html"><strong>shape[.py]</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples.html"><strong>Examples</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-sds-gmx.html"><strong>GMX: SDS micelle</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-sds-cta-gmx.html"><strong>GMX: SDS-CTAB mixed micelles</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-dppc-tails-gmx.html"><strong>GMX: Aligning Lipid Tails</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-popc-chol-gmx.html"><strong>GMX: Relative Placement of Lipids</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-lips-ves-gmx.html"><strong>GMX: Mixed Lipid Vesicle</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-dopc-etoh-gmx.html"><strong>GMX: DOPC vesicle in Water + Ethanol</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-dppc-dlf2gmx.html"><strong>GMX: Inputs from DL_FIELD</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-cg-dopc-gmx.html"><strong>GMX: Coarse-grain DOPC Bilayer</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-popc-namd.html"><strong>NAMD: Planar Lipid Bilayers</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-sds-dpd.html"><strong>DL_MESO DPD: SDS micelle</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-api-traj-dcd.html"><strong>API: DCD Trajectories</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-api-itp-psf.html"><strong>API: Topologies .ITP and .PSF</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-api-cg-map.html"><strong>API: Coarse-graining</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="modules.html"><strong>Library / API</strong></a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">shapespyer</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><strong>Installation</strong></li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/installation.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul><div class="rst-breadcrumbs-buttons" role="navigation" aria-label="Sequential page navigation">
+        <a href="intro.html" class="btn btn-neutral float-left" title="Introduction" accesskey="p"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="workflow.html" class="btn btn-neutral float-right" title="Workflows" accesskey="n">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+  </div>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="installation">
+<span id="install"></span><h1><strong>Installation</strong><a class="headerlink" href="#installation" title="Link to this heading"></a></h1>
+<p><strong>Authors: Andrey Brukhno, Ales Kutsepau</strong></p>
+<p>This section provides information about the Shapespyer package installation and management.</p>
+<section id="prerequisites">
+<h2>Prerequisites<a class="headerlink" href="#prerequisites" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Gromacs version 2018+ (using modern <code class="docutils literal notranslate"><span class="pre">gmx</span></code> wrapper) is installed</p></li>
+<li><p>Sufficient computational resources are available on the system:
+at least 8 logical CPU threads and RAM of at least 8 GB.</p></li>
+<li><p>Alternatively, after the system preparation done on a local workstation, the user might want to carry
+out simulations on a remote HPC cluster, in which case the script <code class="docutils literal notranslate"><span class="pre">gmx-equilibrate</span></code> needs to be either
+called from the HPC queue submission script(s) or modified by the user accordingly.</p></li>
+</ul>
+</section>
+<section id="installation-from-source-scripts-and-apis">
+<h2>Installation from source (scripts and APIs)<a class="headerlink" href="#installation-from-source-scripts-and-apis" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Upon downloading and unpacking the package (or cloning the repository from GitLab), the user is advised
+to add the full path to the <code class="docutils literal notranslate"><span class="pre">shapespyer/scripts</span></code> directory to user’s environment variable <code class="docutils literal notranslate"><span class="pre">PATH</span></code>, so
+that all the scripts can be automatically found and launched by their full names (i.e. with extensions)
+without specifying the full path on the command line. That is, assuming that the package was unpacked
+into user’s <code class="docutils literal notranslate"><span class="pre">$HOME</span></code> directory, one can enter the following command in a terminal, or add it to user’s
+<code class="docutils literal notranslate"><span class="pre">.bashrc</span></code> file (so that it is executed automatically upon starting a new terminal session):</p></li>
+</ul>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ export PATH=$PATH:$HOME/shapespyer/scripts
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>To install Shapespyer in user’s local virtual environment, use the following command from within
+<code class="docutils literal notranslate"><span class="pre">shapespyer/</span></code> directory:</p></li>
+</ul>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ source ./pip-install.bsh $(pwd)
+</pre></div>
+</div>
+<p>or, equivalently,</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ . ./pip-install.bsh $(pwd)
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>It is important to prepend the script name with either <code class="docutils literal notranslate"><span class="pre">source</span></code> or separate dot and use <code class="docutils literal notranslate"><span class="pre">$(pwd)</span></code>
+(not . nor ./), because the path to <code class="docutils literal notranslate"><span class="pre">shapespyer</span></code> needs to be expanded into the absolute path,
+so that all the scripts can be found from anywhere within the user workspace!</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The above commands automatically add <code class="docutils literal notranslate"><span class="pre">&lt;path_to&gt;/shapespyer/scripts</span></code> to the <code class="docutils literal notranslate"><span class="pre">$PATH</span></code> variable.</p>
+</div>
+<p>To verify that the Shapespyer package has been correctly installed as a set of scripts in the <em>user-wide
+environmemt</em>, try to produce the help page of one of the scripts, e.g.:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ smiles.py --help
+</pre></div>
+</div>
+<p>or any other script found in <code class="docutils literal notranslate"><span class="pre">shapespyer/scripts</span></code>, e.g.:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ shape.py --help
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>If the user opts for standard installation route via <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span></code> (i.e. <em>not using ``uv``</em>
+descibed below), all scripts found in <code class="docutils literal notranslate"><span class="pre">shapespyer/scripts</span></code> folder must be called by
+their full names with extensions (e.g., <code class="docutils literal notranslate"><span class="pre">smiles.py</span></code> or <code class="docutils literal notranslate"><span class="pre">shape.py</span></code>) and <em>not as tool aliases</em>
+(without extensions).</p>
+</div>
+</section>
+<section id="installation-using-pip">
+<h2>Installation using <cite>pip</cite><a class="headerlink" href="#installation-using-pip" title="Link to this heading"></a></h2>
+<p>Shapespyer package is also available from PyPi.org - the centralised Python repository. That is,
+it can be installed using pip:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ pip install shapespyer
+</pre></div>
+</div>
+<p>In order to be able to run tutorials in Jupyter notebooks and use some optional functionalities,
+the user might need to install additional dependencies, which can be added as follows:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ pip install shapespyer[extras]
+</pre></div>
+</div>
+</section>
+<section id="installation-using-uv">
+<h2>Installation using <cite>uv</cite><a class="headerlink" href="#installation-using-uv" title="Link to this heading"></a></h2>
+<p>As a very efficient and flexible <strong>alternative to pip</strong>, we recommend using <strong>uv</strong> (<a class="reference external" href="https://docs.astral.sh/uv/">https://docs.astral.sh/uv/</a>)
+for Shapespyer installation and management.</p>
+<p>You can read about <em>installation of uv</em> here: <a class="reference external" href="https://docs.astral.sh/uv/getting-started/installation/">https://docs.astral.sh/uv/getting-started/installation/</a>
+and how uv manages projects here: <a class="reference external" href="https://docs.astral.sh/uv/guides/projects/">https://docs.astral.sh/uv/guides/projects/</a>.</p>
+<p>In the following subsections we use <em>uv commands</em> (<a class="reference external" href="https://docs.astral.sh/uv/reference/cli/#uv">https://docs.astral.sh/uv/reference/cli/#uv</a>).</p>
+<section id="installing-scripts-as-uv-tools-no-api">
+<h3>Installing scripts as <cite>uv tools</cite> (no API)<a class="headerlink" href="#installing-scripts-as-uv-tools-no-api" title="Link to this heading"></a></h3>
+<p>Shapespyer scripts can be installed as a <strong>set of tools</strong> in the <strong>user-wide environment</strong>.
+Installing Shapespyer as <cite>uv tools</cite> allows user to access all its Python and Bash scripts
+from any directory without adding the package to an active virtual environment and skipping
+the script extensions (<cite>.py</cite> or <cite>.bsh</cite>).</p>
+<p>The command to install Shapespyer from PyPi using <cite>uv</cite> is:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>uv tool install shapespyer
+</pre></div>
+</div>
+<p>To install from branch <cite>main</cite> of the GitLab repository:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>uv tool install git+https://gitlab.com/simnavi/shapespyer.git@main
+</pre></div>
+</div>
+<p>To install from source upon downloading and unpacking the package (i.e. from within <code class="docutils literal notranslate"><span class="pre">shapespyer/</span></code>):</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>uv tool install .
+</pre></div>
+</div>
+<p>To verify that the Shapespyer package has been correctly installed as a <cite>set of uv tools</cite> in the <em>user-wide
+environmemt</em>, run:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>shape --help
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The tool named <code class="docutils literal notranslate"><span class="pre">shape</span></code> is actually an alias for the script <code class="docutils literal notranslate"><span class="pre">shape.py</span></code> found
+in <code class="docutils literal notranslate"><span class="pre">shapespyer/scripts</span></code>.</p>
+</div>
+</section>
+<section id="project-environment-setup-with-uv">
+<h3>Project environment setup with <cite>uv</cite><a class="headerlink" href="#project-environment-setup-with-uv" title="Link to this heading"></a></h3>
+<p>After cloning the Shapespyer repository and navigating to directory <code class="docutils literal notranslate"><span class="pre">shapespyer/</span></code> run:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>uv sync
+</pre></div>
+</div>
+<p>This command installs Shapespyer and all its standard dependenies in the local virtual environment
+<code class="docutils literal notranslate"><span class="pre">shapespyer/.venv</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The virtual environment created by <cite>uv</cite> within <code class="docutils literal notranslate"><span class="pre">shapespyer/</span></code> directory is specific for the package
+and <cite>uv</cite> treats it as an <strong>internal project environment</strong>, allowing the user to utilize <cite>uv</cite>
+functionality <strong>without activating this environment</strong>. If you want to utilize <cite>uv</cite> functionality
+within a pre-existing <strong>active</strong> virtual environment (i.e. <cite>external</cite> as opposed to <cite>internal</cite>
+in the above sense), please refer to the <a class="reference external" href="https://docs.astral.sh/uv/pip/environments/">uv documentaion</a> .</p>
+</div>
+<p>To run the Shapespyer scripts installed as <cite>uv tools</cite> in the <strong>user-wide environmemt</strong> use <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">run</span></code>
+command, e.g.:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>uv run shape
+</pre></div>
+</div>
+<p>To setup the environment with optional dependencies, e.g. to access <cite>NGLView</cite> visualisation library
+in Jupyter notebooks, use the following command:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>uv sync --extra extras
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">sync</span></code> enforces <cite>venv</cite> to use the Python version specified in <cite>.python-version</cite> or <cite>pyproject.toml</cite>.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>If you have a local Python environmemt already active (e.g., conda env or venv),
+it is recommended to <strong>deactivate it before running `uv sync`</strong>.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>If a pre-existing Python environment is not deactivated before running <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">sync</span></code>,
+<cite>uv</cite> will produce a message similar to the following:</p>
+<p><strong>warning: `VIRTUAL_ENV=/home/user/.venv-3.12` does not match the project environment path `.venv`
+and will be ignored; use `–active` to target the active environment instead</strong></p>
+<p><em>We strongly discourage the user from following this advice, because otherwise you may end up
+replacing that virtual environment with the one containing only Shapespyer (and its dependencies)!</em></p>
+</div>
+</section>
+<section id="installing-shapespyer-as-a-dependency-with-uv">
+<h3>Installing Shapespyer as a dependency with <cite>uv</cite><a class="headerlink" href="#installing-shapespyer-as-a-dependency-with-uv" title="Link to this heading"></a></h3>
+<p>Shapespyer Python libraries (APIs) and scripts can be installed as dependencies to another project
+using <cite>uv</cite>.</p>
+<p>To install Shapespyer libraries from PyPi to an already existing project managed by <cite>uv</cite>:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>uv add shapespyer
+</pre></div>
+</div>
+<p>To install Shapespyer libraries as a dependency from GitLab to an already existing project managed by <cite>uv</cite>:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>uv add git+https://gitlab.com/simnavi/shapespyer.git@main
+</pre></div>
+</div>
+<p>To create a new uv project with Shapespyer as a dependency execute the following commands:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>uv init --template git+https://gitlab.com/simnavi/shapespyer.git@main
+uv sync
+</pre></div>
+</div>
+<p>In order to run Shapespyer scripts added as <cite>uv tools</cite> to an already existing project one has
+to use <cite>uv run</cite>, e.g.:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>uv run shape
+</pre></div>
+</div>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2020-2026, Dr Andrey V Brukhno.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

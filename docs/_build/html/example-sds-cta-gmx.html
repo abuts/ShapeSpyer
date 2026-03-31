@@ -54,6 +54,7 @@
 <li class="toctree-l1 current"><a class="current reference internal" href="#"><strong>GMX: SDS-CTAB mixed micelles</strong></a><ul>
 <li class="toctree-l2"><a class="reference internal" href="#generating-a-rod-with-random-molecule-distribution">1. Generating a ‘rod’ with random molecule distribution</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#replicating-the-rod-and-placing-the-replicas-on-a-lattice">2. Replicating the rod and placing the replicas on a lattice</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#extracting-replicas-on-a-lattice-with-a-radial-cutoff">3. Extracting replicas on a lattice with a radial cutoff</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="example-dppc-tails-gmx.html"><strong>GMX: Aligning Lipid Tails</strong></a></li>
@@ -123,17 +124,42 @@ config_smiles_SDS-C10TAB.gro
 of indices starting from the central atom in the molecules’ hydrophilic head group.</p>
 </div>
 <p>Using this file as input we can generate a mixed molecular assembly with a specified composition:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ shape --dio=inp,out -i config_smiles_SDS-C10TAB.gro -o configS -x .gro --shape=&#39;rod&#39; -r &#39;SDS,CTA&#39; --frc=[50,50] -l 15 -t 8  &gt; out/shape_SDS-CTA10_rodS_n15_t8-dmin05.log
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ shape --dio=inp,. -i config_smiles_SDS-C10TAB.gro -o configS -x .gro --shape=&#39;rod&#39; -r &#39;SDS,CTA&#39; --frc=[50,50] -l 15 -t 8
 </pre></div>
 </div>
 <p>where the option <code class="docutils literal notranslate"><span class="pre">--frc=[50,50]</span></code> sets the average fractions of the two compounds in the resulting
 structure, i.e. 50/50 in this case.</p>
-<p>The actual numbers of SDS and CTA10 molecules can be found in <code class="docutils literal notranslate"><span class="pre">out/shape_SDS-CTA10_rodS_n15_t8-dmin05.log</span></code>:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ grep &quot;Molecule distribution&quot; out/shape_SDS-CTA10_rodS_n15_t8-dmin05.log
-shape::main(): Molecule distribution = [88, 90]
+<p>Let us see the outputs of the above command:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ ls out/configS*rod*
+
+out/configS_SDS-CTA_frc50x50_rod_nmr178_lr15_rc11.94A_nt8.gro
+out/configS_SDS-CTA_frc50x50_rod_nmr178_lr15_rc11.94A_nt8.gro.log
+out/configS_SDS-CTA_frc50x50_rod_nmr178_lr15_rc11.94A_nt8.gro.inp.yaml
+out/configS_SDS-CTA_frc50x50_rod_nmr178_lr15_rc11.94A_nt8.gro.yaml
 </pre></div>
 </div>
-<p>That is, the created ‘rod’ consists of 88 SDS and 90 CTA10 molecules.</p>
+<p>Four output files are produced by <cite>shape</cite> tool:
+- <code class="docutils literal notranslate"><span class="pre">.gro</span></code> - the generated structure in GROMACS format
+- <code class="docutils literal notranslate"><span class="pre">.log</span></code> - the log file with details of the generation process
+- <code class="docutils literal notranslate"><span class="pre">.inp.yaml</span></code> - the YAML file with the input parameters used for the generation
+- <code class="docutils literal notranslate"><span class="pre">.yaml</span></code> - the YAML file with the possibly modified (upon validation) input parameters.</p>
+<p>We can check the actual numbers of SDS and C10TAB molecules by looking into the log file:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ grep number out/configS_SDS-CTA_frc50x50_rod_nmr178_lr15_rc11.94A_nt8.gro.log
+
+Estimated molecule number in the rod (caps &amp; cylinder) of Rmin = 1.193662 : 178 = 58 + 120
+Check estimated and actual molecule numbers: 178 =?= 178
+Total number of molecules = 178
+
+$ grep dist out/configS_SDS-CTA_frc50x50_rod_nmr178_lr15_rc11.94A_nt8.gro.log
+
+Molecule distribution = [89, 89]
+</pre></div>
+</div>
+<p>We see that the overall number of molecules in the generated ‘rod’ is 178, which equals
+the estimated molecule number. The total molecule number is the sum of the numbers in
+the two hemispheres (caps) and the cylindrical portion of the rod, which is 58 + 120 = 178.</p>
+<p>The actual distribution of the two compounds is 89/89, which is exactly the requested 50/50 %.
+That is, the created ‘rod’ consists of 89 SDS and 89 CTA molecules.</p>
 <p>Check the generated ‘rod’ structure in VMD.</p>
 <ol class="loweralpha simple">
 <li><p>Along the Z axiz:</p></li>
@@ -145,14 +171,23 @@ shape::main(): Molecule distribution = [88, 90]
 </ol>
 <a class="reference internal image-reference" href="_images/SDS-CTAB10-rodS-N15-t8-T178-88x90-xy.png"><img alt="CTAB ring configuration - XY in plane view" src="_images/SDS-CTAB10-rodS-N15-t8-T178-88x90-xy.png" width="300" />
 </a>
-<p>Let’s reduce its inner cavity by alowing for smaller distance between the terminal C-atoms:</p>
+<p>Let’s reduce its inner cavity by allowing for smaller minimum distance between the terminal C-atoms,
+i.e. using the option <code class="docutils literal notranslate"><span class="pre">--dmin=0.4</span></code>.</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ shape --dio=inp,out -i config_smiles_SDS-C10TAB.gro -o configS-dmin04 -x .gro --shape=&#39;rod&#39; -r &#39;SDS,CTA&#39; --frc=[50,50] -l 15 -t 8 --dmin=0.4  &gt; out/shape_SDS-CTA10_rodS_n15_t8-dmin04.log
 
-$ grep &quot;Molecule distribution&quot; out/shape_SDS-CTA10_rodS_n15_t8-dmin04.log
-shape::main(): Molecule distribution = [83, 85]
+$ grep number out/configS_SDS-CTA_frc50x50_rod_nmr178_lr15_rc9.55A_dm4A_nt8.gro.log
+
+Estimated molecule number in the rod (caps &amp; cylinder) of Rmin = 0.95493 : 178 = 58 + 120
+Check estimated and actual molecule numbers: 178 =?= 178
+Total number of molecules = 178
+
+$ grep &quot;Molecule distribution&quot; out/configS_SDS-CTA_frc50x50_rod_nmr178_lr15_rc9.55A_dm4A_nt8.gro.log
+
+Molecule distribution = [89, 89]
 </pre></div>
 </div>
-<p>The final compact ‘rod’ structure is illustrated below.</p>
+<p>The final compact ‘rod’ structure is illustrated below. Note that, while the molecules’ placement
+changed to smaller circles, their molecule numbers and distribution remained the same in this case.</p>
 <ol class="loweralpha simple">
 <li><p>Along the Z axiz:</p></li>
 </ol>
@@ -166,16 +201,101 @@ shape::main(): Molecule distribution = [83, 85]
 </section>
 <section id="replicating-the-rod-and-placing-the-replicas-on-a-lattice">
 <h2>2. Replicating the rod and placing the replicas on a lattice<a class="headerlink" href="#replicating-the-rod-and-placing-the-replicas-on-a-lattice" title="Link to this heading"></a></h2>
-<p>Now we can place replicas of the latter rod assembly on a simple cubic lattice:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ shape --dio=out,out -i configS-dmin04_rod_SDS-CTA_2-15-frc_ndte-8.gro -o configS_lattice -x .gro --shape=&#39;lat&#39; -r &#39;SDS,CTA&#39; --nl 2 &gt; out/shape_SDS-CTA10_latS_n15_t8-dmin04-nl2.log
+<p>The following four lattice types are currently supported, wherelattice type
+is specified by the option <code class="docutils literal notranslate"><span class="pre">--stype</span></code> of tool <code class="docutils literal notranslate"><span class="pre">shape</span></code>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">lcub</span></code> for simple cubic lattice (one node per unit cell),</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">lbcc</span></code> for body-centred cubic lattice (two nodes per unit cell),</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">lfcc</span></code> for face-centred cubic lattice (four nodes per unit cell), and</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">lhcp</span></code> for hexagonal close-packed lattice (eight nodes per unit cell).</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Note that the <strong>unit cell dimensions</strong> are determined by the <strong>bounding box dimensions</strong> of
+the input structure <strong>plus the solvation buffer</strong> (filling the gap between the replicas),
+which is set by the option <code class="docutils literal notranslate"><span class="pre">--sbuf</span></code> (the default value is 1.0 nm).</p>
+</div>
+<p>The unit cells of the supported lattices are illustrated below (populated by an SDS micellses):</p>
+<ol class="loweralpha simple">
+<li><p>Simple Cubic (<em>lcub*</em>):</p></li>
+</ol>
+<a class="reference internal image-reference" href="_images/configL_SDS-CTA_lcub_nl-1x1x1_VMD-3D.png"><img alt="Simple cubic unit cell with SDS-CTAB rod assembly" src="_images/configL_SDS-CTA_lcub_nl-1x1x1_VMD-3D.png" width="500" />
+</a>
+<ol class="loweralpha simple" start="2">
+<li><p>Body-Centred Cubic (<em>lbcc*</em>):</p></li>
+</ol>
+<a class="reference internal image-reference" href="_images/configL_SDS-CTA_lbcc_nl-1x1x1_VMD-3D.png"><img alt="Body-centred cubic unit cell with 2 SDS-CTAB rods assemblies" src="_images/configL_SDS-CTA_lbcc_nl-1x1x1_VMD-3D.png" width="500" />
+</a>
+<ol class="loweralpha simple" start="3">
+<li><p>Face-Centred Cubic (<em>lfcc*</em>):</p></li>
+</ol>
+<a class="reference internal image-reference" href="_images/configL_SDS-CTA_lfcc_nl-1x1x1_VMD-3D.png"><img alt="Face-centred cubic unit cell with 4 SDS-CTAB rods assemblies" src="_images/configL_SDS-CTA_lfcc_nl-1x1x1_VMD-3D.png" width="500" />
+</a>
+<ol class="loweralpha simple" start="4">
+<li><p>Hexagonal Close-Packed (<em>lhcp*</em>):</p></li>
+</ol>
+<a class="reference internal image-reference" href="_images/configL_SDS-CTA_lhcp_nl-1x1x1_VMD-3D.png"><img alt="Hexagonal close-packed unit cell with 8 SDS-CTAB rods assemblies" src="_images/configL_SDS-CTA_lhcp_nl-1x1x1_VMD-3D.png" width="500" />
+</a>
+<p>The number of <strong>unit cell replicas</strong> along each axis is set by the option <code class="docutils literal notranslate"><span class="pre">--nl</span></code> of tool <code class="docutils literal notranslate"><span class="pre">shape</span></code>.
+If a single value is provided, it will be used for all three dimensions. The user can also
+specify different numbers of unit cells along each axis separately, e.g. <code class="docutils literal notranslate"><span class="pre">--nl=[2,3,4]</span></code>.</p>
+<p>To place 2 replicas of the rod assembly on a simple cubic lattice use the following command:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ shape --dio=out,out -i configS_SDS-CTA_frc50x50_rod_nmr178_lr15_rc9.55A_dm4A_nt8.gro -o configL -x .gro --stype=&#39;lcub&#39; -r &#39;SDS,CTA&#39; --nl 2
 </pre></div>
 </div>
 <p>Check the new structure in VMD:</p>
 <ol class="loweralpha simple">
-<li><p>Along the X axiz:</p></li>
+<li><p>In XY plane (along OZ axis):</p></li>
 </ol>
-<a class="reference internal image-reference" href="_images/SDS-CTAB10-rodS-N15-t8-T168-83x85-latC-2x2x2-yz.png"><img alt="mixed SDS-CTAB rods configuration on a cubic lattice - YZ in plane view" src="_images/SDS-CTAB10-rodS-N15-t8-T168-83x85-latC-2x2x2-yz.png" width="500" />
+<a class="reference internal image-reference" href="_images/configL_SDS-CTA_lcub_nl-2x2x2_VMD-XY_CPK-gaps.png"><img alt="mixed SDS-CTAB rods configuration on a cubic lattice - XY in-plane view" src="_images/configL_SDS-CTA_lcub_nl-2x2x2_VMD-XY_CPK-gaps.png" width="500" />
 </a>
+<ol class="loweralpha simple" start="2">
+<li><p>In XZ plane (along OY axis):</p></li>
+</ol>
+<a class="reference internal image-reference" href="_images/configL_SDS-CTA_lcub_nl-2x2x2_VMD-ZX.png"><img alt="mixed SDS-CTAB rods configuration on a cubic lattice - XZ in-plane view" src="_images/configL_SDS-CTA_lcub_nl-2x2x2_VMD-ZX.png" width="500" />
+</a>
+<ol class="loweralpha simple">
+<li><p>In XZ plane with PBC images:</p></li>
+</ol>
+<a class="reference internal image-reference" href="_images/configL_SDS-CTA_lcub_nl-2x2x2_VMD-ZX_PBC.png"><img alt="mixed SDS-CTAB rods configuration on a cubic lattice - XZ-in plane view PBC images" src="_images/configL_SDS-CTA_lcub_nl-2x2x2_VMD-ZX_PBC.png" width="500" />
+</a>
+<p>We can also tilt the rods at arbitrary polar angles (alpha and theta) before placing them on the lattice:
+By the next command the rods are first rotated by <code class="docutils literal notranslate"><span class="pre">alpha</span> <span class="pre">=</span> <span class="pre">30</span></code> degrees (in the XY plane) and
+<code class="docutils literal notranslate"><span class="pre">theta</span> <span class="pre">=</span> <span class="pre">60</span></code> degrees (in the XZ plane) and then placed on the nodes of the simple cubic lattice:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ shape --dio=out,out -i configS_SDS-CTA_frc50x50_rod_nmr178_lr15_rc9.55A_dm4A_nt8.gro -o configL -x .gro --shape=&#39;cub&#39; -r &#39;SDS,CTA&#39; --nl 2
+</pre></div>
+</div>
+<p>Check the new structure in VMD:</p>
+<ol class="loweralpha simple">
+<li><p>Arbitrary 3D angle view:</p></li>
+</ol>
+<a class="reference internal image-reference" href="_images/configL_SDS-CTA_lcub_nl-2x2x2_azml30_altu60_VMD-3D.png"><img alt="mixed SDS-CTAB rods configuration on a cubic lattice - XZ in plane view" src="_images/configL_SDS-CTA_lcub_nl-2x2x2_azml30_altu60_VMD-3D.png" width="500" />
+</a>
+<p>To familiarize themselves with the tool and the above mentioned options, the users are advised to
+try generating other lattices with rods (or any other shape) placed on lattice nodes on their own.</p>
+</section>
+<section id="extracting-replicas-on-a-lattice-with-a-radial-cutoff">
+<h2>3. Extracting replicas on a lattice with a radial cutoff<a class="headerlink" href="#extracting-replicas-on-a-lattice-with-a-radial-cutoff" title="Link to this heading"></a></h2>
+<p>During the generation of a particular lattice populated with an input structure, the <code class="docutils literal notranslate"><span class="pre">shape</span></code> tool
+can also be instructed to extract replicas on the lattice nodes within a certain cutoff radius from
+a “central” node placed at the origin.</p>
+<p>This is done by combining two options: <code class="docutils literal notranslate"><span class="pre">--offset</span></code> and <code class="docutils literal notranslate"><span class="pre">--rcut</span></code> (alias for <code class="docutils literal notranslate"><span class="pre">rmin</span></code>).
+The former sets the <strong>absolute position of the “central” node</strong> upon extraction,
+while the latter sets the <strong>cutoff radius in cell units(!)</strong>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>As long as <code class="docutils literal notranslate"><span class="pre">--offset</span></code> option is used, the “central” node will be placed at the specified absolute
+position in space, irrespective of the cell or simulation box dimensions(!). The use of this option,
+even with all coordinates set to zeros, i.e. (0.0, 0.0, 0.0), triggers the extraction algorithm with
+the <strong>default cutoff radius of slightly below half the maximum number of unit cell replicas</strong>
+(set by <code class="docutils literal notranslate"><span class="pre">--nl</span></code> option).</p>
+<p>To allow for a more precise control over the cutouts, i.e. the extracted nodes,
+the cutoff radius (smaller than the default) can be specified in <strong>cell units</strong> .
+This can be useful for creating structures that are more compact than those generated
+with the default cutoff.</p>
+<p>Finally, specifying two cutoff radii, e.g. <code class="docutils literal notranslate"><span class="pre">--rcut=[0.75,</span> <span class="pre">1.25]</span></code>, will extract only the nodes
+found within a spherical slice between radii of <code class="docutils literal notranslate"><span class="pre">0.75</span></code> and <code class="docutils literal notranslate"><span class="pre">1.25</span></code> <strong>in cell units</strong>.</p>
+</div>
 <p>…</p>
 </section>
 </section>

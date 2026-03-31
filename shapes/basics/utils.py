@@ -183,9 +183,19 @@ class WriterHandler:
                 scavrs = ""
                 for cavr in shape_opts.rmin_list:
                     scavrs += str(f"-{sfx_rval(cavr)}")
-                suffixes.append(f"cr{scavrs[1:]}CU")
+                suffixes.append(f"rc{scavrs[1:]}CU")
             elif shape_opts.rmin > 0.5:  # non-default shape_opts.rmin
-                suffixes.append(f"cr{sfx_rval(shape_opts.rmin)}CU")
+                suffixes.append(f"rc{sfx_rval(shape_opts.rmin)}CU")
+
+            if self.opts.angle.alpha > 0.0:  # non-default LEFT
+                suffixes.append(f"azml{self.opts.angle.alpha}")
+            elif self.opts.angle.alpha < 0.0:  # non-default RIGHT
+                suffixes.append(f"azmr{abs(self.opts.angle.alpha)}")
+
+            if self.opts.angle.theta > 0.0:  # non-default UP
+                suffixes.append(f"altu{self.opts.angle.theta}")
+            elif self.opts.angle.theta < 0.0:  # non-default DOWN
+                suffixes.append(f"altd{abs(self.opts.angle.theta)}")
 
         # elif(shape_opts.lring + shape_opts.nmols >=
         #       shape_opts.MINIMUM_NMOLS + shape_opts.MINIMUM_LRING
@@ -233,10 +243,10 @@ class WriterHandler:
                         scavrs = ""
                         for cavr in shape_opts.rmin_list:
                             scavrs += str(f"-{sfx_rval(cavr * 10.0)}")
-                        suffixes.append(f"cr{scavrs[1:]}A")
+                        suffixes.append(f"rc{scavrs[1:]}A")
                     #else:
                     elif not is_density:
-                        suffixes.append(f"cr{sfx_rval(shape_opts.rmin * 10.0)}A")
+                        suffixes.append(f"rc{sfx_rval(shape_opts.rmin * 10.0)}A")
 
                 # non-default shape_opts.dmin
                 if len(shape_opts.dmin_list) > 1:
@@ -327,7 +337,7 @@ class WriterHandler:
             and self.opts.shape.lring < self.opts.shape.MINIMUM_LRING
         ):
             # AB: in case '--cavr' option was provided and rmin changed
-            subr = "_" + str(self.opts.shape.stype) + "_cr"
+            subr = "_" + str(self.opts.shape.stype) + "_rc"
             if subr in self.dfout:
                 srm = sfx_rval(new_rmin * 10.0)
                 if srm[-1:] == ".":
@@ -342,7 +352,7 @@ class WriterHandler:
                     idx2 = self.dfout[idx1 + 1 :].rfind(".") + idx1 + 1
                 subr = self.dfout[idx1:idx2]
                 if '-' not in subr:
-                    subn = "_cr" + srm + "A"
+                    subn = "_rc" + srm + "A"
                     logger.info(
                         f"Replacing '{subr}' -> '{subn}' in the output file name ..."
                     )
@@ -1175,7 +1185,7 @@ class Generator:
             ],
             latt_type = self.opts.shape.stype,
         )
-        orig_node = []
+        origin_node = []
         if len(self.opts.base.offset) == 3:
             origin_node = [
                             int(self.opts.base.offset[0]),
@@ -1190,7 +1200,7 @@ class Generator:
             theta=self.opts.angle.theta,
             hbuf=self.opts.base.sbuff,
             ishape=self.opts.shape.stype.ishape,
-            org_node=origin_node[:],
+            org_node=origin_node,
             rcut=self.opts.shape.rmin_list,
         )
         self.cell.dims_from_vec(Vec3(*cbox))

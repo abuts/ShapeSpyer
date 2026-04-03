@@ -1,0 +1,156 @@
+
+INFO: input.py.parseCLI::
+    Verbose mode is OFF
+
+INFO: options.py.file::
+    User-provided input file name 'configS_SDS-CTA_frc50x50_rod_nmr178_lr15_rc9.55A_dm4A_nt8.gro'
+
+INFO: options.py.ext::
+    User-provided output file extension '.gro' (given separately or by default)
+
+WARNING! input.py.parseCLI::
+    Nlatt ('2,2,1' -> [2, 2, 1]) overrides options nx, ny, nz
+
+INFO: shape.py.main::
+    Check globals & defaults:
+    Pi = 3.141592653589793, 2*pi = 6.283185307179586, TINY = 1e-12, HUGE = 1e+100
+    BUFF = 1.0, DMIN = 0.5, RMIN = 0.25
+
+INFO: shape.py.main::
+    Requested molecule names and ids: ['SDS', 'CTA'] -> SDS & [1] -> 1
+
+INFO: shape.py.main::
+    Requested shape 'bone' indices: [] ... []
+
+INFO: shape.py.main::
+    Using Nmol = 3
+
+INFO: shape.py.main::
+    Using Nlay = 1
+
+INFO: shape.py.main::
+    Using Nlay = 1
+
+INFO: shape.py.main::
+    Using Dmin = 0.5 for min separation between heavy atoms
+
+INFO: shape.py.main::
+    Using Rmin = 0.25 for target internal radius (if applicable)
+
+INFO: shape.py.main::
+    Using Rbuf = 1.0 for solvation buffer
+
+INFO: shape.py.main::
+    Doing: input 'configS_SDS-CTA_frc50x50_rod_nmr178_lr15_rc9.55A_dm4A_nt8.gro' => output 'None'
+
+INFO: utils.py.__init__::
+    Initial user-provided output name = None
+
+INFO: utils.py.__init__::
+    Flags: options.must_add_suffixes / shape_sfx / mol_suffixes = True / True / True
+
+INFO: utils.py._construct_shape_suffixes::
+    Suffixes to add to base file name = ['lcub', 'nl-2x2x1']
+
+
+INFO: utils.py._construct_mol_suffixes::
+    res-names suffix = 'SDS-CTA'  based on unique names '['SDS', 'CTA']' ...
+
+INFO: utils.py.__init__::
+    input-based output file name = './configL_SDS-CTA_lcub_nl-2x2x1.gro'
+
+INFO: utils.py.__init__::
+    Created [] - empty (output) list of species
+
+INFO: iogro.py.readInMols::
+    Reading GRO file 'out/configS_SDS-CTA_frc50x50_rod_nmr178_lr15_rc9.55A_dm4A_nt8.gro' from line # 0 (file is_open = True)...
+
+INFO: iogro.py.readInMols::
+    Adding new molecular species 'SDS' - 1, mspec = 1, nmols = 0
+
+INFO: iogro.py.readInMols::
+    In total(1) 89 'SDS' molecule(s) of 3738 atom(s) found ... 
+
+INFO: iogro.py.readInMols::
+    Adding new molecular species 'CTA' - 2, mspec = 2, nmols = 0
+
+INFO: iogro.py.readInMols::
+    In total(2) 89 'CTA' molecule(s) of 3916 atom(s) found ... 
+
+INFO: iogro.py.readInMols::
+    Read-in Mmols = 178, Matms = [3738, 3916], MolNames = ['SDS', 'CTA']
+
+INFO: iogro.py.readInMols::
+    File 'out/configS_SDS-CTA_frc50x50_rod_nmr178_lr15_rc9.55A_dm4A_nt8.gro' successfully read: lines = 7656, natms = 7654 / 7654, frame = 1
+
+INFO: utils.py.generate_shape::
+    Added MoleculeSet => { index: 0, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: None;
+ rcog: None } to the output list of species
+
+INFO: utils.py.generate_shape::
+    Added MoleculeSet => { index: 1, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: None;
+ rcog: None } to the output list of species
+
+INFO: utils.py.order_species::
+    Read-in M_mols = 2, Mol_Names = ['SDS', 'CTA'], N_mols = [89, 89], N_atms = [42, 44], M_atms = 7654
+
+INFO: protolattice.py.make::
+    Got 178 molecules of 2 species with 7654 atoms in total ...
+
+INFO: protolattice.py.make::
+    Box(xyz) = Vec3[6.44737, 6.46578, 9.24987]
+
+INFO: protolattice.py.make::
+    Hbx(xyz) = [3.223685 3.23289  4.624935]
+
+INFO: utils.py._calc_mols_num::
+    Total number of molecules = 712
+
+INFO: utils.py._calc_mols_num::
+    Molecule distribution = [356, 356]
+
+INFO: utils.py.__init__::
+    MolSys resetting mass (a.u.) of all 30616 atoms -> 165814.83200000055 (isMassElems = True)
+
+INFO: protomoleculeset.py.updateRvecs::
+    Skipping 'undo PBC' for molecules in set 'SDS': box = None & isMolSetPBC = False & isMolPBC = False
+
+INFO: protomoleculeset.py.updateRvecs::
+    Skipping 'undo PBC' for molecules in set 'CTA': box = None & isMolSetPBC = False & isMolPBC = False
+
+INFO: utils.py.place::
+    MolSys initial Rcom = Vec3[-0.01070527, -0.00100897, -0.0031471]
+
+INFO: utils.py.place::
+    MolSys initial Rcog = Vec3[-0.00107064, -0.00010806, -0.00073116]
+
+INFO: utils.py._move_structure::
+    MolSys cbox before solvbuffer = [12.894 12.932  9.25 ]
+
+INFO: utils.py._move_structure::
+    MolSys cbox after solvbuffer = [12.894 12.932  9.25 ]
+
+INFO: protomoleculeset.py.updateRvecs::
+    Skipping 'undo PBC' for molecules in set 'SDS': box = None & isMolSetPBC = False & isMolPBC = False
+
+INFO: protomoleculeset.py.updateRvecs::
+    Skipping 'undo PBC' for molecules in set 'CTA': box = None & isMolSetPBC = False & isMolPBC = False
+
+INFO: utils.py._move_structure::
+    MolSys rcob = [0.015742487588169318, 0.005034099817112114, -0.007727462764581361]
+    MolSys hbox = [6.447 6.466 4.625]
+    MolSys orig = [6.447 6.466 4.625] + [-0.001070635618210209, -0.00010806419864927818, -0.0007311594424351028]
+
+INFO: utils.py._move_structure::
+    MolSys placing structure COG at [6.44592936 6.46589194 4.62426884] ...
+
+INFO: protomoleculeset.py.updateRvecs::
+    Skipping 'undo PBC' for molecules in set 'SDS': box = None & isMolSetPBC = False & isMolPBC = False
+
+INFO: protomoleculeset.py.updateRvecs::
+    Skipping 'undo PBC' for molecules in set 'CTA': box = None & isMolSetPBC = False & isMolPBC = False
+
+INFO: iogro.py.writeOutMols::
+    Writing GRO file './configL_SDS-CTA_lcub_nl-2x2x1.gro' from line # 0 with 30616 atoms in total ...

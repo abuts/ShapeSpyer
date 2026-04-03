@@ -346,7 +346,7 @@ renamed 'YAML_SDS-single2_SDS_ball_nmx69_lr15_cr11.94A_fxz.gro.log' -> './ref/YA
 renamed 'YAML_SDS-single2_SDS_ball_nmx69_lr15_cr11.94A_fxz.gro.yaml' -> './ref/YAML_SDS-single2_SDS_ball_nmx69_lr15_cr11.94A_fxz.gro.yaml'
 removed 'CLI_YAML.diff'
 
-> shape -v --dio=inp,. -i SDS-single2.gro -o CLI_SDS-single2 -x .gro -r SDS -s ball --cavr 1.275 --fxz --fill fibo # > SDS-single2.log
+> shape -v --dio=inp,. -i SDS-single2.gro -o CLI_SDS-single2 -x .gro -r SDS -s ball --rmin 1.275 --fxz --fill fibo # > SDS-single2.log
 
 ##################################################
 #                                                #
@@ -745,7 +745,7 @@ renamed 'YAML_SDS-single2_SDS_ves_nmx551_lr15_cr11.94A_fxz_rev.gro.log' -> './re
 renamed 'YAML_SDS-single2_SDS_ves_nmx551_lr15_cr11.94A_fxz_rev.gro.yaml' -> './ref/YAML_SDS-single2_SDS_ves_nmx551_lr15_cr11.94A_fxz_rev.gro.yaml'
 removed 'CLI_YAML.diff'
 
-> shape -v --dio=inp,. -i SDS-single2.gro -o CLI_SDS-single2 -x .gro -r SDS -s ves --cavr 1.275 --fxz --fill fibo # > SDS-single2.log
+> shape -v --dio=inp,. -i SDS-single2.gro -o CLI_SDS-single2 -x .gro -r SDS -s ves --rmin 1.275 --fxz --fill fibo # > SDS-single2.log
 
 ##################################################
 #                                                #
@@ -2284,7 +2284,7 @@ renamed 'YAML_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_re
 renamed 'YAML_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro.yaml' -> './ref/YAML_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro.yaml'
 removed 'CLI_YAML.diff'
 
-> shape -v --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -r SDS -s rod --cavr 1.0 -t 10 --mint=5 --mext=41 --sbuff=2.0 # > SO4C12_smiles_az.log
+> shape -v --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -r SDS -s rod --rmin 1.0 -t 10 --mint=5 --mext=41 --sbuff=2.0 # > SO4C12_smiles_az.log
 
 ##################################################
 #                                                #
@@ -2353,7 +2353,7 @@ renamed 'YAML_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr154_lr13_cr10A_nt10_sb20A.gro
 renamed 'YAML_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr154_lr13_cr10A_nt10_sb20A.gro.yaml' -> './ref/YAML_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr154_lr13_cr10A_nt10_sb20A.gro.yaml'
 removed 'CLI_YAML.diff'
 
-> shape -v --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -r SDS -s ball --cavr 1.0 --fxz # > SO4C12_smiles_az.log
+> shape -v --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -r SDS -s ball --rmin 1.0 --fxz # > SO4C12_smiles_az.log
 
 ##################################################
 #                                                #
@@ -2428,7 +2428,7 @@ renamed 'YAML_SO4C12_smiles_az_SDS_ball_nmr46_lr13_cr10A_fxz.gro.log' -> './ref/
 renamed 'YAML_SO4C12_smiles_az_SDS_ball_nmr46_lr13_cr10A_fxz.gro.yaml' -> './ref/YAML_SO4C12_smiles_az_SDS_ball_nmr46_lr13_cr10A_fxz.gro.yaml'
 removed 'CLI_YAML.diff'
 
-> shape -v --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -r SDS -s ves --cavr 1.274 --fxz # > SO4C12_smiles_az.log
+> shape -v --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -r SDS -s ves --rmin 1.274 --fxz # > SO4C12_smiles_az.log
 
 ##################################################
 #                                                #
@@ -2503,7 +2503,7 @@ renamed 'YAML_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.74A_fxz.gro.log' -> './r
 renamed 'YAML_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.74A_fxz.gro.yaml' -> './ref/YAML_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.74A_fxz.gro.yaml'
 removed 'CLI_YAML.diff'
 
-> shape -v --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -r SDS -s ves --cavr=[1.274,3.4033] --dmin=[0.5,0.6] --fxz --rev # > SO4C12_smiles_az.log
+> shape -v --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -r SDS -s ves --rmin=[1.274,3.4033] --dmin=[0.5,0.6] --fxz --rev # > SO4C12_smiles_az.log
 
 ##################################################
 #                                                #
@@ -2581,7 +2581,7 @@ renamed 'YAML_SO4C12_smiles_az_SDS_ves_nmr458_lr16_cr12.74-34.03A_dm5-6A_fxz_rev
 renamed 'YAML_SO4C12_smiles_az_SDS_ves_nmr458_lr16_cr12.74-34.03A_dm5-6A_fxz_rev.gro.yaml' -> './ref/YAML_SO4C12_smiles_az_SDS_ves_nmr458_lr16_cr12.74-34.03A_dm5-6A_fxz_rev.gro.yaml'
 removed 'CLI_YAML.diff'
 
-> shape -v --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -r SDS -s ves --cavr=[1.274,3.4033] --dmin=[0.5,0.6] --fxz --rev --fill=fibo # > SO4C12_smiles_az.log
+> shape -v --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -r SDS -s ves --rmin=[1.274,3.4033] --dmin=[0.5,0.6] --fxz --rev --fill=fibo # > SO4C12_smiles_az.log
 
 ##################################################
 #                                                #
@@ -2677,7 +2677,7 @@ renamed 'YAML_SO4C12_smiles_az_SDS_ves_nmf369_cr34.03A_dm5-6A_fxz_rev.gro.log' -
 renamed 'YAML_SO4C12_smiles_az_SDS_ves_nmf369_cr34.03A_dm5-6A_fxz_rev.gro.yaml' -> './ref/YAML_SO4C12_smiles_az_SDS_ves_nmf369_cr34.03A_dm5-6A_fxz_rev.gro.yaml'
 removed 'CLI_YAML.diff'
 
-> shape -v --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -r SDS -s ves --layers [2,1.25,0.975] --cavr 1.275 --fxz --rev # > SO4C12_smiles_az.log
+> shape -v --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -r SDS -s ves --layers [2,1.25,0.975] --rmin 1.275 --fxz --rev # > SO4C12_smiles_az.log
 
 ##################################################
 #                                                #
@@ -2758,7 +2758,7 @@ renamed 'YAML_SO4C12_smiles_az_SDS_ves_nmr448_ml2x1.25x0.975_cr12.75A_fxz_rev.gr
 renamed 'YAML_SO4C12_smiles_az_SDS_ves_nmr448_ml2x1.25x0.975_cr12.75A_fxz_rev.gro.yaml' -> './ref/YAML_SO4C12_smiles_az_SDS_ves_nmr448_ml2x1.25x0.975_cr12.75A_fxz_rev.gro.yaml'
 removed 'CLI_YAML.diff'
 
-> shape -v --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -r SDS -s ball --layers [2,1.25,0.975] --cavr 1.275 --fxz --rev # > SO4C12_smiles_az.log
+> shape -v --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -r SDS -s ball --layers [2,1.25,0.975] --rmin 1.275 --fxz --rev # > SO4C12_smiles_az.log
 
 ##################################################
 #                                                #
@@ -2839,7 +2839,7 @@ renamed 'YAML_SO4C12_smiles_az_SDS_ball_nmr448_ml2x1.25x0.975_cr12.75A_fxz_rev.g
 renamed 'YAML_SO4C12_smiles_az_SDS_ball_nmr448_ml2x1.25x0.975_cr12.75A_fxz_rev.gro.yaml' -> './ref/YAML_SO4C12_smiles_az_SDS_ball_nmr448_ml2x1.25x0.975_cr12.75A_fxz_rev.gro.yaml'
 removed 'CLI_YAML.diff'
 
-> shape -v --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -r SDS -s ves --layers 3 --cavr 1.274 --dmin [0.5,0.55,0.6] --fxz # > SO4C12_smiles_az.log
+> shape -v --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -r SDS -s ves --layers 3 --rmin 1.274 --dmin [0.5,0.55,0.6] --fxz # > SO4C12_smiles_az.log
 
 ##################################################
 #                                                #
@@ -2923,7 +2923,7 @@ renamed 'YAML_SO4C12_smiles_az_SDS_ves_nmr1608_ml3_cr12.74A_dm5-5.5-6A_fxz.gro.l
 renamed 'YAML_SO4C12_smiles_az_SDS_ves_nmr1608_ml3_cr12.74A_dm5-5.5-6A_fxz.gro.yaml' -> './ref/YAML_SO4C12_smiles_az_SDS_ves_nmr1608_ml3_cr12.74A_dm5-5.5-6A_fxz.gro.yaml'
 removed 'CLI_YAML.diff'
 
-> shape -v --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -r SDS -s ves --layers 3 --cavr [1.274,3.033,5.5326] --fxz --rev # > SO4C12_smiles_az.log
+> shape -v --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -r SDS -s ves --layers 3 --rmin [1.274,3.033,5.5326] --fxz --rev # > SO4C12_smiles_az.log
 
 ##################################################
 #                                                #

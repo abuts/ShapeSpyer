@@ -48,7 +48,7 @@ DEBUG: options.py.fracs::
     Number of layers to generate mol_msurf = 1 0 -> [] ...
 
 DEBUG: input.py.parseCLI::
-    Namespace(sname='/home/avb7119/.local/bin/shape', yaml=None, verbose=True, dio='inp,.', box=None, inp='SO4C12_smiles_az.gro', out='CLI_SO4C12_smiles_az', xout='.gro', shape=None, stype='ves', fill=None, lring=None, turns=None, nmols=None, layers='[2,1.25,0.975]', nside=None, zsep=None, molids=None, rnames=None, resnames='SDS', cavr='1.275', rmin=None, dmin=None, ldpd=None, origin=None, offset=None, alpha=None, theta=None, sbuff=None, fxz=True, rev=True, frc=None, fracs=None, mint=None, mext=None, nl=None, nx=None, ny=None, nz=None)
+    Namespace(sname='/home/avb7119/.local/bin/shape', yaml=None, verbose=True, dio='inp,.', box=None, inp='SO4C12_smiles_az.gro', out='CLI_SO4C12_smiles_az', xout='.gro', shape=None, stype='ves', fill=None, lring=None, turns=None, nmols=None, layers='[2,1.25,0.975]', nside=None, zsep=None, molids=None, rnames=None, resnames='SDS', rmin='1.275', rmin=None, dmin=None, ldpd=None, origin=None, offset=None, alpha=None, theta=None, sbuff=None, fxz=True, rev=True, frc=None, fracs=None, mint=None, mext=None, nl=None, nx=None, ny=None, nz=None)
 
 INFO: shape_structure.py.main::
     Parsing input parameters - DONE

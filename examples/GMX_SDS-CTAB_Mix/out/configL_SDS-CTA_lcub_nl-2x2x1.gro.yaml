@@ -1,0 +1,84 @@
+angle:
+  alpha: 0.0
+  theta: 0.0
+base:
+  ldpd: 0.1
+  offset:
+  - !!python/object/apply:numpy._core.multiarray.scalar
+    - &id001 !!python/object/apply:numpy.dtype
+      args:
+      - f8
+      - false
+      - true
+      state: !!python/tuple
+      - 3
+      - <
+      - null
+      - null
+      - null
+      - -1
+      - -1
+      - 0
+    - !!binary |
+      UFTVPZKKUb8=
+  - !!python/object/apply:numpy._core.multiarray.scalar
+    - *id001
+    - !!binary |
+      wD7YyxBUHL8=
+  - !!python/object/apply:numpy._core.multiarray.scalar
+    - *id001
+    - !!binary |
+      MJlb8mj1R78=
+  origin: cog
+  sbuff: 1.0
+density:
+  names:
+  - NONE
+flags:
+  alignz: false
+  fxz: false
+  rev: false
+input:
+  base: configS_SDS-CTA_frc50x50_rod_nmr178_lr15_rc9.55A_dm4A_nt8
+  ext: .gro
+  file: configS_SDS-CTA_frc50x50_rod_nmr178_lr15_rc9.55A_dm4A_nt8.gro
+  path: out
+lattice:
+  nlatt:
+  - 2
+  - 2
+  - 1
+membrane:
+  nside: 10
+  zsep: 0.0
+molecule:
+  fracs: []
+  mext: []
+  mint: []
+  molids:
+  - 1
+  resnames:
+  - SDS
+  - CTA
+output:
+  base: configL
+  ext: .gro
+  file: null
+  path: .
+shape:
+  dmin:
+  - 0.5
+  fill: rings0
+  layers:
+  - 1
+  - 1.0
+  - 1.0
+  lring: 3
+  nmols:
+  - 0
+  rmin:
+  - 0.25
+  stype: lcub
+  turns: 0
+smiles:
+  dbcis: []

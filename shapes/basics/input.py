@@ -83,8 +83,9 @@ class InputParser(object):
         ("-m", "--molids"): {"help": help.MOLIDS},
         ("--rnames",): {"help": help.RNAMES},
         ("-r", "--resnames"): {"help": help.RESNAMES},
-        ("-c", "--cavr"): {"help": help.CAVR},
+        #("-c", "--cavr"): {"help": help.CAVR},
         ("--rmin",): {"help": help.RMIN},
+        ("--rcut",): {"help": help.RCUT},
         ("--dmin",): {"help": help.DMIN},
         ("--ldpd",): {"help": help.LDPD},
         ("--origin",): {"help": help.ORIGIN},
@@ -99,9 +100,9 @@ class InputParser(object):
         ("--mint",): {"help": help.MINT},
         ("--mext",): {"help": help.MEXT},
         ("--nl",): {"help": help.NL},
-        ("--nx",): {"help": help.NX},
-        ("--ny",): {"help": help.NY},
-        ("--nz",): {"help": help.NZ},
+        # ("--nx",): {"help": help.NX},
+        # ("--ny",): {"help": help.NY},
+        # ("--nz",): {"help": help.NZ},
         ("--dbkinks",): {"help": help.DBKINKS},
         ("--dbcis",): {"help": help.CIS},
         ("--alignz",): {"action": "store_true", "help": help.ALIGNZ},
@@ -110,9 +111,9 @@ class InputParser(object):
     SHAPE_ARGS = [
         "--yaml", "--verbose", "--dio", "--box", "--inp", "--out", "--xout", "--shape",
         "--stype", "--fill", "--lring", "--turns", "--nmols", "--layers", "--nside",
-        "--zsep", "--molids", "--rnames", "--resnames", "--cavr", "--rmin", "--dmin",
+        "--zsep", "--molids", "--rnames", "--resnames", "--rcut", "--rmin", "--dmin",
         "--ldpd", "--origin", "--offset", "--alpha", "--theta", "--sbuff", "--fxz",
-        "--rev", "--frc", "--fracs", "--mint", "--mext", "--nl", "--nx", "--ny", "--nz",
+        "--rev", "--frc", "--fracs", "--mint", "--mext", "--nl",
     ]  # fmt: skip
     SMILES_ARGS = [
         "--yaml", "--verbose", "--dio", "--inp", "--out", "--xout", "--molids", 
@@ -121,7 +122,7 @@ class InputParser(object):
     ]  # fmt: skip
     DENSITIES_ARGS = [
         "--yaml", "--verbose", "--dio", "--inp", "--out", "--xout", "--molids", 
-        "--rnames", "--resnames", "--dnames", "--cavr", "--rmin", "--origin",
+        "--rnames", "--resnames", "--dnames", "--rcut", "--rmin", "--origin",
     ]  # fmt: skip
 
     @staticmethod
@@ -352,11 +353,14 @@ class InputParser(object):
         if getattr(args, "dmin", False):
             options.shape.dmin = self.list_of_floats(args.dmin)
 
-        if getattr(args, "cavr", False):
-            options.shape.rmin = self.list_of_floats(args.cavr)
+        # if getattr(args, "cavr", False):
+        #     options.shape.rmin = self.list_of_floats(args.cavr)
 
         if getattr(args, "rmin", False):
             options.shape.rmin = self.list_of_floats(args.rmin)
+
+        if getattr(args, "rcut", False):
+            options.shape.rmin = self.list_of_floats(args.rcut)
 
         if getattr(args, "layers", False):
             options.shape.layers = self.list_of_floats(args.layers)
@@ -433,9 +437,8 @@ class InputParser(object):
             if len(args.nl) == 1:
                 nl = abs(int(nl[0]))
                 nl = [nl,nl,nl]
-            options.lattice.nlatt = nl # self.list_of_abs_ints(args.nl)
-
-            logger.warning(f"Nlatt ('{args.nl}' -> {nl}) overrides options nx, ny, nz")
+            options.lattice.nlatt = nl
+            #logger.warning(f"Nlatt ('{args.nl}' -> {nl}) overrides options nx, ny, nz")
 
         if getattr(args, "dnames", False):
             options.density.names = self.list_of_strings(args.dnames)

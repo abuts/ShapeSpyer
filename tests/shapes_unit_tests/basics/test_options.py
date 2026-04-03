@@ -357,7 +357,7 @@ class TestShapeOptions:
             (0.2, 0.5, Fill.RINGS0, 0.25),
         ],
     )
-    def test_cavr_validation_dmin(
+    def test_rmin_validation_dmin(
         self,
         options: Options,
         listener: Mock,
@@ -377,7 +377,7 @@ class TestShapeOptions:
         listener.update.assert_any_call(options.shape, "rmin")
 
     @pytest.mark.parametrize("fill", [Fill.RINGS, Fill.RINGS0])
-    def test_cavr_validation_fill_rings(
+    def test_rmin_validation_fill_rings(
         self,
         mocker: MockerFixture,
         options: Options,
@@ -409,7 +409,7 @@ class TestShapeOptions:
 
         listener.update.assert_called_with(options.shape, "rmin")
 
-    def test_cavr_validation_fill_fibo(
+    def test_rmin_validation_fill_fibo(
         self, mocker: MockerFixture, options: Options, listener: Mock
     ):
         # 241, 252-255
@@ -427,7 +427,7 @@ class TestShapeOptions:
         options.shape.rmin = options.shape.dmin + 0.1
         assert options.shape.rmin == options.shape.dmin + 0.1
 
-        # TODO fails because nmols is checked against dmin and cavr and cannot be set
+        # TODO fails because nmols is checked against dmin and rmin and cannot be set
         options.shape.nmols = 30
         assert options.shape.rmin == np.sqrt(
             options.shape.dmin**2 * options.shape.nmols / (3.04 * np.pi)
@@ -505,9 +505,9 @@ class TestShapeOptions:
         with pytest.raises(ValueError):
             options.shape.nmols = illegal_nmols
 
-    @pytest.mark.parametrize("cavr", [0.00001, 0.015, 0.3, 1, 15, 1500])
+    @pytest.mark.parametrize("rmin", [0.00001, 0.015, 0.3, 1, 15, 1500])
     def test_check_empty_structure_fibo(
-        self, mocker: MockerFixture, options: Options, cavr: float
+        self, mocker: MockerFixture, options: Options, rmin: float
     ):
         # 211 + 216-223
         # if abs(ishape) in {3,5}:
@@ -517,18 +517,18 @@ class TestShapeOptions:
         #             f"'--nmols={inpPars.getShapeNmols()}' < 1 "
         #             f"for '--shape={inpPars.getShapeType()}' with 
         # '--fill={inpPars.getShapeFill()}' "
-        #             f"and '--cavr={inpPars.getShapeRadius()}' (empty structure)"
+        #             f"and '--rmin={inpPars.getShapeRadius()}' (empty structure)"
         #             f"- FULL STOP!!!\n")
         #         sys.exit(1)
         options.shape.stype = mocker.MagicMock(is_spherical=True, is_waves=False)
         options.shape.fill = Fill.FIBO
-        options.shape.dmin = cavr
+        options.shape.dmin = rmin
 
-        options.shape.rmin = cavr
+        options.shape.rmin = rmin
         assert options.shape.nmols > 1
 
     @pytest.mark.parametrize(
-        "cavr, fill",
+        "rmin, fill",
         [
             (0.00001, Fill.RINGS),
             (0.015, Fill.RINGS),
@@ -548,7 +548,7 @@ class TestShapeOptions:
         self,
         mocker: MockerFixture,
         options: Options,
-        cavr: float,
+        rmin: float,
         fill: Fill,
     ):
         # 211 + 224-231
@@ -560,18 +560,18 @@ class TestShapeOptions:
         #          f"'--lring={inpPars.getShapeLring()}' < 1 "
         #          f"for '--shape={inpPars.getShapeType()}' with 
         # '--fill={inpPars.getShapeFill()}' "
-        #          f"and '--cavr={inpPars.getShapeRadius()}' (empty structure)"
+        #          f"and '--rmin={inpPars.getShapeRadius()}' (empty structure)"
         #          f"- FULL STOP!!!\n")
         #     sys.exit(1)
         options.shape.fill = fill
         options.shape.stype = mocker.MagicMock(is_spherical=True)
-        options.shape.dmin = cavr
+        options.shape.dmin = rmin
 
-        options.shape.rmin = cavr
+        options.shape.rmin = rmin
         assert options.shape.lring > 1
 
     @pytest.mark.parametrize(
-        "cavr, fill",
+        "rmin, fill",
         [
             (0.00001, Fill.RINGS),
             (0.3, Fill.RINGS),
@@ -591,7 +591,7 @@ class TestShapeOptions:
         self,
         mocker: MockerFixture,
         options: Options,
-        cavr: float,
+        rmin: float,
         fill: Fill,
     ):
         # 211 + 232 - 239
@@ -602,15 +602,14 @@ class TestShapeOptions:
         #          f"'--nmols={inpPars.getShapeNmols()}' and 
         # '--lring={inpPars.getShapeLring()}' < 1 "
         #          f"for '--shape={inpPars.getShapeType()}' "
-        #          f"and '--cavr={inpPars.getShapeRadius()}' (empty structure)"
+        #          f"and '--rmin={inpPars.getShapeRadius()}' (empty structure)"
         #          f"- FULL STOP!!!\n")
         #     sys.exit(1)
 
         options.shape.stype = mocker.MagicMock(is_spherical=True, is_waves=False)
         options.shape.fill = fill
-        options.shape.dmin = cavr
-
-        options.shape.rmin = cavr
+        options.shape.dmin = rmin
+        options.shape.rmin = rmin
         assert options.shape.nmols + options.shape.lring >= 1
 
     def test_lring_validation_fibo(

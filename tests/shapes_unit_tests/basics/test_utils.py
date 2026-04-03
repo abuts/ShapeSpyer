@@ -95,13 +95,13 @@ class TestWriterHandler:
 
         assert tsfx in wh.dfout
 
-    def test_additional_cavr_suffix(self, options: Options) -> None:
+    def test_additional_rmin_suffix(self, options: Options) -> None:
         # crA suffix is only applied when Fill is not ring(0) or fibo
         options.shape.stype = "ring"
         options.shape.fill = Fill.MESH
         wh = WriterHandler(options)
         sfx = "ring_cr61.3A"
-        wh.update_cavr_suffix(6.13, options.shape.rmin)
+        wh.update_rmin_suffix(6.13, options.shape.rmin)
 
         assert sfx in wh.dfout
 
@@ -110,11 +110,11 @@ class TestWriterHandler:
         options.shape.lring = 15
         wh = WriterHandler(options)
         sfx = "ring_lr15_cr23.58A"
-        wh.update_cavr_suffix(23.58, options.shape.rmin)
+        wh.update_rmin_suffix(23.58, options.shape.rmin)
 
         assert sfx in wh.dfout
 
-    def test_additional_nmrcavr_suffix(
+    def test_additional_nmrrmin_suffix(
         self, options: Options, wh: WriterHandler
     ) -> None:
         # crA suffix is only applied when Fill is not ring(0) or fibo
@@ -124,7 +124,7 @@ class TestWriterHandler:
         wh = WriterHandler(options)
         sfx = "ring_nmr123_cr61.3A"
 
-        wh.update_cavr_suffix(6.13, options.shape.rmin)
+        wh.update_rmin_suffix(6.13, options.shape.rmin)
         wh.update_nmr_suffix(123)
 
         assert sfx in wh.dfout
@@ -140,7 +140,7 @@ class TestWriterHandler:
         sfx = "ves_nmf123_cr25.15A"
         # sfx = "ves_nmf123_fibo_cr25.15A"
 
-        wh.update_cavr_suffix(2.515, options.shape.rmin)
+        wh.update_rmin_suffix(2.515, options.shape.rmin)
         wh.update_nmr_suffix(123)
 
         assert sfx in wh.dfout
@@ -152,7 +152,7 @@ class TestWriterHandler:
         sfx = "ball_nmx123_ml2_cr25.15A"
         #sfx = "ball_nmr123_rings_ml2_cr25.15A"
 
-        wh.update_cavr_suffix(2.515, options.shape.rmin)
+        wh.update_rmin_suffix(2.515, options.shape.rmin)
         wh.update_nmr_suffix(123)
 
         assert sfx in wh.dfout
@@ -164,7 +164,7 @@ class TestWriterHandler:
         sfx = "ball_nmx123_lr16_cr25.15A"
         # sfx = "ball_nmr123_rings_lr16_cr25.15A"
 
-        wh.update_cavr_suffix(2.515, options.shape.rmin)
+        wh.update_rmin_suffix(2.515, options.shape.rmin)
         wh.update_nmr_suffix(123)
 
         assert sfx in wh.dfout
@@ -175,7 +175,7 @@ class TestWriterHandler:
         wh = WriterHandler(options)
         sfx = "ball_nmr123_lr16_cr25.15A"
 
-        wh.update_cavr_suffix(2.515, options.shape.rmin)
+        wh.update_rmin_suffix(2.515, options.shape.rmin)
         wh.update_nmr_suffix(123)
 
         assert sfx in wh.dfout

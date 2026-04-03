@@ -180,10 +180,10 @@ class WriterHandler:
                 f"x{self.opts.lattice.nlatz}"
             )
             if len(shape_opts.rmin_list) > 1:
-                scavrs = ""
-                for cavr in shape_opts.rmin_list:
-                    scavrs += str(f"-{sfx_rval(cavr)}")
-                suffixes.append(f"rc{scavrs[1:]}CU")
+                srads = ""
+                for rc in shape_opts.rmin_list:
+                    srads += str(f"-{sfx_rval(rc)}")
+                suffixes.append(f"rc{srads[1:]}CU")
             elif shape_opts.rmin > 0.5:  # non-default shape_opts.rmin
                 suffixes.append(f"rc{sfx_rval(shape_opts.rmin)}CU")
 
@@ -218,11 +218,11 @@ class WriterHandler:
                 sscales = ""
                 if (
                     abs(abs(shape_opts.layers.dmin_scaling) - 1.0) > TINY
-                    or abs(abs(shape_opts.layers.cavr_scaling) - 1.0) > TINY
+                    or abs(abs(shape_opts.layers.rmin_scaling) - 1.0) > TINY
                 ):
                     sscales = str(
                         f"x{abs(shape_opts.layers.dmin_scaling)}"
-                        f"x{abs(shape_opts.layers.cavr_scaling)}"
+                        f"x{abs(shape_opts.layers.rmin_scaling)}"
                     )
 
                 if sscales or shape_opts.layers.quantity > 2:
@@ -240,13 +240,13 @@ class WriterHandler:
                         suffixes.append(f"dens-{den_names}")
                     
                     if len(shape_opts.rmin_list) > 1:
-                        scavrs = ""
-                        for cavr in shape_opts.rmin_list:
-                            scavrs += str(f"-{sfx_rval(cavr * 10.0)}")
-                        suffixes.append(f"rc{scavrs[1:]}A")
+                        srads = ""
+                        for rc in shape_opts.rmin_list:
+                            srads += str(f"-{sfx_rval(rc * 10.0)}")
+                        suffixes.append(f"cr{srads[1:]}A")
                     #else:
                     elif not is_density:
-                        suffixes.append(f"rc{sfx_rval(shape_opts.rmin * 10.0)}A")
+                        suffixes.append(f"cr{sfx_rval(shape_opts.rmin * 10.0)}A")
 
                 # non-default shape_opts.dmin
                 if len(shape_opts.dmin_list) > 1:
@@ -331,13 +331,13 @@ class WriterHandler:
             f"Replacing '{sub}' -> '{sub + '_' + sfx}' in the output file name ..."
         )
 
-    def update_cavr_suffix(self, new_rmin: float, rmin0: float):
+    def update_rmin_suffix(self, new_rmin: float, rmin0: float):
         if (
             abs(new_rmin - rmin0) > TINY
             and self.opts.shape.lring < self.opts.shape.MINIMUM_LRING
         ):
-            # AB: in case '--cavr' option was provided and rmin changed
-            subr = "_" + str(self.opts.shape.stype) + "_rc"
+            # AB: in case '--rmin' option was provided and rmin changed
+            subr = "_" + str(self.opts.shape.stype) + "_cr"
             if subr in self.dfout:
                 srm = sfx_rval(new_rmin * 10.0)
                 if srm[-1:] == ".":
@@ -352,7 +352,7 @@ class WriterHandler:
                     idx2 = self.dfout[idx1 + 1 :].rfind(".") + idx1 + 1
                 subr = self.dfout[idx1:idx2]
                 if '-' not in subr:
-                    subn = "_rc" + srm + "A"
+                    subn = "_cr" + srm + "A"
                     logger.info(
                         f"Replacing '{subr}' -> '{subn}' in the output file name ..."
                     )
@@ -694,20 +694,19 @@ class StructurePlacer:
 
         logger.info(f"MolSys cbox after solvbuffer = {cbox}")
 
-        if not (self.opts.input.is_smiles or 
-                self.opts.shape.stype.is_lattice
-               ):
+        if (self.opts.input.is_smiles or 
+            self.opts.shape.stype.is_lattice):
+            rcom, rcog = self.molsys.getRvecs(isupdate=True)
+        else:
             rcom_pbc, rcog_pbc = self.molsys.getRvecs(
                 isupdate=True, box=cbox, isMolPBC=True
             )
             logger.info(f"MolSys *PBC* Rcom = {rcom_pbc}")
             logger.info(f"MolSys *PBC* Rcog = {rcog_pbc}")
-        else:
-            rcom, rcog = self.molsys.getRvecs(isupdate=True)
 
         hbox = cbox * 0.5
         obox = hbox  # set to [0.,0.,0.] in non-Gromacs cases
-        if self.rlen > 1.0:
+        if self.rlen > 1.0: #or self.opts.shape.stype.is_lattice :
             obox = np.array([0.0, 0.0, 0.0])
 
         shift = Vec3()
@@ -717,6 +716,15 @@ class StructurePlacer:
                 shift = -Vec3(*list(obox))
             else:
                 shift = Vec3(*rvoff)
+
+            if self.opts.shape.stype.is_lattice:
+                # AB: lattice systems are completely defined by the lattice nodes
+                # AB: so, one can shift a lattice by offset but not by its COB, COG or COM
+                rcob = Vec3()
+                rcog = Vec3()
+                rcom = Vec3()
+                shift = Vec3(*rvoff) - Vec3(*list(obox))
+
             logger.debug("MolSys will move the structure "
                         f"by offset {np.array(shift)} ...")
 
@@ -728,30 +736,28 @@ class StructurePlacer:
 
         if self.opts.base.origin is Origin.COB:
             self.molsys.moveBy(shift - rcob)
-            logger.info(f"MolSys placing bounding box at {np.array(shift + obox)} ...")
+            logger.info(f"MolSys placing bounding box {rcob} at {np.array(shift + obox)} ...")
             rcom += shift - rcob
             rcog += shift - rcob
         elif self.opts.base.origin is Origin.COG:
             self.molsys.moveBy(shift - rcog)
-            logger.info(f"MolSys placing structure COG at {np.array(shift + obox)} ...")
+            logger.info(f"MolSys placing structure COG {rcog} at {np.array(shift + obox)} ...")
             rcob += shift - rcog
             rcom += shift - rcog
         elif self.opts.base.origin is Origin.COM:
             self.molsys.moveBy(shift - rcom)
-            logger.info(f"MolSys placing structure COM at {np.array(shift + obox)} ...")
+            logger.info(f"MolSys placing structure COM {rcom} at {np.array(shift + obox)} ...")
             rcob += shift - rcom
             rcog += shift - rcom
 
-        if not (self.opts.input.is_smiles or 
-                self.opts.shape.stype.is_lattice
-               ):
-            rcom, rcog = self.molsys.getRvecs(isupdate=True, box=cbox, isMolPBC=True)
-        else:
+        if (self.opts.input.is_smiles or 
+            self.opts.shape.stype.is_lattice):
             rcom, rcog = self.molsys.getRvecs(isupdate=True)
-
-        # AB: just a test
-        logger.debug(f"MolSys *PBC* Rcom = {self.molsys.getRcomPBC(cbox)}")
-        logger.debug(f"MolSys *PBC* Rcog = {self.molsys.getRcogPBC(cbox)}")
+        else:
+            rcom, rcog = self.molsys.getRvecs(isupdate=True, box=cbox, isMolPBC=True)
+            # AB: just a test
+            logger.debug(f"MolSys *PBC* Rcom = {self.molsys.getRcomPBC(cbox)}")
+            logger.debug(f"MolSys *PBC* Rcog = {self.molsys.getRcogPBC(cbox)}")
 
         logger.debug(f"MolSys final Rcob = {rcob + obox}")
         logger.debug(f"MolSys final Rcom = {rcom + obox}")
@@ -1118,7 +1124,7 @@ class Generator:
             )
 
         self._calc_mols_num()
-        self.writer_handler.update_cavr_suffix(shape.getRint(), self.opts.shape.rmin)
+        self.writer_handler.update_rmin_suffix(shape.getRint(), self.opts.shape.rmin)
         self.writer_handler.update_nmr_suffix(self.mols_total)
 
         if shape.getNmols() != self.mols_total:
@@ -1185,32 +1191,22 @@ class Generator:
             ],
             latt_type = self.opts.shape.stype,
         )
-        origin_node = []
-        if len(self.opts.base.offset) == 3:
-            origin_node = [
-                            int(self.opts.base.offset[0]),
-                            int(self.opts.base.offset[1]), 
-                            int(self.opts.base.offset[2]), 
-                          ]
-        cbox, org_rnode = shape.make(
+        cbox = shape.make(
             gbox=self.cell.dims_vec(),
             mols_inp=self.mols_in,
             mols_out=self.mols_out,
             alpha=self.opts.angle.alpha,
             theta=self.opts.angle.theta,
             hbuf=self.opts.base.sbuff,
+            origin=self.opts.base.origin,
             ishape=self.opts.shape.stype.ishape,
-            org_node=origin_node,
             rcut=self.opts.shape.rmin_list,
         )
         self.cell.dims_from_vec(Vec3(*cbox))
-        logger.debug(f"MolSys cell upon lattice setup = {self.cell} <- {cbox}")
+        logger.info(f"MolSys cell upon lattice setup = {self.cell} <- {cbox}")
         if len(self.opts.base.offset) == 3:
-            pass
-        # elif len(self.opts.base.offset) < 1 and org_rnode.norm() > TINY:
-        elif org_rnode.norm() > TINY:
-            self.opts.base.offset = org_rnode
-            logger.debug(f"MolSys will shift lattice to {org_rnode}")
+            logger.info(f"MolSys will shift lattice {self.opts.base.origin} "
+                        f"to {self.opts.base.offset}")
 
     def _gen_ring(self, ovec: Vec3) -> None:
         shape = Ring(

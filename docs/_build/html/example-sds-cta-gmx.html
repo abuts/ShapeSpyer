@@ -54,7 +54,13 @@
 <li class="toctree-l1 current"><a class="current reference internal" href="#"><strong>GMX: SDS-CTAB mixed micelles</strong></a><ul>
 <li class="toctree-l2"><a class="reference internal" href="#generating-a-rod-with-random-molecule-distribution">1. Generating a ‘rod’ with random molecule distribution</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#replicating-the-rod-and-placing-the-replicas-on-a-lattice">2. Replicating the rod and placing the replicas on a lattice</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#extracting-replicas-on-a-lattice-with-a-radial-cutoff">3. Extracting replicas on a lattice with a radial cutoff</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#extracting-replicas-on-a-lattice-within-a-radial-cutoff">3. Extracting replicas on a lattice within a radial cutoff</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#extracting-spherical-cutouts-of-a-simple-cubic-lattice">Extracting spherical cutouts of a simple cubic lattice</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#extracting-spherical-cutouts-of-body-centered-cubic-lattice">Extracting spherical cutouts of body-centered cubic lattice</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#extracting-spherical-cutouts-of-face-centered-cubic-lattice">Extracting spherical cutouts of face-centered cubic lattice</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#extracting-spherical-cutouts-of-hexagonal-closed-packed-lattice">Extracting spherical cutouts of hexagonal-closed-packed lattice</a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="example-dppc-tails-gmx.html"><strong>GMX: Aligning Lipid Tails</strong></a></li>
@@ -124,7 +130,7 @@ config_smiles_SDS-C10TAB.gro
 of indices starting from the central atom in the molecules’ hydrophilic head group.</p>
 </div>
 <p>Using this file as input we can generate a mixed molecular assembly with a specified composition:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ shape --dio=inp,. -i config_smiles_SDS-C10TAB.gro -o configS -x .gro --shape=&#39;rod&#39; -r &#39;SDS,CTA&#39; --frc=[50,50] -l 15 -t 8
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ shape --dio=inp,out -i config_smiles_SDS-C10TAB.gro -o configS -x .gro --stype=&#39;rod&#39; -r &#39;SDS,CTA&#39; --frc=[50,50] -l 15 -t 8
 </pre></div>
 </div>
 <p>where the option <code class="docutils literal notranslate"><span class="pre">--frc=[50,50]</span></code> sets the average fractions of the two compounds in the resulting
@@ -144,13 +150,13 @@ out/configS_SDS-CTA_frc50x50_rod_nmr178_lr15_rc11.94A_nt8.gro.yaml
 - <code class="docutils literal notranslate"><span class="pre">.inp.yaml</span></code> - the YAML file with the input parameters used for the generation
 - <code class="docutils literal notranslate"><span class="pre">.yaml</span></code> - the YAML file with the possibly modified (upon validation) input parameters.</p>
 <p>We can check the actual numbers of SDS and C10TAB molecules by looking into the log file:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ grep number out/configS_SDS-CTA_frc50x50_rod_nmr178_lr15_rc11.94A_nt8.gro.log
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ grep number out/configS_SDS-CTA_frc50x50_rod_nmr178_lr15_cr11.94A_nt8.gro.log
 
 Estimated molecule number in the rod (caps &amp; cylinder) of Rmin = 1.193662 : 178 = 58 + 120
 Check estimated and actual molecule numbers: 178 =?= 178
 Total number of molecules = 178
 
-$ grep dist out/configS_SDS-CTA_frc50x50_rod_nmr178_lr15_rc11.94A_nt8.gro.log
+$ grep dist out/configS_SDS-CTA_frc50x50_rod_nmr178_lr15_cr11.94A_nt8.gro.log
 
 Molecule distribution = [89, 89]
 </pre></div>
@@ -173,15 +179,15 @@ That is, the created ‘rod’ consists of 89 SDS and 89 CTA molecules.</p>
 </a>
 <p>Let’s reduce its inner cavity by allowing for smaller minimum distance between the terminal C-atoms,
 i.e. using the option <code class="docutils literal notranslate"><span class="pre">--dmin=0.4</span></code>.</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ shape --dio=inp,out -i config_smiles_SDS-C10TAB.gro -o configS-dmin04 -x .gro --shape=&#39;rod&#39; -r &#39;SDS,CTA&#39; --frc=[50,50] -l 15 -t 8 --dmin=0.4  &gt; out/shape_SDS-CTA10_rodS_n15_t8-dmin04.log
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ shape --dio=inp,out -i config_smiles_SDS-C10TAB.gro -o configS -x .gro --stype=&#39;rod&#39; -r &#39;SDS,CTA&#39; --frc=[50,50] -l 15 -t 8 --dmin=0.4
 
-$ grep number out/configS_SDS-CTA_frc50x50_rod_nmr178_lr15_rc9.55A_dm4A_nt8.gro.log
+$ grep number out/configS_SDS-CTA_frc50x50_rod_nmr178_lr15_cr9.55A_dm4A_nt8.gro.log
 
 Estimated molecule number in the rod (caps &amp; cylinder) of Rmin = 0.95493 : 178 = 58 + 120
 Check estimated and actual molecule numbers: 178 =?= 178
 Total number of molecules = 178
 
-$ grep &quot;Molecule distribution&quot; out/configS_SDS-CTA_frc50x50_rod_nmr178_lr15_rc9.55A_dm4A_nt8.gro.log
+$ grep &quot;Molecule distribution&quot; out/configS_SDS-CTA_frc50x50_rod_nmr178_lr15_cr9.55A_dm4A_nt8.gro.log
 
 Molecule distribution = [89, 89]
 </pre></div>
@@ -213,51 +219,55 @@ is specified by the option <code class="docutils literal notranslate"><span clas
 <p class="admonition-title">Note</p>
 <p>Note that the <strong>unit cell dimensions</strong> are determined by the <strong>bounding box dimensions</strong> of
 the input structure <strong>plus the solvation buffer</strong> (filling the gap between the replicas),
-which is set by the option <code class="docutils literal notranslate"><span class="pre">--sbuf</span></code> (the default value is 1.0 nm).</p>
+which is set by the option <code class="docutils literal notranslate"><span class="pre">--sbuf</span></code> (the default value is 1.0 nm). This applies to
+the simple cubic lattice, whereas the unit cell dimensions of the other lattices are derived
+from the simple cubic cell by rescaling so that the nearest-neighbour distance between
+the nodes is preserved (so that the solvation buffer size is maintained).</p>
 </div>
-<p>The unit cells of the supported lattices are illustrated below (populated by an SDS micellses):</p>
+<p>The unit cells of the supported lattices are illustrated below (populated by an SDS-CTAB rod-micelles):</p>
 <ol class="loweralpha simple">
-<li><p>Simple Cubic (<em>lcub*</em>):</p></li>
+<li><p>Simple Cubic (<strong>lcub</strong>):</p></li>
 </ol>
-<a class="reference internal image-reference" href="_images/configL_SDS-CTA_lcub_nl-1x1x1_VMD-3D.png"><img alt="Simple cubic unit cell with SDS-CTAB rod assembly" src="_images/configL_SDS-CTA_lcub_nl-1x1x1_VMD-3D.png" width="500" />
+<a class="reference internal image-reference" href="_images/configL_SDS-CTA_lcub_nl-1x1x1_VMD-3DS.png"><img alt="Simple cubic unit cell with SDS-CTAB rod assembly" src="_images/configL_SDS-CTA_lcub_nl-1x1x1_VMD-3DS.png" width="500" />
 </a>
 <ol class="loweralpha simple" start="2">
-<li><p>Body-Centred Cubic (<em>lbcc*</em>):</p></li>
+<li><p>Body-Centred Cubic (<strong>lbcc</strong>):</p></li>
 </ol>
-<a class="reference internal image-reference" href="_images/configL_SDS-CTA_lbcc_nl-1x1x1_VMD-3D.png"><img alt="Body-centred cubic unit cell with 2 SDS-CTAB rods assemblies" src="_images/configL_SDS-CTA_lbcc_nl-1x1x1_VMD-3D.png" width="500" />
+<a class="reference internal image-reference" href="_images/configL_SDS-CTA_lbcc_nl-1x1x1_VMD-3DS.png"><img alt="Body-centred cubic unit cell with 2 SDS-CTAB rods assemblies" src="_images/configL_SDS-CTA_lbcc_nl-1x1x1_VMD-3DS.png" width="500" />
 </a>
 <ol class="loweralpha simple" start="3">
-<li><p>Face-Centred Cubic (<em>lfcc*</em>):</p></li>
+<li><p>Face-Centred Cubic (<strong>lfcc</strong>):</p></li>
 </ol>
-<a class="reference internal image-reference" href="_images/configL_SDS-CTA_lfcc_nl-1x1x1_VMD-3D.png"><img alt="Face-centred cubic unit cell with 4 SDS-CTAB rods assemblies" src="_images/configL_SDS-CTA_lfcc_nl-1x1x1_VMD-3D.png" width="500" />
+<a class="reference internal image-reference" href="_images/configL_SDS-CTA_lfcc_nl-1x1x1_VMD-3DS.png"><img alt="Face-centred cubic unit cell with 4 SDS-CTAB rods assemblies" src="_images/configL_SDS-CTA_lfcc_nl-1x1x1_VMD-3DS.png" width="500" />
 </a>
 <ol class="loweralpha simple" start="4">
-<li><p>Hexagonal Close-Packed (<em>lhcp*</em>):</p></li>
+<li><p>Hexagonal Close-Packed (<strong>lhcp</strong>):</p></li>
 </ol>
-<a class="reference internal image-reference" href="_images/configL_SDS-CTA_lhcp_nl-1x1x1_VMD-3D.png"><img alt="Hexagonal close-packed unit cell with 8 SDS-CTAB rods assemblies" src="_images/configL_SDS-CTA_lhcp_nl-1x1x1_VMD-3D.png" width="500" />
+<a class="reference internal image-reference" href="_images/configL_SDS-CTA_lhcp_nl-1x1x1_VMD-3DS.png"><img alt="Hexagonal close-packed unit cell with 8 SDS-CTAB rods assemblies" src="_images/configL_SDS-CTA_lhcp_nl-1x1x1_VMD-3DS.png" width="500" />
 </a>
 <p>The number of <strong>unit cell replicas</strong> along each axis is set by the option <code class="docutils literal notranslate"><span class="pre">--nl</span></code> of tool <code class="docutils literal notranslate"><span class="pre">shape</span></code>.
 If a single value is provided, it will be used for all three dimensions. The user can also
 specify different numbers of unit cells along each axis separately, e.g. <code class="docutils literal notranslate"><span class="pre">--nl=[2,3,4]</span></code>.</p>
-<p>To place 2 replicas of the rod assembly on a simple cubic lattice use the following command:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ shape --dio=out,out -i configS_SDS-CTA_frc50x50_rod_nmr178_lr15_rc9.55A_dm4A_nt8.gro -o configL -x .gro --stype=&#39;lcub&#39; -r &#39;SDS,CTA&#39; --nl 2
+<p>To place replicas of the rod assembly on a simple cubic lattice with 2 unit cells replicated
+in each dimension, use the following command:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ shape --dio=out,out -i configS_SDS-CTA_frc50x50_rod_nmr178_lr15_cr9.55A_dm4A_nt8.gro -o configL -x .gro --stype=&#39;lcub&#39; -r &#39;SDS,CTA&#39; --nl 2
 </pre></div>
 </div>
 <p>Check the new structure in VMD:</p>
 <ol class="loweralpha simple">
 <li><p>In XY plane (along OZ axis):</p></li>
 </ol>
-<a class="reference internal image-reference" href="_images/configL_SDS-CTA_lcub_nl-2x2x2_VMD-XY_CPK-gaps.png"><img alt="mixed SDS-CTAB rods configuration on a cubic lattice - XY in-plane view" src="_images/configL_SDS-CTA_lcub_nl-2x2x2_VMD-XY_CPK-gaps.png" width="500" />
+<a class="reference internal image-reference" href="_images/configL_SDS-CTA_lcub_nl-2x2x2_VMD-XY_CPK-gapsS.png"><img alt="mixed SDS-CTAB rods configuration on a cubic lattice - XY in-plane view" src="_images/configL_SDS-CTA_lcub_nl-2x2x2_VMD-XY_CPK-gapsS.png" width="500" />
 </a>
 <ol class="loweralpha simple" start="2">
 <li><p>In XZ plane (along OY axis):</p></li>
 </ol>
-<a class="reference internal image-reference" href="_images/configL_SDS-CTA_lcub_nl-2x2x2_VMD-ZX.png"><img alt="mixed SDS-CTAB rods configuration on a cubic lattice - XZ in-plane view" src="_images/configL_SDS-CTA_lcub_nl-2x2x2_VMD-ZX.png" width="500" />
+<a class="reference internal image-reference" href="_images/configL_SDS-CTA_lcub_nl-2x2x2_VMD-ZXS.png"><img alt="mixed SDS-CTAB rods configuration on a cubic lattice - XZ in-plane view" src="_images/configL_SDS-CTA_lcub_nl-2x2x2_VMD-ZXS.png" width="500" />
 </a>
 <ol class="loweralpha simple">
 <li><p>In XZ plane with PBC images:</p></li>
 </ol>
-<a class="reference internal image-reference" href="_images/configL_SDS-CTA_lcub_nl-2x2x2_VMD-ZX_PBC.png"><img alt="mixed SDS-CTAB rods configuration on a cubic lattice - XZ-in plane view PBC images" src="_images/configL_SDS-CTA_lcub_nl-2x2x2_VMD-ZX_PBC.png" width="500" />
+<a class="reference internal image-reference" href="_images/configL_SDS-CTA_lcub_nl-2x2x2_VMD-ZX_PBCS.png"><img alt="mixed SDS-CTAB rods configuration on a cubic lattice - XZ-in plane view PBC images" src="_images/configL_SDS-CTA_lcub_nl-2x2x2_VMD-ZX_PBCS.png" width="500" />
 </a>
 <p>We can also tilt the rods at arbitrary polar angles (alpha and theta) before placing them on the lattice:
 By the next command the rods are first rotated by <code class="docutils literal notranslate"><span class="pre">alpha</span> <span class="pre">=</span> <span class="pre">30</span></code> degrees (in the XY plane) and
@@ -269,34 +279,122 @@ By the next command the rods are first rotated by <code class="docutils literal 
 <ol class="loweralpha simple">
 <li><p>Arbitrary 3D angle view:</p></li>
 </ol>
-<a class="reference internal image-reference" href="_images/configL_SDS-CTA_lcub_nl-2x2x2_azml30_altu60_VMD-3D.png"><img alt="mixed SDS-CTAB rods configuration on a cubic lattice - XZ in plane view" src="_images/configL_SDS-CTA_lcub_nl-2x2x2_azml30_altu60_VMD-3D.png" width="500" />
+<a class="reference internal image-reference" href="_images/configL_SDS-CTA_lcub_nl-2x2x2_azml30_altu60_VMD-3DS.png"><img alt="mixed SDS-CTAB rods configuration on a cubic lattice - XZ in plane view" src="_images/configL_SDS-CTA_lcub_nl-2x2x2_azml30_altu60_VMD-3DS.png" width="500" />
 </a>
 <p>To familiarize themselves with the tool and the above mentioned options, the users are advised to
 try generating other lattices with rods (or any other shape) placed on lattice nodes on their own.</p>
 </section>
-<section id="extracting-replicas-on-a-lattice-with-a-radial-cutoff">
-<h2>3. Extracting replicas on a lattice with a radial cutoff<a class="headerlink" href="#extracting-replicas-on-a-lattice-with-a-radial-cutoff" title="Link to this heading"></a></h2>
+<section id="extracting-replicas-on-a-lattice-within-a-radial-cutoff">
+<h2>3. Extracting replicas on a lattice within a radial cutoff<a class="headerlink" href="#extracting-replicas-on-a-lattice-within-a-radial-cutoff" title="Link to this heading"></a></h2>
 <p>During the generation of a particular lattice populated with an input structure, the <code class="docutils literal notranslate"><span class="pre">shape</span></code> tool
-can also be instructed to extract replicas on the lattice nodes within a certain cutoff radius from
-a “central” node placed at the origin.</p>
-<p>This is done by combining two options: <code class="docutils literal notranslate"><span class="pre">--offset</span></code> and <code class="docutils literal notranslate"><span class="pre">--rcut</span></code> (alias for <code class="docutils literal notranslate"><span class="pre">rmin</span></code>).
+can also be instructed to extract aggregate replicas on the lattice nodes within a certain cutout radius
+from the “central” node placed at the origin.</p>
+<p>This is done by combining two options: <code class="docutils literal notranslate"><span class="pre">--offset</span></code> and <code class="docutils literal notranslate"><span class="pre">--rcut</span></code>.
 The former sets the <strong>absolute position of the “central” node</strong> upon extraction,
-while the latter sets the <strong>cutoff radius in cell units(!)</strong>.</p>
+whereas the latter sets the <strong>cutout radius in cell units(!)</strong>.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>As long as <code class="docutils literal notranslate"><span class="pre">--offset</span></code> option is used, the “central” node will be placed at the specified absolute
-position in space, irrespective of the cell or simulation box dimensions(!). The use of this option,
-even with all coordinates set to zeros, i.e. (0.0, 0.0, 0.0), triggers the extraction algorithm with
-the <strong>default cutoff radius of slightly below half the maximum number of unit cell replicas</strong>
-(set by <code class="docutils literal notranslate"><span class="pre">--nl</span></code> option).</p>
-<p>To allow for a more precise control over the cutouts, i.e. the extracted nodes,
-the cutoff radius (smaller than the default) can be specified in <strong>cell units</strong> .
-This can be useful for creating structures that are more compact than those generated
-with the default cutoff.</p>
+position in space, irrespective of the cell and simulation box dimensions(!).</p>
+<p>The use of this option in combination with <code class="docutils literal notranslate"><span class="pre">--rcut</span></code> allows for extracting the nodes within
+the cutoff distance followed by placement of the input aggregates on these nodes only.</p>
 <p>Finally, specifying two cutoff radii, e.g. <code class="docutils literal notranslate"><span class="pre">--rcut=[0.75,</span> <span class="pre">1.25]</span></code>, will extract only the nodes
 found within a spherical slice between radii of <code class="docutils literal notranslate"><span class="pre">0.75</span></code> and <code class="docutils literal notranslate"><span class="pre">1.25</span></code> <strong>in cell units</strong>.</p>
 </div>
+<p>Below we illustrate the above with a few examples of lattice cutouts in the case of spherical
+SDS micelles, which are better suited for visualization purposes.</p>
+<section id="extracting-spherical-cutouts-of-a-simple-cubic-lattice">
+<h3>Extracting spherical cutouts of a simple cubic lattice<a class="headerlink" href="#extracting-spherical-cutouts-of-a-simple-cubic-lattice" title="Link to this heading"></a></h3>
+<p>Cutout of the simple cubic lattice with the “central” node at the origin and cutoff radius of 1.5 cell units:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ shape --dio=inp,out -i configS_SDS_mi41_ball_nmr80_lr16_dm4A.gro -o configL -x .gro --stype=&#39;lcub&#39; -r &#39;SDS&#39; --nl 3 --offset=[0,0,0] --rcut=1.5
+</pre></div>
+</div>
+<a class="reference internal image-reference" href="_images/configL_SDS_lcub_nl-3x3x3_rc1.5CU_offs-x0y0z0A_VMD_3DS.png"><img alt="SDS micelles on a cubic lattice within a cutoff radius of 1.5 cell units" src="_images/configL_SDS_lcub_nl-3x3x3_rc1.5CU_offs-x0y0z0A_VMD_3DS.png" width="500" />
+</a>
+<p>As above, but with a cutoff radius of 1.25 cell units:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ shape --dio=inp,out -i configS_SDS_mi41_ball_nmr80_lr16_dm4A.gro -o configL -x .gro --stype=&#39;lcub&#39; -r &#39;SDS&#39; --nl 3 --offset=[0,0,0] --rcut=1.25
+</pre></div>
+</div>
+<a class="reference internal image-reference" href="_images/configL_SDS_lcub_nl-3x3x3_rc1.25CU_offs-x0y0z0A_VMD_3DS.png"><img alt="SDS micelles on a cubic lattice within a cutoff radius of 1.25 cell units" src="_images/configL_SDS_lcub_nl-3x3x3_rc1.25CU_offs-x0y0z0A_VMD_3DS.png" width="500" />
+</a>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>If one uses <code class="docutils literal notranslate"><span class="pre">--rcut=[0.75,1.25]</span></code>, the central node will be excluded from the cutout.</p>
+</div>
+<p>As above, but with option <code class="docutils literal notranslate"><span class="pre">--nl=</span> <span class="pre">3,3,2</span></code>, excluding the top Z-layer of nodes:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ shape --dio=inp,out -i configS_SDS_mi41_ball_nmr80_lr16_dm4A.gro -o configL -x .gro --stype=&#39;lcub&#39; -r &#39;SDS&#39; --nl=[3,3,2] --offset=[0,0,0] --rcut=1.25
+</pre></div>
+</div>
+<a class="reference internal image-reference" href="_images/configL_SDS_lcub_nl-3x3x2_rc1.25CU_offs-x0y0z0A_VMD_3DS.png"><img alt="SDS micelles on a cubic lattice within a cutoff radius of 1.25 cell units" src="_images/configL_SDS_lcub_nl-3x3x2_rc1.25CU_offs-x0y0z0A_VMD_3DS.png" width="500" />
+</a>
+</section>
+<section id="extracting-spherical-cutouts-of-body-centered-cubic-lattice">
+<h3>Extracting spherical cutouts of body-centered cubic lattice<a class="headerlink" href="#extracting-spherical-cutouts-of-body-centered-cubic-lattice" title="Link to this heading"></a></h3>
+<p>By running similar commands for BCC lattice, we get the following structures.</p>
+<p>With options <code class="docutils literal notranslate"><span class="pre">--stype='lbcc'</span> <span class="pre">--nl</span> <span class="pre">3</span> <span class="pre">--offset=[0,0,0]</span> <span class="pre">--rcut=1.5</span></code>:</p>
+<a class="reference internal image-reference" href="_images/configL_SDS_lbcc_nl-3x3x3_rc1.5CU_offs-x0y0z0A_VMD_XY-3DS.png"><img alt="SDS micelles on a BCC lattice within a cutoff radius of 1.5 cell units" src="_images/configL_SDS_lbcc_nl-3x3x3_rc1.5CU_offs-x0y0z0A_VMD_XY-3DS.png" width="500" />
+</a>
+<p>With options <code class="docutils literal notranslate"><span class="pre">--stype='lbcc'</span> <span class="pre">--nl</span> <span class="pre">3</span> <span class="pre">--offset=[0,0,0]</span> <span class="pre">--rcut=1.25</span></code>:</p>
+<a class="reference internal image-reference" href="_images/configL_SDS_lbcc_nl-3x3x3_rc1.25CU_offs-x0y0z0A_VMD_3DS.png"><img alt="SDS micelles on a BCC lattice within a cutoff radius of 1.25 cell units" src="_images/configL_SDS_lbcc_nl-3x3x3_rc1.25CU_offs-x0y0z0A_VMD_3DS.png" width="500" />
+</a>
+<p>Another view of the same structure:</p>
+<a class="reference internal image-reference" href="_images/configL_SDS_lbcc_nl-3x3x3_rc1.25CU_offs-x0y0z0A_VMD_3D2S.png"><img alt="SDS micelles on a BCC lattice within a cutoff radius of 1.25 cell units" src="_images/configL_SDS_lbcc_nl-3x3x3_rc1.25CU_offs-x0y0z0A_VMD_3D2S.png" width="500" />
+</a>
+<p>With options <code class="docutils literal notranslate"><span class="pre">--stype='lbcc'</span> <span class="pre">--nl</span> <span class="pre">3</span> <span class="pre">--offset=[0,0,0]</span> <span class="pre">--rcut=[0.75,1.25]</span></code>:</p>
+<a class="reference internal image-reference" href="_images/configL_SDS_lbcc_nl-3x3x3_rc0.75-1.25CU_offs-x0y0z0A_VMD_3DS.png"><img alt="SDS micelles on a BCC lattice within a cutoff radius of 1.25 cell units" src="_images/configL_SDS_lbcc_nl-3x3x3_rc0.75-1.25CU_offs-x0y0z0A_VMD_3DS.png" width="500" />
+</a>
+</section>
+<section id="extracting-spherical-cutouts-of-face-centered-cubic-lattice">
+<h3>Extracting spherical cutouts of face-centered cubic lattice<a class="headerlink" href="#extracting-spherical-cutouts-of-face-centered-cubic-lattice" title="Link to this heading"></a></h3>
+<p>By running similar commands for FCC lattice, we get the following structures.</p>
+<p>With options <code class="docutils literal notranslate"><span class="pre">--stype='lfcc'</span> <span class="pre">--nl</span> <span class="pre">3</span> <span class="pre">--offset=[0,0,0]</span> <span class="pre">--rcut=1.25</span></code>:</p>
+<a class="reference internal image-reference" href="_images/configL_SDS_lfcc_nl-3x3x3_rc1.25CU_offs-x0y0z0A_VMD_XY-3DS.png"><img alt="SDS micelles on a FCC lattice within a cutoff radius of 1.25 cell units" src="_images/configL_SDS_lfcc_nl-3x3x3_rc1.25CU_offs-x0y0z0A_VMD_XY-3DS.png" width="500" />
+</a>
+<p>Another view of the same structure:</p>
+<a class="reference internal image-reference" href="_images/configL_SDS_lfcc_nl-3x3x3_rc1.25CU_offs-x0y0z0A_VMD_XYZ-3DS.png"><img alt="SDS micelles on a FCC lattice within a cutoff radius of 1.25 cell units" src="_images/configL_SDS_lfcc_nl-3x3x3_rc1.25CU_offs-x0y0z0A_VMD_XYZ-3DS.png" width="500" />
+</a>
+<p>With options <code class="docutils literal notranslate"><span class="pre">--stype='lfcc'</span> <span class="pre">--nl</span> <span class="pre">3</span> <span class="pre">--offset=[0,0,0]</span> <span class="pre">--rcut=0.99</span></code>:</p>
+<a class="reference internal image-reference" href="_images/configL_SDS_lfcc_nl-3x3x3_rc0.99CU_offs-x0y0z0A_VMD_XY-3DS.png"><img alt="SDS micelles on a FCC lattice within a cutoff radius of 0.99 cell units" src="_images/configL_SDS_lfcc_nl-3x3x3_rc0.99CU_offs-x0y0z0A_VMD_XY-3DS.png" width="500" />
+</a>
+<p>Another view of the same structure:</p>
+<a class="reference internal image-reference" href="_images/configL_SDS_lfcc_nl-3x3x3_rc0.99CU_offs-x0y0z0A_VMD_YZX-3DS.png"><img alt="SDS micelles on a FCC lattice within a cutoff radius of 0.99 cell units" src="_images/configL_SDS_lfcc_nl-3x3x3_rc0.99CU_offs-x0y0z0A_VMD_YZX-3DS.png" width="500" />
+</a>
+<p>Yet another view of the same structure:</p>
+<a class="reference internal image-reference" href="_images/configL_SDS_lfcc_nl-3x3x3_rc0.99CU_offs-x0y0z0A_VMD_XYZ2-3DS.png"><img alt="SDS micelles on a FCC lattice within a cutoff radius of 0.99 cell units" src="_images/configL_SDS_lfcc_nl-3x3x3_rc0.99CU_offs-x0y0z0A_VMD_XYZ2-3DS.png" width="500" />
+</a>
+</section>
+<section id="extracting-spherical-cutouts-of-hexagonal-closed-packed-lattice">
+<h3>Extracting spherical cutouts of hexagonal-closed-packed lattice<a class="headerlink" href="#extracting-spherical-cutouts-of-hexagonal-closed-packed-lattice" title="Link to this heading"></a></h3>
+<p>With options <code class="docutils literal notranslate"><span class="pre">--stype='lhcp'</span> <span class="pre">--nl</span> <span class="pre">2</span> <span class="pre">--offset=[0,0,0]</span> <span class="pre">--rcut=1.25</span></code>:</p>
+<a class="reference internal image-reference" href="_images/configL_SDS_lhcp_nl-3x3x3_rc1.25CU_offs-x0y0z0A_VMD_XY-3DS.png"><img alt="SDS micelles on a HCP lattice within a cutoff radius of 1.25 cell units" src="_images/configL_SDS_lhcp_nl-3x3x3_rc1.25CU_offs-x0y0z0A_VMD_XY-3DS.png" width="500" />
+</a>
+<p>Another view of the same structure:</p>
+<a class="reference internal image-reference" href="_images/configL_SDS_lhcp_nl-3x3x3_rc1.25CU_offs-x0y0z0A_VMD_XYZ-3DS.png"><img alt="SDS micelles on a HCP lattice within a cutoff radius of 1.25 cell units" src="_images/configL_SDS_lhcp_nl-3x3x3_rc1.25CU_offs-x0y0z0A_VMD_XYZ-3DS.png" width="500" />
+</a>
+<p>Yet another view of the same structure:</p>
+<a class="reference internal image-reference" href="_images/configL_SDS_lhcp_nl-3x3x3_rc1.25CU_offs-x0y0z0A_VMD_XZ-3DS.png"><img alt="SDS micelles on a HCP lattice within a cutoff radius of 1.25 cell units" src="_images/configL_SDS_lhcp_nl-3x3x3_rc1.25CU_offs-x0y0z0A_VMD_XZ-3DS.png" width="500" />
+</a>
+<p>With options <code class="docutils literal notranslate"><span class="pre">--stype='lhcp'</span> <span class="pre">--nl</span> <span class="pre">2,2,1</span> <span class="pre">--offset=[0,0,0]</span> <span class="pre">--rcut=1.25</span></code>:</p>
+<a class="reference internal image-reference" href="_images/configL_SDS_lhcp_nl-2x2x1_rc1.25CU_offs-x0y0z0A_VMD_XZ-3DS.png"><img alt="SDS micelles on a HCP lattice within a cutoff radius of 1.25 cell units" src="_images/configL_SDS_lhcp_nl-2x2x1_rc1.25CU_offs-x0y0z0A_VMD_XZ-3DS.png" width="500" />
+</a>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Note the stricking similarities between the cutouts of the FCC and HCP lattices,
+which is due to the fact that both lattices are <strong>hexagonally-close-packed</strong> and
+differ only in the stacking sequence (and orientation with respect to the axes)
+of their hexagonal layers: <strong>AB-AB</strong> along the Z-axis for HCP, and <strong>ABC-ABC</strong>
+along the XYZ-mid axis for FCC.</p>
+<p>Note also how the BCC lattice can also be viewed as a <strong>planar hexagonal</strong> arrangement
+repeated along the XYZ-mid axis without any shift or rotation, i.e. pure <strong>AA</strong> stacking.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The above examples of lattice cutouts are provided for illustrative purposes only.
+The users are encouraged to try different combinations of the above options to
+achieve the results suited for their purposes.</p>
+</div>
 <p>…</p>
+</section>
 </section>
 </section>
 

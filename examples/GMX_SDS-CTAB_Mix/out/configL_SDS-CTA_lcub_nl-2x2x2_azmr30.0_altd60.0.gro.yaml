@@ -3,32 +3,7 @@ angle:
   theta: -60.0
 base:
   ldpd: 0.1
-  offset:
-  - !!python/object/apply:numpy._core.multiarray.scalar
-    - &id001 !!python/object/apply:numpy.dtype
-      args:
-      - f8
-      - false
-      - true
-      state: !!python/tuple
-      - 3
-      - <
-      - null
-      - null
-      - null
-      - -1
-      - -1
-      - 0
-    - !!binary |
-      gBkbwUnYDz8=
-  - !!python/object/apply:numpy._core.multiarray.scalar
-    - *id001
-    - !!binary |
-      MAEUDOKOR78=
-  - !!python/object/apply:numpy._core.multiarray.scalar
-    - *id001
-    - !!binary |
-      0EvgAKi8UT8=
+  offset: []
   origin: cog
   sbuff: 1.0
 density:
@@ -39,10 +14,10 @@ flags:
   fxz: false
   rev: false
 input:
-  base: configS_SDS-CTA_frc50x50_rod_nmr178_lr15_rc9.55A_dm4A_nt8
+  base: out/configS_SDS-CTA_frc50x50_rod_nmr178_lr15_cr9.55A_dm4A_nt8
   ext: .gro
-  file: configS_SDS-CTA_frc50x50_rod_nmr178_lr15_rc9.55A_dm4A_nt8.gro
-  path: out
+  file: out/configS_SDS-CTA_frc50x50_rod_nmr178_lr15_cr9.55A_dm4A_nt8.gro
+  path: .
 lattice:
   nlatt:
   - 2

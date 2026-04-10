@@ -14,10 +14,10 @@ flags:
   fxz: false
   rev: false
 input:
-  base: configS_SDS-CTA_frc50x50_rod_nmr178_lr15_rc9.55A_dm4A_nt8
+  base: out/configS_SDS-CTA_frc50x50_rod_nmr178_lr15_cr9.55A_dm4A_nt8
   ext: .gro
-  file: configS_SDS-CTA_frc50x50_rod_nmr178_lr15_rc9.55A_dm4A_nt8.gro
-  path: out
+  file: out/configS_SDS-CTA_frc50x50_rod_nmr178_lr15_cr9.55A_dm4A_nt8.gro
+  path: .
 lattice:
   nlatt:
   - 2

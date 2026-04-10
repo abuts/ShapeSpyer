@@ -212,7 +212,7 @@ By the next command the rods are first rotated by ``alpha = 30`` degrees (in the
 
 .. code-block:: text
  
-  $ shape --dio=out,out -i configS_SDS-CTA_frc50x50_rod_nmr178_lr15_rc9.55A_dm4A_nt8.gro -o configL -x .gro --shape='cub' -r 'SDS,CTA' --nl 2
+  $ shape --dio=out,out -i configS_SDS-CTA_frc50x50_rod_nmr178_lr15_cr9.55A_dm4A_nt8.gro -o configL -x .gro --stype='lcub' -r 'SDS,CTA' --nl 2 --alpha=30 --theta=60
 
 Check the new structure in VMD:
 

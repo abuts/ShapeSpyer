@@ -597,9 +597,10 @@ class Lattice(object):
                 diff = norm(vec1) - norm(vec3)
                 if diff * diff > TINY:
                     logger.info(f"Vector diff upon rotation ({i}) = {diff}")
-                axyz[i] = Vec3(*list(vec3))
-    
-    # end of _rotate_mols()
+                # axyz[i] = Vec3(*list(vec3))
+                axyz[i][0] = vec3[0]
+                axyz[i][1] = vec3[1]
+                axyz[i][2] = vec3[2]
 
     def _add_mols_at_node(self, 
                           offset: Vec3 = Vec3(), 

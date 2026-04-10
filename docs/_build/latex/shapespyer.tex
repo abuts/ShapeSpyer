@@ -55,7 +55,6 @@
 % Fix anchor placement for figures with captions.
 \usepackage{hypcap}% it must be loaded after hyperref.
 % Set up styles of URL: it should be placed after hyperref.
-
 \urlstyle{same}
 
 \addto\captionsenglish{\renewcommand{\contentsname}{Contents:}}
@@ -63,18 +62,14 @@
 \usepackage{sphinxmessages}
 \setcounter{tocdepth}{1}
 
-\title{Shapespyer Documentation}
-\date{Mar 19, 2026}
-\release{0.2.5.dev}
 
 \usepackage{authblk}
 \renewcommand\Affilfont{\fontsize{11}{10}\selectfont\it}
-% \author[1]{Andrey Brukhno,
-%   Michael Seaton,
-%   Valeria Losasso,\\
-%   Mariam Demir,
-%   Saul Beck
-% }
+
+\title{shapespyer Documentation}
+\date{Apr 10, 2026}
+\release{0.2.5.dev}
+%\author{Dr Andrey V Brukhno}
 \author[1]{Andrey Brukhno}
 \author[1]{Michael Seaton}
 \author[1]{Valeria Losasso}
@@ -90,17 +85,7 @@
 \affil[3]{Diamond Light Source, Harwell, UK}
 \affil[4]{ISIS Neutron and Muon Source, STFC, UKRI}
 
-% \author{Andrey Brukhno,\\
-%   Michael Seaton,\\
-%   Valeria Losasso,\\
-%   Mariam Demir,\\
-%   Saul Beck,\\
-%   Ales Kutsepau\\
-%   \and
-%   John Purton,\\
-%   Tim Snow,\\
-%   James Doutch
-% }
+
 \newcommand{\sphinxlogo}{\vbox{}}
 \renewcommand{\releasename}{Release}
 \makeindex
@@ -125,7 +110,7 @@
 \chapter{\sphinxstylestrong{Introduction}}
 \label{\detokenize{intro:introduction}}\label{\detokenize{intro:intro}}\label{\detokenize{intro::doc}}
 \sphinxAtStartPar
-\sphinxstylestrong{DOI:10.5281/zenodo.19074588}
+\sphinxstylestrong{DOI:10.5281/zenodo.19074588} \sphinxhyphen{} \sphinxurl{https://zenodo.org/records/19074588}
 
 \sphinxAtStartPar
 Started in April 2020, the Shapespyer project is a thriving collaboration between
@@ -1104,54 +1089,43 @@ VAL1?/VAL2? \PYGZhy{} values that are planned to be added (i.e. not supported ye
 usage: shape \PYGZhy{}i \PYGZlt{}INP\PYGZgt{} \PYGZhy{}o \PYGZlt{}OUT\PYGZgt{} \PYGZhy{}s \PYGZlt{}SHAPE\PYGZgt{} [options]
 
 options:
-  \PYGZhy{}h, \PYGZhy{}\PYGZhy{}help            show this help message and exit
-  \PYGZhy{}y YAML, \PYGZhy{}\PYGZhy{}yaml YAML  use a .yaml file to configure options
-  \PYGZhy{}v, \PYGZhy{}\PYGZhy{}verbose         switch to verbose output with additional info
-  \PYGZhy{}d IODIR, \PYGZhy{}\PYGZhy{}dio IODIR
-                        directory or list of (two) directories for input/output files \PYGZob{}\PYGZsq{}.\PYGZsq{}*\PYGZcb{}; example: \PYGZsq{}input,output\PYGZsq{}
-  \PYGZhy{}b IBOX, \PYGZhy{}\PYGZhy{}box IBOX   input file specifying box dimensions (3 values) or cell matrix (9 values) \PYGZob{}shape.box*/\PYGZlt{}name\PYGZgt{}.box\PYGZcb{}
-  \PYGZhy{}i IFILE, \PYGZhy{}\PYGZhy{}inp IFILE
-                        input configuration file containing molecule(s) coordinates \PYGZob{}config\PYGZus{}inp.gro*/\PYGZlt{}name\PYGZgt{}.gro/\PYGZlt{}name\PYGZgt{}.xyz/CONFIG(*)/FIELD(*)\PYGZcb{}
-  \PYGZhy{}o ONAME, \PYGZhy{}\PYGZhy{}out ONAME
-                        base name of the output configuration file without extension \PYGZob{}config\PYGZus{}out*\PYGZcb{}
-  \PYGZhy{}x OEXT, \PYGZhy{}\PYGZhy{}xout OEXT  output configuration file extension \PYGZob{}.gro*/.xyz/.pdb/.dlp/.dlm\PYGZcb{}; .dlp/.dlm not used in filename
-  \PYGZhy{}\PYGZhy{}shape SHAPE         DEPRECATED. Use \PYGZhy{}\PYGZhy{}stype instead. geometrical shape to create \PYGZob{}ring*/rod/ball/ves/lat/lat2/lat3/bilayer/monolayer\PYGZcb{}
-  \PYGZhy{}s STYPE, \PYGZhy{}\PYGZhy{}stype STYPE
-                        geometrical shape to create \PYGZob{}ring*/rod/ball/ves/lat/lat2/lat3/bilayer/monolayer\PYGZcb{}
-  \PYGZhy{}f FILL, \PYGZhy{}\PYGZhy{}fill FILL  type of molecules\PYGZsq{} placement for filling in the \PYGZsq{}ball\PYGZsq{} or \PYGZsq{}ves\PYGZsq{} structures \PYGZob{}rings*/fibo/mesh\PYGZcb{}
-  \PYGZhy{}l LRING, \PYGZhy{}\PYGZhy{}lring LRING
-                        number of molecules in the largest ring within the output structure (\PYGZgt{}9) \PYGZob{}0*\PYGZcb{}
-  \PYGZhy{}t TURNS, \PYGZhy{}\PYGZhy{}turns TURNS
-                        number of full turns in a \PYGZsq{}rod\PYGZsq{}, i.e. stack of rings \PYGZob{}0*\PYGZcb{}
-  \PYGZhy{}n NMOLS, \PYGZhy{}\PYGZhy{}nmols NMOLS
-                        number of molecules in the (inner) ball for \PYGZsq{}ball\PYGZsq{} or \PYGZsq{}ves\PYGZsq{} structures, for \PYGZsq{}fibo\PYGZsq{} filling only (\PYGZgt{}9) \PYGZob{}0*\PYGZcb{}
-  \PYGZhy{}\PYGZhy{}layers LAYERS       number of (mono\PYGZhy{})layers in the output \PYGZsq{}ves\PYGZsq{} structure and scaling factors for dmin and layer radii \PYGZob{}1*\PYGZcb{}
-  \PYGZhy{}\PYGZhy{}nside NSIDE         number of molecules on the side of a bilayer
-  \PYGZhy{}\PYGZhy{}zsep ZSEP           xy distance between molecules in a bilayer
-  \PYGZhy{}m MOLIDS, \PYGZhy{}\PYGZhy{}molids MOLIDS
-                        list of molecule (residue) indices to pick up from input \PYGZob{}1*\PYGZcb{}; example: \PYGZsq{}1,3\PYGZsq{}
-  \PYGZhy{}\PYGZhy{}rnames RNAMES       DEPRECATED. Use \PYGZsq{}\PYGZhy{}\PYGZhy{}resnames\PYGZsq{} instead. List of residue (molecule) names to pick up from input \PYGZob{}ANY*\PYGZcb{}; example: \PYGZsq{}SDS,CTAB\PYGZsq{}
-  \PYGZhy{}r RESNAMES, \PYGZhy{}\PYGZhy{}resnames RESNAMES
+\PYGZhy{}h, \PYGZhy{}\PYGZhy{}help            show this help message and exit
+\PYGZhy{}y, \PYGZhy{}\PYGZhy{}yaml YAML       use a .yaml file to configure options
+\PYGZhy{}v, \PYGZhy{}\PYGZhy{}verbose         switch to verbose output with additional info
+\PYGZhy{}d, \PYGZhy{}\PYGZhy{}dio IODIR       directory or list of (two) directories for input/output files \PYGZob{}\PYGZsq{}.\PYGZsq{}*\PYGZcb{}; example: \PYGZsq{}input,output\PYGZsq{}
+\PYGZhy{}b, \PYGZhy{}\PYGZhy{}box IBOX        input file specifying box dimensions (3 values) or cell matrix (9 values) \PYGZob{}shape.box*/\PYGZlt{}name\PYGZgt{}.box\PYGZcb{}
+\PYGZhy{}i, \PYGZhy{}\PYGZhy{}inp IFILE       input configuration file containing molecule(s) coordinates \PYGZob{}config\PYGZus{}inp.gro*/\PYGZlt{}name\PYGZgt{}.gro/\PYGZlt{}name\PYGZgt{}.xyz/CONFIG(*)/FIELD(*)\PYGZcb{}
+\PYGZhy{}o, \PYGZhy{}\PYGZhy{}out ONAME       base name of the output configuration file without extension \PYGZob{}config\PYGZus{}out*\PYGZcb{}
+\PYGZhy{}x, \PYGZhy{}\PYGZhy{}xout OEXT       output configuration file extension \PYGZob{}.gro*/.xyz/.pdb/.dlp/.dlm\PYGZcb{}; .dlp/.dlm not used in filename
+\PYGZhy{}\PYGZhy{}shape SHAPE         DEPRECATED. Use \PYGZhy{}\PYGZhy{}stype instead. geometrical shape to create \PYGZob{}ring*/rod/ball/ves/lat/lat2/lat3/bilayer/monolayer\PYGZcb{}
+\PYGZhy{}s, \PYGZhy{}\PYGZhy{}stype STYPE     geometrical shape to create \PYGZob{}ring*/rod/ball/ves/lat/lat2/lat3/bilayer/monolayer\PYGZcb{}
+\PYGZhy{}f, \PYGZhy{}\PYGZhy{}fill FILL       type of molecules\PYGZsq{} placement for filling in the \PYGZsq{}ball\PYGZsq{} or \PYGZsq{}ves\PYGZsq{} structures \PYGZob{}rings*/fibo/mesh\PYGZcb{}
+\PYGZhy{}l, \PYGZhy{}\PYGZhy{}lring LRING     number of molecules in the largest ring within the output structure (\PYGZgt{}9) \PYGZob{}0*\PYGZcb{}
+\PYGZhy{}t, \PYGZhy{}\PYGZhy{}turns TURNS     number of full turns in a \PYGZsq{}rod\PYGZsq{}, i.e. stack of rings \PYGZob{}0*\PYGZcb{}
+\PYGZhy{}n, \PYGZhy{}\PYGZhy{}nmols NMOLS     number of molecules in the (inner) ball for \PYGZsq{}ball\PYGZsq{} or \PYGZsq{}ves\PYGZsq{} structures, for \PYGZsq{}fibo\PYGZsq{} filling only (\PYGZgt{}9) \PYGZob{}0*\PYGZcb{}
+\PYGZhy{}\PYGZhy{}layers LAYERS       number of (mono\PYGZhy{})layers in the output \PYGZsq{}ves\PYGZsq{} structure and scaling factors for dmin and layer radii \PYGZob{}1*\PYGZcb{}
+\PYGZhy{}\PYGZhy{}nside NSIDE         number of molecules on the side of a bilayer
+\PYGZhy{}\PYGZhy{}zsep ZSEP           xy distance between molecules in a bilayer
+\PYGZhy{}m, \PYGZhy{}\PYGZhy{}molids MOLIDS   list of molecule (residue) indices to pick up from input \PYGZob{}1*\PYGZcb{}; example: \PYGZsq{}1,3\PYGZsq{}
+\PYGZhy{}\PYGZhy{}rnames RNAMES       DEPRECATED. Use \PYGZsq{}\PYGZhy{}\PYGZhy{}resnames\PYGZsq{} instead. List of residue (molecule) names to pick up from input \PYGZob{}ANY*\PYGZcb{}; example: \PYGZsq{}SDS,CTAB\PYGZsq{}
+\PYGZhy{}r, \PYGZhy{}\PYGZhy{}resnames RESNAMES
                         list of residue (molecule) names to pick up from input \PYGZob{}ANY*\PYGZcb{}; example: \PYGZsq{}SDS,CTAB\PYGZsq{}
-  \PYGZhy{}c CAVR, \PYGZhy{}\PYGZhy{}cavr CAVR  DEPRECATED. Use \PYGZsq{}\PYGZhy{}\PYGZhy{}rmin\PYGZsq{} instead. minimum radius of internal cavity in the center of the generated structure \PYGZob{}0.25* nm\PYGZcb{}
-  \PYGZhy{}\PYGZhy{}rmin RMIN           minimum radius of internal cavity in the center of the generated structure \PYGZob{}0.25* nm\PYGZcb{}
-  \PYGZhy{}\PYGZhy{}dmin DMIN           minimum distance between \PYGZsq{}bone\PYGZsq{} atoms in the generated structure \PYGZob{}0.5 * nm\PYGZcb{}
-  \PYGZhy{}\PYGZhy{}ldpd LDPD           DPD length scale of input/output configuration files in nm \PYGZob{}0.1 nm\PYGZcb{}; only needed for DL\PYGZus{}MESO
-  \PYGZhy{}\PYGZhy{}origin ORIGIN       either COG, COM or COB (center of bounding box) is placed at the origin \PYGZob{}\PYGZsq{}cog\PYGZsq{}*,\PYGZsq{}com\PYGZsq{},\PYGZsq{}cob\PYGZsq{}\PYGZcb{}
-  \PYGZhy{}\PYGZhy{}offset OFFSET       offset (shift) for the structure\PYGZsq{}s origin \PYGZob{}[0,0,0]*\PYGZcb{}
-  \PYGZhy{}\PYGZhy{}alpha ALPHA         initial azimuth angle (in XY plane), for molecules on the \PYGZsq{}equator\PYGZsq{} ring (0,...,360) \PYGZob{}0.0* degrees\PYGZcb{}
-  \PYGZhy{}\PYGZhy{}theta THETA         initial altitude angle (w.r.t. OZ axis), for molecules on the \PYGZsq{}equator\PYGZsq{} ring (0,...,180) \PYGZob{}0.0* degrees\PYGZcb{}
-  \PYGZhy{}\PYGZhy{}sbuff SBUFF         solvation buffer size around the generated structure \PYGZob{}1.0* nm\PYGZcb{}
-  \PYGZhy{}\PYGZhy{}fxz                 use \PYGZsq{}XZ\PYGZhy{}flattened\PYGZsq{} initial molecule orientation to minimise its \PYGZsq{}spread\PYGZsq{} along Y axis
-  \PYGZhy{}\PYGZhy{}rev                 reverse \PYGZsq{}internal\PYGZsq{} \PYGZlt{}\PYGZhy{}\PYGZgt{} \PYGZsq{}external\PYGZsq{} atom indexing in each of the picked\PYGZhy{}up molecules
-  \PYGZhy{}\PYGZhy{}frc FRC             DEPRECATED. Use \PYGZsq{}\PYGZhy{}\PYGZhy{}fracs\PYGZsq{} instead. Average fractions of the compounds in the structure; example: [0.4,0.6]
-  \PYGZhy{}\PYGZhy{}fracs FRACS         average fractions of the compounds in the structure; example: [0.4,0.6]
-  \PYGZhy{}\PYGZhy{}mint MINT           \PYGZsq{}interior\PYGZsq{} atom indices (one per input species), closer to the structure center \PYGZob{}1*\PYGZcb{}; example: \PYGZsq{}41,40\PYGZsq{}
-  \PYGZhy{}\PYGZhy{}mext MEXT           \PYGZsq{}exterior\PYGZsq{} atom indices (one per input species), farther from the structure center \PYGZob{}2*\PYGZcb{}; example: \PYGZsq{}0,16\PYGZsq{}
-  \PYGZhy{}\PYGZhy{}nl NL               3D lattice number or a list of 3 numbers, i.e. number of nodes in each dimension on a cubic 3D lattice \PYGZob{}1*\PYGZcb{}
-  \PYGZhy{}\PYGZhy{}nx NX               DEPRECATED. Use \PYGZhy{}\PYGZhy{}nl instead. lattice number in X, i.e. number of nodes in X dimension on a rectangular 3D lattice \PYGZob{}1*\PYGZcb{}
-  \PYGZhy{}\PYGZhy{}ny NY               DEPRECATED. Use \PYGZhy{}\PYGZhy{}nl instead. lattice number in Y, i.e. number of nodes in Y dimension on a rectangular 3D lattice \PYGZob{}1*\PYGZcb{}
-  \PYGZhy{}\PYGZhy{}nz NZ               DEPRECATED. Use \PYGZhy{}\PYGZhy{}nl instead. lattice number in Z, i.e. number of nodes in Z dimension on a rectangular 3D lattice \PYGZob{}1*\PYGZcb{}
+\PYGZhy{}\PYGZhy{}rcut RCUT           cutout radius or list of two radii for extracting a subset of nodes from the generated lattice (around the cetral node) \PYGZob{}0.25*, or [0.0,0.25] nm\PYGZcb{}
+\PYGZhy{}\PYGZhy{}rmin RMIN           radius or list of radii of inner bounding sphere(s) in the center of \PYGZsq{}ball\PYGZsq{}, \PYGZsq{}vesicle\PYGZsq{} or \PYGZsq{}rod\PYGZsq{} \PYGZob{}0.25* nm\PYGZcb{}
+\PYGZhy{}\PYGZhy{}dmin DMIN           minimum distance between \PYGZsq{}bone\PYGZsq{} atoms in the generated structure \PYGZob{}0.5 * nm\PYGZcb{}
+\PYGZhy{}\PYGZhy{}ldpd LDPD           DPD length scale of input/output configuration files in nm \PYGZob{}0.1 nm\PYGZcb{}; only needed for DL\PYGZus{}MESO
+\PYGZhy{}\PYGZhy{}origin ORIGIN       either COG, COM or COB (center of bounding box) is placed at the origin \PYGZob{}\PYGZsq{}cog\PYGZsq{}*,\PYGZsq{}com\PYGZsq{},\PYGZsq{}cob\PYGZsq{}\PYGZcb{}
+\PYGZhy{}\PYGZhy{}offset OFFSET       offset (shift) for the structure\PYGZsq{}s origin \PYGZob{}[0,0,0]*\PYGZcb{}
+\PYGZhy{}\PYGZhy{}alpha ALPHA         initial azimuth angle (in XY plane), for molecules on the \PYGZsq{}equator\PYGZsq{} ring (0,...,360) \PYGZob{}0.0* degrees\PYGZcb{}
+\PYGZhy{}\PYGZhy{}theta THETA         initial altitude angle (w.r.t. OZ axis), for molecules on the \PYGZsq{}equator\PYGZsq{} ring (0,...,180) \PYGZob{}0.0* degrees\PYGZcb{}
+\PYGZhy{}\PYGZhy{}sbuff SBUFF         solvation buffer size around the generated structure \PYGZob{}1.0* nm\PYGZcb{}
+\PYGZhy{}\PYGZhy{}fxz                 use \PYGZsq{}XZ\PYGZhy{}flattened\PYGZsq{} initial molecule orientation to minimise its \PYGZsq{}spread\PYGZsq{} along Y axis
+\PYGZhy{}\PYGZhy{}rev                 reverse \PYGZsq{}internal\PYGZsq{} \PYGZlt{}\PYGZhy{}\PYGZgt{} \PYGZsq{}external\PYGZsq{} atom indexing in each of the picked\PYGZhy{}up molecules
+\PYGZhy{}\PYGZhy{}frc FRC             DEPRECATED. Use \PYGZsq{}\PYGZhy{}\PYGZhy{}fracs\PYGZsq{} instead. Average fractions of the compounds in the structure; example: [0.4,0.6]
+\PYGZhy{}\PYGZhy{}fracs FRACS         average fractions of the compounds in the structure; example: [0.4,0.6]
+\PYGZhy{}\PYGZhy{}mint MINT           \PYGZsq{}interior\PYGZsq{} atom indices (one per input species), closer to the structure center \PYGZob{}1*\PYGZcb{}; example: \PYGZsq{}41,40\PYGZsq{}
+\PYGZhy{}\PYGZhy{}mext MEXT           \PYGZsq{}exterior\PYGZsq{} atom indices (one per input species), farther from the structure center \PYGZob{}2*\PYGZcb{}; example: \PYGZsq{}0,16\PYGZsq{}
+\PYGZhy{}\PYGZhy{}nl NL               3D lattice number or a list of 3 numbers, i.e. number of nodes in each dimension on a cubic 3D lattice \PYGZob{}1*\PYGZcb{}
 
 End of help (nothing done)
 \end{sphinxVerbatim}
@@ -2457,7 +2431,7 @@ of indices starting from the central atom in the molecules’ hydrophilic head g
 Using this file as input we can generate a mixed molecular assembly with a specified composition:
 
 \begin{sphinxVerbatim}[commandchars=\\\{\}]
-\PYGZdl{} shape \PYGZhy{}\PYGZhy{}dio=inp,out \PYGZhy{}i config\PYGZus{}smiles\PYGZus{}SDS\PYGZhy{}C10TAB.gro \PYGZhy{}o configS \PYGZhy{}x .gro \PYGZhy{}\PYGZhy{}shape=\PYGZsq{}rod\PYGZsq{} \PYGZhy{}r \PYGZsq{}SDS,CTA\PYGZsq{} \PYGZhy{}\PYGZhy{}frc=[50,50] \PYGZhy{}l 15 \PYGZhy{}t 8  \PYGZgt{} out/shape\PYGZus{}SDS\PYGZhy{}CTA10\PYGZus{}rodS\PYGZus{}n15\PYGZus{}t8\PYGZhy{}dmin05.log
+\PYGZdl{} shape \PYGZhy{}\PYGZhy{}dio=inp,out \PYGZhy{}i config\PYGZus{}smiles\PYGZus{}SDS\PYGZhy{}C10TAB.gro \PYGZhy{}o configS \PYGZhy{}x .gro \PYGZhy{}\PYGZhy{}stype=\PYGZsq{}rod\PYGZsq{} \PYGZhy{}r \PYGZsq{}SDS,CTA\PYGZsq{} \PYGZhy{}\PYGZhy{}frc=[50,50] \PYGZhy{}l 15 \PYGZhy{}t 8
 \end{sphinxVerbatim}
 
 \sphinxAtStartPar
@@ -2465,15 +2439,47 @@ where the option \sphinxcode{\sphinxupquote{\sphinxhyphen{}\sphinxhyphen{}frc={[
 structure, i.e. 50/50 in this case.
 
 \sphinxAtStartPar
-The actual numbers of SDS and CTA10 molecules can be found in \sphinxcode{\sphinxupquote{out/shape\_SDS\sphinxhyphen{}CTA10\_rodS\_n15\_t8\sphinxhyphen{}dmin05.log}}:
+Let us see the outputs of the above command:
 
 \begin{sphinxVerbatim}[commandchars=\\\{\}]
-\PYGZdl{} grep \PYGZdq{}Molecule distribution\PYGZdq{} out/shape\PYGZus{}SDS\PYGZhy{}CTA10\PYGZus{}rodS\PYGZus{}n15\PYGZus{}t8\PYGZhy{}dmin05.log
-shape::main(): Molecule distribution = [88, 90]
+\PYGZdl{} ls out/configS*rod*
+
+out/configS\PYGZus{}SDS\PYGZhy{}CTA\PYGZus{}frc50x50\PYGZus{}rod\PYGZus{}nmr178\PYGZus{}lr15\PYGZus{}rc11.94A\PYGZus{}nt8.gro
+out/configS\PYGZus{}SDS\PYGZhy{}CTA\PYGZus{}frc50x50\PYGZus{}rod\PYGZus{}nmr178\PYGZus{}lr15\PYGZus{}rc11.94A\PYGZus{}nt8.gro.log
+out/configS\PYGZus{}SDS\PYGZhy{}CTA\PYGZus{}frc50x50\PYGZus{}rod\PYGZus{}nmr178\PYGZus{}lr15\PYGZus{}rc11.94A\PYGZus{}nt8.gro.inp.yaml
+out/configS\PYGZus{}SDS\PYGZhy{}CTA\PYGZus{}frc50x50\PYGZus{}rod\PYGZus{}nmr178\PYGZus{}lr15\PYGZus{}rc11.94A\PYGZus{}nt8.gro.yaml
 \end{sphinxVerbatim}
 
 \sphinxAtStartPar
-That is, the created ‘rod’ consists of 88 SDS and 90 CTA10 molecules.
+Four output files are produced by \sphinxtitleref{shape} tool:
+\sphinxhyphen{} \sphinxcode{\sphinxupquote{.gro}} \sphinxhyphen{} the generated structure in GROMACS format
+\sphinxhyphen{} \sphinxcode{\sphinxupquote{.log}} \sphinxhyphen{} the log file with details of the generation process
+\sphinxhyphen{} \sphinxcode{\sphinxupquote{.inp.yaml}} \sphinxhyphen{} the YAML file with the input parameters used for the generation
+\sphinxhyphen{} \sphinxcode{\sphinxupquote{.yaml}} \sphinxhyphen{} the YAML file with the possibly modified (upon validation) input parameters.
+
+\sphinxAtStartPar
+We can check the actual numbers of SDS and C10TAB molecules by looking into the log file:
+
+\begin{sphinxVerbatim}[commandchars=\\\{\}]
+\PYGZdl{} grep number out/configS\PYGZus{}SDS\PYGZhy{}CTA\PYGZus{}frc50x50\PYGZus{}rod\PYGZus{}nmr178\PYGZus{}lr15\PYGZus{}cr11.94A\PYGZus{}nt8.gro.log
+
+Estimated molecule number in the rod (caps \PYGZam{} cylinder) of Rmin = 1.193662 : 178 = 58 + 120
+Check estimated and actual molecule numbers: 178 =?= 178
+Total number of molecules = 178
+
+\PYGZdl{} grep dist out/configS\PYGZus{}SDS\PYGZhy{}CTA\PYGZus{}frc50x50\PYGZus{}rod\PYGZus{}nmr178\PYGZus{}lr15\PYGZus{}cr11.94A\PYGZus{}nt8.gro.log
+
+Molecule distribution = [89, 89]
+\end{sphinxVerbatim}
+
+\sphinxAtStartPar
+We see that the overall number of molecules in the generated ‘rod’ is 178, which equals
+the estimated molecule number. The total molecule number is the sum of the numbers in
+the two hemispheres (caps) and the cylindrical portion of the rod, which is 58 + 120 = 178.
+
+\sphinxAtStartPar
+The actual distribution of the two compounds is 89/89, which is exactly the requested 50/50 \%.
+That is, the created ‘rod’ consists of 89 SDS and 89 CTA molecules.
 
 \sphinxAtStartPar
 Check the generated ‘rod’ structure in VMD.
@@ -2498,17 +2504,26 @@ In the XY plane (from above):
 \noindent\sphinxincludegraphics[width=300\sphinxpxdimen]{{SDS-CTAB10-rodS-N15-t8-T178-88x90-xy}.png}
 
 \sphinxAtStartPar
-Let’s reduce its inner cavity by alowing for smaller distance between the terminal C\sphinxhyphen{}atoms:
+Let’s reduce its inner cavity by allowing for smaller minimum distance between the terminal C\sphinxhyphen{}atoms,
+i.e. using the option \sphinxcode{\sphinxupquote{\sphinxhyphen{}\sphinxhyphen{}dmin=0.4}}.
 
 \begin{sphinxVerbatim}[commandchars=\\\{\}]
-\PYGZdl{} shape \PYGZhy{}\PYGZhy{}dio=inp,out \PYGZhy{}i config\PYGZus{}smiles\PYGZus{}SDS\PYGZhy{}C10TAB.gro \PYGZhy{}o configS\PYGZhy{}dmin04 \PYGZhy{}x .gro \PYGZhy{}\PYGZhy{}shape=\PYGZsq{}rod\PYGZsq{} \PYGZhy{}r \PYGZsq{}SDS,CTA\PYGZsq{} \PYGZhy{}\PYGZhy{}frc=[50,50] \PYGZhy{}l 15 \PYGZhy{}t 8 \PYGZhy{}\PYGZhy{}dmin=0.4  \PYGZgt{} out/shape\PYGZus{}SDS\PYGZhy{}CTA10\PYGZus{}rodS\PYGZus{}n15\PYGZus{}t8\PYGZhy{}dmin04.log
+\PYGZdl{} shape \PYGZhy{}\PYGZhy{}dio=inp,out \PYGZhy{}i config\PYGZus{}smiles\PYGZus{}SDS\PYGZhy{}C10TAB.gro \PYGZhy{}o configS \PYGZhy{}x .gro \PYGZhy{}\PYGZhy{}stype=\PYGZsq{}rod\PYGZsq{} \PYGZhy{}r \PYGZsq{}SDS,CTA\PYGZsq{} \PYGZhy{}\PYGZhy{}frc=[50,50] \PYGZhy{}l 15 \PYGZhy{}t 8 \PYGZhy{}\PYGZhy{}dmin=0.4
 
-\PYGZdl{} grep \PYGZdq{}Molecule distribution\PYGZdq{} out/shape\PYGZus{}SDS\PYGZhy{}CTA10\PYGZus{}rodS\PYGZus{}n15\PYGZus{}t8\PYGZhy{}dmin04.log
-shape::main(): Molecule distribution = [83, 85]
+\PYGZdl{} grep number out/configS\PYGZus{}SDS\PYGZhy{}CTA\PYGZus{}frc50x50\PYGZus{}rod\PYGZus{}nmr178\PYGZus{}lr15\PYGZus{}cr9.55A\PYGZus{}dm4A\PYGZus{}nt8.gro.log
+
+Estimated molecule number in the rod (caps \PYGZam{} cylinder) of Rmin = 0.95493 : 178 = 58 + 120
+Check estimated and actual molecule numbers: 178 =?= 178
+Total number of molecules = 178
+
+\PYGZdl{} grep \PYGZdq{}Molecule distribution\PYGZdq{} out/configS\PYGZus{}SDS\PYGZhy{}CTA\PYGZus{}frc50x50\PYGZus{}rod\PYGZus{}nmr178\PYGZus{}lr15\PYGZus{}cr9.55A\PYGZus{}dm4A\PYGZus{}nt8.gro.log
+
+Molecule distribution = [89, 89]
 \end{sphinxVerbatim}
 
 \sphinxAtStartPar
-The final compact ‘rod’ structure is illustrated below.
+The final compact ‘rod’ structure is illustrated below. Note that, while the molecules’ placement
+changed to smaller circles, their molecule numbers and distribution remained the same in this case.
 \begin{enumerate}
 \sphinxsetlistlabels{\alph}{enumi}{enumii}{}{)}%
 \item {} 
@@ -2533,10 +2548,90 @@ In the XY plane (from above):
 \section{2. Replicating the rod and placing the replicas on a lattice}
 \label{\detokenize{example-sds-cta-gmx:replicating-the-rod-and-placing-the-replicas-on-a-lattice}}
 \sphinxAtStartPar
-Now we can place replicas of the latter rod assembly on a simple cubic lattice:
+The following four lattice types are currently supported, wherelattice type
+is specified by the option \sphinxcode{\sphinxupquote{\sphinxhyphen{}\sphinxhyphen{}stype}} of tool \sphinxcode{\sphinxupquote{shape}}:
+\begin{itemize}
+\item {} 
+\sphinxAtStartPar
+\sphinxcode{\sphinxupquote{lcub}} for simple cubic lattice (one node per unit cell),
+
+\item {} 
+\sphinxAtStartPar
+\sphinxcode{\sphinxupquote{lbcc}} for body\sphinxhyphen{}centred cubic lattice (two nodes per unit cell),
+
+\item {} 
+\sphinxAtStartPar
+\sphinxcode{\sphinxupquote{lfcc}} for face\sphinxhyphen{}centred cubic lattice (four nodes per unit cell), and
+
+\item {} 
+\sphinxAtStartPar
+\sphinxcode{\sphinxupquote{lhcp}} for hexagonal close\sphinxhyphen{}packed lattice (eight nodes per unit cell).
+
+\end{itemize}
+
+\begin{sphinxadmonition}{note}{Note:}
+\sphinxAtStartPar
+Note that the \sphinxstylestrong{unit cell dimensions} are determined by the \sphinxstylestrong{bounding box dimensions} of
+the input structure \sphinxstylestrong{plus the solvation buffer} (filling the gap between the replicas),
+which is set by the option \sphinxcode{\sphinxupquote{\sphinxhyphen{}\sphinxhyphen{}sbuf}} (the default value is 1.0 nm). This applies to
+the simple cubic lattice, whereas the unit cell dimensions of the other lattices are derived
+from the simple cubic cell by rescaling so that the nearest\sphinxhyphen{}neighbour distance between
+the nodes is preserved (so that the solvation buffer size is maintained).
+\end{sphinxadmonition}
+
+\sphinxAtStartPar
+The unit cells of the supported lattices are illustrated below (populated by an SDS\sphinxhyphen{}CTAB rod\sphinxhyphen{}micelles):
+\begin{enumerate}
+\sphinxsetlistlabels{\alph}{enumi}{enumii}{}{)}%
+\item {} 
+\sphinxAtStartPar
+Simple Cubic (\sphinxstylestrong{lcub}):
+
+\end{enumerate}
+
+\noindent\sphinxincludegraphics[width=500\sphinxpxdimen]{{configL_SDS-CTA_lcub_nl-1x1x1_VMD-3DS}.png}
+\begin{enumerate}
+\sphinxsetlistlabels{\alph}{enumi}{enumii}{}{)}%
+\setcounter{enumi}{1}
+\item {} 
+\sphinxAtStartPar
+Body\sphinxhyphen{}Centred Cubic (\sphinxstylestrong{lbcc}):
+
+\end{enumerate}
+
+\noindent\sphinxincludegraphics[width=500\sphinxpxdimen]{{configL_SDS-CTA_lbcc_nl-1x1x1_VMD-3DS}.png}
+\begin{enumerate}
+\sphinxsetlistlabels{\alph}{enumi}{enumii}{}{)}%
+\setcounter{enumi}{2}
+\item {} 
+\sphinxAtStartPar
+Face\sphinxhyphen{}Centred Cubic (\sphinxstylestrong{lfcc}):
+
+\end{enumerate}
+
+\noindent\sphinxincludegraphics[width=500\sphinxpxdimen]{{configL_SDS-CTA_lfcc_nl-1x1x1_VMD-3DS}.png}
+\begin{enumerate}
+\sphinxsetlistlabels{\alph}{enumi}{enumii}{}{)}%
+\setcounter{enumi}{3}
+\item {} 
+\sphinxAtStartPar
+Hexagonal Close\sphinxhyphen{}Packed (\sphinxstylestrong{lhcp}):
+
+\end{enumerate}
+
+\noindent\sphinxincludegraphics[width=500\sphinxpxdimen]{{configL_SDS-CTA_lhcp_nl-1x1x1_VMD-3DS}.png}
+
+\sphinxAtStartPar
+The number of \sphinxstylestrong{unit cell replicas} along each axis is set by the option \sphinxcode{\sphinxupquote{\sphinxhyphen{}\sphinxhyphen{}nl}} of tool \sphinxcode{\sphinxupquote{shape}}.
+If a single value is provided, it will be used for all three dimensions. The user can also
+specify different numbers of unit cells along each axis separately, e.g. \sphinxcode{\sphinxupquote{\sphinxhyphen{}\sphinxhyphen{}nl={[}2,3,4{]}}}.
+
+\sphinxAtStartPar
+To place replicas of the rod assembly on a simple cubic lattice with 2 unit cells replicated
+in each dimension, use the following command:
 
 \begin{sphinxVerbatim}[commandchars=\\\{\}]
-\PYGZdl{} shape \PYGZhy{}\PYGZhy{}dio=out,out \PYGZhy{}i configS\PYGZhy{}dmin04\PYGZus{}rod\PYGZus{}SDS\PYGZhy{}CTA\PYGZus{}2\PYGZhy{}15\PYGZhy{}frc\PYGZus{}ndte\PYGZhy{}8.gro \PYGZhy{}o configS\PYGZus{}lattice \PYGZhy{}x .gro \PYGZhy{}\PYGZhy{}shape=\PYGZsq{}lat\PYGZsq{} \PYGZhy{}r \PYGZsq{}SDS,CTA\PYGZsq{} \PYGZhy{}\PYGZhy{}nl 2 \PYGZgt{} out/shape\PYGZus{}SDS\PYGZhy{}CTA10\PYGZus{}latS\PYGZus{}n15\PYGZus{}t8\PYGZhy{}dmin04\PYGZhy{}nl2.log
+\PYGZdl{} shape \PYGZhy{}\PYGZhy{}dio=out,out \PYGZhy{}i configS\PYGZus{}SDS\PYGZhy{}CTA\PYGZus{}frc50x50\PYGZus{}rod\PYGZus{}nmr178\PYGZus{}lr15\PYGZus{}cr9.55A\PYGZus{}dm4A\PYGZus{}nt8.gro \PYGZhy{}o configL \PYGZhy{}x .gro \PYGZhy{}\PYGZhy{}stype=\PYGZsq{}lcub\PYGZsq{} \PYGZhy{}r \PYGZsq{}SDS,CTA\PYGZsq{} \PYGZhy{}\PYGZhy{}nl 2
 \end{sphinxVerbatim}
 
 \sphinxAtStartPar
@@ -2545,11 +2640,221 @@ Check the new structure in VMD:
 \sphinxsetlistlabels{\alph}{enumi}{enumii}{}{)}%
 \item {} 
 \sphinxAtStartPar
-Along the X axiz:
+In XY plane (along OZ axis):
 
 \end{enumerate}
 
-\noindent\sphinxincludegraphics[width=500\sphinxpxdimen]{{SDS-CTAB10-rodS-N15-t8-T168-83x85-latC-2x2x2-yz}.png}
+\noindent\sphinxincludegraphics[width=500\sphinxpxdimen]{{configL_SDS-CTA_lcub_nl-2x2x2_VMD-XY_CPK-gapsS}.png}
+\begin{enumerate}
+\sphinxsetlistlabels{\alph}{enumi}{enumii}{}{)}%
+\setcounter{enumi}{1}
+\item {} 
+\sphinxAtStartPar
+In XZ plane (along OY axis):
+
+\end{enumerate}
+
+\noindent\sphinxincludegraphics[width=500\sphinxpxdimen]{{configL_SDS-CTA_lcub_nl-2x2x2_VMD-ZXS}.png}
+\begin{enumerate}
+\sphinxsetlistlabels{\alph}{enumi}{enumii}{}{)}%
+\item {} 
+\sphinxAtStartPar
+In XZ plane with PBC images:
+
+\end{enumerate}
+
+\noindent\sphinxincludegraphics[width=500\sphinxpxdimen]{{configL_SDS-CTA_lcub_nl-2x2x2_VMD-ZX_PBCS}.png}
+
+\sphinxAtStartPar
+We can also tilt the rods at arbitrary polar angles (alpha and theta) before placing them on the lattice:
+By the next command the rods are first rotated by \sphinxcode{\sphinxupquote{alpha = 30}} degrees (in the XY plane) and
+\sphinxcode{\sphinxupquote{theta = 60}} degrees (in the XZ plane) and then placed on the nodes of the simple cubic lattice:
+
+\begin{sphinxVerbatim}[commandchars=\\\{\}]
+\PYGZdl{} shape \PYGZhy{}\PYGZhy{}dio=out,out \PYGZhy{}i configS\PYGZus{}SDS\PYGZhy{}CTA\PYGZus{}frc50x50\PYGZus{}rod\PYGZus{}nmr178\PYGZus{}lr15\PYGZus{}cr9.55A\PYGZus{}dm4A\PYGZus{}nt8.gro \PYGZhy{}o configL \PYGZhy{}x .gro \PYGZhy{}\PYGZhy{}stype=\PYGZsq{}lcub\PYGZsq{} \PYGZhy{}r \PYGZsq{}SDS,CTA\PYGZsq{} \PYGZhy{}\PYGZhy{}nl 2 \PYGZhy{}\PYGZhy{}alpha=30 \PYGZhy{}\PYGZhy{}theta=60
+\end{sphinxVerbatim}
+
+\sphinxAtStartPar
+Check the new structure in VMD:
+\begin{enumerate}
+\sphinxsetlistlabels{\alph}{enumi}{enumii}{}{)}%
+\item {} 
+\sphinxAtStartPar
+Arbitrary 3D angle view:
+
+\end{enumerate}
+
+\noindent\sphinxincludegraphics[width=500\sphinxpxdimen]{{configL_SDS-CTA_lcub_nl-2x2x2_azml30_altu60_VMD-3DS}.png}
+
+\sphinxAtStartPar
+To familiarize themselves with the tool and the above mentioned options, the users are advised to
+try generating other lattices with rods (or any other shape) placed on lattice nodes on their own.
+
+
+\section{3. Extracting replicas on a lattice within a radial cutoff}
+\label{\detokenize{example-sds-cta-gmx:extracting-replicas-on-a-lattice-within-a-radial-cutoff}}
+\sphinxAtStartPar
+During the generation of a particular lattice populated with an input structure, the \sphinxcode{\sphinxupquote{shape}} tool
+can also be instructed to extract aggregate replicas on the lattice nodes within a certain cutout radius
+from the “central” node placed at the origin.
+
+\sphinxAtStartPar
+This is done by combining two options: \sphinxcode{\sphinxupquote{\sphinxhyphen{}\sphinxhyphen{}offset}} and \sphinxcode{\sphinxupquote{\sphinxhyphen{}\sphinxhyphen{}rcut}}.
+The former sets the \sphinxstylestrong{absolute position of the “central” node} upon extraction,
+whereas the latter sets the \sphinxstylestrong{cutout radius in cell units(!)}.
+
+\begin{sphinxadmonition}{note}{Note:}
+\sphinxAtStartPar
+As long as \sphinxcode{\sphinxupquote{\sphinxhyphen{}\sphinxhyphen{}offset}} option is used, the “central” node will be placed at the specified absolute
+position in space, irrespective of the cell and simulation box dimensions(!).
+
+\sphinxAtStartPar
+The use of this option in combination with \sphinxcode{\sphinxupquote{\sphinxhyphen{}\sphinxhyphen{}rcut}} allows for extracting the nodes within
+the cutoff distance followed by placement of the input aggregates on these nodes only.
+
+\sphinxAtStartPar
+Finally, specifying two cutoff radii, e.g. \sphinxcode{\sphinxupquote{\sphinxhyphen{}\sphinxhyphen{}rcut={[}0.75, 1.25{]}}}, will extract only the nodes
+found within a spherical slice between radii of \sphinxcode{\sphinxupquote{0.75}} and \sphinxcode{\sphinxupquote{1.25}} \sphinxstylestrong{in cell units}.
+\end{sphinxadmonition}
+
+\sphinxAtStartPar
+Below we illustrate the above with a few examples of lattice cutouts in the case of spherical
+SDS micelles, which are better suited for visualization purposes.
+
+
+\subsection{Extracting spherical cutouts of a simple cubic lattice}
+\label{\detokenize{example-sds-cta-gmx:extracting-spherical-cutouts-of-a-simple-cubic-lattice}}
+\sphinxAtStartPar
+Cutout of the simple cubic lattice with the “central” node at the origin and cutoff radius of 1.5 cell units:
+
+\begin{sphinxVerbatim}[commandchars=\\\{\}]
+\PYGZdl{} shape \PYGZhy{}\PYGZhy{}dio=inp,out \PYGZhy{}i configS\PYGZus{}SDS\PYGZus{}mi41\PYGZus{}ball\PYGZus{}nmr80\PYGZus{}lr16\PYGZus{}dm4A.gro \PYGZhy{}o configL \PYGZhy{}x .gro \PYGZhy{}\PYGZhy{}stype=\PYGZsq{}lcub\PYGZsq{} \PYGZhy{}r \PYGZsq{}SDS\PYGZsq{} \PYGZhy{}\PYGZhy{}nl 3 \PYGZhy{}\PYGZhy{}offset=[0,0,0] \PYGZhy{}\PYGZhy{}rcut=1.5
+\end{sphinxVerbatim}
+
+\noindent\sphinxincludegraphics[width=500\sphinxpxdimen]{{configL_SDS_lcub_nl-3x3x3_rc1.5CU_offs-x0y0z0A_VMD_3DS}.png}
+
+\sphinxAtStartPar
+As above, but with a cutoff radius of 1.25 cell units:
+
+\begin{sphinxVerbatim}[commandchars=\\\{\}]
+\PYGZdl{} shape \PYGZhy{}\PYGZhy{}dio=inp,out \PYGZhy{}i configS\PYGZus{}SDS\PYGZus{}mi41\PYGZus{}ball\PYGZus{}nmr80\PYGZus{}lr16\PYGZus{}dm4A.gro \PYGZhy{}o configL \PYGZhy{}x .gro \PYGZhy{}\PYGZhy{}stype=\PYGZsq{}lcub\PYGZsq{} \PYGZhy{}r \PYGZsq{}SDS\PYGZsq{} \PYGZhy{}\PYGZhy{}nl 3 \PYGZhy{}\PYGZhy{}offset=[0,0,0] \PYGZhy{}\PYGZhy{}rcut=1.25
+\end{sphinxVerbatim}
+
+\noindent\sphinxincludegraphics[width=500\sphinxpxdimen]{{configL_SDS_lcub_nl-3x3x3_rc1.25CU_offs-x0y0z0A_VMD_3DS}.png}
+
+\begin{sphinxadmonition}{note}{Note:}
+\sphinxAtStartPar
+If one uses \sphinxcode{\sphinxupquote{\sphinxhyphen{}\sphinxhyphen{}rcut={[}0.75,1.25{]}}}, the central node will be excluded from the cutout.
+\end{sphinxadmonition}
+
+\sphinxAtStartPar
+As above, but with option \sphinxcode{\sphinxupquote{\sphinxhyphen{}\sphinxhyphen{}nl= 3,3,2}}, excluding the top Z\sphinxhyphen{}layer of nodes:
+
+\begin{sphinxVerbatim}[commandchars=\\\{\}]
+\PYGZdl{} shape \PYGZhy{}\PYGZhy{}dio=inp,out \PYGZhy{}i configS\PYGZus{}SDS\PYGZus{}mi41\PYGZus{}ball\PYGZus{}nmr80\PYGZus{}lr16\PYGZus{}dm4A.gro \PYGZhy{}o configL \PYGZhy{}x .gro \PYGZhy{}\PYGZhy{}stype=\PYGZsq{}lcub\PYGZsq{} \PYGZhy{}r \PYGZsq{}SDS\PYGZsq{} \PYGZhy{}\PYGZhy{}nl=[3,3,2] \PYGZhy{}\PYGZhy{}offset=[0,0,0] \PYGZhy{}\PYGZhy{}rcut=1.25
+\end{sphinxVerbatim}
+
+\noindent\sphinxincludegraphics[width=500\sphinxpxdimen]{{configL_SDS_lcub_nl-3x3x2_rc1.25CU_offs-x0y0z0A_VMD_3DS}.png}
+
+
+\subsection{Extracting spherical cutouts of body\sphinxhyphen{}centered cubic lattice}
+\label{\detokenize{example-sds-cta-gmx:extracting-spherical-cutouts-of-body-centered-cubic-lattice}}
+\sphinxAtStartPar
+By running similar commands for BCC lattice, we get the following structures.
+
+\sphinxAtStartPar
+With options \sphinxcode{\sphinxupquote{\sphinxhyphen{}\sphinxhyphen{}stype=\textquotesingle{}lbcc\textquotesingle{} \sphinxhyphen{}\sphinxhyphen{}nl 3 \sphinxhyphen{}\sphinxhyphen{}offset={[}0,0,0{]} \sphinxhyphen{}\sphinxhyphen{}rcut=1.5}}:
+
+\noindent\sphinxincludegraphics[width=500\sphinxpxdimen]{{configL_SDS_lbcc_nl-3x3x3_rc1.5CU_offs-x0y0z0A_VMD_XY-3DS}.png}
+
+\sphinxAtStartPar
+With options \sphinxcode{\sphinxupquote{\sphinxhyphen{}\sphinxhyphen{}stype=\textquotesingle{}lbcc\textquotesingle{} \sphinxhyphen{}\sphinxhyphen{}nl 3 \sphinxhyphen{}\sphinxhyphen{}offset={[}0,0,0{]} \sphinxhyphen{}\sphinxhyphen{}rcut=1.25}}:
+
+\noindent\sphinxincludegraphics[width=500\sphinxpxdimen]{{configL_SDS_lbcc_nl-3x3x3_rc1.25CU_offs-x0y0z0A_VMD_3DS}.png}
+
+\sphinxAtStartPar
+Another view of the same structure:
+
+\noindent\sphinxincludegraphics[width=500\sphinxpxdimen]{{configL_SDS_lbcc_nl-3x3x3_rc1.25CU_offs-x0y0z0A_VMD_3D2S}.png}
+
+\sphinxAtStartPar
+With options \sphinxcode{\sphinxupquote{\sphinxhyphen{}\sphinxhyphen{}stype=\textquotesingle{}lbcc\textquotesingle{} \sphinxhyphen{}\sphinxhyphen{}nl 3 \sphinxhyphen{}\sphinxhyphen{}offset={[}0,0,0{]} \sphinxhyphen{}\sphinxhyphen{}rcut={[}0.75,1.25{]}}}:
+
+\noindent\sphinxincludegraphics[width=500\sphinxpxdimen]{{configL_SDS_lbcc_nl-3x3x3_rc0.75-1.25CU_offs-x0y0z0A_VMD_3DS}.png}
+
+
+\subsection{Extracting spherical cutouts of face\sphinxhyphen{}centered cubic lattice}
+\label{\detokenize{example-sds-cta-gmx:extracting-spherical-cutouts-of-face-centered-cubic-lattice}}
+\sphinxAtStartPar
+By running similar commands for FCC lattice, we get the following structures.
+
+\sphinxAtStartPar
+With options \sphinxcode{\sphinxupquote{\sphinxhyphen{}\sphinxhyphen{}stype=\textquotesingle{}lfcc\textquotesingle{} \sphinxhyphen{}\sphinxhyphen{}nl 3 \sphinxhyphen{}\sphinxhyphen{}offset={[}0,0,0{]} \sphinxhyphen{}\sphinxhyphen{}rcut=1.25}}:
+
+\noindent\sphinxincludegraphics[width=500\sphinxpxdimen]{{configL_SDS_lfcc_nl-3x3x3_rc1.25CU_offs-x0y0z0A_VMD_XY-3DS}.png}
+
+\sphinxAtStartPar
+Another view of the same structure:
+
+\noindent\sphinxincludegraphics[width=500\sphinxpxdimen]{{configL_SDS_lfcc_nl-3x3x3_rc1.25CU_offs-x0y0z0A_VMD_XYZ-3DS}.png}
+
+\sphinxAtStartPar
+With options \sphinxcode{\sphinxupquote{\sphinxhyphen{}\sphinxhyphen{}stype=\textquotesingle{}lfcc\textquotesingle{} \sphinxhyphen{}\sphinxhyphen{}nl 3 \sphinxhyphen{}\sphinxhyphen{}offset={[}0,0,0{]} \sphinxhyphen{}\sphinxhyphen{}rcut=0.99}}:
+
+\noindent\sphinxincludegraphics[width=500\sphinxpxdimen]{{configL_SDS_lfcc_nl-3x3x3_rc0.99CU_offs-x0y0z0A_VMD_XY-3DS}.png}
+
+\sphinxAtStartPar
+Another view of the same structure:
+
+\noindent\sphinxincludegraphics[width=500\sphinxpxdimen]{{configL_SDS_lfcc_nl-3x3x3_rc0.99CU_offs-x0y0z0A_VMD_YZX-3DS}.png}
+
+\sphinxAtStartPar
+Yet another view of the same structure:
+
+\noindent\sphinxincludegraphics[width=500\sphinxpxdimen]{{configL_SDS_lfcc_nl-3x3x3_rc0.99CU_offs-x0y0z0A_VMD_XYZ2-3DS}.png}
+
+
+\subsection{Extracting spherical cutouts of hexagonal\sphinxhyphen{}closed\sphinxhyphen{}packed lattice}
+\label{\detokenize{example-sds-cta-gmx:extracting-spherical-cutouts-of-hexagonal-closed-packed-lattice}}
+\sphinxAtStartPar
+With options \sphinxcode{\sphinxupquote{\sphinxhyphen{}\sphinxhyphen{}stype=\textquotesingle{}lhcp\textquotesingle{} \sphinxhyphen{}\sphinxhyphen{}nl 2 \sphinxhyphen{}\sphinxhyphen{}offset={[}0,0,0{]} \sphinxhyphen{}\sphinxhyphen{}rcut=1.25}}:
+
+\noindent\sphinxincludegraphics[width=500\sphinxpxdimen]{{configL_SDS_lhcp_nl-3x3x3_rc1.25CU_offs-x0y0z0A_VMD_XY-3DS}.png}
+
+\sphinxAtStartPar
+Another view of the same structure:
+
+\noindent\sphinxincludegraphics[width=500\sphinxpxdimen]{{configL_SDS_lhcp_nl-3x3x3_rc1.25CU_offs-x0y0z0A_VMD_XYZ-3DS}.png}
+
+\sphinxAtStartPar
+Yet another view of the same structure:
+
+\noindent\sphinxincludegraphics[width=500\sphinxpxdimen]{{configL_SDS_lhcp_nl-3x3x3_rc1.25CU_offs-x0y0z0A_VMD_XZ-3DS}.png}
+
+\sphinxAtStartPar
+With options \sphinxcode{\sphinxupquote{\sphinxhyphen{}\sphinxhyphen{}stype=\textquotesingle{}lhcp\textquotesingle{} \sphinxhyphen{}\sphinxhyphen{}nl 2,2,1 \sphinxhyphen{}\sphinxhyphen{}offset={[}0,0,0{]} \sphinxhyphen{}\sphinxhyphen{}rcut=1.25}}:
+
+\noindent\sphinxincludegraphics[width=500\sphinxpxdimen]{{configL_SDS_lhcp_nl-2x2x1_rc1.25CU_offs-x0y0z0A_VMD_XZ-3DS}.png}
+
+\begin{sphinxadmonition}{note}{Note:}
+\sphinxAtStartPar
+Note the stricking similarities between the cutouts of the FCC and HCP lattices,
+which is due to the fact that both lattices are \sphinxstylestrong{hexagonally\sphinxhyphen{}close\sphinxhyphen{}packed} and
+differ only in the stacking sequence (and orientation with respect to the axes)
+of their hexagonal layers: \sphinxstylestrong{AB\sphinxhyphen{}AB} along the Z\sphinxhyphen{}axis for HCP, and \sphinxstylestrong{ABC\sphinxhyphen{}ABC}
+along the XYZ\sphinxhyphen{}mid axis for FCC.
+
+\sphinxAtStartPar
+Note also how the BCC lattice can also be viewed as a \sphinxstylestrong{planar hexagonal} arrangement
+repeated along the XYZ\sphinxhyphen{}mid axis without any shift or rotation, i.e. pure \sphinxstylestrong{AA} stacking.
+\end{sphinxadmonition}
+
+\begin{sphinxadmonition}{note}{Note:}
+\sphinxAtStartPar
+The above examples of lattice cutouts are provided for illustrative purposes only.
+The users are encouraged to try different combinations of the above options to
+achieve the results suited for their purposes.
+\end{sphinxadmonition}
 
 \sphinxAtStartPar
 …
@@ -4104,7 +4409,7 @@ The module contains class Lattice(object)
 \pysigstartsignatures
 \pysiglinewithargsret
 {\sphinxbfcode{\sphinxupquote{\DUrole{k}{class}\DUrole{w}{ }}}\sphinxcode{\sphinxupquote{shapes.designs.protolattice.}}\sphinxbfcode{\sphinxupquote{Lattice}}}
-{\sphinxparam{\DUrole{n}{nlat}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{list\DUrole{p}{{[}}int\DUrole{p}{{]}}}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{{[}1, 1, 1{]}}}\sphinxparamcomma \sphinxparam{\DUrole{n}{mols\_inp}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{list\DUrole{p}{{[}}{\hyperref[\detokenize{stage:shapes.stage.protomoleculeset.MoleculeSet}]{\sphinxcrossref{MoleculeSet}}}\DUrole{p}{{]}}}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{None}}\sphinxparamcomma \sphinxparam{\DUrole{n}{mols\_out}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{list\DUrole{p}{{[}}{\hyperref[\detokenize{stage:shapes.stage.protomoleculeset.MoleculeSet}]{\sphinxcrossref{MoleculeSet}}}\DUrole{p}{{]}}}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{None}}}
+{\sphinxparam{\DUrole{n}{nlat}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{list\DUrole{p}{{[}}int\DUrole{p}{{]}}}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{{[}1, 1, 1{]}}}\sphinxparamcomma \sphinxparam{\DUrole{n}{mols\_inp}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{list\DUrole{p}{{[}}{\hyperref[\detokenize{stage:shapes.stage.protomoleculeset.MoleculeSet}]{\sphinxcrossref{MoleculeSet}}}\DUrole{p}{{]}}}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{None}}\sphinxparamcomma \sphinxparam{\DUrole{n}{mols\_out}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{list\DUrole{p}{{[}}{\hyperref[\detokenize{stage:shapes.stage.protomoleculeset.MoleculeSet}]{\sphinxcrossref{MoleculeSet}}}\DUrole{p}{{]}}}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{None}}\sphinxparamcomma \sphinxparam{\DUrole{n}{latt\_type}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{{\hyperref[\detokenize{basics:shapes.basics.options.ShapeType}]{\sphinxcrossref{ShapeType}}}}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{ShapeType.LCUB}}}
 {}
 \pysigstopsignatures
 \sphinxAtStartPar
@@ -4144,23 +4449,11 @@ Class \sphinxstylestrong{Lattice} \sphinxhyphen{} generates a set of molecules o
 \pysigstartsignatures
 \pysiglinewithargsret
 {\sphinxbfcode{\sphinxupquote{make}}}
-{\sphinxparam{\DUrole{n}{nlat}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{list\DUrole{p}{{[}}int\DUrole{p}{{]}}}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{{[}1, 1, 1{]}}}\sphinxparamcomma \sphinxparam{\DUrole{n}{gbox}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{list}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{None}}\sphinxparamcomma \sphinxparam{\DUrole{n}{mols\_inp}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{list\DUrole{p}{{[}}{\hyperref[\detokenize{stage:shapes.stage.protomoleculeset.MoleculeSet}]{\sphinxcrossref{MoleculeSet}}}\DUrole{p}{{]}}}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{None}}\sphinxparamcomma \sphinxparam{\DUrole{n}{mols\_out}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{list\DUrole{p}{{[}}{\hyperref[\detokenize{stage:shapes.stage.protomoleculeset.MoleculeSet}]{\sphinxcrossref{MoleculeSet}}}\DUrole{p}{{]}}}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{None}}\sphinxparamcomma \sphinxparam{\DUrole{n}{alpha}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{float}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{0.0}}\sphinxparamcomma \sphinxparam{\DUrole{n}{theta}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{float}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{0.0}}\sphinxparamcomma \sphinxparam{\DUrole{n}{hbuf}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{float}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{0.0}}\sphinxparamcomma \sphinxparam{\DUrole{n}{ishape}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{int}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{6}}\sphinxparamcomma \sphinxparam{\DUrole{n}{verbose}\DUrole{o}{=}\DUrole{default_value}{False}}}
-{}
-\pysigstopsignatures
-\end{fulllineitems}
-
-\index{makeNew() (shapes.designs.protolattice.Lattice method)@\spxentry{makeNew()}\spxextra{shapes.designs.protolattice.Lattice method}}
-
-\begin{fulllineitems}
-\phantomsection\label{\detokenize{designs:shapes.designs.protolattice.Lattice.makeNew}}
-\pysigstartsignatures
-\pysiglinewithargsret
-{\sphinxbfcode{\sphinxupquote{makeNew}}}
-{\sphinxparam{\DUrole{n}{nlat}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{list\DUrole{p}{{[}}int\DUrole{p}{{]}}}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{{[}1, 1, 1{]}}}\sphinxparamcomma \sphinxparam{\DUrole{n}{gbox}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{list}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{None}}\sphinxparamcomma \sphinxparam{\DUrole{n}{mols\_inp}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{list\DUrole{p}{{[}}{\hyperref[\detokenize{stage:shapes.stage.protomoleculeset.MoleculeSet}]{\sphinxcrossref{MoleculeSet}}}\DUrole{p}{{]}}}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{None}}\sphinxparamcomma \sphinxparam{\DUrole{n}{mols\_out}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{list\DUrole{p}{{[}}{\hyperref[\detokenize{stage:shapes.stage.protomoleculeset.MoleculeSet}]{\sphinxcrossref{MoleculeSet}}}\DUrole{p}{{]}}}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{None}}\sphinxparamcomma \sphinxparam{\DUrole{n}{alpha}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{float}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{0.0}}\sphinxparamcomma \sphinxparam{\DUrole{n}{theta}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{float}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{0.0}}\sphinxparamcomma \sphinxparam{\DUrole{n}{hbuf}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{float}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{0.0}}\sphinxparamcomma \sphinxparam{\DUrole{n}{ishape}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{int}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{6}}\sphinxparamcomma \sphinxparam{\DUrole{n}{verbose}\DUrole{o}{=}\DUrole{default_value}{False}}}
+{\sphinxparam{\DUrole{n}{nlat}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{list\DUrole{p}{{[}}int\DUrole{p}{{]}}}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{{[}1, 1, 1{]}}}\sphinxparamcomma \sphinxparam{\DUrole{n}{gbox}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{list\DUrole{w}{ }\DUrole{p}{|}\DUrole{w}{ }{\hyperref[\detokenize{stage:shapes.stage.protovector.Vec3}]{\sphinxcrossref{Vec3}}}}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{None}}\sphinxparamcomma \sphinxparam{\DUrole{n}{mols\_inp}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{list\DUrole{p}{{[}}{\hyperref[\detokenize{stage:shapes.stage.protomoleculeset.MoleculeSet}]{\sphinxcrossref{MoleculeSet}}}\DUrole{p}{{]}}}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{None}}\sphinxparamcomma \sphinxparam{\DUrole{n}{mols\_out}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{list\DUrole{p}{{[}}{\hyperref[\detokenize{stage:shapes.stage.protomoleculeset.MoleculeSet}]{\sphinxcrossref{MoleculeSet}}}\DUrole{p}{{]}}}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{None}}\sphinxparamcomma \sphinxparam{\DUrole{n}{alpha}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{float}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{0.0}}\sphinxparamcomma \sphinxparam{\DUrole{n}{theta}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{float}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{0.0}}\sphinxparamcomma \sphinxparam{\DUrole{n}{hbuf}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{float}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{0.0}}\sphinxparamcomma \sphinxparam{\DUrole{n}{origin}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{{\hyperref[\detokenize{basics:shapes.basics.defaults.Origin}]{\sphinxcrossref{Origin}}}}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{Origin.COG}}\sphinxparamcomma \sphinxparam{\DUrole{n}{ishape}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{int}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{6}}\sphinxparamcomma \sphinxparam{\DUrole{n}{rcut}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{float\DUrole{w}{ }\DUrole{p}{|}\DUrole{w}{ }list\DUrole{p}{{[}}float\DUrole{p}{{]}}}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{0.0}}}
 {}
 \pysigstopsignatures
 \sphinxAtStartPar
-Pythonic refactoring of the lattice generation method.
+Refactor of the lattice(s) generation method.
 \begin{quote}\begin{description}
 \sphinxlineitem{Parameters}\begin{itemize}
 \item {} 
@@ -4194,6 +4487,10 @@ Pythonic refactoring of the lattice generation method.
 \item {} 
 \sphinxAtStartPar
 \sphinxstyleliteralstrong{\sphinxupquote{ishape}} (\sphinxstyleliteralemphasis{\sphinxupquote{int}}\sphinxstyleliteralemphasis{\sphinxupquote{, }}\sphinxstyleliteralemphasis{\sphinxupquote{optional}}) \textendash{} Lattice geometry: 6 for cubic, other for hexagonal.
+
+\item {} 
+\sphinxAtStartPar
+\sphinxstyleliteralstrong{\sphinxupquote{rcut}} (\sphinxstyleliteralemphasis{\sphinxupquote{float}}\sphinxstyleliteralemphasis{\sphinxupquote{ | }}\sphinxstyleliteralemphasis{\sphinxupquote{list}}\sphinxstyleliteralemphasis{\sphinxupquote{{[}}}\sphinxstyleliteralemphasis{\sphinxupquote{float}}\sphinxstyleliteralemphasis{\sphinxupquote{{]}}}\sphinxstyleliteralemphasis{\sphinxupquote{, }}\sphinxstyleliteralemphasis{\sphinxupquote{optional}}) \textendash{} Cutoff radius or radii for lattice node inclusion when extracting subsets.
 
 \item {} 
 \sphinxAtStartPar
@@ -14700,7 +14997,7 @@ from CLI or Yaml file.
 \phantomsection\label{\detokenize{basics:shapes.basics.input.InputParser.ARGUMENTS}}
 \pysigstartsignatures
 \pysigline
-{\sphinxbfcode{\sphinxupquote{ARGUMENTS}}\sphinxbfcode{\sphinxupquote{\DUrole{p}{:}\DUrole{w}{ }dict\DUrole{p}{{[}}tuple\DUrole{p}{{[}}str\DUrole{p}{,}\DUrole{w}{ }\DUrole{p}{...}\DUrole{p}{{]}}\DUrole{p}{,}\DUrole{w}{ }dict\DUrole{p}{{[}}str\DUrole{p}{,}\DUrole{w}{ }any\DUrole{p}{{]}}\DUrole{p}{{]}}}}\sphinxbfcode{\sphinxupquote{\DUrole{w}{ }\DUrole{p}{=}\DUrole{w}{ }\{(\textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}alignz\textquotesingle{},): \{\textquotesingle{}action\textquotesingle{}: \textquotesingle{}store\_true\textquotesingle{}, \textquotesingle{}help\textquotesingle{}: "align initial molecule configuration along Z axis (only valid with \textquotesingle{}smiles\textquotesingle{} input)"\}, (\textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}alpha\textquotesingle{},): \{\textquotesingle{}help\textquotesingle{}: "initial azimuth angle (in XY plane), for molecules on the \textquotesingle{}equator\textquotesingle{} ring (0,...,360) \{0.0* degrees\}"\}, (\textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}dbcis\textquotesingle{},): \{\textquotesingle{}help\textquotesingle{}: "double bond \textquotesingle{}kinks\textquotesingle{} for atoms"\}, (\textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}dbkinks\textquotesingle{},): \{\textquotesingle{}help\textquotesingle{}: "double bond \textquotesingle{}kinks\textquotesingle{} for atoms"\}, (\textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}dmin\textquotesingle{},): \{\textquotesingle{}help\textquotesingle{}: "minimum distance between \textquotesingle{}bone\textquotesingle{} atoms in the generated structure \{0.5 * nm\}"\}, (\textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}dnames\textquotesingle{},): \{\textquotesingle{}help\textquotesingle{}: "list of density names to calculate \{NONE*\} (using \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}shape=dens\textquotesingle{}); example: \textquotesingle{}{[}CH2,C,H,O{]}\textquotesingle{}"\}, (\textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}fracs\textquotesingle{},): \{\textquotesingle{}help\textquotesingle{}: \textquotesingle{}average fractions of the compounds in the structure; example: {[}0.4,0.6{]}\textquotesingle{}\}, (\textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}frc\textquotesingle{},): \{\textquotesingle{}help\textquotesingle{}: "DEPRECATED. Use \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}fracs\textquotesingle{} instead. Average fractions of the compounds in the structure; example: {[}0.4,0.6{]}"\}, (\textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}fxz\textquotesingle{},): \{\textquotesingle{}action\textquotesingle{}: \textquotesingle{}store\_true\textquotesingle{}, \textquotesingle{}help\textquotesingle{}: "use \textquotesingle{}XZ\sphinxhyphen{}flattened\textquotesingle{} initial molecule orientation to minimise its \textquotesingle{}spread\textquotesingle{} along Y axis"\}, (\textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}layers\textquotesingle{},): \{\textquotesingle{}help\textquotesingle{}: "number of (mono\sphinxhyphen{})layers in the output \textquotesingle{}ves\textquotesingle{} structure and scaling factors for dmin and layer radii \{1*\}"\}, (\textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}ldpd\textquotesingle{},): \{\textquotesingle{}help\textquotesingle{}: \textquotesingle{}DPD length scale of input/output configuration files in nm \{0.1 nm\}; only needed for DL\_MESO\textquotesingle{}\}, (\textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}mext\textquotesingle{},): \{\textquotesingle{}help\textquotesingle{}: "\textquotesingle{}exterior\textquotesingle{} atom indices (one per input species), farther from the structure center \{2*\}; example: \textquotesingle{}0,16\textquotesingle{}"\}, (\textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}mint\textquotesingle{},): \{\textquotesingle{}help\textquotesingle{}: "\textquotesingle{}interior\textquotesingle{} atom indices (one per input species), closer to the structure center \{1*\}; example: \textquotesingle{}41,40\textquotesingle{}"\}, (\textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}nl\textquotesingle{},): \{\textquotesingle{}help\textquotesingle{}: \textquotesingle{}3D lattice number or a list of 3 numbers, i.e. number of nodes in each dimension on a cubic 3D lattice \{1*\}\textquotesingle{}\}, (\textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}nside\textquotesingle{},): \{\textquotesingle{}help\textquotesingle{}: \textquotesingle{}number of molecules on the side of a bilayer\textquotesingle{}\}, (\textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}nx\textquotesingle{},): \{\textquotesingle{}help\textquotesingle{}: \textquotesingle{}DEPRECATED. Use \sphinxhyphen{}\sphinxhyphen{}nl instead. lattice number in X, i.e. number of nodes in X dimension on a rectangular 3D lattice \{1*\}\textquotesingle{}\}, (\textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}ny\textquotesingle{},): \{\textquotesingle{}help\textquotesingle{}: \textquotesingle{}DEPRECATED. Use \sphinxhyphen{}\sphinxhyphen{}nl instead. lattice number in Y, i.e. number of nodes in Y dimension on a rectangular 3D lattice \{1*\}\textquotesingle{}\}, (\textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}nz\textquotesingle{},): \{\textquotesingle{}help\textquotesingle{}: \textquotesingle{}DEPRECATED. Use \sphinxhyphen{}\sphinxhyphen{}nl instead. lattice number in Z, i.e. number of nodes in Z dimension on a rectangular 3D lattice \{1*\}\textquotesingle{}\}, (\textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}offset\textquotesingle{},): \{\textquotesingle{}help\textquotesingle{}: "offset (shift) for the structure\textquotesingle{}s origin \{{[}0,0,0{]}*\}"\}, (\textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}origin\textquotesingle{},): \{\textquotesingle{}help\textquotesingle{}: "either COG, COM or COB (center of bounding box) is placed at the origin \{\textquotesingle{}cog\textquotesingle{}*,\textquotesingle{}com\textquotesingle{},\textquotesingle{}cob\textquotesingle{}\}"\}, (\textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}rev\textquotesingle{},): \{\textquotesingle{}action\textquotesingle{}: \textquotesingle{}store\_true\textquotesingle{}, \textquotesingle{}help\textquotesingle{}: "reverse \textquotesingle{}internal\textquotesingle{} \textless{}\sphinxhyphen{}\textgreater{} \textquotesingle{}external\textquotesingle{} atom indexing in each of the picked\sphinxhyphen{}up molecules"\}, (\textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}rmin\textquotesingle{},): \{\textquotesingle{}help\textquotesingle{}: \textquotesingle{}minimum radius of internal cavity in the center of the generated structure \{0.25* nm\}\textquotesingle{}\}, (\textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}rnames\textquotesingle{},): \{\textquotesingle{}help\textquotesingle{}: "DEPRECATED. Use \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}resnames\textquotesingle{} instead. List of residue (molecule) names to pick up from input \{ANY*\}; example: \textquotesingle{}SDS,CTAB\textquotesingle{}"\}, (\textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}sbuff\textquotesingle{},): \{\textquotesingle{}help\textquotesingle{}: \textquotesingle{}solvation buffer size around the generated structure \{1.0* nm\}\textquotesingle{}\}, (\textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}shape\textquotesingle{},): \{\textquotesingle{}help\textquotesingle{}: \textquotesingle{}DEPRECATED. Use \sphinxhyphen{}\sphinxhyphen{}stype instead. geometrical shape to create \{ring*/rod/ball/ves/lat/lat2/lat3/bilayer/monolayer\}\textquotesingle{}\}, (\textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}theta\textquotesingle{},): \{\textquotesingle{}help\textquotesingle{}: "initial altitude angle (w.r.t. OZ axis), for molecules on the \textquotesingle{}equator\textquotesingle{} ring (0,...,180) \{0.0* degrees\}"\}, (\textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}zsep\textquotesingle{},): \{\textquotesingle{}help\textquotesingle{}: \textquotesingle{}xy distance between molecules in a bilayer\textquotesingle{}\}, (\textquotesingle{}\sphinxhyphen{}b\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}box\textquotesingle{}): \{\textquotesingle{}help\textquotesingle{}: \textquotesingle{}input file specifying box dimensions (3 values) or cell matrix (9 values) \{shape.box*/\textless{}name\textgreater{}.box\}\textquotesingle{}, \textquotesingle{}metavar\textquotesingle{}: \textquotesingle{}IBOX\textquotesingle{}\}, (\textquotesingle{}\sphinxhyphen{}c\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}cavr\textquotesingle{}): \{\textquotesingle{}help\textquotesingle{}: "DEPRECATED. Use \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}rmin\textquotesingle{} instead. minimum radius of internal cavity in the center of the generated structure \{0.25* nm\}"\}, (\textquotesingle{}\sphinxhyphen{}d\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}dio\textquotesingle{}): \{\textquotesingle{}help\textquotesingle{}: "directory or list of (two) directories for input/output files \{\textquotesingle{}.\textquotesingle{}*\}; example: \textquotesingle{}input,output\textquotesingle{}", \textquotesingle{}metavar\textquotesingle{}: \textquotesingle{}IODIR\textquotesingle{}\}, (\textquotesingle{}\sphinxhyphen{}f\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}fill\textquotesingle{}): \{\textquotesingle{}help\textquotesingle{}: "type of molecules\textquotesingle{} placement for filling in the \textquotesingle{}ball\textquotesingle{} or \textquotesingle{}ves\textquotesingle{} structures \{rings*/fibo/mesh\}"\}, (\textquotesingle{}\sphinxhyphen{}i\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}inp\textquotesingle{}): \{\textquotesingle{}help\textquotesingle{}: \textquotesingle{}input configuration file containing molecule(s) coordinates \{config\_inp.gro*/\textless{}name\textgreater{}.gro/\textless{}name\textgreater{}.xyz/CONFIG(*)/FIELD(*)\}\textquotesingle{}, \textquotesingle{}metavar\textquotesingle{}: \textquotesingle{}IFILE\textquotesingle{}\}, (\textquotesingle{}\sphinxhyphen{}l\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}lring\textquotesingle{}): \{\textquotesingle{}help\textquotesingle{}: \textquotesingle{}number of molecules in the largest ring within the output structure (\textgreater{}9) \{0*\}\textquotesingle{}\}, (\textquotesingle{}\sphinxhyphen{}m\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}molids\textquotesingle{}): \{\textquotesingle{}help\textquotesingle{}: "list of molecule (residue) indices to pick up from input \{1*\}; example: \textquotesingle{}1,3\textquotesingle{}"\}, (\textquotesingle{}\sphinxhyphen{}n\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}nmols\textquotesingle{}): \{\textquotesingle{}help\textquotesingle{}: "number of molecules in the (inner) ball for \textquotesingle{}ball\textquotesingle{} or \textquotesingle{}ves\textquotesingle{} structures, for \textquotesingle{}fibo\textquotesingle{} filling only (\textgreater{}9) \{0*\}"\}, (\textquotesingle{}\sphinxhyphen{}o\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}out\textquotesingle{}): \{\textquotesingle{}help\textquotesingle{}: \textquotesingle{}base name of the output configuration file without extension \{config\_out*\}\textquotesingle{}, \textquotesingle{}metavar\textquotesingle{}: \textquotesingle{}ONAME\textquotesingle{}\}, (\textquotesingle{}\sphinxhyphen{}r\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}resnames\textquotesingle{}): \{\textquotesingle{}help\textquotesingle{}: "list of residue (molecule) names to pick up from input \{ANY*\}; example: \textquotesingle{}SDS,CTAB\textquotesingle{}"\}, (\textquotesingle{}\sphinxhyphen{}s\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}stype\textquotesingle{}): \{\textquotesingle{}help\textquotesingle{}: \textquotesingle{}geometrical shape to create \{ring*/rod/ball/ves/lat/lat2/lat3/bilayer/monolayer\}\textquotesingle{}\}, (\textquotesingle{}\sphinxhyphen{}t\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}turns\textquotesingle{}): \{\textquotesingle{}help\textquotesingle{}: "number of full turns in a \textquotesingle{}rod\textquotesingle{}, i.e. stack of rings \{0*\}"\}, (\textquotesingle{}\sphinxhyphen{}v\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}verbose\textquotesingle{}): \{\textquotesingle{}action\textquotesingle{}: \textquotesingle{}store\_true\textquotesingle{}, \textquotesingle{}help\textquotesingle{}: \textquotesingle{}switch to verbose output with additional info\textquotesingle{}\}, (\textquotesingle{}\sphinxhyphen{}x\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}xout\textquotesingle{}): \{\textquotesingle{}help\textquotesingle{}: \textquotesingle{}output configuration file extension \{.gro*/.xyz/.pdb/.dlp/.dlm\}; .dlp/.dlm not used in filename\textquotesingle{}, \textquotesingle{}metavar\textquotesingle{}: \textquotesingle{}OEXT\textquotesingle{}\}, (\textquotesingle{}\sphinxhyphen{}y\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}yaml\textquotesingle{}): \{\textquotesingle{}help\textquotesingle{}: \textquotesingle{}use a .yaml file to configure options\textquotesingle{}\}\}}}}
+{\sphinxbfcode{\sphinxupquote{ARGUMENTS}}\sphinxbfcode{\sphinxupquote{\DUrole{p}{:}\DUrole{w}{ }dict\DUrole{p}{{[}}tuple\DUrole{p}{{[}}str\DUrole{p}{,}\DUrole{w}{ }\DUrole{p}{...}\DUrole{p}{{]}}\DUrole{p}{,}\DUrole{w}{ }dict\DUrole{p}{{[}}str\DUrole{p}{,}\DUrole{w}{ }any\DUrole{p}{{]}}\DUrole{p}{{]}}}}\sphinxbfcode{\sphinxupquote{\DUrole{w}{ }\DUrole{p}{=}\DUrole{w}{ }\{(\textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}alignz\textquotesingle{},): \{\textquotesingle{}action\textquotesingle{}: \textquotesingle{}store\_true\textquotesingle{}, \textquotesingle{}help\textquotesingle{}: "align initial molecule configuration along Z axis (only valid with \textquotesingle{}smiles\textquotesingle{} input)"\}, (\textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}alpha\textquotesingle{},): \{\textquotesingle{}help\textquotesingle{}: "initial azimuth angle (in XY plane), for molecules on the \textquotesingle{}equator\textquotesingle{} ring (0,...,360) \{0.0* degrees\}"\}, (\textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}dbcis\textquotesingle{},): \{\textquotesingle{}help\textquotesingle{}: "double bond \textquotesingle{}kinks\textquotesingle{} for atoms"\}, (\textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}dbkinks\textquotesingle{},): \{\textquotesingle{}help\textquotesingle{}: "double bond \textquotesingle{}kinks\textquotesingle{} for atoms"\}, (\textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}dmin\textquotesingle{},): \{\textquotesingle{}help\textquotesingle{}: "minimum distance between \textquotesingle{}bone\textquotesingle{} atoms in the generated structure \{0.5 * nm\}"\}, (\textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}dnames\textquotesingle{},): \{\textquotesingle{}help\textquotesingle{}: "list of density names to calculate \{NONE*\} (using \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}shape=dens\textquotesingle{}); example: \textquotesingle{}{[}CH2,C,H,O{]}\textquotesingle{}"\}, (\textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}fracs\textquotesingle{},): \{\textquotesingle{}help\textquotesingle{}: \textquotesingle{}average fractions of the compounds in the structure; example: {[}0.4,0.6{]}\textquotesingle{}\}, (\textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}frc\textquotesingle{},): \{\textquotesingle{}help\textquotesingle{}: "DEPRECATED. Use \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}fracs\textquotesingle{} instead. Average fractions of the compounds in the structure; example: {[}0.4,0.6{]}"\}, (\textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}fxz\textquotesingle{},): \{\textquotesingle{}action\textquotesingle{}: \textquotesingle{}store\_true\textquotesingle{}, \textquotesingle{}help\textquotesingle{}: "use \textquotesingle{}XZ\sphinxhyphen{}flattened\textquotesingle{} initial molecule orientation to minimise its \textquotesingle{}spread\textquotesingle{} along Y axis"\}, (\textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}layers\textquotesingle{},): \{\textquotesingle{}help\textquotesingle{}: "number of (mono\sphinxhyphen{})layers in the output \textquotesingle{}ves\textquotesingle{} structure and scaling factors for dmin and layer radii \{1*\}"\}, (\textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}ldpd\textquotesingle{},): \{\textquotesingle{}help\textquotesingle{}: \textquotesingle{}DPD length scale of input/output configuration files in nm \{0.1 nm\}; only needed for DL\_MESO\textquotesingle{}\}, (\textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}mext\textquotesingle{},): \{\textquotesingle{}help\textquotesingle{}: "\textquotesingle{}exterior\textquotesingle{} atom indices (one per input species), farther from the structure center \{2*\}; example: \textquotesingle{}0,16\textquotesingle{}"\}, (\textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}mint\textquotesingle{},): \{\textquotesingle{}help\textquotesingle{}: "\textquotesingle{}interior\textquotesingle{} atom indices (one per input species), closer to the structure center \{1*\}; example: \textquotesingle{}41,40\textquotesingle{}"\}, (\textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}nl\textquotesingle{},): \{\textquotesingle{}help\textquotesingle{}: \textquotesingle{}3D lattice number or a list of 3 numbers, i.e. number of nodes in each dimension on a cubic 3D lattice \{1*\}\textquotesingle{}\}, (\textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}nside\textquotesingle{},): \{\textquotesingle{}help\textquotesingle{}: \textquotesingle{}number of molecules on the side of a bilayer\textquotesingle{}\}, (\textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}offset\textquotesingle{},): \{\textquotesingle{}help\textquotesingle{}: "offset (shift) for the structure\textquotesingle{}s origin \{{[}0,0,0{]}*\}"\}, (\textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}origin\textquotesingle{},): \{\textquotesingle{}help\textquotesingle{}: "either COG, COM or COB (center of bounding box) is placed at the origin \{\textquotesingle{}cog\textquotesingle{}*,\textquotesingle{}com\textquotesingle{},\textquotesingle{}cob\textquotesingle{}\}"\}, (\textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}rcut\textquotesingle{},): \{\textquotesingle{}help\textquotesingle{}: \textquotesingle{}cutout radius or list of two radii for extracting a subset of nodes from the generated lattice (around the cetral node) \{0.25*, or {[}0.0,0.25{]} nm\}\textquotesingle{}\}, (\textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}rev\textquotesingle{},): \{\textquotesingle{}action\textquotesingle{}: \textquotesingle{}store\_true\textquotesingle{}, \textquotesingle{}help\textquotesingle{}: "reverse \textquotesingle{}internal\textquotesingle{} \textless{}\sphinxhyphen{}\textgreater{} \textquotesingle{}external\textquotesingle{} atom indexing in each of the picked\sphinxhyphen{}up molecules"\}, (\textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}rmin\textquotesingle{},): \{\textquotesingle{}help\textquotesingle{}: "radius or list of radii of inner bounding sphere(s) in the center of \textquotesingle{}ball\textquotesingle{}, \textquotesingle{}vesicle\textquotesingle{} or \textquotesingle{}rod\textquotesingle{} \{0.25* nm\}"\}, (\textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}rnames\textquotesingle{},): \{\textquotesingle{}help\textquotesingle{}: "DEPRECATED. Use \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}resnames\textquotesingle{} instead. List of residue (molecule) names to pick up from input \{ANY*\}; example: \textquotesingle{}SDS,CTAB\textquotesingle{}"\}, (\textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}sbuff\textquotesingle{},): \{\textquotesingle{}help\textquotesingle{}: \textquotesingle{}solvation buffer size around the generated structure \{1.0* nm\}\textquotesingle{}\}, (\textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}shape\textquotesingle{},): \{\textquotesingle{}help\textquotesingle{}: \textquotesingle{}DEPRECATED. Use \sphinxhyphen{}\sphinxhyphen{}stype instead. geometrical shape to create \{ring*/rod/ball/ves/lat/lat2/lat3/bilayer/monolayer\}\textquotesingle{}\}, (\textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}theta\textquotesingle{},): \{\textquotesingle{}help\textquotesingle{}: "initial altitude angle (w.r.t. OZ axis), for molecules on the \textquotesingle{}equator\textquotesingle{} ring (0,...,180) \{0.0* degrees\}"\}, (\textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}zsep\textquotesingle{},): \{\textquotesingle{}help\textquotesingle{}: \textquotesingle{}xy distance between molecules in a bilayer\textquotesingle{}\}, (\textquotesingle{}\sphinxhyphen{}b\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}box\textquotesingle{}): \{\textquotesingle{}help\textquotesingle{}: \textquotesingle{}input file specifying box dimensions (3 values) or cell matrix (9 values) \{shape.box*/\textless{}name\textgreater{}.box\}\textquotesingle{}, \textquotesingle{}metavar\textquotesingle{}: \textquotesingle{}IBOX\textquotesingle{}\}, (\textquotesingle{}\sphinxhyphen{}d\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}dio\textquotesingle{}): \{\textquotesingle{}help\textquotesingle{}: "directory or list of (two) directories for input/output files \{\textquotesingle{}.\textquotesingle{}*\}; example: \textquotesingle{}input,output\textquotesingle{}", \textquotesingle{}metavar\textquotesingle{}: \textquotesingle{}IODIR\textquotesingle{}\}, (\textquotesingle{}\sphinxhyphen{}f\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}fill\textquotesingle{}): \{\textquotesingle{}help\textquotesingle{}: "type of molecules\textquotesingle{} placement for filling in the \textquotesingle{}ball\textquotesingle{} or \textquotesingle{}ves\textquotesingle{} structures \{rings*/fibo/mesh\}"\}, (\textquotesingle{}\sphinxhyphen{}i\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}inp\textquotesingle{}): \{\textquotesingle{}help\textquotesingle{}: \textquotesingle{}input configuration file containing molecule(s) coordinates \{config\_inp.gro*/\textless{}name\textgreater{}.gro/\textless{}name\textgreater{}.xyz/CONFIG(*)/FIELD(*)\}\textquotesingle{}, \textquotesingle{}metavar\textquotesingle{}: \textquotesingle{}IFILE\textquotesingle{}\}, (\textquotesingle{}\sphinxhyphen{}l\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}lring\textquotesingle{}): \{\textquotesingle{}help\textquotesingle{}: \textquotesingle{}number of molecules in the largest ring within the output structure (\textgreater{}9) \{0*\}\textquotesingle{}\}, (\textquotesingle{}\sphinxhyphen{}m\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}molids\textquotesingle{}): \{\textquotesingle{}help\textquotesingle{}: "list of molecule (residue) indices to pick up from input \{1*\}; example: \textquotesingle{}1,3\textquotesingle{}"\}, (\textquotesingle{}\sphinxhyphen{}n\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}nmols\textquotesingle{}): \{\textquotesingle{}help\textquotesingle{}: "number of molecules in the (inner) ball for \textquotesingle{}ball\textquotesingle{} or \textquotesingle{}ves\textquotesingle{} structures, for \textquotesingle{}fibo\textquotesingle{} filling only (\textgreater{}9) \{0*\}"\}, (\textquotesingle{}\sphinxhyphen{}o\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}out\textquotesingle{}): \{\textquotesingle{}help\textquotesingle{}: \textquotesingle{}base name of the output configuration file without extension \{config\_out*\}\textquotesingle{}, \textquotesingle{}metavar\textquotesingle{}: \textquotesingle{}ONAME\textquotesingle{}\}, (\textquotesingle{}\sphinxhyphen{}r\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}resnames\textquotesingle{}): \{\textquotesingle{}help\textquotesingle{}: "list of residue (molecule) names to pick up from input \{ANY*\}; example: \textquotesingle{}SDS,CTAB\textquotesingle{}"\}, (\textquotesingle{}\sphinxhyphen{}s\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}stype\textquotesingle{}): \{\textquotesingle{}help\textquotesingle{}: \textquotesingle{}geometrical shape to create \{ring*/rod/ball/ves/lat/lat2/lat3/bilayer/monolayer\}\textquotesingle{}\}, (\textquotesingle{}\sphinxhyphen{}t\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}turns\textquotesingle{}): \{\textquotesingle{}help\textquotesingle{}: "number of full turns in a \textquotesingle{}rod\textquotesingle{}, i.e. stack of rings \{0*\}"\}, (\textquotesingle{}\sphinxhyphen{}v\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}verbose\textquotesingle{}): \{\textquotesingle{}action\textquotesingle{}: \textquotesingle{}store\_true\textquotesingle{}, \textquotesingle{}help\textquotesingle{}: \textquotesingle{}switch to verbose output with additional info\textquotesingle{}\}, (\textquotesingle{}\sphinxhyphen{}x\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}xout\textquotesingle{}): \{\textquotesingle{}help\textquotesingle{}: \textquotesingle{}output configuration file extension \{.gro*/.xyz/.pdb/.dlp/.dlm\}; .dlp/.dlm not used in filename\textquotesingle{}, \textquotesingle{}metavar\textquotesingle{}: \textquotesingle{}OEXT\textquotesingle{}\}, (\textquotesingle{}\sphinxhyphen{}y\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}yaml\textquotesingle{}): \{\textquotesingle{}help\textquotesingle{}: \textquotesingle{}use a .yaml file to configure options\textquotesingle{}\}\}}}}
 \pysigstopsignatures
 \end{fulllineitems}
 
@@ -14710,7 +15007,7 @@ from CLI or Yaml file.
 \phantomsection\label{\detokenize{basics:shapes.basics.input.InputParser.SHAPE_ARGS}}
 \pysigstartsignatures
 \pysigline
-{\sphinxbfcode{\sphinxupquote{SHAPE\_ARGS}}\sphinxbfcode{\sphinxupquote{\DUrole{w}{ }\DUrole{p}{=}\DUrole{w}{ }{[}\textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}yaml\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}verbose\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}dio\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}box\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}inp\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}out\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}xout\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}shape\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}stype\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}fill\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}lring\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}turns\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}nmols\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}layers\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}nside\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}zsep\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}molids\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}rnames\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}resnames\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}cavr\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}rmin\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}dmin\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}ldpd\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}origin\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}offset\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}alpha\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}theta\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}sbuff\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}fxz\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}rev\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}frc\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}fracs\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}mint\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}mext\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}nl\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}nx\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}ny\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}nz\textquotesingle{}{]}}}}
+{\sphinxbfcode{\sphinxupquote{SHAPE\_ARGS}}\sphinxbfcode{\sphinxupquote{\DUrole{w}{ }\DUrole{p}{=}\DUrole{w}{ }{[}\textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}yaml\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}verbose\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}dio\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}box\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}inp\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}out\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}xout\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}shape\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}stype\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}fill\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}lring\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}turns\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}nmols\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}layers\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}nside\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}zsep\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}molids\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}rnames\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}resnames\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}rcut\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}rmin\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}dmin\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}ldpd\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}origin\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}offset\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}alpha\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}theta\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}sbuff\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}fxz\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}rev\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}frc\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}fracs\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}mint\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}mext\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}nl\textquotesingle{}{]}}}}
 \pysigstopsignatures
 \end{fulllineitems}
 
@@ -14730,7 +15027,7 @@ from CLI or Yaml file.
 \phantomsection\label{\detokenize{basics:shapes.basics.input.InputParser.DENSITIES_ARGS}}
 \pysigstartsignatures
 \pysigline
-{\sphinxbfcode{\sphinxupquote{DENSITIES\_ARGS}}\sphinxbfcode{\sphinxupquote{\DUrole{w}{ }\DUrole{p}{=}\DUrole{w}{ }{[}\textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}yaml\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}verbose\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}dio\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}inp\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}out\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}xout\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}molids\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}rnames\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}resnames\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}dnames\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}cavr\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}rmin\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}origin\textquotesingle{}{]}}}}
+{\sphinxbfcode{\sphinxupquote{DENSITIES\_ARGS}}\sphinxbfcode{\sphinxupquote{\DUrole{w}{ }\DUrole{p}{=}\DUrole{w}{ }{[}\textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}yaml\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}verbose\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}dio\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}inp\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}out\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}xout\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}molids\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}rnames\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}resnames\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}dnames\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}rcut\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}rmin\textquotesingle{}, \textquotesingle{}\sphinxhyphen{}\sphinxhyphen{}origin\textquotesingle{}{]}}}}
 \pysigstopsignatures
 \end{fulllineitems}
 
@@ -15260,7 +15557,7 @@ of shape.layers property and more complicated layer creation logic.
 
 \item {} 
 \sphinxAtStartPar
-\sphinxstyleliteralstrong{\sphinxupquote{cavr\_scaling}} (\sphinxstyleliteralemphasis{\sphinxupquote{float}}) \textendash{} A coefficient for the scaling factor for the cavr shape property.
+\sphinxstyleliteralstrong{\sphinxupquote{rmin\_scaling}} (\sphinxstyleliteralemphasis{\sphinxupquote{float}}) \textendash{} A coefficient for the scaling factor for the rmin shape property.
 
 \end{itemize}
 
@@ -15278,7 +15575,7 @@ Provides \sphinxtitleref{Layers} attributes as a list for compatibility.
 \begin{quote}\begin{description}
 \sphinxlineitem{Returns}
 \sphinxAtStartPar
-Quantity, dmin\_scaling and cavr\_scaling.
+Quantity, dmin\_scaling and rmin\_scaling.
 
 \sphinxlineitem{Return type}
 \sphinxAtStartPar
@@ -15326,7 +15623,7 @@ Dedicated for shape attributes checks based on the shape type.
 
 \item {} 
 \sphinxAtStartPar
-\sphinxstyleliteralstrong{\sphinxupquote{can\_have\_fracs}} (\sphinxstyleliteralemphasis{\sphinxupquote{bool}}) \textendash{} Is shape type not \sphinxtitleref{smiles}, \sphinxtitleref{mix}, \sphinxtitleref{lat}, \sphinxtitleref{lat2}, \sphinxtitleref{lat3}, \sphinxtitleref{bilayer}, \sphinxtitleref{monolayer}.
+\sphinxstyleliteralstrong{\sphinxupquote{can\_have\_fracs}} (\sphinxstyleliteralemphasis{\sphinxupquote{bool}}) \textendash{} Is shape type not \sphinxtitleref{smiles}, \sphinxtitleref{mix}, \sphinxtitleref{lcub}, \sphinxtitleref{lbcc}, \sphinxtitleref{lfcc}, \sphinxtitleref{lhcp}, \sphinxtitleref{bilayer}, \sphinxtitleref{monolayer}.
 
 \item {} 
 \sphinxAtStartPar
@@ -15346,11 +15643,11 @@ Dedicated for shape attributes checks based on the shape type.
 
 \item {} 
 \sphinxAtStartPar
-\sphinxstyleliteralstrong{\sphinxupquote{is\_lattice}} (\sphinxstyleliteralemphasis{\sphinxupquote{bool}}) \textendash{} Is shape type \sphinxtitleref{lat}, \sphinxtitleref{lat2} or \sphinxtitleref{lat3}.
+\sphinxstyleliteralstrong{\sphinxupquote{is\_lattice}} (\sphinxstyleliteralemphasis{\sphinxupquote{bool}}) \textendash{} Is shape type \sphinxtitleref{lcub}, \sphinxtitleref{lbcc}, \sphinxtitleref{lfcc} or \sphinxtitleref{lhcp}.
 
 \item {} 
 \sphinxAtStartPar
-\sphinxstyleliteralstrong{\sphinxupquote{is\_backboned}} (\sphinxstyleliteralemphasis{\sphinxupquote{bool}}) \textendash{} Is shape type \sphinxtitleref{lat}, \sphinxtitleref{lat2}, \sphinxtitleref{lat3} or \sphinxtitleref{mix}.
+\sphinxstyleliteralstrong{\sphinxupquote{is\_backboned}} (\sphinxstyleliteralemphasis{\sphinxupquote{bool}}) \textendash{} Is shape type not in \{\{\sphinxtitleref{lcub}, \sphinxtitleref{lbcc}, \sphinxtitleref{lfcc}, \sphinxtitleref{lhcp} or \sphinxtitleref{mix}\}\}.
 
 \item {} 
 \sphinxAtStartPar
@@ -15441,33 +15738,43 @@ Dedicated for shape attributes checks based on the shape type.
 \pysigstopsignatures
 \end{fulllineitems}
 
-\index{LAT (shapes.basics.options.ShapeType attribute)@\spxentry{LAT}\spxextra{shapes.basics.options.ShapeType attribute}}
+\index{LCUB (shapes.basics.options.ShapeType attribute)@\spxentry{LCUB}\spxextra{shapes.basics.options.ShapeType attribute}}
 
 \begin{fulllineitems}
-\phantomsection\label{\detokenize{basics:shapes.basics.options.ShapeType.LAT}}
+\phantomsection\label{\detokenize{basics:shapes.basics.options.ShapeType.LCUB}}
 \pysigstartsignatures
 \pysigline
-{\sphinxbfcode{\sphinxupquote{LAT}}\sphinxbfcode{\sphinxupquote{\DUrole{w}{ }\DUrole{p}{=}\DUrole{w}{ }6}}}
+{\sphinxbfcode{\sphinxupquote{LCUB}}\sphinxbfcode{\sphinxupquote{\DUrole{w}{ }\DUrole{p}{=}\DUrole{w}{ }6}}}
 \pysigstopsignatures
 \end{fulllineitems}
 
-\index{LAT2 (shapes.basics.options.ShapeType attribute)@\spxentry{LAT2}\spxextra{shapes.basics.options.ShapeType attribute}}
+\index{LBCC (shapes.basics.options.ShapeType attribute)@\spxentry{LBCC}\spxextra{shapes.basics.options.ShapeType attribute}}
 
 \begin{fulllineitems}
-\phantomsection\label{\detokenize{basics:shapes.basics.options.ShapeType.LAT2}}
+\phantomsection\label{\detokenize{basics:shapes.basics.options.ShapeType.LBCC}}
 \pysigstartsignatures
 \pysigline
-{\sphinxbfcode{\sphinxupquote{LAT2}}\sphinxbfcode{\sphinxupquote{\DUrole{w}{ }\DUrole{p}{=}\DUrole{w}{ }\sphinxhyphen{}6}}}
+{\sphinxbfcode{\sphinxupquote{LBCC}}\sphinxbfcode{\sphinxupquote{\DUrole{w}{ }\DUrole{p}{=}\DUrole{w}{ }\sphinxhyphen{}6}}}
 \pysigstopsignatures
 \end{fulllineitems}
 
-\index{LAT3 (shapes.basics.options.ShapeType attribute)@\spxentry{LAT3}\spxextra{shapes.basics.options.ShapeType attribute}}
+\index{LFCC (shapes.basics.options.ShapeType attribute)@\spxentry{LFCC}\spxextra{shapes.basics.options.ShapeType attribute}}
 
 \begin{fulllineitems}
-\phantomsection\label{\detokenize{basics:shapes.basics.options.ShapeType.LAT3}}
+\phantomsection\label{\detokenize{basics:shapes.basics.options.ShapeType.LFCC}}
 \pysigstartsignatures
 \pysigline
-{\sphinxbfcode{\sphinxupquote{LAT3}}\sphinxbfcode{\sphinxupquote{\DUrole{w}{ }\DUrole{p}{=}\DUrole{w}{ }7}}}
+{\sphinxbfcode{\sphinxupquote{LFCC}}\sphinxbfcode{\sphinxupquote{\DUrole{w}{ }\DUrole{p}{=}\DUrole{w}{ }7}}}
+\pysigstopsignatures
+\end{fulllineitems}
+
+\index{LHCP (shapes.basics.options.ShapeType attribute)@\spxentry{LHCP}\spxextra{shapes.basics.options.ShapeType attribute}}
+
+\begin{fulllineitems}
+\phantomsection\label{\detokenize{basics:shapes.basics.options.ShapeType.LHCP}}
+\pysigstartsignatures
+\pysigline
+{\sphinxbfcode{\sphinxupquote{LHCP}}\sphinxbfcode{\sphinxupquote{\DUrole{w}{ }\DUrole{p}{=}\DUrole{w}{ }\sphinxhyphen{}7}}}
 \pysigstopsignatures
 \end{fulllineitems}
 
@@ -15705,11 +16012,11 @@ bool
 {\sphinxbfcode{\sphinxupquote{\DUrole{k}{property}\DUrole{w}{ }}}\sphinxbfcode{\sphinxupquote{is\_lattice}}\sphinxbfcode{\sphinxupquote{\DUrole{p}{:}\DUrole{w}{ }bool}}}
 \pysigstopsignatures
 \sphinxAtStartPar
-Check if the shape type is \sphinxtitleref{lat}, \sphinxtitleref{lat2} or \sphinxtitleref{lat3}.
+Check if the shape type is \sphinxtitleref{lcub}, \sphinxtitleref{lbcc}, \sphinxtitleref{lfcc} or \sphinxtitleref{lhcp}.
 \begin{quote}\begin{description}
 \sphinxlineitem{Returns}
 \sphinxAtStartPar
-Is shape type \sphinxtitleref{lat}, \sphinxtitleref{lat2} or \sphinxtitleref{lat3}.
+Is shape type \sphinxtitleref{lcub}, \sphinxtitleref{lbcc}, \sphinxtitleref{lfcc} or \sphinxtitleref{lhcp}.
 
 \sphinxlineitem{Return type}
 \sphinxAtStartPar
@@ -15728,11 +16035,11 @@ bool
 {\sphinxbfcode{\sphinxupquote{\DUrole{k}{property}\DUrole{w}{ }}}\sphinxbfcode{\sphinxupquote{is\_backboned}}\sphinxbfcode{\sphinxupquote{\DUrole{p}{:}\DUrole{w}{ }bool}}}
 \pysigstopsignatures
 \sphinxAtStartPar
-Check if the shape type is not \sphinxtitleref{lat}, \sphinxtitleref{lat2}, \sphinxtitleref{lat3} or \sphinxtitleref{mix}.
+Check if the shape type is not \sphinxtitleref{lcub}, \sphinxtitleref{lbcc}, \sphinxtitleref{lfcc}, \sphinxtitleref{lhcp} or \sphinxtitleref{mix}.
 \begin{quote}\begin{description}
 \sphinxlineitem{Returns}
 \sphinxAtStartPar
-Is shape type \sphinxtitleref{lat}, \sphinxtitleref{lat2}, \sphinxtitleref{lat3} or \sphinxtitleref{mix}.
+Is shape type not in \{\{\sphinxtitleref{lcub}, \sphinxtitleref{lbcc}, \sphinxtitleref{lfcc}, \sphinxtitleref{lhcp} or \sphinxtitleref{mix}\}\}.
 
 \sphinxlineitem{Return type}
 \sphinxAtStartPar
@@ -18631,13 +18938,13 @@ Bases: \sphinxcode{\sphinxupquote{object}}
 \pysigstopsignatures
 \end{fulllineitems}
 
-\index{update\_cavr\_suffix() (shapes.basics.utils.WriterHandler method)@\spxentry{update\_cavr\_suffix()}\spxextra{shapes.basics.utils.WriterHandler method}}
+\index{update\_rmin\_suffix() (shapes.basics.utils.WriterHandler method)@\spxentry{update\_rmin\_suffix()}\spxextra{shapes.basics.utils.WriterHandler method}}
 
 \begin{fulllineitems}
-\phantomsection\label{\detokenize{basics:shapes.basics.utils.WriterHandler.update_cavr_suffix}}
+\phantomsection\label{\detokenize{basics:shapes.basics.utils.WriterHandler.update_rmin_suffix}}
 \pysigstartsignatures
 \pysiglinewithargsret
-{\sphinxbfcode{\sphinxupquote{update\_cavr\_suffix}}}
+{\sphinxbfcode{\sphinxupquote{update\_rmin\_suffix}}}
 {\sphinxparam{\DUrole{n}{new\_rmin}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{float}}\sphinxparamcomma \sphinxparam{\DUrole{n}{rmin0}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{float}}}
 {}
 \pysigstopsignatures

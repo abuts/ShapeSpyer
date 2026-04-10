@@ -272,7 +272,7 @@ in each dimension, use the following command:</p>
 <p>We can also tilt the rods at arbitrary polar angles (alpha and theta) before placing them on the lattice:
 By the next command the rods are first rotated by <code class="docutils literal notranslate"><span class="pre">alpha</span> <span class="pre">=</span> <span class="pre">30</span></code> degrees (in the XY plane) and
 <code class="docutils literal notranslate"><span class="pre">theta</span> <span class="pre">=</span> <span class="pre">60</span></code> degrees (in the XZ plane) and then placed on the nodes of the simple cubic lattice:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ shape --dio=out,out -i configS_SDS-CTA_frc50x50_rod_nmr178_lr15_rc9.55A_dm4A_nt8.gro -o configL -x .gro --shape=&#39;cub&#39; -r &#39;SDS,CTA&#39; --nl 2
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ shape --dio=out,out -i configS_SDS-CTA_frc50x50_rod_nmr178_lr15_cr9.55A_dm4A_nt8.gro -o configL -x .gro --stype=&#39;lcub&#39; -r &#39;SDS,CTA&#39; --nl 2 --alpha=30 --theta=60
 </pre></div>
 </div>
 <p>Check the new structure in VMD:</p>

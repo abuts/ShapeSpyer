@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.3.12)  10 APR 2026 14:12
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.3.12)  10 APR 2026 14:48
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -731,63 +731,55 @@ Package: letltxmacro 2019/12/03 v1.6 Let assignment for LaTeX macros (HO)
 (./sphinxmessages.sty
 Package: sphinxmessages 2019/01/04 v2.0 Localized LaTeX macros (Sphinx team)
 )
-(/usr/share/texlive/texmf-dist/tex/latex/preprint/authblk.sty
-Package: authblk 2001/02/27 1.3 (PWD)
-\affilsep=\skip87
-\@affilsep=\skip88
-\c@Maxaffil=\count323
-\c@authors=\count324
-\c@affil=\count325
-)
 \@indexfile=\write4
 \openout4 = `shapespyer.idx'.
 
 
 Writing index file shapespyer.idx
-LaTeX Font Info:    Trying to load font information for T1+qtm on input line 92
+LaTeX Font Info:    Trying to load font information for T1+qtm on input line 74
 .
 (/usr/share/texmf/tex/latex/tex-gyre/t1qtm.fd
 File: t1qtm.fd 2009/09/25 v1.2 font definition file for T1/qtm
 )
 (/usr/share/texlive/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def
 File: l3backend-pdftex.def 2024-01-04 L3 backend support: PDF output (pdfTeX)
-\l__color_backend_stack_int=\count326
+\l__color_backend_stack_int=\count323
 \l__pdf_internal_box=\box120
 )
 (./shapespyer.aux)
 \openout1 = `shapespyer.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 92.
-LaTeX Font Info:    ... okay on input line 92.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 92.
-LaTeX Font Info:    ... okay on input line 92.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 92.
-LaTeX Font Info:    ... okay on input line 92.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 92.
-LaTeX Font Info:    ... okay on input line 92.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 92.
-LaTeX Font Info:    ... okay on input line 92.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 92.
-LaTeX Font Info:    ... okay on input line 92.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 92.
-LaTeX Font Info:    ... okay on input line 92.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 92.
-LaTeX Font Info:    ... okay on input line 92.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 92.
-LaTeX Font Info:    ... okay on input line 92.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 74.
+LaTeX Font Info:    ... okay on input line 74.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 74.
+LaTeX Font Info:    ... okay on input line 74.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 74.
+LaTeX Font Info:    ... okay on input line 74.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 74.
+LaTeX Font Info:    ... okay on input line 74.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 74.
+LaTeX Font Info:    ... okay on input line 74.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 74.
+LaTeX Font Info:    ... okay on input line 74.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 74.
+LaTeX Font Info:    ... okay on input line 74.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 74.
+LaTeX Font Info:    ... okay on input line 74.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 74.
+LaTeX Font Info:    ... okay on input line 74.
 
 (/usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
-\scratchcounter=\count327
+\scratchcounter=\count324
 \scratchdimen=\dimen300
 \scratchbox=\box121
-\nofMPsegments=\count328
-\nofMParguments=\count329
+\nofMPsegments=\count325
+\nofMParguments=\count326
 \everyMPshowfont=\toks36
-\MPscratchCnt=\count330
+\MPscratchCnt=\count327
 \MPscratchDim=\dimen301
-\MPnumerator=\count331
-\makeMPintoPDFobject=\count332
+\MPnumerator=\count328
+\makeMPintoPDFobject=\count329
 \everyMPtoPDFconversion=\toks37
 ) (/usr/share/texlive/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
 Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
@@ -798,7 +790,7 @@ Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
 File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Liv
 e
 ))
-\c@literalblock=\count333
+\c@literalblock=\count330
 
 *geometry* driver: auto-detecting
 *geometry* detected driver: pdftex
@@ -834,652 +826,29 @@ e
 * \@reversemarginfalse
 * (1in=72.27pt=25.4mm, 1cm=28.453pt)
 
-Package hyperref Info: Link coloring ON on input line 92.
+Package hyperref Info: Link coloring ON on input line 74.
 (./shapespyer.out) (./shapespyer.out)
 \@outlinefile=\write5
 \openout5 = `shapespyer.out'.
 
-Package hyperref Info: Option `pageanchor' set `false' on input line 100.
+Package hyperref Info: Option `pageanchor' set `false' on input line 82.
+LaTeX Font Info:    Trying to load font information for T1+qhv on input line 82
+.
 
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\<def>-command' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\rlap' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\mathsurround' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\z@' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `superscript' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\<def>-command' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\f@family' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\<def>-command' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\f@series' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\<def>-command' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\f@shape' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\<let>-command' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\delayed@f@adjustment' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\mathsurround' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\z@' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `superscript' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\<def>-command' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\f@family' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\<def>-command' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\f@series' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\<def>-command' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\f@shape' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\<let>-command' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\delayed@f@adjustment' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\mathsurround' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\z@' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `superscript' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\<def>-command' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\f@family' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\<def>-command' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\f@series' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\<def>-command' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\f@shape' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\<let>-command' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\delayed@f@adjustment' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\@affilsep' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\affilsep' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\mathsurround' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\z@' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `superscript' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\<def>-command' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\f@family' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\<def>-command' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\f@series' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\<def>-command' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\f@shape' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\<let>-command' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\delayed@f@adjustment' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\mathsurround' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\z@' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `superscript' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\<def>-command' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\f@family' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\<def>-command' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\f@series' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\<def>-command' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\f@shape' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\<let>-command' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\delayed@f@adjustment' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\mathsurround' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\z@' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `superscript' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\<def>-command' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\f@family' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\<def>-command' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\f@series' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\<def>-command' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\f@shape' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\<let>-command' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\delayed@f@adjustment' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\@affilsep' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\affilsep' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\@affilsep' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\affilsep' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\mathsurround' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\z@' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `superscript' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\<def>-command' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\f@family' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\<def>-command' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\f@series' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\<def>-command' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\f@shape' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\<let>-command' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\delayed@f@adjustment' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\mathsurround' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\z@' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `superscript' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\<def>-command' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\f@family' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\<def>-command' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\f@series' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\<def>-command' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\f@shape' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\<let>-command' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\delayed@f@adjustment' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\mathsurround' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\z@' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `superscript' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\<def>-command' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\f@family' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\<def>-command' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\f@series' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\<def>-command' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\f@shape' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\<let>-command' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\delayed@f@adjustment' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\affilsep' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\mathsurround' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\z@' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `superscript' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\<def>-command' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\f@family' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\<def>-command' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\f@series' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\<def>-command' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\f@shape' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\<let>-command' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\delayed@f@adjustment' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\mathsurround' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\z@' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `superscript' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\<def>-command' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\f@family' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\<def>-command' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\f@series' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\<def>-command' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\f@shape' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\<let>-command' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\delayed@f@adjustment' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\mathsurround' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\z@' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `superscript' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\<def>-command' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\f@family' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\<def>-command' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\f@series' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\<def>-command' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\f@shape' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\<let>-command' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\delayed@f@adjustment' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\mathsurround' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\z@' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `superscript' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\<def>-command' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\f@family' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\<def>-command' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\f@series' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\<def>-command' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\f@shape' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\<let>-command' on input line 100.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\delayed@f@adjustment' on input line 100.
-
-LaTeX Font Info:    Trying to load font information for T1+qhv on input line 10
-0.
 (/usr/share/texmf/tex/latex/tex-gyre/t1qhv.fd
 File: t1qhv.fd 2009/09/25 v1.2 font definition file for T1/qhv
 )<<ot1.cmap>><<oml.cmap>><<oms.cmap>><<omx.cmap>>
-LaTeX Font Info:    Trying to load font information for U+msa on input line 100
-.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 82.
+
  (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 100
-.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 82.
+
 
 (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
-)
-LaTeX Font Info:    Calculating math sizes for size <11> on input line 100.
-
-
-LaTeX Font Warning: Font shape `OT1/cmr/m/n' in size <5.5> not available
-(Font)              size <5> substituted on input line 100.
-
-
-LaTeX Font Warning: Font shape `OML/cmm/m/it' in size <5.5> not available
-(Font)              size <5> substituted on input line 100.
-
-
-LaTeX Font Warning: Font shape `OMS/cmsy/m/n' in size <5.5> not available
-(Font)              size <5> substituted on input line 100.
-
-[1
+) [1
 
 {/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}{/usr/share/texmf/fonts/enc/
 dvips/tex-gyre/q-ec.enc}] [2
@@ -1498,7 +867,7 @@ Chapter 1.
 
 ]
 LaTeX Font Info:    Trying to load font information for TS1+qtm on input line 1
-93.
+75.
  (/usr/share/texmf/tex/latex/tex-gyre/ts1qtm.fd
 File: ts1qtm.fd 2009/09/25 v1.2 font definition file for TS1/qtm
 )
@@ -1533,17 +902,17 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 ]
 Chapter 2.
 LaTeX Font Info:    Trying to load font information for T1+txtt on input line 3
-43.
+25.
 (/usr/share/texlive/texmf-dist/tex/latex/txfonts/t1txtt.fd
 File: t1txtt.fd 2000/12/15 v3.1
 ) [5]
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\sphinxtitleref' on input line 430.
+(hyperref)                removing `\sphinxtitleref' on input line 412.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\sphinxtitleref' on input line 449.
+(hyperref)                removing `\sphinxtitleref' on input line 431.
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -1556,11 +925,11 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 [6]
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\sphinxtitleref' on input line 463.
+(hyperref)                removing `\sphinxtitleref' on input line 445.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\sphinxtitleref' on input line 507.
+(hyperref)                removing `\sphinxtitleref' on input line 489.
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -1573,7 +942,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 [7]
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\sphinxtitleref' on input line 571.
+(hyperref)                removing `\sphinxtitleref' on input line 553.
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -1589,7 +958,7 @@ Chapter 3.
 
 ]
 LaTeX Font Info:    Font shape `T1/txtt/b/n' in size <12> not available
-(Font)              Font shape `T1/txtt/bx/n' tried instead on input line 668.
+(Font)              Font shape `T1/txtt/bx/n' tried instead on input line 650.
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -1600,7 +969,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
 
 [10]
-Overfull \vbox (3.8383pt too high) detected at line 802
+Overfull \vbox (3.8383pt too high) detected at line 784
  []
 
 
@@ -1613,7 +982,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 
 [11]
 LaTeX Font Info:    Trying to load font information for TS1+txtt on input line 
-844.
+826.
  (/usr/share/texlive/texmf-dist/tex/latex/txfonts/ts1txtt.fd
 File: ts1txtt.fd 2000/12/15 v3.1
 )
@@ -1648,11 +1017,11 @@ Chapter 4.
 [15
 
 ]
-Underfull \vbox (badness 10000) detected at line 1131
+Underfull \vbox (badness 10000) detected at line 1113
  []
 
 
-Underfull \vbox (badness 10000) detected at line 1131
+Underfull \vbox (badness 10000) detected at line 1113
  []
 
 
@@ -1738,12 +1107,12 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 <SDS-ring1-N16.png, id=657, 168.63pt x 168.63pt>
 File: SDS-ring1-N16.png Graphic file (type png)
 <use SDS-ring1-N16.png>
-Package pdftex.def Info: SDS-ring1-N16.png  used on input line 1619.
+Package pdftex.def Info: SDS-ring1-N16.png  used on input line 1601.
 (pdftex.def)             Requested size: 225.84229pt x 225.84721pt.
 <SDS-ring1-N16-z0.png, id=659, 168.63pt x 108.405pt>
 File: SDS-ring1-N16-z0.png Graphic file (type png)
 <use SDS-ring1-N16-z0.png>
-Package pdftex.def Info: SDS-ring1-N16-z0.png  used on input line 1629.
+Package pdftex.def Info: SDS-ring1-N16-z0.png  used on input line 1611.
 (pdftex.def)             Requested size: 225.84229pt x 145.18748pt.
 
 
@@ -1758,12 +1127,12 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 <SDS-ring2-N16.png, id=667, 130.086pt x 130.086pt>
 File: SDS-ring2-N16.png Graphic file (type png)
 <use SDS-ring2-N16.png>
-Package pdftex.def Info: SDS-ring2-N16.png  used on input line 1645.
+Package pdftex.def Info: SDS-ring2-N16.png  used on input line 1627.
 (pdftex.def)             Requested size: 225.84229pt x 225.85352pt.
 <SDS-ring2-N16-z0.png, id=668, 122.859pt x 84.315pt>
 File: SDS-ring2-N16-z0.png Graphic file (type png)
 <use SDS-ring2-N16-z0.png>
-Package pdftex.def Info: SDS-ring2-N16-z0.png  used on input line 1655.
+Package pdftex.def Info: SDS-ring2-N16-z0.png  used on input line 1637.
 (pdftex.def)             Requested size: 225.84229pt x 155.00764pt.
 
 
@@ -1778,17 +1147,17 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 <SDS-ring1-N16-fxz-z0.png, id=679, 168.63pt x 108.405pt>
 File: SDS-ring1-N16-fxz-z0.png Graphic file (type png)
 <use SDS-ring1-N16-fxz-z0.png>
-Package pdftex.def Info: SDS-ring1-N16-fxz-z0.png  used on input line 1679.
+Package pdftex.def Info: SDS-ring1-N16-fxz-z0.png  used on input line 1661.
 (pdftex.def)             Requested size: 225.84229pt x 145.18748pt.
 <SDS-ring2-N16-fxz-z0.png, id=680, 168.63pt x 108.405pt>
 File: SDS-ring2-N16-fxz-z0.png Graphic file (type png)
 <use SDS-ring2-N16-fxz-z0.png>
-Package pdftex.def Info: SDS-ring2-N16-fxz-z0.png  used on input line 1689.
+Package pdftex.def Info: SDS-ring2-N16-fxz-z0.png  used on input line 1671.
 (pdftex.def)             Requested size: 225.84229pt x 145.18748pt.
 <SDS-ringS-N16.png, id=681, 132.495pt x 128.8815pt>
 File: SDS-ringS-N16.png Graphic file (type png)
 <use SDS-ringS-N16.png>
-Package pdftex.def Info: SDS-ringS-N16.png  used on input line 1705.
+Package pdftex.def Info: SDS-ringS-N16.png  used on input line 1687.
 (pdftex.def)             Requested size: 225.84229pt x 219.69937pt.
 
 
@@ -1803,7 +1172,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 <SDS-ringS-N16-z0.png, id=691, 134.904pt x 61.4295pt>
 File: SDS-ringS-N16-z0.png Graphic file (type png)
 <use SDS-ringS-N16-z0.png>
-Package pdftex.def Info: SDS-ringS-N16-z0.png  used on input line 1715.
+Package pdftex.def Info: SDS-ringS-N16-z0.png  used on input line 1697.
 (pdftex.def)             Requested size: 225.84229pt x 102.84839pt.
 
 
@@ -1818,13 +1187,13 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 <SDS62-NAT62-wTIP3-eq0-ini.png, id=699, 180.675pt x 180.675pt>
 File: SDS62-NAT62-wTIP3-eq0-ini.png Graphic file (type png)
 <use SDS62-NAT62-wTIP3-eq0-ini.png>
-Package pdftex.def Info: SDS62-NAT62-wTIP3-eq0-ini.png  used on input line 1763
+Package pdftex.def Info: SDS62-NAT62-wTIP3-eq0-ini.png  used on input line 1745
 .
 (pdftex.def)             Requested size: 225.84229pt x 225.84317pt.
 <SDS-rodS-N16-dmin4A-fxz.png, id=700, 168.63pt x 236.082pt>
 File: SDS-rodS-N16-dmin4A-fxz.png Graphic file (type png)
 <use SDS-rodS-N16-dmin4A-fxz.png>
-Package pdftex.def Info: SDS-rodS-N16-dmin4A-fxz.png  used on input line 1781.
+Package pdftex.def Info: SDS-rodS-N16-dmin4A-fxz.png  used on input line 1763.
 (pdftex.def)             Requested size: 225.84229pt x 316.18611pt.
 
 
@@ -1894,7 +1263,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 File: SDS62-NAT62-wTIP3-eq05-GyrRXYZ.png Graphic file (type png)
 <use SDS62-NAT62-wTIP3-eq05-GyrRXYZ.png>
 Package pdftex.def Info: SDS62-NAT62-wTIP3-eq05-GyrRXYZ.png  used on input line
- 2147.
+ 2129.
 (pdftex.def)             Requested size: 451.68457pt x 349.03635pt.
 
 
@@ -1930,7 +1299,7 @@ File: SDS62-NAT62-wTIP3-eq0-CC-PBC_TIP3-rw2.0nm-yh-xz0.png Graphic file (type p
 ng)
 <use SDS62-NAT62-wTIP3-eq0-CC-PBC_TIP3-rw2.0nm-yh-xz0.png>
 Package pdftex.def Info: SDS62-NAT62-wTIP3-eq0-CC-PBC_TIP3-rw2.0nm-yh-xz0.png  
-used on input line 2228.
+used on input line 2210.
 (pdftex.def)             Requested size: 301.12305pt x 301.1278pt.
 
 
@@ -1942,11 +1311,11 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
 
 [40 <./SDS62-NAT62-wTIP3-eq0-CC-PBC_TIP3-rw2.0nm-yh-xz0.png>]
-Underfull \vbox (badness 10000) detected at line 2317
+Underfull \vbox (badness 10000) detected at line 2299
  []
 
 
-Underfull \vbox (badness 10000) detected at line 2317
+Underfull \vbox (badness 10000) detected at line 2299
  []
 
 
@@ -1972,7 +1341,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 File: SDS62-NAT62-wTIP3-eq05-CC-PBC_TIP3-Rc-NMOLS.png Graphic file (type png)
 <use SDS62-NAT62-wTIP3-eq05-CC-PBC_TIP3-Rc-NMOLS.png>
 Package pdftex.def Info: SDS62-NAT62-wTIP3-eq05-CC-PBC_TIP3-Rc-NMOLS.png  used 
-on input line 2366.
+on input line 2348.
 (pdftex.def)             Requested size: 451.68457pt x 349.03635pt.
 
 
@@ -1990,7 +1359,7 @@ File: SDS62-NAT62-wTIP3-eq0-CC-PBC_TIP3-rw2.0nm-yh-xz.png Graphic file (type pn
 g)
 <use SDS62-NAT62-wTIP3-eq0-CC-PBC_TIP3-rw2.0nm-yh-xz.png>
 Package pdftex.def Info: SDS62-NAT62-wTIP3-eq0-CC-PBC_TIP3-rw2.0nm-yh-xz.png  u
-sed on input line 2375.
+sed on input line 2357.
 (pdftex.def)             Requested size: 301.12305pt x 301.12424pt.
 
 
@@ -2008,7 +1377,7 @@ File: SDS62-NAT62-wTIP3-eq1-CC-PBC_TIP3-rw2.0nm-yh-xz.png Graphic file (type pn
 g)
 <use SDS62-NAT62-wTIP3-eq1-CC-PBC_TIP3-rw2.0nm-yh-xz.png>
 Package pdftex.def Info: SDS62-NAT62-wTIP3-eq1-CC-PBC_TIP3-rw2.0nm-yh-xz.png  u
-sed on input line 2380.
+sed on input line 2362.
 (pdftex.def)             Requested size: 301.12305pt x 301.12424pt.
 <SDS62-NAT62-wTIP3-eq2-CC-PBC_TIP3-rw2.0nm-yh-xz.png, id=775, 192.72pt x 192.72
 pt>
@@ -2016,7 +1385,7 @@ File: SDS62-NAT62-wTIP3-eq2-CC-PBC_TIP3-rw2.0nm-yh-xz.png Graphic file (type pn
 g)
 <use SDS62-NAT62-wTIP3-eq2-CC-PBC_TIP3-rw2.0nm-yh-xz.png>
 Package pdftex.def Info: SDS62-NAT62-wTIP3-eq2-CC-PBC_TIP3-rw2.0nm-yh-xz.png  u
-sed on input line 2385.
+sed on input line 2367.
 (pdftex.def)             Requested size: 301.12305pt x 301.12424pt.
 
 
@@ -2035,7 +1404,7 @@ File: SDS62-NAT62-wTIP3-eq3-CC-PBC_TIP3-rw2.0nm-yh-xz.png Graphic file (type pn
 g)
 <use SDS62-NAT62-wTIP3-eq3-CC-PBC_TIP3-rw2.0nm-yh-xz.png>
 Package pdftex.def Info: SDS62-NAT62-wTIP3-eq3-CC-PBC_TIP3-rw2.0nm-yh-xz.png  u
-sed on input line 2390.
+sed on input line 2372.
 (pdftex.def)             Requested size: 301.12305pt x 301.12424pt.
 
 
@@ -2056,7 +1425,7 @@ Chapter 7.
 File: SDS-CTAB10-rodS-N15-t8-T178-88x90-z0.png Graphic file (type png)
 <use SDS-CTAB10-rodS-N15-t8-T178-88x90-z0.png>
 Package pdftex.def Info: SDS-CTAB10-rodS-N15-t8-T178-88x90-z0.png  used on inpu
-t line 2494.
+t line 2476.
 (pdftex.def)             Requested size: 225.84229pt x 293.62242pt.
 
 
@@ -2072,10 +1441,10 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 File: SDS-CTAB10-rodS-N15-t8-T178-88x90-xy.png Graphic file (type png)
 <use SDS-CTAB10-rodS-N15-t8-T178-88x90-xy.png>
 Package pdftex.def Info: SDS-CTAB10-rodS-N15-t8-T178-88x90-xy.png  used on inpu
-t line 2504.
+t line 2486.
 (pdftex.def)             Requested size: 225.84229pt x 251.90446pt.
 
-Overfull \vbox (1.84213pt too high) detected at line 2522
+Overfull \vbox (1.84213pt too high) detected at line 2504
  []
 
 
@@ -2092,13 +1461,13 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 File: SDS-CTAB10-rodS-N15-t8-T168-83x85-z0.png Graphic file (type png)
 <use SDS-CTAB10-rodS-N15-t8-T168-83x85-z0.png>
 Package pdftex.def Info: SDS-CTAB10-rodS-N15-t8-T168-83x85-z0.png  used on inpu
-t line 2535.
+t line 2517.
 (pdftex.def)             Requested size: 225.84229pt x 289.10512pt.
 <SDS-CTAB10-rodS-N15-t8-T168-83x85-xy.png, id=809, 125.268pt x 137.313pt>
 File: SDS-CTAB10-rodS-N15-t8-T168-83x85-xy.png Graphic file (type png)
 <use SDS-CTAB10-rodS-N15-t8-T168-83x85-xy.png>
 Package pdftex.def Info: SDS-CTAB10-rodS-N15-t8-T168-83x85-xy.png  used on inpu
-t line 2545.
+t line 2527.
 (pdftex.def)             Requested size: 225.84229pt x 247.56128pt.
 
 
@@ -2114,7 +1483,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 File: configL_SDS-CTA_lcub_nl-1x1x1_VMD-3DS.png Graphic file (type png)
 <use configL_SDS-CTA_lcub_nl-1x1x1_VMD-3DS.png>
 Package pdftex.def Info: configL_SDS-CTA_lcub_nl-1x1x1_VMD-3DS.png  used on inp
-ut line 2592.
+ut line 2574.
 (pdftex.def)             Requested size: 376.40381pt x 376.42982pt.
 
 
@@ -2130,7 +1499,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 File: configL_SDS-CTA_lbcc_nl-1x1x1_VMD-3DS.png Graphic file (type png)
 <use configL_SDS-CTA_lbcc_nl-1x1x1_VMD-3DS.png>
 Package pdftex.def Info: configL_SDS-CTA_lbcc_nl-1x1x1_VMD-3DS.png  used on inp
-ut line 2602.
+ut line 2584.
 (pdftex.def)             Requested size: 376.40381pt x 376.42982pt.
 
 
@@ -2146,7 +1515,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 File: configL_SDS-CTA_lfcc_nl-1x1x1_VMD-3DS.png Graphic file (type png)
 <use configL_SDS-CTA_lfcc_nl-1x1x1_VMD-3DS.png>
 Package pdftex.def Info: configL_SDS-CTA_lfcc_nl-1x1x1_VMD-3DS.png  used on inp
-ut line 2612.
+ut line 2594.
 (pdftex.def)             Requested size: 376.40381pt x 376.42982pt.
 
 
@@ -2162,7 +1531,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 File: configL_SDS-CTA_lhcp_nl-1x1x1_VMD-3DS.png Graphic file (type png)
 <use configL_SDS-CTA_lhcp_nl-1x1x1_VMD-3DS.png>
 Package pdftex.def Info: configL_SDS-CTA_lhcp_nl-1x1x1_VMD-3DS.png  used on inp
-ut line 2622.
+ut line 2604.
 (pdftex.def)             Requested size: 376.40381pt x 376.42982pt.
 
 
@@ -2180,7 +1549,7 @@ File: configL_SDS-CTA_lcub_nl-2x2x2_VMD-XY_CPK-gapsS.png Graphic file (type png
 )
 <use configL_SDS-CTA_lcub_nl-2x2x2_VMD-XY_CPK-gapsS.png>
 Package pdftex.def Info: configL_SDS-CTA_lcub_nl-2x2x2_VMD-XY_CPK-gapsS.png  us
-ed on input line 2647.
+ed on input line 2629.
 (pdftex.def)             Requested size: 376.40381pt x 376.42982pt.
 
 
@@ -2196,7 +1565,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 File: configL_SDS-CTA_lcub_nl-2x2x2_VMD-ZXS.png Graphic file (type png)
 <use configL_SDS-CTA_lcub_nl-2x2x2_VMD-ZXS.png>
 Package pdftex.def Info: configL_SDS-CTA_lcub_nl-2x2x2_VMD-ZXS.png  used on inp
-ut line 2657.
+ut line 2639.
 (pdftex.def)             Requested size: 376.40381pt x 376.42982pt.
 
 
@@ -2212,7 +1581,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 File: configL_SDS-CTA_lcub_nl-2x2x2_VMD-ZX_PBCS.png Graphic file (type png)
 <use configL_SDS-CTA_lcub_nl-2x2x2_VMD-ZX_PBCS.png>
 Package pdftex.def Info: configL_SDS-CTA_lcub_nl-2x2x2_VMD-ZX_PBCS.png  used on
- input line 2666.
+ input line 2648.
 (pdftex.def)             Requested size: 376.40381pt x 376.42982pt.
 
 
@@ -2230,7 +1599,7 @@ File: configL_SDS-CTA_lcub_nl-2x2x2_azml30_altu60_VMD-3DS.png Graphic file (typ
 e png)
 <use configL_SDS-CTA_lcub_nl-2x2x2_azml30_altu60_VMD-3DS.png>
 Package pdftex.def Info: configL_SDS-CTA_lcub_nl-2x2x2_azml30_altu60_VMD-3DS.pn
-g  used on input line 2687.
+g  used on input line 2669.
 (pdftex.def)             Requested size: 376.40381pt x 376.42982pt.
 
 
@@ -2257,7 +1626,7 @@ File: configL_SDS_lcub_nl-3x3x3_rc1.5CU_offs-x0y0z0A_VMD_3DS.png Graphic file (
 type png)
 <use configL_SDS_lcub_nl-3x3x3_rc1.5CU_offs-x0y0z0A_VMD_3DS.png>
 Package pdftex.def Info: configL_SDS_lcub_nl-3x3x3_rc1.5CU_offs-x0y0z0A_VMD_3DS
-.png  used on input line 2734.
+.png  used on input line 2716.
 (pdftex.def)             Requested size: 376.40381pt x 376.43378pt.
 <configL_SDS_lcub_nl-3x3x3_rc1.25CU_offs-x0y0z0A_VMD_3DS.png, id=873, 310.83871
 pt x 310.83871pt>
@@ -2265,7 +1634,7 @@ File: configL_SDS_lcub_nl-3x3x3_rc1.25CU_offs-x0y0z0A_VMD_3DS.png Graphic file
 (type png)
 <use configL_SDS_lcub_nl-3x3x3_rc1.25CU_offs-x0y0z0A_VMD_3DS.png>
 Package pdftex.def Info: configL_SDS_lcub_nl-3x3x3_rc1.25CU_offs-x0y0z0A_VMD_3D
-S.png  used on input line 2743.
+S.png  used on input line 2725.
 (pdftex.def)             Requested size: 376.40381pt x 376.43378pt.
 
 
@@ -2283,7 +1652,7 @@ File: configL_SDS_lcub_nl-3x3x2_rc1.25CU_offs-x0y0z0A_VMD_3DS.png Graphic file
 (type png)
 <use configL_SDS_lcub_nl-3x3x2_rc1.25CU_offs-x0y0z0A_VMD_3DS.png>
 Package pdftex.def Info: configL_SDS_lcub_nl-3x3x2_rc1.25CU_offs-x0y0z0A_VMD_3D
-S.png  used on input line 2757.
+S.png  used on input line 2739.
 (pdftex.def)             Requested size: 376.40381pt x 376.43378pt.
 
 
@@ -2301,7 +1670,7 @@ File: configL_SDS_lbcc_nl-3x3x3_rc1.5CU_offs-x0y0z0A_VMD_XY-3DS.png Graphic fil
 e (type png)
 <use configL_SDS_lbcc_nl-3x3x3_rc1.5CU_offs-x0y0z0A_VMD_XY-3DS.png>
 Package pdftex.def Info: configL_SDS_lbcc_nl-3x3x3_rc1.5CU_offs-x0y0z0A_VMD_XY-
-3DS.png  used on input line 2768.
+3DS.png  used on input line 2750.
 (pdftex.def)             Requested size: 376.40381pt x 376.43378pt.
 
 
@@ -2319,7 +1688,7 @@ File: configL_SDS_lbcc_nl-3x3x3_rc1.25CU_offs-x0y0z0A_VMD_3DS.png Graphic file
 (type png)
 <use configL_SDS_lbcc_nl-3x3x3_rc1.25CU_offs-x0y0z0A_VMD_3DS.png>
 Package pdftex.def Info: configL_SDS_lbcc_nl-3x3x3_rc1.25CU_offs-x0y0z0A_VMD_3D
-S.png  used on input line 2773.
+S.png  used on input line 2755.
 (pdftex.def)             Requested size: 376.40381pt x 376.43378pt.
 
 
@@ -2337,7 +1706,7 @@ File: configL_SDS_lbcc_nl-3x3x3_rc1.25CU_offs-x0y0z0A_VMD_3D2S.png Graphic file
  (type png)
 <use configL_SDS_lbcc_nl-3x3x3_rc1.25CU_offs-x0y0z0A_VMD_3D2S.png>
 Package pdftex.def Info: configL_SDS_lbcc_nl-3x3x3_rc1.25CU_offs-x0y0z0A_VMD_3D
-2S.png  used on input line 2778.
+2S.png  used on input line 2760.
 (pdftex.def)             Requested size: 376.40381pt x 376.43378pt.
 
 
@@ -2355,7 +1724,7 @@ File: configL_SDS_lbcc_nl-3x3x3_rc0.75-1.25CU_offs-x0y0z0A_VMD_3DS.png Graphic
 file (type png)
 <use configL_SDS_lbcc_nl-3x3x3_rc0.75-1.25CU_offs-x0y0z0A_VMD_3DS.png>
 Package pdftex.def Info: configL_SDS_lbcc_nl-3x3x3_rc0.75-1.25CU_offs-x0y0z0A_V
-MD_3DS.png  used on input line 2783.
+MD_3DS.png  used on input line 2765.
 (pdftex.def)             Requested size: 376.40381pt x 376.43378pt.
 
 
@@ -2373,7 +1742,7 @@ File: configL_SDS_lfcc_nl-3x3x3_rc1.25CU_offs-x0y0z0A_VMD_XY-3DS.png Graphic fi
 le (type png)
 <use configL_SDS_lfcc_nl-3x3x3_rc1.25CU_offs-x0y0z0A_VMD_XY-3DS.png>
 Package pdftex.def Info: configL_SDS_lfcc_nl-3x3x3_rc1.25CU_offs-x0y0z0A_VMD_XY
--3DS.png  used on input line 2794.
+-3DS.png  used on input line 2776.
 (pdftex.def)             Requested size: 376.40381pt x 376.43378pt.
 
 
@@ -2391,7 +1760,7 @@ File: configL_SDS_lfcc_nl-3x3x3_rc1.25CU_offs-x0y0z0A_VMD_XYZ-3DS.png Graphic f
 ile (type png)
 <use configL_SDS_lfcc_nl-3x3x3_rc1.25CU_offs-x0y0z0A_VMD_XYZ-3DS.png>
 Package pdftex.def Info: configL_SDS_lfcc_nl-3x3x3_rc1.25CU_offs-x0y0z0A_VMD_XY
-Z-3DS.png  used on input line 2799.
+Z-3DS.png  used on input line 2781.
 (pdftex.def)             Requested size: 376.40381pt x 376.43378pt.
 
 
@@ -2409,7 +1778,7 @@ File: configL_SDS_lfcc_nl-3x3x3_rc0.99CU_offs-x0y0z0A_VMD_XY-3DS.png Graphic fi
 le (type png)
 <use configL_SDS_lfcc_nl-3x3x3_rc0.99CU_offs-x0y0z0A_VMD_XY-3DS.png>
 Package pdftex.def Info: configL_SDS_lfcc_nl-3x3x3_rc0.99CU_offs-x0y0z0A_VMD_XY
--3DS.png  used on input line 2804.
+-3DS.png  used on input line 2786.
 (pdftex.def)             Requested size: 376.40381pt x 376.43378pt.
 
 
@@ -2427,7 +1796,7 @@ File: configL_SDS_lfcc_nl-3x3x3_rc0.99CU_offs-x0y0z0A_VMD_YZX-3DS.png Graphic f
 ile (type png)
 <use configL_SDS_lfcc_nl-3x3x3_rc0.99CU_offs-x0y0z0A_VMD_YZX-3DS.png>
 Package pdftex.def Info: configL_SDS_lfcc_nl-3x3x3_rc0.99CU_offs-x0y0z0A_VMD_YZ
-X-3DS.png  used on input line 2809.
+X-3DS.png  used on input line 2791.
 (pdftex.def)             Requested size: 376.40381pt x 376.43378pt.
 
 
@@ -2445,7 +1814,7 @@ File: configL_SDS_lfcc_nl-3x3x3_rc0.99CU_offs-x0y0z0A_VMD_XYZ2-3DS.png Graphic
 file (type png)
 <use configL_SDS_lfcc_nl-3x3x3_rc0.99CU_offs-x0y0z0A_VMD_XYZ2-3DS.png>
 Package pdftex.def Info: configL_SDS_lfcc_nl-3x3x3_rc0.99CU_offs-x0y0z0A_VMD_XY
-Z2-3DS.png  used on input line 2814.
+Z2-3DS.png  used on input line 2796.
 (pdftex.def)             Requested size: 376.40381pt x 376.43378pt.
 
 
@@ -2463,7 +1832,7 @@ File: configL_SDS_lhcp_nl-3x3x3_rc1.25CU_offs-x0y0z0A_VMD_XY-3DS.png Graphic fi
 le (type png)
 <use configL_SDS_lhcp_nl-3x3x3_rc1.25CU_offs-x0y0z0A_VMD_XY-3DS.png>
 Package pdftex.def Info: configL_SDS_lhcp_nl-3x3x3_rc1.25CU_offs-x0y0z0A_VMD_XY
--3DS.png  used on input line 2822.
+-3DS.png  used on input line 2804.
 (pdftex.def)             Requested size: 376.40381pt x 376.43378pt.
 
 
@@ -2481,7 +1850,7 @@ File: configL_SDS_lhcp_nl-3x3x3_rc1.25CU_offs-x0y0z0A_VMD_XYZ-3DS.png Graphic f
 ile (type png)
 <use configL_SDS_lhcp_nl-3x3x3_rc1.25CU_offs-x0y0z0A_VMD_XYZ-3DS.png>
 Package pdftex.def Info: configL_SDS_lhcp_nl-3x3x3_rc1.25CU_offs-x0y0z0A_VMD_XY
-Z-3DS.png  used on input line 2827.
+Z-3DS.png  used on input line 2809.
 (pdftex.def)             Requested size: 376.40381pt x 376.43378pt.
 
 
@@ -2499,7 +1868,7 @@ File: configL_SDS_lhcp_nl-3x3x3_rc1.25CU_offs-x0y0z0A_VMD_XZ-3DS.png Graphic fi
 le (type png)
 <use configL_SDS_lhcp_nl-3x3x3_rc1.25CU_offs-x0y0z0A_VMD_XZ-3DS.png>
 Package pdftex.def Info: configL_SDS_lhcp_nl-3x3x3_rc1.25CU_offs-x0y0z0A_VMD_XZ
--3DS.png  used on input line 2832.
+-3DS.png  used on input line 2814.
 (pdftex.def)             Requested size: 376.40381pt x 376.43378pt.
 
 
@@ -2517,7 +1886,7 @@ File: configL_SDS_lhcp_nl-2x2x1_rc1.25CU_offs-x0y0z0A_VMD_XZ-3DS.png Graphic fi
 le (type png)
 <use configL_SDS_lhcp_nl-2x2x1_rc1.25CU_offs-x0y0z0A_VMD_XZ-3DS.png>
 Package pdftex.def Info: configL_SDS_lhcp_nl-2x2x1_rc1.25CU_offs-x0y0z0A_VMD_XZ
--3DS.png  used on input line 2837.
+-3DS.png  used on input line 2819.
 (pdftex.def)             Requested size: 376.40381pt x 376.43378pt.
 
 
@@ -2603,7 +1972,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 ]
 Chapter 12.
 
-Underfull \hbox (badness 7777) in paragraph at lines 2946--2949
+Underfull \hbox (badness 7777) in paragraph at lines 2928--2931
 []\T1/qtm/m/n/10.95 To fol-low the tu-to-rial, change to \T1/txtt/m/n/10.95 sha
 pespyer/examples/DLF2GMX_DPPC\T1/qtm/m/n/10.95 . If start-ing from
  []
@@ -2736,10 +2105,10 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 ]
 Chapter 19.
 LaTeX Font Info:    Font shape `T1/txtt/b/n' in size <10.95> not available
-(Font)              Font shape `T1/txtt/bx/n' tried instead on input line 3310.
+(Font)              Font shape `T1/txtt/bx/n' tried instead on input line 3292.
 
 LaTeX Font Info:    Font shape `T1/txtt/m/it' in size <10.95> not available
-(Font)              Font shape `T1/txtt/m/sl' tried instead on input line 3335.
+(Font)              Font shape `T1/txtt/m/sl' tried instead on input line 3317.
 
 [103]
 
@@ -3012,7 +2381,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
 
 [133]
-Underfull \hbox (badness 10000) in paragraph at lines 7345--7348
+Underfull \hbox (badness 10000) in paragraph at lines 7327--7330
 []\T1/txtt/bx/n/10.95 **kwargs \T1/qtm/m/n/10.95 ^^U If \T1/txtt/m/n/10.95 isup
 date = True\T1/qtm/m/n/10.95 , the ar-gu-ments are passed to
  []
@@ -3026,7 +2395,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
 
 [134]
-Underfull \hbox (badness 10000) in paragraph at lines 7418--7421
+Underfull \hbox (badness 10000) in paragraph at lines 7400--7403
 []\T1/txtt/bx/n/10.95 **kwargs \T1/qtm/m/n/10.95 ^^U If \T1/txtt/m/n/10.95 isup
 date = True\T1/qtm/m/n/10.95 , the ar-gu-ments are passed to
  []
@@ -3212,8 +2581,8 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 
 [154]
 LaTeX Font Info:    Font shape `TS1/txtt/m/it' in size <10.95> not available
-(Font)              Font shape `TS1/txtt/m/sl' tried instead on input line 1042
-9.
+(Font)              Font shape `TS1/txtt/m/sl' tried instead on input line 1041
+1.
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -3251,13 +2620,13 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
 
 [158]
-Underfull \hbox (badness 10000) in paragraph at lines 10992--10994
+Underfull \hbox (badness 10000) in paragraph at lines 10974--10976
 []\T1/txtt/bx/n/10.95 **NOTE** \T1/qtm/m/n/10.95 (\T1/txtt/m/sl/10.95 This meth
 od only needs to be called for
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 10996--10998
+Underfull \hbox (badness 10000) in paragraph at lines 10978--10980
 []\T1/txtt/bx/n/10.95 frame. \T1/qtm/m/n/10.95 (\T1/txtt/m/sl/10.95 that has be
 en read from a previously
  []
@@ -3606,7 +2975,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
 
 [195]
-Underfull \hbox (badness 8019) in paragraph at lines 17446--17448
+Underfull \hbox (badness 8019) in paragraph at lines 17428--17430
 \T1/txtt/bx/n/10.95 file_name \T1/qtm/m/n/10.95 (\T1/txtt/m/sl/10.95 str, optio
 nal\T1/qtm/m/n/10.95 ) ^^U yaml file name, by de-fault VAL-I-
  []
@@ -3674,13 +3043,13 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
 
 [202]
-Underfull \hbox (badness 5578) in paragraph at lines 19133--19135
+Underfull \hbox (badness 5578) in paragraph at lines 19115--19117
 []\T1/txtt/bx/n/10.95 logger \T1/qtm/m/n/10.95 (\T1/txtt/m/sl/10.95 logging.Log
 ger\T1/qtm/m/n/10.95 ) ^^U The log-ger in-stance be-ing con-fig-ured.
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 19153--19155
+Underfull \hbox (badness 10000) in paragraph at lines 19135--19137
 []\T1/txtt/bx/n/10.95 console_handlers \T1/qtm/m/n/10.95 (\T1/txtt/m/sl/10.95 l
 ist[logging.StreamHandler]\T1/qtm/m/n/10.95 ) ^^U List of
  []
@@ -3718,7 +3087,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 [206
 
 ]
-Underfull \hbox (badness 10000) in paragraph at lines 19462--19463
+Underfull \hbox (badness 10000) in paragraph at lines 19444--19445
 []\T1/txtt/m/n/10.95 protoatom \T1/qtm/m/n/10.95 (\T1/qtm/m/it/10.95 Linux - te
 sted, Win-dows [WSL
  []
@@ -8074,20 +7443,15 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-22>
  ***********
-
-
-LaTeX Font Warning: Size substitutions with differences
-(Font)              up to 0.5pt have occurred.
-
 Package rerunfilecheck Info: File `shapespyer.out' has not changed.
 (rerunfilecheck)             Checksum: 3436EF2066A2FBD70786B45060427747;20374.
  ) 
 Here is how much of TeX's memory you used:
- 19568 strings out of 476182
- 369230 string characters out of 5795595
+ 19442 strings out of 476182
+ 367510 string characters out of 5795595
  2082975 words of memory out of 5000000
- 40003 multiletter control sequences out of 15000+600000
- 646490 words of font info for 120 fonts, out of 8000000 for 9000
+ 39891 multiletter control sequences out of 15000+600000
+ 627460 words of font info for 105 fonts, out of 8000000 for 9000
  15 hyphenation exceptions out of 8191
  72i,12n,83p,24667b,837s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></us
@@ -8107,9 +7471,9 @@ txfonts/t1xtt.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/txfonts/t1x
 tt.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/txfonts/tcxbtt.pfb></u
 sr/share/texlive/texmf-dist/fonts/type1/public/txfonts/tcxtt.pfb></usr/share/te
 xlive/texmf-dist/fonts/type1/urw/times/utmr8a.pfb>
-Output written on shapespyer.pdf (231 pages, 9382666 bytes).
+Output written on shapespyer.pdf (231 pages, 9381483 bytes).
 PDF statistics:
- 4026 PDF objects out of 4296 (max. 8388607)
+ 4027 PDF objects out of 4296 (max. 8388607)
  3659 compressed objects within 37 object streams
  1143 named destinations out of 1200 (max. 500000)
  1062 words of extra memory for PDF output out of 10000 (max. 10000000)

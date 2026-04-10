@@ -50,10 +50,10 @@ Let us see the outputs of the above command:
 
   $ ls out/configS*rod*
 
-  out/configS_SDS-CTA_frc50x50_rod_nmr178_lr15_rc11.94A_nt8.gro
-  out/configS_SDS-CTA_frc50x50_rod_nmr178_lr15_rc11.94A_nt8.gro.log
-  out/configS_SDS-CTA_frc50x50_rod_nmr178_lr15_rc11.94A_nt8.gro.inp.yaml
-  out/configS_SDS-CTA_frc50x50_rod_nmr178_lr15_rc11.94A_nt8.gro.yaml
+  out/configS_SDS-CTA_frc50x50_rod_nmr178_lr15_cr11.94A_nt8.gro
+  out/configS_SDS-CTA_frc50x50_rod_nmr178_lr15_cr11.94A_nt8.gro.log
+  out/configS_SDS-CTA_frc50x50_rod_nmr178_lr15_cr11.94A_nt8.gro.inp.yaml
+  out/configS_SDS-CTA_frc50x50_rod_nmr178_lr15_cr11.94A_nt8.gro.yaml
 
 Four output files are produced by `shape` tool:
 - ``.gro`` - the generated structure in GROMACS format

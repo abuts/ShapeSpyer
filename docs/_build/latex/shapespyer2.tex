@@ -65,6 +65,7 @@
 
 \usepackage{authblk}
 \renewcommand\Affilfont{\fontsize{11}{10}\selectfont\it}
+%\renewcommand\sphinxVerbatim{\fontsize{10}{9}}
 
 \title{shapespyer Documentation}
 \date{Apr 10, 2026}
@@ -1042,7 +1043,10 @@ It takes three mandatory arguments:
 \sphinxcode{\sphinxupquote{\sphinxhyphen{}\sphinxhyphen{}out \textless{}output\_file\_name\textgreater{}}}
 
 \sphinxAtStartPar
-\sphinxcode{\sphinxupquote{\sphinxhyphen{}\sphinxhyphen{}shape \textless{}shape\textgreater{}}}
+\sphinxcode{\sphinxupquote{\sphinxhyphen{}\sphinxhyphen{}rnames \textless{}rnames\textgreater{}}}
+
+\sphinxAtStartPar
+\sphinxcode{\sphinxupquote{\sphinxhyphen{}\sphinxhyphen{}stype \textless{}shape\textgreater{}}}
 
 \sphinxAtStartPar
 All other arguments are optional and control different \sphinxstyleemphasis{non\sphinxhyphen{}default} aspects of
@@ -1068,12 +1072,13 @@ the form of short or long arguments supplied with the relevant values where nece
 \section{Usage}
 \label{\detokenize{shape:usage}}
 \sphinxAtStartPar
-\sphinxstylestrong{shape \sphinxhyphen{}i \textless{}INP\textgreater{} \sphinxhyphen{}o \textless{}OUT\textgreater{} \sphinxhyphen{}s \textless{}SHAPE\textgreater{} {[}options{]}}
+\sphinxstylestrong{shape \sphinxhyphen{}i \textless{}INP\textgreater{} \sphinxhyphen{}o \textless{}OUT\textgreater{} \sphinxhyphen{}r \textless{}RNAMES\textgreater{} \sphinxhyphen{}s \textless{}SHAPE\textgreater{} {[}options{]}}
 
 \sphinxAtStartPar
 In order to see the help page, type the following command and press ‘Enter’.
 
 \begin{sphinxVerbatim}[commandchars=\\\{\}]
+\PYGZdl{} shape \PYGZhy{}h
 ============
 Notation :
 \PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}
@@ -1086,46 +1091,44 @@ VAL1?/VAL2? \PYGZhy{} values that are planned to be added (i.e. not supported ye
 \PYGZob{}*\PYGZcb{}         \PYGZhy{} no default value assumed
 ============
 
-usage: shape \PYGZhy{}i \PYGZlt{}INP\PYGZgt{} \PYGZhy{}o \PYGZlt{}OUT\PYGZgt{} \PYGZhy{}s \PYGZlt{}SHAPE\PYGZgt{} [options]
+usage: shape \PYGZhy{}i \PYGZlt{}INP\PYGZgt{} \PYGZhy{}o \PYGZlt{}OUT\PYGZgt{} \PYGZhy{}r \PYGZlt{}RNAMES\PYGZgt{} \PYGZhy{}s \PYGZlt{}SHAPE\PYGZgt{} [options]
 
 options:
-\PYGZhy{}h, \PYGZhy{}\PYGZhy{}help            show this help message and exit
-\PYGZhy{}y, \PYGZhy{}\PYGZhy{}yaml YAML       use a .yaml file to configure options
-\PYGZhy{}v, \PYGZhy{}\PYGZhy{}verbose         switch to verbose output with additional info
-\PYGZhy{}d, \PYGZhy{}\PYGZhy{}dio IODIR       directory or list of (two) directories for input/output files \PYGZob{}\PYGZsq{}.\PYGZsq{}*\PYGZcb{}; example: \PYGZsq{}input,output\PYGZsq{}
-\PYGZhy{}b, \PYGZhy{}\PYGZhy{}box IBOX        input file specifying box dimensions (3 values) or cell matrix (9 values) \PYGZob{}shape.box*/\PYGZlt{}name\PYGZgt{}.box\PYGZcb{}
-\PYGZhy{}i, \PYGZhy{}\PYGZhy{}inp IFILE       input configuration file containing molecule(s) coordinates \PYGZob{}config\PYGZus{}inp.gro*/\PYGZlt{}name\PYGZgt{}.gro/\PYGZlt{}name\PYGZgt{}.xyz/CONFIG(*)/FIELD(*)\PYGZcb{}
-\PYGZhy{}o, \PYGZhy{}\PYGZhy{}out ONAME       base name of the output configuration file without extension \PYGZob{}config\PYGZus{}out*\PYGZcb{}
-\PYGZhy{}x, \PYGZhy{}\PYGZhy{}xout OEXT       output configuration file extension \PYGZob{}.gro*/.xyz/.pdb/.dlp/.dlm\PYGZcb{}; .dlp/.dlm not used in filename
-\PYGZhy{}\PYGZhy{}shape SHAPE         DEPRECATED. Use \PYGZhy{}\PYGZhy{}stype instead. geometrical shape to create \PYGZob{}ring*/rod/ball/ves/lat/lat2/lat3/bilayer/monolayer\PYGZcb{}
-\PYGZhy{}s, \PYGZhy{}\PYGZhy{}stype STYPE     geometrical shape to create \PYGZob{}ring*/rod/ball/ves/lat/lat2/lat3/bilayer/monolayer\PYGZcb{}
-\PYGZhy{}f, \PYGZhy{}\PYGZhy{}fill FILL       type of molecules\PYGZsq{} placement for filling in the \PYGZsq{}ball\PYGZsq{} or \PYGZsq{}ves\PYGZsq{} structures \PYGZob{}rings*/fibo/mesh\PYGZcb{}
-\PYGZhy{}l, \PYGZhy{}\PYGZhy{}lring LRING     number of molecules in the largest ring within the output structure (\PYGZgt{}9) \PYGZob{}0*\PYGZcb{}
-\PYGZhy{}t, \PYGZhy{}\PYGZhy{}turns TURNS     number of full turns in a \PYGZsq{}rod\PYGZsq{}, i.e. stack of rings \PYGZob{}0*\PYGZcb{}
-\PYGZhy{}n, \PYGZhy{}\PYGZhy{}nmols NMOLS     number of molecules in the (inner) ball for \PYGZsq{}ball\PYGZsq{} or \PYGZsq{}ves\PYGZsq{} structures, for \PYGZsq{}fibo\PYGZsq{} filling only (\PYGZgt{}9) \PYGZob{}0*\PYGZcb{}
-\PYGZhy{}\PYGZhy{}layers LAYERS       number of (mono\PYGZhy{})layers in the output \PYGZsq{}ves\PYGZsq{} structure and scaling factors for dmin and layer radii \PYGZob{}1*\PYGZcb{}
-\PYGZhy{}\PYGZhy{}nside NSIDE         number of molecules on the side of a bilayer
-\PYGZhy{}\PYGZhy{}zsep ZSEP           xy distance between molecules in a bilayer
-\PYGZhy{}m, \PYGZhy{}\PYGZhy{}molids MOLIDS   list of molecule (residue) indices to pick up from input \PYGZob{}1*\PYGZcb{}; example: \PYGZsq{}1,3\PYGZsq{}
-\PYGZhy{}\PYGZhy{}rnames RNAMES       DEPRECATED. Use \PYGZsq{}\PYGZhy{}\PYGZhy{}resnames\PYGZsq{} instead. List of residue (molecule) names to pick up from input \PYGZob{}ANY*\PYGZcb{}; example: \PYGZsq{}SDS,CTAB\PYGZsq{}
-\PYGZhy{}r, \PYGZhy{}\PYGZhy{}resnames RESNAMES
-                        list of residue (molecule) names to pick up from input \PYGZob{}ANY*\PYGZcb{}; example: \PYGZsq{}SDS,CTAB\PYGZsq{}
-\PYGZhy{}\PYGZhy{}rcut RCUT           cutout radius or list of two radii for extracting a subset of nodes from the generated lattice (around the cetral node) \PYGZob{}0.25*, or [0.0,0.25] nm\PYGZcb{}
-\PYGZhy{}\PYGZhy{}rmin RMIN           radius or list of radii of inner bounding sphere(s) in the center of \PYGZsq{}ball\PYGZsq{}, \PYGZsq{}vesicle\PYGZsq{} or \PYGZsq{}rod\PYGZsq{} \PYGZob{}0.25* nm\PYGZcb{}
-\PYGZhy{}\PYGZhy{}dmin DMIN           minimum distance between \PYGZsq{}bone\PYGZsq{} atoms in the generated structure \PYGZob{}0.5 * nm\PYGZcb{}
-\PYGZhy{}\PYGZhy{}ldpd LDPD           DPD length scale of input/output configuration files in nm \PYGZob{}0.1 nm\PYGZcb{}; only needed for DL\PYGZus{}MESO
-\PYGZhy{}\PYGZhy{}origin ORIGIN       either COG, COM or COB (center of bounding box) is placed at the origin \PYGZob{}\PYGZsq{}cog\PYGZsq{}*,\PYGZsq{}com\PYGZsq{},\PYGZsq{}cob\PYGZsq{}\PYGZcb{}
-\PYGZhy{}\PYGZhy{}offset OFFSET       offset (shift) for the structure\PYGZsq{}s origin \PYGZob{}[0,0,0]*\PYGZcb{}
-\PYGZhy{}\PYGZhy{}alpha ALPHA         initial azimuth angle (in XY plane), for molecules on the \PYGZsq{}equator\PYGZsq{} ring (0,...,360) \PYGZob{}0.0* degrees\PYGZcb{}
-\PYGZhy{}\PYGZhy{}theta THETA         initial altitude angle (w.r.t. OZ axis), for molecules on the \PYGZsq{}equator\PYGZsq{} ring (0,...,180) \PYGZob{}0.0* degrees\PYGZcb{}
-\PYGZhy{}\PYGZhy{}sbuff SBUFF         solvation buffer size around the generated structure \PYGZob{}1.0* nm\PYGZcb{}
-\PYGZhy{}\PYGZhy{}fxz                 use \PYGZsq{}XZ\PYGZhy{}flattened\PYGZsq{} initial molecule orientation to minimise its \PYGZsq{}spread\PYGZsq{} along Y axis
-\PYGZhy{}\PYGZhy{}rev                 reverse \PYGZsq{}internal\PYGZsq{} \PYGZlt{}\PYGZhy{}\PYGZgt{} \PYGZsq{}external\PYGZsq{} atom indexing in each of the picked\PYGZhy{}up molecules
-\PYGZhy{}\PYGZhy{}frc FRC             DEPRECATED. Use \PYGZsq{}\PYGZhy{}\PYGZhy{}fracs\PYGZsq{} instead. Average fractions of the compounds in the structure; example: [0.4,0.6]
-\PYGZhy{}\PYGZhy{}fracs FRACS         average fractions of the compounds in the structure; example: [0.4,0.6]
-\PYGZhy{}\PYGZhy{}mint MINT           \PYGZsq{}interior\PYGZsq{} atom indices (one per input species), closer to the structure center \PYGZob{}1*\PYGZcb{}; example: \PYGZsq{}41,40\PYGZsq{}
-\PYGZhy{}\PYGZhy{}mext MEXT           \PYGZsq{}exterior\PYGZsq{} atom indices (one per input species), farther from the structure center \PYGZob{}2*\PYGZcb{}; example: \PYGZsq{}0,16\PYGZsq{}
-\PYGZhy{}\PYGZhy{}nl NL               3D lattice number or a list of 3 numbers, i.e. number of nodes in each dimension on a cubic 3D lattice \PYGZob{}1*\PYGZcb{}
+\PYGZhy{}h, \PYGZhy{}\PYGZhy{}help           show this help message and exit
+\PYGZhy{}y, \PYGZhy{}\PYGZhy{}yaml YAML      use a .yaml file to read\PYGZhy{}in options (instead of command line arguments)
+\PYGZhy{}v, \PYGZhy{}\PYGZhy{}verbose        switch to verbose output with additional info
+\PYGZhy{}d, \PYGZhy{}\PYGZhy{}dio IODIR      directory or list of two directories for input/output files \PYGZob{}\PYGZsq{}.\PYGZsq{}*\PYGZcb{}; example: \PYGZsq{}\PYGZhy{}\PYGZhy{}dio=inp,out\PYGZsq{}
+\PYGZhy{}b, \PYGZhy{}\PYGZhy{}box IBOX       input file specifying box dimensions (3 values) or cell matrix (9 values) \PYGZob{}shape.box*/\PYGZlt{}name\PYGZgt{}.box\PYGZcb{}
+\PYGZhy{}i, \PYGZhy{}\PYGZhy{}inp IFILE      input configuration file containing molecule(s) coordinates \PYGZob{}config\PYGZus{}inp.gro*/\PYGZlt{}finame\PYGZgt{}.gro/\PYGZlt{}finame\PYGZgt{}.xyz/CONFIG(*)/FIELD(*)\PYGZcb{}
+\PYGZhy{}o, \PYGZhy{}\PYGZhy{}out ONAME      base name of the output configuration file without extension \PYGZob{}config\PYGZus{}out*/\PYGZlt{}foname\PYGZgt{}.gro\PYGZcb{}
+\PYGZhy{}x, \PYGZhy{}\PYGZhy{}xout OEXT      output configuration file extension \PYGZob{}.gro*/.xyz/.pdb/.dlp/.dlm\PYGZcb{}; NOTE: .dlp/.dlm not used in filename
+\PYGZhy{}m, \PYGZhy{}\PYGZhy{}molids MOLIDS  list of residue (molecule) indices to pick up from input \PYGZob{}1*\PYGZcb{}; example: \PYGZsq{}\PYGZhy{}\PYGZhy{}molids=[1,3]\PYGZsq{}
+\PYGZhy{}r, \PYGZhy{}\PYGZhy{}rnames RNAMES  list of residue (molecule) names to pick up from input \PYGZob{}ANY*\PYGZcb{}; example: \PYGZsq{}SDS,CTAB\PYGZsq{}
+\PYGZhy{}\PYGZhy{}resnames RESNAMES  ALIAS for \PYGZsq{}\PYGZhy{}\PYGZhy{}rnames\PYGZsq{}: list of residue (molecule) names to pick up from input \PYGZob{}ANY*\PYGZcb{}; example: \PYGZsq{}SDS,CTAB\PYGZsq{}
+\PYGZhy{}s, \PYGZhy{}\PYGZhy{}stype STYPE    geometrical shape to create \PYGZob{}ring*/rod/ball/ves/bilayer/monolayer/lcub/lbcc/lfcc/lhcp\PYGZcb{}
+\PYGZhy{}l, \PYGZhy{}\PYGZhy{}lring LRING    number of molecules in the largest ring in the output structure (\PYGZgt{}9) \PYGZob{}0*\PYGZcb{}
+\PYGZhy{}t, \PYGZhy{}\PYGZhy{}turns TURNS    number of full turns in a \PYGZsq{}rod\PYGZsq{}, i.e. stack of rings \PYGZob{}0*\PYGZcb{}
+\PYGZhy{}f, \PYGZhy{}\PYGZhy{}fill FILL      type of molecules\PYGZsq{} placement for filling in the \PYGZsq{}ball\PYGZsq{} or \PYGZsq{}ves\PYGZsq{} structures \PYGZob{}rings*/fibo\PYGZcb{}
+\PYGZhy{}n, \PYGZhy{}\PYGZhy{}nmols NMOLS    number molecules (or list of \PYGZsh{}) to use for layer(s) in \PYGZsq{}ball\PYGZsq{} or \PYGZsq{}ves\PYGZsq{} structures (\PYGZsq{}\PYGZhy{}\PYGZhy{}fill=fibo\PYGZsq{} only) \PYGZob{}10*\PYGZcb{}
+\PYGZhy{}\PYGZhy{}mint MINT          \PYGZsq{}interior\PYGZsq{} atom indices (one per input species), closer to the structure center \PYGZob{}0*\PYGZcb{}; example: \PYGZsq{}41,40\PYGZsq{}
+\PYGZhy{}\PYGZhy{}mext MEXT          \PYGZsq{}exterior\PYGZsq{} atom indices (one per input species), farther from the structure center \PYGZob{}N\PYGZhy{}1*\PYGZcb{}; example: \PYGZsq{}0,16\PYGZsq{}
+\PYGZhy{}\PYGZhy{}dmin DMIN          minimum distance between \PYGZsq{}bone\PYGZsq{} atoms in the generated structure \PYGZob{}0.5* nm\PYGZcb{}
+\PYGZhy{}\PYGZhy{}rmin RMIN          radius or list of radii of inner bounding sphere(s) in the center of \PYGZsq{}ball\PYGZsq{}, \PYGZsq{}ves\PYGZsq{} or \PYGZsq{}rod\PYGZsq{} \PYGZob{}0.25* nm\PYGZcb{}
+\PYGZhy{}\PYGZhy{}layers LAYERS      number of (mono\PYGZhy{})layers in the output \PYGZsq{}ves\PYGZsq{} structure and scaling factors for \PYGZsq{}dmin\PYGZsq{} and \PYGZsq{}rmin\PYGZsq{} \PYGZob{}1*, [1,1,1]\PYGZcb{}
+\PYGZhy{}\PYGZhy{}frc FRC            average fractions of the input compounds in the structure
+\PYGZhy{}\PYGZhy{}fracs FRACS        ALIAS for \PYGZsq{}\PYGZhy{}\PYGZhy{}frc\PYGZsq{}: average fractions of the compounds in the structure; example: \PYGZsq{}[0.4,0.6]\PYGZsq{}
+\PYGZhy{}\PYGZhy{}sbuff SBUFF        solvation buffer size around the generated structure \PYGZob{}1.0* nm\PYGZcb{}
+\PYGZhy{}\PYGZhy{}origin ORIGIN      either COG, COM or COB (center of bounding box) to be placed at the origin \PYGZob{}\PYGZsq{}cog\PYGZsq{}*,\PYGZsq{}com\PYGZsq{},\PYGZsq{}cob\PYGZsq{}\PYGZcb{}
+\PYGZhy{}\PYGZhy{}offset OFFSET      offset (shift) for the structure\PYGZsq{}s origin \PYGZob{}[0,0,0]*\PYGZcb{}
+\PYGZhy{}\PYGZhy{}alpha ALPHA        initial azimuth angle (in XY plane), for molecules on the \PYGZsq{}equator\PYGZsq{} ring (0,...,360) \PYGZob{}0.0* degrees\PYGZcb{}
+\PYGZhy{}\PYGZhy{}theta THETA        initial altitude angle (towards OZ axis), for molecules on the \PYGZsq{}equator\PYGZsq{} ring (0,...,180) \PYGZob{}0.0* degrees\PYGZcb{}
+\PYGZhy{}\PYGZhy{}nside NSIDE        number of molecules on the side of a bilayer
+\PYGZhy{}\PYGZhy{}zsep ZSEP          minimum z\PYGZhy{}separation between molecules in different leaflets of a bilayer
+\PYGZhy{}\PYGZhy{}ldpd LDPD          DPD length scale of input/output configuration files in nm \PYGZob{}0.1 nm\PYGZcb{}; only needed for DL\PYGZus{}MESO
+\PYGZhy{}\PYGZhy{}fxz                use \PYGZsq{}XZ\PYGZhy{}flattened\PYGZsq{} initial molecule orientation to minimise its tangential \PYGZsq{}spread\PYGZsq{}
+\PYGZhy{}\PYGZhy{}rev                reverse \PYGZsq{}internal\PYGZsq{} \PYGZlt{}\PYGZhy{}\PYGZgt{} \PYGZsq{}external\PYGZsq{} atom indexing in all picked\PYGZhy{}up molecules
+\PYGZhy{}\PYGZhy{}nl NL              single number or a list of 3 numbers for repeating lattice unit cells \PYGZob{}1*\PYGZcb{}
+\PYGZhy{}\PYGZhy{}rcut RCUT          cutout radius or two radii for extracting a subset of nodes from the generated lattice (around the central node) \PYGZob{}0.25* nm\PYGZcb{}
 
 End of help (nothing done)
 \end{sphinxVerbatim}
@@ -1589,7 +1592,7 @@ will contain the coordinates of all the generated molecules placed in the reques
 configuration;
 
 \sphinxAtStartPar
-\sphinxstylestrong{\sphinxhyphen{}s} stands for the \sphinxstyleemphasis{shape} specification, which takes \sphinxstylestrong{ring} as an argument in this case;
+\sphinxstylestrong{\sphinxhyphen{}s} stands for the \sphinxstyleemphasis{stype} (shape type) specification, which takes \sphinxstylestrong{ring} as an argument in this case;
 
 \sphinxAtStartPar
 \sphinxstylestrong{\sphinxhyphen{}r} stands for the \sphinxstyleemphasis{residue name(s)} to be found and matched in the input configuration file
@@ -1632,7 +1635,7 @@ Along the Z axiz:
 Compare this configuration with the one generated for the second SDS sample input:
 
 \begin{sphinxVerbatim}[commandchars=\\\{\}]
-\PYGZdl{} shape \PYGZhy{}\PYGZhy{}dio=inp,out \PYGZhy{}i SDS\PYGZhy{}single2.gro \PYGZhy{}o config2 \PYGZhy{}x .gro \PYGZhy{}\PYGZhy{}shape=\PYGZsq{}ring\PYGZsq{} \PYGZhy{}r SDS \PYGZhy{}l 16 \PYGZgt{} shape\PYGZus{}ring\PYGZus{}for\PYGZus{}SDS\PYGZhy{}single2\PYGZus{}l16.log
+\PYGZdl{} shape \PYGZhy{}\PYGZhy{}dio=inp,out \PYGZhy{}i SDS\PYGZhy{}single2.gro \PYGZhy{}o config2 \PYGZhy{}x .gro \PYGZhy{}s \PYGZsq{}ring\PYGZsq{} \PYGZhy{}r SDS \PYGZhy{}l 16 \PYGZgt{} shape\PYGZus{}ring\PYGZus{}for\PYGZus{}SDS\PYGZhy{}single2\PYGZus{}l16.log
 \end{sphinxVerbatim}
 \begin{enumerate}
 \sphinxsetlistlabels{\alph}{enumi}{enumii}{}{)}%
@@ -1665,8 +1668,8 @@ There is, however, option \sphinxcode{\sphinxupquote{\sphinxhyphen{}\sphinxhyphe
 the molecules’ thickness in Z dimension, even when the original molecular configuration is not straight:
 
 \begin{sphinxVerbatim}[commandchars=\\\{\}]
-\PYGZdl{} shape \PYGZhy{}\PYGZhy{}dio=inp,out \PYGZhy{}i SDS\PYGZhy{}single1.gro \PYGZhy{}o config1 \PYGZhy{}x .gro \PYGZhy{}\PYGZhy{}shape=\PYGZsq{}ring\PYGZsq{} \PYGZhy{}r SDS \PYGZhy{}l 16 \PYGZhy{}\PYGZhy{}fxz \PYGZgt{} shape\PYGZus{}ring\PYGZus{}for\PYGZus{}SDS\PYGZhy{}single1\PYGZus{}l16\PYGZus{}fxz.log
-\PYGZdl{} shape \PYGZhy{}\PYGZhy{}dio=inp,out \PYGZhy{}i SDS\PYGZhy{}single2.gro \PYGZhy{}o config2 \PYGZhy{}x .gro \PYGZhy{}\PYGZhy{}shape=\PYGZsq{}ring\PYGZsq{} \PYGZhy{}r SDS \PYGZhy{}l 16 \PYGZhy{}\PYGZhy{}fxz \PYGZgt{} shape\PYGZus{}ring\PYGZus{}for\PYGZus{}SDS\PYGZhy{}single2\PYGZus{}l16\PYGZus{}fxz.log
+\PYGZdl{} shape \PYGZhy{}\PYGZhy{}dio=inp,out \PYGZhy{}i SDS\PYGZhy{}single1.gro \PYGZhy{}o config1 \PYGZhy{}x .gro \PYGZhy{}s \PYGZsq{}ring\PYGZsq{} \PYGZhy{}r SDS \PYGZhy{}l 16 \PYGZhy{}\PYGZhy{}fxz \PYGZgt{} shape\PYGZus{}ring\PYGZus{}for\PYGZus{}SDS\PYGZhy{}single1\PYGZus{}l16\PYGZus{}fxz.log
+\PYGZdl{} shape \PYGZhy{}\PYGZhy{}dio=inp,out \PYGZhy{}i SDS\PYGZhy{}single2.gro \PYGZhy{}o config2 \PYGZhy{}x .gro \PYGZhy{}s \PYGZsq{}ring\PYGZsq{} \PYGZhy{}r SDS \PYGZhy{}l 16 \PYGZhy{}\PYGZhy{}fxz \PYGZgt{} shape\PYGZus{}ring\PYGZus{}for\PYGZus{}SDS\PYGZhy{}single2\PYGZus{}l16\PYGZus{}fxz.log
 \end{sphinxVerbatim}
 \begin{enumerate}
 \sphinxsetlistlabels{\alph}{enumi}{enumii}{}{)}%
@@ -1692,7 +1695,7 @@ Sample2 along the Z axiz:
 Compare the previous configurations with the outcome of the following command:
 
 \begin{sphinxVerbatim}[commandchars=\\\{\}]
-\PYGZdl{} shape \PYGZhy{}\PYGZhy{}dio=inp,out \PYGZhy{}i config\PYGZus{}SO4C12\PYGZus{}smiles\PYGZus{}az.gro \PYGZhy{}o configS \PYGZhy{}x .gro \PYGZhy{}\PYGZhy{}shape=\PYGZsq{}ring\PYGZsq{} \PYGZhy{}r SDS \PYGZhy{}l 16 \PYGZhy{}\PYGZhy{}mint=41 \PYGZhy{}\PYGZhy{}mext=0 \PYGZgt{} shape\PYGZus{}ring\PYGZus{}for\PYGZus{}SO4C12\PYGZhy{}smiles\PYGZus{}lr16\PYGZus{}mint41.log
+\PYGZdl{} shape \PYGZhy{}\PYGZhy{}dio=inp,out \PYGZhy{}i config\PYGZus{}SO4C12\PYGZus{}smiles\PYGZus{}az.gro \PYGZhy{}o configS \PYGZhy{}x .gro \PYGZhy{}s \PYGZsq{}ring\PYGZsq{} \PYGZhy{}r SDS \PYGZhy{}l 16 \PYGZhy{}\PYGZhy{}mint=41 \PYGZhy{}\PYGZhy{}mext=0 \PYGZgt{} shape\PYGZus{}ring\PYGZus{}for\PYGZus{}SO4C12\PYGZhy{}smiles\PYGZus{}lr16\PYGZus{}mint41.log
 \end{sphinxVerbatim}
 \begin{enumerate}
 \sphinxsetlistlabels{\alph}{enumi}{enumii}{}{)}%

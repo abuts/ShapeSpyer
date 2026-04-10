@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.3.12)  10 APR 2026 14:48
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.3.12)  10 APR 2026 17:44
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1017,11 +1017,11 @@ Chapter 4.
 [15
 
 ]
-Underfull \vbox (badness 10000) detected at line 1113
+Underfull \vbox (badness 10000) detected at line 1115
  []
 
 
-Underfull \vbox (badness 10000) detected at line 1113
+Underfull \vbox (badness 10000) detected at line 1115
  []
 
 
@@ -1107,12 +1107,12 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 <SDS-ring1-N16.png, id=657, 168.63pt x 168.63pt>
 File: SDS-ring1-N16.png Graphic file (type png)
 <use SDS-ring1-N16.png>
-Package pdftex.def Info: SDS-ring1-N16.png  used on input line 1601.
+Package pdftex.def Info: SDS-ring1-N16.png  used on input line 1603.
 (pdftex.def)             Requested size: 225.84229pt x 225.84721pt.
 <SDS-ring1-N16-z0.png, id=659, 168.63pt x 108.405pt>
 File: SDS-ring1-N16-z0.png Graphic file (type png)
 <use SDS-ring1-N16-z0.png>
-Package pdftex.def Info: SDS-ring1-N16-z0.png  used on input line 1611.
+Package pdftex.def Info: SDS-ring1-N16-z0.png  used on input line 1613.
 (pdftex.def)             Requested size: 225.84229pt x 145.18748pt.
 
 
@@ -1127,12 +1127,12 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 <SDS-ring2-N16.png, id=667, 130.086pt x 130.086pt>
 File: SDS-ring2-N16.png Graphic file (type png)
 <use SDS-ring2-N16.png>
-Package pdftex.def Info: SDS-ring2-N16.png  used on input line 1627.
+Package pdftex.def Info: SDS-ring2-N16.png  used on input line 1629.
 (pdftex.def)             Requested size: 225.84229pt x 225.85352pt.
 <SDS-ring2-N16-z0.png, id=668, 122.859pt x 84.315pt>
 File: SDS-ring2-N16-z0.png Graphic file (type png)
 <use SDS-ring2-N16-z0.png>
-Package pdftex.def Info: SDS-ring2-N16-z0.png  used on input line 1637.
+Package pdftex.def Info: SDS-ring2-N16-z0.png  used on input line 1639.
 (pdftex.def)             Requested size: 225.84229pt x 155.00764pt.
 
 
@@ -1147,17 +1147,17 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 <SDS-ring1-N16-fxz-z0.png, id=679, 168.63pt x 108.405pt>
 File: SDS-ring1-N16-fxz-z0.png Graphic file (type png)
 <use SDS-ring1-N16-fxz-z0.png>
-Package pdftex.def Info: SDS-ring1-N16-fxz-z0.png  used on input line 1661.
+Package pdftex.def Info: SDS-ring1-N16-fxz-z0.png  used on input line 1663.
 (pdftex.def)             Requested size: 225.84229pt x 145.18748pt.
 <SDS-ring2-N16-fxz-z0.png, id=680, 168.63pt x 108.405pt>
 File: SDS-ring2-N16-fxz-z0.png Graphic file (type png)
 <use SDS-ring2-N16-fxz-z0.png>
-Package pdftex.def Info: SDS-ring2-N16-fxz-z0.png  used on input line 1671.
+Package pdftex.def Info: SDS-ring2-N16-fxz-z0.png  used on input line 1673.
 (pdftex.def)             Requested size: 225.84229pt x 145.18748pt.
 <SDS-ringS-N16.png, id=681, 132.495pt x 128.8815pt>
 File: SDS-ringS-N16.png Graphic file (type png)
 <use SDS-ringS-N16.png>
-Package pdftex.def Info: SDS-ringS-N16.png  used on input line 1687.
+Package pdftex.def Info: SDS-ringS-N16.png  used on input line 1689.
 (pdftex.def)             Requested size: 225.84229pt x 219.69937pt.
 
 
@@ -1172,7 +1172,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 <SDS-ringS-N16-z0.png, id=691, 134.904pt x 61.4295pt>
 File: SDS-ringS-N16-z0.png Graphic file (type png)
 <use SDS-ringS-N16-z0.png>
-Package pdftex.def Info: SDS-ringS-N16-z0.png  used on input line 1697.
+Package pdftex.def Info: SDS-ringS-N16-z0.png  used on input line 1699.
 (pdftex.def)             Requested size: 225.84229pt x 102.84839pt.
 
 
@@ -1187,13 +1187,13 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 <SDS62-NAT62-wTIP3-eq0-ini.png, id=699, 180.675pt x 180.675pt>
 File: SDS62-NAT62-wTIP3-eq0-ini.png Graphic file (type png)
 <use SDS62-NAT62-wTIP3-eq0-ini.png>
-Package pdftex.def Info: SDS62-NAT62-wTIP3-eq0-ini.png  used on input line 1745
+Package pdftex.def Info: SDS62-NAT62-wTIP3-eq0-ini.png  used on input line 1747
 .
 (pdftex.def)             Requested size: 225.84229pt x 225.84317pt.
 <SDS-rodS-N16-dmin4A-fxz.png, id=700, 168.63pt x 236.082pt>
 File: SDS-rodS-N16-dmin4A-fxz.png Graphic file (type png)
 <use SDS-rodS-N16-dmin4A-fxz.png>
-Package pdftex.def Info: SDS-rodS-N16-dmin4A-fxz.png  used on input line 1763.
+Package pdftex.def Info: SDS-rodS-N16-dmin4A-fxz.png  used on input line 1765.
 (pdftex.def)             Requested size: 225.84229pt x 316.18611pt.
 
 
@@ -1263,7 +1263,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 File: SDS62-NAT62-wTIP3-eq05-GyrRXYZ.png Graphic file (type png)
 <use SDS62-NAT62-wTIP3-eq05-GyrRXYZ.png>
 Package pdftex.def Info: SDS62-NAT62-wTIP3-eq05-GyrRXYZ.png  used on input line
- 2129.
+ 2131.
 (pdftex.def)             Requested size: 451.68457pt x 349.03635pt.
 
 
@@ -1299,7 +1299,7 @@ File: SDS62-NAT62-wTIP3-eq0-CC-PBC_TIP3-rw2.0nm-yh-xz0.png Graphic file (type p
 ng)
 <use SDS62-NAT62-wTIP3-eq0-CC-PBC_TIP3-rw2.0nm-yh-xz0.png>
 Package pdftex.def Info: SDS62-NAT62-wTIP3-eq0-CC-PBC_TIP3-rw2.0nm-yh-xz0.png  
-used on input line 2210.
+used on input line 2212.
 (pdftex.def)             Requested size: 301.12305pt x 301.1278pt.
 
 
@@ -1311,11 +1311,11 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
 
 [40 <./SDS62-NAT62-wTIP3-eq0-CC-PBC_TIP3-rw2.0nm-yh-xz0.png>]
-Underfull \vbox (badness 10000) detected at line 2299
+Underfull \vbox (badness 10000) detected at line 2301
  []
 
 
-Underfull \vbox (badness 10000) detected at line 2299
+Underfull \vbox (badness 10000) detected at line 2301
  []
 
 
@@ -1341,7 +1341,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 File: SDS62-NAT62-wTIP3-eq05-CC-PBC_TIP3-Rc-NMOLS.png Graphic file (type png)
 <use SDS62-NAT62-wTIP3-eq05-CC-PBC_TIP3-Rc-NMOLS.png>
 Package pdftex.def Info: SDS62-NAT62-wTIP3-eq05-CC-PBC_TIP3-Rc-NMOLS.png  used 
-on input line 2348.
+on input line 2350.
 (pdftex.def)             Requested size: 451.68457pt x 349.03635pt.
 
 
@@ -1359,7 +1359,7 @@ File: SDS62-NAT62-wTIP3-eq0-CC-PBC_TIP3-rw2.0nm-yh-xz.png Graphic file (type pn
 g)
 <use SDS62-NAT62-wTIP3-eq0-CC-PBC_TIP3-rw2.0nm-yh-xz.png>
 Package pdftex.def Info: SDS62-NAT62-wTIP3-eq0-CC-PBC_TIP3-rw2.0nm-yh-xz.png  u
-sed on input line 2357.
+sed on input line 2359.
 (pdftex.def)             Requested size: 301.12305pt x 301.12424pt.
 
 
@@ -1377,7 +1377,7 @@ File: SDS62-NAT62-wTIP3-eq1-CC-PBC_TIP3-rw2.0nm-yh-xz.png Graphic file (type pn
 g)
 <use SDS62-NAT62-wTIP3-eq1-CC-PBC_TIP3-rw2.0nm-yh-xz.png>
 Package pdftex.def Info: SDS62-NAT62-wTIP3-eq1-CC-PBC_TIP3-rw2.0nm-yh-xz.png  u
-sed on input line 2362.
+sed on input line 2364.
 (pdftex.def)             Requested size: 301.12305pt x 301.12424pt.
 <SDS62-NAT62-wTIP3-eq2-CC-PBC_TIP3-rw2.0nm-yh-xz.png, id=775, 192.72pt x 192.72
 pt>
@@ -1385,7 +1385,7 @@ File: SDS62-NAT62-wTIP3-eq2-CC-PBC_TIP3-rw2.0nm-yh-xz.png Graphic file (type pn
 g)
 <use SDS62-NAT62-wTIP3-eq2-CC-PBC_TIP3-rw2.0nm-yh-xz.png>
 Package pdftex.def Info: SDS62-NAT62-wTIP3-eq2-CC-PBC_TIP3-rw2.0nm-yh-xz.png  u
-sed on input line 2367.
+sed on input line 2369.
 (pdftex.def)             Requested size: 301.12305pt x 301.12424pt.
 
 
@@ -1404,7 +1404,7 @@ File: SDS62-NAT62-wTIP3-eq3-CC-PBC_TIP3-rw2.0nm-yh-xz.png Graphic file (type pn
 g)
 <use SDS62-NAT62-wTIP3-eq3-CC-PBC_TIP3-rw2.0nm-yh-xz.png>
 Package pdftex.def Info: SDS62-NAT62-wTIP3-eq3-CC-PBC_TIP3-rw2.0nm-yh-xz.png  u
-sed on input line 2372.
+sed on input line 2374.
 (pdftex.def)             Requested size: 301.12305pt x 301.12424pt.
 
 
@@ -1425,7 +1425,7 @@ Chapter 7.
 File: SDS-CTAB10-rodS-N15-t8-T178-88x90-z0.png Graphic file (type png)
 <use SDS-CTAB10-rodS-N15-t8-T178-88x90-z0.png>
 Package pdftex.def Info: SDS-CTAB10-rodS-N15-t8-T178-88x90-z0.png  used on inpu
-t line 2476.
+t line 2478.
 (pdftex.def)             Requested size: 225.84229pt x 293.62242pt.
 
 
@@ -1441,10 +1441,10 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 File: SDS-CTAB10-rodS-N15-t8-T178-88x90-xy.png Graphic file (type png)
 <use SDS-CTAB10-rodS-N15-t8-T178-88x90-xy.png>
 Package pdftex.def Info: SDS-CTAB10-rodS-N15-t8-T178-88x90-xy.png  used on inpu
-t line 2486.
+t line 2488.
 (pdftex.def)             Requested size: 225.84229pt x 251.90446pt.
 
-Overfull \vbox (1.84213pt too high) detected at line 2504
+Overfull \vbox (1.84213pt too high) detected at line 2506
  []
 
 
@@ -1461,13 +1461,13 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 File: SDS-CTAB10-rodS-N15-t8-T168-83x85-z0.png Graphic file (type png)
 <use SDS-CTAB10-rodS-N15-t8-T168-83x85-z0.png>
 Package pdftex.def Info: SDS-CTAB10-rodS-N15-t8-T168-83x85-z0.png  used on inpu
-t line 2517.
+t line 2519.
 (pdftex.def)             Requested size: 225.84229pt x 289.10512pt.
 <SDS-CTAB10-rodS-N15-t8-T168-83x85-xy.png, id=809, 125.268pt x 137.313pt>
 File: SDS-CTAB10-rodS-N15-t8-T168-83x85-xy.png Graphic file (type png)
 <use SDS-CTAB10-rodS-N15-t8-T168-83x85-xy.png>
 Package pdftex.def Info: SDS-CTAB10-rodS-N15-t8-T168-83x85-xy.png  used on inpu
-t line 2527.
+t line 2529.
 (pdftex.def)             Requested size: 225.84229pt x 247.56128pt.
 
 
@@ -1483,7 +1483,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 File: configL_SDS-CTA_lcub_nl-1x1x1_VMD-3DS.png Graphic file (type png)
 <use configL_SDS-CTA_lcub_nl-1x1x1_VMD-3DS.png>
 Package pdftex.def Info: configL_SDS-CTA_lcub_nl-1x1x1_VMD-3DS.png  used on inp
-ut line 2574.
+ut line 2576.
 (pdftex.def)             Requested size: 376.40381pt x 376.42982pt.
 
 
@@ -1499,7 +1499,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 File: configL_SDS-CTA_lbcc_nl-1x1x1_VMD-3DS.png Graphic file (type png)
 <use configL_SDS-CTA_lbcc_nl-1x1x1_VMD-3DS.png>
 Package pdftex.def Info: configL_SDS-CTA_lbcc_nl-1x1x1_VMD-3DS.png  used on inp
-ut line 2584.
+ut line 2586.
 (pdftex.def)             Requested size: 376.40381pt x 376.42982pt.
 
 
@@ -1515,7 +1515,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 File: configL_SDS-CTA_lfcc_nl-1x1x1_VMD-3DS.png Graphic file (type png)
 <use configL_SDS-CTA_lfcc_nl-1x1x1_VMD-3DS.png>
 Package pdftex.def Info: configL_SDS-CTA_lfcc_nl-1x1x1_VMD-3DS.png  used on inp
-ut line 2594.
+ut line 2596.
 (pdftex.def)             Requested size: 376.40381pt x 376.42982pt.
 
 
@@ -1531,7 +1531,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 File: configL_SDS-CTA_lhcp_nl-1x1x1_VMD-3DS.png Graphic file (type png)
 <use configL_SDS-CTA_lhcp_nl-1x1x1_VMD-3DS.png>
 Package pdftex.def Info: configL_SDS-CTA_lhcp_nl-1x1x1_VMD-3DS.png  used on inp
-ut line 2604.
+ut line 2606.
 (pdftex.def)             Requested size: 376.40381pt x 376.42982pt.
 
 
@@ -1549,7 +1549,7 @@ File: configL_SDS-CTA_lcub_nl-2x2x2_VMD-XY_CPK-gapsS.png Graphic file (type png
 )
 <use configL_SDS-CTA_lcub_nl-2x2x2_VMD-XY_CPK-gapsS.png>
 Package pdftex.def Info: configL_SDS-CTA_lcub_nl-2x2x2_VMD-XY_CPK-gapsS.png  us
-ed on input line 2629.
+ed on input line 2631.
 (pdftex.def)             Requested size: 376.40381pt x 376.42982pt.
 
 
@@ -1565,7 +1565,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 File: configL_SDS-CTA_lcub_nl-2x2x2_VMD-ZXS.png Graphic file (type png)
 <use configL_SDS-CTA_lcub_nl-2x2x2_VMD-ZXS.png>
 Package pdftex.def Info: configL_SDS-CTA_lcub_nl-2x2x2_VMD-ZXS.png  used on inp
-ut line 2639.
+ut line 2641.
 (pdftex.def)             Requested size: 376.40381pt x 376.42982pt.
 
 
@@ -1581,7 +1581,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 File: configL_SDS-CTA_lcub_nl-2x2x2_VMD-ZX_PBCS.png Graphic file (type png)
 <use configL_SDS-CTA_lcub_nl-2x2x2_VMD-ZX_PBCS.png>
 Package pdftex.def Info: configL_SDS-CTA_lcub_nl-2x2x2_VMD-ZX_PBCS.png  used on
- input line 2648.
+ input line 2650.
 (pdftex.def)             Requested size: 376.40381pt x 376.42982pt.
 
 
@@ -1599,7 +1599,7 @@ File: configL_SDS-CTA_lcub_nl-2x2x2_azml30_altu60_VMD-3DS.png Graphic file (typ
 e png)
 <use configL_SDS-CTA_lcub_nl-2x2x2_azml30_altu60_VMD-3DS.png>
 Package pdftex.def Info: configL_SDS-CTA_lcub_nl-2x2x2_azml30_altu60_VMD-3DS.pn
-g  used on input line 2669.
+g  used on input line 2671.
 (pdftex.def)             Requested size: 376.40381pt x 376.42982pt.
 
 
@@ -1626,7 +1626,7 @@ File: configL_SDS_lcub_nl-3x3x3_rc1.5CU_offs-x0y0z0A_VMD_3DS.png Graphic file (
 type png)
 <use configL_SDS_lcub_nl-3x3x3_rc1.5CU_offs-x0y0z0A_VMD_3DS.png>
 Package pdftex.def Info: configL_SDS_lcub_nl-3x3x3_rc1.5CU_offs-x0y0z0A_VMD_3DS
-.png  used on input line 2716.
+.png  used on input line 2718.
 (pdftex.def)             Requested size: 376.40381pt x 376.43378pt.
 <configL_SDS_lcub_nl-3x3x3_rc1.25CU_offs-x0y0z0A_VMD_3DS.png, id=873, 310.83871
 pt x 310.83871pt>
@@ -1634,7 +1634,7 @@ File: configL_SDS_lcub_nl-3x3x3_rc1.25CU_offs-x0y0z0A_VMD_3DS.png Graphic file
 (type png)
 <use configL_SDS_lcub_nl-3x3x3_rc1.25CU_offs-x0y0z0A_VMD_3DS.png>
 Package pdftex.def Info: configL_SDS_lcub_nl-3x3x3_rc1.25CU_offs-x0y0z0A_VMD_3D
-S.png  used on input line 2725.
+S.png  used on input line 2727.
 (pdftex.def)             Requested size: 376.40381pt x 376.43378pt.
 
 
@@ -1652,7 +1652,7 @@ File: configL_SDS_lcub_nl-3x3x2_rc1.25CU_offs-x0y0z0A_VMD_3DS.png Graphic file
 (type png)
 <use configL_SDS_lcub_nl-3x3x2_rc1.25CU_offs-x0y0z0A_VMD_3DS.png>
 Package pdftex.def Info: configL_SDS_lcub_nl-3x3x2_rc1.25CU_offs-x0y0z0A_VMD_3D
-S.png  used on input line 2739.
+S.png  used on input line 2741.
 (pdftex.def)             Requested size: 376.40381pt x 376.43378pt.
 
 
@@ -1670,7 +1670,7 @@ File: configL_SDS_lbcc_nl-3x3x3_rc1.5CU_offs-x0y0z0A_VMD_XY-3DS.png Graphic fil
 e (type png)
 <use configL_SDS_lbcc_nl-3x3x3_rc1.5CU_offs-x0y0z0A_VMD_XY-3DS.png>
 Package pdftex.def Info: configL_SDS_lbcc_nl-3x3x3_rc1.5CU_offs-x0y0z0A_VMD_XY-
-3DS.png  used on input line 2750.
+3DS.png  used on input line 2752.
 (pdftex.def)             Requested size: 376.40381pt x 376.43378pt.
 
 
@@ -1688,7 +1688,7 @@ File: configL_SDS_lbcc_nl-3x3x3_rc1.25CU_offs-x0y0z0A_VMD_3DS.png Graphic file
 (type png)
 <use configL_SDS_lbcc_nl-3x3x3_rc1.25CU_offs-x0y0z0A_VMD_3DS.png>
 Package pdftex.def Info: configL_SDS_lbcc_nl-3x3x3_rc1.25CU_offs-x0y0z0A_VMD_3D
-S.png  used on input line 2755.
+S.png  used on input line 2757.
 (pdftex.def)             Requested size: 376.40381pt x 376.43378pt.
 
 
@@ -1706,7 +1706,7 @@ File: configL_SDS_lbcc_nl-3x3x3_rc1.25CU_offs-x0y0z0A_VMD_3D2S.png Graphic file
  (type png)
 <use configL_SDS_lbcc_nl-3x3x3_rc1.25CU_offs-x0y0z0A_VMD_3D2S.png>
 Package pdftex.def Info: configL_SDS_lbcc_nl-3x3x3_rc1.25CU_offs-x0y0z0A_VMD_3D
-2S.png  used on input line 2760.
+2S.png  used on input line 2762.
 (pdftex.def)             Requested size: 376.40381pt x 376.43378pt.
 
 
@@ -1724,7 +1724,7 @@ File: configL_SDS_lbcc_nl-3x3x3_rc0.75-1.25CU_offs-x0y0z0A_VMD_3DS.png Graphic
 file (type png)
 <use configL_SDS_lbcc_nl-3x3x3_rc0.75-1.25CU_offs-x0y0z0A_VMD_3DS.png>
 Package pdftex.def Info: configL_SDS_lbcc_nl-3x3x3_rc0.75-1.25CU_offs-x0y0z0A_V
-MD_3DS.png  used on input line 2765.
+MD_3DS.png  used on input line 2767.
 (pdftex.def)             Requested size: 376.40381pt x 376.43378pt.
 
 
@@ -1742,7 +1742,7 @@ File: configL_SDS_lfcc_nl-3x3x3_rc1.25CU_offs-x0y0z0A_VMD_XY-3DS.png Graphic fi
 le (type png)
 <use configL_SDS_lfcc_nl-3x3x3_rc1.25CU_offs-x0y0z0A_VMD_XY-3DS.png>
 Package pdftex.def Info: configL_SDS_lfcc_nl-3x3x3_rc1.25CU_offs-x0y0z0A_VMD_XY
--3DS.png  used on input line 2776.
+-3DS.png  used on input line 2778.
 (pdftex.def)             Requested size: 376.40381pt x 376.43378pt.
 
 
@@ -1760,7 +1760,7 @@ File: configL_SDS_lfcc_nl-3x3x3_rc1.25CU_offs-x0y0z0A_VMD_XYZ-3DS.png Graphic f
 ile (type png)
 <use configL_SDS_lfcc_nl-3x3x3_rc1.25CU_offs-x0y0z0A_VMD_XYZ-3DS.png>
 Package pdftex.def Info: configL_SDS_lfcc_nl-3x3x3_rc1.25CU_offs-x0y0z0A_VMD_XY
-Z-3DS.png  used on input line 2781.
+Z-3DS.png  used on input line 2783.
 (pdftex.def)             Requested size: 376.40381pt x 376.43378pt.
 
 
@@ -1778,7 +1778,7 @@ File: configL_SDS_lfcc_nl-3x3x3_rc0.99CU_offs-x0y0z0A_VMD_XY-3DS.png Graphic fi
 le (type png)
 <use configL_SDS_lfcc_nl-3x3x3_rc0.99CU_offs-x0y0z0A_VMD_XY-3DS.png>
 Package pdftex.def Info: configL_SDS_lfcc_nl-3x3x3_rc0.99CU_offs-x0y0z0A_VMD_XY
--3DS.png  used on input line 2786.
+-3DS.png  used on input line 2788.
 (pdftex.def)             Requested size: 376.40381pt x 376.43378pt.
 
 
@@ -1796,7 +1796,7 @@ File: configL_SDS_lfcc_nl-3x3x3_rc0.99CU_offs-x0y0z0A_VMD_YZX-3DS.png Graphic f
 ile (type png)
 <use configL_SDS_lfcc_nl-3x3x3_rc0.99CU_offs-x0y0z0A_VMD_YZX-3DS.png>
 Package pdftex.def Info: configL_SDS_lfcc_nl-3x3x3_rc0.99CU_offs-x0y0z0A_VMD_YZ
-X-3DS.png  used on input line 2791.
+X-3DS.png  used on input line 2793.
 (pdftex.def)             Requested size: 376.40381pt x 376.43378pt.
 
 
@@ -1814,7 +1814,7 @@ File: configL_SDS_lfcc_nl-3x3x3_rc0.99CU_offs-x0y0z0A_VMD_XYZ2-3DS.png Graphic
 file (type png)
 <use configL_SDS_lfcc_nl-3x3x3_rc0.99CU_offs-x0y0z0A_VMD_XYZ2-3DS.png>
 Package pdftex.def Info: configL_SDS_lfcc_nl-3x3x3_rc0.99CU_offs-x0y0z0A_VMD_XY
-Z2-3DS.png  used on input line 2796.
+Z2-3DS.png  used on input line 2798.
 (pdftex.def)             Requested size: 376.40381pt x 376.43378pt.
 
 
@@ -1832,7 +1832,7 @@ File: configL_SDS_lhcp_nl-3x3x3_rc1.25CU_offs-x0y0z0A_VMD_XY-3DS.png Graphic fi
 le (type png)
 <use configL_SDS_lhcp_nl-3x3x3_rc1.25CU_offs-x0y0z0A_VMD_XY-3DS.png>
 Package pdftex.def Info: configL_SDS_lhcp_nl-3x3x3_rc1.25CU_offs-x0y0z0A_VMD_XY
--3DS.png  used on input line 2804.
+-3DS.png  used on input line 2806.
 (pdftex.def)             Requested size: 376.40381pt x 376.43378pt.
 
 
@@ -1850,7 +1850,7 @@ File: configL_SDS_lhcp_nl-3x3x3_rc1.25CU_offs-x0y0z0A_VMD_XYZ-3DS.png Graphic f
 ile (type png)
 <use configL_SDS_lhcp_nl-3x3x3_rc1.25CU_offs-x0y0z0A_VMD_XYZ-3DS.png>
 Package pdftex.def Info: configL_SDS_lhcp_nl-3x3x3_rc1.25CU_offs-x0y0z0A_VMD_XY
-Z-3DS.png  used on input line 2809.
+Z-3DS.png  used on input line 2811.
 (pdftex.def)             Requested size: 376.40381pt x 376.43378pt.
 
 
@@ -1868,7 +1868,7 @@ File: configL_SDS_lhcp_nl-3x3x3_rc1.25CU_offs-x0y0z0A_VMD_XZ-3DS.png Graphic fi
 le (type png)
 <use configL_SDS_lhcp_nl-3x3x3_rc1.25CU_offs-x0y0z0A_VMD_XZ-3DS.png>
 Package pdftex.def Info: configL_SDS_lhcp_nl-3x3x3_rc1.25CU_offs-x0y0z0A_VMD_XZ
--3DS.png  used on input line 2814.
+-3DS.png  used on input line 2816.
 (pdftex.def)             Requested size: 376.40381pt x 376.43378pt.
 
 
@@ -1886,7 +1886,7 @@ File: configL_SDS_lhcp_nl-2x2x1_rc1.25CU_offs-x0y0z0A_VMD_XZ-3DS.png Graphic fi
 le (type png)
 <use configL_SDS_lhcp_nl-2x2x1_rc1.25CU_offs-x0y0z0A_VMD_XZ-3DS.png>
 Package pdftex.def Info: configL_SDS_lhcp_nl-2x2x1_rc1.25CU_offs-x0y0z0A_VMD_XZ
--3DS.png  used on input line 2819.
+-3DS.png  used on input line 2821.
 (pdftex.def)             Requested size: 376.40381pt x 376.43378pt.
 
 
@@ -1972,7 +1972,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 ]
 Chapter 12.
 
-Underfull \hbox (badness 7777) in paragraph at lines 2928--2931
+Underfull \hbox (badness 7777) in paragraph at lines 2930--2933
 []\T1/qtm/m/n/10.95 To fol-low the tu-to-rial, change to \T1/txtt/m/n/10.95 sha
 pespyer/examples/DLF2GMX_DPPC\T1/qtm/m/n/10.95 . If start-ing from
  []
@@ -2105,10 +2105,10 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 ]
 Chapter 19.
 LaTeX Font Info:    Font shape `T1/txtt/b/n' in size <10.95> not available
-(Font)              Font shape `T1/txtt/bx/n' tried instead on input line 3292.
+(Font)              Font shape `T1/txtt/bx/n' tried instead on input line 3294.
 
 LaTeX Font Info:    Font shape `T1/txtt/m/it' in size <10.95> not available
-(Font)              Font shape `T1/txtt/m/sl' tried instead on input line 3317.
+(Font)              Font shape `T1/txtt/m/sl' tried instead on input line 3319.
 
 [103]
 
@@ -2381,7 +2381,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
 
 [133]
-Underfull \hbox (badness 10000) in paragraph at lines 7327--7330
+Underfull \hbox (badness 10000) in paragraph at lines 7329--7332
 []\T1/txtt/bx/n/10.95 **kwargs \T1/qtm/m/n/10.95 ^^U If \T1/txtt/m/n/10.95 isup
 date = True\T1/qtm/m/n/10.95 , the ar-gu-ments are passed to
  []
@@ -2395,7 +2395,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
 
 [134]
-Underfull \hbox (badness 10000) in paragraph at lines 7400--7403
+Underfull \hbox (badness 10000) in paragraph at lines 7402--7405
 []\T1/txtt/bx/n/10.95 **kwargs \T1/qtm/m/n/10.95 ^^U If \T1/txtt/m/n/10.95 isup
 date = True\T1/qtm/m/n/10.95 , the ar-gu-ments are passed to
  []
@@ -2582,7 +2582,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 [154]
 LaTeX Font Info:    Font shape `TS1/txtt/m/it' in size <10.95> not available
 (Font)              Font shape `TS1/txtt/m/sl' tried instead on input line 1041
-1.
+3.
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -2620,13 +2620,13 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
 
 [158]
-Underfull \hbox (badness 10000) in paragraph at lines 10974--10976
+Underfull \hbox (badness 10000) in paragraph at lines 10976--10978
 []\T1/txtt/bx/n/10.95 **NOTE** \T1/qtm/m/n/10.95 (\T1/txtt/m/sl/10.95 This meth
 od only needs to be called for
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 10978--10980
+Underfull \hbox (badness 10000) in paragraph at lines 10980--10982
 []\T1/txtt/bx/n/10.95 frame. \T1/qtm/m/n/10.95 (\T1/txtt/m/sl/10.95 that has be
 en read from a previously
  []
@@ -2837,7 +2837,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
 
 [180]
-Overfull \vbox (198.57356pt too high) has occurred while \output is active []
+Overfull \vbox (184.97356pt too high) has occurred while \output is active []
 
 
 
@@ -2975,7 +2975,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
 
 [195]
-Underfull \hbox (badness 8019) in paragraph at lines 17428--17430
+Underfull \hbox (badness 8019) in paragraph at lines 17430--17432
 \T1/txtt/bx/n/10.95 file_name \T1/qtm/m/n/10.95 (\T1/txtt/m/sl/10.95 str, optio
 nal\T1/qtm/m/n/10.95 ) ^^U yaml file name, by de-fault VAL-I-
  []
@@ -3043,13 +3043,13 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
 
 [202]
-Underfull \hbox (badness 5578) in paragraph at lines 19115--19117
+Underfull \hbox (badness 5578) in paragraph at lines 19117--19119
 []\T1/txtt/bx/n/10.95 logger \T1/qtm/m/n/10.95 (\T1/txtt/m/sl/10.95 logging.Log
 ger\T1/qtm/m/n/10.95 ) ^^U The log-ger in-stance be-ing con-fig-ured.
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 19135--19137
+Underfull \hbox (badness 10000) in paragraph at lines 19137--19139
 []\T1/txtt/bx/n/10.95 console_handlers \T1/qtm/m/n/10.95 (\T1/txtt/m/sl/10.95 l
 ist[logging.StreamHandler]\T1/qtm/m/n/10.95 ) ^^U List of
  []
@@ -3087,7 +3087,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 [206
 
 ]
-Underfull \hbox (badness 10000) in paragraph at lines 19444--19445
+Underfull \hbox (badness 10000) in paragraph at lines 19446--19447
 []\T1/txtt/m/n/10.95 protoatom \T1/qtm/m/n/10.95 (\T1/qtm/m/it/10.95 Linux - te
 sted, Win-dows [WSL
  []
@@ -7449,11 +7449,11 @@ Package rerunfilecheck Info: File `shapespyer.out' has not changed.
 Here is how much of TeX's memory you used:
  19442 strings out of 476182
  367510 string characters out of 5795595
- 2082975 words of memory out of 5000000
+ 2076975 words of memory out of 5000000
  39891 multiletter control sequences out of 15000+600000
  627460 words of font info for 105 fonts, out of 8000000 for 9000
  15 hyphenation exceptions out of 8191
- 72i,12n,83p,24667b,837s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 72i,12n,83p,24708b,837s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></us
 r/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb></usr/share
 /texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr/share/texliv
@@ -7471,7 +7471,7 @@ txfonts/t1xtt.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/txfonts/t1x
 tt.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/txfonts/tcxbtt.pfb></u
 sr/share/texlive/texmf-dist/fonts/type1/public/txfonts/tcxtt.pfb></usr/share/te
 xlive/texmf-dist/fonts/type1/urw/times/utmr8a.pfb>
-Output written on shapespyer.pdf (231 pages, 9381483 bytes).
+Output written on shapespyer.pdf (231 pages, 9381696 bytes).
 PDF statistics:
  4027 PDF objects out of 4296 (max. 8388607)
  3659 compressed objects within 37 object streams

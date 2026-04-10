@@ -254,7 +254,7 @@ and (o) store output configuration files;</p>
 <p><strong>-o</strong> and <strong>-x</strong> define the <em>base-name</em> and <em>extension</em> of the output file that
 will contain the coordinates of all the generated molecules placed in the requested (ring)
 configuration;</p>
-<p><strong>-s</strong> stands for the <em>shape</em> specification, which takes <strong>ring</strong> as an argument in this case;</p>
+<p><strong>-s</strong> stands for the <em>stype</em> (shape type) specification, which takes <strong>ring</strong> as an argument in this case;</p>
 <p><strong>-r</strong> stands for the <em>residue name(s)</em> to be found and matched in the input configuration file
 (<strong>SDS</strong> in this case);</p>
 <p><strong>-l</strong> takes a whole number as an argument, specifying the number of molecules in the ring.</p>
@@ -276,7 +276,7 @@ MD visualisation software like <strong>VMD</strong>. Below we show its two views
 <a class="reference internal image-reference" href="_images/SDS-ring1-N16-z0.png"><img alt="SDS ring configuration viewed along Z axiz" src="_images/SDS-ring1-N16-z0.png" width="300" />
 </a>
 <p>Compare this configuration with the one generated for the second SDS sample input:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ shape --dio=inp,out -i SDS-single2.gro -o config2 -x .gro --shape=&#39;ring&#39; -r SDS -l 16 &gt; shape_ring_for_SDS-single2_l16.log
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ shape --dio=inp,out -i SDS-single2.gro -o config2 -x .gro -s &#39;ring&#39; -r SDS -l 16 &gt; shape_ring_for_SDS-single2_l16.log
 </pre></div>
 </div>
 <ol class="loweralpha simple">
@@ -296,8 +296,8 @@ structure will bear its ‘orientation footprint’.</p>
 </div>
 <p>There is, however, option <code class="docutils literal notranslate"><span class="pre">--fxz</span></code> that allows for automatically flattening the ring(s) by minimizing
 the molecules’ thickness in Z dimension, even when the original molecular configuration is not straight:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ shape --dio=inp,out -i SDS-single1.gro -o config1 -x .gro --shape=&#39;ring&#39; -r SDS -l 16 --fxz &gt; shape_ring_for_SDS-single1_l16_fxz.log
-$ shape --dio=inp,out -i SDS-single2.gro -o config2 -x .gro --shape=&#39;ring&#39; -r SDS -l 16 --fxz &gt; shape_ring_for_SDS-single2_l16_fxz.log
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ shape --dio=inp,out -i SDS-single1.gro -o config1 -x .gro -s &#39;ring&#39; -r SDS -l 16 --fxz &gt; shape_ring_for_SDS-single1_l16_fxz.log
+$ shape --dio=inp,out -i SDS-single2.gro -o config2 -x .gro -s &#39;ring&#39; -r SDS -l 16 --fxz &gt; shape_ring_for_SDS-single2_l16_fxz.log
 </pre></div>
 </div>
 <ol class="loweralpha simple">
@@ -311,7 +311,7 @@ $ shape --dio=inp,out -i SDS-single2.gro -o config2 -x .gro --shape=&#39;ring&#3
 <a class="reference internal image-reference" href="_images/SDS-ring2-N16-fxz-z0.png"><img alt="SDS ring configuration 3 viewed along Z axiz" src="_images/SDS-ring2-N16-fxz-z0.png" width="300" />
 </a>
 <p>Compare the previous configurations with the outcome of the following command:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ shape --dio=inp,out -i config_SO4C12_smiles_az.gro -o configS -x .gro --shape=&#39;ring&#39; -r SDS -l 16 --mint=41 --mext=0 &gt; shape_ring_for_SO4C12-smiles_lr16_mint41.log
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ shape --dio=inp,out -i config_SO4C12_smiles_az.gro -o configS -x .gro -s &#39;ring&#39; -r SDS -l 16 --mint=41 --mext=0 &gt; shape_ring_for_SO4C12-smiles_lr16_mint41.log
 </pre></div>
 </div>
 <ol class="loweralpha simple">

@@ -54,7 +54,20 @@
 <li class="toctree-l1"><a class="reference internal" href="example-sds-cta-gmx.html"><strong>GMX: SDS-CTAB mixed micelles</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="example-dppc-tails-gmx.html"><strong>GMX: Aligning Lipid Tails</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="example-popc-chol-gmx.html"><strong>GMX: Relative Placement of Lipids</strong></a></li>
-<li class="toctree-l1 current"><a class="current reference internal" href="#"><strong>GMX: Mixed Lipid Vesicle</strong></a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#"><strong>GMX: Mixed Lipid Vesicle</strong></a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#workflow-for-mixed-lipids-vesicle">Workflow for Mixed Lipids vesicle</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#generating-a-vesicle">1. Generating a vesicle</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#solvating-the-vesicle-in-water">2. Solvating the vesicle in water</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#staged-equilibration-of-the-created-system">3. Staged equilibration of the created system</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#post-simulation-analysis">4. Post-simulation analysis</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#calculation-of-radial-densities">Calculation of radial densities.</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#cluster-analysis">Cluster analysis.</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#density-profiles">4.1 Density profiles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id1">4.2 Cluster analysis</a></li>
+</ul>
+</li>
+</ul>
+</li>
 <li class="toctree-l1"><a class="reference internal" href="example-dopc-etoh-gmx.html"><strong>GMX: DOPC vesicle in Water + Ethanol</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="example-dppc-dlf2gmx.html"><strong>GMX: Inputs from DL_FIELD</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="example-cg-dopc-gmx.html"><strong>GMX: Coarse-grain DOPC Bilayer</strong></a></li>
@@ -102,6 +115,1214 @@
 In case the user alters and/or breaks the code in iPython code blocks, the <strong>reference HTML page</strong>
 can be found in the same folder or here: <a class="reference external" href="./GMX_LIPS_VES_Tutorial.html">GMX_LIPS_VES_Tut</a></p>
 </div>
+<section id="workflow-for-mixed-lipids-vesicle">
+<h2>Workflow for Mixed Lipids vesicle<a class="headerlink" href="#workflow-for-mixed-lipids-vesicle" title="Link to this heading"></a></h2>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Before attempting to follow this tutorial, please make sure
+that the necessary packages are installed in their environment:
+<code class="docutils literal notranslate"><span class="pre">numpy</span></code>, <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code>, <code class="docutils literal notranslate"><span class="pre">nglview</span></code>, <code class="docutils literal notranslate"><span class="pre">ipywidgets</span></code>. The Shapespyer
+installation instructions can be found here:
+<a class="reference external" href="https://simnavi.gitlab.io/shapespyer.io/installation.html">https://simnavi.gitlab.io/shapespyer.io/installation.html</a></p>
+</div>
+<p>This tutorial illustrates how to create, equilibrate a vesicle composed
+of a mixture of lipids: DOPC, DPPC and Cholesterol.</p>
+<p>All three compounds are commonly found as components of mammalian cell
+membranes. DOPC and DPPC are zwitterionic phospholipids. They differ by
+the length of their hydrocarbon tails: DOPC having additional pair of
+CH2 groups on each of its tails in comparison to DPPC. While hydrocarbon
+tails on DPPC are fully saturated, possessing only <em>single</em> CH2-CH2
+bonds triplets of which are largely arranged in <em>trans</em>-confgirations,
+DOPC has a double bond between two unsaturated C-atoms (CH1=CH1) in the
+middle of each tail.</p>
+<img alt="DOPC kinks" src="_images/DOPC_DPPC_CHL_h250.png" />
+<p>The differences in chemical structure of the two molecules result in
+distinct properties of DOPC and DPPC bilayers, such as bilayer
+thickness, area per lipid and molecular order within bilayer leaflets.
+In particular, due to prevailing <em>trans</em>-configurations in
+CH2-CH2-CH2 triplets, DPPC tails tend to
+attain mostly straight and aligned conformations (below 41 C), which
+allows for efficient packing and ordering of DPPC lipids in each
+leaflet, resulting in so-called 2D <em>gel</em> phase (liquid crystalline
+like). In contrast, DOPC tails exibit <em>cis</em>-kinks around double bonds
+(CH2\CH1=CH1/CH2), which prevents ordering of the DOPC
+lipids and results in a fluid phase with larger area per lipid, <em>cf.</em>
+~72 Å² (DOPC fluid) vs ~50 Å² (DPPC gel) at 30°C, and reduced thickness,
+<em>cf.</em> ~36 Å (DOPC fluid) vs ~40 Å (DPPC gel).</p>
+<p>Cholesterol is a vital ‘waxy’ lipid compound essential for animal life,
+acting as a key building block of cell membranes, effecting fluidity
+regulation and cell structure.</p>
+<p>In this tutorial, we will use Shapespyer to generate a DOPC-DPPC-CHL
+vesicle using Shapespyer, prepare (and run) a Gromacs simulation for it
+and do post-simulation analysis.</p>
+<ol class="arabic simple">
+<li><p>Create a well packed vesicle</p></li>
+<li><p>Solvate the structure in water</p></li>
+<li><p>Relax the structure by energy minisation and equilibrate it in a few
+stages</p></li>
+<li><p>Perform post-simulation analysis</p></li>
+</ol>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="c1"># visualisation</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">nglview</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nv</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">nglview</span><span class="w"> </span><span class="kn">import</span> <span class="n">NGLWidget</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">nglview.datafiles</span><span class="w"> </span><span class="kn">import</span> <span class="n">PDB</span><span class="p">,</span> <span class="n">XTC</span>
+<span class="c1"># math and plotting tools</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="c1"># layout control</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ipywidgets</span><span class="w"> </span><span class="kn">import</span> <span class="n">Layout</span><span class="p">,</span> <span class="n">Box</span>
+
+<span class="c1">#save the box_layout for all visualisations</span>
+<span class="n">box_layout</span> <span class="o">=</span> <span class="n">Layout</span><span class="p">(</span><span class="n">display</span><span class="o">=</span><span class="s1">&#39;flex&#39;</span><span class="p">,</span>
+                    <span class="n">flex_flow</span><span class="o">=</span><span class="s1">&#39;column&#39;</span><span class="p">,</span>
+                    <span class="n">width</span><span class="o">=</span><span class="s1">&#39;100%&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># create output directory for this tutorial</span>
+<span class="o">!</span>mkdir<span class="w"> </span>-p<span class="w"> </span>usr-out
+</pre></div>
+</div>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># list the contents of the &#39;inp&#39; dir</span>
+<span class="o">!</span>ls<span class="w"> </span>inp
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>DOPC-DPPC-CHL.gro  solutes-posres.txt
+</pre></div>
+</div>
+<p>A sample configuration file containing 3D coordinates of all three
+compunds is provided (in GRO format). Note that we use configurations of
+DOPC and DPPC with <strong>aligned tails</strong>, which are better suited for
+packing in the initial vesicle structure.</p>
+<p>This file can be used as input for script <code class="docutils literal notranslate"><span class="pre">shape</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>User is advised to check both initial (input) and final
+(output) molecular structures (.gro, .xyz, .pdb) visually with the aid
+of graphical visualisation tools such as NGL Viewer
+(<a class="reference external" href="https://github.com/nglviewer/nglview">https://github.com/nglviewer/nglview</a>), or VMD
+(<a class="reference external" href="https://www.ks.uiuc.edu/Research/vmd/">https://www.ks.uiuc.edu/Research/vmd/</a>).</p>
+</div>
+<p>Here we use NGL Viewer to visualise DOPC-DPPC-CHL.gro</p>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">view</span> <span class="o">=</span> <span class="n">nv</span><span class="o">.</span><span class="n">show_structure_file</span><span class="p">(</span><span class="s1">&#39;inp/DOPC-DPPC-CHL.gro&#39;</span><span class="p">)</span>
+<span class="n">view</span>
+</pre></div>
+</div>
+<img alt="DOPC-DPPC-CHL_aligned" src="_images/DOPC_DPPC_CHL_aligned_h300.png" />
+</section>
+<section id="generating-a-vesicle">
+<h2>1. Generating a vesicle<a class="headerlink" href="#generating-a-vesicle" title="Link to this heading"></a></h2>
+<p>Let’s look at the relevant options in shape by running its help feature:</p>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">!</span>shape<span class="w"> </span>-h
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>============
+Notation :
+------------
+[option]    - an optional command-line parameter (excluding [] brackets if any)
+&lt;VALUE&gt;     - a value to be provided by the user (excluding &lt;&gt; brackets if any)
+{VAL1/VAL2} - a set of alternatives, i.e. mutually exclusive values
+{VALUE(*)}  - an alternative value that can optionally be extended
+VAL1?/VAL2? - values that are planned to be added (i.e. not supported yet)
+{VALUE*}    - the default value in the absence of an option in the user input
+{*}         - no default value assumed
+============
+
+usage: shape -i &lt;INP&gt; -o &lt;OUT&gt; -s &lt;SHAPE&gt; [options]
+
+options:
+  -h, --help           show this help message and exit
+  -y, --yaml YAML      use a .yaml file to read-in options (instead of command line arguments)
+  -v, --verbose        switch to verbose output with additional info
+  -d, --dio IODIR      directory or list of two directories for input/output files {&#39;.&#39;*}; example: &#39;--dio=inp,out&#39;
+  -b, --box IBOX       input file specifying box dimensions (3 values) or cell matrix (9 values) {shape.box*/&lt;name&gt;.box}
+  -i, --inp IFILE      input configuration file containing molecule(s) coordinates {config_inp.gro*/&lt;finame&gt;.gro/&lt;finame&gt;.xyz/CONFIG(*)/FIELD(*)}
+  -o, --out ONAME      base name of the output configuration file without extension {config_out*/&lt;foname&gt;.gro}
+  -x, --xout OEXT      output configuration file extension {.gro*/.xyz/.pdb/.dlp/.dlm}; NOTE: .dlp/.dlm not used in filename
+  -m, --molids MOLIDS  list of residue (molecule) indices to pick up from input {1*}; example: &#39;--molids=[1,3]&#39;
+  -r, --rnames RNAMES  list of residue (molecule) names to pick up from input {ANY*}; example: &#39;SDS,CTAB&#39;
+  --resnames RESNAMES  ALIAS for &#39;--rnames&#39;: list of residue (molecule) names to pick up from input {ANY*}; example: &#39;SDS,CTAB&#39;
+  -s, --stype STYPE    geometrical shape to create {ring*/rod/ball/ves/bilayer/monolayer/lcub/lbcc/lfcc/lhcp}
+  -l, --lring LRING    number of molecules in the largest ring in the output structure (&gt;9) {0*}
+  -t, --turns TURNS    number of full turns in a &#39;rod&#39;, i.e. stack of rings {0*}
+  -f, --fill FILL      type of molecules&#39; placement for filling in the &#39;ball&#39; or &#39;ves&#39; structures {rings*/fibo}
+  -n, --nmols NMOLS    number molecules (or list of #) to use for layer(s) in &#39;ball&#39; or &#39;ves&#39; structures (&#39;--fill=fibo&#39; only) {10*}
+  --mint MINT          &#39;interior&#39; atom indices (one per input species), closer to the structure center {0*}; example: &#39;41,40&#39;
+  --mext MEXT          &#39;exterior&#39; atom indices (one per input species), farther from the structure center {N-1*}; example: &#39;0,16&#39;
+  --dmin DMIN          minimum distance between &#39;bone&#39; atoms in the generated structure {0.5* nm}
+  --rmin RMIN          radius or list of radii of inner bounding sphere(s) in the center of &#39;ball&#39;, &#39;ves&#39; or &#39;rod&#39; {0.25* nm}
+  --layers LAYERS      number of (mono-)layers in the output &#39;ves&#39; structure and scaling factors for &#39;dmin&#39; and &#39;rmin&#39; {1*, [1,1,1]}
+  --frc FRC            average fractions of the input compounds in the structure
+  --fracs FRACS        ALIAS for &#39;--frc&#39;: average fractions of the compounds in the structure; example: &#39;--fracs=[0.4,0.6]&#39;
+  --sbuff SBUFF        solvation buffer size around the generated structure {1.0* nm}
+  --origin ORIGIN      either COG, COM or COB (center of bounding box) to be placed at the origin {&#39;cog&#39;*,&#39;com&#39;,&#39;cob&#39;}
+  --offset OFFSET      offset (shift) for the structure&#39;s origin {[0,0,0]*}
+  --alpha ALPHA        initial azimuth angle (in XY plane), for molecules on the &#39;equator&#39; ring (0,...,360) {0.0* degrees}
+  --theta THETA        initial altitude angle (towards OZ axis), for molecules on the &#39;equator&#39; ring (0,...,180) {0.0* degrees}
+  --nside NSIDE        number of molecules on the side of a bilayer
+  --zsep ZSEP          minimum z-separation between molecules in different leaflets of a bilayer
+  --ldpd LDPD          DPD length scale of input/output configuration files in nm {0.1 nm}; only needed for DL_MESO
+  --fxz                use &#39;XZ-flattened&#39; initial molecule orientation to minimise its tangential &#39;spread&#39;
+  --rev                reverse &#39;internal&#39; &lt;-&gt; &#39;external&#39; atom indexing in all picked-up molecules
+  --nl NL              single number or a list of 3 numbers for repeating lattice unit cells {1*}
+  --rcut RCUT          cutout radius or two radii for extracting a subset of nodes from the generated lattice (around the central node) {0.25* nm}
+
+End of help (nothing done)
+</pre></div>
+</div>
+<p>A crucial decision to make is to select appropriate <code class="docutils literal notranslate"><span class="pre">mint</span></code> and
+<code class="docutils literal notranslate"><span class="pre">mext</span></code> indices on each compound. By default Shapespyer assigns
+<code class="docutils literal notranslate"><span class="pre">mext=0</span></code> (the first atom) and <code class="docutils literal notranslate"><span class="pre">mint</span></code> to the last atom index on a
+molecule, which is reasonale because normally CHARMM topologies for
+lipids start with the head group and finish at one of the tails. We can
+briefly check the output of <code class="docutils literal notranslate"><span class="pre">shape</span></code> in this case by generating a
+single ring arrangement.</p>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">!</span>shape<span class="w"> </span>-i<span class="w"> </span>inp/DOPC-DPPC-CHL.gro<span class="w"> </span>-o<span class="w"> </span>config<span class="w"> </span>-x<span class="w"> </span>.gro<span class="w"> </span>-r<span class="w"> </span><span class="o">[</span>DOPC,DPPC,CHL<span class="o">]</span><span class="w"> </span>-s<span class="w"> </span>ring<span class="w"> </span>--rmin<span class="w"> </span><span class="m">3</span>.0<span class="w"> </span>&gt;<span class="w"> </span>shape.log
+<span class="o">!</span>ls<span class="w"> </span>-rt<span class="w"> </span>conf*
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>config_DOPC-DPPC-CHL_ring_lr38_cr30A.gro.inp.yaml
+config_DOPC-DPPC-CHL_ring_lr38_cr30A.gro.yaml
+config_DOPC-DPPC-CHL_ring_lr38_cr30A.gro.log
+config_DOPC-DPPC-CHL_ring_lr38_cr30A.gro
+</pre></div>
+</div>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Let&#39;s check the generated structure</span>
+<span class="n">view</span> <span class="o">=</span> <span class="n">nv</span><span class="o">.</span><span class="n">show_structure_file</span><span class="p">(</span><span class="s1">&#39;config_DOPC-DPPC-CHL_ring_lr38_cr30A.gro&#39;</span><span class="p">,</span> <span class="n">gui</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">view</span>
+</pre></div>
+</div>
+<img alt="DOPC-DPPC-CHL_ring0" src="_images/DOPC_DPPC_CHL_ring0_800x800.png" />
+<p>We see that the placement of the molecules follows the ‘rules’ described
+above (see the <strong>Notes #</strong> on <code class="docutils literal notranslate"><span class="pre">mint</span></code> and <code class="docutils literal notranslate"><span class="pre">mext</span></code>). However, even
+though DOPC and DPPC molecules are placed resonably well with respect to
+each other, Cholesterol, with its <code class="docutils literal notranslate"><span class="pre">mext</span></code> atom (C in the first CH)
+being placed on the same surface as the N-atoms in DOPC and DPPC, is
+sticking out way too much from the inner hydrophobic region. The DOPC
+and DPPC tails could also be better aligned radially if the choice of
+their <code class="docutils literal notranslate"><span class="pre">mint</span></code> picked the C-atoms in their terminal CH3-groups on the
+shorter tails which are on the same line with the head-group.</p>
+<p>One can check that the best choice is in this case: <code class="docutils literal notranslate"><span class="pre">mext=[19,19,2]</span></code>
+and <code class="docutils literal notranslate"><span class="pre">mint=[88,84,70]</span></code> in the order of sequence
+<code class="docutils literal notranslate"><span class="pre">--resnames=[DOPC,DPPC,CHL]</span></code>, so that the first O atom in Cholesterol
+(in the polar OH group) would be placed on the same <em>external</em> surface
+with P atoms on DOPC and DPPC.</p>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># uncomment for a fresh restart</span>
+<span class="o">!</span>mkdir<span class="w"> </span>usr-out/
+<span class="o">!</span>mv<span class="w"> </span>config*<span class="w"> </span>usr-out
+<span class="o">!</span>shape<span class="w"> </span>-i<span class="w"> </span>inp/DOPC-DPPC-CHL.gro<span class="w"> </span>-o<span class="w"> </span>config<span class="w"> </span>-x<span class="w"> </span>.gro<span class="w"> </span>-r<span class="w"> </span><span class="o">[</span>DOPC,DPPC,CHL<span class="o">]</span><span class="w"> </span>--mext<span class="o">=[</span><span class="m">19</span>,19,2<span class="o">]</span><span class="w"> </span>--mint<span class="o">=[</span><span class="m">88</span>,84,70<span class="o">]</span><span class="w"> </span>-s<span class="w"> </span>ring<span class="w"> </span>--rmin<span class="w"> </span><span class="m">3</span>.0<span class="w"> </span>&gt;<span class="w"> </span>shape.log
+<span class="o">!</span>ls<span class="w"> </span>-rt<span class="w"> </span>conf*
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>config_DOPC-DPPC-CHL_mi88-84-70_mx19-19-2_ring_lr38_cr30A.gro.inp.yaml
+config_DOPC-DPPC-CHL_mi88-84-70_mx19-19-2_ring_lr38_cr30A.gro.yaml
+config_DOPC-DPPC-CHL_mi88-84-70_mx19-19-2_ring_lr38_cr30A.gro.log
+config_DOPC-DPPC-CHL_mi88-84-70_mx19-19-2_ring_lr38_cr30A.gro
+</pre></div>
+</div>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Let&#39;s check the generated structure</span>
+<span class="n">view</span> <span class="o">=</span> <span class="n">nv</span><span class="o">.</span><span class="n">show_structure_file</span><span class="p">(</span><span class="s1">&#39;config_DOPC-DPPC-CHL_mi88-84-70_mx19-19-2_ring_lr38_cr30A.gro&#39;</span><span class="p">,</span> <span class="n">gui</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">view</span>
+</pre></div>
+</div>
+<img alt="DOPC-DPPC-CHL_ring1" src="_images/DOPC_DPPC_CHL_ring1_800x800.png" />
+<p>One can further improve the initial orientation of molecules by adding
+<code class="docutils literal notranslate"><span class="pre">--fxz</span></code> flag. Try it on your own in the above command!</p>
+<p>Summarizing the above, we use the following command to generate a
+vesicle:</p>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">!</span>mv<span class="w"> </span>config*<span class="w"> </span>usr-out/
+<span class="o">!</span>shape<span class="w"> </span>-i<span class="w"> </span>inp/DOPC-DPPC-CHL.gro<span class="w"> </span>-o<span class="w"> </span>config<span class="w"> </span>-x<span class="w"> </span>.gro<span class="w"> </span>-r<span class="w"> </span><span class="o">[</span>DOPC,DPPC,CHL<span class="o">]</span><span class="w"> </span>--mint<span class="w"> </span><span class="o">[</span><span class="m">19</span>,19,2<span class="o">]</span><span class="w"> </span>--mext<span class="w"> </span><span class="o">[</span><span class="m">88</span>,84,70<span class="o">]</span><span class="w"> </span>-s<span class="w"> </span>ves<span class="w"> </span>--rmin<span class="w"> </span><span class="m">4</span>.0<span class="w"> </span>--dmin<span class="w"> </span><span class="m">0</span>.65<span class="w">  </span>--fxz<span class="w"> </span>--layers<span class="o">=[</span><span class="m">2</span>,1.22,0.97<span class="o">]</span><span class="w"> </span>--sbuf<span class="w"> </span><span class="m">2</span>.0<span class="w"> </span>--fracs<span class="w"> </span><span class="o">[</span><span class="m">1</span>,1,1<span class="o">]</span><span class="w"> </span>&gt;<span class="w"> </span>shape.log
+<span class="o">!</span>ls<span class="w"> </span>-rt<span class="w"> </span>conf*
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>config_DOPC-DPPC-CHL_mi19-19-2_mx88-84-70_frc33x33x33_ves_nmr1483_ml2x1.22x0.97_cr40A_dm6.5A_fxz_sb20A.gro.inp.yaml
+config_DOPC-DPPC-CHL_mi19-19-2_mx88-84-70_frc33x33x33_ves_nmr1483_ml2x1.22x0.97_cr40A_dm6.5A_fxz_sb20A.gro.yaml
+config_DOPC-DPPC-CHL_mi19-19-2_mx88-84-70_frc33x33x33_ves_nmr1483_ml2x1.22x0.97_cr40A_dm6.5A_fxz_sb20A.gro.log
+config_DOPC-DPPC-CHL_mi19-19-2_mx88-84-70_frc33x33x33_ves_nmr1483_ml2x1.22x0.97_cr40A_dm6.5A_fxz_sb20A.gro
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The command given above will output information about the
+progress made by the script into a log file with the same base name as
+the main output (i.e. <strong>.gro</strong> configuration file) appended by extension
+<strong>.log</strong>.</p>
+</div>
+<p>The output configuration contains a vesicle of the internal radius
+<code class="docutils literal notranslate"><span class="pre">rmin=4.0</span></code> (nm) with the same fractions (33.3%) of DOPC, DPPC and
+Cholesterol molecules placed at minimum distance of 0.65 (nm) between
+their bone atoms on the <em>inner</em> leaflet surfaces.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>We have swapped the indices between <code class="docutils literal notranslate"><span class="pre">--mint</span></code> and <code class="docutils literal notranslate"><span class="pre">--mext</span></code>
+options in order to reverse the (default) radial orientation of
+molecules’ bone directors in the vesicle arrangement. One could also use
+<code class="docutils literal notranslate"><span class="pre">--rev</span></code> option to the same effect, without swapping the indices.</p>
+</div>
+<p>Let us visualise the generated vesicle structure in NGL Viewer (or in
+<strong>VMD launched from a terminal</strong>):</p>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># This cell produces empty view due to too many atoms in the structure (memory limitation!)</span>
+
+<span class="c1">#view = nv.show_structure_file(&#39;config_DOPC-DPPC-CHL_mi19-19-2_mx88-84-70_frc33x33x33_ves_nmr1483_ml2x1.22x0.97_cr40A_dm6.5A_fxz_sb20A.gro&#39;, gui=True)</span>
+<span class="c1">#view</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>With the parameter <code class="docutils literal notranslate"><span class="pre">gui=True</span></code> in the <code class="docutils literal notranslate"><span class="pre">view</span></code> API as the
+second argument for <code class="docutils literal notranslate"><span class="pre">nv.show_structure_file()</span></code> call, the default
+(demo) <strong>IPyWidgets GUI</strong> should pop up, providing the user with handy
+controls to manipulate the visualisation properties. If this does not
+work on your system, uncomment the next line by removing the hash symbol
+<code class="docutils literal notranslate"><span class="pre">#</span></code>, in which case the native <strong>NGL GUI</strong> will be loaded.</p>
+</div>
+</section>
+<section id="solvating-the-vesicle-in-water">
+<h2>2. Solvating the vesicle in water<a class="headerlink" href="#solvating-the-vesicle-in-water" title="Link to this heading"></a></h2>
+<p>To prepare the system for simulation, the initial structure must be
+solvated first, i.e. water has to be added to surround it by filling in
+all the empty space in the simulation box (for the box dimentions check
+the last line in the output gro file).</p>
+<p>Let’s look at the relevant options in <code class="docutils literal notranslate"><span class="pre">gmx-equil-setup.py</span></code>:</p>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">!</span>gmx-setup-multi<span class="w"> </span>-h
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>///////////////////////////////////////////////////////////////////////////////////
+//                                                                               //
+//   Workflow for running Gromacs MD jobs for complex multi-component systems    //
+//   by Dr Andrey Brukhno (c) 2020-2025, Daresbury Laboratory, SCD, STFC, UKRI   //
+//                                                                               //
+///////////////////////////////////////////////////////////////////////////////////
+
+- The script generates Gromacs inputs based on initial configuration file -
+
+=============
+ Main usage:
+=============
+
+&gt; gmx-setup-multi.bsh -h
+&gt; gmx-setup-multi.bsh --help
+&gt; gmx-setup-multi.bsh &lt;config_name&gt; &lt;solute_names&gt; &lt;solute_atom_nums&gt; [c-ion_names] [salt_pairs_num [salt_ion1 salt_ion2]]
+
+-----------------------
+ mandatory parameters:
+-----------------------
+ config_name    - initial configuration file name (must be found in the current directory)
+ solute_name(s) - solute species names (comma-delimited; must be found in the topology database)
+ solute_atom(s) - number of atoms per distinct solute molecule, i.e. species (comma-delimited)
+
+----------------------
+ optional parameters:
+----------------------
+ c-ion_name(s)  - solute counter-ion names (comma-delimited; must be found in the topology database)
+ salt_pairs_num - number of salt pairs to add (-1 =&gt; number of solute molecules;  def: 0)
+ salt_ion_name1 - positive salt ion name (must be found in the topology database; def: NAT)
+ salt_ion_name2 - negative salt ion name (must be found in the topology database; def: CLA)
+
+
+Command &#39;gmx-setup-multi.bsh -h&#39; terminated with code 0
+</pre></div>
+</div>
+<p>In our case we only need to specify the input configuration file
+generated above, provide the names of the components <code class="docutils literal notranslate"><span class="pre">[DOPC,DPPC,CHL]</span></code>
+and their atom numbers <code class="docutils literal notranslate"><span class="pre">[138,130,74]</span></code>.</p>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">!</span>gmx-setup-multi<span class="w"> </span>config_DOPC-DPPC-CHL_mi19-19-2_mx88-84-70_frc33x33x33_ves_nmr1483_ml2x1.22x0.97_cr40A_dm6.5A_fxz_sb20A.gro<span class="w"> </span><span class="o">[</span>DOPC,DPPC,CHL<span class="o">]</span><span class="w"> </span><span class="o">[</span><span class="m">138</span>,130,74<span class="o">]</span>
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>////////////////////////////////////////////////////////////////////////////////
+//                                                                            //
+//   Workflow for creating Gromacs inputs for complex multicomponent systems //
+//   by Dr Andrey Brukhno - 2020-2024, Daresbury Laboratory, SCD, STFC, UKRI  //
+//                                                                            //
+////////////////////////////////////////////////////////////////////////////////
+
+
+Requested solute name(s): [DOPC DPPC CHL] # 3
+Solute(s) atom number(s): [138 130 74] # 3
+Initially species C-ions: # 0 - [] # ( 0 )
+Species C-ions: # 0 - [] # ( 0 )
+
+Now creating topology template based on the parameters given ...
+
+Found molecule number(s): [494 494 495] &lt;-&gt; [DOPC DPPC CHL]
+Counter-ions to be added: [] &lt;-&gt; []
+Salt pairs to be added:   0 [NAT CLA]
+
+
+Summary of added ions: [] &lt;- []:[]
+
+The solute will be solvated with &#39;TIP3&#39; water model - standard in CHARMM FF.
+The task-name &#39;DOPC494-DPPC494-CHL495-wTIP3&#39; will be used - more actions to follow.
+
+Template topology file has been generated!
+
+&#39;config_DOPC-DPPC-CHL_mi19-19-2_mx88-84-70_frc33x33x33_ves_nmr1483_ml2x1.22x0.97_cr40A_dm6.5A_fxz_sb20A.gro&#39; -&gt; &#39;DOPC494-DPPC494-CHL495.gro&#39;
+
+Now working on configuration file DOPC494-DPPC494-CHL495.gro ...
+
+////////////////////////////////////////////////////////////////////////////////
+//                                                                            //
+//   Workflow for creating Gromacs inputs for a one-component solute system   //
+//   Adding ionic species and, optionally, solvent to initial configuration   //
+//   by Dr Andrey Brukhno - 2020-2023, Daresbury Laboratory, SCD, STFC, UKRI  //
+//                                                                            //
+////////////////////////////////////////////////////////////////////////////////
+
+
+
+Adding solvent from template &#39;spc216.gro&#39; : &#39;DOPC494-DPPC494-CHL495.gro&#39; -&gt; &#39;DOPC494-DPPC494-CHL495-wspce.gro&#39;
+:-) GROMACS - gmx solvate, 2025.3 (-:
+
+Executable:   /usr/local/gromacs-2025.3/bin/gmx
+Data prefix:  /usr/local/gromacs-2025.3
+Working dir:  /home/avb7119/PycharmProjects/examples-new/GMX_LIPS_VES
+Command line:
+gmx solvate -cp DOPC494-DPPC494-CHL495.gro -cs spc216.gro -o DOPC494-DPPC494-CHL495-wspce.gro
+
+Reading solute configuration
+Reading solvent configuration
+
+Initialising inter-atomic distances...
+
+WARNING: Masses and atomic (Van der Waals) radii will be guessed
+based on residue and atom names, since they could not be
+definitively assigned from the information in your input
+files. These guessed numbers might deviate from the mass
+and radius of the atom type. Please check the output
+files if necessary. Note, that this functionality may
+be removed in a future GROMACS version. Please, consider
+using another file format for your input.
+
+NOTE: From version 5.0 gmx solvate uses the Van der Waals radii
+from the source below. This means the results may be different
+compared to previous GROMACS versions.
+
+++++ PLEASE READ AND CITE THE FOLLOWING REFERENCE ++++
+A. Bondi
+van der Waals Volumes and Radii
+J. Phys. Chem. (1964)
+DOI: 10.1021/j100785a001
+-------- -------- --- Thank You --- -------- --------
+
+Generating solvent configuration
+Will generate new solvent configuration of 13x13x13 boxes
+Solvent box contains 1332381 atoms in 444127 residues
+Removed 73632 solvent atoms due to solvent-solvent overlap
+Removed 163023 solvent atoms due to solute-solvent overlap
+Sorting configuration
+Found 1 molecule type:
+SOL (   3 atoms): 365242 residues
+Generated solvent containing 1095726 atoms in 365242 residues
+Writing generated configuration to DOPC494-DPPC494-CHL495-wspce.gro
+
+Output configuration contains 1264748 atoms in 366725 residues
+Volume                 :     12792.7 (nm^3)
+Density                :     976.557 (g/l)
+Number of solvent molecules:  365242
+
+
+GROMACS reminds you: &quot;set: No match.&quot; (tcsh)
+
+renamed &#39;DOPC494-DPPC494-CHL495-wspce.gro&#39; -&gt; &#39;DOPC494-DPPC494-CHL495-wTIP3.gro&#39;
+renamed &#39;DOPC494-DPPC494-CHL495-wTIP3.gro-bak&#39; -&gt; &#39;DOPC494-DPPC494-CHL495-wspce.gro&#39;
+
+
+
+Command &#39;gmx-add-ions-solv.bsh DOPC494-DPPC494-CHL495 0 ./toppar/single-ions.gro SOLV&#39; terminated with code 0
+
+Number of atoms in file &#39;DOPC494-DPPC494-CHL495-wTIP3.gro &#39; = 1264748
+Number of atoms in solutes = 138 * 494 + 130 * 494 + 74 * 495 = 169022
+Number of ions added = 0
+
+renamed &#39;template.top&#39; -&gt; &#39;DOPC494-DPPC494-CHL495-wTIP3.top&#39;
+
+
+gmx-setup-multi.bsh : ALL DONE!
+
+
+Command &#39;gmx-setup-multi.bsh config_DOPC-DPPC-CHL_mi19-19-2_mx88-84-70_frc33x33x33_ves_nmr1483_ml2x1.22x0.97_cr40A_dm6.5A_fxz_sb20A.gro [DOPC,DPPC,CHL] [138,130,74]&#39; terminated with code 0
+</pre></div>
+</div>
+<p>Checking the files generated, you will find all the necessary inputs,
+except simulation parameter files with extension <code class="docutils literal notranslate"><span class="pre">.mdp</span></code>, which are
+provided in subdirectory <code class="docutils literal notranslate"><span class="pre">toppar</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>One needs to copy the <code class="docutils literal notranslate"><span class="pre">.mdp</span></code> files from <code class="docutils literal notranslate"><span class="pre">toppar</span></code> to the pwd before the next step.</p>
+</div>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># store the initial configuration away:</span>
+<span class="o">!</span>mv<span class="w"> </span>config*<span class="w"> </span>usr-out/
+
+<span class="c1"># check the input files</span>
+<span class="o">!</span>cp<span class="w"> </span>toppar/*mdp<span class="w"> </span>./
+
+<span class="o">!</span>ls<span class="w"> </span>DOPC*
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>DOPC494-DPPC494-CHL495.gro        DOPC494-DPPC494-CHL495-wTIP3-eq4.mdp
+DOPC494-DPPC494-CHL495-wspce.gro      DOPC494-DPPC494-CHL495-wTIP3-eq5.mdp
+DOPC494-DPPC494-CHL495-wTIP3-eq0.mdp  DOPC494-DPPC494-CHL495-wTIP3-eq6.mdp
+DOPC494-DPPC494-CHL495-wTIP3-eq1.mdp  DOPC494-DPPC494-CHL495-wTIP3.gro
+DOPC494-DPPC494-CHL495-wTIP3-eq2.mdp  DOPC494-DPPC494-CHL495-wTIP3.top
+DOPC494-DPPC494-CHL495-wTIP3-eq3.mdp
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>All the input files have the same base-name <code class="docutils literal notranslate"><span class="pre">DOPC494-DPPC494-CHL495-wTIP3</span></code>
+with the component names appended by the corresponding molecule numbers
+in the order of appearance in the structure and completed with the water
+model name. The unified file naming makes simulation data bookkeeping
+more convenient.</p>
+</div>
+</section>
+<section id="staged-equilibration-of-the-created-system">
+<h2>3. Staged equilibration of the created system<a class="headerlink" href="#staged-equilibration-of-the-created-system" title="Link to this heading"></a></h2>
+<p>When all the needed files are ready and present in the current
+directory, one can start a staged equilibration process (0-5 stages),
+similar how it was described in other tutorials (e.g. GMX_SDS_BALL):</p>
+<p>0 - structure relaxation via energy minimisation</p>
+<p>1 - very short NVT equilibration with restraints force constant 500
+(kJ/mol)/nm^2,</p>
+<p>2 - very short NPT equlibration with restraints force constant 300
+(kJ/mol)/nm^2,</p>
+<p>3, 4 and 5 NPT runs with progressively reduced strength of restraints,
+while increasing the simulation length.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>In our case we use so-called ‘flat-bottom’ restraints to
+maintain the overall vesicle shape during equlibration. You can check
+the restraints definitions in topology files: <code class="docutils literal notranslate"><span class="pre">DOPC.itp</span></code>, <code class="docutils literal notranslate"><span class="pre">DPPC.itp</span></code>
+and <code class="docutils literal notranslate"><span class="pre">CHL.itp</span></code>. For the restraints to work correctly, ‘posres’
+configuration file needs to be generated,
+e.g. <code class="docutils literal notranslate"><span class="pre">DOPC494-DPPC494-CHL495-wTIP3-eq1-posres.gro</span></code>, which is done
+automatically by <code class="docutils literal notranslate"><span class="pre">gmx-equilibrate</span></code> tool.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>To restrain more than one component in a multicomponent
+system, one has to provide an additional input file
+<code class="docutils literal notranslate"><span class="pre">solutes-posres.txt</span></code> with the following contents (specific to our
+case):</p>
+<p><code class="docutils literal notranslate"><span class="pre">DOPC|DPPC|CHL</span></code></p>
+</div>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># check the restraining force constants in (kJ/mol)/nm^2:</span>
+<span class="o">!</span>grep<span class="w"> </span>FC_LIP<span class="w"> </span>D*mdp
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>DOPC494-DPPC494-CHL495-wTIP3-eq0.mdp:;define                  = -DPOSRES -DPOSRES_FC_LIP=1000.0
+DOPC494-DPPC494-CHL495-wTIP3-eq1.mdp:define                  = -DPOSRES -DPOSRES_FC_LIP=500.0
+DOPC494-DPPC494-CHL495-wTIP3-eq2.mdp:define                  = -DPOSRES -DPOSRES_FC_LIP=300.0
+DOPC494-DPPC494-CHL495-wTIP3-eq3.mdp:define                  = -DPOSRES -DPOSRES_FC_LIP=200.0
+DOPC494-DPPC494-CHL495-wTIP3-eq4.mdp:define                  = -DPOSRES -DPOSRES_FC_LIP=100.0
+DOPC494-DPPC494-CHL495-wTIP3-eq5.mdp:define                  = -DPOSRES -DPOSRES_FC_LIP=50.0
+DOPC494-DPPC494-CHL495-wTIP3-eq6.mdp:define                  = -DPOSRES -DPOSRES_FC_LIP=20.0
+</pre></div>
+</div>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># check the simulation length (number of time steps):</span>
+<span class="o">!</span>grep<span class="w"> </span>nsteps<span class="w"> </span>D*mdp
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>DOPC494-DPPC494-CHL495-wTIP3-eq0.mdp:nsteps                  = 10000
+DOPC494-DPPC494-CHL495-wTIP3-eq1.mdp:nsteps                  = 25000
+DOPC494-DPPC494-CHL495-wTIP3-eq2.mdp:nsteps                  = 50000
+DOPC494-DPPC494-CHL495-wTIP3-eq3.mdp:nsteps                  = 100000
+DOPC494-DPPC494-CHL495-wTIP3-eq4.mdp:nsteps                  = 250000
+DOPC494-DPPC494-CHL495-wTIP3-eq5.mdp:nsteps                  = 500000
+DOPC494-DPPC494-CHL495-wTIP3-eq6.mdp:nsteps                  = 5000000
+</pre></div>
+</div>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># check the MD timestep (ps):</span>
+<span class="o">!</span>grep<span class="w"> </span>dt<span class="w"> </span>D*mdp
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>DOPC494-DPPC494-CHL495-wTIP3-eq1.mdp:dt                      = 0.001
+DOPC494-DPPC494-CHL495-wTIP3-eq2.mdp:dt                      = 0.001
+DOPC494-DPPC494-CHL495-wTIP3-eq3.mdp:dt                      = 0.002
+DOPC494-DPPC494-CHL495-wTIP3-eq4.mdp:dt                      = 0.002
+DOPC494-DPPC494-CHL495-wTIP3-eq5.mdp:dt                      = 0.002
+DOPC494-DPPC494-CHL495-wTIP3-eq6.mdp:dt                      = 0.002
+</pre></div>
+</div>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># copy solutes-posres.txt</span>
+<span class="o">!</span>cp<span class="w"> </span>inp/solutes-posres.txt<span class="w"> </span>./
+<span class="o">!</span>cat<span class="w"> </span>solutes-posres.txt
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>DOPC|DPPC|CHL
+</pre></div>
+</div>
+<p><strong>DO NOT</strong> run the following command within Jupyter-notebook, as it may
+not work or may take a few hours (or even longer than a day) to
+complete!</p>
+<p><code class="docutils literal notranslate"><span class="pre">$</span> <span class="pre">nohup</span> <span class="pre">gmx-equilibrate</span> <span class="pre">DOPC494-DPPC494-CHL495-wTIP3</span> <span class="pre">0</span> <span class="pre">6</span> <span class="pre">8</span></code></p>
+<p>Upon completion, you should find subdirectories <code class="docutils literal notranslate"><span class="pre">eq0</span></code>, <code class="docutils literal notranslate"><span class="pre">eq1</span></code>, …
+<code class="docutils literal notranslate"><span class="pre">eq6</span></code>, each containing all the input and output files for the
+respective stage.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>To minimise the disk footprint of this tutorial, we do not
+provide all the outputs here! Instead, we only include <code class="docutils literal notranslate"><span class="pre">eq5</span></code> - the
+outputs for stage 5 with a reduced trajectory
+<code class="docutils literal notranslate"><span class="pre">DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5.xtc</span></code> without water and
+containing every 5-th frame of the original trajectory (20 frames in
+total). To be able to run analysis on the provided data in
+<code class="docutils literal notranslate"><span class="pre">ref-equil/eq5</span></code>, uncompress the archive:</p>
+<p><code class="docutils literal notranslate"><span class="pre">tar</span> <span class="pre">-xvJf</span> <span class="pre">ref-equil.tar.xz</span></code></p>
+</div>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># uncomment to use the data from ref-equil/eq5</span>
+<span class="o">%</span><span class="k">cp</span> -rf ref-equil/eq5 ./
+<span class="c1"># change to eq5</span>
+<span class="c1">#%cd eq5</span>
+
+<span class="o">!</span>ls
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>/home/avb7119/PycharmProjects/examples-new/GMX_LIPS_VES/eq5
+ana-traj-clust-CHL_dmax1.6-0.7nm
+ana-traj-clust-CHL_dmax1.6-0.8nm
+ana-traj-clust-DOPC_dmax1.6-0.7nm
+ana-traj-clust-DPPC_dmax1.6-0.7nm
+ana-traj-dens-ALL
+DOPC494-DPPC494-CHL495-nowTIP3-eq5.gro
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5.dcd
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5.xtc
+DOPC494-DPPC494-CHL495-wTIP3-eq5.edr
+DOPC494-DPPC494-CHL495-wTIP3-eq5.gro
+DOPC494-DPPC494-CHL495-wTIP3-eq5.mdp
+DOPC494-DPPC494-CHL495-wTIP3-eq5.ndx
+DOPC494-DPPC494-CHL495-wTIP3-eq5.top
+DOPC494-DPPC494-CHL495-wTIP3-eq5.tpr
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>/home/avb7119/PycharmProjects/shapespyer/.venv/lib/python3.10/site-packages/IPython/core/magics/osm.py:417: UserWarning: This is now an optional IPython functionality, setting dhist requires you to install the `pickleshare` library.
+  self.shell.db[&#39;dhist&#39;] = compress_dhist(dhist)[-100:]
+</pre></div>
+</div>
+</section>
+<section id="post-simulation-analysis">
+<h2>4. Post-simulation analysis<a class="headerlink" href="#post-simulation-analysis" title="Link to this heading"></a></h2>
+<p>In addition to the per-configuration analysis tools described in other
+tutorials, Shapespyer provides a more versatile tool <code class="docutils literal notranslate"><span class="pre">ana-trajectory</span></code>
+(invoking <code class="docutils literal notranslate"><span class="pre">scripts/ana_trajectory.py</span></code>) for collecting statistics over
+an entire simulation trajectory.</p>
+<p><strong>NTOE:</strong> Before using this tool, one needs to convert the Gromacs
+<code class="docutils literal notranslate"><span class="pre">.xtc</span></code> trajectory into <code class="docutils literal notranslate"><span class="pre">.dcd</span></code> format. This can be done in two ways:
+1. By loading <code class="docutils literal notranslate"><span class="pre">.xtc</span></code> file in VMD and then storing the coordinates in a
+<code class="docutils literal notranslate"><span class="pre">.dcd</span></code> file (<code class="docutils literal notranslate"><span class="pre">Save</span> <span class="pre">coordinates</span></code> in the VMD <code class="docutils literal notranslate"><span class="pre">File</span></code> menu). 2.
+Alternatively, one can load the <code class="docutils literal notranslate"><span class="pre">.xtc</span></code> file in MDTraj and then save it
+in <code class="docutils literal notranslate"><span class="pre">.dcd</span></code> format.</p>
+<p>Check the <code class="docutils literal notranslate"><span class="pre">ana-trajectory</span></code> help page:</p>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">!</span>ana-trajectory<span class="w"> </span>-h
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>usage: ana_trajectory_upd.py [-v] -i &lt;INP&gt; -r &lt;REF&gt; [-o &lt;OUT&gt;] -d &lt;DNAMES&gt; [-r &lt;RNAMES&gt;] [-s &lt;SNAMES&gt;] [extra options]
+
+Calculate densities for an atomistic or coarse-grain molecular system
+
+options:
+  -h, --help           show this help message and exit
+  -v, --verbose        Enable verbose output for debugging
+  -i, --inp INP        Path to the input trajectory file (*.dcd)
+  -r, --ref REF        Path to the reference structure file (*.gro|*.pdb) if coarse-graining input trajectory (option --cg)
+  -o, --out OUT        Path to the output CG trajectory file (*.dcd)
+  -b, --begin BEGIN    Index of first frame to take from trajectory {0*}
+  -q, --freq FREQ      Frequency of frames taken from trajectory (stride) {1*}
+  --rnames RNAMES      List of all residue names
+  -s, --snames SNAMES  List of solute residues to search for cluster(s)
+  -d, --dtypes DTYPES  List of density types
+  -z, --zbin ZBIN      Z-bin size {-1*}, if greater than zero then Z-densities are calculated
+  -g, --grid GRID      List of floats for R-grid: [min,max,bin]
+  --origin ORIGIN      List of floats for origin: [X_o,Y_o,Z_o]
+  -c, --cg             Flag to turn coarse-graining on
+  -m, --map MAP        Path to .map AA-CG mapping file
+  -t, --itp ITP        Path to .itp topology file (requires --map)
+  -j, --json JSON      Path to .json AA-CG mapping file
+  -w, --wname WNAME    Water residue name
+  -p, --wnmap WNMAP    Number of water molecules per CG bead
+  -n, --wnmax WNMAX    Upper cap for water neighbour search
+  --wdmax WDMAX        Max distance for water neighbour search
+
+End of help (nothing done)
+</pre></div>
+</div>
+<section id="calculation-of-radial-densities">
+<h3>Calculation of radial densities.<a class="headerlink" href="#calculation-of-radial-densities" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">ana-trajectory</span></code> tool allows for calculating radial density profiles
+of the following types:</p>
+<ul class="simple">
+<li><p><strong>hist</strong> - bare histograms (number of hits in each bin)</p></li>
+<li><p><strong>nden</strong> - number densities (number of hits scaled by the bin volume)</p></li>
+<li><p><strong>mden</strong> - mass densities</p></li>
+<li><p><strong>nsld</strong> - scattering length densities</p></li>
+</ul>
+<p>The following density contributions are collected in one go:</p>
+<ul class="simple">
+<li><p>atomic contributions (suffix <code class="docutils literal notranslate"><span class="pre">ATOM</span></code> in output data file names)</p></li>
+<li><p>united-atom groups contributions (suffix <code class="docutils literal notranslate"><span class="pre">UAGR</span></code>)</p></li>
+<li><p>molecule COMs (suffix <code class="docutils literal notranslate"><span class="pre">MCOM</span></code>)</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The densities are only calculated when option <code class="docutils literal notranslate"><span class="pre">--dtypes</span></code> is
+used with non-empty list of density types,
+e.g. <code class="docutils literal notranslate"><span class="pre">--dtypes=[nden,mden]</span></code>.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Calculation of radial densities only makes sense when the
+overall solutes’ distribution is expected to be largely spherically
+symmetric (e.g. for a micelle or a vescile). However, even in this case,
+the aggregate moves during simulation and its center of mass (COM)
+cannot be expected to stay in the center of the simulation box (CSB).
+Therefore, before each round of collecting statistics into histograms,
+one has to translate the aggregate so its COM coincides with CSB. This
+is automatically done for all solutes specified by option <code class="docutils literal notranslate"><span class="pre">--rnames</span></code>,
+which is achieved by a global neighbour-list / cluster search followed
+by placing the COM of the largest cluster at the center of the box
+(after unwrapping the periodic boundary conditions (PBC) for all
+molecules in the system, i.e. restoring all PBC-wrapped bonds in the
+molecules).</p>
+</div>
+</section>
+<section id="cluster-analysis">
+<h3>Cluster analysis.<a class="headerlink" href="#cluster-analysis" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">ana-trajectory</span></code> tool can also be used for solute-wise (sub-)cluster
+analysis if two (comma-delimited) values are fed to <code class="docutils literal notranslate"><span class="pre">--dmax</span></code> option,
+e.g. <code class="docutils literal notranslate"><span class="pre">--dmax=[1.6,0.7]</span></code>, where the second value is a cutoff in
+neighbourlist/cluster search for the solute(s) specified by option
+<code class="docutils literal notranslate"><span class="pre">--snames</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The (sub-)sluster search is only invoked when the second value
+in <code class="docutils literal notranslate"><span class="pre">--dmax</span></code> option is combined with the non-empty solute names fed to
+option <code class="docutils literal notranslate"><span class="pre">--snames</span></code>, e.g. <code class="docutils literal notranslate"><span class="pre">--snames=[DPPC,CHL]</span> <span class="pre">--dmax=[1.6,0.7]</span></code>.</p>
+<p>If flag <code class="docutils literal notranslate"><span class="pre">--clustout</span></code> is included, the largest clusters found
+in <strong>internal and external layers (leaflets)</strong> in each frame are saved
+in .gro files, which can be used for visual inspection in VMD.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Each run of <code class="docutils literal notranslate"><span class="pre">ana-trajectory</span></code> may take a few minutes to
+finish, so please be patient.</p>
+</div>
+<p>Below we illustrate the usage of the tool.</p>
+</section>
+<section id="density-profiles">
+<h3>4.1 Density profiles<a class="headerlink" href="#density-profiles" title="Link to this heading"></a></h3>
+<p>We can get all the density and SLD profiles at once:</p>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">!</span>ana-trajectory<span class="w"> </span>-i<span class="w"> </span>DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5.dcd<span class="w"> </span>-r<span class="w"> </span>DOPC494-DPPC494-CHL495-nowTIP3-eq5.gro<span class="w"> </span>--rnames<span class="o">=</span><span class="s1">&#39;DOPC,DPPC,CHL&#39;</span><span class="w"> </span>-d<span class="w"> </span><span class="o">[</span>nden,mden,nsld<span class="o">]</span><span class="w"> </span>-g<span class="w"> </span><span class="o">[</span><span class="m">0</span>.0,12.0,0.1<span class="o">]</span><span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="w"> </span>&gt;<span class="w"> </span>ana-traj_OPC494-DPPC494-CHL495-nowTIP3-eq5_skip5.log
+</pre></div>
+</div>
+<p>Have a look at the data files that have been created:</p>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">!</span>ls<span class="w"> </span>*dat
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_cell_evol.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_mden_ATOM_C_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_mden_ATOM_C_CHL_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_mden_ATOM_C_DOPC_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_mden_ATOM_C_DPPC_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_mden_ATOM_H_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_mden_ATOM_H_CHL_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_mden_ATOM_H_DOPC_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_mden_ATOM_H_DPPC_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_mden_ATOM_N_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_mden_ATOM_N_DOPC_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_mden_ATOM_N_DPPC_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_mden_ATOM_O_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_mden_ATOM_O_CHL_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_mden_ATOM_O_DOPC_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_mden_ATOM_O_DPPC_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_mden_ATOM_P_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_mden_ATOM_P_DOPC_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_mden_ATOM_P_DPPC_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_mden_ATOMS_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_mden_UAGR_C_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_mden_UAGR_C_CHL_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_mden_UAGR_C_DOPC_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_mden_UAGR_C_DPPC_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_mden_UAGR_CH1_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_mden_UAGR_CH1_CHL_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_mden_UAGR_CH1_DOPC_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_mden_UAGR_CH1_DPPC_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_mden_UAGR_CH2_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_mden_UAGR_CH2_CHL_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_mden_UAGR_CH2_DOPC_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_mden_UAGR_CH2_DPPC_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_mden_UAGR_CH3_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_mden_UAGR_CH3_CHL_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_mden_UAGR_CH3_DOPC_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_mden_UAGR_CH3_DPPC_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_mden_UAGR_N_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_mden_UAGR_N_DOPC_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_mden_UAGR_N_DPPC_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_mden_UAGR_O_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_mden_UAGR_O_DOPC_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_mden_UAGR_O_DPPC_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_mden_UAGR_OH1_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_mden_UAGR_OH1_CHL_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_mden_UAGR_P_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_mden_UAGR_P_DOPC_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_mden_UAGR_P_DPPC_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_mden_UAGRS_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nden_ATOM_C_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nden_ATOM_C_CHL_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nden_ATOM_C_DOPC_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nden_ATOM_C_DPPC_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nden_ATOM_H_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nden_ATOM_H_CHL_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nden_ATOM_H_DOPC_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nden_ATOM_H_DPPC_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nden_ATOM_N_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nden_ATOM_N_DOPC_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nden_ATOM_N_DPPC_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nden_ATOM_O_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nden_ATOM_O_CHL_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nden_ATOM_O_DOPC_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nden_ATOM_O_DPPC_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nden_ATOM_P_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nden_ATOM_P_DOPC_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nden_ATOM_P_DPPC_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nden_MCOM_CHL_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nden_MCOM_DOPC_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nden_MCOM_DPPC_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nden_UAGR_C_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nden_UAGR_C_CHL_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nden_UAGR_C_DOPC_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nden_UAGR_C_DPPC_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nden_UAGR_CH1_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nden_UAGR_CH1_CHL_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nden_UAGR_CH1_DOPC_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nden_UAGR_CH1_DPPC_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nden_UAGR_CH2_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nden_UAGR_CH2_CHL_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nden_UAGR_CH2_DOPC_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nden_UAGR_CH2_DPPC_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nden_UAGR_CH3_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nden_UAGR_CH3_CHL_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nden_UAGR_CH3_DOPC_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nden_UAGR_CH3_DPPC_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nden_UAGR_N_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nden_UAGR_N_DOPC_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nden_UAGR_N_DPPC_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nden_UAGR_O_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nden_UAGR_O_DOPC_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nden_UAGR_O_DPPC_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nden_UAGR_OH1_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nden_UAGR_OH1_CHL_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nden_UAGR_P_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nden_UAGR_P_DOPC_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nden_UAGR_P_DPPC_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nsld_ATOM_C_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nsld_ATOM_C_CHL_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nsld_ATOM_C_DOPC_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nsld_ATOM_C_DPPC_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nsld_ATOM_H_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nsld_ATOM_H_CHL_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nsld_ATOM_H_DOPC_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nsld_ATOM_H_DPPC_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nsld_ATOM_N_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nsld_ATOM_N_DOPC_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nsld_ATOM_N_DPPC_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nsld_ATOM_O_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nsld_ATOM_O_CHL_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nsld_ATOM_O_DOPC_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nsld_ATOM_O_DPPC_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nsld_ATOM_P_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nsld_ATOM_P_DOPC_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nsld_ATOM_P_DPPC_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nsld_ATOMS_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nsld_UAGR_C_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nsld_UAGR_C_CHL_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nsld_UAGR_C_DOPC_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nsld_UAGR_C_DPPC_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nsld_UAGR_CH1_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nsld_UAGR_CH1_CHL_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nsld_UAGR_CH1_DOPC_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nsld_UAGR_CH1_DPPC_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nsld_UAGR_CH2_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nsld_UAGR_CH2_CHL_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nsld_UAGR_CH2_DOPC_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nsld_UAGR_CH2_DPPC_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nsld_UAGR_CH3_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nsld_UAGR_CH3_CHL_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nsld_UAGR_CH3_DOPC_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nsld_UAGR_CH3_DPPC_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nsld_UAGR_N_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nsld_UAGR_N_DOPC_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nsld_UAGR_N_DPPC_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nsld_UAGR_O_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nsld_UAGR_O_DOPC_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nsld_UAGR_O_DPPC_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nsld_UAGR_OH1_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nsld_UAGR_OH1_CHL_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nsld_UAGR_P_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nsld_UAGR_P_DOPC_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nsld_UAGR_P_DPPC_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nsld_UAGRS_avr.dat
+</pre></div>
+</div>
+<p>We can filter contributions of a particulat solute:</p>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">!</span>ls<span class="w"> </span>*_DOPC*dat
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_mden_ATOM_C_DOPC_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_mden_ATOM_H_DOPC_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_mden_ATOM_N_DOPC_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_mden_ATOM_O_DOPC_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_mden_ATOM_P_DOPC_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_mden_UAGR_C_DOPC_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_mden_UAGR_CH1_DOPC_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_mden_UAGR_CH2_DOPC_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_mden_UAGR_CH3_DOPC_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_mden_UAGR_N_DOPC_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_mden_UAGR_O_DOPC_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_mden_UAGR_P_DOPC_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nden_ATOM_C_DOPC_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nden_ATOM_H_DOPC_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nden_ATOM_N_DOPC_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nden_ATOM_O_DOPC_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nden_ATOM_P_DOPC_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nden_MCOM_DOPC_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nden_UAGR_C_DOPC_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nden_UAGR_CH1_DOPC_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nden_UAGR_CH2_DOPC_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nden_UAGR_CH3_DOPC_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nden_UAGR_N_DOPC_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nden_UAGR_O_DOPC_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nden_UAGR_P_DOPC_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nsld_ATOM_C_DOPC_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nsld_ATOM_H_DOPC_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nsld_ATOM_N_DOPC_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nsld_ATOM_O_DOPC_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nsld_ATOM_P_DOPC_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nsld_UAGR_C_DOPC_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nsld_UAGR_CH1_DOPC_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nsld_UAGR_CH2_DOPC_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nsld_UAGR_CH3_DOPC_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nsld_UAGR_N_DOPC_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nsld_UAGR_O_DOPC_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nsld_UAGR_P_DOPC_avr.dat
+</pre></div>
+</div>
+<p>Let us plot the number density for atoms N, O and UA groups for CH2, CH3
+and COM of DOPC:</p>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">N</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">loadtxt</span><span class="p">(</span><span class="s2">&quot;DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nden_ATOM_N_DOPC_avr.dat&quot;</span><span class="p">,</span> <span class="n">comments</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;@&quot;</span><span class="p">,</span> <span class="s2">&quot;#&quot;</span><span class="p">)</span> <span class="p">,</span><span class="n">unpack</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">O</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">loadtxt</span><span class="p">(</span><span class="s2">&quot;DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nden_ATOM_O_DOPC_avr.dat&quot;</span><span class="p">,</span> <span class="n">comments</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;@&quot;</span><span class="p">,</span> <span class="s2">&quot;#&quot;</span><span class="p">)</span> <span class="p">,</span><span class="n">unpack</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">CH2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">loadtxt</span><span class="p">(</span><span class="s2">&quot;DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nden_UAGR_CH2_DOPC_avr.dat&quot;</span><span class="p">,</span> <span class="n">comments</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;@&quot;</span><span class="p">,</span> <span class="s2">&quot;#&quot;</span><span class="p">)</span> <span class="p">,</span><span class="n">unpack</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">CH3</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">loadtxt</span><span class="p">(</span><span class="s2">&quot;DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nden_UAGR_CH3_DOPC_avr.dat&quot;</span><span class="p">,</span> <span class="n">comments</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;@&quot;</span><span class="p">,</span> <span class="s2">&quot;#&quot;</span><span class="p">)</span> <span class="p">,</span><span class="n">unpack</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">COM</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">loadtxt</span><span class="p">(</span><span class="s2">&quot;DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nden_MCOM_DOPC_avr.dat&quot;</span><span class="p">,</span> <span class="n">comments</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;@&quot;</span><span class="p">,</span> <span class="s2">&quot;#&quot;</span><span class="p">)</span> <span class="p">,</span><span class="n">unpack</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="n">x</span> <span class="o">=</span> <span class="p">[</span><span class="n">N</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">O</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">CH2</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">CH3</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">COM</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span>
+<span class="n">y</span> <span class="o">=</span> <span class="p">[</span><span class="n">N</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">O</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">CH2</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">CH3</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">COM</span><span class="p">[</span><span class="mi">1</span><span class="p">]]</span>
+<span class="n">l</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;N_DOPC&#39;</span><span class="p">,</span> <span class="s1">&#39;O_DOPC&#39;</span><span class="p">,</span> <span class="s1">&#39;CH2_DOPC&#39;</span><span class="p">,</span> <span class="s1">&#39;CH3_DOPC&#39;</span><span class="p">,</span> <span class="s1">&#39;COM_DOPC&#39;</span><span class="p">]</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span><span class="mi">6</span><span class="p">))</span>
+
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">x</span><span class="p">)):</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">y</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="s1">&#39;.-&#39;</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">l</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">&quot;Number densitites for DOPC in a DOPC-DPPC-CHL vesicle - stage eq5&quot;</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">12</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">&quot;R / nm&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">&quot;density&quot;</span><span class="p">)</span>
+<span class="c1">#plt.legend(loc=&quot;upper center&quot;)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">loc</span><span class="o">=</span><span class="s2">&quot;upper left&quot;</span><span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+<img alt="_images/GLVT_outcell_44_0.png" src="_images/GLVT_outcell_44_0.png" />
+<p>Let us plot the number density for atoms N, O and UA groups CH2, CH3 and
+COM of DPPC:</p>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">N</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">loadtxt</span><span class="p">(</span><span class="s2">&quot;DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nden_ATOM_N_DPPC_avr.dat&quot;</span><span class="p">,</span> <span class="n">comments</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;@&quot;</span><span class="p">,</span> <span class="s2">&quot;#&quot;</span><span class="p">)</span> <span class="p">,</span><span class="n">unpack</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">O</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">loadtxt</span><span class="p">(</span><span class="s2">&quot;DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nden_ATOM_O_DPPC_avr.dat&quot;</span><span class="p">,</span> <span class="n">comments</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;@&quot;</span><span class="p">,</span> <span class="s2">&quot;#&quot;</span><span class="p">)</span> <span class="p">,</span><span class="n">unpack</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">CH2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">loadtxt</span><span class="p">(</span><span class="s2">&quot;DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nden_UAGR_CH2_DPPC_avr.dat&quot;</span><span class="p">,</span> <span class="n">comments</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;@&quot;</span><span class="p">,</span> <span class="s2">&quot;#&quot;</span><span class="p">)</span> <span class="p">,</span><span class="n">unpack</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">CH3</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">loadtxt</span><span class="p">(</span><span class="s2">&quot;DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nden_UAGR_CH3_DPPC_avr.dat&quot;</span><span class="p">,</span> <span class="n">comments</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;@&quot;</span><span class="p">,</span> <span class="s2">&quot;#&quot;</span><span class="p">)</span> <span class="p">,</span><span class="n">unpack</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">COM</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">loadtxt</span><span class="p">(</span><span class="s2">&quot;DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nden_MCOM_DPPC_avr.dat&quot;</span><span class="p">,</span> <span class="n">comments</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;@&quot;</span><span class="p">,</span> <span class="s2">&quot;#&quot;</span><span class="p">)</span> <span class="p">,</span><span class="n">unpack</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="n">x</span> <span class="o">=</span> <span class="p">[</span><span class="n">N</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">O</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">CH2</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">CH3</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">COM</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span>
+<span class="n">y</span> <span class="o">=</span> <span class="p">[</span><span class="n">N</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">O</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">CH2</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">CH3</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">COM</span><span class="p">[</span><span class="mi">1</span><span class="p">]]</span>
+<span class="n">l</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;N_DPPC&#39;</span><span class="p">,</span> <span class="s1">&#39;O_DPPC&#39;</span><span class="p">,</span> <span class="s1">&#39;CH2_DPPC&#39;</span><span class="p">,</span> <span class="s1">&#39;CH3_DPPC&#39;</span><span class="p">,</span> <span class="s1">&#39;COM_DPPC&#39;</span><span class="p">]</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span><span class="mi">6</span><span class="p">))</span>
+
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">x</span><span class="p">)):</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">y</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="s1">&#39;.-&#39;</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">l</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">&quot;Number densities for DPPC in a DOPC-DPPC-CHL vesicle - stage eq5&quot;</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">12</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">&quot;R / nm&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">&quot;density&quot;</span><span class="p">)</span>
+<span class="c1">#plt.legend(loc=&quot;upper center&quot;)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">loc</span><span class="o">=</span><span class="s2">&quot;upper left&quot;</span><span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+<img alt="_images/GLVT_outcell_46_0.png" src="_images/GLVT_outcell_46_0.png" />
+<p>Now filter contributions of Cholesterol:</p>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">!</span>ls<span class="w"> </span>*_CHL*dat
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_mden_ATOM_C_CHL_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_mden_ATOM_H_CHL_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_mden_ATOM_O_CHL_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_mden_UAGR_C_CHL_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_mden_UAGR_CH1_CHL_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_mden_UAGR_CH2_CHL_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_mden_UAGR_CH3_CHL_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_mden_UAGR_OH1_CHL_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nden_ATOM_C_CHL_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nden_ATOM_H_CHL_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nden_ATOM_O_CHL_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nden_MCOM_CHL_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nden_UAGR_C_CHL_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nden_UAGR_CH1_CHL_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nden_UAGR_CH2_CHL_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nden_UAGR_CH3_CHL_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nden_UAGR_OH1_CHL_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nsld_ATOM_C_CHL_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nsld_ATOM_H_CHL_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nsld_ATOM_O_CHL_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nsld_UAGR_C_CHL_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nsld_UAGR_CH1_CHL_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nsld_UAGR_CH2_CHL_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nsld_UAGR_CH3_CHL_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nsld_UAGR_OH1_CHL_avr.dat
+</pre></div>
+</div>
+<p>Let us plot the number density for UA groups OH, CH2, CH3 and COM of
+Cholesterol:</p>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">O</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">loadtxt</span><span class="p">(</span><span class="s2">&quot;DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nden_ATOM_O_CHL_avr.dat&quot;</span><span class="p">,</span> <span class="n">comments</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;@&quot;</span><span class="p">,</span> <span class="s2">&quot;#&quot;</span><span class="p">)</span> <span class="p">,</span><span class="n">unpack</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">OH</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">loadtxt</span><span class="p">(</span><span class="s2">&quot;DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nden_UAGR_OH1_CHL_avr.dat&quot;</span><span class="p">,</span> <span class="n">comments</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;@&quot;</span><span class="p">,</span> <span class="s2">&quot;#&quot;</span><span class="p">)</span> <span class="p">,</span><span class="n">unpack</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">CH2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">loadtxt</span><span class="p">(</span><span class="s2">&quot;DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nden_UAGR_CH2_CHL_avr.dat&quot;</span><span class="p">,</span> <span class="n">comments</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;@&quot;</span><span class="p">,</span> <span class="s2">&quot;#&quot;</span><span class="p">)</span> <span class="p">,</span><span class="n">unpack</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">CH3</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">loadtxt</span><span class="p">(</span><span class="s2">&quot;DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nden_UAGR_CH3_CHL_avr.dat&quot;</span><span class="p">,</span> <span class="n">comments</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;@&quot;</span><span class="p">,</span> <span class="s2">&quot;#&quot;</span><span class="p">)</span> <span class="p">,</span><span class="n">unpack</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">COM</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">loadtxt</span><span class="p">(</span><span class="s2">&quot;DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nden_MCOM_CHL_avr.dat&quot;</span><span class="p">,</span> <span class="n">comments</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;@&quot;</span><span class="p">,</span> <span class="s2">&quot;#&quot;</span><span class="p">)</span> <span class="p">,</span><span class="n">unpack</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="n">x</span> <span class="o">=</span> <span class="p">[</span><span class="n">OH</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">CH2</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">CH3</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">COM</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span>
+<span class="n">y</span> <span class="o">=</span> <span class="p">[</span><span class="n">OH</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">CH2</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">CH3</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">COM</span><span class="p">[</span><span class="mi">1</span><span class="p">]]</span>
+<span class="n">l</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;OH_CHL&#39;</span><span class="p">,</span> <span class="s1">&#39;CH2_CHL&#39;</span><span class="p">,</span> <span class="s1">&#39;CH3_CHL&#39;</span><span class="p">,</span> <span class="s1">&#39;COM_CHL&#39;</span><span class="p">]</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span><span class="mi">6</span><span class="p">))</span>
+
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">x</span><span class="p">)):</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">y</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="s1">&#39;.-&#39;</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">l</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">&quot;Number densities for CHL in a DOPC-DPPC-CHL vesicle - stage eq5&quot;</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">12</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">&quot;R / nm&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">&quot;density&quot;</span><span class="p">)</span>
+<span class="c1">#plt.legend(loc=&quot;upper center&quot;)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">loc</span><span class="o">=</span><span class="s2">&quot;upper left&quot;</span><span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+<img alt="_images/GLVT_outcell_50_0.png" src="_images/GLVT_outcell_50_0.png" />
+<p>Let’s have a look at the overall scattering length density (SLD) for
+atoms and UA groups.</p>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">!</span>ls<span class="w"> </span>*_nsld_ATOMS*.dat<span class="w"> </span>*_nsld_UAGRS*dat
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nsld_ATOMS_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nsld_UAGRS_avr.dat
+</pre></div>
+</div>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">ATOMS</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">loadtxt</span><span class="p">(</span><span class="s2">&quot;DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nsld_ATOMS_avr.dat&quot;</span><span class="p">,</span> <span class="n">comments</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;@&quot;</span><span class="p">,</span> <span class="s2">&quot;#&quot;</span><span class="p">)</span> <span class="p">,</span><span class="n">unpack</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">UAGRS</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">loadtxt</span><span class="p">(</span><span class="s2">&quot;DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nsld_UAGRS_avr.dat&quot;</span><span class="p">,</span> <span class="n">comments</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;@&quot;</span><span class="p">,</span> <span class="s2">&quot;#&quot;</span><span class="p">)</span> <span class="p">,</span><span class="n">unpack</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="n">x</span> <span class="o">=</span> <span class="p">[</span><span class="n">ATOMS</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">UAGRS</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span>
+<span class="n">y</span> <span class="o">=</span> <span class="p">[</span><span class="n">ATOMS</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">UAGRS</span><span class="p">[</span><span class="mi">1</span><span class="p">]]</span>
+<span class="n">l</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;ATOMS_ALL&#39;</span><span class="p">,</span> <span class="s1">&#39;UAGRS_ALL&#39;</span><span class="p">]</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span><span class="mi">6</span><span class="p">))</span>
+
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">x</span><span class="p">)):</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">y</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="s1">&#39;.-&#39;</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">l</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">&quot;SLD profiles for DOPC-DPPC-CHL vesicle - stage eq5&quot;</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">12</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">&quot;R / nm&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">&quot;N_SLD&quot;</span><span class="p">)</span>
+<span class="c1">#plt.legend(loc=&quot;upper center&quot;)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">loc</span><span class="o">=</span><span class="s2">&quot;upper left&quot;</span><span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+<img alt="_images/GLVT_outcell_53_0.png" src="_images/GLVT_outcell_53_0.png" />
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Clean it up in eq5 (alternatively create a subdir and move the data files there):</span>
+<span class="o">!</span>mkdir<span class="w"> </span>usr-ana-dens-ALL
+<span class="o">!</span>mv<span class="w"> </span>*dat<span class="w"> </span>*frm*<span class="w"> </span>ana-trajectory.log<span class="w"> </span>usr-ana-dens-ALL/
+<span class="c1">#!rm *dat *frm* ana-trajectory.log</span>
+
+<span class="o">!</span>ls
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>analysis-prev
+ana-traj_OPC494-DPPC494-CHL495-nowTIP3-eq5_skip5.log
+DOPC494-DPPC494-CHL495-nowTIP3-eq5.gro
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5.dcd
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5.xtc
+DOPC494-DPPC494-CHL495-wTIP3-eq5.edr
+DOPC494-DPPC494-CHL495-wTIP3-eq5.gro
+DOPC494-DPPC494-CHL495-wTIP3-eq5.mdp
+DOPC494-DPPC494-CHL495-wTIP3-eq5.ndx
+DOPC494-DPPC494-CHL495-wTIP3-eq5.top
+DOPC494-DPPC494-CHL495-wTIP3-eq5.tpr
+usr-ana-dens-ALL
+</pre></div>
+</div>
+</section>
+<section id="id1">
+<h3>4.2 Cluster analysis<a class="headerlink" href="#id1" title="Link to this heading"></a></h3>
+<p>Let us now run the cluster analysis for Cholesterol (as the most likely
+to segregate):</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Using option <code class="docutils literal notranslate"><span class="pre">--snames</span></code>, one can specify any combination of
+species given in <code class="docutils literal notranslate"><span class="pre">--rnames</span></code> list, e.g. perform cluster analysis for a
+single solute at a time.</p>
+</div>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">!</span>ana-trajectory<span class="w"> </span>-i<span class="w"> </span>DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5.dcd<span class="w"> </span>-r<span class="w"> </span>DOPC494-DPPC494-CHL495-nowTIP3-eq5.gro<span class="w"> </span>--snames<span class="w"> </span><span class="o">[</span>CHL<span class="o">]</span><span class="w"> </span>--rnames<span class="o">=</span><span class="s1">&#39;DOPC,DPPC,CHL&#39;</span><span class="w"> </span>--dmax<span class="o">=[</span><span class="m">1</span>.6,0.8<span class="o">]</span><span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="w"> </span>&gt;<span class="w"> </span>ana-traj_OPC494-DPPC494-CHL495-nowTIP3-eq5_skip5.log
+</pre></div>
+</div>
+<p>Check the files we got now:</p>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># uncomment for a fresh run!</span>
+<span class="o">!</span>mkdir<span class="w"> </span>ana-traj-clust-CHL_dmax1.6-0.8nm/
+<span class="o">!</span>mv<span class="w"> </span>*dat<span class="w"> </span>*frm*gro<span class="w"> </span>ana-trajectory.log<span class="w"> </span>ana-traj-clust-CHL_dmax1.6-0.8nm/
+
+<span class="o">!</span>ls<span class="w"> </span>*.dat<span class="w"> </span>*frm*
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_dmax1.6-0.8_hcls_ext_CHL_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_dmax1.6-0.8_hcls_int_CHL_avr.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_dmax1.6-0.8_xcls_ext_CHL_evol.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_dmax1.6-0.8_xcls_int_CHL_evol.dat
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_frm0_org.gro
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_frm20_org.gro
+</pre></div>
+</div>
+<p><strong>NOTE</strong>: On each run of <code class="docutils literal notranslate"><span class="pre">ana-trajectory</span></code>, in addition to the data
+files, two configuration (.gro) files are generated where the overall
+strucuture (vesicle) COM is placed at the center of the simulation box:
+for the initial and final frames (note that water is removed!). These
+can be used for visual inspection and further analysis with the
+per-frame tools.</p>
+<p>Let us plot the evolution of the Cholesterol largest cluster size for
+the <em>internal</em> and <em>external</em> leaflets:</p>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">INT</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">loadtxt</span><span class="p">(</span><span class="s2">&quot;ana-traj-clust-CHL_dmax1.6-0.8nm/DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_dmax1.6-0.8_xcls_int_CHL_evol.dat&quot;</span><span class="p">,</span> <span class="n">comments</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;@&quot;</span><span class="p">,</span> <span class="s2">&quot;#&quot;</span><span class="p">)</span> <span class="p">,</span><span class="n">unpack</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">EXT</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">loadtxt</span><span class="p">(</span><span class="s2">&quot;ana-traj-clust-CHL_dmax1.6-0.8nm/DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_dmax1.6-0.8_xcls_ext_CHL_evol.dat&quot;</span><span class="p">,</span> <span class="n">comments</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;@&quot;</span><span class="p">,</span> <span class="s2">&quot;#&quot;</span><span class="p">)</span> <span class="p">,</span><span class="n">unpack</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="c1">#INT = np.loadtxt(&quot;DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_dmax1.6-0.8_xcls_int_CHL_evol.dat&quot;, comments=(&quot;@&quot;, &quot;#&quot;) ,unpack=True)</span>
+<span class="c1">#EXT = np.loadtxt(&quot;DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_dmax1.6-0.8_xcls_ext_CHL_evol.dat&quot;, comments=(&quot;@&quot;, &quot;#&quot;) ,unpack=True)</span>
+
+<span class="n">x</span> <span class="o">=</span> <span class="p">[</span><span class="n">INT</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">EXT</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span>
+<span class="n">y</span> <span class="o">=</span> <span class="p">[</span><span class="n">INT</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">EXT</span><span class="p">[</span><span class="mi">1</span><span class="p">]]</span>
+<span class="n">l</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;Internal_CHL&#39;</span><span class="p">,</span> <span class="s1">&#39;External_CHL&#39;</span><span class="p">]</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span><span class="mi">6</span><span class="p">))</span>
+
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">x</span><span class="p">)):</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">y</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="s1">&#39;.-&#39;</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">l</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">&quot;Cholesterol largest cluster size - stage eq5&quot;</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">12</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">&quot;Frame index&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">&quot;Cluster size&quot;</span><span class="p">)</span>
+<span class="c1">#plt.legend(loc=&quot;upper center&quot;)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">loc</span><span class="o">=</span><span class="s2">&quot;upper left&quot;</span><span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+<img alt="_images/GLVT_outcell_60_0.png" src="_images/GLVT_outcell_60_0.png" />
+<p>Let us also plot the distributions of the Cholesterol cluster sizes for
+the <em>internal</em> and <em>external</em> leaflets:</p>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">INT</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">loadtxt</span><span class="p">(</span><span class="s2">&quot;ana-traj-clust-CHL_dmax1.6-0.8nm/DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_dmax1.6-0.8_hcls_int_CHL_avr.dat&quot;</span><span class="p">,</span> <span class="n">comments</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;@&quot;</span><span class="p">,</span> <span class="s2">&quot;#&quot;</span><span class="p">)</span> <span class="p">,</span><span class="n">unpack</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">EXT</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">loadtxt</span><span class="p">(</span><span class="s2">&quot;ana-traj-clust-CHL_dmax1.6-0.8nm/DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_dmax1.6-0.8_hcls_ext_CHL_avr.dat&quot;</span><span class="p">,</span> <span class="n">comments</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;@&quot;</span><span class="p">,</span> <span class="s2">&quot;#&quot;</span><span class="p">)</span> <span class="p">,</span><span class="n">unpack</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="c1">#INT = np.loadtxt(&quot;DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_dmax1.6-0.8_hcls_int_CHL_avr.dat&quot;, comments=(&quot;@&quot;, &quot;#&quot;) ,unpack=True)</span>
+<span class="c1">#EXT = np.loadtxt(&quot;DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_dmax1.6-0.8_hcls_ext_CHL_avr.dat&quot;, comments=(&quot;@&quot;, &quot;#&quot;) ,unpack=True)</span>
+
+<span class="n">x</span> <span class="o">=</span> <span class="p">[</span><span class="n">INT</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">EXT</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span>
+<span class="n">y</span> <span class="o">=</span> <span class="p">[</span><span class="n">INT</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">EXT</span><span class="p">[</span><span class="mi">1</span><span class="p">]]</span>
+<span class="n">l</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;Internal_CHL&#39;</span><span class="p">,</span> <span class="s1">&#39;External_CHL&#39;</span><span class="p">]</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span><span class="mi">6</span><span class="p">))</span>
+
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">x</span><span class="p">)):</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">y</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="s1">&#39;.-&#39;</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">l</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">&quot;Cholesterol cluster size population - stage eq5&quot;</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">12</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">&quot;cluster size&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">&quot;population&quot;</span><span class="p">)</span>
+<span class="c1">#plt.legend(loc=&quot;upper center&quot;)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">loc</span><span class="o">=</span><span class="s2">&quot;upper left&quot;</span><span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+<img alt="_images/GLVT_outcell_62_0.png" src="_images/GLVT_outcell_62_0.png" />
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Clean it up in eq5 (alternatively create a subdir and move the data files there):</span>
+<span class="c1">#!mkdir usr-ana-clust-CHL</span>
+<span class="c1">#!mv *dat *frm* ana-trajectory.log usr-ana-clust-CHL/</span>
+<span class="o">!</span>rm<span class="w"> </span>*dat<span class="w"> </span>*frm*<span class="w"> </span>ana-trajectory.log
+
+<span class="o">!</span>ls
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>ana-traj-clust-CHL_dmax1.6-0.7nm
+ana-traj-clust-CHL_dmax1.6-0.8nm
+ana-traj-clust-DOPC_dmax1.6-0.7nm
+ana-traj-clust-DPPC_dmax1.6-0.7nm
+ana-traj-dens-ALL
+ana-traj_OPC494-DPPC494-CHL495-nowTIP3-eq5_skip5.log
+DOPC494-DPPC494-CHL495-nowTIP3-eq5.gro
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5.dcd
+DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5.xtc
+DOPC494-DPPC494-CHL495-wTIP3-eq5.edr
+DOPC494-DPPC494-CHL495-wTIP3-eq5.gro
+DOPC494-DPPC494-CHL495-wTIP3-eq5.mdp
+DOPC494-DPPC494-CHL495-wTIP3-eq5.ndx
+DOPC494-DPPC494-CHL495-wTIP3-eq5.top
+DOPC494-DPPC494-CHL495-wTIP3-eq5.tpr
+</pre></div>
+</div>
+<p>In the analysis above we used relatively large cutoff (0.8 nm) in
+cluster search for Cholesterol. Let us reduce it to 0.7 nm!</p>
+<p>You can either amend the last <code class="docutils literal notranslate"><span class="pre">ana-trajectory</span></code> command above or run it
+in a terminal feeding the second <code class="docutils literal notranslate"><span class="pre">--dmax</span></code> value of 0.7:</p>
+<p><code class="docutils literal notranslate"><span class="pre">ana-trajectory</span> <span class="pre">-i</span> <span class="pre">DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5.dcd</span> <span class="pre">-r</span> <span class="pre">DOPC494-DPPC494-CHL495-nowTIP3-eq5.gro</span> <span class="pre">--snames</span> <span class="pre">[DOPC,DPPC,CHL]</span> <span class="pre">--rnames='CHL'</span> <span class="pre">--dmax=[1.6,0.7]</span> <span class="pre">2&gt;&amp;1</span> <span class="pre">&gt;</span> <span class="pre">ana-traj_OPC494-DPPC494-CHL495-nowTIP3-eq5_skip5.log</span></code></p>
+<p>Below we will use the reference data in
+<code class="docutils literal notranslate"><span class="pre">ref-equil/eq5/ana-traj-clust-CHL_dmax1.6-0.7nm/</span></code>.</p>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">INT</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">loadtxt</span><span class="p">(</span><span class="s2">&quot;ana-traj-clust-CHL_dmax1.6-0.7nm/DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_dmax1.6-0.7_xcls_int_CHL_evol.dat&quot;</span><span class="p">,</span> <span class="n">comments</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;@&quot;</span><span class="p">,</span> <span class="s2">&quot;#&quot;</span><span class="p">)</span> <span class="p">,</span><span class="n">unpack</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">EXT</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">loadtxt</span><span class="p">(</span><span class="s2">&quot;ana-traj-clust-CHL_dmax1.6-0.7nm/DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_dmax1.6-0.7_xcls_ext_CHL_evol.dat&quot;</span><span class="p">,</span> <span class="n">comments</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;@&quot;</span><span class="p">,</span> <span class="s2">&quot;#&quot;</span><span class="p">)</span> <span class="p">,</span><span class="n">unpack</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="n">x</span> <span class="o">=</span> <span class="p">[</span><span class="n">INT</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">EXT</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span>
+<span class="n">y</span> <span class="o">=</span> <span class="p">[</span><span class="n">INT</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">EXT</span><span class="p">[</span><span class="mi">1</span><span class="p">]]</span>
+<span class="n">l</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;Internal_CHL&#39;</span><span class="p">,</span> <span class="s1">&#39;External_CHL&#39;</span><span class="p">]</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span><span class="mi">6</span><span class="p">))</span>
+
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">x</span><span class="p">)):</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">y</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="s1">&#39;.-&#39;</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">l</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">&quot;Cholesterol largest cluster size - stage eq5&quot;</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">12</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">&quot;Frame index&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">&quot;cluster size&quot;</span><span class="p">)</span>
+<span class="c1">#plt.legend(loc=&quot;upper center&quot;)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">loc</span><span class="o">=</span><span class="s2">&quot;upper left&quot;</span><span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+<img alt="_images/GLVT_outcell_65_0.png" src="_images/GLVT_outcell_65_0.png" />
+<p>We see that the clusters forming in the outer leaflet are considerably
+larger than those in the inner leaflet. Clearly there must be a
+difference in diffusion and segregation behaviour between the two
+leaflets. However, this trend may change later in production
+simulations.</p>
+<p>One can do similar calculations for DOPC and DPPC clusters, see the
+results provided in <code class="docutils literal notranslate"><span class="pre">ana-traj-clust*</span></code> subdirectories in
+<code class="docutils literal notranslate"><span class="pre">ref-equil/eq5/</span></code>.</p>
+</section>
+</section>
 </section>
 
 

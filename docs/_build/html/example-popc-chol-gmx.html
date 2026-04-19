@@ -53,7 +53,12 @@
 <li class="toctree-l1"><a class="reference internal" href="example-sds-gmx.html"><strong>GMX: SDS micelle</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="example-sds-cta-gmx.html"><strong>GMX: SDS-CTAB mixed micelles</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="example-dppc-tails-gmx.html"><strong>GMX: Aligning Lipid Tails</strong></a></li>
-<li class="toctree-l1 current"><a class="current reference internal" href="#"><strong>GMX: Relative Placement of Lipids</strong></a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#"><strong>GMX: Relative Placement of Lipids</strong></a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#motivation">Motivation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#bone-director-of-a-molecule">‘Bone director’ of a molecule</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#mixing-cholesterol-with-popc-lipid">Mixing Cholesterol with POPC lipid</a></li>
+</ul>
+</li>
 <li class="toctree-l1"><a class="reference internal" href="example-lips-ves-gmx.html"><strong>GMX: Mixed Lipid Vesicle</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="example-dopc-etoh-gmx.html"><strong>GMX: DOPC vesicle in Water + Ethanol</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="example-dppc-dlf2gmx.html"><strong>GMX: Inputs from DL_FIELD</strong></a></li>
@@ -102,6 +107,241 @@
 In case the user alters and/or breaks the code in iPython code blocks, the <strong>reference HTML page</strong>
 can be found in the same folder or here: <a class="reference external" href="./GMX_POPC-CHOL_Mix_Tutorial.html">GMX_POPC-CHOL_MIX</a></p>
 </div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>If necessary, follow the Shapespyer installation instructions:
+<a class="reference external" href="https://simnavi.gitlab.io/shapespyer.io/installation.html">https://simnavi.gitlab.io/shapespyer.io/installation.html</a></p>
+</div>
+<section id="motivation">
+<h2>Motivation<a class="headerlink" href="#motivation" title="Link to this heading"></a></h2>
+<p>When creating spherical structures, i.e. micelles or vesicles,
+comprising more than one compound (molecular type), it is important to
+arrange them correctly with respect to each other. Of particular
+importance are (i) their orientation and (ii) relative shifts along the
+radial direction.</p>
+<p>This tutorial clarifies the ways of controlling these aspects when using
+<code class="docutils literal notranslate"><span class="pre">shape</span></code> tool.</p>
+</section>
+<section id="bone-director-of-a-molecule">
+<h2>‘Bone director’ of a molecule<a class="headerlink" href="#bone-director-of-a-molecule" title="Link to this heading"></a></h2>
+<p>In Shapespyer, before adding a molecule to the structure, for each
+molecule a so-called ‘bone vector’, or ‘director’, is determined which,
+in its turn, defines the primary axis within a molecule to be aligned
+raidally or, in general, perpendicular to the (idealised) surface of the
+shape to be created. By default, the ‘bone director’ connects the last
+heavy (i.e. non-hydrogen) atom with the first (index = 0) heavy atom on
+the molecule. These two atoms are then treated as <strong>interior</strong> and
+<strong>exterior</strong> atoms, respectively, in terms of their placement within the
+structure. This convention follows common molecular topology definitions
+for surfactant and lipid molecules used in various force-fields (FF). In
+particular, in the CHARMM(-36) FF an amphiphile topology specification
+normally starts with a heavy atom on its (polar or charged) head-goup
+and finishes with a terminal C-atom on its the tail (or one of the tails
+for branched molecules). This way there is a direct correspondence
+between the internal Shapespyer convention for the bone director and
+external FF topology definitions.</p>
+<p>To add flexibity, the <code class="docutils literal notranslate"><span class="pre">shape</span></code> tool accepts two arguments allowing the
+user to overwrite the default:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">--mint</span></code> and <code class="docutils literal notranslate"><span class="pre">--mext</span></code> which specify indicies of <strong>interior</strong> and
+<strong>exterior</strong> atoms on each molecule (a single value for each option
+for one molecule, or a list - for a multicomonent system). In the case
+of the basic ‘ball’ shape (i.e. spherical micelle), its interior is
+assumed to be filled with a hydrophobic phase. Therefore, the interior
+atom(s) should be chosen on hydrocarbon tail(s), and the exterior
+atoms should belong to the head-group(s) exposed to the (aqueous)
+solution. Here the terms ‘interior’ / ‘exterior’ can also mean “closer
+to” / “farther from” the center of the structure.</p></li>
+</ul>
+<p>However, the definition of <code class="docutils literal notranslate"><span class="pre">--mint</span></code> and <code class="docutils literal notranslate"><span class="pre">--mext</span></code> needs to be
+reversed for vesicles, where the internal hydrofobic layer in the
+membrane is spherically distributed at some distance from the origin the
+vesicle center, yet being contained in between the two hydrophilic
+layers comprised of head-groups. That is, the interior cavity of a
+liposome is always filled with the solution. Clearly, in this case the
+radial orientation of amphiphile molecules within the innermost layer
+(leaflet) is opposite to that in a micelle.</p>
+<p>Reversing the radial order of ‘mint’ and ‘mext’ atoms can be achieved by
+either (1) swapping the indices between the <code class="docutils literal notranslate"><span class="pre">--mint</span></code> and <code class="docutils literal notranslate"><span class="pre">--mext</span></code>
+options, or (2) merely adding <code class="docutils literal notranslate"><span class="pre">--rev</span></code> option while keeping the indices
+the same as above (like for micelle). Note how in the latter case the
+meaning of the terms ‘interior’ and ‘exterior’ remains applicatble to
+the actual membrane arrangment, with ‘mint’ (‘mext’) atoms being placed
+innermost (outermost) <em>in terms of the membrane internal structure</em>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Upon creating the innermost leaflet of a (bi- or multi-layer)
+vesicle the radial order of ‘mint’ and ‘mext’ atoms is automatically
+alternated.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Since the <em>exterior</em> atoms are supposed to belong to
+hydrophilic head-groups, in <em>multicomponent</em> structures all ‘mext’ atoms
+(on different molecules) are placed on the same (external) surface of a
+given layer (leaflet)! In their turn, the <em>interior</em> atoms on the
+molecular species <em>with the longest bone director</em> are palced on the
+<em>opposite</em> surface that is <em>most distant from the exterior surface</em> (be
+it closer to or farther from the origin). In effect, these two atom
+types, being the most distant from each other along the normal to the
+surfaces, determine the overall thickness of a particular layer
+(leaflet)!</p>
+</div>
+</section>
+<section id="mixing-cholesterol-with-popc-lipid">
+<h2>Mixing Cholesterol with POPC lipid<a class="headerlink" href="#mixing-cholesterol-with-popc-lipid" title="Link to this heading"></a></h2>
+<p>For an instructive example, cholesterol is often present in both
+naturally occuring and synthetic lipid membranes and vesicles, where it
+plays a role of ‘mediator’ affecting the membranes’ rigidity, molecular
+order, lipid diffusion and, thereby, membrane’s overall properties and
+internal phase behaviour. Although cholesterol can be considered
+amphiphilic molecule, it is mostly hydrophobic, owing to its bulky
+four-ring steroid structure with a single hyrdoxyl group (-OH) on its
+‘head’ ring being polar and allowing for favourable interactions with
+water molecules. Therefore, in contrast to other lipids that have
+bulkier head groups, e.g. phospholipids, when embedded in a bilayer,
+cholesterol tends to stay in between lipid tails rather than sticking
+out of the surface.</p>
+<p>Therefore, when creating bilayers of mixed composition with cholesterol,
+one has to choose ‘mext’ atoms carefully to ensure the targeted
+molecular arrangement not too far from equilibrium.</p>
+<img alt="POPC-CHOL_aligned" src="_images/POPC-CHOL_aligned_arrow_230x400.png" />
+<p>Let us learn by trail and error… First, we generate a ring with inner
+radius = 2.0 nm, using defaults.</p>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">!</span>shape<span class="w"> </span>-v<span class="w"> </span>-i<span class="w"> </span>inp/POPC-CHOL.gro<span class="w"> </span>-o<span class="w"> </span>config<span class="w"> </span>-x<span class="w"> </span>.gro<span class="w"> </span>-r<span class="w"> </span><span class="o">[</span>POPC,CHOL<span class="o">]</span><span class="w"> </span>-s<span class="w"> </span>ring<span class="w"> </span>--rmin<span class="w"> </span><span class="m">2</span>.0<span class="w"> </span>&gt;<span class="w"> </span>shape.log
+<span class="o">!</span>ls<span class="w"> </span>config*
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>config_POPC-CHOL_ring_lr25_cr20A.gro
+config_POPC-CHOL_ring_lr25_cr20A.gro.inp.yaml
+config_POPC-CHOL_ring_lr25_cr20A.gro.log
+config_POPC-CHOL_ring_lr25_cr20A.gro.yaml
+</pre></div>
+</div>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">nglview</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nv</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">nglview</span><span class="w"> </span><span class="kn">import</span> <span class="n">NGLWidget</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">nglview.datafiles</span><span class="w"> </span><span class="kn">import</span> <span class="n">GRO</span>
+<span class="c1"># layout control</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ipywidgets</span><span class="w"> </span><span class="kn">import</span> <span class="n">Layout</span><span class="p">,</span> <span class="n">Box</span>
+
+<span class="n">view</span> <span class="o">=</span> <span class="n">nv</span><span class="o">.</span><span class="n">show_structure_file</span><span class="p">(</span><span class="s1">&#39;config_POPC-CHOL_ring_lr25_cr20A.gro&#39;</span><span class="p">,</span> <span class="n">gui</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="c1"># uncomment next line if the GUI menus don&#39;t pop up!</span>
+<span class="c1"># view.gui_style = &quot;NGL&quot;</span>
+<span class="n">view</span>
+</pre></div>
+</div>
+<img alt="POPC-CHOL_aligned_ring0" src="_images/POPC-CHOL_aligned_ring0_800x800.png" />
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The radial order of bone atoms: <code class="docutils literal notranslate"><span class="pre">mint</span></code> (inner) and <code class="docutils literal notranslate"><span class="pre">mext</span></code> (outer).</p>
+<p>The O-atom on CHOL and N-atom on POPC are placed on the same exterior surface!</p>
+</div>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># checking the bone vector (indices)</span>
+<span class="o">!</span>grep<span class="w"> </span>bone<span class="w"> </span>config_POPC-CHOL_ring_lr25_cr20A.gro.log
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Requested shape &#39;bone&#39; indices: [] ... []
+Setting molecule &#39;bone&#39; indices: [130, 70] ... [0, 0] -&gt;  [130, 70] ... [0, 0]
+</pre></div>
+</div>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># using non-default mint and mext indices and reversing their raial order</span>
+<span class="o">!</span>shape<span class="w"> </span>-v<span class="w"> </span>-i<span class="w"> </span>inp/POPC-CHOL.gro<span class="w"> </span>-o<span class="w"> </span>config<span class="w"> </span>-x<span class="w"> </span>.gro<span class="w"> </span>-r<span class="w"> </span><span class="o">[</span>POPC,CHOL<span class="o">]</span><span class="w"> </span>-s<span class="w"> </span>ring<span class="w"> </span>--rmin<span class="w"> </span><span class="m">2</span>.0<span class="w"> </span>--mint<span class="o">=[</span><span class="m">87</span>,70<span class="o">]</span><span class="w"> </span>--mext<span class="o">=[</span><span class="m">0</span>,2<span class="o">]</span><span class="w"> </span>--rev<span class="w"> </span>&gt;<span class="w"> </span>shape.log
+<span class="o">!</span>ls<span class="w"> </span>config*
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>config_POPC-CHOL_mi87-70_mx0-2_ring_lr25_cr20A_rev.gro
+config_POPC-CHOL_mi87-70_mx0-2_ring_lr25_cr20A_rev.gro.inp.yaml
+config_POPC-CHOL_mi87-70_mx0-2_ring_lr25_cr20A_rev.gro.log
+config_POPC-CHOL_mi87-70_mx0-2_ring_lr25_cr20A_rev.gro.yaml
+config_POPC-CHOL_ring_lr25_cr20A.gro
+config_POPC-CHOL_ring_lr25_cr20A.gro.inp.yaml
+config_POPC-CHOL_ring_lr25_cr20A.gro.log
+config_POPC-CHOL_ring_lr25_cr20A.gro.yaml
+</pre></div>
+</div>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">view</span> <span class="o">=</span> <span class="n">nv</span><span class="o">.</span><span class="n">show_structure_file</span><span class="p">(</span><span class="s1">&#39;config_POPC-CHOL_mi87-70_mx0-2_ring_lr25_cr20A_rev.gro&#39;</span><span class="p">,</span> <span class="n">gui</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="c1"># uncomment next line if the GUI menus don&#39;t pop up!</span>
+<span class="c1"># view.gui_style = &quot;NGL&quot;</span>
+<span class="n">view</span>
+</pre></div>
+</div>
+<img alt="POPC-CHOL_aligned_ring1" src="_images/POPC-CHOL_aligned_ring1_800x800.png" />
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The radial order of bone atoms has been reversed: <code class="docutils literal notranslate"><span class="pre">mint</span></code> (outer) and <code class="docutils literal notranslate"><span class="pre">mext</span></code> (inner).</p>
+<p>The O-atom on CHOL and N-atom on POPC are <em>still</em> placed on the same surface (now interior)!</p>
+</div>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># altering mext index for P-atom on DOPC</span>
+<span class="o">!</span>shape<span class="w"> </span>-v<span class="w"> </span>-i<span class="w"> </span>inp/POPC-CHOL.gro<span class="w"> </span>-o<span class="w"> </span>config<span class="w"> </span>-x<span class="w"> </span>.gro<span class="w"> </span>-r<span class="w"> </span><span class="o">[</span>POPC,CHOL<span class="o">]</span><span class="w"> </span>-s<span class="w"> </span>ring<span class="w"> </span>--rmin<span class="w"> </span><span class="m">2</span>.0<span class="w"> </span>--mint<span class="o">=[</span><span class="m">87</span>,70<span class="o">]</span><span class="w"> </span>--mext<span class="o">=[</span><span class="m">19</span>,2<span class="o">]</span><span class="w"> </span>--rev<span class="w"> </span>&gt;<span class="w"> </span>shape.log
+<span class="o">!</span>ls<span class="w"> </span>config*
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>config_POPC-CHOL_mi87-70_mx0-2_ring_lr25_cr20A_rev.gro
+config_POPC-CHOL_mi87-70_mx0-2_ring_lr25_cr20A_rev.gro.inp.yaml
+config_POPC-CHOL_mi87-70_mx0-2_ring_lr25_cr20A_rev.gro.log
+config_POPC-CHOL_mi87-70_mx0-2_ring_lr25_cr20A_rev.gro.yaml
+config_POPC-CHOL_mi87-70_mx19-2_ring_lr25_cr20A_rev.gro
+config_POPC-CHOL_mi87-70_mx19-2_ring_lr25_cr20A_rev.gro.inp.yaml
+config_POPC-CHOL_mi87-70_mx19-2_ring_lr25_cr20A_rev.gro.log
+config_POPC-CHOL_mi87-70_mx19-2_ring_lr25_cr20A_rev.gro.yaml
+config_POPC-CHOL_ring_lr25_cr20A.gro
+config_POPC-CHOL_ring_lr25_cr20A.gro.inp.yaml
+config_POPC-CHOL_ring_lr25_cr20A.gro.log
+config_POPC-CHOL_ring_lr25_cr20A.gro.yaml
+</pre></div>
+</div>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">view</span> <span class="o">=</span> <span class="n">nv</span><span class="o">.</span><span class="n">show_structure_file</span><span class="p">(</span><span class="s1">&#39;config_POPC-CHOL_mi87-70_mx19-2_ring_lr25_cr20A_rev.gro&#39;</span><span class="p">,</span> <span class="n">gui</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="c1"># uncomment next line if the GUI menus don&#39;t pop up!</span>
+<span class="c1"># view.gui_style = &quot;NGL&quot;</span>
+<span class="n">view</span>
+</pre></div>
+</div>
+<img alt="POPC-CHOL_aligned_ring2" src="_images/POPC-CHOL_aligned_ring2_800x800.png" />
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># altering mext index for one of the O-atoms on DOPC (in the bridging glycole)</span>
+<span class="o">!</span>shape<span class="w"> </span>-v<span class="w"> </span>-i<span class="w"> </span>inp/POPC-CHOL.gro<span class="w"> </span>-o<span class="w"> </span>config<span class="w"> </span>-x<span class="w"> </span>.gro<span class="w"> </span>-r<span class="w"> </span><span class="o">[</span>POPC,CHOL<span class="o">]</span><span class="w"> </span>-s<span class="w"> </span>ring<span class="w"> </span>--rmin<span class="w"> </span><span class="m">2</span>.5<span class="w"> </span>--mint<span class="o">=[</span><span class="m">87</span>,70<span class="o">]</span><span class="w"> </span>--mext<span class="o">=[</span><span class="m">29</span>,2<span class="o">]</span><span class="w"> </span>--rev<span class="w"> </span>--fxz<span class="w">  </span>&gt;<span class="w"> </span>shape.log
+<span class="o">!</span>ls<span class="w"> </span>config*
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>config_POPC-CHOL_mi87-70_mx0-2_ring_lr25_cr20A_rev.gro
+config_POPC-CHOL_mi87-70_mx0-2_ring_lr25_cr20A_rev.gro.inp.yaml
+config_POPC-CHOL_mi87-70_mx0-2_ring_lr25_cr20A_rev.gro.log
+config_POPC-CHOL_mi87-70_mx0-2_ring_lr25_cr20A_rev.gro.yaml
+config_POPC-CHOL_mi87-70_mx19-2_ring_lr25_cr20A_rev.gro
+config_POPC-CHOL_mi87-70_mx19-2_ring_lr25_cr20A_rev.gro.inp.yaml
+config_POPC-CHOL_mi87-70_mx19-2_ring_lr25_cr20A_rev.gro.log
+config_POPC-CHOL_mi87-70_mx19-2_ring_lr25_cr20A_rev.gro.yaml
+config_POPC-CHOL_mi87-70_mx29-2_ring_lr31_cr25A_fxz_rev.gro
+config_POPC-CHOL_mi87-70_mx29-2_ring_lr31_cr25A_fxz_rev.gro.inp.yaml
+config_POPC-CHOL_mi87-70_mx29-2_ring_lr31_cr25A_fxz_rev.gro.log
+config_POPC-CHOL_mi87-70_mx29-2_ring_lr31_cr25A_fxz_rev.gro.yaml
+config_POPC-CHOL_ring_lr25_cr20A.gro
+config_POPC-CHOL_ring_lr25_cr20A.gro.inp.yaml
+config_POPC-CHOL_ring_lr25_cr20A.gro.log
+config_POPC-CHOL_ring_lr25_cr20A.gro.yaml
+</pre></div>
+</div>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">view</span> <span class="o">=</span> <span class="n">nv</span><span class="o">.</span><span class="n">show_structure_file</span><span class="p">(</span><span class="s1">&#39;config_POPC-CHOL_mi87-70_mx29-2_ring_lr31_cr25A_fxz_rev.gro&#39;</span><span class="p">,</span> <span class="n">gui</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="c1"># uncomment next line if the GUI menus don&#39;t pop up!</span>
+<span class="c1"># view.gui_style = &quot;NGL&quot;</span>
+<span class="n">view</span>
+</pre></div>
+</div>
+<img alt="POPC-CHOL_aligned_ring3" src="_images/POPC-CHOL_aligned_ring3_800x800.png" />
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The O-atom on CHOL and O-atom on POPC (glycole) are now placed
+on the same surface! <strong>But</strong> we had to allow for extra room in the
+cavity by increasing the inner radius.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>We added <code class="docutils literal notranslate"><span class="pre">--fxz</span></code> flag to flatten the molecules into XZ plane
+(i.e. maximise their projections on XZ) to also allow for more space
+between the molecules in XY plane.</p>
+</div>
+<p>Update the loaded config file in the NGLView above!</p>
+</section>
 </section>
 
 

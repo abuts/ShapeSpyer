@@ -3,7 +3,7 @@
 <html lang="en">
 <head><meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>GMX_LIPS_VES_Tutorial</title><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
+<title>GMX_LIPS_VES_Tutorial1</title><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
 <style type="text/css">
     pre { line-height: 125%; }
 td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
@@ -7776,7 +7776,7 @@ DOPC and DPPC are zwitterionic phospholipids. They differ by the length of their
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Let's check the generated structure</span>
-<span class="n">view</span> <span class="o">=</span> <span class="n">nv</span><span class="o">.</span><span class="n">show_structure_file</span><span class="p">(</span><span class="s1">'config_DOPC-DPPC-CHL_mi88-84-70_mx19-19-2_ring_lr38_cr30A_fxz.gro'</span><span class="p">,</span> <span class="n">gui</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">view</span> <span class="o">=</span> <span class="n">nv</span><span class="o">.</span><span class="n">show_structure_file</span><span class="p">(</span><span class="s1">'config_DOPC-DPPC-CHL_mi88-84-70_mx19-19-2_ring_lr38_cr30A.gro'</span><span class="p">,</span> <span class="n">gui</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="c1">#view.gui_style = "NGL"</span>
 <span class="c1">#view.control.spin([0, 0.7071, 0.7071], np.pi)</span>
 <span class="n">view</span>
@@ -8150,7 +8150,6 @@ DOPC and DPPC are zwitterionic phospholipids. They differ by the length of their
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>ana-trajectory<span class="w"> </span>-i<span class="w"> </span>DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5.dcd<span class="w"> </span>-r<span class="w"> </span>DOPC494-DPPC494-CHL495-nowTIP3-eq5.gro<span class="w"> </span>--rnames<span class="o">=</span><span class="s1">'DOPC,DPPC,CHL'</span><span class="w"> </span>-d<span class="w"> </span><span class="o">[</span>nden,mden,nsld<span class="o">]</span><span class="w"> </span>-g<span class="w"> </span><span class="o">[</span><span class="m">0</span>.0,12.0,0.1<span class="o">]</span><span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="w"> </span>&gt;<span class="w"> </span>ana-traj_OPC494-DPPC494-CHL495-nowTIP3-eq5_skip5.log
 </pre></div>
-</pre></div>
 </div>
 </div>
 </div>
@@ -8230,7 +8229,7 @@ DOPC and DPPC are zwitterionic phospholipids. They differ by the length of their
 <span class="n">CH3</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">loadtxt</span><span class="p">(</span><span class="s2">"DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nden_UAGR_CH3_DOPC_avr.dat"</span><span class="p">,</span> <span class="n">comments</span><span class="o">=</span><span class="p">(</span><span class="s2">"@"</span><span class="p">,</span> <span class="s2">"#"</span><span class="p">)</span> <span class="p">,</span><span class="n">unpack</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="n">COM</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">loadtxt</span><span class="p">(</span><span class="s2">"DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nden_MCOM_DOPC_avr.dat"</span><span class="p">,</span> <span class="n">comments</span><span class="o">=</span><span class="p">(</span><span class="s2">"@"</span><span class="p">,</span> <span class="s2">"#"</span><span class="p">)</span> <span class="p">,</span><span class="n">unpack</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 
-<span class="n">x</span> <span class="o">=</span> <span class="p">[</span><span class="n">N</span><span class="p">[</span><span class="mi">0</span><span class="p">][],</span> <span class="n">O</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">CH2</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">CH3</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">COM</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span>
+<span class="n">x</span> <span class="o">=</span> <span class="p">[</span><span class="n">N</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">O</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">CH2</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">CH3</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">COM</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span>
 <span class="n">y</span> <span class="o">=</span> <span class="p">[</span><span class="n">N</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">O</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">CH2</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">CH3</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">COM</span><span class="p">[</span><span class="mi">1</span><span class="p">]]</span>
 <span class="c1">#y = [SO4[1], CH2[1], CH3[1], H2O[1], ALL[1]]</span>
 <span class="n">l</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'N_DOPC'</span><span class="p">,</span> <span class="s1">'O_DOPC'</span><span class="p">,</span> <span class="s1">'CH2_DOPC'</span><span class="p">,</span> <span class="s1">'CH3_DOPC'</span><span class="p">,</span> <span class="s1">'COM_DOPC'</span><span class="p">]</span>
@@ -8287,7 +8286,7 @@ DOPC and DPPC are zwitterionic phospholipids. They differ by the length of their
 <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">x</span><span class="p">)):</span>
     <span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">y</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="s1">'.-'</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">l</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
     
-<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">"Number densitites for DPPC in a DOPC-DPPC-CHL vesicle - stage eq5"</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">12</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">"Number densities for DPPC in a DOPC-DPPC-CHL vesicle - stage eq5"</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">12</span><span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">"R / nm"</span><span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">"density"</span><span class="p">)</span>
 <span class="c1">#plt.legend(loc="upper center")</span>
@@ -8362,7 +8361,7 @@ DOPC and DPPC are zwitterionic phospholipids. They differ by the length of their
 <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">x</span><span class="p">)):</span>
     <span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">y</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="s1">'.-'</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">l</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
     
-<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">"Number densitites for CHL in a DOPC-DPPC-CHL vesicle - stage eq5"</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">12</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">"Number densities for CHL in a DOPC-DPPC-CHL vesicle - stage eq5"</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">12</span><span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">"R / nm"</span><span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">"density"</span><span class="p">)</span>
 <span class="c1">#plt.legend(loc="upper center")</span>
@@ -8438,6 +8437,25 @@ DOPC and DPPC are zwitterionic phospholipids. They differ by the length of their
 </div>
 </div>
 </div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=c5fd4d38-3b8a-49a0-805b-fdfc55c04df0">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Clean it up in eq5 (alternatively create a subdir and move the data files there):</span>
+<span class="o">!</span>mkdir<span class="w"> </span>usr-ana-dens-ALL
+<span class="o">!</span>mv<span class="w"> </span>*dat<span class="w"> </span>*frm*<span class="w"> </span>ana-trajectory.log<span class="w"> </span>usr-ana-dens-ALL/
+<span class="c1">#!rm *dat *frm* ana-trajectory.log</span>
+
+<span class="o">!</span>ls<span class="w"> </span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
 </div>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ddabbede-13cc-4a51-b751-b3ed38efbf1d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
@@ -8447,7 +8465,7 @@ DOPC and DPPC are zwitterionic phospholipids. They differ by the length of their
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h3 id="4.2-Cluster-analysis">4.2 Cluster analysis<a class="anchor-link" href="#4.2-Cluster-analysis">¶</a></h3><hr/>
 <p>Let us now run the cluster analysis for Cholesterol (as the most likely to segregate):</p>
-<p><strong>NOTE:</strong> One can only perform cluster analysis for a single solute at a time!</p>
+<p><strong>NOTE:</strong> Using option <code>--snames</code>, one can specify any combination of species given in <code>--rnames</code> list, e.g. perform cluster analysis for a single solute at a time.</p>
 </div>
 </div>
 </div>
@@ -8501,7 +8519,7 @@ DOPC and DPPC are zwitterionic phospholipids. They differ by the length of their
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>In this case in addition two the data files, two configuration (.gro) files were generated where the overall strucuture (vesicle) COM is placed at the origin, i.e. in the center of the simulation box - for the initial and final frames (note that water was removed!). These can be used for visual inspection and further analysis with the per-frame tools.</p>
+<p><strong>NOTE</strong>: On each run of <code>ana-trajectory</code>, in addition to the data files, two configuration (.gro) files are generated where the overall strucuture (vesicle) COM is placed at the center of the simulation box: for the initial and final frames (note that water is removed!). These can be used for visual inspection and further analysis with the per-frame tools.</p>
 <p>Let us plot the evolution of the Cholesterol largest cluster size for the <em>internal</em> and <em>external</em> leaflets:</p>
 </div>
 </div>
@@ -8516,13 +8534,9 @@ DOPC and DPPC are zwitterionic phospholipids. They differ by the length of their
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">INT</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">loadtxt</span><span class="p">(</span><span class="s2">"ana-traj-clust-CHL_dmax1.6-0.8nm/DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_dmax1.6-0.8_xcls_int_CHL_evol.dat"</span><span class="p">,</span> <span class="n">comments</span><span class="o">=</span><span class="p">(</span><span class="s2">"@"</span><span class="p">,</span> <span class="s2">"#"</span><span class="p">)</span> <span class="p">,</span><span class="n">unpack</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="n">EXT</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">loadtxt</span><span class="p">(</span><span class="s2">"ana-traj-clust-CHL_dmax1.6-0.8nm/DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_dmax1.6-0.8_xcls_ext_CHL_evol.dat"</span><span class="p">,</span> <span class="n">comments</span><span class="o">=</span><span class="p">(</span><span class="s2">"@"</span><span class="p">,</span> <span class="s2">"#"</span><span class="p">)</span> <span class="p">,</span><span class="n">unpack</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="c1">#CH2 = np.loadtxt("DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nden_UAGR_CH2_DPPC_avr.dat", comments=("@", "#") ,unpack=True)</span>
-<span class="c1">#CH3 = np.loadtxt("DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nden_UAGR_CH3_DPPC_avr.dat", comments=("@", "#") ,unpack=True)</span>
-<span class="c1">#COM = np.loadtxt("DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nden_MCOM_DPPC_avr.dat", comments=("@", "#") ,unpack=True)</span>
+<span class="c1">#INT = np.loadtxt("DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_dmax1.6-0.8_xcls_int_CHL_evol.dat", comments=("@", "#") ,unpack=True)</span>
+<span class="c1">#EXT = np.loadtxt("DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_dmax1.6-0.8_xcls_ext_CHL_evol.dat", comments=("@", "#") ,unpack=True)</span>
 
-<span class="c1">#x = [O[0], OH[0], CH2[0], CH3[0], COM[0]]</span>
-<span class="c1">#y = [O[1], OH[1], CH2[1], CH3[1], COM[1]]</span>
-<span class="c1">#l = ['O_CHL', 'OH_CHL', 'CH2_CHL', 'CH3_CHL', 'COM_CHL']</span>
 <span class="n">x</span> <span class="o">=</span> <span class="p">[</span><span class="n">INT</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">EXT</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span>
 <span class="n">y</span> <span class="o">=</span> <span class="p">[</span><span class="n">INT</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">EXT</span><span class="p">[</span><span class="mi">1</span><span class="p">]]</span>
 <span class="n">l</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'Internal_CHL'</span><span class="p">,</span> <span class="s1">'External_CHL'</span><span class="p">]</span>
@@ -8533,8 +8547,8 @@ DOPC and DPPC are zwitterionic phospholipids. They differ by the length of their
     <span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">y</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="s1">'.-'</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">l</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
     
 <span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">"Cholesterol largest cluster size - stage eq5"</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">12</span><span class="p">)</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">"R / nm"</span><span class="p">)</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">"cluster size"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">"Frame index"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">"Cluster size"</span><span class="p">)</span>
 <span class="c1">#plt.legend(loc="upper center")</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">loc</span><span class="o">=</span><span class="s2">"upper left"</span><span class="p">)</span>
 
@@ -8565,13 +8579,9 @@ DOPC and DPPC are zwitterionic phospholipids. They differ by the length of their
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">INT</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">loadtxt</span><span class="p">(</span><span class="s2">"ana-traj-clust-CHL_dmax1.6-0.8nm/DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_dmax1.6-0.8_hcls_int_CHL_avr.dat"</span><span class="p">,</span> <span class="n">comments</span><span class="o">=</span><span class="p">(</span><span class="s2">"@"</span><span class="p">,</span> <span class="s2">"#"</span><span class="p">)</span> <span class="p">,</span><span class="n">unpack</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="n">EXT</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">loadtxt</span><span class="p">(</span><span class="s2">"ana-traj-clust-CHL_dmax1.6-0.8nm/DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_dmax1.6-0.8_hcls_ext_CHL_avr.dat"</span><span class="p">,</span> <span class="n">comments</span><span class="o">=</span><span class="p">(</span><span class="s2">"@"</span><span class="p">,</span> <span class="s2">"#"</span><span class="p">)</span> <span class="p">,</span><span class="n">unpack</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="c1">#CH2 = np.loadtxt("DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nden_UAGR_CH2_DPPC_avr.dat", comments=("@", "#") ,unpack=True)</span>
-<span class="c1">#CH3 = np.loadtxt("DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nden_UAGR_CH3_DPPC_avr.dat", comments=("@", "#") ,unpack=True)</span>
-<span class="c1">#COM = np.loadtxt("DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_nden_MCOM_DPPC_avr.dat", comments=("@", "#") ,unpack=True)</span>
+<span class="c1">#INT = np.loadtxt("DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_dmax1.6-0.8_hcls_int_CHL_avr.dat", comments=("@", "#") ,unpack=True)</span>
+<span class="c1">#EXT = np.loadtxt("DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_dmax1.6-0.8_hcls_ext_CHL_avr.dat", comments=("@", "#") ,unpack=True)</span>
 
-<span class="c1">#x = [O[0], OH[0], CH2[0], CH3[0], COM[0]]</span>
-<span class="c1">#y = [O[1], OH[1], CH2[1], CH3[1], COM[1]]</span>
-<span class="c1">#l = ['O_CHL', 'OH_CHL', 'CH2_CHL', 'CH3_CHL', 'COM_CHL']</span>
 <span class="n">x</span> <span class="o">=</span> <span class="p">[</span><span class="n">INT</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">EXT</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span>
 <span class="n">y</span> <span class="o">=</span> <span class="p">[</span><span class="n">INT</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">EXT</span><span class="p">[</span><span class="mi">1</span><span class="p">]]</span>
 <span class="n">l</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'Internal_CHL'</span><span class="p">,</span> <span class="s1">'External_CHL'</span><span class="p">]</span>
@@ -8582,12 +8592,31 @@ DOPC and DPPC are zwitterionic phospholipids. They differ by the length of their
     <span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">y</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="s1">'.-'</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">l</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
     
 <span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">"Cholesterol cluster size population - stage eq5"</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">12</span><span class="p">)</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">"R / nm"</span><span class="p">)</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">"cluster size"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">"cluster size"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">"population"</span><span class="p">)</span>
 <span class="c1">#plt.legend(loc="upper center")</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">loc</span><span class="o">=</span><span class="s2">"upper left"</span><span class="p">)</span>
 
 <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=7ed6ab88-a723-446d-8182-fa77cfc0ffca">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Clean it up in eq5 (alternatively create a subdir and move the data files there):</span>
+<span class="c1">#!mkdir usr-ana-clust-CHL</span>
+<span class="c1">#!mv *dat *frm* ana-trajectory.log usr-ana-clust-CHL/</span>
+<span class="o">!</span>rm<span class="w"> </span>*dat<span class="w"> </span>*frm*<span class="w"> </span>ana-trajectory.log
+
+<span class="o">!</span>ls<span class="w"> </span>
 </pre></div>
 </div>
 </div>
@@ -8603,7 +8632,7 @@ DOPC and DPPC are zwitterionic phospholipids. They differ by the length of their
 <p>In the analysis above we used relatively large cutoff (0.8 nm) in cluster search for Cholesterol. Let us reduce it to 0.7 nm!</p>
 <p>You can either amend the last <code>ana-trajectory</code> command above or run it in a terminal feeding the second <code>--dmax</code> value of 0.7:</p>
 <p><code>ana-trajectory -i DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5.dcd -r DOPC494-DPPC494-CHL495-nowTIP3-eq5.gro --snames [DOPC,DPPC,CHL] --rnames='CHL' --dmax=[1.6,0.7] 2&gt;&amp;1 &gt; ana-traj_OPC494-DPPC494-CHL495-nowTIP3-eq5_skip5.log</code></p>
-<p>Beloa we will use the reference data in <code>ref-equil/eq5/ana-traj-clust-CHL_dmax1.6-0.7nm/</code>.</p>
+<p>Below we will use the reference data in <code>ref-equil/eq5/ana-traj-clust-CHL_dmax1.6-0.7nm/</code>.</p>
 </div>
 </div>
 </div>
@@ -8615,9 +8644,7 @@ DOPC and DPPC are zwitterionic phospholipids. They differ by the length of their
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1">#INT = np.loadtxt("ana-traj-clust-CHL_dmax1.6-0.7nm/DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_dmax1.6-0.7_hcls_int_CHL_avr.dat", comments=("@", "#") ,unpack=True)</span>
-<span class="c1">#EXT = np.loadtxt("ana-traj-clust-CHL_dmax1.6-0.7nm/DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_dmax1.6-0.7_hcls_ext_CHL_avr.dat", comments=("@", "#") ,unpack=True)</span>
-<span class="n">INT</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">loadtxt</span><span class="p">(</span><span class="s2">"ana-traj-clust-CHL_dmax1.6-0.7nm/DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_dmax1.6-0.7_xcls_int_CHL_evol.dat"</span><span class="p">,</span> <span class="n">comments</span><span class="o">=</span><span class="p">(</span><span class="s2">"@"</span><span class="p">,</span> <span class="s2">"#"</span><span class="p">)</span> <span class="p">,</span><span class="n">unpack</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">INT</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">loadtxt</span><span class="p">(</span><span class="s2">"ana-traj-clust-CHL_dmax1.6-0.7nm/DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_dmax1.6-0.7_xcls_int_CHL_evol.dat"</span><span class="p">,</span> <span class="n">comments</span><span class="o">=</span><span class="p">(</span><span class="s2">"@"</span><span class="p">,</span> <span class="s2">"#"</span><span class="p">)</span> <span class="p">,</span><span class="n">unpack</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="n">EXT</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">loadtxt</span><span class="p">(</span><span class="s2">"ana-traj-clust-CHL_dmax1.6-0.7nm/DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5_dmax1.6-0.7_xcls_ext_CHL_evol.dat"</span><span class="p">,</span> <span class="n">comments</span><span class="o">=</span><span class="p">(</span><span class="s2">"@"</span><span class="p">,</span> <span class="s2">"#"</span><span class="p">)</span> <span class="p">,</span><span class="n">unpack</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 
 <span class="n">x</span> <span class="o">=</span> <span class="p">[</span><span class="n">INT</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">EXT</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span>

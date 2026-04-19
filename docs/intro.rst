@@ -3,7 +3,8 @@
 **Introduction**
 ================
 
-**DOI:10.5281/zenodo.19074588** - https://zenodo.org/records/19074588
+**DOI:10.5281/zenodo.19074587** (all versions)  - https://zenodo.org/records/19074587
+**DOI:10.5281/zenodo.19074588** (ver.0.2.5.dev) - https://zenodo.org/records/19074588
 
 Started in April 2020, the Shapespyer project is a thriving collaboration between 
 **SCD (Andrey Brukhno, Shapespyer team)**, **ISIS (James Doutch, Arwel Hughes)** 

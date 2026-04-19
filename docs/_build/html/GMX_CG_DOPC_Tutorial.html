@@ -7631,7 +7631,8 @@ a.anchor-link {
 
 <span class="c1"># Find the generated bilayer file in usr-out</span>
 <span class="n">files</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">listdir</span><span class="p">(</span><span class="n">output_dir</span><span class="p">))</span>  
-<span class="n">dopc_files</span> <span class="o">=</span> <span class="p">[</span><span class="n">f</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">files</span> <span class="k">if</span> <span class="s2">"BILAYER_TUT"</span> <span class="ow">in</span> <span class="n">f</span><span class="p">]</span> 
+<span class="c1">#dopc_files = [f for f in files if "BILAYER_TUT" in f] </span>
+<span class="n">dopc_files</span> <span class="o">=</span> <span class="p">[</span><span class="n">f</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">files</span> <span class="k">if</span> <span class="n">f</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">".gro"</span><span class="p">)]</span> 
 <span class="k">if</span> <span class="n">dopc_files</span><span class="p">:</span>
     <span class="n">bilayer_file_path</span> <span class="o">=</span> <span class="n">dopc_files</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>  
     <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Bilayer file created: </span><span class="si">{</span><span class="n">bilayer_file_path</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>

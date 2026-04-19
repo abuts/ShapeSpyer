@@ -55,7 +55,15 @@
 <li class="toctree-l1"><a class="reference internal" href="example-dppc-tails-gmx.html"><strong>GMX: Aligning Lipid Tails</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="example-popc-chol-gmx.html"><strong>GMX: Relative Placement of Lipids</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="example-lips-ves-gmx.html"><strong>GMX: Mixed Lipid Vesicle</strong></a></li>
-<li class="toctree-l1 current"><a class="current reference internal" href="#"><strong>GMX: DOPC vesicle in Water + Ethanol</strong></a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#"><strong>GMX: DOPC vesicle in Water + Ethanol</strong></a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#motivation">Motivation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#general-workflow">General workflow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#creating-dopc-lipid-vesicles-with-5-of-ethanol-near-the-mid-surface">1. Creating DOPC lipid vesicles with 5% of ethanol near the mid-surface.</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#inserting-additional-ethanol-molecules-to-make-solution-with-approximately-10-of-ethanol">2. Inserting additional ethanol molecules to make solution with approximately 10% of ethanol.</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#adding-ionic-species-if-any-and-water">3 &amp; 4 Adding ionic species (if any) and water</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#running-staged-equilibration-simulations">Running staged equilibration simulations</a></li>
+</ul>
+</li>
 <li class="toctree-l1"><a class="reference internal" href="example-dppc-dlf2gmx.html"><strong>GMX: Inputs from DL_FIELD</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="example-cg-dopc-gmx.html"><strong>GMX: Coarse-grain DOPC Bilayer</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="example-popc-namd.html"><strong>NAMD: Planar Lipid Bilayers</strong></a></li>
@@ -103,6 +111,558 @@
 In case the user alters and/or breaks the code in iPython code blocks, <strong>reference HTML page</strong>
 can be found in the same folder or here: <a class="reference external" href="./GMX_DOPC_ETOH_Tutorial.html">GMX_DOPC_ETOH_TUT</a></p>
 </div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>If necessary, follow the Shapespyer installation instructions:
+<a class="reference external" href="https://simnavi.gitlab.io/shapespyer.io/installation.html">https://simnavi.gitlab.io/shapespyer.io/installation.html</a></p>
+</div>
+<section id="motivation">
+<h2>Motivation<a class="headerlink" href="#motivation" title="Link to this heading"></a></h2>
+<a class="reference internal image-reference" href="_images/ETOH_smiles.png"><img alt="Ethanol" src="_images/ETOH_smiles.png" width="300" />
+</a>
+<p>Ethanol is a versatile <code class="docutils literal notranslate"><span class="pre">green</span></code> solvent used in lipid sample
+preparation to dissolve, extract, and analyze lipids, particularly as an
+alternative to hazardous chlorinated solvents. It is also essential in
+lipid nanoparticle (LNP) formation, protein precipitation for
+lipidomics, and as a storage preservative. In lipid nanoparticle (LNP)
+formulation, ethanol acts as a solvent for lipid components in the
+<strong>ethanol injection method</strong>, facilitating the formation of liposomes
+and LNPs, typically by forming a ‘core’ with nucleic acids when mixed
+with water. It effectively dissolves lipids and aids in creating small,
+stable particles, although it can destabilize membrane structures if not
+removed promptly.</p>
+<p>The <strong>injection method</strong> (adding water to the buffer with lipids in
+ethanol and nucleic acid) aims to remove ethanol from the solution
+completely. However, at the latest stages it is difficult to charge
+about the (trace) amounts of ethanol possibly still remaining in the
+aqueous solution or trapped in between the bilayer leaflets.</p>
+<p>Therfore, it is important to be able to model lipid systems in an
+aqueous solution containing ethanol. This tutorial illustrates how to
+add small amounts of ethanol into the lipid vesicle structure and, then,
+to the solution too.</p>
+</section>
+<section id="general-workflow">
+<h2>General workflow<a class="headerlink" href="#general-workflow" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>Create a lipid vesicle structure with trace amounts of ethanol.</p></li>
+<li><p>Add additional ethanol molecules into the simulation box to (later)
+mix with water.</p></li>
+<li><p>Add ionic species if necessary.</p></li>
+<li><p>Add water to the system to solvate the vesicle and fill in the box.</p></li>
+</ol>
+<p>From other tutorials it is clear that normally one can combine and do
+steps 3 and 4 in one go, by using <strong>gmx-setup-multi</strong> tool which adds
+ionic species and then solvates the structure. So, the addition of a
+<em>cosolvent</em> like ethanol can be done straight after creating the initial
+structure (which can also contain some ethanol).</p>
+</section>
+<section id="creating-dopc-lipid-vesicles-with-5-of-ethanol-near-the-mid-surface">
+<h2>1. Creating DOPC lipid vesicles with 5% of ethanol near the mid-surface.<a class="headerlink" href="#creating-dopc-lipid-vesicles-with-5-of-ethanol-near-the-mid-surface" title="Link to this heading"></a></h2>
+<p>Switch to <code class="docutils literal notranslate"><span class="pre">shapespyer/examples/GMX_DOPC_ETOH</span></code>. The necessary input
+files are found in <code class="docutils literal notranslate"><span class="pre">./inp</span></code>, whereas the topology (<code class="docutils literal notranslate"><span class="pre">*.itp</span></code>) files are
+located in <code class="docutils literal notranslate"><span class="pre">./toppar</span></code>.</p>
+<p>For input we will use a configuration file containing one DOPC and one
+ETOH molecule(s): <code class="docutils literal notranslate"><span class="pre">inp/config_DOPC-ETOH.gro</span></code>. Run the following
+command to obtain a vesicle with inner radius of 5 nm.</p>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">!</span>shape<span class="w"> </span>-v<span class="w"> </span>-i<span class="w"> </span>inp/config_DOPC-ETOH.gro<span class="w"> </span>-o<span class="w"> </span>config<span class="w"> </span>-x<span class="w"> </span>.gro<span class="w"> </span>-r<span class="w"> </span><span class="o">[</span>DOPC,ETOH<span class="o">]</span><span class="w"> </span>--mext<span class="w"> </span><span class="o">[</span><span class="m">84</span>,0<span class="o">]</span><span class="w"> </span>--mint<span class="w"> </span><span class="o">[</span><span class="m">0</span>,8<span class="o">]</span><span class="w"> </span>-s<span class="w"> </span>ves<span class="w"> </span>--fill<span class="o">=</span>fibo<span class="w"> </span>--rmin<span class="w"> </span><span class="o">[</span><span class="m">5</span>.0,8.5<span class="o">]</span><span class="w"> </span>--nmols<span class="o">=[</span><span class="m">745</span>,1535<span class="o">]</span><span class="w"> </span>--sbuf<span class="w"> </span><span class="m">3</span>.0<span class="w"> </span>--fracs<span class="o">=[</span><span class="m">95</span>,5<span class="o">]</span><span class="w"> </span>&gt;<span class="w"> </span>shape_DOPC-ETOH_ves_rev.log
+<span class="o">!</span>ls<span class="w"> </span>config*
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>config_DOPC-ETOH_mi0-8_mx84-0_frc95x5_ves_nmf2280-745-1535_cr50-85A_dm5.66-6.7A_sb30A.gro
+config_DOPC-ETOH_mi0-8_mx84-0_frc95x5_ves_nmf2280-745-1535_cr50-85A_dm5.66-6.7A_sb30A.gro.inp.yaml
+config_DOPC-ETOH_mi0-8_mx84-0_frc95x5_ves_nmf2280-745-1535_cr50-85A_dm5.66-6.7A_sb30A.gro.log
+config_DOPC-ETOH_mi0-8_mx84-0_frc95x5_ves_nmf2280-745-1535_cr50-85A_dm5.66-6.7A_sb30A.gro.yaml
+</pre></div>
+</div>
+<p>In the above command we chose reasonable <code class="docutils literal notranslate"><span class="pre">mint</span></code> and <code class="docutils literal notranslate"><span class="pre">mext</span></code> indices
+for both compounds and specified number fractions of <code class="docutils literal notranslate"><span class="pre">95:5</span> <span class="pre">%</span></code>,
+correspondingly. The number of molecules <code class="docutils literal notranslate"><span class="pre">nmols</span></code> in the internal and
+external layers should correspond to a stable spheroid vesicle (after
+equilibration), and the solvation buffer <code class="docutils literal notranslate"><span class="pre">--sbuf=3.0</span></code> nm should be
+sufficient to ensure that the periodic images of the vesicle effectively
+do not interact with each other.</p>
+</section>
+<section id="inserting-additional-ethanol-molecules-to-make-solution-with-approximately-10-of-ethanol">
+<h2>2. Inserting additional ethanol molecules to make solution with approximately 10% of ethanol.<a class="headerlink" href="#inserting-additional-ethanol-molecules-to-make-solution-with-approximately-10-of-ethanol" title="Link to this heading"></a></h2>
+<p>First, we need to estimate how many water molecules would be added
+<em>without</em> ethanol:</p>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">!</span>gmx-setup-multi<span class="w"> </span>config_DOPC-ETOH_mi0-8_mx84-0_frc95x5_ves_nmf2280-745-1535_cr50-85A_dm5.66-6.7A_sb30A.gro<span class="w"> </span>DOPC,ETOH<span class="w"> </span><span class="m">138</span>,9
+<span class="o">!</span>ls<span class="w"> </span>*gro
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>////////////////////////////////////////////////////////////////////////////////
+//                                                                            //
+//   Workflow for creating Gromacs inputs for complex multicomponent systems //
+//   by Dr Andrey Brukhno - 2020-2024, Daresbury Laboratory, SCD, STFC, UKRI  //
+//                                                                            //
+////////////////////////////////////////////////////////////////////////////////
+
+
+Requested solute name(s): [DOPC ETOH] # 2
+Solute(s) atom number(s): [138 9] # 2
+Initially species C-ions: # 0 - [] # ( 0 )
+Species C-ions: # 0 - [] # ( 0 )
+
+Now creating topology template based on the parameters given ...
+
+Found molecule number(s): [2148 132] &lt;-&gt; [DOPC ETOH]
+Counter-ions to be added: [] &lt;-&gt; []
+Salt pairs to be added:   0 [NAT CLA]
+
+
+Summary of added ions: [] &lt;- []:[]
+
+The solute will be solvated with &#39;TIP3&#39; water model - standard in CHARMM FF.
+The task-name &#39;DOPC2148-ETOH132-wTIP3&#39; will be used - more actions to follow.
+
+Template topology file has been generated!
+
+&#39;config_DOPC-ETOH_mi0-8_mx84-0_frc95x5_ves_nmf2280-745-1535_cr50-85A_dm5.66-6.7A_sb30A.gro&#39; -&gt; &#39;DOPC2148-ETOH132.gro&#39;
+
+Now working on configuration file DOPC2148-ETOH132.gro ...
+
+////////////////////////////////////////////////////////////////////////////////
+//                                                                            //
+//   Workflow for creating Gromacs inputs for a one-component solute system   //
+//   Adding ionic species and, optionally, solvent to initial configuration   //
+//   by Dr Andrey Brukhno - 2020-2023, Daresbury Laboratory, SCD, STFC, UKRI  //
+//                                                                            //
+////////////////////////////////////////////////////////////////////////////////
+
+
+
+Adding solvent from template &#39;spc216.gro&#39; : &#39;DOPC2148-ETOH132.gro&#39; -&gt; &#39;DOPC2148-ETOH132-wspce.gro&#39;
+:-) GROMACS - gmx solvate, 2025.3 (-:
+
+Executable:   /usr/local/gromacs-2025.3/bin/gmx
+Data prefix:  /usr/local/gromacs-2025.3
+Working dir:  /home/avb7119/PycharmProjects/examples-new/GMX_DOPC_ETOH
+Command line:
+gmx solvate -cp DOPC2148-ETOH132.gro -cs spc216.gro -o DOPC2148-ETOH132-wspce.gro
+
+Reading solute configuration
+Reading solvent configuration
+
+Initialising inter-atomic distances...
+
+WARNING: Masses and atomic (Van der Waals) radii will be guessed
+based on residue and atom names, since they could not be
+definitively assigned from the information in your input
+files. These guessed numbers might deviate from the mass
+and radius of the atom type. Please check the output
+files if necessary. Note, that this functionality may
+be removed in a future GROMACS version. Please, consider
+using another file format for your input.
+
+NOTE: From version 5.0 gmx solvate uses the Van der Waals radii
+from the source below. This means the results may be different
+compared to previous GROMACS versions.
+
+++++ PLEASE READ AND CITE THE FOLLOWING REFERENCE ++++
+A. Bondi
+van der Waals Volumes and Radii
+J. Phys. Chem. (1964)
+DOI: 10.1021/j100785a001
+-------- -------- --- Thank You --- -------- --------
+
+Generating solvent configuration
+Will generate new solvent configuration of 15x15x15 boxes
+Solvent box contains 1927293 atoms in 642431 residues
+Removed 102045 solvent atoms due to solvent-solvent overlap
+Removed 292947 solvent atoms due to solute-solvent overlap
+Sorting configuration
+Found 1 molecule type:
+SOL (   3 atoms): 510767 residues
+Generated solvent containing 1532301 atoms in 510767 residues
+Writing generated configuration to DOPC2148-ETOH132-wspce.gro
+
+Output configuration contains 1829913 atoms in 513047 residues
+Volume                 :       18555 (nm^3)
+Density                :     975.334 (g/l)
+Number of solvent molecules:  510767
+
+
+GROMACS reminds you: &quot;Enthusiasm is the mother of effort, and without it nothing great was ever achieved.&quot; (Ralph Waldo Emerson)
+
+renamed &#39;DOPC2148-ETOH132-wspce.gro&#39; -&gt; &#39;DOPC2148-ETOH132-wTIP3.gro&#39;
+renamed &#39;DOPC2148-ETOH132-wTIP3.gro-bak&#39; -&gt; &#39;DOPC2148-ETOH132-wspce.gro&#39;
+
+
+
+Command &#39;gmx-add-ions-solv.bsh DOPC2148-ETOH132 0 ./toppar/single-ions.gro SOLV&#39; terminated with code 0
+
+Number of atoms in file &#39;DOPC2148-ETOH132-wTIP3.gro &#39; = 1829913
+Number of atoms in solutes = 138 * 2148 + 9 * 132 = 297612
+Number of ions added = 0
+
+renamed &#39;template.top&#39; -&gt; &#39;DOPC2148-ETOH132-wTIP3.top&#39;
+
+
+gmx-setup-multi.bsh : ALL DONE!
+
+
+Command &#39;gmx-setup-multi.bsh config_DOPC-ETOH_mi0-8_mx84-0_frc95x5_ves_nmf2280-745-1535_cr50-85A_dm5.66-6.7A_sb30A.gro DOPC,ETOH 138,9&#39; terminated with code 0
+config_DOPC-ETOH_mi0-8_mx84-0_frc95x5_ves_nmf2280-745-1535_cr50-85A_dm5.66-6.7A_sb30A.gro
+DOPC2148-ETOH132.gro
+DOPC2148-ETOH132-wspce.gro
+DOPC2148-ETOH132-wTIP3.gro
+</pre></div>
+</div>
+<p>In the output check the number of solvent (water) molecules added:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Output configuration contains 1829913 atoms in 513047 residues
+Volume                 :       18555 (nm^3)
+Density                :     975.334 (g/l)
+Number of solvent molecules:  510767
+</pre></div>
+</div>
+<p>Check the files generated up to now:</p>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># check the new files:</span>
+<span class="o">!</span>ls<span class="w"> </span>DOPC*
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>DOPC2148-ETOH132.gro            DOPC2148-ETOH132-wTIP3.gro
+DOPC2148-ETOH132-wspce.gro  DOPC2148-ETOH132-wTIP3.top
+</pre></div>
+</div>
+<p><strong>Note:</strong> All the files <code class="docutils literal notranslate"><span class="pre">DOPC2148-ETOH132*</span></code> correspond to the system
+where ethanol is only present in between the bilayer leaflets.</p>
+<p>You can store them away in a separate folder, say <code class="docutils literal notranslate"><span class="pre">init0</span></code>:</p>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">!</span>mkdir<span class="w"> </span>init0
+<span class="o">!</span>mv<span class="w"> </span>DOPC2148-ETOH132-*<span class="w"> </span>init0
+<span class="o">!</span>ls<span class="w"> </span>DOPC*
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>DOPC2148-ETOH132.gro
+</pre></div>
+</div>
+<p>Now, using <code class="docutils literal notranslate"><span class="pre">DOPC2148-ETOH132.gro</span></code> as input, we will randomly insert
+additional 510 molecules of ethanol, making it’s number fraction in the
+solution close to 10 %. Note how we use option <code class="docutils literal notranslate"><span class="pre">-rot</span> <span class="pre">xyz</span></code> to also
+randomly rotate ethanol molecules before inserting them.</p>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">!</span>gmx<span class="w"> </span>insert-molecules<span class="w"> </span>-f<span class="w"> </span>DOPC2148-ETOH132.gro<span class="w"> </span>-ci<span class="w"> </span>toppar/ETOH.gro<span class="w"> </span>-o<span class="w"> </span>DOPC2148-ETOH642.gro<span class="w"> </span>-nmol<span class="w"> </span><span class="m">510</span><span class="w"> </span>-rot<span class="w"> </span>xyz
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>                 :-) GROMACS - gmx insert-molecules, 2025.3 (-:
+
+Executable:   /usr/local/gromacs-2025.3/bin/gmx
+Data prefix:  /usr/local/gromacs-2025.3
+Working dir:  /home/avb7119/PycharmProjects/examples-new/GMX_DOPC_ETOH
+Command line:
+  gmx insert-molecules -f DOPC2148-ETOH132.gro -ci toppar/ETOH.gro -o DOPC2148-ETOH642.gro -nmol 510 -rot xyz
+
+Reading solute configuration
+Initialising inter-atomic distances...
+
+WARNING: Masses and atomic (Van der Waals) radii will be guessed
+         based on residue and atom names, since they could not be
+         definitively assigned from the information in your input
+         files. These guessed numbers might deviate from the mass
+         and radius of the atom type. Please check the output
+         files if necessary. Note, that this functionality may
+         be removed in a future GROMACS version. Please, consider
+         using another file format for your input.
+
+NOTE: From version 5.0 gmx insert-molecules uses the Van der Waals radii
+from the source below. This means the results may be different
+compared to previous GROMACS versions.
+
+++++ PLEASE READ AND CITE THE FOLLOWING REFERENCE ++++
+A. Bondi
+van der Waals Volumes and Radii
+J. Phys. Chem. (1964)
+DOI: 10.1021/j100785a001
+-------- -------- --- Thank You --- -------- --------
+
+Using random seed -42254858
+Try 1 success (now 297621 atoms)!
+Try 2 success (now 297630 atoms)!
+Try 3 success (now 297639 atoms)!
+Try 4 success (now 297648 atoms)!
+Try 5 success (now 297657 atoms)!
+Try 7 success (now 297666 atoms)!
+Try 9 success (now 297675 atoms)!
+Try 10 success (now 297684 atoms)!
+...
+Try 670 success (now 302112 atoms)!
+Try 671 success (now 302121 atoms)!
+Try 673 success (now 302130 atoms)!
+Try 674 success (now 302139 atoms)!
+Try 675 success (now 302148 atoms)!
+Try 676 success (now 302157 atoms)!
+Try 677 success (now 302166 atoms)!
+Try 678 success (now 302175 atoms)!
+Try 679 success (now 302184 atoms)!
+Try 681 success (now 302193 atoms)!
+Try 683 success (now 302202 atoms)!
+
+Added 510 molecules (out of 510 requested)
+Writing generated configuration to DOPC2148-ETOH642.gro
+
+Output configuration contains 302202 atoms in 2790 residues
+
+GROMACS reminds you: &quot;Sir, spare your threats: The bug which you would fright me with I seek.&quot; (Hermione, Act III, scene II of Shakespeare&#39;s Winter&#39;s Tale)
+</pre></div>
+</div>
+<p>Here is the relevant output (scroll down the above cell to see it):</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="n">Added</span> <span class="mi">510</span> <span class="n">molecules</span> <span class="p">(</span><span class="n">out</span> <span class="n">of</span> <span class="mi">510</span> <span class="n">requested</span><span class="p">)</span>
+<span class="n">Writing</span> <span class="n">generated</span> <span class="n">configuration</span> <span class="n">to</span> <span class="n">DOPC2148</span><span class="o">-</span><span class="n">ETOH642</span><span class="o">.</span><span class="n">gro</span>
+</pre></div>
+</div>
+<p>Check the files generated up to now:</p>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># check the new files:</span>
+<span class="o">!</span>ls<span class="w"> </span>DOPC*
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>DOPC2148-ETOH132.gro  DOPC2148-ETOH642.gro
+</pre></div>
+</div>
+<p>The newly created configuration file <code class="docutils literal notranslate"><span class="pre">DOPC2148-ETOH642.gro</span></code> contains
+all the ethanol molecules we need, inside and outside the bilayer!</p>
+</section>
+<section id="adding-ionic-species-if-any-and-water">
+<h2>3 &amp; 4 Adding ionic species (if any) and water<a class="headerlink" href="#adding-ionic-species-if-any-and-water" title="Link to this heading"></a></h2>
+<p>Now we can finally add ions (if any) and water by running
+<strong>gmx-setup-multi</strong> again. For the purposes of this tutorial we won’t
+insert any ions as the lipid is zwitterionic (i.e. electroneutral
+overall).</p>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">!</span>gmx-setup-multi<span class="w"> </span>DOPC2148-ETOH642.gro<span class="w"> </span>DOPC,ETOH<span class="w"> </span><span class="m">138</span>,9
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>////////////////////////////////////////////////////////////////////////////////
+//                                                                            //
+//   Workflow for creating Gromacs inputs for complex multicomponent systems //
+//   by Dr Andrey Brukhno - 2020-2024, Daresbury Laboratory, SCD, STFC, UKRI  //
+//                                                                            //
+////////////////////////////////////////////////////////////////////////////////
+
+
+Requested solute name(s): [DOPC ETOH] # 2
+Solute(s) atom number(s): [138 9] # 2
+Initially species C-ions: # 0 - [] # ( 0 )
+Species C-ions: # 0 - [] # ( 0 )
+
+Now creating topology template based on the parameters given ...
+
+Found molecule number(s): [2148 642] &lt;-&gt; [DOPC ETOH]
+Counter-ions to be added: [] &lt;-&gt; []
+Salt pairs to be added:   0 [NAT CLA]
+
+
+Summary of added ions: [] &lt;- []:[]
+
+The solute will be solvated with &#39;TIP3&#39; water model - standard in CHARMM FF.
+The task-name &#39;DOPC2148-ETOH642-wTIP3&#39; will be used - more actions to follow.
+
+Template topology file has been generated!
+
+cp: &#39;DOPC2148-ETOH642.gro&#39; and &#39;DOPC2148-ETOH642.gro&#39; are the same file
+
+Now working on configuration file DOPC2148-ETOH642.gro ...
+
+////////////////////////////////////////////////////////////////////////////////
+//                                                                            //
+//   Workflow for creating Gromacs inputs for a one-component solute system   //
+//   Adding ionic species and, optionally, solvent to initial configuration   //
+//   by Dr Andrey Brukhno - 2020-2023, Daresbury Laboratory, SCD, STFC, UKRI  //
+//                                                                            //
+////////////////////////////////////////////////////////////////////////////////
+
+
+
+Adding solvent from template &#39;spc216.gro&#39; : &#39;DOPC2148-ETOH642.gro&#39; -&gt; &#39;DOPC2148-ETOH642-wspce.gro&#39;
+:-) GROMACS - gmx solvate, 2025.3 (-:
+
+Executable:   /usr/local/gromacs-2025.3/bin/gmx
+Data prefix:  /usr/local/gromacs-2025.3
+Working dir:  /home/avb7119/PycharmProjects/examples-new/GMX_DOPC_ETOH
+Command line:
+gmx solvate -cp DOPC2148-ETOH642.gro -cs spc216.gro -o DOPC2148-ETOH642-wspce.gro
+
+Reading solute configuration
+Reading solvent configuration
+
+Initialising inter-atomic distances...
+
+WARNING: Masses and atomic (Van der Waals) radii will be guessed
+based on residue and atom names, since they could not be
+definitively assigned from the information in your input
+files. These guessed numbers might deviate from the mass
+and radius of the atom type. Please check the output
+files if necessary. Note, that this functionality may
+be removed in a future GROMACS version. Please, consider
+using another file format for your input.
+
+NOTE: From version 5.0 gmx solvate uses the Van der Waals radii
+from the source below. This means the results may be different
+compared to previous GROMACS versions.
+
+++++ PLEASE READ AND CITE THE FOLLOWING REFERENCE ++++
+A. Bondi
+van der Waals Volumes and Radii
+J. Phys. Chem. (1964)
+DOI: 10.1021/j100785a001
+-------- -------- --- Thank You --- -------- --------
+
+Generating solvent configuration
+Will generate new solvent configuration of 15x15x15 boxes
+Solvent box contains 1927293 atoms in 642431 residues
+Removed 102045 solvent atoms due to solvent-solvent overlap
+Removed 298416 solvent atoms due to solute-solvent overlap
+Sorting configuration
+Found 1 molecule type:
+SOL (   3 atoms): 508944 residues
+Generated solvent containing 1526832 atoms in 508944 residues
+Writing generated configuration to DOPC2148-ETOH642-wspce.gro
+
+Output configuration contains 1829034 atoms in 511734 residues
+Volume                 :       18555 (nm^3)
+Density                :     974.498 (g/l)
+Number of solvent molecules:  508944
+
+
+GROMACS reminds you: &quot;I have a hunch that the unknown sequences of DNA will decode into copyright notices and patent protections.&quot; (Donald Knuth)
+
+renamed &#39;DOPC2148-ETOH642-wspce.gro&#39; -&gt; &#39;DOPC2148-ETOH642-wTIP3.gro&#39;
+renamed &#39;DOPC2148-ETOH642-wTIP3.gro-bak&#39; -&gt; &#39;DOPC2148-ETOH642-wspce.gro&#39;
+
+
+
+Command &#39;gmx-add-ions-solv.bsh DOPC2148-ETOH642 0 ./toppar/single-ions.gro SOLV&#39; terminated with code 0
+
+Number of atoms in file &#39;DOPC2148-ETOH642-wTIP3.gro &#39; = 1829034
+Number of atoms in solutes = 138 * 2148 + 9 * 642 = 302202
+Number of ions added = 0
+
+renamed &#39;template.top&#39; -&gt; &#39;DOPC2148-ETOH642-wTIP3.top&#39;
+
+
+gmx-setup-multi.bsh : ALL DONE!
+
+
+
+Command &#39;gmx-setup-multi.bsh DOPC2148-ETOH642.gro DOPC,ETOH 138,9&#39; terminated with code 0
+</pre></div>
+</div>
+<p>As a result, we got all the files we need to start an equilibration
+simulation:</p>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># check the new files:</span>
+<span class="o">!</span>ls<span class="w"> </span>DOPC*
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>DOPC2148-ETOH132.gro  DOPC2148-ETOH642-wspce.gro  DOPC2148-ETOH642-wTIP3.top
+DOPC2148-ETOH642.gro  DOPC2148-ETOH642-wTIP3.gro
+</pre></div>
+</div>
+</section>
+<section id="running-staged-equilibration-simulations">
+<h2>Running staged equilibration simulations<a class="headerlink" href="#running-staged-equilibration-simulations" title="Link to this heading"></a></h2>
+<p>Before starting the simulation, copy the .mdp files from <code class="docutils literal notranslate"><span class="pre">toppar</span></code>:</p>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># check the new files:</span>
+<span class="o">!</span>cp<span class="w"> </span>toppar/D*mdp<span class="w"> </span>./
+<span class="o">!</span>ls<span class="w"> </span>*mdp
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>DOPC2148-ETOH642-wTIP3-eq0.mdp      DOPC2148-ETOH642-wTIP3-eq5.mdp
+DOPC2148-ETOH642-wTIP3-eq1.mdp      DOPC2148-ETOH642-wTIP3-eq6.mdp
+DOPC2148-ETOH642-wTIP3-eq2.mdp      DOPC2148-ETOH642-wTIP3-eq7.mdp
+DOPC2148-ETOH642-wTIP3-eq3.mdp      DOPC2148-ETOH642-wTIP3-eq8.mdp
+DOPC2148-ETOH642-wTIP3-eq4.mdp      DOPC2148-ETOH642-wTIP3-eq9.mdp
+</pre></div>
+</div>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># check the restraining force constants in (kJ/mol)/nm^2:</span>
+<span class="o">!</span>grep<span class="w"> </span>FC_LIP<span class="w"> </span>D*mdp
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>DOPC2148-ETOH642-wTIP3-eq0.mdp:;define                  = -DPOSRES -DPOSRES_FC_LIP=1000.0
+DOPC2148-ETOH642-wTIP3-eq1.mdp:define                  = -DPOSRES -DPOSRES_FC_LIP=300.0
+DOPC2148-ETOH642-wTIP3-eq2.mdp:define                  = -DPOSRES -DPOSRES_FC_LIP=200.0
+DOPC2148-ETOH642-wTIP3-eq3.mdp:define                  = -DPOSRES -DPOSRES_FC_LIP=100.0
+DOPC2148-ETOH642-wTIP3-eq4.mdp:define                  = -DPOSRES -DPOSRES_FC_LIP=50.0
+DOPC2148-ETOH642-wTIP3-eq5.mdp:define                  = -DPOSRES -DPOSRES_FC_LIP=20.0
+DOPC2148-ETOH642-wTIP3-eq6.mdp:;define                  = -DPOSRES -DPOSRES_FC_LIP=25
+DOPC2148-ETOH642-wTIP3-eq7.mdp:;define                  = -DPOSRES -DPOSRES_FC_LIP=25
+DOPC2148-ETOH642-wTIP3-eq8.mdp:;define                  = -DPOSRES -DPOSRES_FC_LIP=25
+DOPC2148-ETOH642-wTIP3-eq9.mdp:;define                  = -DPOSRES -DPOSRES_FC_LIP=25
+</pre></div>
+</div>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># check the new files:</span>
+<span class="o">!</span>cp<span class="w"> </span>toppar/D*mdp<span class="w"> </span>./
+<span class="o">!</span>ls<span class="w"> </span>*mdp
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>DOPC2148-ETOH642-wTIP3-eq0.mdp      DOPC2148-ETOH642-wTIP3-eq5.mdp
+DOPC2148-ETOH642-wTIP3-eq1.mdp      DOPC2148-ETOH642-wTIP3-eq6.mdp
+DOPC2148-ETOH642-wTIP3-eq2.mdp      DOPC2148-ETOH642-wTIP3-eq7.mdp
+DOPC2148-ETOH642-wTIP3-eq3.mdp      DOPC2148-ETOH642-wTIP3-eq8.mdp
+DOPC2148-ETOH642-wTIP3-eq4.mdp      DOPC2148-ETOH642-wTIP3-eq9.mdp
+</pre></div>
+</div>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># check the MD timestep (ps):</span>
+<span class="o">!</span>grep<span class="w"> </span>dt<span class="w"> </span>D*mdp
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>DOPC2148-ETOH642-wTIP3-eq1.mdp:dt                      = 0.001
+DOPC2148-ETOH642-wTIP3-eq2.mdp:dt                      = 0.001
+DOPC2148-ETOH642-wTIP3-eq3.mdp:dt                      = 0.001
+DOPC2148-ETOH642-wTIP3-eq4.mdp:dt                      = 0.002
+DOPC2148-ETOH642-wTIP3-eq5.mdp:dt                      = 0.002
+DOPC2148-ETOH642-wTIP3-eq6.mdp:dt                      = 0.002
+DOPC2148-ETOH642-wTIP3-eq7.mdp:dt                      = 0.002
+DOPC2148-ETOH642-wTIP3-eq8.mdp:dt                      = 0.002
+DOPC2148-ETOH642-wTIP3-eq9.mdp:dt                      = 0.002
+</pre></div>
+</div>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># check the simulation length (number of time steps):</span>
+<span class="o">!</span>grep<span class="w"> </span>nsteps<span class="w"> </span>D*mdp
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>DOPC2148-ETOH642-wTIP3-eq0.mdp:nsteps                  = 10000
+DOPC2148-ETOH642-wTIP3-eq1.mdp:nsteps                  = 50000
+DOPC2148-ETOH642-wTIP3-eq2.mdp:nsteps                  = 50000
+DOPC2148-ETOH642-wTIP3-eq3.mdp:nsteps                  = 100000
+DOPC2148-ETOH642-wTIP3-eq4.mdp:nsteps                  = 250000
+DOPC2148-ETOH642-wTIP3-eq5.mdp:nsteps                  = 500000
+DOPC2148-ETOH642-wTIP3-eq6.mdp:;nsteps                  = 5000000
+DOPC2148-ETOH642-wTIP3-eq6.mdp:nsteps                  = 2500000
+DOPC2148-ETOH642-wTIP3-eq7.mdp:;nsteps                  = 5000000
+DOPC2148-ETOH642-wTIP3-eq7.mdp:nsteps                  = 2500000
+DOPC2148-ETOH642-wTIP3-eq8.mdp:;nsteps                  = 5000000
+DOPC2148-ETOH642-wTIP3-eq8.mdp:nsteps                  = 2500000
+DOPC2148-ETOH642-wTIP3-eq9.mdp:;nsteps                  = 5000000
+DOPC2148-ETOH642-wTIP3-eq9.mdp:nsteps                  = 2500000
+</pre></div>
+</div>
+<p>Now you can start the equilibration process.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>For this relatively large system the simulation wallclock
+time can be a day or even longer, depending on the resources available.</p>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ gmx-equilibrate DPPC1-wTIP3 0 5 8
+</pre></div>
+</div>
+<p>The latter command will run Gromacs on 8 CPU threads and iterate through
+five stages (one energy minimization, one short NVT and three isotropic
+NPT runs), after which the results will be stored in subdirs: <code class="docutils literal notranslate"><span class="pre">eq0</span></code>,
+<code class="docutils literal notranslate"><span class="pre">eq1</span></code>, <code class="docutils literal notranslate"><span class="pre">eq2</span></code>, <code class="docutils literal notranslate"><span class="pre">eq3</span></code>, <code class="docutils literal notranslate"><span class="pre">eq4</span></code>, <code class="docutils literal notranslate"><span class="pre">eq5</span></code>. Check the configuration and
+trajectory files (<code class="docutils literal notranslate"><span class="pre">eq?/DPPC1-wTIP3-eq?.gro</span></code> and
+<code class="docutils literal notranslate"><span class="pre">eq?/DPPC1-wTIP3-eq?.xtc</span></code>) visually in VMD visualisation software to
+visually judge about the progress of the vesicle relaxation and the
+drift of ethanol molecules.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>To keep the size of the tutorial archive manageable, we only
+provide the .gro files.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The stages <code class="docutils literal notranslate"><span class="pre">eq1</span></code> through <code class="docutils literal notranslate"><span class="pre">eq5</span></code> involve so-called
+flat-bottom restraints in order to maintain the overall shape of the
+vesicle during the relaxation process, whereas the restraining force
+constant is gradually reduced from stage to stage, as is evident from
+the above check on <code class="docutils literal notranslate"><span class="pre">define</span>&#160; <span class="pre">=</span> <span class="pre">-DPOSRES</span></code> records in .mdp files.</p>
+</div>
+</section>
 </section>
 
 

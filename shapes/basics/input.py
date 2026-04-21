@@ -69,6 +69,7 @@ class InputParser(object):
         ("-d", "--dio"): {"metavar": "IODIR", "help": help.DIRIO,},
         ("-b", "--box"): {"metavar": "IBOX", "help": help.BOXINP,},
         ("-i", "--inp"): {"metavar": "IFILE", "help": help.FINAME,},
+        ("-p", "--protein"): {"metavar": "PFILE", "help": help.PINAME,},
         ("-o", "--out"): {"metavar": "ONAME", "help": help.FONAME,},
         ("-x", "--xout"): {"metavar": "OEXT", "help": help.FOEXT,},
         ("--shape",): {"help": help.SHAPE},
@@ -108,7 +109,7 @@ class InputParser(object):
         ("--dnames",): {"help": help.DNAMES},
     }
     SHAPE_ARGS = [
-        "--yaml", "--verbose", "--dio", "--box", "--inp", "--out", "--xout", "--shape",
+        "--yaml", "--verbose", "--dio", "--box", "--inp", "--protein", "--out", "--xout", "--shape",
         "--stype", "--fill", "--lring", "--turns", "--nmols", "--layers", "--nside",
         "--zsep", "--molids", "--rnames", "--resnames", "--cavr", "--rmin", "--dmin",
         "--ldpd", "--origin", "--offset", "--alpha", "--theta", "--sbuff", "--fxz",
@@ -283,6 +284,9 @@ class InputParser(object):
 
         if args.inp:
             options.input.file = args.inp.strip()
+
+        if args.protein:
+            options.protein.file = args.protein.strip()
 
         if args.out:
             fout = args.out.strip()

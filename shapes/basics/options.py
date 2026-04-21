@@ -1935,6 +1935,7 @@ class Options:
         self.flags = FlagsOptions() if flags is None else flags
         self.angle = AngleOptions() if ang is None else ang
         self.input = InputOptions() if inp is None else inp
+        self.protein = InputOptions()
         self.output = OutputOptions() if out is None else out
         self.density = DensityOptions() if dens is None else dens
         self.base = BaseOptions() if base is None else base

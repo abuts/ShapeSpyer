@@ -761,6 +761,7 @@ class Generator:
         self.opts = options
         self.mols_out: list[MoleculeSet] = []
         self.mols_in: list[MoleculeSet] = []
+        self.protein_mols: list[MoleculeSet] = []
         logger.info(f"Created {self.mols_out} - empty (output) list of species")
 
     def _guess_bonds(self) -> None:
@@ -1362,6 +1363,27 @@ class Generator:
             self.cell, input_options, mol_names, mol_ids, lenscale
         )
         #print(f"\nRead-in Cell = {self.cell}\n")
+
+    def read_protein_input(
+        self,
+        input_options: Optional[InputOptions] = None,
+        mol_names: Optional[tuple[str, ...]] = None,
+        mol_ids: Optional[tuple[int, ...]] = None,
+        lenscale: Optional[float] = None,
+    ) -> None:
+        if input_options is None:
+            input_options = self.opts.protein
+        if mol_names is None:
+            mol_names = tuple(self.opts.molecule.resnames)
+        if mol_ids is None:
+            mol_ids = tuple(self.opts.molecule.molids)
+        if lenscale is None:
+            lenscale = self.opts.base.ldpd
+
+        self.protein_mols = self.reader_handler.read_input(
+            self.cell, input_options, mol_names, mol_ids, lenscale
+        )
+
 
     def generate_smiles(self):
         """Modifies mols_out"""

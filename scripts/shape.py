@@ -145,6 +145,10 @@ def main(argv: list[str] = sys.argv):
     try:
         gen = Generator(options)
         gen.read_input()
+
+        if options.protein.file:
+            gen.read_protein_input()
+            logger.info(f"Read protein molecules: {len(gen.protein_mols)}")
         gen.generate_shape()
 
         # AB: save options in YAML file with the same base as the main output file

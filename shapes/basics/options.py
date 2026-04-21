@@ -1994,6 +1994,12 @@ class OptionsSerDes:
                 keys.Input.BASE: opts.input.base,
                 keys.Input.EXT: opts.input.ext,
             },
+            keys.PROTEIN: {
+                keys.Protein.PATH: opts.protein.path,
+                keys.Protein.FILE: opts.protein.file,
+                keys.Protein.BASE: opts.protein.base,
+                keys.Protein.EXT: opts.protein.ext,
+            },
             keys.OUTPUT: {
                 keys.Output.PATH: opts.output.path,
                 keys.Output.FILE: opts.output.file,
@@ -2105,6 +2111,23 @@ class OptionsSerDes:
         input_ext = input.get(keys.Input.EXT, Defaults.Input.EXT)
         if input_ext is not None:
             opts.input.ext = input_ext
+
+        protein = options.get(keys.PROTEIN, {})
+        protein_path = protein.get(keys.Protein.PATH, Defaults.Input.PATH)
+        if protein_path is not None:
+            opts.protein.path = protein_path
+
+        protein_file = protein.get(keys.Protein.FILE, Defaults.Input.FILE)
+        if protein_file is not None:
+            opts.protein.file = protein_file
+
+        protein_base = protein.get(keys.Protein.BASE, Defaults.Input.BASE)
+        if protein_base is not None:
+            opts.protein.base = protein_base
+
+        protein_ext = protein.get(keys.Protein.EXT, Defaults.Input.EXT)
+        if protein_ext is not None:
+            opts.protein.ext = protein_ext
 
         output = options.get(keys.OUTPUT, {})
         output_path = output.get(keys.Output.PATH, Defaults.Output.PATH)

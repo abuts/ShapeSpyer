@@ -40,12 +40,48 @@ __version__ = "0.2.3 (Beta)"
 
 
 import os
-from docopt import docopt
+import argparse
 import shutil, fileinput
 
 # AB: The following import only works upon installing Shapespyer:
 # pip3 install $PATH_TO_shapespyer
 from shapes.basics.functions import timing
+
+
+def parse_args():
+    parser = argparse.ArgumentParser(
+        prog="namd-setup-equil",
+        description=(
+            "Prepare NAMD input files for minimisation, equilibration and production."
+        ),
+    )
+    parser.add_argument("--out_min", dest="out_min", default="min.conf",
+                        help="Custom input file for minimisation [default: min.conf]")
+    parser.add_argument("--out_equil", dest="out_equil", default="equil.conf",
+                        help="Custom input file for equilibration [default: equil.conf]")
+    parser.add_argument("--out_prod", dest="out_prod", default="prod_1.conf",
+                        help="Custom input file for production [default: prod_1.conf]")
+    parser.add_argument("--struct", dest="struct", default="ionized",
+                        help="Input structure (root) [default: ionized]")
+    parser.add_argument("--temp", dest="temp", default="300",
+                        help="Temperature for simulation (Kelvin) [default: 300]")
+    parser.add_argument("--steps_min", dest="steps_min", default="10000",
+                        help="Minimization steps [default: 10000]")
+    parser.add_argument("--steps_equil", dest="steps_equil", default="1000000",
+                        help="Equilibration steps [default: 1000000]")
+    parser.add_argument("--steps_prod", dest="steps_prod", default="10000000",
+                        help="Production steps [default: 10000000]")
+    ns = parser.parse_args()
+    return {
+        "--out_min": ns.out_min,
+        "--out_equil": ns.out_equil,
+        "--out_prod": ns.out_prod,
+        "--struct": ns.struct,
+        "--temp": ns.temp,
+        "--steps_min": ns.steps_min,
+        "--steps_equil": ns.steps_equil,
+        "--steps_prod": ns.steps_prod,
+    }
 
 
 def find_file(filename, start_dir='.'):
@@ -111,7 +147,7 @@ def write_constraintfile(struc):
 
 def main():
 
-    args = docopt(__doc__, version='Naval Fate 2.0')
+    args = parse_args()
     outfile1 = args["--out_min"]
     outfile2 = args["--out_equil"]
     outfile3 = args["--out_prod"]

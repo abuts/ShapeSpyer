@@ -94,7 +94,7 @@ class CellParameters:
                 f"populated = {self._populated}"
                 f")")
 
-    def validate(self, be_verbose: bool = False) -> None:
+    def validate(self, verbose: bool = False) -> None:
         """
         Validate cell parameters.
 
@@ -117,7 +117,7 @@ class CellParameters:
 
         if not self._populated:
             self._populated = True
-            if be_verbose:
+            if verbose:
                 logger.info(f"Populated as {self}")
             return
 

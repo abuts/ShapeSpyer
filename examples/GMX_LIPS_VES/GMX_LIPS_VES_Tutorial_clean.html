@@ -8115,12 +8115,12 @@ DOPC and DPPC are zwitterionic phospholipids. They differ by the length of their
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><code>ana-trajectory</code> tool allows for calculating radial density profiles of the following types:</p>
+<h3 id="Calculation-of-radial-densities.">Calculation of radial densities.<a class="anchor-link" href="#Calculation-of-radial-densities.">¶</a></h3><p><code>ana-trajectory</code> tool allows for calculating radial density profiles of the following types:</p>
 <ul>
-<li>bare histograms (number of hits in each bin)</li>
-<li>number densities (number of hits scaled by the bin volume)</li>
-<li>mass densities</li>
-<li>scattering length densities</li>
+<li><strong>hist</strong> - bare histograms (number of hits in each bin)</li>
+<li><strong>nden</strong> - number densities (number of hits scaled by the bin volume)</li>
+<li><strong>mden</strong> - mass densities</li>
+<li><strong>nsld</strong> - scattering length densities</li>
 </ul>
 <p>The following density contributions are collected in one go:</p>
 <ul>
@@ -8128,11 +8128,14 @@ DOPC and DPPC are zwitterionic phospholipids. They differ by the length of their
 <li>united-atom groups contributions (suffix <code>UAGR</code>)</li>
 <li>molecule COMs (suffix <code>MCOM</code>)</li>
 </ul>
-<p>The tool can also be used for solute-wise cluster analysis if two (comma-delimited) values are given in <code>--dmax</code> option, e.g. <code>--dmax=[1.6,0.7]</code>, where the second value is a cutoff in neighbourlist/cluster search for the (single!) solute specified by <code>--rnames</code> option.</p>
-<p>If flag <code>--clustout</code> is included, the largest clusters found in <strong>internal and external layers (leaflets)</strong> in each frame are saved in .gro files, which can be used for visual inspection in VMD.</p>
+<p><strong>NOTE:</strong> The densities are only calculated when option <code>--dtypes</code> is used with non-empty list of density types, e.g. <code>--dtypes=[nden,mden]</code>.</p>
+<p><strong>NOTE:</strong> Calculation of radial densities only makes sense when the overall solutes' distribution is expected to be largely spherically symmetric (e.g. for a micelle or a vescile). However, even in this case, the aggregate moves during simulation and its center of mass (COM) cannot be expected to stay in the center of the simulation box (CSB). Therefore, before each round of collecting statistics into histograms, one has to translate the aggregate so its COM coincides with CSB. This is automatically done for all solutes specified by option <code>--rnames</code>, which is achieved by a global neighbour-list / cluster search followed by placing the COM of the largest cluster at the center of the box (after unwrapping the periodic boundary conditions (PBC) for all molecules in the system, i.e. restoring all PBC-wrapped bonds in the molecules).</p>
+<h3 id="Cluster-analysis.">Cluster analysis.<a class="anchor-link" href="#Cluster-analysis.">¶</a></h3><p><code>ana-trajectory</code> tool can also be used for solute-wise (sub-)cluster analysis if two (comma-delimited) values are fed to <code>--dmax</code> option, e.g. <code>--dmax=[1.6,0.7]</code>, where the second value is a cutoff in neighbourlist/cluster search for the solute(s) specified by option <code>--snames</code>.</p>
+<p><strong>NOTE:</strong> The (sub-)sluster search is only invoked when the second value in <code>--dmax</code> option is combined with the non-empty solute names fed to option <code>--snames</code>, e.g. <code>--snames=[DPPC,CHL] --dmax=[1.6,0.7]</code>.</p>
+<p><strong>NOTE:</strong> If flag <code>--clustout</code> is included, the largest clusters found in <strong>internal and external layers (leaflets)</strong> in each frame are saved in .gro files, which can be used for visual inspection in VMD.</p>
 <p>Below we illustrate the usage of the tool.</p>
 <p><strong>NOTE:</strong> Each run of <code>ana-trajectory</code> may take a few minutes to finish, so please be patient.</p>
-<h3 id="4.1-Desnity-profiles">4.1 Desnity profiles<a class="anchor-link" href="#4.1-Desnity-profiles">¶</a></h3><hr/>
+<h3 id="4.1-Density-profiles">4.1 Density profiles<a class="anchor-link" href="#4.1-Density-profiles">¶</a></h3><hr/>
 <p>We can get all the density and SLD profiles at once:</p>
 </div>
 </div>
@@ -8145,7 +8148,8 @@ DOPC and DPPC are zwitterionic phospholipids. They differ by the length of their
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>ana-trajectory<span class="w"> </span>-i<span class="w"> </span>DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5.dcd<span class="w"> </span>-r<span class="w"> </span>DOPC494-DPPC494-CHL495-nowTIP3-eq5.gro<span class="w"> </span>--snames<span class="w"> </span><span class="o">[</span>DOPC,DPPC,CHL<span class="o">]</span><span class="w"> </span>--rnames<span class="o">=</span><span class="s1">'DOPC,DPPC,CHL'</span><span class="w"> </span>-d<span class="w"> </span><span class="o">[</span>nden,mden,nsld<span class="o">]</span><span class="w"> </span>-g<span class="w"> </span><span class="o">[</span><span class="m">0</span>.0,12.0,0.1<span class="o">]</span><span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="w"> </span>&gt;<span class="w"> </span>ana-traj_OPC494-DPPC494-CHL495-nowTIP3-eq5_skip5.log
+<div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>ana-trajectory<span class="w"> </span>-i<span class="w"> </span>DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5.dcd<span class="w"> </span>-r<span class="w"> </span>DOPC494-DPPC494-CHL495-nowTIP3-eq5.gro<span class="w"> </span>--rnames<span class="o">=</span><span class="s1">'DOPC,DPPC,CHL'</span><span class="w"> </span>-d<span class="w"> </span><span class="o">[</span>nden,mden,nsld<span class="o">]</span><span class="w"> </span>-g<span class="w"> </span><span class="o">[</span><span class="m">0</span>.0,12.0,0.1<span class="o">]</span><span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="w"> </span>&gt;<span class="w"> </span>ana-traj_OPC494-DPPC494-CHL495-nowTIP3-eq5_skip5.log
+</pre></div>
 </pre></div>
 </div>
 </div>
@@ -8455,7 +8459,7 @@ DOPC and DPPC are zwitterionic phospholipids. They differ by the length of their
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>ana-trajectory<span class="w"> </span>-i<span class="w"> </span>DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5.dcd<span class="w"> </span>-r<span class="w"> </span>DOPC494-DPPC494-CHL495-nowTIP3-eq5.gro<span class="w"> </span>--snames<span class="w"> </span><span class="o">[</span>DOPC,DPPC,CHL<span class="o">]</span><span class="w"> </span>--rnames<span class="o">=</span><span class="s1">'CHL'</span><span class="w"> </span>--dmax<span class="o">=[</span><span class="m">1</span>.6,0.8<span class="o">]</span><span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="w"> </span>&gt;<span class="w"> </span>ana-traj_OPC494-DPPC494-CHL495-nowTIP3-eq5_skip5.log
+<div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>ana-trajectory<span class="w"> </span>-i<span class="w"> </span>DOPC494-DPPC494-CHL495-nowTIP3-eq5_skip5.dcd<span class="w"> </span>-r<span class="w"> </span>DOPC494-DPPC494-CHL495-nowTIP3-eq5.gro<span class="w"> </span>--snames<span class="w"> </span><span class="o">[</span>CHL<span class="o">]</span><span class="w"> </span>--rnames<span class="o">=</span><span class="s1">'DOPC,DPPC,CHL'</span><span class="w"> </span>--dmax<span class="o">=[</span><span class="m">1</span>.6,0.8<span class="o">]</span><span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="w"> </span>&gt;<span class="w"> </span>ana-traj_OPC494-DPPC494-CHL495-nowTIP3-eq5_skip5.log
 </pre></div>
 </div>
 </div>
@@ -8481,8 +8485,8 @@ DOPC and DPPC are zwitterionic phospholipids. They differ by the length of their
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># uncomment for a fresh run!</span>
-<span class="c1">#!mkdir ana-traj-dens-ALL</span>
-<span class="c1">#mv *dat ana-trajectory.log ana-traj-dens-ALL/</span>
+<span class="c1">#!mkdir ana-traj-clust-CHL_dmax1.6-0.8nm/</span>
+<span class="c1">#mv *dat *frm*gro ana-trajectory.log ana-traj-clust-CHL_dmax1.6-0.8nm/</span>
 
 <span class="o">!</span>ls<span class="w"> </span>*.dat<span class="w"> </span>*frm*
 </pre></div>

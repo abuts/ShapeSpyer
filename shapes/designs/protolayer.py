@@ -65,9 +65,9 @@ class Layer(object):
         Number of molecules on each side of the bilayer
     layer_type: str
         Layer type ('bilayer' or 'monolayer')
-    mols_inp : MoleculeSet list
+    mols_inp : list[MoleculeSet]
         A minimal set of *distinct* molecular species (input)
-    mols_out : MoleculeSet list
+    mols_out : list[MoleculeSet]
         The *final* set (list) of molecules arranged in a bilayer configuration in XY plane (output)
     frcs : list[float]
         List of fractions for *different* molecules 

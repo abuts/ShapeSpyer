@@ -32,11 +32,22 @@ __version__ = "0.2.3 (Beta)"
 
 
 import os, shutil
-from docopt import docopt
+import argparse
 
 # AB: The following import only works upon installing Shapespyer:
 # pip3 install $PATH_TO_shapespyer
 from shapes.basics.functions import timing
+
+
+def parse_args():
+    parser = argparse.ArgumentParser(
+        prog="namd-bilayer-postprocessing",
+        description="Group NAMD bilayer density outputs by atom type and relevant moieties.",
+    )
+    parser.add_argument("-m", dest="molecule", required=True,
+                        help="Membrane component")
+    ns = parser.parse_args()
+    return {"-m": ns.molecule}
 
 
 # Function to calculate density of groups
@@ -170,7 +181,7 @@ def main():
     Main function to parse command line arguments and run the grouping process.
     """
 
-    args = docopt(__doc__)  # Parse arguments using docopt
+    args = parse_args()
 
     # define main system molecule
     molecule = args['-m']

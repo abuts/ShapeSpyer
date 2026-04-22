@@ -6,21 +6,21 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Library / API &mdash; shapespyer 0.2.0 (Beta) documentation</title>
+  <title>Library / API &mdash; shapespyer 0.2.5.dev documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=55b73dce" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
 
   
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=0499e64e"></script>
-      <script src="_static/doctools.js?v=9bcbadda"></script>
-      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="_static/documentation_options.js?v=57faca0e"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/js/theme.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="shapes.basics package" href="basics.html" />
-    <link rel="prev" title="NAMD Workflow for Lipid Bilayers" href="example-popc-namd.html" /> 
+    <link rel="next" title="shapes.designs package" href="designs.html" />
+    <link rel="prev" title="API: Coarse-graining" href="example-api-cg-map.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -47,22 +47,28 @@
 <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="intro.html"><strong>Introduction</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="installation.html"><strong>Installation</strong></a></li>
-<li class="toctree-l1"><a class="reference internal" href="workflow.html"><strong>Workflow</strong></a></li>
-<li class="toctree-l1"><a class="reference internal" href="shape.html"><strong>shape</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="workflow.html"><strong>Workflows</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="shape.html"><strong>shape[.py]</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="examples.html"><strong>Examples</strong></a></li>
-<li class="toctree-l1"><a class="reference internal" href="example-sds-gmx.html"><strong>GROMACS Workflow for SDS micelle</strong></a></li>
-<li class="toctree-l1"><a class="reference internal" href="example-cta-gmx.html"><strong>GROMACS Workflow for CTAB micelles</strong></a></li>
-<li class="toctree-l1"><a class="reference internal" href="example-sds-cta-gmx.html"><strong>GROMACS Workflow for SDS-CTAB mix</strong></a></li>
-<li class="toctree-l1"><a class="reference internal" href="example-dppc-tails.html"><strong>GROMACS Workflow for Lipid Tails</strong></a></li>
-<li class="toctree-l1"><a class="reference internal" href="example-dppc-dlf2gmx.html"><strong>Creating Gromacs topology inputs using DL_FIELD</strong></a></li>
-<li class="toctree-l1"><a class="reference internal" href="example-sds-dpd.html"><strong>DL_MESO DPD Workflow for SDS micelle</strong></a></li>
-<li class="toctree-l1"><a class="reference internal" href="example-popc-namd.html"><strong>NAMD Workflow for Lipid Bilayers</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-sds-gmx.html"><strong>GMX: SDS micelle</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-sds-cta-gmx.html"><strong>GMX: SDS-CTAB mixed micelles</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-dppc-tails-gmx.html"><strong>GMX: Aligning Lipid Tails</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-popc-chol-gmx.html"><strong>GMX: Relative Placement of Lipids</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-lips-ves-gmx.html"><strong>GMX: Mixed Lipid Vesicle</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-dopc-etoh-gmx.html"><strong>GMX: DOPC vesicle in Water + Ethanol</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-dppc-dlf2gmx.html"><strong>GMX: Inputs from DL_FIELD</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-cg-dopc-gmx.html"><strong>GMX: Coarse-grain DOPC Bilayer</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-popc-namd.html"><strong>NAMD: Planar Lipid Bilayers</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-sds-dpd.html"><strong>DL_MESO DPD: SDS micelle</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-api-traj-dcd.html"><strong>API: DCD Trajectories</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-api-itp-psf.html"><strong>API: Topologies .ITP and .PSF</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-api-cg-map.html"><strong>API: Coarse-graining</strong></a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#"><strong>Library / API</strong></a><ul>
-<li class="toctree-l2"><a class="reference internal" href="basics.html">shapes.basics package</a></li>
 <li class="toctree-l2"><a class="reference internal" href="designs.html">shapes.designs package</a></li>
 <li class="toctree-l2"><a class="reference internal" href="stage.html">shapes.stage package</a></li>
 <li class="toctree-l2"><a class="reference internal" href="cgmap.html">shapes.cgmap package</a></li>
 <li class="toctree-l2"><a class="reference internal" href="ioports.html">shapes.ioports package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="basics.html">shapes.basics package</a></li>
 </ul>
 </li>
 </ul>
@@ -86,8 +92,8 @@
             <a href="_sources/modules.rst.txt" rel="nofollow"> View page source</a>
       </li>
   </ul><div class="rst-breadcrumbs-buttons" role="navigation" aria-label="Sequential page navigation">
-        <a href="example-popc-namd.html" class="btn btn-neutral float-left" title="NAMD Workflow for Lipid Bilayers" accesskey="p"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="basics.html" class="btn btn-neutral float-right" title="shapes.basics package" accesskey="n">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="example-api-cg-map.html" class="btn btn-neutral float-left" title="API: Coarse-graining" accesskey="p"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="designs.html" class="btn btn-neutral float-right" title="shapes.designs package" accesskey="n">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
   </div>
   <hr/>
 </div>
@@ -98,266 +104,6 @@
 <h1><strong>Library / API</strong><a class="headerlink" href="#library-api" title="Link to this heading"></a></h1>
 <div class="toctree-wrapper compound">
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="basics.html">shapes.basics package</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="basics.html#module-shapes.basics.input">shapes.basics.input module</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="basics.html#shapes.basics.input.InputParser"><code class="docutils literal notranslate"><span class="pre">InputParser</span></code></a><ul>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.input.InputParser.ARGUMENTS"><code class="docutils literal notranslate"><span class="pre">InputParser.ARGUMENTS</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.input.InputParser.SHAPE_ARGS"><code class="docutils literal notranslate"><span class="pre">InputParser.SHAPE_ARGS</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.input.InputParser.SMILES_ARGS"><code class="docutils literal notranslate"><span class="pre">InputParser.SMILES_ARGS</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.input.InputParser.DENSITIES_ARGS"><code class="docutils literal notranslate"><span class="pre">InputParser.DENSITIES_ARGS</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.input.InputParser.list_of_strings"><code class="docutils literal notranslate"><span class="pre">InputParser.list_of_strings</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.input.InputParser.list_of_ints"><code class="docutils literal notranslate"><span class="pre">InputParser.list_of_ints</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.input.InputParser.list_of_abs_ints"><code class="docutils literal notranslate"><span class="pre">InputParser.list_of_abs_ints</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.input.InputParser.list_of_floats"><code class="docutils literal notranslate"><span class="pre">InputParser.list_of_floats</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.input.InputParser.list_of_list_of_floats"><code class="docutils literal notranslate"><span class="pre">InputParser.list_of_list_of_floats</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.input.InputParser.parseCLI"><code class="docutils literal notranslate"><span class="pre">InputParser.parseCLI</span></code></a></li>
-</ul>
-</li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="basics.html#module-shapes.basics.options">shapes.basics.options module</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="basics.html#shapes.basics.options.Listener"><code class="docutils literal notranslate"><span class="pre">Listener</span></code></a><ul>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.Listener.update"><code class="docutils literal notranslate"><span class="pre">Listener.update</span></code></a></li>
-</ul>
-</li>
-<li class="toctree-l3"><a class="reference internal" href="basics.html#shapes.basics.options.ValidatedAttrs"><code class="docutils literal notranslate"><span class="pre">ValidatedAttrs</span></code></a><ul>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ValidatedAttrs.add_validator"><code class="docutils literal notranslate"><span class="pre">ValidatedAttrs.add_validator</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ValidatedAttrs.register_invalid_attributes"><code class="docutils literal notranslate"><span class="pre">ValidatedAttrs.register_invalid_attributes</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ValidatedAttrs.add_listener"><code class="docutils literal notranslate"><span class="pre">ValidatedAttrs.add_listener</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ValidatedAttrs.invalid_attributes"><code class="docutils literal notranslate"><span class="pre">ValidatedAttrs.invalid_attributes</span></code></a></li>
-</ul>
-</li>
-<li class="toctree-l3"><a class="reference internal" href="basics.html#shapes.basics.options.Validator"><code class="docutils literal notranslate"><span class="pre">Validator</span></code></a><ul>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.Validator.set_dependency"><code class="docutils literal notranslate"><span class="pre">Validator.set_dependency</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.Validator.validate_dependencies"><code class="docutils literal notranslate"><span class="pre">Validator.validate_dependencies</span></code></a></li>
-</ul>
-</li>
-<li class="toctree-l3"><a class="reference internal" href="basics.html#shapes.basics.options.Layers"><code class="docutils literal notranslate"><span class="pre">Layers</span></code></a><ul>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.Layers.as_list"><code class="docutils literal notranslate"><span class="pre">Layers.as_list</span></code></a></li>
-</ul>
-</li>
-<li class="toctree-l3"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeType"><code class="docutils literal notranslate"><span class="pre">ShapeType</span></code></a><ul>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeType.SMILES"><code class="docutils literal notranslate"><span class="pre">ShapeType.SMILES</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeType.RING"><code class="docutils literal notranslate"><span class="pre">ShapeType.RING</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeType.ROD"><code class="docutils literal notranslate"><span class="pre">ShapeType.ROD</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeType.BALL"><code class="docutils literal notranslate"><span class="pre">ShapeType.BALL</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeType.BALP"><code class="docutils literal notranslate"><span class="pre">ShapeType.BALP</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeType.VES"><code class="docutils literal notranslate"><span class="pre">ShapeType.VES</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeType.VESP"><code class="docutils literal notranslate"><span class="pre">ShapeType.VESP</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeType.LAT"><code class="docutils literal notranslate"><span class="pre">ShapeType.LAT</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeType.LAT2"><code class="docutils literal notranslate"><span class="pre">ShapeType.LAT2</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeType.LAT3"><code class="docutils literal notranslate"><span class="pre">ShapeType.LAT3</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeType.WAVES"><code class="docutils literal notranslate"><span class="pre">ShapeType.WAVES</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeType.BILAYER"><code class="docutils literal notranslate"><span class="pre">ShapeType.BILAYER</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeType.MONOLAYER"><code class="docutils literal notranslate"><span class="pre">ShapeType.MONOLAYER</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeType.MIX"><code class="docutils literal notranslate"><span class="pre">ShapeType.MIX</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeType.is_smiles"><code class="docutils literal notranslate"><span class="pre">ShapeType.is_smiles</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeType.is_ball"><code class="docutils literal notranslate"><span class="pre">ShapeType.is_ball</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeType.is_vesicle"><code class="docutils literal notranslate"><span class="pre">ShapeType.is_vesicle</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeType.can_have_fracs"><code class="docutils literal notranslate"><span class="pre">ShapeType.can_have_fracs</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeType.is_spherical"><code class="docutils literal notranslate"><span class="pre">ShapeType.is_spherical</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeType.is_partially_spherical"><code class="docutils literal notranslate"><span class="pre">ShapeType.is_partially_spherical</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeType.is_bilayer"><code class="docutils literal notranslate"><span class="pre">ShapeType.is_bilayer</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeType.is_monolayer"><code class="docutils literal notranslate"><span class="pre">ShapeType.is_monolayer</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeType.is_lattice"><code class="docutils literal notranslate"><span class="pre">ShapeType.is_lattice</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeType.is_backboned"><code class="docutils literal notranslate"><span class="pre">ShapeType.is_backboned</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeType.is_waves"><code class="docutils literal notranslate"><span class="pre">ShapeType.is_waves</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeType.is_rod"><code class="docutils literal notranslate"><span class="pre">ShapeType.is_rod</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeType.is_ring"><code class="docutils literal notranslate"><span class="pre">ShapeType.is_ring</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeType.ishape"><code class="docutils literal notranslate"><span class="pre">ShapeType.ishape</span></code></a></li>
-</ul>
-</li>
-<li class="toctree-l3"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeOptions"><code class="docutils literal notranslate"><span class="pre">ShapeOptions</span></code></a><ul>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeOptions.MINIMUM_NMOLS"><code class="docutils literal notranslate"><span class="pre">ShapeOptions.MINIMUM_NMOLS</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeOptions.MINIMUM_LRING"><code class="docutils literal notranslate"><span class="pre">ShapeOptions.MINIMUM_LRING</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeOptions.stype"><code class="docutils literal notranslate"><span class="pre">ShapeOptions.stype</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeOptions.dmin_list"><code class="docutils literal notranslate"><span class="pre">ShapeOptions.dmin_list</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeOptions.dmin_item"><code class="docutils literal notranslate"><span class="pre">ShapeOptions.dmin_item</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeOptions.dmin"><code class="docutils literal notranslate"><span class="pre">ShapeOptions.dmin</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeOptions.rmin_list"><code class="docutils literal notranslate"><span class="pre">ShapeOptions.rmin_list</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeOptions.rmin_item"><code class="docutils literal notranslate"><span class="pre">ShapeOptions.rmin_item</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeOptions.rmin"><code class="docutils literal notranslate"><span class="pre">ShapeOptions.rmin</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeOptions.fill"><code class="docutils literal notranslate"><span class="pre">ShapeOptions.fill</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeOptions.nmols"><code class="docutils literal notranslate"><span class="pre">ShapeOptions.nmols</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeOptions.lring"><code class="docutils literal notranslate"><span class="pre">ShapeOptions.lring</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeOptions.layers"><code class="docutils literal notranslate"><span class="pre">ShapeOptions.layers</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeOptions.turns"><code class="docutils literal notranslate"><span class="pre">ShapeOptions.turns</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeOptions.dens_range"><code class="docutils literal notranslate"><span class="pre">ShapeOptions.dens_range</span></code></a></li>
-</ul>
-</li>
-<li class="toctree-l3"><a class="reference internal" href="basics.html#shapes.basics.options.MoleculeOptions"><code class="docutils literal notranslate"><span class="pre">MoleculeOptions</span></code></a><ul>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.MoleculeOptions.molid"><code class="docutils literal notranslate"><span class="pre">MoleculeOptions.molid</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.MoleculeOptions.resnm"><code class="docutils literal notranslate"><span class="pre">MoleculeOptions.resnm</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.MoleculeOptions.molids"><code class="docutils literal notranslate"><span class="pre">MoleculeOptions.molids</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.MoleculeOptions.resnames"><code class="docutils literal notranslate"><span class="pre">MoleculeOptions.resnames</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.MoleculeOptions.fracs"><code class="docutils literal notranslate"><span class="pre">MoleculeOptions.fracs</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.MoleculeOptions.norm_fracs"><code class="docutils literal notranslate"><span class="pre">MoleculeOptions.norm_fracs</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.MoleculeOptions.cumulative_fracs"><code class="docutils literal notranslate"><span class="pre">MoleculeOptions.cumulative_fracs</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.MoleculeOptions.msurf"><code class="docutils literal notranslate"><span class="pre">MoleculeOptions.msurf</span></code></a></li>
-</ul>
-</li>
-<li class="toctree-l3"><a class="reference internal" href="basics.html#shapes.basics.options.LatticeOptions"><code class="docutils literal notranslate"><span class="pre">LatticeOptions</span></code></a><ul>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.LatticeOptions.nlatt"><code class="docutils literal notranslate"><span class="pre">LatticeOptions.nlatt</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.LatticeOptions.nlatx"><code class="docutils literal notranslate"><span class="pre">LatticeOptions.nlatx</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.LatticeOptions.nlaty"><code class="docutils literal notranslate"><span class="pre">LatticeOptions.nlaty</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.LatticeOptions.nlatz"><code class="docutils literal notranslate"><span class="pre">LatticeOptions.nlatz</span></code></a></li>
-</ul>
-</li>
-<li class="toctree-l3"><a class="reference internal" href="basics.html#shapes.basics.options.MembraneOptions"><code class="docutils literal notranslate"><span class="pre">MembraneOptions</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="basics.html#shapes.basics.options.FlagsOptions"><code class="docutils literal notranslate"><span class="pre">FlagsOptions</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="basics.html#shapes.basics.options.AngleOptions"><code class="docutils literal notranslate"><span class="pre">AngleOptions</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="basics.html#shapes.basics.options.InputOptions"><code class="docutils literal notranslate"><span class="pre">InputOptions</span></code></a><ul>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.InputOptions.full_path"><code class="docutils literal notranslate"><span class="pre">InputOptions.full_path</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.InputOptions.path"><code class="docutils literal notranslate"><span class="pre">InputOptions.path</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.InputOptions.file"><code class="docutils literal notranslate"><span class="pre">InputOptions.file</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.InputOptions.base"><code class="docutils literal notranslate"><span class="pre">InputOptions.base</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.InputOptions.ext"><code class="docutils literal notranslate"><span class="pre">InputOptions.ext</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.InputOptions.is_smiles"><code class="docutils literal notranslate"><span class="pre">InputOptions.is_smiles</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.InputOptions.is_gro"><code class="docutils literal notranslate"><span class="pre">InputOptions.is_gro</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.InputOptions.is_xyz"><code class="docutils literal notranslate"><span class="pre">InputOptions.is_xyz</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.InputOptions.is_pdb"><code class="docutils literal notranslate"><span class="pre">InputOptions.is_pdb</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.InputOptions.is_dlp"><code class="docutils literal notranslate"><span class="pre">InputOptions.is_dlp</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.InputOptions.is_dlm"><code class="docutils literal notranslate"><span class="pre">InputOptions.is_dlm</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.InputOptions.is_config"><code class="docutils literal notranslate"><span class="pre">InputOptions.is_config</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.InputOptions.is_field"><code class="docutils literal notranslate"><span class="pre">InputOptions.is_field</span></code></a></li>
-</ul>
-</li>
-<li class="toctree-l3"><a class="reference internal" href="basics.html#shapes.basics.options.OutputOptions"><code class="docutils literal notranslate"><span class="pre">OutputOptions</span></code></a><ul>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.OutputOptions.full_path"><code class="docutils literal notranslate"><span class="pre">OutputOptions.full_path</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.OutputOptions.path"><code class="docutils literal notranslate"><span class="pre">OutputOptions.path</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.OutputOptions.file"><code class="docutils literal notranslate"><span class="pre">OutputOptions.file</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.OutputOptions.base"><code class="docutils literal notranslate"><span class="pre">OutputOptions.base</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.OutputOptions.ext"><code class="docutils literal notranslate"><span class="pre">OutputOptions.ext</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.OutputOptions.has_config_prefix"><code class="docutils literal notranslate"><span class="pre">OutputOptions.has_config_prefix</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.OutputOptions.must_add_suffixes"><code class="docutils literal notranslate"><span class="pre">OutputOptions.must_add_suffixes</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.OutputOptions.is_gro"><code class="docutils literal notranslate"><span class="pre">OutputOptions.is_gro</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.OutputOptions.is_xyz"><code class="docutils literal notranslate"><span class="pre">OutputOptions.is_xyz</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.OutputOptions.is_pdb"><code class="docutils literal notranslate"><span class="pre">OutputOptions.is_pdb</span></code></a></li>
-</ul>
-</li>
-<li class="toctree-l3"><a class="reference internal" href="basics.html#shapes.basics.options.DensityOptions"><code class="docutils literal notranslate"><span class="pre">DensityOptions</span></code></a><ul>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.DensityOptions.names"><code class="docutils literal notranslate"><span class="pre">DensityOptions.names</span></code></a></li>
-</ul>
-</li>
-<li class="toctree-l3"><a class="reference internal" href="basics.html#shapes.basics.options.SmilesOptions"><code class="docutils literal notranslate"><span class="pre">SmilesOptions</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="basics.html#shapes.basics.options.BaseOptions"><code class="docutils literal notranslate"><span class="pre">BaseOptions</span></code></a><ul>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.BaseOptions.offset"><code class="docutils literal notranslate"><span class="pre">BaseOptions.offset</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.BaseOptions.abs_slv_buff"><code class="docutils literal notranslate"><span class="pre">BaseOptions.abs_slv_buff</span></code></a></li>
-</ul>
-</li>
-<li class="toctree-l3"><a class="reference internal" href="basics.html#shapes.basics.options.Options"><code class="docutils literal notranslate"><span class="pre">Options</span></code></a><ul>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.Options.attributes_are_valid"><code class="docutils literal notranslate"><span class="pre">Options.attributes_are_valid</span></code></a></li>
-</ul>
-</li>
-<li class="toctree-l3"><a class="reference internal" href="basics.html#shapes.basics.options.OptionsSerDes"><code class="docutils literal notranslate"><span class="pre">OptionsSerDes</span></code></a><ul>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.OptionsSerDes.serialize"><code class="docutils literal notranslate"><span class="pre">OptionsSerDes.serialize</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.OptionsSerDes.dump_validated_yaml"><code class="docutils literal notranslate"><span class="pre">OptionsSerDes.dump_validated_yaml</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.OptionsSerDes.deserialize"><code class="docutils literal notranslate"><span class="pre">OptionsSerDes.deserialize</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.OptionsSerDes.read_validated_yaml"><code class="docutils literal notranslate"><span class="pre">OptionsSerDes.read_validated_yaml</span></code></a></li>
-</ul>
-</li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="basics.html#module-shapes.basics.defaults">shapes.basics.defaults module</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="basics.html#shapes.basics.defaults.Fill"><code class="docutils literal notranslate"><span class="pre">Fill</span></code></a><ul>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.Fill.RINGS0"><code class="docutils literal notranslate"><span class="pre">Fill.RINGS0</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.Fill.RINGS"><code class="docutils literal notranslate"><span class="pre">Fill.RINGS</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.Fill.FIBO"><code class="docutils literal notranslate"><span class="pre">Fill.FIBO</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.Fill.MESH"><code class="docutils literal notranslate"><span class="pre">Fill.MESH</span></code></a></li>
-</ul>
-</li>
-<li class="toctree-l3"><a class="reference internal" href="basics.html#shapes.basics.defaults.Origin"><code class="docutils literal notranslate"><span class="pre">Origin</span></code></a><ul>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.Origin.COG"><code class="docutils literal notranslate"><span class="pre">Origin.COG</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.Origin.COM"><code class="docutils literal notranslate"><span class="pre">Origin.COM</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.Origin.COB"><code class="docutils literal notranslate"><span class="pre">Origin.COB</span></code></a></li>
-</ul>
-</li>
-<li class="toctree-l3"><a class="reference internal" href="basics.html#shapes.basics.defaults.Defaults"><code class="docutils literal notranslate"><span class="pre">Defaults</span></code></a><ul>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.Defaults.Input"><code class="docutils literal notranslate"><span class="pre">Defaults.Input</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.Defaults.Output"><code class="docutils literal notranslate"><span class="pre">Defaults.Output</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.Defaults.Molecule"><code class="docutils literal notranslate"><span class="pre">Defaults.Molecule</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.Defaults.Shape"><code class="docutils literal notranslate"><span class="pre">Defaults.Shape</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.Defaults.Angle"><code class="docutils literal notranslate"><span class="pre">Defaults.Angle</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.Defaults.Membrane"><code class="docutils literal notranslate"><span class="pre">Defaults.Membrane</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.Defaults.Lattice"><code class="docutils literal notranslate"><span class="pre">Defaults.Lattice</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.Defaults.Flags"><code class="docutils literal notranslate"><span class="pre">Defaults.Flags</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.Defaults.Density"><code class="docutils literal notranslate"><span class="pre">Defaults.Density</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.Defaults.Smiles"><code class="docutils literal notranslate"><span class="pre">Defaults.Smiles</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.Defaults.Base"><code class="docutils literal notranslate"><span class="pre">Defaults.Base</span></code></a></li>
-</ul>
-</li>
-<li class="toctree-l3"><a class="reference internal" href="basics.html#shapes.basics.defaults.SerDesKeys"><code class="docutils literal notranslate"><span class="pre">SerDesKeys</span></code></a><ul>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.SerDesKeys.INPUT"><code class="docutils literal notranslate"><span class="pre">SerDesKeys.INPUT</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.SerDesKeys.Input"><code class="docutils literal notranslate"><span class="pre">SerDesKeys.Input</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.SerDesKeys.OUTPUT"><code class="docutils literal notranslate"><span class="pre">SerDesKeys.OUTPUT</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.SerDesKeys.Output"><code class="docutils literal notranslate"><span class="pre">SerDesKeys.Output</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.SerDesKeys.MOLECULE"><code class="docutils literal notranslate"><span class="pre">SerDesKeys.MOLECULE</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.SerDesKeys.Molecule"><code class="docutils literal notranslate"><span class="pre">SerDesKeys.Molecule</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.SerDesKeys.SHAPE"><code class="docutils literal notranslate"><span class="pre">SerDesKeys.SHAPE</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.SerDesKeys.Shape"><code class="docutils literal notranslate"><span class="pre">SerDesKeys.Shape</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.SerDesKeys.ANGLE"><code class="docutils literal notranslate"><span class="pre">SerDesKeys.ANGLE</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.SerDesKeys.Angle"><code class="docutils literal notranslate"><span class="pre">SerDesKeys.Angle</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.SerDesKeys.MEMBRANE"><code class="docutils literal notranslate"><span class="pre">SerDesKeys.MEMBRANE</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.SerDesKeys.Membrane"><code class="docutils literal notranslate"><span class="pre">SerDesKeys.Membrane</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.SerDesKeys.LATTICE"><code class="docutils literal notranslate"><span class="pre">SerDesKeys.LATTICE</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.SerDesKeys.Lattice"><code class="docutils literal notranslate"><span class="pre">SerDesKeys.Lattice</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.SerDesKeys.FLAGS"><code class="docutils literal notranslate"><span class="pre">SerDesKeys.FLAGS</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.SerDesKeys.Flags"><code class="docutils literal notranslate"><span class="pre">SerDesKeys.Flags</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.SerDesKeys.SMILES"><code class="docutils literal notranslate"><span class="pre">SerDesKeys.SMILES</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.SerDesKeys.Smiles"><code class="docutils literal notranslate"><span class="pre">SerDesKeys.Smiles</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.SerDesKeys.DENSITY"><code class="docutils literal notranslate"><span class="pre">SerDesKeys.DENSITY</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.SerDesKeys.Density"><code class="docutils literal notranslate"><span class="pre">SerDesKeys.Density</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.SerDesKeys.BASE"><code class="docutils literal notranslate"><span class="pre">SerDesKeys.BASE</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.SerDesKeys.Base"><code class="docutils literal notranslate"><span class="pre">SerDesKeys.Base</span></code></a></li>
-</ul>
-</li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="basics.html#module-shapes.basics.utils">shapes.basics.utils module</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="basics.html#shapes.basics.utils.LogListener"><code class="docutils literal notranslate"><span class="pre">LogListener</span></code></a><ul>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.utils.LogListener.update"><code class="docutils literal notranslate"><span class="pre">LogListener.update</span></code></a></li>
-</ul>
-</li>
-<li class="toctree-l3"><a class="reference internal" href="basics.html#shapes.basics.utils.WriterHandler"><code class="docutils literal notranslate"><span class="pre">WriterHandler</span></code></a><ul>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.utils.WriterHandler.update_nmr_suffix"><code class="docutils literal notranslate"><span class="pre">WriterHandler.update_nmr_suffix</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.utils.WriterHandler.update_cavr_suffix"><code class="docutils literal notranslate"><span class="pre">WriterHandler.update_cavr_suffix</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.utils.WriterHandler.write_output"><code class="docutils literal notranslate"><span class="pre">WriterHandler.write_output</span></code></a></li>
-</ul>
-</li>
-<li class="toctree-l3"><a class="reference internal" href="basics.html#shapes.basics.utils.ReaderHandler"><code class="docutils literal notranslate"><span class="pre">ReaderHandler</span></code></a><ul>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.utils.ReaderHandler.read_input"><code class="docutils literal notranslate"><span class="pre">ReaderHandler.read_input</span></code></a></li>
-</ul>
-</li>
-<li class="toctree-l3"><a class="reference internal" href="basics.html#shapes.basics.utils.StructurePlacer"><code class="docutils literal notranslate"><span class="pre">StructurePlacer</span></code></a><ul>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.utils.StructurePlacer.place"><code class="docutils literal notranslate"><span class="pre">StructurePlacer.place</span></code></a></li>
-</ul>
-</li>
-<li class="toctree-l3"><a class="reference internal" href="basics.html#shapes.basics.utils.Generator"><code class="docutils literal notranslate"><span class="pre">Generator</span></code></a><ul>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.utils.Generator.order_species"><code class="docutils literal notranslate"><span class="pre">Generator.order_species</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.utils.Generator.read_input"><code class="docutils literal notranslate"><span class="pre">Generator.read_input</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.utils.Generator.generate_smiles"><code class="docutils literal notranslate"><span class="pre">Generator.generate_smiles</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.utils.Generator.generate_shape"><code class="docutils literal notranslate"><span class="pre">Generator.generate_shape</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.utils.Generator.generate_densities"><code class="docutils literal notranslate"><span class="pre">Generator.generate_densities</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.utils.Generator.dump_file"><code class="docutils literal notranslate"><span class="pre">Generator.dump_file</span></code></a></li>
-</ul>
-</li>
-<li class="toctree-l3"><a class="reference internal" href="basics.html#shapes.basics.utils.LogConfiguration"><code class="docutils literal notranslate"><span class="pre">LogConfiguration</span></code></a><ul>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.utils.LogConfiguration.DebugFilter"><code class="docutils literal notranslate"><span class="pre">LogConfiguration.DebugFilter</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.utils.LogConfiguration.InfoFilter"><code class="docutils literal notranslate"><span class="pre">LogConfiguration.InfoFilter</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.utils.LogConfiguration.WarningFilter"><code class="docutils literal notranslate"><span class="pre">LogConfiguration.WarningFilter</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.utils.LogConfiguration.ErrorFilter"><code class="docutils literal notranslate"><span class="pre">LogConfiguration.ErrorFilter</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.utils.LogConfiguration.set_console_handlers"><code class="docutils literal notranslate"><span class="pre">LogConfiguration.set_console_handlers</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.utils.LogConfiguration.set_file_handlers"><code class="docutils literal notranslate"><span class="pre">LogConfiguration.set_file_handlers</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.utils.LogConfiguration.set_console_level"><code class="docutils literal notranslate"><span class="pre">LogConfiguration.set_console_level</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.utils.LogConfiguration.set_file_level"><code class="docutils literal notranslate"><span class="pre">LogConfiguration.set_file_level</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.utils.LogConfiguration.set_debug_formatting_for_files"><code class="docutils literal notranslate"><span class="pre">LogConfiguration.set_debug_formatting_for_files</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.utils.LogConfiguration.formatted_iterable"><code class="docutils literal notranslate"><span class="pre">LogConfiguration.formatted_iterable</span></code></a></li>
-</ul>
-</li>
-</ul>
-</li>
-</ul>
-</li>
 <li class="toctree-l1"><a class="reference internal" href="designs.html">shapes.designs package</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="designs.html#module-shapes.designs.protoshape">shapes.designs.protoshape module</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="designs.html#shapes.designs.protoshape.Ring"><code class="docutils literal notranslate"><span class="pre">Ring</span></code></a><ul>
@@ -556,7 +302,6 @@
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="stage.html#module-shapes.stage.protomoleculeset">shapes.stage.protomoleculeset module</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="stage.html#shapes.stage.protomoleculeset.distArr"><code class="docutils literal notranslate"><span class="pre">distArr</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="stage.html#shapes.stage.protomoleculeset.MoleculeSet"><code class="docutils literal notranslate"><span class="pre">MoleculeSet</span></code></a><ul>
 <li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomoleculeset.MoleculeSet.copy"><code class="docutils literal notranslate"><span class="pre">MoleculeSet.copy</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomoleculeset.MoleculeSet.addItem"><code class="docutils literal notranslate"><span class="pre">MoleculeSet.addItem</span></code></a></li>
@@ -584,13 +329,8 @@
 <li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomoleculeset.MoleculeSet.findNeighbours"><code class="docutils literal notranslate"><span class="pre">MoleculeSet.findNeighbours</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomoleculeset.MoleculeSet.findClusters"><code class="docutils literal notranslate"><span class="pre">MoleculeSet.findClusters</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomoleculeset.MoleculeSet.updateRvecs"><code class="docutils literal notranslate"><span class="pre">MoleculeSet.updateRvecs</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomoleculeset.MoleculeSet.getRvecsRMSD"><code class="docutils literal notranslate"><span class="pre">MoleculeSet.getRvecsRMSD</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomoleculeset.MoleculeSet.getRvecs"><code class="docutils literal notranslate"><span class="pre">MoleculeSet.getRvecs</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomoleculeset.MoleculeSet.moveBy"><code class="docutils literal notranslate"><span class="pre">MoleculeSet.moveBy</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomoleculeset.MoleculeSet.pairComsMSD"><code class="docutils literal notranslate"><span class="pre">MoleculeSet.pairComsMSD</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomoleculeset.MoleculeSet.pairComs3RMSD"><code class="docutils literal notranslate"><span class="pre">MoleculeSet.pairComs3RMSD</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomoleculeset.MoleculeSet.pairRMSD"><code class="docutils literal notranslate"><span class="pre">MoleculeSet.pairRMSD</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomoleculeset.MoleculeSet.radialDensities"><code class="docutils literal notranslate"><span class="pre">MoleculeSet.radialDensities</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -952,6 +692,288 @@
 </li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="basics.html">shapes.basics package</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="basics.html#module-shapes.basics.input">shapes.basics.input module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="basics.html#shapes.basics.input.InputParser"><code class="docutils literal notranslate"><span class="pre">InputParser</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.input.InputParser.ARGUMENTS"><code class="docutils literal notranslate"><span class="pre">InputParser.ARGUMENTS</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.input.InputParser.SHAPE_ARGS"><code class="docutils literal notranslate"><span class="pre">InputParser.SHAPE_ARGS</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.input.InputParser.SMILES_ARGS"><code class="docutils literal notranslate"><span class="pre">InputParser.SMILES_ARGS</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.input.InputParser.DENSITIES_ARGS"><code class="docutils literal notranslate"><span class="pre">InputParser.DENSITIES_ARGS</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.input.InputParser.list_of_strings"><code class="docutils literal notranslate"><span class="pre">InputParser.list_of_strings</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.input.InputParser.list_of_ints"><code class="docutils literal notranslate"><span class="pre">InputParser.list_of_ints</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.input.InputParser.list_of_abs_ints"><code class="docutils literal notranslate"><span class="pre">InputParser.list_of_abs_ints</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.input.InputParser.list_of_floats"><code class="docutils literal notranslate"><span class="pre">InputParser.list_of_floats</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.input.InputParser.list_of_list_of_floats"><code class="docutils literal notranslate"><span class="pre">InputParser.list_of_list_of_floats</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.input.InputParser.parseCLI"><code class="docutils literal notranslate"><span class="pre">InputParser.parseCLI</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="basics.html#module-shapes.basics.options">shapes.basics.options module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="basics.html#shapes.basics.options.Listener"><code class="docutils literal notranslate"><span class="pre">Listener</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.Listener.update"><code class="docutils literal notranslate"><span class="pre">Listener.update</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="basics.html#shapes.basics.options.ValidatedAttrs"><code class="docutils literal notranslate"><span class="pre">ValidatedAttrs</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ValidatedAttrs.add_validator"><code class="docutils literal notranslate"><span class="pre">ValidatedAttrs.add_validator</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ValidatedAttrs.register_invalid_attributes"><code class="docutils literal notranslate"><span class="pre">ValidatedAttrs.register_invalid_attributes</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ValidatedAttrs.add_listener"><code class="docutils literal notranslate"><span class="pre">ValidatedAttrs.add_listener</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ValidatedAttrs.invalid_attributes"><code class="docutils literal notranslate"><span class="pre">ValidatedAttrs.invalid_attributes</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="basics.html#shapes.basics.options.Validator"><code class="docutils literal notranslate"><span class="pre">Validator</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.Validator.set_dependency"><code class="docutils literal notranslate"><span class="pre">Validator.set_dependency</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.Validator.validate_dependencies"><code class="docutils literal notranslate"><span class="pre">Validator.validate_dependencies</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="basics.html#shapes.basics.options.Layers"><code class="docutils literal notranslate"><span class="pre">Layers</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.Layers.as_list"><code class="docutils literal notranslate"><span class="pre">Layers.as_list</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeType"><code class="docutils literal notranslate"><span class="pre">ShapeType</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeType.SMILES"><code class="docutils literal notranslate"><span class="pre">ShapeType.SMILES</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeType.RING"><code class="docutils literal notranslate"><span class="pre">ShapeType.RING</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeType.ROD"><code class="docutils literal notranslate"><span class="pre">ShapeType.ROD</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeType.BALL"><code class="docutils literal notranslate"><span class="pre">ShapeType.BALL</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeType.BALP"><code class="docutils literal notranslate"><span class="pre">ShapeType.BALP</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeType.VES"><code class="docutils literal notranslate"><span class="pre">ShapeType.VES</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeType.VESP"><code class="docutils literal notranslate"><span class="pre">ShapeType.VESP</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeType.LAT"><code class="docutils literal notranslate"><span class="pre">ShapeType.LAT</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeType.LAT2"><code class="docutils literal notranslate"><span class="pre">ShapeType.LAT2</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeType.LAT3"><code class="docutils literal notranslate"><span class="pre">ShapeType.LAT3</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeType.WAVES"><code class="docutils literal notranslate"><span class="pre">ShapeType.WAVES</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeType.BILAYER"><code class="docutils literal notranslate"><span class="pre">ShapeType.BILAYER</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeType.MONOLAYER"><code class="docutils literal notranslate"><span class="pre">ShapeType.MONOLAYER</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeType.MIX"><code class="docutils literal notranslate"><span class="pre">ShapeType.MIX</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeType.is_smiles"><code class="docutils literal notranslate"><span class="pre">ShapeType.is_smiles</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeType.is_ball"><code class="docutils literal notranslate"><span class="pre">ShapeType.is_ball</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeType.is_vesicle"><code class="docutils literal notranslate"><span class="pre">ShapeType.is_vesicle</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeType.can_have_fracs"><code class="docutils literal notranslate"><span class="pre">ShapeType.can_have_fracs</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeType.is_spherical"><code class="docutils literal notranslate"><span class="pre">ShapeType.is_spherical</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeType.is_partially_spherical"><code class="docutils literal notranslate"><span class="pre">ShapeType.is_partially_spherical</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeType.is_bilayer"><code class="docutils literal notranslate"><span class="pre">ShapeType.is_bilayer</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeType.is_monolayer"><code class="docutils literal notranslate"><span class="pre">ShapeType.is_monolayer</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeType.is_lattice"><code class="docutils literal notranslate"><span class="pre">ShapeType.is_lattice</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeType.is_backboned"><code class="docutils literal notranslate"><span class="pre">ShapeType.is_backboned</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeType.is_waves"><code class="docutils literal notranslate"><span class="pre">ShapeType.is_waves</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeType.is_rod"><code class="docutils literal notranslate"><span class="pre">ShapeType.is_rod</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeType.is_ring"><code class="docutils literal notranslate"><span class="pre">ShapeType.is_ring</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeType.ishape"><code class="docutils literal notranslate"><span class="pre">ShapeType.ishape</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeOptions"><code class="docutils literal notranslate"><span class="pre">ShapeOptions</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeOptions.MINIMUM_NMOLS"><code class="docutils literal notranslate"><span class="pre">ShapeOptions.MINIMUM_NMOLS</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeOptions.MINIMUM_LRING"><code class="docutils literal notranslate"><span class="pre">ShapeOptions.MINIMUM_LRING</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeOptions.stype"><code class="docutils literal notranslate"><span class="pre">ShapeOptions.stype</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeOptions.dmin_list"><code class="docutils literal notranslate"><span class="pre">ShapeOptions.dmin_list</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeOptions.dmin_item"><code class="docutils literal notranslate"><span class="pre">ShapeOptions.dmin_item</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeOptions.dmin"><code class="docutils literal notranslate"><span class="pre">ShapeOptions.dmin</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeOptions.rmin_list"><code class="docutils literal notranslate"><span class="pre">ShapeOptions.rmin_list</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeOptions.rmin_item"><code class="docutils literal notranslate"><span class="pre">ShapeOptions.rmin_item</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeOptions.rmin"><code class="docutils literal notranslate"><span class="pre">ShapeOptions.rmin</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeOptions.fill"><code class="docutils literal notranslate"><span class="pre">ShapeOptions.fill</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeOptions.nmols_list"><code class="docutils literal notranslate"><span class="pre">ShapeOptions.nmols_list</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeOptions.nmols_item"><code class="docutils literal notranslate"><span class="pre">ShapeOptions.nmols_item</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeOptions.nmols"><code class="docutils literal notranslate"><span class="pre">ShapeOptions.nmols</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeOptions.lring"><code class="docutils literal notranslate"><span class="pre">ShapeOptions.lring</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeOptions.layers"><code class="docutils literal notranslate"><span class="pre">ShapeOptions.layers</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeOptions.turns"><code class="docutils literal notranslate"><span class="pre">ShapeOptions.turns</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeOptions.dens_range"><code class="docutils literal notranslate"><span class="pre">ShapeOptions.dens_range</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="basics.html#shapes.basics.options.MoleculeOptions"><code class="docutils literal notranslate"><span class="pre">MoleculeOptions</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.MoleculeOptions.mint"><code class="docutils literal notranslate"><span class="pre">MoleculeOptions.mint</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.MoleculeOptions.mext"><code class="docutils literal notranslate"><span class="pre">MoleculeOptions.mext</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.MoleculeOptions.molid"><code class="docutils literal notranslate"><span class="pre">MoleculeOptions.molid</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.MoleculeOptions.resnm"><code class="docutils literal notranslate"><span class="pre">MoleculeOptions.resnm</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.MoleculeOptions.molids"><code class="docutils literal notranslate"><span class="pre">MoleculeOptions.molids</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.MoleculeOptions.resnames"><code class="docutils literal notranslate"><span class="pre">MoleculeOptions.resnames</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.MoleculeOptions.fracs"><code class="docutils literal notranslate"><span class="pre">MoleculeOptions.fracs</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.MoleculeOptions.norm_fracs"><code class="docutils literal notranslate"><span class="pre">MoleculeOptions.norm_fracs</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.MoleculeOptions.cumulative_fracs"><code class="docutils literal notranslate"><span class="pre">MoleculeOptions.cumulative_fracs</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.MoleculeOptions.msurf"><code class="docutils literal notranslate"><span class="pre">MoleculeOptions.msurf</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="basics.html#shapes.basics.options.LatticeOptions"><code class="docutils literal notranslate"><span class="pre">LatticeOptions</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.LatticeOptions.nlatt"><code class="docutils literal notranslate"><span class="pre">LatticeOptions.nlatt</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.LatticeOptions.nlatx"><code class="docutils literal notranslate"><span class="pre">LatticeOptions.nlatx</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.LatticeOptions.nlaty"><code class="docutils literal notranslate"><span class="pre">LatticeOptions.nlaty</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.LatticeOptions.nlatz"><code class="docutils literal notranslate"><span class="pre">LatticeOptions.nlatz</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="basics.html#shapes.basics.options.MembraneOptions"><code class="docutils literal notranslate"><span class="pre">MembraneOptions</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.MembraneOptions.nside"><code class="docutils literal notranslate"><span class="pre">MembraneOptions.nside</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.MembraneOptions.zsep"><code class="docutils literal notranslate"><span class="pre">MembraneOptions.zsep</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="basics.html#shapes.basics.options.FlagsOptions"><code class="docutils literal notranslate"><span class="pre">FlagsOptions</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.FlagsOptions.fxz"><code class="docutils literal notranslate"><span class="pre">FlagsOptions.fxz</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.FlagsOptions.rev"><code class="docutils literal notranslate"><span class="pre">FlagsOptions.rev</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.FlagsOptions.alignz"><code class="docutils literal notranslate"><span class="pre">FlagsOptions.alignz</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="basics.html#shapes.basics.options.AngleOptions"><code class="docutils literal notranslate"><span class="pre">AngleOptions</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.AngleOptions.alpha"><code class="docutils literal notranslate"><span class="pre">AngleOptions.alpha</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.AngleOptions.theta"><code class="docutils literal notranslate"><span class="pre">AngleOptions.theta</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="basics.html#shapes.basics.options.InputOptions"><code class="docutils literal notranslate"><span class="pre">InputOptions</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.InputOptions.full_path"><code class="docutils literal notranslate"><span class="pre">InputOptions.full_path</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.InputOptions.path"><code class="docutils literal notranslate"><span class="pre">InputOptions.path</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.InputOptions.file"><code class="docutils literal notranslate"><span class="pre">InputOptions.file</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.InputOptions.base"><code class="docutils literal notranslate"><span class="pre">InputOptions.base</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.InputOptions.ext"><code class="docutils literal notranslate"><span class="pre">InputOptions.ext</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.InputOptions.is_smiles"><code class="docutils literal notranslate"><span class="pre">InputOptions.is_smiles</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.InputOptions.is_gro"><code class="docutils literal notranslate"><span class="pre">InputOptions.is_gro</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.InputOptions.is_xyz"><code class="docutils literal notranslate"><span class="pre">InputOptions.is_xyz</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.InputOptions.is_pdb"><code class="docutils literal notranslate"><span class="pre">InputOptions.is_pdb</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.InputOptions.is_dlp"><code class="docutils literal notranslate"><span class="pre">InputOptions.is_dlp</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.InputOptions.is_dlm"><code class="docutils literal notranslate"><span class="pre">InputOptions.is_dlm</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.InputOptions.is_config"><code class="docutils literal notranslate"><span class="pre">InputOptions.is_config</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.InputOptions.is_field"><code class="docutils literal notranslate"><span class="pre">InputOptions.is_field</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="basics.html#shapes.basics.options.OutputOptions"><code class="docutils literal notranslate"><span class="pre">OutputOptions</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.OutputOptions.must_add_mol_sfx"><code class="docutils literal notranslate"><span class="pre">OutputOptions.must_add_mol_sfx</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.OutputOptions.must_add_shape_sfx"><code class="docutils literal notranslate"><span class="pre">OutputOptions.must_add_shape_sfx</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.OutputOptions.full_path"><code class="docutils literal notranslate"><span class="pre">OutputOptions.full_path</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.OutputOptions.path"><code class="docutils literal notranslate"><span class="pre">OutputOptions.path</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.OutputOptions.file"><code class="docutils literal notranslate"><span class="pre">OutputOptions.file</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.OutputOptions.base"><code class="docutils literal notranslate"><span class="pre">OutputOptions.base</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.OutputOptions.ext"><code class="docutils literal notranslate"><span class="pre">OutputOptions.ext</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.OutputOptions.has_config_prefix"><code class="docutils literal notranslate"><span class="pre">OutputOptions.has_config_prefix</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.OutputOptions.must_add_suffixes"><code class="docutils literal notranslate"><span class="pre">OutputOptions.must_add_suffixes</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.OutputOptions.is_gro"><code class="docutils literal notranslate"><span class="pre">OutputOptions.is_gro</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.OutputOptions.is_xyz"><code class="docutils literal notranslate"><span class="pre">OutputOptions.is_xyz</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.OutputOptions.is_pdb"><code class="docutils literal notranslate"><span class="pre">OutputOptions.is_pdb</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="basics.html#shapes.basics.options.DensityOptions"><code class="docutils literal notranslate"><span class="pre">DensityOptions</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.DensityOptions.names"><code class="docutils literal notranslate"><span class="pre">DensityOptions.names</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="basics.html#shapes.basics.options.SmilesOptions"><code class="docutils literal notranslate"><span class="pre">SmilesOptions</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.SmilesOptions.dbcis"><code class="docutils literal notranslate"><span class="pre">SmilesOptions.dbcis</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="basics.html#shapes.basics.options.BaseOptions"><code class="docutils literal notranslate"><span class="pre">BaseOptions</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.BaseOptions.offset"><code class="docutils literal notranslate"><span class="pre">BaseOptions.offset</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.BaseOptions.abs_slv_buff"><code class="docutils literal notranslate"><span class="pre">BaseOptions.abs_slv_buff</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="basics.html#shapes.basics.options.Options"><code class="docutils literal notranslate"><span class="pre">Options</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.Options.attributes_are_valid"><code class="docutils literal notranslate"><span class="pre">Options.attributes_are_valid</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="basics.html#shapes.basics.options.OptionsSerDes"><code class="docutils literal notranslate"><span class="pre">OptionsSerDes</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.OptionsSerDes.serialize"><code class="docutils literal notranslate"><span class="pre">OptionsSerDes.serialize</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.OptionsSerDes.dump_validated_yaml"><code class="docutils literal notranslate"><span class="pre">OptionsSerDes.dump_validated_yaml</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.OptionsSerDes.deserialize"><code class="docutils literal notranslate"><span class="pre">OptionsSerDes.deserialize</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.OptionsSerDes.read_validated_yaml"><code class="docutils literal notranslate"><span class="pre">OptionsSerDes.read_validated_yaml</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="basics.html#module-shapes.basics.defaults">shapes.basics.defaults module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="basics.html#shapes.basics.defaults.Fill"><code class="docutils literal notranslate"><span class="pre">Fill</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.Fill.RINGS0"><code class="docutils literal notranslate"><span class="pre">Fill.RINGS0</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.Fill.RINGS"><code class="docutils literal notranslate"><span class="pre">Fill.RINGS</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.Fill.FIBO"><code class="docutils literal notranslate"><span class="pre">Fill.FIBO</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.Fill.MESH"><code class="docutils literal notranslate"><span class="pre">Fill.MESH</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="basics.html#shapes.basics.defaults.Origin"><code class="docutils literal notranslate"><span class="pre">Origin</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.Origin.COG"><code class="docutils literal notranslate"><span class="pre">Origin.COG</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.Origin.COM"><code class="docutils literal notranslate"><span class="pre">Origin.COM</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.Origin.COB"><code class="docutils literal notranslate"><span class="pre">Origin.COB</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="basics.html#shapes.basics.defaults.Defaults"><code class="docutils literal notranslate"><span class="pre">Defaults</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.Defaults.Input"><code class="docutils literal notranslate"><span class="pre">Defaults.Input</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.Defaults.Output"><code class="docutils literal notranslate"><span class="pre">Defaults.Output</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.Defaults.Molecule"><code class="docutils literal notranslate"><span class="pre">Defaults.Molecule</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.Defaults.Shape"><code class="docutils literal notranslate"><span class="pre">Defaults.Shape</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.Defaults.Angle"><code class="docutils literal notranslate"><span class="pre">Defaults.Angle</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.Defaults.Membrane"><code class="docutils literal notranslate"><span class="pre">Defaults.Membrane</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.Defaults.Lattice"><code class="docutils literal notranslate"><span class="pre">Defaults.Lattice</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.Defaults.Flags"><code class="docutils literal notranslate"><span class="pre">Defaults.Flags</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.Defaults.Density"><code class="docutils literal notranslate"><span class="pre">Defaults.Density</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.Defaults.Smiles"><code class="docutils literal notranslate"><span class="pre">Defaults.Smiles</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.Defaults.Base"><code class="docutils literal notranslate"><span class="pre">Defaults.Base</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="basics.html#shapes.basics.defaults.SerDesKeys"><code class="docutils literal notranslate"><span class="pre">SerDesKeys</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.SerDesKeys.INPUT"><code class="docutils literal notranslate"><span class="pre">SerDesKeys.INPUT</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.SerDesKeys.Input"><code class="docutils literal notranslate"><span class="pre">SerDesKeys.Input</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.SerDesKeys.OUTPUT"><code class="docutils literal notranslate"><span class="pre">SerDesKeys.OUTPUT</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.SerDesKeys.Output"><code class="docutils literal notranslate"><span class="pre">SerDesKeys.Output</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.SerDesKeys.MOLECULE"><code class="docutils literal notranslate"><span class="pre">SerDesKeys.MOLECULE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.SerDesKeys.Molecule"><code class="docutils literal notranslate"><span class="pre">SerDesKeys.Molecule</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.SerDesKeys.SHAPE"><code class="docutils literal notranslate"><span class="pre">SerDesKeys.SHAPE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.SerDesKeys.Shape"><code class="docutils literal notranslate"><span class="pre">SerDesKeys.Shape</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.SerDesKeys.ANGLE"><code class="docutils literal notranslate"><span class="pre">SerDesKeys.ANGLE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.SerDesKeys.Angle"><code class="docutils literal notranslate"><span class="pre">SerDesKeys.Angle</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.SerDesKeys.MEMBRANE"><code class="docutils literal notranslate"><span class="pre">SerDesKeys.MEMBRANE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.SerDesKeys.Membrane"><code class="docutils literal notranslate"><span class="pre">SerDesKeys.Membrane</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.SerDesKeys.LATTICE"><code class="docutils literal notranslate"><span class="pre">SerDesKeys.LATTICE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.SerDesKeys.Lattice"><code class="docutils literal notranslate"><span class="pre">SerDesKeys.Lattice</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.SerDesKeys.FLAGS"><code class="docutils literal notranslate"><span class="pre">SerDesKeys.FLAGS</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.SerDesKeys.Flags"><code class="docutils literal notranslate"><span class="pre">SerDesKeys.Flags</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.SerDesKeys.SMILES"><code class="docutils literal notranslate"><span class="pre">SerDesKeys.SMILES</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.SerDesKeys.Smiles"><code class="docutils literal notranslate"><span class="pre">SerDesKeys.Smiles</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.SerDesKeys.DENSITY"><code class="docutils literal notranslate"><span class="pre">SerDesKeys.DENSITY</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.SerDesKeys.Density"><code class="docutils literal notranslate"><span class="pre">SerDesKeys.Density</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.SerDesKeys.BASE"><code class="docutils literal notranslate"><span class="pre">SerDesKeys.BASE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.SerDesKeys.Base"><code class="docutils literal notranslate"><span class="pre">SerDesKeys.Base</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="basics.html#module-shapes.basics.utils">shapes.basics.utils module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="basics.html#shapes.basics.utils.LogListener"><code class="docutils literal notranslate"><span class="pre">LogListener</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.utils.LogListener.update"><code class="docutils literal notranslate"><span class="pre">LogListener.update</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="basics.html#shapes.basics.utils.WriterHandler"><code class="docutils literal notranslate"><span class="pre">WriterHandler</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.utils.WriterHandler.update_nmr_suffix"><code class="docutils literal notranslate"><span class="pre">WriterHandler.update_nmr_suffix</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.utils.WriterHandler.update_cavr_suffix"><code class="docutils literal notranslate"><span class="pre">WriterHandler.update_cavr_suffix</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.utils.WriterHandler.write_output"><code class="docutils literal notranslate"><span class="pre">WriterHandler.write_output</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="basics.html#shapes.basics.utils.ReaderHandler"><code class="docutils literal notranslate"><span class="pre">ReaderHandler</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.utils.ReaderHandler.read_input"><code class="docutils literal notranslate"><span class="pre">ReaderHandler.read_input</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="basics.html#shapes.basics.utils.StructurePlacer"><code class="docutils literal notranslate"><span class="pre">StructurePlacer</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.utils.StructurePlacer.place"><code class="docutils literal notranslate"><span class="pre">StructurePlacer.place</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="basics.html#shapes.basics.utils.Generator"><code class="docutils literal notranslate"><span class="pre">Generator</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.utils.Generator.order_species"><code class="docutils literal notranslate"><span class="pre">Generator.order_species</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.utils.Generator.read_input"><code class="docutils literal notranslate"><span class="pre">Generator.read_input</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.utils.Generator.generate_smiles"><code class="docutils literal notranslate"><span class="pre">Generator.generate_smiles</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.utils.Generator.generate_shape"><code class="docutils literal notranslate"><span class="pre">Generator.generate_shape</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.utils.Generator.generate_densities"><code class="docutils literal notranslate"><span class="pre">Generator.generate_densities</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.utils.Generator.dump_file"><code class="docutils literal notranslate"><span class="pre">Generator.dump_file</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="basics.html#shapes.basics.utils.LogConfiguration"><code class="docutils literal notranslate"><span class="pre">LogConfiguration</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.utils.LogConfiguration.DebugFilter"><code class="docutils literal notranslate"><span class="pre">LogConfiguration.DebugFilter</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.utils.LogConfiguration.InfoFilter"><code class="docutils literal notranslate"><span class="pre">LogConfiguration.InfoFilter</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.utils.LogConfiguration.WarningFilter"><code class="docutils literal notranslate"><span class="pre">LogConfiguration.WarningFilter</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.utils.LogConfiguration.ErrorFilter"><code class="docutils literal notranslate"><span class="pre">LogConfiguration.ErrorFilter</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.utils.LogConfiguration.set_console_handlers"><code class="docutils literal notranslate"><span class="pre">LogConfiguration.set_console_handlers</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.utils.LogConfiguration.set_file_handlers"><code class="docutils literal notranslate"><span class="pre">LogConfiguration.set_file_handlers</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.utils.LogConfiguration.set_console_level"><code class="docutils literal notranslate"><span class="pre">LogConfiguration.set_console_level</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.utils.LogConfiguration.set_file_level"><code class="docutils literal notranslate"><span class="pre">LogConfiguration.set_file_level</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.utils.LogConfiguration.set_debug_formatting_for_files"><code class="docutils literal notranslate"><span class="pre">LogConfiguration.set_debug_formatting_for_files</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.utils.LogConfiguration.formatted_iterable"><code class="docutils literal notranslate"><span class="pre">LogConfiguration.formatted_iterable</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
 </ul>
 </div>
 </section>
@@ -964,7 +986,7 @@
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2020-2025, Dr Andrey Brukhno.</p>
+    <p>&#169; Copyright 2020-2026, Dr Andrey V Brukhno.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

@@ -1,5 +1,7 @@
-**Workflow**
-============
+**Workflows**
+=============
+
+**Author: Andrey Brukhno**
 
 Below we describe how the package can be used in practice to prepare, run and analyse
 simulations of soft matter systems.
@@ -14,6 +16,8 @@ Preparing a molecular system for MD or MC simulation requires three types of inp
 
 - *initial configuration* file containing the coordinates of all the species present in
   the system as well as the simulation cell specification (3D dimensions or cell matrix);
+  3D coordinates of relatively simple (linear and branched) compounds can be generated 
+  based on their SMILES representation by using ``smiles[.py]`` tool.
 
 - *topology* and *force-field* input files (sometimes combined into a single file) providing
   a detailed description of the intra-molecular structure(s) and standardised interactions
@@ -32,12 +36,13 @@ Preparing a molecular system for MD or MC simulation requires three types of inp
     a simulation.
 
     Although template topology, force-field and simulation control files for simple surfactants
-    (e.g. SDS and DTAB/CTAB) are provided, in general, the task of collecting these files is left for
-    the user! Most often they can be found in the databases supplied with general-purpose MD packages,
-    or alternatively they can be generated with the aid of many other popular toolchains.
+    and lipids (e.g. SDS, DTAB/CTAB, DOPC/DPPC/POPC) are provided, in general, the task of 
+    collecting these files is left for the user! Most often they can be found in the databases 
+    supplied with general-purpose MD packages, or alternatively they can be generated with 
+    the aid of many other popular toolchains.
 
-Generating the initial structure with **shape**
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Generating the initial structure with ``shape[.py]`` tool
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 The **Shapespyer** workflow requires only one input file to start with - an input coordinate
 file. The data in this file should be ordered so that the distinct (i.e. different) molecules
@@ -101,39 +106,49 @@ This can be done with the aid of the following scripts (found in the directory c
     $ gmx-add-ions-solv config_out.gro 2130 NA-single-ion.gro
     $ gmx-add-ions-solv config_out.gro 2130 CL-single-ion.gro solvate
 
-- **gmx-setup-equil** : this is the more general script that uses **gmx-add-ions-solv**
+.. note::
+  If the user wants to add an additional solvent species (e.g., a cosolvent), 
+  it can be done by regular Gromacs tools, e.g. with the help of **gmx insert-molecules**, 
+  which can be used after adding all the necessary ions with the above script. 
+  In this case, though, one has to also use **gmx solvate** tool in order to add 
+  the main solvent (e.g., water) to the system.
+
+.. code-block:: text
+
+  gmx insert-molecules -f config_ini.gro -ci toppar/cosolvent.gro -o config_out.gro -rot xyz -nmol #
+
+- **gmx-setup-multi** : this is the more general script that uses **gmx-add-ions-solv**
   and can add both counterions and salt pairs in a single round, finishing by adding water into
   the system. Below we provide the help page for this script:
 
 .. code-block:: text
 
-    $ gmx-setup-equil -h
+    $ gmx-setup-multi -h
 
-    - The script generates Gromacs input based on an initial configuration file -
+    - The script generates Gromacs inputs based on initial configuration file -
 
     =============
-    Main usage:
+    Main usage: 
     =============
 
-    > gmx-setup-equil -h
-    > gmx-setup-equil --help
-    > gmx-setup-equil <config_name> <solute_name> <solute_atoms> [c-ion_name] [salt_pairs [salt_ion1 salt_ion2]]
+    > gmx-setup-multi.bsh -h
+    > gmx-setup-multi.bsh --help
+    > gmx-setup-multi.bsh <config_name> <solute_names> <solute_atom_nums> [c-ion_names] [salt_pairs_num [salt_ion1 salt_ion2]]
 
     -----------------------
     mandatory parameters:
     -----------------------
-    config_name  - the initial configuration file name (must be found in the current directory)
-    solute_name  - the primary solute molecule name    (must be found in the topology database)
-    solute_atoms - the number of atoms per solute molecule
+    config_name    - initial configuration file name (must be found in the current directory)
+    solute_name(s) - solute species names (comma-delimited; must be found in the topology database)
+    solute_atom(s) - number of atoms per distinct solute molecule, i.e. species (comma-delimited)
 
     ----------------------
     optional parameters:
     ----------------------
-    c-ion_name   - the primary solute counterion name  (must be found in the topology database)
-    salt_pairs   - the number of salt pairs to add = the number of solute molecules if -1 given
-    salt_ion1    - the positive salt ion name (must be found in the topology database; def: NAT)
-    salt_ion2    - the negative salt ion name (must be found in the topology database; def: CLA)
-
+    c-ion_name(s)  - solute counter-ion names (comma-delimited; must be found in the topology database)
+    salt_pairs_num - number of salt pairs to add (-1 => number of solute molecules;  def: 0)
+    salt_ion_name1 - positive salt ion name (must be found in the topology database; def: NAT)
+    salt_ion_name2 - negative salt ion name (must be found in the topology database; def: CLA)
 
 .. note::
     The script will also create the template topology file, e.g. ``<task_name>.top``, specific
@@ -195,21 +210,90 @@ Below is the help page for the script:
     thermostat/barostat or additional restraints applied, is fully defined by the simulation
     parameters provided in the corresponding control files (*.mdp*).
 
+Similar tools are available for preparing and running simulations using DL_MESO DPD package:
+
+- **dlm-solvate** : the script solvates configuration previously constructed using 
+  Shapespyer (shape) by adding solvent, counterion and salt beads to simulation
+  box at randomised locations at least a cutoff distance away from the beads in 
+  the original structure. To see the help page for this script run: 
+  ``dlm-solvate -h``.
+
+- **dlm-equilibrate** : the script prepares input files for DL_MESO_DPD equilibration run 
+  calculation - creating CONTROL file for existing CONFIG and FIELD files (obtained after 
+  solvating structure originally created using Shapespyer) - and runs DL_MESO_DPD. 
+  The help page for this script can be found by running:
+  ``dlm-equilibrate -h``.
 
 Post-processing / analyses
 --------------------------
 
-The following scripts are provided to aid the post-simulation analyses of the generated simulation
-trajectories (see the contents of subdirectory ``scripts``).
+The following scripts are provided to aid the post-simulation analyses of the generated 
+simulation trajectories (see the contents of subdirectory ``scripts``).
+
+Gromacs workflow (by A. Brukhno):
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 - **ana-solvent**
+
+- **ana-solution**
 
 - **gmx-ana-solvation**
 
 - **gmx-ana-gyration**
 
+- **gmx-ana-gyration-pieces**
+
+- **gmx-ana-gyration-dirs.bsh**
+
 - **gmx-ana-clusters**
 
+- **gmx-ana-maxclust-for**
+
 - **gmx-center-cluster**
+
+- **gmx-clusters-for**
+
+- **gmx-clusters-prl**
+
+- **gmx-posres-gro**
+
+NAMD workflow (by V. Losasso):
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+- **namd-solvate**
+
+- **namd-setup-psf**
+
+- **namd-setup-equil**
+
+- **namd-bilayer-postprocessing**
+
+- **namd-bilayer-calculate-ndens-sld**
+
+DL_MESO DPD workflow (by M. Seaton):
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+- **dlm-production-run**
+
+- **dlm-visualise-dcd**
+
+- **dlm-visualise-vmd**
+
+- **dlm-ana-density**
+
+- **dlm-ana-solvation**
+
+- **dlm-ana-gyration**
+
+- **dlm-atoms2beads**
+
+Genrally applicable post-processing scripts (for binary .dcd trajectories):
+
+- **ana-trajectory**
+
+- **convert-aa2cg**
+
+- **densities**
+
 
 To familiarise with the scripts, users are advised to check their help pages!

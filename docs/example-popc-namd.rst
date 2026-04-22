@@ -1,7 +1,12 @@
 .. _NAMD_Bilayers:
 
-**NAMD Workflow for Lipid Bilayers**
-====================================
+.. sectionauthor:: 
+  Valeria Losasso
+
+**NAMD: Planar Lipid Bilayers**
+===============================
+
+**Author: Valeria Losasso**
 
 .. note::
   **The Interactive Jupyter notebooks** for these two examples can be found in ``shapespyer/examples/NAMD_POPC_Bilayer`` 

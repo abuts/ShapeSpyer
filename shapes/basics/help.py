@@ -130,6 +130,8 @@ class help:
     BOXINP     = "input file specifying box dimensions (3 values) or cell matrix (9 values) {shape.box*/<name>.box}"
     opt_finp   = "-i <IFILE>  | --inp=<IFILE>     : "
     FINAME     = "input configuration file containing molecule(s) coordinates {config_inp.gro*/<name>.gro/<name>.xyz/CONFIG(*)/FIELD(*)}"
+    opt_finp   = "-p <PFILE>  | --prot=<PFILE>     : "
+    PINAME     = "input configuration file containing protein coordinates"
     opt_fout   = "-o <ONAME>  | --out=<ONAME>     : "
     FONAME     = "base name of the output configuration file without extension {config_out*}"
     opt_xout   = "-x <OEXT>   | --xout=<OEXT>     : "

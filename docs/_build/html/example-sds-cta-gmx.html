@@ -6,21 +6,21 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GROMACS Workflow for SDS-CTAB mix &mdash; shapespyer 0.2.0 (Beta) documentation</title>
+  <title>GMX: SDS-CTAB mixed micelles &mdash; shapespyer 0.2.5.dev documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=55b73dce" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
 
   
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=0499e64e"></script>
-      <script src="_static/doctools.js?v=9bcbadda"></script>
-      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="_static/documentation_options.js?v=57faca0e"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/js/theme.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="GROMACS Workflow for Lipid Tails" href="example-dppc-tails.html" />
-    <link rel="prev" title="GROMACS Workflow for CTAB micelles" href="example-cta-gmx.html" /> 
+    <link rel="next" title="GMX: Aligning Lipid Tails" href="example-dppc-tails-gmx.html" />
+    <link rel="prev" title="GMX: SDS micelle" href="example-sds-gmx.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -47,20 +47,26 @@
 <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="intro.html"><strong>Introduction</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="installation.html"><strong>Installation</strong></a></li>
-<li class="toctree-l1"><a class="reference internal" href="workflow.html"><strong>Workflow</strong></a></li>
-<li class="toctree-l1"><a class="reference internal" href="shape.html"><strong>shape</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="workflow.html"><strong>Workflows</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="shape.html"><strong>shape[.py]</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="examples.html"><strong>Examples</strong></a></li>
-<li class="toctree-l1"><a class="reference internal" href="example-sds-gmx.html"><strong>GROMACS Workflow for SDS micelle</strong></a></li>
-<li class="toctree-l1"><a class="reference internal" href="example-cta-gmx.html"><strong>GROMACS Workflow for CTAB micelles</strong></a></li>
-<li class="toctree-l1 current"><a class="current reference internal" href="#"><strong>GROMACS Workflow for SDS-CTAB mix</strong></a><ul>
+<li class="toctree-l1"><a class="reference internal" href="example-sds-gmx.html"><strong>GMX: SDS micelle</strong></a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#"><strong>GMX: SDS-CTAB mixed micelles</strong></a><ul>
 <li class="toctree-l2"><a class="reference internal" href="#generating-a-rod-with-random-molecule-distribution">1. Generating a ‘rod’ with random molecule distribution</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#replicating-the-rod-and-placing-the-replicas-on-a-lattice">2. Replicating the rod and placing the replicas on a lattice</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="example-dppc-tails.html"><strong>GROMACS Workflow for Lipid Tails</strong></a></li>
-<li class="toctree-l1"><a class="reference internal" href="example-dppc-dlf2gmx.html"><strong>Creating Gromacs topology inputs using DL_FIELD</strong></a></li>
-<li class="toctree-l1"><a class="reference internal" href="example-sds-dpd.html"><strong>DL_MESO DPD Workflow for SDS micelle</strong></a></li>
-<li class="toctree-l1"><a class="reference internal" href="example-popc-namd.html"><strong>NAMD Workflow for Lipid Bilayers</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-dppc-tails-gmx.html"><strong>GMX: Aligning Lipid Tails</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-popc-chol-gmx.html"><strong>GMX: Relative Placement of Lipids</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-lips-ves-gmx.html"><strong>GMX: Mixed Lipid Vesicle</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-dopc-etoh-gmx.html"><strong>GMX: DOPC vesicle in Water + Ethanol</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-dppc-dlf2gmx.html"><strong>GMX: Inputs from DL_FIELD</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-cg-dopc-gmx.html"><strong>GMX: Coarse-grain DOPC Bilayer</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-popc-namd.html"><strong>NAMD: Planar Lipid Bilayers</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-sds-dpd.html"><strong>DL_MESO DPD: SDS micelle</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-api-traj-dcd.html"><strong>API: DCD Trajectories</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-api-itp-psf.html"><strong>API: Topologies .ITP and .PSF</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-api-cg-map.html"><strong>API: Coarse-graining</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="modules.html"><strong>Library / API</strong></a></li>
 </ul>
 
@@ -78,21 +84,22 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
-      <li class="breadcrumb-item active"><strong>GROMACS Workflow for SDS-CTAB mix</strong></li>
+      <li class="breadcrumb-item active"><strong>GMX: SDS-CTAB mixed micelles</strong></li>
       <li class="wy-breadcrumbs-aside">
             <a href="_sources/example-sds-cta-gmx.rst.txt" rel="nofollow"> View page source</a>
       </li>
   </ul><div class="rst-breadcrumbs-buttons" role="navigation" aria-label="Sequential page navigation">
-        <a href="example-cta-gmx.html" class="btn btn-neutral float-left" title="GROMACS Workflow for CTAB micelles" accesskey="p"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="example-dppc-tails.html" class="btn btn-neutral float-right" title="GROMACS Workflow for Lipid Tails" accesskey="n">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="example-sds-gmx.html" class="btn btn-neutral float-left" title="GMX: SDS micelle" accesskey="p"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="example-dppc-tails-gmx.html" class="btn btn-neutral float-right" title="GMX: Aligning Lipid Tails" accesskey="n">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
   </div>
   <hr/>
 </div>
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <section id="gromacs-workflow-for-sds-ctab-mix">
-<span id="gmx-sds-ctab-mix"></span><h1><strong>GROMACS Workflow for SDS-CTAB mix</strong><a class="headerlink" href="#gromacs-workflow-for-sds-ctab-mix" title="Link to this heading"></a></h1>
+  <section id="gmx-sds-ctab-mixed-micelles">
+<span id="gmx-sds-ctab-mix"></span><h1><strong>GMX: SDS-CTAB mixed micelles</strong><a class="headerlink" href="#gmx-sds-ctab-mixed-micelles" title="Link to this heading"></a></h1>
+<p><strong>Author: Andrey Brukhno</strong></p>
 <p>First, change to <code class="docutils literal notranslate"><span class="pre">shapespyer/examples/GMX_SDS-CTAB_Mix</span></code>.
 If starting from <code class="docutils literal notranslate"><span class="pre">shapespyer/examples</span></code>:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ cd examples/GMX_SDS-CTAB_Mix
@@ -131,12 +138,12 @@ shape::main(): Molecule distribution = [88, 90]
 <ol class="loweralpha simple">
 <li><p>Along the Z axiz:</p></li>
 </ol>
-<a class="reference internal image-reference" href="_images/SDS-CTAB10-rodS-N15-t8-T178-88x90-z0.png"><img alt="CTAB ring configuration viewed along Z axiz" src="_images/SDS-CTAB10-rodS-N15-t8-T178-88x90-z0.png" style="width: 300px;" />
+<a class="reference internal image-reference" href="_images/SDS-CTAB10-rodS-N15-t8-T178-88x90-z0.png"><img alt="CTAB ring configuration viewed along Z axiz" src="_images/SDS-CTAB10-rodS-N15-t8-T178-88x90-z0.png" width="300" />
 </a>
 <ol class="loweralpha simple" start="2">
 <li><p>In the XY plane (from above):</p></li>
 </ol>
-<a class="reference internal image-reference" href="_images/SDS-CTAB10-rodS-N15-t8-T178-88x90-xy.png"><img alt="CTAB ring configuration - XY in plane view" src="_images/SDS-CTAB10-rodS-N15-t8-T178-88x90-xy.png" style="width: 300px;" />
+<a class="reference internal image-reference" href="_images/SDS-CTAB10-rodS-N15-t8-T178-88x90-xy.png"><img alt="CTAB ring configuration - XY in plane view" src="_images/SDS-CTAB10-rodS-N15-t8-T178-88x90-xy.png" width="300" />
 </a>
 <p>Let’s reduce its inner cavity by alowing for smaller distance between the terminal C-atoms:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ shape --dio=inp,out -i config_smiles_SDS-C10TAB.gro -o configS-dmin04 -x .gro --shape=&#39;rod&#39; -r &#39;SDS,CTA&#39; --frc=[50,50] -l 15 -t 8 --dmin=0.4  &gt; out/shape_SDS-CTA10_rodS_n15_t8-dmin04.log
@@ -149,12 +156,12 @@ shape::main(): Molecule distribution = [83, 85]
 <ol class="loweralpha simple">
 <li><p>Along the Z axiz:</p></li>
 </ol>
-<a class="reference internal image-reference" href="_images/SDS-CTAB10-rodS-N15-t8-T168-83x85-z0.png"><img alt="CTAB ring configuration viewed along Z axiz" src="_images/SDS-CTAB10-rodS-N15-t8-T168-83x85-z0.png" style="width: 300px;" />
+<a class="reference internal image-reference" href="_images/SDS-CTAB10-rodS-N15-t8-T168-83x85-z0.png"><img alt="CTAB ring configuration viewed along Z axiz" src="_images/SDS-CTAB10-rodS-N15-t8-T168-83x85-z0.png" width="300" />
 </a>
 <ol class="loweralpha simple" start="2">
 <li><p>In the XY plane (from above):</p></li>
 </ol>
-<a class="reference internal image-reference" href="_images/SDS-CTAB10-rodS-N15-t8-T168-83x85-xy.png"><img alt="CTAB ring configuration - XY in plane view" src="_images/SDS-CTAB10-rodS-N15-t8-T168-83x85-xy.png" style="width: 300px;" />
+<a class="reference internal image-reference" href="_images/SDS-CTAB10-rodS-N15-t8-T168-83x85-xy.png"><img alt="CTAB ring configuration - XY in plane view" src="_images/SDS-CTAB10-rodS-N15-t8-T168-83x85-xy.png" width="300" />
 </a>
 </section>
 <section id="replicating-the-rod-and-placing-the-replicas-on-a-lattice">
@@ -167,7 +174,7 @@ shape::main(): Molecule distribution = [83, 85]
 <ol class="loweralpha simple">
 <li><p>Along the X axiz:</p></li>
 </ol>
-<a class="reference internal image-reference" href="_images/SDS-CTAB10-rodS-N15-t8-T168-83x85-latC-2x2x2-yz.png"><img alt="mixed SDS-CTAB rods configuration on a cubic lattice - YZ in plane view" src="_images/SDS-CTAB10-rodS-N15-t8-T168-83x85-latC-2x2x2-yz.png" style="width: 500px;" />
+<a class="reference internal image-reference" href="_images/SDS-CTAB10-rodS-N15-t8-T168-83x85-latC-2x2x2-yz.png"><img alt="mixed SDS-CTAB rods configuration on a cubic lattice - YZ in plane view" src="_images/SDS-CTAB10-rodS-N15-t8-T168-83x85-latC-2x2x2-yz.png" width="500" />
 </a>
 <p>…</p>
 </section>
@@ -181,7 +188,7 @@ shape::main(): Molecule distribution = [83, 85]
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2020-2025, Dr Andrey Brukhno.</p>
+    <p>&#169; Copyright 2020-2026, Dr Andrey V Brukhno.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

@@ -45,7 +45,7 @@ __version__ = "0.2.3 (Beta)"
 
 import os
 import logging
-from docopt import docopt
+import argparse
 from typing import Dict, List, Tuple, Any
 from collections import defaultdict
 
@@ -55,6 +55,20 @@ from shapes.basics.functions import timing
 from shapes.basics.utils import LogConfiguration
 
 logger = logging.getLogger("__main__")
+
+
+def parse_args():
+    parser = argparse.ArgumentParser(
+        prog="namd-setup-psf",
+        description="Create a NAMD .psf file based on an input .pdb file.",
+    )
+    parser.add_argument("-i", "--inp", dest="inp", default=None,
+                        help="Input PDB file for the system (3D coordinates etc)")
+    parser.add_argument("-o", "--out", dest="out", default=None,
+                        help="Output topology PSF file")
+    parser.add_argument("--version", action="version", version="3.0")
+    ns = parser.parse_args()
+    return {"--inp": ns.inp, "--out": ns.out, "-i": ns.inp, "-o": ns.out}
 
 
 @timing
@@ -256,7 +270,7 @@ def _write_grouped_items(f, items: List[Tuple], items_per_line: int):
 def main():
     LogConfiguration()
 
-    args = docopt(__doc__, version="3.0")
+    args = parse_args()
     pdb_file = args["--inp"]
     psf_file = args["--out"] or "output.psf"
 

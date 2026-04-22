@@ -23,46 +23,55 @@ The module contains class MolecularSystem(object)
 
 ##from __future__ import absolute_import
 __author__ = "Andrey Brukhno"
-__version__ = "0.2.0 (Beta)"
 
-# TODO: unify the coding style:
-# TODO: CamelNames for Classes, camelNames for functions/methods & variables (where meaningful)
-# TODO: hint on method/function return data type(s), same for the interface arguments
-# TODO: one empty line between functions/methods & groups of interrelated imports
-# TODO: two empty lines between Classes & after all the imports done
-# TODO: classes and (lengthy) methods/functions must finish with a closing comment: '# end of <its name>'
-# TODO: meaningful DocStrings right after the definition (def) of Class/method/function/module
-# TODO: comments must be meaningful and start with '# ' (hash symbol followed by a space)
-# TODO: insightful, especially lengthy, comments must be prefixed by develoer's initials as follows:
 
-#from math import sqrt, sin, cos #, acos
 import logging
-from numpy import array, sum #, dot #, cross, random, double
+from numpy import array, sum
 from numpy.linalg import norm
 
 from shapes.basics.defaults import NL_INDENT
-from shapes.basics.globals import TINY, Pi #, InvM1
-from shapes.basics.functions import pbc, timing #, pbc_rect, pbc_cube
+from shapes.basics.globals import TINY, Pi
+from shapes.basics.functions import pbc, timing
 from shapes.basics.mendeleyev import Chemistry
 
 from shapes.stage.protovector import Vec3
 #from shapes.stage.protoatom import Atom
 #from shapes.stage.protoatomset import AtomSet
 #from shapes.stage.protomolecule import Molecule
-from shapes.stage.protomoleculeset import MoleculeSet
-from shapes.stage.protovector import Vec3
+#from shapes.stage.protomoleculeset import MoleculeSet
 
 logger = logging.getLogger("__main__")
 
 
 class MolecularSystem(object):
-
+    """
+    Class **MolecularSystem** - defines a collection of
+    :class:`MoleculeSet` instances representing a molecular system 
+    in a simulation box under periodic boundary conditions (PBC).
+    """
     def __init__(self,
                  sname : str = 'empty',
                  stype : str = 'empty',
                  molsets : list = None, # [],
                  vbox : list | Vec3 = Vec3()
                  ) -> None:
+        """
+        Initialize an instance of :class:`MolecularSystem`.
+
+        Parameters
+        ----------
+        sname : str, optional
+            Name of the molecular system. 
+            Default is 'empty'.
+        stype : str, optional
+            Type/category of the molecular system. 
+            Default is 'empty'.
+        molsets : list, optional
+            A list of molecule sets (species) present in the system.
+        vbox : list | Vec3, optional
+            Simulation box dimensions for the system. 
+            If provided as a list, it must have exactly three elements.
+        """
         self.name = sname
         self.type = stype
         self.mass = 0.0
@@ -89,8 +98,12 @@ class MolecularSystem(object):
 
     @timing
     def copy(self):
-        """
-        **Returns** a new MolecularSet object with the same attributes as `self`
+        """Return a copy of this MolecularSystem.
+
+        Returns
+        -------
+        MolecularSystem
+            A new :class:`MolecularSystem` object with the same attributes.
         """
         new_sys = MolecularSystem(sname=self.name, stype=self.type) #, molsets=new_items)
         new_items = [ mset.copy() for mset in self.items ]
@@ -108,23 +121,72 @@ class MolecularSystem(object):
         return new_sys
 
     def getNitems(self) -> int:
+        """Return the number of molecule sets in the system.
+
+        Returns
+        -------
+        int
+            Number of molecule sets.
+        """
         self.nitems = len(self.items)
         return self.nitems
 
     def getNspecies(self) -> int:
+        """Alias for :meth:`getNitems`.
+
+        Returns
+        -------
+        int
+            Number of molecule sets.
+        """
         return self.getNitems()
 
-    def getSpecies(self, i: int = 0) -> list:  # i-th unique Mol. Set
+    def getSpecies(self, i: int = 0) -> list:
+        """Return the i-th molecule set in the system.
+
+        Parameters
+        ----------
+        i : int, optional
+            Index of the molecule set to return. Default is 0.
+
+        Returns
+        -------
+        list
+            The requested molecule set.
+        """
         if i > len(self.items) - 1:
             logger.info(f"Species index {i} > {len(self.items)} - 1")
         return self.items[i]
 
     def getMass(self, isupdate: bool = False) -> float:
+        """Return the total mass of the system.
+
+        Parameters
+        ----------
+        isupdate : bool, optional
+            If ``True``, recalculate the total mass from the contained molecule sets.
+            Default is ``False``.
+
+        Returns
+        -------
+        float
+            Total mass of the system.
+        """
         if isupdate:
             self.mass = sum([mol.getMass() for mol in self.items])
         return self.mass
 
     def setMassElems(self) -> bool:
+        """Set element-based masses for all contained molecules.
+
+        This method updates element-based masses for each molecule set and
+        recalculates the total mass of the system.
+
+        Returns
+        -------
+        bool
+            True if element masses were successfully set for all molecule sets.
+        """
         success = False
         self.nitems = len(self.items)
         if self.nitems > 0:
@@ -141,12 +203,36 @@ class MolecularSystem(object):
         return success
 
     def getCharge(self, isupdate: bool = False) -> float:
+        """Return the total charge of the system.
+
+        Parameters
+        ----------
+        isupdate : bool, optional
+            If ``True``, recalculate the total charge from the contained molecule sets.
+            Default is ``False``.
+
+        Returns
+        -------
+        float
+            Total charge of the system.
+        """
         if isupdate:
             self.chrg = sum([mol.getCharge() for mol in self.items])
         return self.chrg
 
     @timing
     def refresh(self, **kwargs) -> None:
+        """Refresh the system properties by updating contained molecule sets.
+
+        Parameters
+        ----------
+        **kwargs
+            Passed to each molecule set's :meth:`refresh` method.
+
+        Returns
+        -------
+        None
+        """
         if self.rcog is not None:
             del self.rcog
         if self.rvec is not None:
@@ -168,6 +254,19 @@ class MolecularSystem(object):
 
     @timing
     def refreshScaled(self, rscale: float = 1.0, **kwargs) -> None:
+        """Refresh the system and scale all coordinates by a factor.
+
+        Parameters
+        ----------
+        rscale : float, optional
+            Scaling factor applied to all atomic coordinates. Default is 1.0.
+        **kwargs
+            Passed to each molecule set's :meth:`refresh` method.
+
+        Returns
+        -------
+        None
+        """
         if self.rcog is not None:
             del self.rcog
         if self.rvec is not None:
@@ -202,6 +301,17 @@ class MolecularSystem(object):
 
     @timing
     def updateRcom(self, **kwargs) -> None:
+        """Update the center-of-mass (COM) vector for the system.
+
+        Parameters
+        ----------
+        **kwargs
+            Passed to each molecule set's :meth:`updateRcom` method.
+
+        Returns
+        -------
+        None
+        """
         if self.rvec is not None:
             del self.rvec
         self.nitems = len(self.items)
@@ -216,6 +326,20 @@ class MolecularSystem(object):
 
     @timing
     def updateRcomScaled(self, rscale: float = 1.0, **kwargs) -> None:
+        """Update the system center-of-mass (COM) vector 
+        while scaling coordinates.
+
+        Parameters
+        ----------
+        rscale : float, optional
+            Scaling factor applied to all atomic coordinates. Default is 1.0.
+        **kwargs
+            Passed to each molecule set's :meth:`updateRcom` method.
+
+        Returns
+        -------
+        None
+        """
         if self.rvec is not None:
             del self.rvec
         self.nitems = len(self.items)
@@ -232,22 +356,77 @@ class MolecularSystem(object):
             self.rvec /= self.mass
 
     def getRcom(self, isupdate: bool = False, **kwargs) -> Vec3:
+        """Return the system center-of-mass (COM) vector.
+
+        Parameters
+        ----------
+        isupdate : bool, optional
+            If ``True``, recalculate the center of mass before returning. Default is ``False``.
+        **kwargs
+            Passed to :meth:`updateRcom` if ``isupdate = True``.
+
+        Returns
+        -------
+        Vec3
+            Center of mass vector.
+        """
         if isupdate:
             self.updateRcom(**kwargs)
         return self.rvec
 
-    def getRcomPBC(self, box=1.0) -> Vec3:
+    def getRcomPBC(self, box: float | Vec3 = 1.0) -> Vec3:
+        """Return the system COM vector under PBC.
+
+        Parameters
+        ----------
+        box : float or Vec3, optional
+            Box dimensions for PBC handling. 
+            Default is 1.0 (for all dimesions).
+
+        Returns
+        -------
+        Vec3
+            Center of mass vector with PBC applied.
+        """
         return pbc(self.getRcom().copy(), box)
 
     def getRcomScaled(
         self, rscale: float = 1.0, isupdate: bool = False, **kwargs
     ) -> Vec3:
+        """Return the scaled center of mass vector.
+
+        Parameters
+        ----------
+        rscale : float, optional
+            Scaling factor applied to coordinates. Default is 1.0.
+        isupdate : bool, optional
+            If ``True``, recalculate the scaled center of mass before returning.
+            Default is ``False``.
+        **kwargs
+            Passed to :meth:`updateRcomScaled` if ``isupdate = True``.
+
+        Returns
+        -------
+        Vec3
+            Scaled COM vector.
+        """
         if isupdate:
             self.updateRcomScaled(rscale, **kwargs)
         return self.rvec
 
     @timing
     def updateRcog(self, **kwargs) -> None:
+        """Update the center-of-geometry (COG) vector for the system.
+
+        Parameters
+        ----------
+        **kwargs
+            Passed to each molecule set's :meth:`updateRcog` method.
+
+        Returns
+        -------
+        None
+        """
         if self.rcog is not None:
             del self.rcog
         self.nitems = len(self.items)
@@ -260,6 +439,20 @@ class MolecularSystem(object):
 
     @timing
     def updateRcogScaled(self, rscale: float = 1.0, **kwargs) -> None:
+        """Update the system COG vector while scaling coordinates.
+
+        Parameters
+        ----------
+        rscale : float, optional
+            Scaling factor applied to all atomic coordinates. 
+            Default is 1.0.
+        **kwargs
+            Passed to each molecule set's :meth:`updateRcog` method.
+
+        Returns
+        -------
+        None
+        """
         if self.rcog is not None:
             del self.rcog
         self.nitems = len(self.items)
@@ -276,22 +469,79 @@ class MolecularSystem(object):
             self.rcog /= float(ntot)
 
     def getRcog(self, isupdate: bool = False, **kwargs) -> Vec3:
+        """Return the system COG vector.
+
+        Parameters
+        ----------
+        isupdate : bool, optional
+            If ``True``, recalculate the center of geometry before returning. 
+            Default is ``False``.
+        **kwargs
+            Passed to :meth:`updateRcog` if ``isupdate = True``.
+
+        Returns
+        -------
+        Vec3
+            The COG vector.
+        """
         if isupdate:
             self.updateRcog(**kwargs)
         return self.rcog
 
-    def getRcogPBC(self, box=1.0) -> Vec3:
+    def getRcogPBC(self, box: float | Vec3 = 1.0) -> Vec3:
+        """Return the system COG vector with PBC applied.
+
+        Parameters
+        ----------
+        box : float or Vec3, optional
+            Box dimensions for PBC hendling. 
+            Default is 1.0.
+
+        Returns
+        -------
+        Vec3
+            The COG vector with PBC applied.
+        """
         return pbc(self.getRcog().copy(), box)
 
     def getRcogScaled(
         self, rscale: float = 1.0, isupdate: bool = False, **kwargs
     ) -> Vec3:
+        """Return the scaled COG vector.
+
+        Parameters
+        ----------
+        rscale : float, optional
+            Scaling factor applied to atom coordinates. 
+            Default is 1.0.
+        isupdate : bool, optional
+            If ``True``, recalculate the scaled COG before returning.
+            Default is ``False``.
+        **kwargs
+            Passed to :meth:`updateRcogScaled` if ``isupdate = True``.
+
+        Returns
+        -------
+        Vec3
+            Scaled COG vector.
+        """
         if isupdate:
             self.updateRcogScaled(rscale, **kwargs)
         return self.rcog
 
     @timing
     def updateRvecs(self, **kwargs) -> None: # center of mass
+        """Update both COM and COG vectors for the system.
+
+        Parameters
+        ----------
+        **kwargs
+            Passed to each molecule set's :meth:`updateRvecs` method.
+
+        Returns
+        -------
+        None
+        """
         if self.rvec is not None:
             del self.rvec
         if self.rcog is not None:
@@ -310,6 +560,21 @@ class MolecularSystem(object):
             self.rcog /= self.nitems
 
     def getRvecs(self, isupdate: bool = False, **kwargs) -> Vec3:
+        """Return both COM and COG vectors.
+
+        Parameters
+        ----------
+        isupdate : bool, optional
+            If ``True``, recalculate the vectors before returning. 
+            Default is ``False``.
+        **kwargs
+            Passed to :meth:`updateRvecs` if ``isupdate = True``.
+
+        Returns
+        -------
+        tuple of Vec3
+            (COM, COG) vectors.
+        """
         if isupdate:
             self.updateRvecs(**kwargs)
         return self.rvec, self.rcog
@@ -317,11 +582,44 @@ class MolecularSystem(object):
     def getRvecsScaled(
         self, rscale: float = 1.0, isupdate: bool = False, **kwargs
     ) -> Vec3:
+        """Return the scaled COM and COG vectors.
+
+        Parameters
+        ----------
+        rscale : float, optional
+            Scaling factor applied to atom coordinates. 
+            Default is 1.0.
+        isupdate : bool, optional
+            If ``True``, recalculate the scaled vectors before returning.
+            Default is ``False``.
+        **kwargs
+            Passed to :meth:`refreshScaled` if ``isupdate = True``.
+
+        Returns
+        -------
+        tuple of Vec3
+            Scaled (COM, COG) vectors.
+        """
         if isupdate:
             self.refreshScaled(rscale, **kwargs)
         return self.rvec, self.rcog
 
-    def moveBy(self, dvec: Vec3 = Vec3(), be_verbose: bool = False) -> None:
+    def moveBy(self, dvec: Vec3 = Vec3(), verbose: bool = False) -> None:
+        """Translate the entire system by a displacement vector.
+
+        Parameters
+        ----------
+        dvec : Vec3, optional
+            Displacement vector to apply to all atoms. 
+            Default is ``Vec3()``.
+        verbose : bool, optional
+            If ``True``, log a message if dvec is not a Vec3. 
+            Default is ``False``.
+
+        Returns
+        -------
+        None
+        """
         if isinstance(dvec, Vec3):
             self.nitems = len(self.items)
             if self.nitems > 0:
@@ -329,13 +627,21 @@ class MolecularSystem(object):
                     molset.moveBy(dvec)
                 self.rvec += dvec
                 self.rcog += dvec
-        elif be_verbose:
+        elif verbose:
             logger.info(
                 f"Input {dvec} does not qualify "
                 f"as Vec3(float, float, float) - skipped (no change)!"
             )
 
     def getDims(self) -> tuple[list,list]:
+        """Get the minimum and maximum coordinates of all atoms 
+        in the system, i.e. the bounding box boundaries.
+
+        Returns
+        -------
+        tuple of list
+            ([min_x, min_y, min_z], [max_x, max_y, max_z])
+        """
         from numpy import where
 
         arvecs = array(
@@ -364,14 +670,44 @@ class MolecularSystem(object):
     def Densities(self,
                   rorg: Vec3 = Vec3(),
                   grid: Vec3 = Vec3(),
-                  clist: list[str] = None,
-                  dlist: list[str] = None,
+                  clist: list[str] | None = None,
+                  dlist: list[str] | None = None,
                   bname: str = None,
                   is_cg: bool = False,
                   xy_area : float = 0.0,
-                  be_verbose: bool = False
+                  # verbose: bool = False,
                   ) -> dict | None:
+        """Calculate density profiles for the molecular system.
 
+        Parameters
+        ----------
+        rorg : Vec3, optional
+            Origin for density calculations. 
+            Default is ``Vec3()``.
+        grid : Vec3, optional
+            Grid parameters (rmin, rmax, dbin). 
+            Default is ``Vec3()``.
+        clist : list of str, optional
+            List of molecule names to include. 
+            If None, skips calculation.
+        dlist : list of str, optional
+            List of density types to calculate (e.g., 'mass', 'nsld').
+            If None or empty, skips calculation.
+        bname : str, optional
+            Base name for output. Default is ``None``.
+        is_cg : bool, optional
+            Flag to use coarse-grained parameters. 
+            Default is ``False``.
+        xy_area : float, optional
+            Area in xy-plane for normalization. 
+            Default is 0.0.
+
+        Returns
+        -------
+        dict or None
+            Dictionary of calculated histograms, 
+            or None if calculation skipped.
+        """
         import time
         import numpy as np
         import re
@@ -383,6 +719,20 @@ class MolecularSystem(object):
         def i_binS(rvec = Vec3(), dbin = 0.1, shift = 0.0, is_zden: bool = False):
             idx_bin = int((rvec[2] - shift)/dbin) if is_zden else int((norm(rvec)-shift)/dbin)
             return idx_bin
+
+        if clist is None:
+            logger.warning(
+                f"No entry found: clist = {clist} -"
+                f"skipping density calculations ..."
+            )
+            return
+
+        if dlist is None:
+            logger.warning(
+                f"No entry found: dlist = {dlist} -"
+                f"skipping density calculations ..."
+            )
+            return
 
         if not dlist or len(dlist) < 1:
             logger.warning("no density type specified - skipping density calculations!")
@@ -1042,8 +1392,50 @@ class MolecularSystem(object):
     # end of Densities()
 
     @timing
-    def radialDensities(self, rorg=Vec3(), rmin=0.0, rmax=0.0, dbin=0.0, clist=[],
-                        dlist=[], bname = None, is_com=True, be_verbose=False) -> None:
+    def radialDensities(self, 
+        rorg=Vec3(), 
+        rmin=0.0, 
+        rmax=0.0, 
+        dbin=0.0, 
+        clist: list | None = None,
+        dlist: list | None = None,
+        bname: str | None = None,
+        # is_com=True, 
+        # verbose=False,
+    ) -> None:
+        """
+        Calculate radial density profiles specified by ``dlist`` (density names)
+        for species present in ``clist`` (species names).
+
+        Parameters
+        ----------
+        rorg : Vec3, optional
+            Origin for density calculation. 
+            Default is ``Vec3(0.,0.,0.)``.
+        rmin : float, optional
+            Minimum radius. 
+            Default is 0.0.
+        rmax : float, optional
+            Maximum radius. 
+            Default is 0.0.
+        dbin : float, optional
+            Bin width. 
+            Default is 0.0.
+        clist : list, optional
+            List of molecule names to include. 
+            Default is ``None``.
+        dlist : list, optional
+            List of density types to calculate. 
+            Default is ``None``.
+        bname : str, optional
+            Base name for output files. 
+            Default is ``None``.
+
+        Returns
+        -------
+        None
+        """
+
         if rmax < TINY or rmax-rmin < TINY or dbin < TINY:
             logger.warning(f"ill-defined range [{rmin}, {rmax}; {dbin}] - skipping "
                            f"calculation ...")
@@ -1054,6 +1446,20 @@ class MolecularSystem(object):
                            f"skipping calculation ...")
             return
 
+        if clist is None:
+            logger.warning(
+                f"No entry found: clist = {clist} -"
+                f"skipping density calculations ..."
+            )
+            return
+
+        if dlist is None:
+            logger.warning(
+                f"No entry found: dlist = {dlist} -"
+                f"skipping density calculations ..."
+            )
+            return
+        
         # elem_mass  = dict( D=2.014, H=1.0078, C=12.011, N=14.007, O=15.999, P=30.974, S=32.065 )
         # elems_csl = dict( D=6.674, H=-3.741, C=6.648, N=9.360, O=5.805, P=5.130, S=2.847 )
         # elems_sld = dict( D=2.823, H=-1.582, C=7.000, N=3.252, O=2.491, P=1.815, S=1.107 )

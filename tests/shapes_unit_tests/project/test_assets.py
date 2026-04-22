@@ -2,7 +2,7 @@ from copy import deepcopy
 
 import pytest
 
-from shapes.project.assets import Assets, Index
+from shapes.project.assets_lib import AssetsLib, Index
 
 
 class DummyIndex(Index):
@@ -140,7 +140,7 @@ def remote_index():
 
 class TestAssets:
     def test_add_asset_to_index(self, remote_index, local_index):
-        assets = Assets(remote_index, local_index)
+        assets = AssetsLib(remote_index, local_index)
         new_asset = {"name": "TEST"}
         ftype = "lipids"
         initial_len = len(assets.find_all(ftype, **new_asset))
@@ -153,14 +153,14 @@ class TestAssets:
 
     def test_sync(self, remote_index, local_index):
         starting_index = deepcopy(local_index._index)
-        assets = Assets(remote_index, local_index)
+        assets = AssetsLib(remote_index, local_index)
 
         assets.sync()
 
         assert local_index._index == starting_index
 
     def test_registry(self, remote_index, local_index):
-        assets = Assets(remote_index, local_index)
+        assets = AssetsLib(remote_index, local_index)
         expected = {
             "forcefields": ["CHARMM36"],
             "ions": ["CLA", "BRA", "NAT"],
@@ -172,13 +172,13 @@ class TestAssets:
         assert result == expected
 
     def test_find_all_no_kwargs(self, remote_index, local_index):
-        assets = Assets(remote_index, local_index)
+        assets = AssetsLib(remote_index, local_index)
 
         with pytest.raises(ValueError):
             assets.find_all("lipids")
 
     def test_find_all_with_match(self, remote_index, local_index):
-        assets = Assets(remote_index, local_index)
+        assets = AssetsLib(remote_index, local_index)
 
         result = assets.find_all("lipids", name="CHO")
 
@@ -186,20 +186,20 @@ class TestAssets:
         assert result[0]["name"] == "CHO"
 
     def test_find_no_kwargs(self, remote_index, local_index):
-        assets = Assets(remote_index, local_index)
+        assets = AssetsLib(remote_index, local_index)
 
         with pytest.raises(ValueError):
             assets.find("lipids")
 
     def test_find_with_match(self, remote_index, local_index):
-        assets = Assets(remote_index, local_index)
+        assets = AssetsLib(remote_index, local_index)
 
         result = assets.find("lipids", name="DOPC")
 
         assert result["name"] == "DOPC"
 
     def test_find_no_match(self, remote_index, local_index):
-        assets = Assets(remote_index, local_index)
+        assets = AssetsLib(remote_index, local_index)
 
         result = assets.find("lipids", name="INVALID")
 

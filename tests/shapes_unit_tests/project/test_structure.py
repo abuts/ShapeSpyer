@@ -25,7 +25,9 @@ class TestRing:
         def_options.flags.fxz = True
         def_options.flags.rev = True
 
-        def_ring = RingStructure(Component(name="Test1"), Component(name="Test2"))
+        def_ring = RingStructure()
+        def_ring.components.append(Component(name="Test1"))
+        def_ring.components.append(Component(name="Test2"))
         def_ring.alpha = 10.0
         def_ring.theta = 20.5
         def_ring.dmin = 0.8
@@ -67,7 +69,9 @@ class TestBall:
         options.flags.fxz = True
         options.flags.rev = True
 
-        ball = BallStructure(Component(name="Test1"), Component(name="Test2"))
+        ball = BallStructure()
+        ball.components.append(Component(name="Test1"))
+        ball.components.append(Component(name="Test2"))
         ball.dmin = 0.8
         ball.rmin = 1.1
         ball.fxz = True
@@ -111,7 +115,9 @@ class TestVesicle:
         options.flags.fxz = True
         options.flags.rev = True
 
-        ves = VesicleStructure(Component(name="Test1"), Component(name="Test2"))
+        ves = VesicleStructure()
+        ves.components.append(Component(name="Test1"))
+        ves.components.append(Component(name="Test2"))
         ves.dmin = 0.8
         ves.rmin = 1.1
         ves.fxz = True
@@ -156,7 +162,9 @@ class TestRod:
         options.flags.fxz = True
         options.flags.rev = True
 
-        rod = RodStructure(Component(name="Test1"), Component(name="Test2"))
+        rod = RodStructure()
+        rod.components.append(Component(name="Test1"))
+        rod.components.append(Component(name="Test2"))
         rod.dmin = 0.8
         rod.rmin = 1.1
         rod.fxz = True
@@ -192,7 +200,9 @@ class TestMonolayer:
         options.membrane.nside = 3
         options.membrane.zsep = 2.3
 
-        monolayer = MonolayerStructure(Component(name="Test1"), Component(name="Test2"))
+        monolayer = MonolayerStructure()
+        monolayer.components.append(Component(name="Test1"))
+        monolayer.components.append(Component(name="Test2"))
         monolayer.dmin = 0.8
         monolayer.fractions["Test1"] = 66
         monolayer.fractions["Test2"] = 32
@@ -227,7 +237,9 @@ class TestBilayer:
         options.membrane.nside = 3
         options.membrane.zsep = 2.3
 
-        bilayer = BilayerStructure(Component(name="Test1"), Component(name="Test2"))
+        bilayer = BilayerStructure()
+        bilayer.components.append(Component(name="Test1"))
+        bilayer.components.append(Component(name="Test2"))
         bilayer.dmin = 0.8
         bilayer.fractions["Test1"] = 66
         bilayer.fractions["Test2"] = 32
@@ -246,7 +258,7 @@ class TestLattice:
     def test_default_to_options(self):
         def_options = Options()
         def_options.shape.stype = "LAT"
-        def_lat = LatticeStructure(RingStructure())
+        def_lat = LatticeStructure()
 
         def_lat._to_options()
 
@@ -260,7 +272,7 @@ class TestLattice:
         options.lattice.nlatt = [2,3,5]
         options.base.sbuff = 2.1
 
-        lat = LatticeStructure(RingStructure())
+        lat = LatticeStructure()
         lat.alpha = 10.0
         lat.theta = 20.5
         lat.nlatx = 2

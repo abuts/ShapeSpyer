@@ -1138,6 +1138,7 @@ class Generator:
     def _gen_bilayer(self) -> None:
         shape = Layer(
             mols_inp=self.mols_in,
+            protein_mols=self.protein_mols,
             mols_out=self.mols_out,
             nside=self.opts.membrane.nside,
             layer_type="bilayer",
@@ -1153,6 +1154,7 @@ class Generator:
     def _gen_monolayer(self) -> None:
         shape = Layer(
             mols_inp=self.mols_in,
+            protein_mols=self.protein_mols,
             mols_out=self.mols_out,
             nside=self.opts.membrane.nside,
             layer_type="monolayer",

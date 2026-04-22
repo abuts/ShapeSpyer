@@ -33,10 +33,11 @@ from shapes.basics.defaults import (
 )
 from shapes.basics.functions import sfx_rval
 from shapes.basics.globals import HUGE, TINY
-from shapes.basics.options import InputOptions, Listener, Options
+from shapes.basics.options import InputOptions, Listener, Options, ShapeType
 from shapes.designs.protolattice import Lattice
 from shapes.designs.protolayer import Layer
 from shapes.designs.protoshape import Ball, Ring, Rod
+# from shapes.designs.protoblebs import RodB
 from shapes.designs.smiles import Smiles, smlFile
 from shapes.ioports import ioconfig, iofield, iogro, iopdb
 from shapes.ioports.ioframe import CellParameters  # , DCDFrame
@@ -694,12 +695,14 @@ class StructurePlacer:
 
         logger.info(f"MolSys cbox after solvbuffer = {cbox}")
 
+        is_MolPBC = (not len(self.opts.base.offset) == 3)
+
         if (self.opts.input.is_smiles or 
             self.opts.shape.stype.is_lattice):
             rcom, rcog = self.molsys.getRvecs(isupdate=True)
-        else:
+        elif is_MolPBC:
             rcom_pbc, rcog_pbc = self.molsys.getRvecs(
-                isupdate=True, box=cbox, isMolPBC=True
+                isupdate=True, box=cbox, isMolPBC=is_MolPBC
             )
             logger.info(f"MolSys *PBC* Rcom = {rcom_pbc}")
             logger.info(f"MolSys *PBC* Rcog = {rcog_pbc}")
@@ -753,8 +756,11 @@ class StructurePlacer:
         if (self.opts.input.is_smiles or 
             self.opts.shape.stype.is_lattice):
             rcom, rcog = self.molsys.getRvecs(isupdate=True)
-        else:
-            rcom, rcog = self.molsys.getRvecs(isupdate=True, box=cbox, isMolPBC=True)
+        elif is_MolPBC:
+            rcom, rcog = self.molsys.getRvecs(isupdate=True, 
+                                              box=cbox, 
+                                              isMolPBC=is_MolPBC,
+                                              )
             # AB: just a test
             logger.debug(f"MolSys *PBC* Rcom = {self.molsys.getRcomPBC(cbox)}")
             logger.debug(f"MolSys *PBC* Rcog = {self.molsys.getRcogPBC(cbox)}")
@@ -1087,7 +1093,6 @@ class Generator:
             )
             fio.write(line + "\n")
         fio.close()
-
         self.opts.base.sbuff = 0.0
         self.cell.dims_from_vec(Vec3(xmax - xmin, ymax - ymin, zmax - zmin))
         logger.debug(f"MolSys cell upon setup = {self.cell}")
@@ -1114,7 +1119,6 @@ class Generator:
                 is_flatxz=self.opts.flags.fxz,
                 is_invert=self.opts.flags.rev,
             )
-
         elif self.opts.shape.fill is Fill.FIBO:
             shape.makeFibo(
                 nmols=self.opts.shape.nmols,
@@ -1122,7 +1126,6 @@ class Generator:
                 is_flatxz=self.opts.flags.fxz,
                 is_invert=self.opts.flags.rev,
             )
-
         self._calc_mols_num()
         self.writer_handler.update_rmin_suffix(shape.getRint(), self.opts.shape.rmin)
         self.writer_handler.update_nmr_suffix(self.mols_total)
@@ -1132,6 +1135,25 @@ class Generator:
                 f"Inconsistent Nmols = {shape.getNmols()} != {self.mols_total} !.."
             )
         self.cell.max_cube_box()
+
+    def _gen_blebs(self, ovec: Vec3) -> None:
+        shape = Rod(
+            nturns=self.opts.shape.turns,
+            rint=self.opts.shape.rmin,
+            dmin=self.opts.shape.dmin,
+            ovec=ovec,
+            mols_inp=self.mols_in,
+            mols_out=self.mols_out,
+        )
+        shape.makeBlebs(
+            nlring=self.opts.shape.lring,
+            frcl=self.opts.molecule.cumulative_fracs,
+            is_flatxz=self.opts.flags.fxz,
+            is_invert=self.opts.flags.rev,
+            is_dbell=(self.opts.shape.stype == ShapeType.DBELL),
+        )
+        self._calc_mols_num()
+        self.writer_handler.update_nmr_suffix(self.mols_total)
 
     def _gen_rod(self, ovec: Vec3) -> None:
         shape = Rod(
@@ -1148,7 +1170,6 @@ class Generator:
             is_flatxz=self.opts.flags.fxz,
             is_invert=self.opts.flags.rev,
         )
-
         self._calc_mols_num()
         self.writer_handler.update_nmr_suffix(self.mols_total)
 
@@ -1216,7 +1237,6 @@ class Generator:
             mols_inp=self.mols_in,
             mols_out=self.mols_out,
         )
-
         shape.make(
             alpha=self.opts.angle.alpha,
             theta=self.opts.angle.theta,
@@ -1335,6 +1355,10 @@ class Generator:
 
         elif self.opts.shape.stype.is_ball:
             self._gen_ball(ovec)
+
+        elif ( self.opts.shape.stype.is_blebs or 
+               self.opts.shape.stype == ShapeType.DBELL):
+            self._gen_blebs(ovec)
 
         elif self.opts.shape.stype.is_rod:
             self._gen_rod(ovec)
@@ -1564,7 +1588,9 @@ class Generator:
                 rcog_mset = Vec3()
                 for mol in molset:
                     rcom_mol, rcog_mol = mol.getRvecs(
-                        isupdate=True, box=self.cell.dims_vec(), isMolPBC=True
+                        isupdate=True, 
+                        box=self.cell.dims_vec(), 
+                        isMolPBC=True
                     )
                     rcom_mset += rcom_mol * mol.getMass()
                     rcog_mset += rcog_mol
@@ -1593,7 +1619,8 @@ class Generator:
             logger.debug(f"MolSet *PBC* Rcog[:] (msys tst.calc) = {rcog_pbc1} - initial")
         else:
             rcom_pbc, rcog_pbc = molsys.getRvecs(
-                isupdate=True, box=self.cell.dims_vec()
+                isupdate=True, 
+                box=self.cell.dims_vec(),
             )  # , isMolPBC=True)
             logger.debug(
                 f"MolSys *PBC* Rcom[1] (no water all.calc) = {rcom_pbc} - initial"
@@ -1643,7 +1670,10 @@ class Generator:
             mass_mset = 0.0
             for im, molset in enumerate(molsys.items[:-1]):
                 rcom_mset, rcog_mset = molset.getRvecs(
-                    isupdate=True, box=self.cell.dims_vec(), isMolPBC=True, dmax=1.6,
+                    isupdate=True, 
+                    box=self.cell.dims_vec(), 
+                    isMolPBC=True, 
+                    dmax=1.6,
                 )
                 logger.debug(
                     f"MolSet *PBC* Rcom[{im}] (mset tst.calc) = {rcom_mset} "
@@ -1662,7 +1692,10 @@ class Generator:
             logger.info(f"MolSet *PBC* R'cog[:] (msys tst.calc) = {rcog_pbc} - final")
         else:
             rcom_pbc, rcog_pbc = molsys.getRvecs(
-                isupdate=True, box=self.cell.dims_vec(), isMolPBC=False, dmax=1.6,
+                isupdate=True, 
+                box=self.cell.dims_vec(), 
+                isMolPBC=False, 
+                dmax=1.6,
             )
             logger.info(f"MolSys *PBC* R'com (no water all.calc) = {rcom_pbc} - final")
             logger.info(f"MolSys *PBC* R'cog (no water all.calc) = {rcog_pbc} - final")

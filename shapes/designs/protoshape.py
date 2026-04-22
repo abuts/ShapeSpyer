@@ -239,19 +239,19 @@ class Ring(object):
                 mols_idord.pop(ir)
         mins = sum([1 for mo in mols_order if mo > -1])
         if mins != ntot:
-            logger.info(
+            logger.debug(
                 f"# inserted mols {mins} =?= {ntot} # filled in places"
             )
-            logger.info(
+            logger.debug(
                 f"check{NL_INDENT}"
                 f"mols_order = {mols_order} ({mtot}){NL_INDENT}"
                 f"mols_ins   = {mols_ins} ({mspc})"
             )
             sys.exit(1)
         # else:
-        #     logger.info(f"Molecule counts = "
+        #     logger.debug(f"Molecule counts = "
         #           f"{mols_ins} ({len(mols_ins)})")
-        #     logger.info(f"Finished with {NL_INDENT}"
+        #     logger.debug(f"Finished with {NL_INDENT}"
         #           f"mols_order = {mols_order} ({len(mols_order)} =?= {mins}){NL_INDENT}"
         #           f"mols_ins   = {mols_ins} ({len(mols_ins)})")
     # end of Ring.sortMolsInserts()
@@ -376,7 +376,6 @@ class Ring(object):
         is_flatxz: bool = False,
         is_invert: bool = False,
         mols_order: list = None,
-        verbose: bool = False,
     ) -> None:
         """
         Takes a minimal set of distinct (template) molecules as input
@@ -441,7 +440,8 @@ class Ring(object):
             mols_inp = self.mols_inp
         else:
             raise ValueError(
-                "ERROR: Incorrect input containerfor template molecules (not a list)!"
+                "ERROR: Incorrect input container "
+                "for template molecules (not a list)!"
             )
 
         if mols_out is not None and isinstance(mols_out, list):
@@ -836,7 +836,6 @@ class Ball(Ring):
         fill: str = "rings0",
         is_flatxz: bool = False,
         is_invert: bool = False,
-        verbose: bool = False,
     ) -> None:
         r"""
         Takes a minimal set of distinct (template) molecules as input and
@@ -883,7 +882,8 @@ class Ball(Ring):
             mols_inp = self.mols_inp
         else:
             raise ValueError(
-                "ERROR: Incorrect input containerfor template molecules (not a list)!"
+                "ERROR: Incorrect input container "
+                "for template molecules (not a list)!"
             )
 
         if isinstance(mols_out, list):
@@ -1145,7 +1145,6 @@ class Ball(Ring):
         frcl: list = None,
         is_flatxz: bool = False,
         is_invert: bool = False,
-        verbose: bool = False,
     ) -> None:
         """
         Populate a Ball using a Fibonacci spiral distribution on the sphere.
@@ -1166,8 +1165,6 @@ class Ball(Ring):
             Flag to flatten molecules passed to alignment routines.
         is_invert : bool, optional
             If ``True``, invert bone orientation.
-        verbose : bool, optional
-            Verbosity flag.
 
         Returns
         -------
@@ -1181,7 +1178,8 @@ class Ball(Ring):
             mols_inp = self.mols_inp
         else:
             raise ValueError(
-                "ERROR: Incorrect input containerfor template molecules (not a list)!"
+                "ERROR: Incorrect input container "
+                "for template molecules (not a list)!"
             )
 
         if isinstance(mols_out, list):
@@ -1515,7 +1513,6 @@ class Rod(Ring):
         super(Rod, self).__del__()
 
     def make(
-        # TODO: refactor (use dict/tuples/lists?)
         self,
         rmin: float = 0.0,
         alpha: float = 0.0,
@@ -1528,7 +1525,6 @@ class Rod(Ring):
         frcl: list = None,
         is_flatxz: bool = False,
         is_invert: bool = False,
-        verbose: bool = False,
     ) -> None:
         """
         Construct a rod (cylindrical micelle) assembly of molecules 
@@ -1558,8 +1554,6 @@ class Rod(Ring):
             Flatten molecules in XZ plane when aligning.
         is_invert : bool, optional
             Invert bone orientation for molecules.
-        verbose : bool, optional
-            Verbose flag.
 
         Returns
         -------
@@ -1574,7 +1568,8 @@ class Rod(Ring):
             mols_inp = self.mols_inp
         else:
             raise ValueError(
-                "ERROR: Incorrect input containerfor template molecules (not a list)!"
+                "ERROR: Incorrect input container "
+                "for template molecules (not a list)!"
             )
 
         if isinstance(mols_out, list):
@@ -1596,6 +1591,7 @@ class Rod(Ring):
         #         "ERROR: Incorrect input"
         #         "for molecule fractions (not a list)!"
         #     )
+        #
         # flatten the fractions list if necessary
         if isinstance(frcl, list) and len(frcl) > 0:
             if isinstance(frcl[0], list):
@@ -1613,11 +1609,11 @@ class Rod(Ring):
         else:
             self.lnring = nlring
 
-        if ntcaps < 1:  # ntcaps = self.ntcaps
+        if ntcaps < 1:
             if self.ntcaps < 1:
                 ntcaps = int(nlring / 2) + 1
                 if float(ntcaps) % 2.0 < TINY:
-                    ntcaps += 1  # ensure ntcaps is odd
+                    ntcaps += 1
                 logger.warning(
                     f"Number of turns per cap in a rod {self.ntcaps} too small"
                     f" - reset to {ntcaps}"
@@ -1641,16 +1637,6 @@ class Rod(Ring):
         if rmin < TINY:
             rmin = self.rint
 
-        # add the outer layer in the case of vesicle
-        # TODO: add a double layer option like for vesicles above
-        # if self.isdouble:
-        #    print(f"{self.__class__.__name__}.make(outer): rmin = {rmin} "
-        #          f"+ {norm(mols_inp[ipick][0].getBoneRvecIntToExt().arr3())} + {self.dmin}")
-        #    ....
-
-        # start from the bottom with just one molecule
-        # and build up to the top symmetrically if possible
-
         ntcap = int((ntcaps - 1) / 2)
         TwoPiOverDmin = TwoPi / self.dmin
 
@@ -1658,8 +1644,8 @@ class Rod(Ring):
         fracs = frcl
         nmols = 0
         if isinstance(frcl, list):
-            dthet = Pi / float(ntcaps-1)  # increment of theta between turns
-            theta = PiOver2  # initial rotation angle of molecule bones from XY plane (altitude)
+            dthet = Pi / float(ntcaps-1)
+            theta = PiOver2
 
             for i in range(int((ntcaps-1)/2)):
                 rmint = rmin * cos(theta)
@@ -1676,15 +1662,6 @@ class Rod(Ring):
                 f" {nmols} = {ntmol} + {mmols}"
             )
             self.nmols += nmols
-            # self.lnmols[-1] = nmols
-
-            lfrc = len(frcl)
-            # if lfrc > self.ilayer:
-            #     if isinstance(frcl[self.ilayer], list):
-            #         fracs = frcl[self.ilayer]
-            # elif lfrc > 0:
-            #     if isinstance(frcl[-1], list):
-            #         fracs = frcl[-1]
 
         if len(fracs) > 0:
             mols_order = [ -1 for m in range(nmols)]
@@ -1770,5 +1747,370 @@ class Rod(Ring):
             rminc = rmin * cos(theta * Degs2Rad)
             mmols = 1 if rminc < TINY else int(TINY + TwoPiOverDmin * rminc)
     # end of Rod.make()
+
+    def makeBlebs(self, 
+                  rmin: float  = 0.0, 
+                  alpha: float = 0.0, 
+                  theta: float = 0.0, 
+                  nlring: int  = 0,
+                  ntcaps: int  = 0, 
+                  nturns: int  = 0, 
+                  mols_inp: list[MoleculeSet] = None, 
+                  mols_out: list[MoleculeSet] = None, 
+                  frcl: list[float] = None,
+                  is_flatxz = False, 
+                  is_invert = False, 
+                  is_dbell  = False, 
+                  is_blebs  = True, 
+                  is_capped = True, 
+                  ):
+        """
+        Generate a Z-alongated molecular structure with two bleb-like cavities.
+
+        This method creates two hemispherical or bleb-shaped cavities of radius ``rmin`` 
+        with their centres placed on the OZ axis symmetrically w.r.t. the XY plane. 
+        Each bleb is generated by populating its inner spherical surface with rings 
+        of molecules oriented raidally outward, allowing for modeling of vesicle-like 
+        structures arranged of 'blebbed' membranes. The method supports configurations 
+        with initially XZ-flattened orientation of molecules, inverted bone vectors, 
+        and cavities with open or closed bases (in the mid-plane region).
+
+        Parameters
+        ----------
+        rmin : float, default=0.0
+            Radius of the internal cavities {nm}.
+            If 0.0, uses the instance's ``self.rint`` value.
+        alpha : float, default=0.0
+            Initial azimuth angle (in XY plane) for molecule orientation {degrees}.
+        theta : float, default=0.0
+            Initial altitude angle (w.r.t. OZ axis) for molecule orientation {degrees}.
+        nlring : int, default=0
+            Number of molecules per largest ring fitting the inner hemisphere.
+            Must be >= 10; otherwise reset to 10.
+        ntcaps : int, default=0
+            Number of rings used to build each hemisphere.
+            Must be >= 1; otherwise calculated as (nlring/2 + 1).
+        nturns : int, default=0
+            Number of rings to skip at the cavity base and replace by a bilyer disc.
+            Must be >= 1; otherwise reset to 1.
+        mols_inp : list[MoleculeSet], optional
+            Input list of molecule template sets. 
+            If None, uses instance's ``self.mols_inp``.
+        mols_out : list[MoleculeSet], optional
+            Output list to store generated molecule sets. 
+            If None, uses instance's ``self.mols_out``.
+        frcl : list[float], optional
+            List of fractions for different molecule types (must be normalized).
+            If None, uses instance's ``self.frcl``.
+        is_flatxz : bool, default=False
+            Rotate molecules around bone vector to flatten in the XZ plane, 
+            while initially oriented along the OX axis.
+        is_invert : bool, default=False
+            Invert molecule bone vectors (swap ``mint`` and ``mext`` indices).
+        is_dbell : bool, default=False
+            Dumbbell mode for bleb generation, without bilayer disc in the middle.
+        is_blebs : bool, default=True
+            Bleb-shaped structure with two hemispherical cavities, separated by a bilayer disc.
+
+        Raises
+        ------
+        ValueError
+            If mols_inp or mols_out are not lists.
+
+        Notes
+        -----
+        The method generates molecules by:
+        1. Creating bottom cap with rings placed along a spherical surface
+        2. Optionally creating cylindrical body with constant radius rings
+        3. Creating top cap symmetrically
+        4. Molecule order can be fully randomized according to the fractions in ``frcl`` list.
+        5. The total number of molecules is estimated based on the geometry 
+        and is accumulated in ``self.nmols``.
+        """
+        from math import copysign
+
+        # check and reset molecule sets if necessary
+        if isinstance(mols_inp, list):
+            self.mols_inp = mols_inp
+        elif isinstance(self.mols_inp, list):
+            mols_inp = self.mols_inp
+        else:
+            raise ValueError(
+                "ERROR: Incorrect input container "
+                "for template molecules (not a list)!"
+            )
+
+        if isinstance(mols_out, list):
+            self.mols_out = mols_out
+        elif isinstance(self.mols_out, list):
+            mols_out = self.mols_out
+        else:
+            raise ValueError(
+                "ERROR: Incorrect output container"
+                "for molecules to be generated (not a list)!"
+            )
+
+        if isinstance(frcl, list):
+            self.frcl = frcl
+        elif isinstance(self.frcl, list):
+            frcl = self.frcl
+        # else:
+        #     raise ValueError(
+        #         "ERROR: Incorrect input"
+        #         "for molecule fractions (not a list)!"
+        #     )
+        #
+        # flatten the fractions list if necessary
+        if isinstance(frcl, list) and len(frcl) > 0:
+            if isinstance(frcl[0], list):
+                frcl = frcl[0]
+
+        # use the initial values of self in case the input is irrelevant
+        if nlring < 10:
+            if self.lnring < 10:
+                logger.warning(
+                    f"Max number of molecules per ring in a rod {nlring} too "
+                    "small - reset to 10"
+                )
+                self.lnring = 10
+            nlring = self.lnring
+        else:
+            self.lnring = nlring
+
+        if ntcaps < 1:
+            if self.ntcaps < 1:
+                ntcaps = int(nlring / 2) + 1
+                if float(ntcaps) % 2.0 < TINY:
+                    ntcaps += 1
+                logger.warning(
+                    f"Number of turns per cap in a rod {self.ntcaps} too small"
+                    f" - reset to {ntcaps}"
+                )
+                self.ntcaps = ntcaps
+            else:
+                ntcaps = self.ntcaps
+        else:
+            self.ntcaps = ntcaps
+
+        if nturns < 1:
+            if self.nturns < 1:
+                logger.warning(
+                    f"Number of rings in a rod {nturns} too small - reset to 1"
+                )
+                self.nturns = 1
+            nturns = self.nturns
+        else:
+            self.nturns = nturns
+
+        if rmin < TINY:
+            rmin = self.rint
+
+        ntcap  = int((ntcaps - 1) / 2)
+        is_bdb = is_blebs & is_dbell
+        TwoPiOverDmin = TwoPi / self.dmin
+        mols_order = None
+        fracs = frcl
+        nmols = 0
+        if isinstance(frcl, list):
+            dthet = Pi / float(ntcaps-1)
+            theta = PiOver2
+
+            if is_capped :
+                theta = -90.0
+                dthet = 180.0 / float(ntcaps - 1)
+                zorg0 = -self.dmin * float(nturns-1) * 0.5
+                if is_blebs :
+                    zorg0 = -self.dmin * (float(ntcaps-nturns)*0.5 + 0.75)
+                    ntcap =  ntcaps
+                theta0 = theta
+                zsorg  = zorg0 - rmin
+                rminc  = 0.0
+                mmols  = 1
+                is_add = True
+                j = 0
+                for i in range(ntcap):
+                    if is_add :
+                        j += 1
+                        nmols += mmols
+                    theta += dthet
+                    theta0 = theta
+                    if is_blebs and theta0 > 0.0 : theta0 += dthet
+                    if is_blebs and i >= ntcaps-nturns :
+                        if is_dbell : break
+                        theta0 += dthet
+                        if i > ntcaps-nturns : theta0 = 90.0
+                        rminb = rminc
+                        rminc-= self.dmin
+                        if mmols == 1 or abs(rminc - rminb) < self.dmin*0.999 :
+                            is_add = False
+                            rminc = rminb
+                        mmols = 1
+                        if rminc > TINY: mmols = int(TINY + TwoPi * rminc / self.dmin)
+                        if mmols == 1 : break
+                    else:
+                        is_add = True
+                        zsorg = zorg0 + rmin * sin(theta * Pi / 180.0)
+                        rminc = rmin * cos(theta * Pi / 180.0)
+                        mmols = 1
+                        if rminc > TINY: mmols = int(TINY + TwoPi * rminc / self.dmin)
+                    if is_bdb and theta0 > 0.0 : theta0 = 0.0
+
+                ntmol = 2*nmols
+                nmols += nmols
+                logger.info(
+                    f"Estimated molecule number in the blebs (caps) of Rmin = {rmin} :"
+                    f" {nmols} = {ntmol}"
+                )
+            else:
+                for i in range(int((ntcaps-1)/2)):
+                    rmint = rmin * cos(theta)
+                    mmols = 1 if rmint < TINY else int(TINY + TwoPiOverDmin * rmint)
+                    nmols += mmols
+                    theta -= dthet
+
+                ntmol = 2*nmols
+                mmols = nturns * int(TINY + TwoPiOverDmin * rmin)
+                nmols += nmols + mmols
+                logger.info(
+                    f"Estimated molecule number in the rod (caps & cylinder) of Rmin = {rmin} :"
+                    f" {nmols} = {ntmol} + {mmols}"
+                )
+            self.nmols += nmols
+
+        if len(fracs) > 0:
+            mols_order = [ -1 for m in range(nmols)]
+            self.sortMolsInserts(mols_order=mols_order, frcs=fracs)
+
+        zorg0 = -self.dmin * 0.5
+        zsorg = zorg0
+        if is_capped :
+        # create a bottom hemisphere
+            alpha = 0.0
+            theta = -90.0
+            dthet = 180.0 / float(ntcaps - 1)
+            zorg0 = -self.dmin * float(nturns-1) * 0.5
+            if is_blebs :
+                zorg0 = -self.dmin * (float(ntcaps-nturns)*0.5 + 0.75)
+                ntcap =  ntcaps
+            theta0 = theta
+            zsorg  = zorg0 - rmin
+            rminc  = 0.0
+            mmols  = 1
+            is_add = True
+            j = 0
+            for i in range(ntcap) :
+                if is_add :
+                    j += 1
+                    logger.info(f"{self.__class__.__name__}.make(cap1): "
+                                f"Placing {j} ring of {mmols} mols "
+                                f"at zorg = {zsorg}, theta = {theta}, "
+                                f"rmin = {rminc}")
+                    Ring(rint=rminc, dmin=self.dmin, ovec=Vec3(0.0, 0.0, zsorg),
+                         mols_inp=mols_inp, mols_out=mols_out).make(
+                         alpha=alpha, theta=theta0, nmols=mmols, frcs=fracs,
+                         is_flatxz=is_flatxz, is_invert=is_invert, mols_order=mols_order)
+                theta += dthet
+                theta0 = theta
+                if is_blebs and theta0 > 0.0 : theta0 += dthet
+                if is_blebs and i >= ntcaps-nturns :
+                    if is_dbell : break
+                    theta0 += dthet
+                    if i > ntcaps-nturns : theta0 = 90.0
+                    rminb  = rminc
+                    rminc -= self.dmin
+                    if mmols == 1 or abs(rminc - rminb) < self.dmin*0.999 :
+                        is_add = False
+                        rminc = rminb
+                    mmols = 1
+                    if rminc > TINY: mmols = int(TINY + TwoPi * rminc / self.dmin)
+                    if mmols == 1 : break
+                else :
+                    is_add = True
+                    zsorg = zorg0 + rmin * sin(theta * Pi / 180.0) #+ dzorg
+                    rminc = rmin * cos(theta * Pi / 180.0)
+                    mmols = 1
+                    if rminc > TINY: mmols = int(TINY + TwoPi * rminc / self.dmin)
+                if is_bdb and theta0 > 0.0 : theta0 = 0.0
+
+        if not is_blebs :
+            alpha0 = alpha
+            theta0 = theta
+            rminc = rmin
+            mmols = nlring
+            for i in range(nturns) :
+                if not is_capped :
+                    alpha = alpha0*copysign(1.0,zsorg)
+                    theta = theta0*copysign(1.0,zsorg)
+                logger.info(f"{self.__class__.__name__}.make(tube): "
+                            f"Placing {i} ring of {mmols} mols "
+                            f"at zorg = {zsorg}, theta = {theta}, "
+                            f"alpha = {alpha}, rmin = {rmin}")
+                Ring(rint=rminc, dmin=self.dmin, ovec=Vec3(0.0, 0.0, zsorg),
+                     mols_inp=mols_inp, mols_out=mols_out).make(
+                     alpha=alpha, theta=theta, nmols=mmols, frcs=fracs,
+                     is_flatxz=is_flatxz, is_invert=is_invert, mols_order=mols_order)
+                zsorg = zsorg + self.dminis_blebs
+
+        if is_capped :
+        # create a top hemisphere
+            alpha = 0.0
+            if is_blebs :
+                theta = 90.0
+                dthet =-dthet
+                dbmax = 0.0
+                for mset in mols_inp :
+                    dbmax = max(dbmax, mset[0].getBoneRvec().norm())
+                dz0 = zsorg - zorg0
+                zorg0 = zsorg + dz0 + 2.0*dbmax + self.dmin*0.75
+                if is_dbell :
+                    zorg0 = zsorg + dz0 + self.dmin
+                zsorg = zorg0 + rmin
+            else :
+                zorg0 = -zorg0
+                theta = theta0
+                theta+= dthet
+
+            theta0 = theta
+            rmin0 = rmin
+            rminc = rmin0 * cos(theta * Pi / 180.0)
+            mmols = 1
+            if rminc > TINY: mmols = int(TINY + TwoPi * rminc / self.dmin)
+            is_add = True
+            j = 0
+            for i in range(ntcap) :
+                if is_add :
+                    j += 1
+                    logger.info(f"{self.__class__.__name__}.make(cap2): "
+                                f"Placing {j} ring of {mmols} mols "
+                                f"at zorg = {zsorg}, theta = {theta}, "
+                                f"rmin = {rminc}")
+                    Ring(rint=rminc, dmin=self.dmin, ovec=Vec3(0.0, 0.0, zsorg),
+                         mols_inp=mols_inp, mols_out=mols_out, ).make(
+                         alpha=alpha, theta=theta0, nmols=mmols, frcs=fracs, 
+                         is_flatxz=is_flatxz, is_invert=is_invert, mols_order=mols_order)
+                theta += dthet
+                theta0 = theta
+                if is_blebs and theta0 < 0.0 : theta0 += dthet
+                if is_blebs and i >= ntcaps-nturns :
+                    if is_dbell : break
+                    theta0 += dthet
+                    if i > ntcaps-nturns : theta0 =-90.0
+                    rminb  = rminc
+                    rminc -= self.dmin
+                    if mmols == 1 or abs(rminc - rminb) < self.dmin*0.999 :
+                        is_add = False
+                        rminc = rminb
+                    mmols = 1
+                    if rminc > TINY: mmols = int(TINY + TwoPi * rminc / self.dmin)
+                    if mmols == 1 : break
+                else :
+                    is_add = True
+                    zsorg = zorg0 + rmin * sin(theta * Pi / 180.0)
+                    rminc = rmin0 * cos(theta * Pi / 180.0)
+                    mmols = 1
+                    if rminc > TINY: mmols = int(TINY + TwoPi * rminc / self.dmin)
+                if is_bdb and theta0 < 0.0: theta0 = 0.0
+
+    # end of Rod.makeBlebs()
 
 # end of class Rod

@@ -59,7 +59,7 @@ __version__ = "0.2.3 (Beta)"
 
 import math, os
 import logging
-from docopt import docopt
+import argparse
 import numpy as np
 import random
 
@@ -69,6 +69,39 @@ from shapes.basics.functions import timing
 from shapes.basics.utils import LogConfiguration
 
 logger = logging.getLogger("__main__")
+
+
+def parse_args():
+    parser = argparse.ArgumentParser(
+        prog="namd-solvate",
+        description=(
+            "Add water and ions to a bilayer or monolayer structure."
+        ),
+    )
+    parser.add_argument("--inp", dest="inp", default=None,
+                        help="Input pdb and its topology file, separated by a comma")
+    parser.add_argument("--layer_type", dest="layer_type", default=None,
+                        help="Layer type ('bilayer' or 'monolayer')")
+    parser.add_argument("--out", dest="out", default="ionized.pdb",
+                        help="Ionized pdb [default: ionized.pdb]")
+    parser.add_argument("--zlayer", dest="zlayer", default="20.0",
+                        help="Thickness of the z layer [default: 20.0]")
+    parser.add_argument("--cation", dest="cation", default="NA",
+                        help="Species of salt cations")
+    parser.add_argument("--anion", dest="anion", default="CL",
+                        help="Species of salt anions")
+    parser.add_argument("--saltconc", dest="saltconc", default="0.0",
+                        help="Set concentration of salt in solution to <saltconc> mM/L")
+    ns = parser.parse_args()
+    return {
+        "--inp": ns.inp,
+        "--layer_type": ns.layer_type,
+        "--out": ns.out,
+        "--zlayer": ns.zlayer,
+        "--cation": ns.cation,
+        "--anion": ns.anion,
+        "--saltconc": ns.saltconc,
+    }
 
 
 #@timing  # AB: uncomment for thorough benchmarking only
@@ -292,7 +325,7 @@ def main(pdb_file=None, topology=None):
     temp_outfile = "solvated.pdb"
     rcut = 2.5
     curr_dir = os.getcwd()
-    args = docopt(__doc__, version='Naval Fate 2.0')
+    args = parse_args()
     inp = args["--inp"]
     inp_files = inp.split(',')
     file_map = {ext: f for f in inp_files if (ext := f.split('.')[-1]) in ('pdb', 'psf')}

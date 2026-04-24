@@ -778,6 +778,41 @@ class Generator:
 
         return mols_membrane, mols_other
 
+    def _group_extra_as_protein(self):
+        if not hasattr(self, "mols_extra") or not self.mols_extra:
+            return None
+
+        protein = MoleculeSet(
+            0,
+            0,
+            sname="PROT",
+            stype="input",
+        )
+
+        prot_mol = Molecule(
+            mindx=0,
+            aname="PROT",
+            atype="input",
+        )
+
+        natm = 0
+        for molset in self.mols_extra:
+            for mol in molset:
+                for atom in mol:
+                    prot_mol.addItem(
+                        Atom(
+                            aname=atom.name,
+                            atype=atom.type,
+                            aindx=natm,
+                            arvec=atom.rvec,
+                        )
+                    )
+                    natm += 1
+
+        protein.addItem(prot_mol)
+        self.mols_protein = [protein]
+
+
     def _guess_bonds(self) -> None:
         raise NotImplementedError
         ##### - Figuring out bonding connections within molecule(s) - experimental!
@@ -1505,7 +1540,9 @@ class Generator:
                 if molset.name not in membrane_names
             ]
 
-
+            self._group_extra_as_protein()
+            logger.info(f"Protein molsets grouped: {[m.name for m in getattr(self, 'mols_protein', [])]}"
+)
         for idx, name in enumerate(self.opts.molecule.resnames):
             new_set = MoleculeSet(
                 idx,

@@ -83,14 +83,12 @@ class Layer(object):
         mols_inp: list[MoleculeSet] = None,
         mols_out: list[MoleculeSet] = None,
         frcs: list = None,
-        protein_mols=None,
     ):
         self.zsep = zsep
         self.dmin = dmin
         self.nside = nside
         self.layer_type = layer_type
         self.mols_inp = mols_inp
-        self.protein_mols = [] if protein_mols is None else protein_mols
         self.mols_out = mols_out
         self.zsep = zsep
         self.dmin = dmin

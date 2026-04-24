@@ -41,7 +41,7 @@ __author__ = "Andrey Brukhno"
 import os
 import sys
 
-from shapes.basics.defaults import Fill, NL_INDENT
+from shapes.basics.defaults import Fill, NL_INDENT, Defaults
 from shapes.basics.globals import HUGE, TINY, Pi, TwoPi
 from shapes.basics.input import InputParser
 from shapes.basics.options import Options, OptionsSerDes
@@ -146,9 +146,12 @@ def main(argv: list[str] = sys.argv):
         gen = Generator(options)
         gen.read_input()
 
-        if options.protein.file:
-            gen.read_protein_input()
-            logger.info(f"Read protein molecules: {len(gen.protein_mols)}")
+
+        if options.protein.file != Defaults.Input.FILE:
+            gen.read_additional_input(
+            input_options=options.protein,
+            mol_names=("ALL",),
+        )
         gen.generate_shape()
 
         # AB: save options in YAML file with the same base as the main output file

@@ -761,8 +761,22 @@ class Generator:
         self.opts = options
         self.mols_out: list[MoleculeSet] = []
         self.mols_in: list[MoleculeSet] = []
-        self.protein_mols: list[MoleculeSet] = []
         logger.info(f"Created {self.mols_out} - empty (output) list of species")
+
+    def _split_membrane_input(self):
+        membrane_names = set(self.opts.molecule.resnames)
+
+        mols_membrane = [
+            molset for molset in self.mols_in
+            if molset.name in membrane_names
+        ]
+
+        mols_other = [
+            molset for molset in self.mols_in
+            if molset.name not in membrane_names
+        ]
+
+        return mols_membrane, mols_other
 
     def _guess_bonds(self) -> None:
         raise NotImplementedError
@@ -1138,7 +1152,6 @@ class Generator:
     def _gen_bilayer(self) -> None:
         shape = Layer(
             mols_inp=self.mols_in,
-            protein_mols=self.protein_mols,
             mols_out=self.mols_out,
             nside=self.opts.membrane.nside,
             layer_type="bilayer",
@@ -1154,7 +1167,6 @@ class Generator:
     def _gen_monolayer(self) -> None:
         shape = Layer(
             mols_inp=self.mols_in,
-            protein_mols=self.protein_mols,
             mols_out=self.mols_out,
             nside=self.opts.membrane.nside,
             layer_type="monolayer",
@@ -1366,25 +1378,28 @@ class Generator:
         )
         #print(f"\nRead-in Cell = {self.cell}\n")
 
-    def read_protein_input(
+    def read_additional_input(
         self,
-        input_options: Optional[InputOptions] = None,
-        mol_names: Optional[tuple[str, ...]] = None,
+        input_options: InputOptions,
+        mol_names: tuple[str, ...],
         mol_ids: Optional[tuple[int, ...]] = None,
         lenscale: Optional[float] = None,
     ) -> None:
-        if input_options is None:
-            input_options = self.opts.protein
-        if mol_names is None:
-            mol_names = tuple(self.opts.molecule.resnames)
         if mol_ids is None:
             mol_ids = tuple(self.opts.molecule.molids)
         if lenscale is None:
             lenscale = self.opts.base.ldpd
 
-        self.protein_mols = self.reader_handler.read_input(
-            self.cell, input_options, mol_names, mol_ids, lenscale
+        extra_reader = ReaderHandler()
+        extra_mols = extra_reader.read_input(
+            self.cell,
+            input_options,
+            mol_names,
+            mol_ids,
+            lenscale,
         )
+
+        self.mols_in.extend(extra_mols)
 
 
     def generate_smiles(self):
@@ -1474,6 +1489,23 @@ class Generator:
         placer.place()
 
     def generate_shape(self):
+
+        if self.opts.shape.stype.is_bilayer or self.opts.shape.stype.is_monolayer:
+            all_mols_in = self.mols_in
+
+            membrane_names = set(self.opts.molecule.resnames)
+
+            self.mols_in = [
+                molset for molset in all_mols_in
+                if molset.name in membrane_names
+            ]
+
+            self.mols_extra = [
+                molset for molset in all_mols_in
+                if molset.name not in membrane_names
+            ]
+
+
         for idx, name in enumerate(self.opts.molecule.resnames):
             new_set = MoleculeSet(
                 idx,

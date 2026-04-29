@@ -970,8 +970,9 @@ class ShapeOptions(ValidatedAttrs):
             )
             update = True
         elif (
-            self.fill is Fill.RINGS or self.fill is Fill.RINGS0
-        ) and first_value < 0.5 * self.dmin:
+            self.fill is Fill.RINGS or self.fill is Fill.RINGS0 and
+            first_value < 0.5 * self.dmin
+            ):
             first_value = 0.5 * self.dmin
             logger.info(
                 f"Input cavity radius {self.rmin} < 0.5 dmin = {self.dmin} nm "

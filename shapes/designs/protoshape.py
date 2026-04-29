@@ -1749,7 +1749,7 @@ class Rod(Ring):
     # end of Rod.make()
 
     def makeBlebs(self, 
-                  rmin: float  = 0.0, 
+                  rmin: float = 0.0, 
                   alpha: float = 0.0, 
                   theta: float = 0.0, 
                   nlring: int  = 0,
@@ -1765,7 +1765,7 @@ class Rod(Ring):
                   is_capped = True, 
                   ):
         """
-        Generate a Z-alongated molecular structure with two bleb-like cavities.
+        Generate a molecular structure with two bleb-like cavities.
 
         This method creates two hemispherical or bleb-shaped cavities of radius ``rmin`` 
         with their centres placed on the OZ axis symmetrically w.r.t. the XY plane. 
@@ -1779,7 +1779,7 @@ class Rod(Ring):
         ----------
         rmin : float, default=0.0
             Radius of the internal cavities {nm}.
-            If 0.0, uses the instance's ``self.rint`` value.
+            If 0.0, uses the value of ``self.rint``.
         alpha : float, default=0.0
             Initial azimuth angle (in XY plane) for molecule orientation {degrees}.
         theta : float, default=0.0
@@ -1820,10 +1820,10 @@ class Rod(Ring):
         Notes
         -----
         The method generates molecules by:
-        1. Creating bottom cap with rings placed along a spherical surface
+        1. Creating bottom hemisphere with rings placed along a spherical surface
         2. Optionally creating cylindrical body with constant radius rings
-        3. Creating top cap symmetrically
-        4. Molecule order can be fully randomized according to the fractions in ``frcl`` list.
+        3. Creating top hemisphere symmetrically
+        4. Molecule order can be randomized according to the fractions in ``frcl`` list.
         5. The total number of molecules is estimated based on the geometry 
         and is accumulated in ``self.nmols``.
         """

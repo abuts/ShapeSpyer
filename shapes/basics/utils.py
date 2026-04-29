@@ -33,14 +33,13 @@ from shapes.basics.defaults import (
 )
 from shapes.basics.functions import sfx_rval
 from shapes.basics.globals import HUGE, TINY
-from shapes.basics.options import InputOptions, Listener, Options, ShapeType
+from shapes.basics.options import InputOptions, Listener, Options
 from shapes.designs.protolattice import Lattice
 from shapes.designs.protolayer import Layer
 from shapes.designs.protoshape import Ball, Ring, Rod
-# from shapes.designs.protoblebs import RodB
 from shapes.designs.smiles import Smiles, smlFile
 from shapes.ioports import ioconfig, iofield, iogro, iopdb
-from shapes.ioports.ioframe import CellParameters  # , DCDFrame
+from shapes.ioports.ioframe import CellParameters  #, DCDFrame
 from shapes.ioports.ioxyz import read_mol_xyz
 from shapes.stage.protoatom import Atom
 from shapes.stage.protomolecularsystem import MolecularSystem
@@ -1150,7 +1149,7 @@ class Generator:
             frcl=self.opts.molecule.cumulative_fracs,
             is_flatxz=self.opts.flags.fxz,
             is_invert=self.opts.flags.rev,
-            is_dbell=(self.opts.shape.stype == ShapeType.DBELL),
+            is_dbell=(self.opts.shape.stype.is_dbell),
         )
         self._calc_mols_num()
         self.writer_handler.update_nmr_suffix(self.mols_total)
@@ -1357,7 +1356,7 @@ class Generator:
             self._gen_ball(ovec)
 
         elif ( self.opts.shape.stype.is_blebs or 
-               self.opts.shape.stype == ShapeType.DBELL):
+               self.opts.shape.stype.is_dbell ):
             self._gen_blebs(ovec)
 
         elif self.opts.shape.stype.is_rod:

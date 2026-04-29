@@ -520,6 +520,10 @@ class ShapeType(ValidatedAttrs, Enum):
         Is shape type `rod`.
     is_ring : bool
         Is shape type `ring`.
+    is_dbell : bool
+        Is shape type `dbell`.
+    is_blebs : bool
+        Is shape type `blebs`.
     ishape : bool
         Numeric value for the shape type.
     """
@@ -539,6 +543,8 @@ class ShapeType(ValidatedAttrs, Enum):
     BILAYER = 8
     MONOLAYER = -8
     MIX = 4
+    BLEBS = 9
+    DBELL = -9
 
     def __init__(self, *args) -> None:
         """Initializes the object with the default values."""
@@ -716,6 +722,28 @@ class ShapeType(ValidatedAttrs, Enum):
             Is shape type `ring`.
         """
         return self.name == "RING"
+
+    @property
+    def is_dbell(self) -> bool:
+        """Check if the shape type is `dbell`.
+
+        Returns
+        -------
+        bool
+            Is shape type `dbell`.
+        """
+        return self.name == "DBELL"
+
+    @property
+    def is_blebs(self) -> bool:
+        """Check if the shape type is `blebs`.
+
+        Returns
+        -------
+        bool
+            Is shape type `blebs`.
+        """
+        return self.name == "BLEBS"
 
     @property
     def ishape(self) -> int:
@@ -942,8 +970,9 @@ class ShapeOptions(ValidatedAttrs):
             )
             update = True
         elif (
-            self.fill is Fill.RINGS or self.fill is Fill.RINGS0
-        ) and first_value < 0.5 * self.dmin:
+            self.fill is Fill.RINGS or self.fill is Fill.RINGS0 and
+            first_value < 0.5 * self.dmin
+            ):
             first_value = 0.5 * self.dmin
             logger.info(
                 f"Input cavity radius {self.rmin} < 0.5 dmin = {self.dmin} nm "

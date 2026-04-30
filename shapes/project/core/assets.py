@@ -26,10 +26,9 @@ Ions
     A collection class for managing Ion objects.
 """
 
-
 import logging
 from pathlib import Path
-from typing import Any, TypeVar
+from typing import Any, Self, TypeVar
 
 import nglview
 
@@ -70,6 +69,7 @@ class BaseAsset(BaseItem):
     export(export_path)
         Exports the asset to the specified path.
     """
+
     def __init__(
         self,
         paths: list[str | Path] | tuple[str | Path, ...] | None = None,
@@ -91,7 +91,7 @@ class BaseAsset(BaseItem):
         self._manager.prepare_path(self.__class__.__name__, self.name)
 
         if paths is not None:
-            self.paths = [item for item in paths]
+            self.paths = list(paths)
 
     def __str__(self) -> str:
         """Generate a string representation of the object.
@@ -107,11 +107,8 @@ class BaseAsset(BaseItem):
         """
         attrs = {key: getattr(self, key) for key in self._attr_param_map}
         attrs = [
-            attr_value 
-            if isinstance(attr_value, BaseCollection) 
-            else f"{attr_name}: {attr_value}"
-            for attr_name, attr_value 
-            in attrs.items()
+            attr_value if isinstance(attr_value, BaseCollection) else f"{attr_name}: {attr_value}"
+            for attr_name, attr_value in attrs.items()
         ]
         attrs = "\n- ".join(map(str, attrs))
         attrs_msg = f" with\n- {attrs}" if attrs else ""
@@ -138,7 +135,7 @@ class BaseAsset(BaseItem):
         return object.__setattr__(self, name, value)
 
     @classmethod
-    def load(cls: type[_BaseAsset], name: str) -> _BaseAsset:
+    def load(cls, name: str) -> Self:
         """Load an asset by its name and initialize an instance with the asset's
         metadata.
 
@@ -155,8 +152,9 @@ class BaseAsset(BaseItem):
         item_metadata = AppFileManager().load_asset_from_lib(cls.__name__, name)
         return cls(**item_metadata)
 
-    def save(self):
-        raise NotImplementedError("The object has to be serializable to implement .save")
+    def save(self) -> None:
+        err_msg = "The object has to be serializable to implement .save"
+        raise NotImplementedError(err_msg)
 
     def change_manager(self, manager: BaseFileManager) -> None:
         """Updates the file manager for the current asset and its attribute
@@ -250,27 +248,28 @@ class BaseAsset(BaseItem):
         self._name = value
 
 
-class Solvent(BaseAsset): ...
-"""Solvent asset class.
+class Solvent(BaseAsset):
+    """Solvent asset class.
 
-This class represents a solvent asset, inheriting from the BaseAsset class. It
-does not add any additional attributes or methods, but serves as a specific type
-of asset that can be used within the asset management system. The Solvent class
-can be instantiated and managed like any other asset, with the ability to load,
-save, export, and manage file paths through the inherited functionality from
-BaseAsset.
-"""
+    This class represents a solvent asset, inheriting from the BaseAsset class. It
+    does not add any additional attributes or methods, but serves as a specific type
+    of asset that can be used within the asset management system. The Solvent class
+    can be instantiated and managed like any other asset, with the ability to load,
+    save, export, and manage file paths through the inherited functionality from
+    BaseAsset.
+    """
 
 
-class Ion(BaseAsset): ...
-"""Ion asset class.
+class Ion(BaseAsset):
+    """Ion asset class.
 
-This class represents an ion asset, inheriting from the BaseAsset class. It does
-not add any additional attributes or methods, but serves as a specific type of
-asset that can be used within the asset management system. The Ion class can be
-instantiated and managed like any other asset, with the ability to load, save,
-export, and manage file paths through the inherited functionality from BaseAsset.
-"""
+    This class represents an ion asset, inheriting from the BaseAsset class. It does
+    not add any additional attributes or methods, but serves as a specific type of
+    asset that can be used within the asset management system. The Ion class can be
+    instantiated and managed like any other asset, with the ability to load, save,
+    export, and manage file paths through the inherited functionality from BaseAsset.
+    """
+
 
 class Component(BaseAsset):
     """Represents a component with associated structural and topological data.
@@ -314,6 +313,7 @@ class Component(BaseAsset):
         is available. Supports Jupyter Notebook environments. Logs a warning if
         no structure file is found.
     """
+
     def __init__(
         self,
         number_of_atoms: int = 0,
@@ -425,22 +425,22 @@ class Component(BaseAsset):
             return None
 
 
-class Lipid(Component): ...
-"""Lipid class representing a specific type of component.
+class Lipid(Component):
+    """Lipid class representing a specific type of component.
 
-This class is used to model lipids within the system. This class is used when
-loading lipids from the library, allowing for specialized handling of lipid-
-related data and functionality.
-"""
+    This class is used to model lipids within the system. This class is used when
+    loading lipids from the library, allowing for specialized handling of lipid-
+    related data and functionality.
+    """
 
 
-class Surfactant(Component): ...
-"""Surfactant class representing a specific type of component.
+class Surfactant(Component):
+    """Surfactant class representing a specific type of component.
 
-This class is used to model surfactants within the system. This class is used when
-loading surfactants from the library, allowing for specialized handling of
-surfactant- related data and functionality.
-"""
+    This class is used to model surfactants within the system. This class is used when
+    loading surfactants from the library, allowing for specialized handling of
+    surfactant- related data and functionality.
+    """
 
 
 class BaseAssetCollection(BaseCollection[_BaseAsset]):
@@ -470,6 +470,7 @@ class BaseAssetCollection(BaseCollection[_BaseAsset]):
         The file manager associated with the collection. Defaults to an instance of
         `AppFileManager`.
     """
+
     def __init__(self, **kwargs: Any) -> None:
         """Initializes the instance and sets up the application file manager.
 
@@ -551,6 +552,7 @@ class Components(BaseAssetCollection[Component]):
         The `uniques` keyword argument determines whether the collection
         enforces unique elements. Defaults to `True`.
     """
+
     def __init__(self, **kwargs: Any) -> None:
         """Initializes the object with the given keyword arguments.
 
@@ -585,12 +587,14 @@ class Ions(BaseAssetCollection[Ion]):
     match_structure_components : bool
         Indicates whether the structure components of the ions should match.
     """
+
     def __init__(
-            self, 
-            amount_of_pairs: int = 0,
-            match_structure_components: bool = False,
-            **kwargs: Any,
-        ) -> None:
+        self,
+        amount_of_pairs: int = 0,
+        *,
+        match_structure_components: bool = False,
+        **kwargs: Any,
+    ) -> None:
         """Initialize the object with the specified parameters.
 
         Parameters

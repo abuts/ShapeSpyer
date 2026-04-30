@@ -37,19 +37,19 @@ def lamellae(components: Components) -> Lamellae:
 class TestFractions:
     def test_empty(self, component: Component, components: Components) -> None:
         components.append(component)
-        fractions = Fractions(components, False)
+        fractions = Fractions(components, empty=False)
 
         assert fractions.get(component.name)
 
     def test_non_empty(self, component: Component, components: Components) -> None:
         components.append(component)
-        fractions = Fractions(components, True)
+        fractions = Fractions(components, empty=True)
 
         assert fractions.get(component.name) is None
 
     def test_set_component(self, component: Component, components: Components) -> None:
         components.append(component)
-        fractions = Fractions(components, True)
+        fractions = Fractions(components, empty=True)
 
         fractions[component] = 42
 
@@ -57,7 +57,7 @@ class TestFractions:
 
     def test_set_name(self, component: Component, components: Components) -> None:
         components.append(component)
-        fractions = Fractions(components, True)
+        fractions = Fractions(components, empty=True)
 
         fractions[component.name] = 42
 
@@ -66,14 +66,14 @@ class TestFractions:
     def test_set_name_missing(
         self, component: Component, components: Components
     ) -> None:
-        fractions = Fractions(components, True)
+        fractions = Fractions(components, empty=True)
 
         with pytest.raises(ValueError):
             fractions[component.name] = 42
 
     def test_get_present(self, component: Component, components: Components) -> None:
         components.append(component)
-        fractions = Fractions(components, True)
+        fractions = Fractions(components, empty=True)
         fractions[component.name] = 42
 
         assert fractions.get(component)
@@ -82,7 +82,7 @@ class TestFractions:
         self, component: Component, components: Components
     ) -> None:
         components.append(component)
-        fractions = Fractions(components, True)
+        fractions = Fractions(components, empty=True)
         fractions[component] = 42
         test_default = 12
 
@@ -90,7 +90,7 @@ class TestFractions:
 
     def test_get_missing(self, component: Component, components: Components) -> None:
         components.append(component)
-        fractions = Fractions(components, True)
+        fractions = Fractions(components, empty=True)
 
         assert fractions.get(component) is None
 
@@ -98,7 +98,7 @@ class TestFractions:
         self, component: Component, components: Components
     ) -> None:
         components.append(component)
-        fractions = Fractions(components, True)
+        fractions = Fractions(components, empty=True)
         test_default = 42
 
         assert fractions.get(component, test_default) == test_default
@@ -107,7 +107,7 @@ class TestFractions:
         self, component: Component, components: Components
     ) -> None:
         components.append(component)
-        fractions = Fractions(components, True)
+        fractions = Fractions(components, empty=True)
         fractions[component.name] = 42
 
         assert fractions.get(component.name)
@@ -116,7 +116,7 @@ class TestFractions:
         self, component: Component, components: Components
     ) -> None:
         components.append(component)
-        fractions = Fractions(components, True)
+        fractions = Fractions(components, empty=True)
         fractions[component] = 42
         test_default = 12
 
@@ -129,7 +129,7 @@ class TestFractions:
         self, component: Component, components: Components
     ) -> None:
         components.append(component)
-        fractions = Fractions(components, True)
+        fractions = Fractions(components, empty=True)
 
         assert fractions.get(component.name) is None
 
@@ -137,21 +137,21 @@ class TestFractions:
         self, component: Component, components: Components
     ) -> None:
         components.append(component)
-        fractions = Fractions(components, True)
+        fractions = Fractions(components, empty=True)
         test_default = 42
 
         assert fractions.get(component.name, test_default) == test_default
 
     def test_getitem_present(self, component: Component, components: Components) -> None:
         components.append(component)
-        fractions = Fractions(components, True)
+        fractions = Fractions(components, empty=True)
         fractions[component.name] = 42
 
         assert fractions[component]
 
     def test_getitem_missing(self, component: Component, components: Components) -> None:
         components.append(component)
-        fractions = Fractions(components, True)
+        fractions = Fractions(components, empty=True)
 
         with pytest.raises(KeyError):
             fractions[component]
@@ -160,7 +160,7 @@ class TestFractions:
         self, component: Component, components: Components
     ) -> None:
         components.append(component)
-        fractions = Fractions(components, True)
+        fractions = Fractions(components, empty=True)
         fractions[component.name] = 42
 
         assert fractions[component.name]
@@ -169,14 +169,14 @@ class TestFractions:
         self, component: Component, components: Components
     ) -> None:
         components.append(component)
-        fractions = Fractions(components, True)
+        fractions = Fractions(components, empty=True)
 
         with pytest.raises(KeyError):
             fractions[component.name]
 
     def test_del_missing(self, component: Component, components: Components) -> None:
         components.append(component)
-        fractions = Fractions(components, True)
+        fractions = Fractions(components, empty=True)
 
         del fractions[component]
 
@@ -184,7 +184,7 @@ class TestFractions:
 
     def test_del_present(self, component: Component, components: Components) -> None:
         components.append(component)
-        fractions = Fractions(components, True)
+        fractions = Fractions(components, empty=True)
         fractions[component] = 42
 
         del fractions[component]
@@ -195,7 +195,7 @@ class TestFractions:
         self, component: Component, components: Components
     ) -> None:
         components.append(component)
-        fractions = Fractions(components, True)
+        fractions = Fractions(components, empty=True)
 
         del fractions[component.name]
 
@@ -205,7 +205,7 @@ class TestFractions:
         self, component: Component, components: Components
     ) -> None:
         components.append(component)
-        fractions = Fractions(components, True)
+        fractions = Fractions(components, empty=True)
         fractions[component] = 42
 
         del fractions[component.name]
@@ -214,7 +214,7 @@ class TestFractions:
 
     def test_remove_missing(self, component: Component, components: Components) -> None:
         components.append(component)
-        fractions = Fractions(components, True)
+        fractions = Fractions(components, empty=True)
 
         fractions.remove(component)
 
@@ -222,7 +222,7 @@ class TestFractions:
 
     def test_remove_present(self, component: Component, components: Components) -> None:
         components.append(component)
-        fractions = Fractions(components, True)
+        fractions = Fractions(components, empty=True)
         fractions[component] = 42
 
         fractions.remove(component)
@@ -233,7 +233,7 @@ class TestFractions:
         self, component: Component, components: Components
     ) -> None:
         components.append(component)
-        fractions = Fractions(components, True)
+        fractions = Fractions(components, empty=True)
 
         fractions.remove(component.name)
 
@@ -243,7 +243,7 @@ class TestFractions:
         self, component: Component, components: Components
     ) -> None:
         components.append(component)
-        fractions = Fractions(components, True)
+        fractions = Fractions(components, empty=True)
         fractions[component.name] = 42
 
         fractions.remove(component.name)
@@ -399,7 +399,7 @@ class TestLayers:
     ) -> None:
         layers.add(empty=False)
 
-        assert layers[0].fractions == Fractions(components, True)
+        assert layers[0].fractions == Fractions(components, empty=True)
 
     def test_iterate(self, layers: Layers) -> None:
         layers.add(2)

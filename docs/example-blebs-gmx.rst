@@ -181,3 +181,11 @@ sweetspot on their own. The image below illustrates the outcome.
     rings included in the mid-region), so the structure will look 
     incomplete. It is clear though that in the given case one needs 
     to increase the value above ``-t 6``.
+
+To illustrate a practical application of the bleb structures, 
+below we show an example of a plausible multicomponent bleb LNP 
+where one of the blebs contains lipid vesicles in FCC arrangement, 
+whereas the other one can be loaded with some cargo like a drug or mRNA.
+
+.. image:: images/blebs2-lfcc10_LNP_combi_Ycut-LW_800x610.png
+   :alt: Blebs_LNP_combi

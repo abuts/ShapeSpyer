@@ -396,5 +396,18 @@ With options ``--stype='lhcp' --nl 2,2,1 --offset=[0,0,0] --rcut=1.25``:
   The users are encouraged to try different combinations of the above options to 
   achieve the results suited for their purposes.
 
+To illustrate a practical application of the lattice cutouts, below we show an example 
+of a plausible multicomponent LNP containing inverted lipid vesicles in FCC arrangement.
+
+.. image:: images/shell-lfcc13_LNP_combi_Zcut-LW_650x650.png
+   :alt: Blebs_LNP_combi
+
+Yet another example is a plausible multicomponent 'bleb' LNP structure, 
+where one of the blebs contains lipid vesicles in FCC arrangement, 
+whereas the other one can be loaded with some cargo like a drug or mRNA.
+
+.. image:: images/blebs2-lfcc10_LNP_combi_Ycut-LW_800x610.png
+   :alt: Blebs_LNP_combi
+
 ...
 

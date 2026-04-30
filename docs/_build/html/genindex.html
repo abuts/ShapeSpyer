@@ -53,6 +53,7 @@
 <li class="toctree-l1"><a class="reference internal" href="example-popc-chol-gmx.html"><strong>GMX: Relative Placement of Lipids</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="example-lips-ves-gmx.html"><strong>GMX: Mixed Lipid Vesicle</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="example-dopc-etoh-gmx.html"><strong>GMX: DOPC vesicle in Water + Ethanol</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-blebs-gmx.html"><strong>GMX: Generating Bleb structures</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="example-dppc-dlf2gmx.html"><strong>GMX: Inputs from DL_FIELD</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="example-cg-dopc-gmx.html"><strong>GMX: Coarse-grain DOPC Bilayer</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="example-popc-namd.html"><strong>NAMD: Planar Lipid Bilayers</strong></a></li>
@@ -279,6 +280,8 @@
       </ul></li>
       <li><a href="backup/2026-March/basics.html#shapes.basics.options.ShapeType.BILAYER">BILAYER (shapes.basics.options.ShapeType attribute)</a>, <a href="basics.html#shapes.basics.options.ShapeType.BILAYER">[1]</a>
 </li>
+      <li><a href="backup/2026-March/basics.html#shapes.basics.options.ShapeType.BLEBS">BLEBS (shapes.basics.options.ShapeType attribute)</a>, <a href="basics.html#shapes.basics.options.ShapeType.BLEBS">[1]</a>
+</li>
       <li><a href="backup/2026-March/ioports.html#shapes.ioports.iotraj.DLMHISTORYTrajectory.bonds">bonds (shapes.ioports.iotraj.DLMHISTORYTrajectory property)</a>, <a href="ioports.html#shapes.ioports.iotraj.DLMHISTORYTrajectory.bonds">[1]</a>
 </li>
       <li><a href="backup/2026-March/basics.html#shapes.basics.defaults.Defaults.Input.BOX">BOX (shapes.basics.defaults.Defaults.Input attribute)</a>, <a href="basics.html#shapes.basics.defaults.Defaults.Input.BOX">[1]</a>
@@ -427,6 +430,8 @@
       </ul></li>
       <li><a href="backup/2026-March/basics.html#shapes.basics.options.SmilesOptions.dbcis">dbcis (shapes.basics.options.SmilesOptions attribute)</a>, <a href="basics.html#shapes.basics.options.SmilesOptions.dbcis">[1]</a>
 </li>
+      <li><a href="backup/2026-March/basics.html#shapes.basics.options.ShapeType.DBELL">DBELL (shapes.basics.options.ShapeType attribute)</a>, <a href="basics.html#shapes.basics.options.ShapeType.DBELL">[1]</a>
+</li>
       <li><a href="backup/2026-March/ioports.html#shapes.ioports.ioframe.DCDFrame">DCDFrame (class in shapes.ioports.ioframe)</a>, <a href="ioports.html#shapes.ioports.ioframe.DCDFrame">[1]</a>
 </li>
       <li><a href="backup/2026-March/ioports.html#shapes.ioports.iotraj.DCDTrajectory">DCDTrajectory (class in shapes.ioports.iotraj)</a>, <a href="ioports.html#shapes.ioports.iotraj.DCDTrajectory">[1]</a>
@@ -461,10 +466,10 @@
 </li>
       <li><a href="backup/2026-March/basics.html#shapes.basics.input.InputParser.DENSITIES_ARGS">DENSITIES_ARGS (shapes.basics.input.InputParser attribute)</a>, <a href="basics.html#shapes.basics.input.InputParser.DENSITIES_ARGS">[1]</a>
 </li>
-      <li><a href="backup/2026-March/basics.html#shapes.basics.defaults.SerDesKeys.DENSITY">DENSITY (shapes.basics.defaults.SerDesKeys attribute)</a>, <a href="basics.html#shapes.basics.defaults.SerDesKeys.DENSITY">[1]</a>
-</li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="backup/2026-March/basics.html#shapes.basics.defaults.SerDesKeys.DENSITY">DENSITY (shapes.basics.defaults.SerDesKeys attribute)</a>, <a href="basics.html#shapes.basics.defaults.SerDesKeys.DENSITY">[1]</a>
+</li>
       <li><a href="backup/2026-March/basics.html#shapes.basics.options.DensityOptions">DensityOptions (class in shapes.basics.options)</a>, <a href="basics.html#shapes.basics.options.DensityOptions">[1]</a>
 </li>
       <li><a href="backup/2026-March/basics.html#shapes.basics.options.OptionsSerDes.deserialize">deserialize() (shapes.basics.options.OptionsSerDes static method)</a>, <a href="basics.html#shapes.basics.options.OptionsSerDes.deserialize">[1]</a>
@@ -1069,11 +1074,15 @@
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="backup/2026-March/basics.html#shapes.basics.options.ShapeType.is_bilayer">is_bilayer (shapes.basics.options.ShapeType property)</a>, <a href="basics.html#shapes.basics.options.ShapeType.is_bilayer">[1]</a>
 </li>
+      <li><a href="backup/2026-March/basics.html#shapes.basics.options.ShapeType.is_blebs">is_blebs (shapes.basics.options.ShapeType property)</a>, <a href="basics.html#shapes.basics.options.ShapeType.is_blebs">[1]</a>
+</li>
       <li><a href="backup/2026-March/basics.html#shapes.basics.defaults.Defaults.Input.IS_CELL">IS_CELL (shapes.basics.defaults.Defaults.Input attribute)</a>, <a href="basics.html#shapes.basics.defaults.Defaults.Input.IS_CELL">[1]</a>
 </li>
       <li><a href="backup/2026-March/ioports.html#shapes.ioports.iotraj.DCDTrajectory.is_cell_var">is_cell_var (shapes.ioports.iotraj.DCDTrajectory property)</a>, <a href="ioports.html#shapes.ioports.iotraj.DCDTrajectory.is_cell_var">[1]</a>
 </li>
       <li><a href="backup/2026-March/basics.html#shapes.basics.options.InputOptions.is_config">is_config (shapes.basics.options.InputOptions property)</a>, <a href="basics.html#shapes.basics.options.InputOptions.is_config">[1]</a>
+</li>
+      <li><a href="backup/2026-March/basics.html#shapes.basics.options.ShapeType.is_dbell">is_dbell (shapes.basics.options.ShapeType property)</a>, <a href="basics.html#shapes.basics.options.ShapeType.is_dbell">[1]</a>
 </li>
       <li><a href="backup/2026-March/basics.html#shapes.basics.options.InputOptions.is_dlm">is_dlm (shapes.basics.options.InputOptions property)</a>, <a href="basics.html#shapes.basics.options.InputOptions.is_dlm">[1]</a>
 </li>
@@ -1233,6 +1242,8 @@
         <li><a href="backup/2026-March/designs.html#shapes.designs.protoshape.Rod.make">(shapes.designs.protoshape.Rod method)</a>, <a href="designs.html#shapes.designs.protoshape.Rod.make">[1]</a>
 </li>
       </ul></li>
+      <li><a href="backup/2026-March/designs.html#shapes.designs.protoshape.Rod.makeBlebs">makeBlebs() (shapes.designs.protoshape.Rod method)</a>, <a href="designs.html#shapes.designs.protoshape.Rod.makeBlebs">[1]</a>
+</li>
       <li><a href="backup/2026-March/designs.html#shapes.designs.protoshape.Ball.makeFibo">makeFibo() (shapes.designs.protoshape.Ball method)</a>, <a href="designs.html#shapes.designs.protoshape.Ball.makeFibo">[1]</a>
 </li>
       <li><a href="backup/2026-March/designs.html#shapes.designs.protoshape.Ball.makeRings">makeRings() (shapes.designs.protoshape.Ball method)</a>, <a href="designs.html#shapes.designs.protoshape.Ball.makeRings">[1]</a>

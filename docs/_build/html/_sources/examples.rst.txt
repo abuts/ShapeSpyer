@@ -131,6 +131,8 @@ Test-bed case studies are provided for surfactants in aqueous solution:
 
 - :doc:`GMX_DOPC_ETOH <example-dopc-etoh-gmx>`
 
+- :doc:`GMX_BLEBS <example-blebs-gmx>`
+
 - :doc:`DLF2GMX_DPPC <example-dppc-dlf2gmx>`
 
 - :doc:`GMX_CG_DOPC <example-cg-dopc-gmx>`

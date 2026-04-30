@@ -512,6 +512,8 @@ of shape.layers property and more complicated layer creation logic.</p>
 <li><p><strong>is_waves</strong> (<em>bool</em>) – Is shape type <cite>waves</cite>.</p></li>
 <li><p><strong>is_rod</strong> (<em>bool</em>) – Is shape type <cite>rod</cite>.</p></li>
 <li><p><strong>is_ring</strong> (<em>bool</em>) – Is shape type <cite>ring</cite>.</p></li>
+<li><p><strong>is_dbell</strong> (<em>bool</em>) – Is shape type <cite>dbell</cite>.</p></li>
+<li><p><strong>is_blebs</strong> (<em>bool</em>) – Is shape type <cite>blebs</cite>.</p></li>
 <li><p><strong>ishape</strong> (<em>bool</em>) – Numeric value for the shape type.</p></li>
 </ul>
 </dd>
@@ -589,6 +591,16 @@ of shape.layers property and more complicated layer creation logic.</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="shapes.basics.options.ShapeType.MIX">
 <span class="sig-name descname"><span class="pre">MIX</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">4</span></span><a class="headerlink" href="#shapes.basics.options.ShapeType.MIX" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="shapes.basics.options.ShapeType.BLEBS">
+<span class="sig-name descname"><span class="pre">BLEBS</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">9</span></span><a class="headerlink" href="#shapes.basics.options.ShapeType.BLEBS" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="shapes.basics.options.ShapeType.DBELL">
+<span class="sig-name descname"><span class="pre">DBELL</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">-9</span></span><a class="headerlink" href="#shapes.basics.options.ShapeType.DBELL" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py property">
@@ -767,6 +779,34 @@ of shape.layers property and more complicated layer creation logic.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
 <dd class="field-odd"><p>Is shape type <cite>ring</cite>.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="shapes.basics.options.ShapeType.is_dbell">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">is_dbell</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><a class="headerlink" href="#shapes.basics.options.ShapeType.is_dbell" title="Link to this definition"></a></dt>
+<dd><p>Check if the shape type is <cite>dbell</cite>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Is shape type <cite>dbell</cite>.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="shapes.basics.options.ShapeType.is_blebs">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">is_blebs</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><a class="headerlink" href="#shapes.basics.options.ShapeType.is_blebs" title="Link to this definition"></a></dt>
+<dd><p>Check if the shape type is <cite>blebs</cite>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Is shape type <cite>blebs</cite>.</p>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
 <dd class="field-even"><p>bool</p>

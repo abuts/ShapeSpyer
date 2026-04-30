@@ -156,8 +156,11 @@ def main(argv: list[str] = sys.argv):
         logger.exception(e)
         sys.exit(2)
 
-    os.rename(log_file, f"{gen.writer_handler.dfout}.log")
-    os.rename(inp_dump_file, f"{gen.writer_handler.dfout}.inp.yaml")
+    try:
+        os.rename(log_file, f"{gen.writer_handler.dfout}.log")
+        os.rename(inp_dump_file, f"{gen.writer_handler.dfout}.inp.yaml")
+    except PermissionError as e:
+        logger.warning("Unable to rename log file, no permission")
 # end of main(argv)
 
 

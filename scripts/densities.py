@@ -38,7 +38,11 @@ def main(argv: list[str] = sys.argv):
         logger.exception(e)
         sys.exit(2)
 
-    os.rename(log_file, f"{gen.writer_handler.dfout}.log")
+    try:
+        os.rename(log_file, f"{gen.writer_handler.dfout}.log")
+    except PermissionError as e:
+        logger.warning("Unable to rename log file, no permission")
+
 
 if __name__ == "__main__":
     main()

@@ -116,7 +116,7 @@ doc = [
 ]
 
 [tool.ruff]
-target-version = "py313"
+target-version = "py311"
 line-length = 99
 indent-width = 4
 preview = true    # Enable new rules that are not yet stable, like DOC
@@ -131,6 +131,9 @@ max-args = 12
 max-line-length = 99
 max-doc-length = 99
 
+[tool.ruff.lint.mccabe]
+# Flag errors (`C901`) whenever the complexity level exceeds 5.
+max-complexity = 12
 
 [tool.ruff.lint]
 select = [
@@ -169,7 +172,6 @@ select = [
   "FA",    # https://docs.astral.sh/ruff/rules/#flake8-future-annotations-fa
   "FBT",   # https://docs.astral.sh/ruff/rules/#flake8-boolean-trap-fbt
   "FIX",   # https://docs.astral.sh/ruff/rules/#flake8-fixme-fix
-  "G",     # https://docs.astral.sh/ruff/rules/#flake8-logging-format-g
   "ICN",   # https://docs.astral.sh/ruff/rules/#flake8-import-conventions-icn
   "INP",   # https://docs.astral.sh/ruff/rules/#flake8-no-pep420-inp
   "ISC",   # https://docs.astral.sh/ruff/rules/#flake8-implicit-str-concat-isc
@@ -230,12 +232,15 @@ ignore = [
   # bugged, flags keyword args as positional
   "PLR0917", # https://docs.astral.sh/ruff/rules/too-many-positional-arguments
   "FBT001",  # https://docs.astral.sh/ruff/rules/boolean-type-hint-positional-argument
-  # against python dzen: Explicit is better than implicit.
+  # against python zen: Explicit is better than implicit.
   "SIM118", # https://docs.astral.sh/ruff/rules/in-dict-keys
   # if-elif-...-else is easier to read if they check for similar properties/characteristics
   # even with return/continue statements in between
   "RET505", # https://docs.astral.sh/ruff/rules/superfluous-else-return
   "RET507", # https://docs.astral.sh/ruff/rules/superfluous-else-continue
+  # Ignore logging formatting, because we don't use predefined extra kwargs, but also
+  # f-strings across all code is uniform, and it doesn't eat too much resources to format them
+  "G",     # https://docs.astral.sh/ruff/rules/#flake8-logging-format-g
 ]
 
 # Ignore specific rules in certain files or directories
@@ -251,55 +256,6 @@ ignore = [
 "docs/**" = [
   "INP001", # https://docs.astral.sh/ruff/rules/implicit-namespace-package/
   "T201",   # https://docs.astral.sh/ruff/rules/print/
-]
-"shapes/project/**" = [
-  # Various rules
-  "C90",  # https://docs.astral.sh/ruff/rules/#mccabe-c90
-  "F",    # https://docs.astral.sh/ruff/rules/#pyflakes-f
-  "FLY",  # https://docs.astral.sh/ruff/rules/#flynt-fly
-  "FURB", # https://docs.astral.sh/ruff/rules/#refurb-furb
-  "I",    # https://docs.astral.sh/ruff/rules/#isort-i
-  "N",    # https://docs.astral.sh/ruff/rules/#pep8-naming-n
-  "NPY",  # https://docs.astral.sh/ruff/rules/#numpy-specific-rules-npy
-  "PGH",  # https://docs.astral.sh/ruff/rules/#pygrep-hooks-pgh
-  "PERF", # https://docs.astral.sh/ruff/rules/#perflint-perf
-  "RUF",  # https://docs.astral.sh/ruff/rules/#ruff-specific-rules-ruf
-  "TRY",  # https://docs.astral.sh/ruff/rules/#tryceratops-try
-  "UP",   # https://docs.astral.sh/ruff/rules/#pyupgrade-up
-  # pycodestyle (E, W) rules
-  "E", # https://docs.astral.sh/ruff/rules/#error-e
-  "W", # https://docs.astral.sh/ruff/rules/#warning-w
-  # Pylint (PL) rules
-  "PLC", # https://docs.astral.sh/ruff/rules/#convention-plc
-  "PLE", # https://docs.astral.sh/ruff/rules/#error-ple
-  "PLR", # https://docs.astral.sh/ruff/rules/#refactor-plr
-  "PLW", # https://docs.astral.sh/ruff/rules/#warning-plw
-  # flake8 rules
-  "A",     # https://docs.astral.sh/ruff/rules/#flake8-builtins-a
-  "ANN",   # https://docs.astral.sh/ruff/rules/#flake8-annotations-ann
-  "ARG",   # https://docs.astral.sh/ruff/rules/#flake8-unused-arguments-arg
-  "ASYNC", # https://docs.astral.sh/ruff/rules/#flake8-async-async
-  "B",     # https://docs.astral.sh/ruff/rules/#flake8-bugbear-b
-  "BLE",   # https://docs.astral.sh/ruff/rules/#flake8-blind-except-ble
-  "C4",    # https://docs.astral.sh/ruff/rules/#flake8-comprehensions-c4
-  "COM",   # https://docs.astral.sh/ruff/rules/#flake8-commas-com
-  "DTZ",   # https://docs.astral.sh/ruff/rules/#flake8-datetimez-dtz
-  "EM",    # https://docs.astral.sh/ruff/rules/#flake8-errmsg-em
-  "FA",    # https://docs.astral.sh/ruff/rules/#flake8-future-annotations-fa
-  "FBT",   # https://docs.astral.sh/ruff/rules/#flake8-boolean-trap-fbt
-  "FIX",   # https://docs.astral.sh/ruff/rules/#flake8-fixme-fix
-  "G",     # https://docs.astral.sh/ruff/rules/#flake8-logging-format-g
-  "ICN",   # https://docs.astral.sh/ruff/rules/#flake8-import-conventions-icn
-  "INP",   # https://docs.astral.sh/ruff/rules/#flake8-no-pep420-inp
-  "ISC",   # https://docs.astral.sh/ruff/rules/#flake8-implicit-str-concat-isc
-  "LOG",   # https://docs.astral.sh/ruff/rules/#flake8-logging-log
-  "PIE",   # https://docs.astral.sh/ruff/rules/#flake8-pie-pie
-  "PT",    # https://docs.astral.sh/ruff/rules/#flake8-pytest-style-pt
-  "PTH",   # https://docs.astral.sh/ruff/rules/#flake8-use-pathlib-pth
-  "PYI",   # https://docs.astral.sh/ruff/rules/#flake8-pyi-pyi
-  # "RET",   # https://docs.astral.sh/ruff/rules/#flake8-return-ret
-  "SLF",   # https://docs.astral.sh/ruff/rules/#flake8-self-slf
-  "TD",    # https://docs.astral.sh/ruff/rules/#flake8-todos-td
 ]
 
 [tool.pydoclint]

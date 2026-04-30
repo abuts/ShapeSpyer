@@ -31,13 +31,14 @@ class Layer(BaseItem):
 
     @typechecked
     def __init__(
-        self, 
-        components: Components, 
-        empty: bool = True, 
-        fractions: Fractions | None = None, 
+        self,
+        components: Components,
+        fractions: Fractions | None = None,
         dmin: float | None = None,
         rmin: float | None = None,
-        **kwargs
+        *,
+        empty: bool = True,
+        **kwargs: Any,
     ) -> None:
         """Initialize the object.
 
@@ -59,7 +60,7 @@ class Layer(BaseItem):
         super().__init__(**kwargs)
         self.components = components
         if fractions is None:
-            self.fractions = Fractions(self.components, empty)
+            self.fractions = Fractions(self.components, empty=empty)
         else:
             self.fractions = fractions
         self.dmin = dmin
@@ -75,18 +76,6 @@ class Layer(BaseItem):
     def __repr__(self) -> str:
         """Custom representation of the object."""
         return str(self)
-
-    def __eq__(self, other: Any) -> bool:
-        """Comparison method.
-
-        True if both objects are `Layer` and have matching fractions, dmin and rmin.
-        """
-        return (
-            isinstance(other, type(self))
-            and self.dmin == other.dmin
-            and self.rmin == other.rmin
-            and self.fractions == other.fractions
-        )
 
     @typechecked
     def add_component(self, component: Component) -> None:
@@ -141,11 +130,12 @@ class Lamella(BaseItem):
     def __init__(
         self,
         components: Components,
-        empty: bool = True,
-        symmetric: bool = True,
         inner_leaflet: Layer | None = None,
         outer_leaflet: Layer | None = None,
-        **kwargs,
+        *,
+        empty: bool = True,
+        symmetric: bool = True,
+        **kwargs: Any,
     ) -> None:
         """Initialize the object.
 
@@ -168,11 +158,11 @@ class Lamella(BaseItem):
         self.components = components
         self.empty = empty
         if inner_leaflet is None:
-            self.inner_leaflet = Layer(components, empty, name=f"inner_{self.name}")
+            self.inner_leaflet = Layer(components, empty=empty, name=f"inner_{self.name}")
         else:
             self.inner_leaflet = inner_leaflet
         if outer_leaflet is None:
-            self.outer_leaflet = Layer(components, empty, name=f"outer_{self.name}")
+            self.outer_leaflet = Layer(components, empty=empty, name=f"outer_{self.name}")
         else:
             self.outer_leaflet = outer_leaflet
         self.symmetric = symmetric
@@ -242,11 +232,11 @@ class Layers(BaseCollection[Layer]):
 
     @typechecked
     def __init__(
-        self, 
+        self,
         components: Components,
         rmin_scaling: float = Defaults.Shape.LAYERS[1],
         dmin_scaling: float = Defaults.Shape.LAYERS[2],
-        **kwargs
+        **kwargs: Any,
     ) -> None:
         """Initialize the object.
 
@@ -265,7 +255,7 @@ class Layers(BaseCollection[Layer]):
         self.dmin_scaling: float = dmin_scaling
 
     @typechecked
-    def add(self, value: int | None = None, empty: bool = True) -> None:
+    def add(self, value: int | None = None, *, empty: bool = True) -> None:
         """Add a new layer(s) to the collection.
 
         Parameters
@@ -283,7 +273,7 @@ class Layers(BaseCollection[Layer]):
         else:
             amount = 0
         for _ in range(amount):
-            self.append(Layer(self._components, empty, name=f"lr_{len(self)}"))
+            self.append(Layer(self._components, empty=empty, name=f"lr_{len(self)}"))
 
     @typechecked
     def add_component_to_all(self, component: Component) -> None:
@@ -342,11 +332,11 @@ class Lamellae(BaseCollection[Lamella]):
 
     @typechecked
     def __init__(
-        self, 
-        components: Components, 
+        self,
+        components: Components,
         rmin_scaling: float = Defaults.Shape.LAYERS[1],
         dmin_scaling: float = Defaults.Shape.LAYERS[2],
-        **kwargs
+        **kwargs: Any,
     ) -> None:
         """Initialize the object.
 
@@ -365,7 +355,7 @@ class Lamellae(BaseCollection[Lamella]):
         self.dmin_scaling: float = dmin_scaling
 
     @typechecked
-    def add(self, value: int | None = None, empty: bool = True) -> None:
+    def add(self, value: int | None = None, *, empty: bool = True) -> None:
         """Add a new layer(s) to the collection.
 
         Parameters
@@ -383,7 +373,7 @@ class Lamellae(BaseCollection[Lamella]):
         else:
             amount = 0
         for _ in range(amount):
-            self.append(Lamella(self._components, empty, name=f"lr_{len(self)}"))
+            self.append(Lamella(self._components, empty=empty, name=f"lr_{len(self)}"))
 
     @typechecked
     def add_component_to_all(self, component: Component) -> None:
@@ -421,11 +411,10 @@ class Lamellae(BaseCollection[Lamella]):
         list[Layer]
             the list of layers in the collection.
         """
-        leaflets_list = []
-        for layer in self._items:
-            leaflets_list.append(layer.inner_leaflet)
-            leaflets_list.append(layer.outer_leaflet)
-        return leaflets_list
+        return [
+            leaflet for layer in self._items
+            for leaflet in (layer.inner_leaflet, layer.outer_leaflet)
+        ]
 
     @property
     def _attr_param_map(self) -> dict[str, str]:

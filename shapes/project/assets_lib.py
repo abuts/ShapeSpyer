@@ -55,7 +55,8 @@ from typing import Any, TypeAlias
 import platformdirs
 import pooch
 import yaml
-from requests.exceptions import ConnectionError, HTTPError
+from requests.exceptions import ConnectionError as ConError
+from requests.exceptions import HTTPError
 
 logger = logging.getLogger("__main__")
 
@@ -116,7 +117,7 @@ class Index:
                     fname=str(file_name),
                     path=path,
                 )
-            except (HTTPError, ConnectionError):
+            except (HTTPError, ConnectionError, ConError):
                 logger.warning("Remote assets index was not found, using local index")
 
         try:
@@ -148,7 +149,8 @@ class Index:
         try:
             records = self._index[name]
         except KeyError as ke:
-            raise KeyError(f"The asset type {name} is not found in the index.") from ke
+            err_msg = f"The asset type {name} is not found in the index."
+            raise KeyError(err_msg) from ke
         return records
 
     def __setitem__(self, name: str, value: list[AssetRecord]) -> None:
@@ -305,7 +307,7 @@ class AssetsLib:
             self.local_index.save()
 
     def add_asset_to_index(
-        self, asset_type: str, new_local_asset: AssetRecord, overwrite: bool = False
+        self, asset_type: str, new_local_asset: AssetRecord, *, overwrite: bool = False
     ) -> None:
         """Add or replace an asset record in the local_index for the given
         asset_type.
@@ -336,10 +338,11 @@ class AssetsLib:
         if duplicate_idx is not None and overwrite:
             ftype_items.pop(duplicate_idx)
         elif duplicate_idx is not None and not overwrite:
-            raise PermissionError(
+            err_msg = (
                 "A matching asset is already present in index, use "
                 "overwrite parameter in order to replace it."
             )
+            raise PermissionError(err_msg)
 
         new_paths = [
             str(path.resolve()) for path in map(Path, new_local_asset.get("paths", []))
@@ -455,7 +458,7 @@ class AssetsLib:
                 if remote_item["name"] in matching_names:
                     self._retrieve_remote(asset_type, remote_item)
 
-    def find_all(self, asset_type: str, **kwargs) -> list[AssetRecord]:
+    def find_all(self, asset_type: str, **kwargs: Any) -> list[AssetRecord]:
         """Search for all assets of the given type that exactly match provided
         metadata.
 
@@ -479,7 +482,8 @@ class AssetsLib:
             If no search keywords are provided.
         """
         if not kwargs:
-            raise ValueError("At least one search term is required")
+            err_msg = "At least one search term is required"
+            raise ValueError(err_msg)
 
         remote_items = self.remote_index.get(asset_type)
         local_items = self.local_index.get(asset_type)
@@ -504,12 +508,13 @@ class AssetsLib:
                 if remote_item["name"] not in matching_local_names:
                     matching_remote.append(remote_item)
 
-        for remote_item in matching_remote:
-            matching_local.append(self._retrieve_remote(asset_type, remote_item))
+        matching_local.extend(
+            self._retrieve_remote(asset_type, remote_item) for remote_item in matching_remote
+        )
 
         return matching_local
 
-    def find(self, asset_type: str, **kwargs) -> AssetRecord:
+    def find(self, asset_type: str, **kwargs: Any) -> AssetRecord:
         """Find the first asset record that exactly matches all provided metadata.
 
         If not found locally but found in the remote index, the asset is cached,
@@ -532,7 +537,8 @@ class AssetsLib:
             If no search keywords are provided.
         """
         if not kwargs:
-            raise ValueError("At least one search term is required")
+            err_msg = "At least one search term is required"
+            raise ValueError(err_msg)
 
         remote_items = self.remote_index.get(asset_type)
         local_items = self.local_index.get(asset_type)

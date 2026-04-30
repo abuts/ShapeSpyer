@@ -11,7 +11,8 @@ BaseCollection
 
 import logging
 from collections import defaultdict
-from typing import Any, Generic, Iterator, TypeVar
+from collections.abc import Iterator
+from typing import Any, Generic, TypeVar
 
 from .base_item import BaseItem
 
@@ -20,10 +21,10 @@ logger = logging.getLogger("__main__")
 _BaseItem = TypeVar("_BaseItem", bound="BaseItem")
 
 
-class BaseCollection(Generic[_BaseItem], BaseItem):
+class BaseCollection(BaseItem, Generic[_BaseItem]):
     """A generic collection class that manages a list of BaseItems.
 
-    Can be instantiated with optional uniqueness and length constraints. It provides methods for 
+    Can be instantiated with optional uniqueness and length constraints. It provides methods for
     adding, removing, and accessing items by index or BaseItem's name.
 
     Parameters
@@ -31,7 +32,7 @@ class BaseCollection(Generic[_BaseItem], BaseItem):
     uniques : bool, optional
         If True, ensures that all items in the collection have unique names. Default is False.
     length_limit : int, optional
-        Maximum number of items allowed in the collection. If None, no limit is enforced. 
+        Maximum number of items allowed in the collection. If None, no limit is enforced.
         Default is None.
     items : list[_BaseItem] or None, optional
         Initial list of items to populate the collection. Default is None.
@@ -100,25 +101,27 @@ class BaseCollection(Generic[_BaseItem], BaseItem):
     >>> collection[0]
     item1
     """
+
     def __init__(
-            self, 
-            uniques: bool = False, 
-            length_limit: int = None, 
-            items: list[_BaseItem] | None = None, 
-            **kwargs: Any
-        ) -> None:
+        self,
+        items: list[_BaseItem] | None = None,
+        *,
+        uniques: bool = False,
+        length_limit: int | None = None,
+        **kwargs: Any,
+    ) -> None:
         """Initialize a BaseCollection instance.
 
         Parameters
         ----------
+        items : list[_BaseItem] or None, optional
+            A list of initial items to populate the collection. If None, the collection starts
+            empty. Default is None.
         uniques : bool, optional
             If True, ensures that all items in the collection are unique. Default is False.
         length_limit : int, optional
             The maximum number of items allowed in the collection. If None, no limit is enforced.
             Default is None.
-        items : list[_BaseItem] or None, optional
-            A list of initial items to populate the collection. If None, the collection starts
-            empty. Default is None.
         **kwargs : Any
             Additional keyword arguments passed to the superclass initializer.
 
@@ -157,7 +160,7 @@ class BaseCollection(Generic[_BaseItem], BaseItem):
             A string representation of the collection in the format:
             "ClassName: [\n  item1\n  item2\n  ...\n]".
         """
-        items = "\n".join(map(lambda x: f"  {x}", self._items))
+        items = "\n".join(f"  {x}" for x in self._items)
         items = f"[\n{items}\n]"
         return f"{self.__class__.__name__}: {items}"
 
@@ -329,9 +332,10 @@ class BaseCollection(Generic[_BaseItem], BaseItem):
             If the collection has a length limit and the limit is exceeded.
         """
         if self.length_limit and len(self._items) >= self.length_limit:
-            raise IndexError(
+            err_msg = (
                 f"Can't append a new item to the collection with a limit of {self.length_limit}"
             )
+            raise IndexError(err_msg)
         if value.name in self._name_map and self._uniques:
             return
         idx = len(self._items)
@@ -354,9 +358,10 @@ class BaseCollection(Generic[_BaseItem], BaseItem):
             If the collection has a length limit and the limit is reached.
         """
         if self.length_limit and len(self._items) >= self.length_limit:
-            raise IndexError(
+            err_msg = (
                 f"Can't append a new item to the collection with a limit of {self.length_limit}"
             )
+            raise IndexError(err_msg)
         self._items.insert(idx, value)
         self._reset_name_map()
 
@@ -412,7 +417,7 @@ class BaseCollection(Generic[_BaseItem], BaseItem):
             A tuple containing the names of all items in the collection.
         """
         return tuple(item.name for item in self._items)
-    
+
     @property
     def _attr_param_map(self) -> dict[str, str]:
         """Maps internal attribute names to their corresponding parameter names.

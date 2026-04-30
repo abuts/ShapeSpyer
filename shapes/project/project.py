@@ -2,11 +2,10 @@ from pathlib import Path
 from typing import Any
 
 from .analysis import Analysis
+from .core import BaseAsset, BaseAssetCollection, BaseItem
 from .files import ProjectFileManager
 from .sample_model import SampleModel
-from .core import BaseAssetCollection
-from .core import BaseAsset
-from .core import BaseItem
+
 
 class Project(BaseItem):
     def __init__(
@@ -16,16 +15,16 @@ class Project(BaseItem):
             sample_model: SampleModel | None = None,
             analysis: Analysis | None = None,
             path: str | Path | None = None,
-            **kwargs,
-        ):
+            **kwargs: Any,
+        ) -> None:
         super().__init__(**kwargs)
         self.title: str = title
         self.description: str = description
 
         self._manager = ProjectFileManager(path)
 
-        self.sample_model = sample_model if sample_model else SampleModel()
-        self.analysis = analysis if analysis else Analysis(self.sample_model)
+        self.sample_model = sample_model or SampleModel()
+        self.analysis = analysis or Analysis(self.sample_model)
 
     def __setattr__(self, name: str, value: Any) -> None:
         if (
@@ -36,25 +35,28 @@ class Project(BaseItem):
             value.change_manager(self._manager)
         return object.__setattr__(self, name, value)
 
-    def save(self):
-        raise NotImplementedError("Can't be implemented without serialization")
+    def save(self) -> None:
+        err_msg = "Can't be implemented without serialization"
+        raise NotImplementedError(err_msg)
 
-    def save_as(self, path: str | Path):
-        raise NotImplementedError("Can't be implemented without serialization")
+    def save_as(self, path: str | Path) -> None:
+        err_msg = "Can't be implemented without serialization"
+        raise NotImplementedError(err_msg)
         self._manager.move_all(path)
 
     @property
-    def summary(self):
+    def summary(self) -> "Summary":
         return Summary(self)
 
     @property
-    def path(self):
-        return self._manager._items_root
+    def path(self) -> Path:
+        return self._manager.project_path
 
 
 class Summary:
-    def __init__(self, project):
+    def __init__(self, project: Project) -> None:
+        del project
         raise NotImplementedError
 
-    def show_report(self):
+    def show_report(self) -> None:
         raise NotImplementedError

@@ -53,6 +53,7 @@ class SampleModel(BaseAsset):
         Validates the model components and assembles the molecular system, preparing it
         for simulation.
     """
+    EXPECTED_IONS_NUM = 2
 
     def __init__(
         self,
@@ -83,16 +84,15 @@ class SampleModel(BaseAsset):
             if isinstance(ions, Ions):
                 self.ions = ions
             else:
-                raise TypeError(
-                    f"Got an unexpected type {type(ions).__name__} as Ions."
-                )
+                err_msg = f"Got an unexpected type {type(ions).__name__} as Ions."
+                raise TypeError(err_msg)
         else:
             self.ions = Ions(length_limit=2)
 
-        self.structure: Structure = structure if structure else RingStructure()
-        self.solvent: Solvent = solvent if solvent else Solvent.load("TIP3")
+        self.structure: Structure = structure or RingStructure()
+        self.solvent: Solvent = solvent or Solvent.load("TIP3")
 
-    def assemble(self):
+    def assemble(self) -> None:
         """Assemble the sample model.
 
         This method prepares the molecular system for simulation by validating the
@@ -136,41 +136,47 @@ class SampleModel(BaseAsset):
         ):
             components = self.structure.substructure.components
         else:
-            raise TypeError("Unexpected structure type in the SampleModel.")
+            err_msg = "Unexpected structure type in the SampleModel."
+            raise TypeError(err_msg)
 
         if len(components) == 0:
-            raise ValueError("Can't assemble without any components.")
+            err_msg = "Can't assemble without any components."
+            raise ValueError(err_msg)
 
         for component in components:
-            if len(component.paths) < 2:
-                raise FileNotFoundError(
+            if component.structure_file_path and component.topology_file_path:
+                err_msg = (
                     "Make sure that both topology and structure files are present. "
                     f"{component.paths} is not enough to assemble."
                 )
+                raise FileNotFoundError(err_msg)
 
         solute_names = [comp.name for comp in components]
         solute_names = ",".join(solute_names)
         solute_atom_nums = [comp.number_of_atoms for comp in components]
         if len(solute_atom_nums) < len(components) or 0 in solute_atom_nums:
-            raise ValueError("Can't assemble without all the components' atom numbers.")
+            err_msg = "Can't assemble without all the components' atom numbers."
+            raise ValueError(err_msg)
         solute_atom_nums = ",".join(map(str, solute_atom_nums))
         c_ions = [comp.counter_ion for comp in components]
         if None in c_ions:
-            raise ValueError("Can't assemble without all the components' counter-ions.")
+            err_msg = "Can't assemble without all the components' counter-ions."
+            raise ValueError(err_msg)
         c_ion_names = [c_ion.name for c_ion in c_ions if c_ion is not None]
         if len(c_ion_names) < len(components):
-            raise ValueError("Can't assemble without all the components' counter-ions.")
+            err_msg = "Can't assemble without all the components' counter-ions."
+            raise ValueError(err_msg)
         c_ion_names = ",".join(map(str, c_ion_names))
 
         salt_pairs_num = -1 if self.ions.match_structure_components else self.ions.amount_of_pairs
 
         args = [solute_names, solute_atom_nums, c_ion_names, salt_pairs_num]
 
-        if len(self.ions) == 2:
-            args.append(self.ions[0].name)
-            args.append(self.ions[1].name)
+        if len(self.ions) == self.EXPECTED_IONS_NUM:
+            args.extend((self.ions[0].name, self.ions[1].name))
         elif len(self.ions) != 0:
-            raise NotImplementedError("Can only add pairs of ions or use the default.")
+            err_msg = "Can only add pairs of ions or use the default."
+            raise NotImplementedError(err_msg)
 
         # assembly
         self.structure.assemble()
@@ -179,7 +185,8 @@ class SampleModel(BaseAsset):
         args.insert(0, str(struct_path))
 
         if struct_path is None:
-            raise RuntimeError("Structure was assembled but not found")
+            err_msg = "Structure was assembled but not found"
+            raise RuntimeError(err_msg)
         temp_setup_dir = self._manager.setup_sample_model(struct_path)
 
         call_script("gmx-setup-multi.bsh", *args, cwd=temp_setup_dir)

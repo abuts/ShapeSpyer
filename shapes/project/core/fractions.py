@@ -1,3 +1,4 @@
+import json
 import logging
 from typing import Any, overload
 
@@ -26,7 +27,7 @@ class Fractions(BaseItem):
     DEFAULT_FRACTION: float = 100.0
 
     @typechecked
-    def __init__(self, components: Components, empty: bool = True, **kwargs) -> None:
+    def __init__(self, components: Components, *, empty: bool = True, **kwargs: Any) -> None:
         """Initialize the class that holds fraction values for components.
 
         Maybe optionally filled out with the contents of the `Components` object.
@@ -58,7 +59,7 @@ class Fractions(BaseItem):
         """
         return len(self._component_fraction_map)
 
-    def __eq__(self, other: Any) -> bool:
+    def __eq__(self, other: object) -> bool:
         """Comparison method.
 
         True if both objects are `Fractions` and have matching maps.
@@ -67,6 +68,16 @@ class Fractions(BaseItem):
             isinstance(other, type(self))
             and self._component_fraction_map == other._component_fraction_map
         )
+
+    def __hash__(self) -> int:
+        """Hashing method for Fractions
+
+        Returns
+        -------
+        int
+            Hash
+        """
+        return hash(json.dumps(self._component_fraction_map, sort_keys=True))
 
     def _ensure_components_alignment(self, key: Component | str) -> str:
         """Deletes component reference if it is missing in structure components.
@@ -108,14 +119,14 @@ class Fractions(BaseItem):
         return self._component_fraction_map[name]
 
     @typechecked
-    def __setitem__(self, key: Component | str, value: int | float) -> None:
+    def __setitem__(self, key: Component | str, value: float) -> None:
         """Set a fraction value for a component. Int values transformed to float.
 
         Parameters
         ----------
         key : Component | str
             A component object or its name.
-        value : int | float
+        value : float
             A fraction of a component.
 
         Raises
@@ -128,11 +139,12 @@ class Fractions(BaseItem):
         else:
             try:
                 component = self._structure_components[key]
-            except KeyError:
-                raise ValueError(
+            except KeyError as ke:
+                err_msg = (
                     f"Used key {key} to set a fraction, but a corresponding component "
                     f"was not found among {self._structure_components}."
                 )
+                raise ValueError(err_msg) from ke
 
         self._structure_components.append(component)
         self._structure_components.add_reference(self, component.name, component)
@@ -191,7 +203,7 @@ class Fractions(BaseItem):
         name = self._ensure_components_alignment(key)
         if name in self._component_fraction_map:
             del self._component_fraction_map[name]
-    
+
     @property
     def _attr_param_map(self) -> dict[str, str]:
         """Maps attribute names to parameter names for the class.
@@ -212,8 +224,8 @@ class Fractions(BaseItem):
         attrs["_structure_components"] = "components"
         del attrs["DEFAULT_FRACTION"]
         return attrs
-    
-    def as_list(self):
+
+    def as_list(self) -> list[float]:
         """Generate a list of fractions corresponding to the structure components.
 
         This method creates a list of fractions based on the `self._structure_components`.
@@ -236,4 +248,4 @@ class Fractions(BaseItem):
             frac_list = [
                 self.DEFAULT_FRACTION for component in self._structure_components
             ]
-        return frac_list   
+        return frac_list

@@ -1,0 +1,265 @@
+/home/avb7119/.venv-3.12/bin/convert-aa2cg::
+    Extra options for water:
+    {'name': ['TIP3', 'TIP3', 'WCG'], 'nmap': 4, 'nmax': 4, 'dmax': 3.5}
+Reading residues ['DPPC', 'TIP3'] from file inp/DPPC-wTIP3.pdb...
+Preparing to read species ['DPPC', 'TIP3'] from file inp/DPPC-wTIP3.pdb ...
+Cell dimensions not set Vec3[0.0, 0.0, 0.0] -> proper: False; ortho: True
+ Ready for reading PDB file 'inp/DPPC-wTIP3.pdb' ...
+Reading PDB file 'inp/DPPC-wTIP3.pdb' from line # 0 (file is_open = True)...
+PDB CRYST (dims): 'Vec3[84.429, 69.09, 82.607]'
+Adding new MoleculeSet 'DPPC' to the input list, mspec = 0, nmols -> 1
+In total(1) 200 'DPPC' molecule(s) of 26000 atom(s) found ... 
+Adding new MoleculeSet 'TIP3' to the input list, mspec = 1, nmols -> 1
+In total(2) 7977 'TIP3' molecule(s) of 23931 atom(s) found ... 
+Read-in Mmols = 8177, Matms = [26000, 23931], MolNames = ['DPPC', 'TIP3']
+File 'inp/DPPC-wTIP3.pdb' successfully read: lines = 49932, natms = 49931 -> 49931 / 49931, frame = 1
+get_mins(0): Min(x) = -49.239 @ [12825]
+get_mins(1): Min(y) = -44.591 @ [6842]
+get_mins(2): Min(z) = -41.338 @ [31850]
+get_maxs(0): Max(x) = 51.307 @ [25176]
+get_maxs(1): Max(y) = 43.857 @ [21771]
+get_maxs(2): Max(z) = 42.758 @ [27358]
+Read in vbox = Vec3[84.429, 69.09, 82.607] based on 
+
+CellParameters(a = 84.429, b = 69.09, c = 82.607; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = True) ...
+Read in species ['DPPC', 'TIP3'] : molsinp = 
+[MoleculeSet => { index: 0, name: 'DPPC', type: 'input', mass: 0.0, charge: 0.0, nitems: 200;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] }, MoleculeSet => { index: 1, name: 'TIP3', type: 'input', mass: 0.0, charge: 0.0, nitems: 7977;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] }] ...
+function refresh() took: 0.08374 seconds
+Elapsed time in setMassElems(): 0.040155649185180664
+function refresh() took: 0.35654 seconds
+Elapsed time upon refreshing system: 0.3567016124725342
+Read-in cell_params = 
+CellParameters(a = 84.429, b = 69.09, c = 82.607; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = True)
+Successfully loaded reference config from inp/DPPC-wTIP3.pdb
+function _read_ref_config() took: 0.94310 seconds
+DCD header was read, now reading the file...
+
+==============
+  DCD header
+--------------
+dcd type     = CORD
+dcd # frames = 4 (599252 bytes each)
+dcd 1st step = 0
+dcd # stride = 1
+dcd fin step = 4
+dcd # steps  = 0 3
+dcd timestep = 1.0 -> 1.0
+--------------
+dcd var cell = 1  (1 = CHARMM unit cell blocks present)
+--------------
+dcd # titles = 2
+dcd title  1 = 'Created by DCD plugin'
+dcd title  2 = 'REMARKS Created 11 May, 2025 at 23:24'
+creator vers = 24 (> 0 for CHARMM 22+ or NAMD 2.5+)
+--------------
+total atoms  = 49931
+fixed atoms  = 0
+==============
+
+Read-in cell_params = 
+CellParameters(a = 84.429, b = 69.09, c = 82.607; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = False)
+Read-in cell_params = 
+CellParameters(a = 84.429, b = 69.09, c = 82.167; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 1.0; populated = False)
+Read-in cell_params = 
+CellParameters(a = 84.429, b = 69.09, c = 82.436; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 2.0; populated = False)
+Read-in cell_params = 
+CellParameters(a = 84.429, b = 69.09, c = 82.448; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 3.0; populated = False)
+function read() took: 0.00306 seconds
+Processing frame 0 for 2 residues ['DPPC', 'TIP3'] ...
+function refresh() took: 0.08364 seconds
+Max - Min coords => Bounds : Vec3[51.30673599, 43.85690689, 42.75756454] - Vec3[-49.2389946, -44.59067917, -41.33766937] => Vec3[100.54573059, 88.44758606, 84.09523392]
+Centering the system at the origin is OFF (unnecessary)
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function update_molsys() took: 0.70977 seconds
+All bead masses in DPPC were set based on elements...
+All bead CSL in DPPC were set based on elements...
+water_beads_coords(): Searching for neighbours in molset TIP3: wdmax = 3.5, nbmax = 4 ...
+Number of images per particle: {0, 1, 3, 7} -> 3138 in total
+100 / 7977 = 1.254 % done in 0.00268 seconds -> total time: 0.21377 seconds
+200 / 7977 = 2.507 % done in 0.00524 seconds -> total time: 0.20907 seconds
+300 / 7977 = 3.761 % done in 0.00772 seconds -> total time: 0.20518 seconds
+400 / 7977 = 5.014 % done in 0.01019 seconds -> total time: 0.20330 seconds
+500 / 7977 = 6.268 % done in 0.01309 seconds -> total time: 0.20878 seconds
+600 / 7977 = 7.522 % done in 0.01546 seconds -> total time: 0.20549 seconds
+700 / 7977 = 8.775 % done in 0.01785 seconds -> total time: 0.20341 seconds
+800 / 7977 = 10.029 % done in 0.02017 seconds -> total time: 0.20110 seconds
+900 / 7977 = 11.282 % done in 0.02257 seconds -> total time: 0.20006 seconds
+1000 / 7977 = 12.536 % done in 0.02491 seconds -> total time: 0.19872 seconds
+2000 / 7977 = 25.072 % done in 0.04935 seconds -> total time: 0.19684 seconds
+3000 / 7977 = 37.608 % done in 0.07268 seconds -> total time: 0.19326 seconds
+4000 / 7977 = 50.144 % done in 0.09651 seconds -> total time: 0.19246 seconds
+5000 / 7977 = 62.680 % done in 0.12108 seconds -> total time: 0.19317 seconds
+6000 / 7977 = 75.216 % done in 0.14423 seconds -> total time: 0.19175 seconds
+7000 / 7977 = 87.752 % done in 0.16902 seconds -> total time: 0.19261 seconds
+7977 / 7977 = 100.000 % done in 0.19256 seconds -> total time: 0.19256 seconds
+min = 0 (18), max = 3 (7511), avr = 2.9226526263006143; dmax = 3.5, nmax = 4
+function findNeighboursKDT() took: 0.22808 seconds
+Neighbours' stats for wmolset:
+    min = 1 (18), max = 4 (7511), avr = 3.9226526263006143; dmax = 3.5
+Added 3138 PBC-halo vectors to 7977 original ones
+Found 7844 molecule groups overall (133 excluded) in 0.01480 seconds
+Found 1366 unique non-overlapping molecule groups in 0.00399 seconds
+Found 2685 unique compact molecule groups with min/max scores = 2.8352220405397173 / 4.342080687891237 in 0.17911 seconds
+Group 1993 with the max score: [2447, 1803, 6631, 1790] -> 3.6131268463119106
+function refresh() took: 0.01539 seconds
+function create_cg_system() took: 1.59234 seconds
+output cell: 
+CellParameters(a = 84.429, b = 69.09, c = 82.607; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = True)
+output dims: [84.42948150634766, 69.0903549194336, 82.60658264160156, 90.0, 90.0, 90.0]
+Ready for writing PDB file 'DPPC-wTIP3_3frames_cg4-dmax3.5.pdb' ...
+Writing PDB file 'DPPC-wTIP3_3frames_cg4-dmax3.5.pdb' from line # 0 ...
+Writing molecule '1DPPC' into PDB file 'DPPC-wTIP3_3frames_cg4-dmax3.5.pdb' ...
+Appending molecule '2DPPC' to file 'DPPC-wTIP3_3frames_cg4-dmax3.5.pdb' ...
+Appending molecule '3DPPC' to file 'DPPC-wTIP3_3frames_cg4-dmax3.5.pdb' ...
+Appending molecule '4DPPC' to file 'DPPC-wTIP3_3frames_cg4-dmax3.5.pdb' ...
+Appending molecule '5DPPC' to file 'DPPC-wTIP3_3frames_cg4-dmax3.5.pdb' ...
+Appending molecule '6DPPC' to file 'DPPC-wTIP3_3frames_cg4-dmax3.5.pdb' ...
+Appending molecule '7DPPC' to file 'DPPC-wTIP3_3frames_cg4-dmax3.5.pdb' ...
+Appending molecule '8DPPC' to file 'DPPC-wTIP3_3frames_cg4-dmax3.5.pdb' ...
+Appending molecule '9DPPC' to file 'DPPC-wTIP3_3frames_cg4-dmax3.5.pdb' ...
+Appending molecule '10DPPC' to file 'DPPC-wTIP3_3frames_cg4-dmax3.5.pdb' ...
+Appending molecule '20DPPC' to file 'DPPC-wTIP3_3frames_cg4-dmax3.5.pdb' ...
+Appending molecule '30DPPC' to file 'DPPC-wTIP3_3frames_cg4-dmax3.5.pdb' ...
+Appending molecule '40DPPC' to file 'DPPC-wTIP3_3frames_cg4-dmax3.5.pdb' ...
+Appending molecule '50DPPC' to file 'DPPC-wTIP3_3frames_cg4-dmax3.5.pdb' ...
+Appending molecule '60DPPC' to file 'DPPC-wTIP3_3frames_cg4-dmax3.5.pdb' ...
+Appending molecule '70DPPC' to file 'DPPC-wTIP3_3frames_cg4-dmax3.5.pdb' ...
+Appending molecule '80DPPC' to file 'DPPC-wTIP3_3frames_cg4-dmax3.5.pdb' ...
+Appending molecule '90DPPC' to file 'DPPC-wTIP3_3frames_cg4-dmax3.5.pdb' ...
+Appending molecule '100DPPC' to file 'DPPC-wTIP3_3frames_cg4-dmax3.5.pdb' ...
+Appending molecule '200DPPC' to file 'DPPC-wTIP3_3frames_cg4-dmax3.5.pdb' ...
+Appending molecule '300TIP3' to file 'DPPC-wTIP3_3frames_cg4-dmax3.5.pdb' ...
+Appending molecule '400TIP3' to file 'DPPC-wTIP3_3frames_cg4-dmax3.5.pdb' ...
+Appending molecule '500TIP3' to file 'DPPC-wTIP3_3frames_cg4-dmax3.5.pdb' ...
+Appending molecule '600TIP3' to file 'DPPC-wTIP3_3frames_cg4-dmax3.5.pdb' ...
+Appending molecule '700TIP3' to file 'DPPC-wTIP3_3frames_cg4-dmax3.5.pdb' ...
+Appending molecule '800TIP3' to file 'DPPC-wTIP3_3frames_cg4-dmax3.5.pdb' ...
+Appending molecule '900TIP3' to file 'DPPC-wTIP3_3frames_cg4-dmax3.5.pdb' ...
+Appending molecule '1000TIP3' to file 'DPPC-wTIP3_3frames_cg4-dmax3.5.pdb' ...
+Appending molecule '2000TIP3' to file 'DPPC-wTIP3_3frames_cg4-dmax3.5.pdb' ...
+Appending molecule '2194TIP3' to file 'DPPC-wTIP3_3frames_cg4-dmax3.5.pdb' ...
+File 'DPPC-wTIP3_3frames_cg4-dmax3.5.pdb' successfully written: lines = 4396 : n_mols = 2194 & n_atms = 4394 / 4394
+function _create_frame() took: 0.01538 seconds
+Processing frame 1 for 2 residues ['DPPC', 'TIP3'] ...
+function refresh() took: 0.11075 seconds
+Max - Min coords => Bounds : Vec3[52.48878479, 46.24170685, 42.44455719] - Vec3[-49.00629425, -45.1051712, -41.14945221] => Vec3[101.49507904, 91.34687805, 83.5940094]
+Centering the system at the origin is OFF (unnecessary)
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function update_molsys() took: 0.76357 seconds
+All bead masses in DPPC were set based on elements...
+All bead CSL in DPPC were set based on elements...
+water_beads_coords(): Searching for neighbours in molset TIP3: wdmax = 3.5, nbmax = 4 ...
+Number of images per particle: {0, 1, 3, 7} -> 3105 in total
+100 / 7977 = 1.254 % done in 0.00256 seconds -> total time: 0.20458 seconds
+200 / 7977 = 2.507 % done in 0.00507 seconds -> total time: 0.20212 seconds
+300 / 7977 = 3.761 % done in 0.00768 seconds -> total time: 0.20430 seconds
+400 / 7977 = 5.014 % done in 0.01024 seconds -> total time: 0.20423 seconds
+500 / 7977 = 6.268 % done in 0.01280 seconds -> total time: 0.20415 seconds
+600 / 7977 = 7.522 % done in 0.01574 seconds -> total time: 0.20926 seconds
+700 / 7977 = 8.775 % done in 0.01823 seconds -> total time: 0.20777 seconds
+800 / 7977 = 10.029 % done in 0.02062 seconds -> total time: 0.20557 seconds
+900 / 7977 = 11.282 % done in 0.02293 seconds -> total time: 0.20324 seconds
+1000 / 7977 = 12.536 % done in 0.02530 seconds -> total time: 0.20178 seconds
+2000 / 7977 = 25.072 % done in 0.05004 seconds -> total time: 0.19960 seconds
+3000 / 7977 = 37.608 % done in 0.07364 seconds -> total time: 0.19580 seconds
+4000 / 7977 = 50.144 % done in 0.09671 seconds -> total time: 0.19286 seconds
+5000 / 7977 = 62.680 % done in 0.12116 seconds -> total time: 0.19330 seconds
+6000 / 7977 = 75.216 % done in 0.14483 seconds -> total time: 0.19256 seconds
+7000 / 7977 = 87.752 % done in 0.16901 seconds -> total time: 0.19260 seconds
+7977 / 7977 = 100.000 % done in 0.19203 seconds -> total time: 0.19203 seconds
+min = 0 (20), max = 3 (7504), avr = 2.9206468597216997; dmax = 3.5, nmax = 4
+function findNeighboursKDT() took: 0.23010 seconds
+Neighbours' stats for wmolset:
+    min = 1 (20), max = 4 (7504), avr = 3.9206468597216997; dmax = 3.5
+Added 3105 PBC-halo vectors to 7977 original ones
+Found 7837 molecule groups overall (140 excluded) in 0.01410 seconds
+Found 1352 unique non-overlapping molecule groups in 0.00314 seconds
+Found 2704 unique compact molecule groups with min/max scores = 2.7643854363528124 / 4.641463951632499 in 0.17343 seconds
+Group 1993 with the max score: [3456, 4060, 4119] -> 3.608795187039663
+function refresh() took: 0.01480 seconds
+function create_cg_system() took: 1.55459 seconds
+function _create_frame() took: 0.01585 seconds
+Processing frame 2 for 2 residues ['DPPC', 'TIP3'] ...
+function refresh() took: 0.11375 seconds
+Max - Min coords => Bounds : Vec3[51.14915466, 45.97999954, 42.57316589] - Vec3[-54.9121933, -45.1831398, -41.2382431] => Vec3[106.06134796, 91.16313934, 83.811409]
+Centering the system at the origin is OFF (unnecessary)
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function update_molsys() took: 0.76390 seconds
+All bead masses in DPPC were set based on elements...
+All bead CSL in DPPC were set based on elements...
+water_beads_coords(): Searching for neighbours in molset TIP3: wdmax = 3.5, nbmax = 4 ...
+Number of images per particle: {0, 1, 3, 7} -> 3094 in total
+100 / 7977 = 1.254 % done in 0.00290 seconds -> total time: 0.23121 seconds
+200 / 7977 = 2.507 % done in 0.00559 seconds -> total time: 0.22304 seconds
+300 / 7977 = 3.761 % done in 0.00819 seconds -> total time: 0.21790 seconds
+400 / 7977 = 5.014 % done in 0.01065 seconds -> total time: 0.21247 seconds
+500 / 7977 = 6.268 % done in 0.01337 seconds -> total time: 0.21329 seconds
+600 / 7977 = 7.522 % done in 0.01585 seconds -> total time: 0.21070 seconds
+700 / 7977 = 8.775 % done in 0.01880 seconds -> total time: 0.21426 seconds
+800 / 7977 = 10.029 % done in 0.02149 seconds -> total time: 0.21428 seconds
+900 / 7977 = 11.282 % done in 0.02399 seconds -> total time: 0.21259 seconds
+1000 / 7977 = 12.536 % done in 0.02659 seconds -> total time: 0.21209 seconds
+2000 / 7977 = 25.072 % done in 0.05143 seconds -> total time: 0.20512 seconds
+3000 / 7977 = 37.608 % done in 0.07616 seconds -> total time: 0.20252 seconds
+4000 / 7977 = 50.144 % done in 0.10094 seconds -> total time: 0.20130 seconds
+5000 / 7977 = 62.680 % done in 0.12583 seconds -> total time: 0.20075 seconds
+6000 / 7977 = 75.216 % done in 0.15083 seconds -> total time: 0.20053 seconds
+7000 / 7977 = 87.752 % done in 0.17471 seconds -> total time: 0.19909 seconds
+7977 / 7977 = 100.000 % done in 0.19839 seconds -> total time: 0.19839 seconds
+min = 0 (20), max = 3 (7502), avr = 2.9187664535539675; dmax = 3.5, nmax = 4
+function findNeighboursKDT() took: 0.29186 seconds
+Neighbours' stats for wmolset:
+    min = 1 (20), max = 4 (7502), avr = 3.9187664535539675; dmax = 3.5
+Added 3094 PBC-halo vectors to 7977 original ones
+Found 7824 molecule groups overall (153 excluded) in 0.01449 seconds
+Found 1373 unique non-overlapping molecule groups in 0.00351 seconds
+Found 2655 unique compact molecule groups with min/max scores = 2.762421758201546 / 4.3155955663994225 in 0.18398 seconds
+Group 1993 with the max score: [6, 2742, 274, 5062] -> 3.6026072162396763
+function refresh() took: 0.01416 seconds
+function create_cg_system() took: 1.64301 seconds
+function _create_frame() took: 0.01559 seconds
+Processing frame 3 for 2 residues ['DPPC', 'TIP3'] ...
+function refresh() took: 0.11264 seconds
+Max - Min coords => Bounds : Vec3[48.52226639, 45.64410782, 42.69586945] - Vec3[-51.2471199, -43.78043365, -41.15372467] => Vec3[99.76938629, 89.42454147, 83.84959412]
+Centering the system at the origin is OFF (unnecessary)
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function update_molsys() took: 0.77693 seconds
+All bead masses in DPPC were set based on elements...
+All bead CSL in DPPC were set based on elements...
+water_beads_coords(): Searching for neighbours in molset TIP3: wdmax = 3.5, nbmax = 4 ...
+Number of images per particle: {0, 1, 3, 7} -> 3101 in total
+100 / 7977 = 1.254 % done in 0.00263 seconds -> total time: 0.21006 seconds
+200 / 7977 = 2.507 % done in 0.00520 seconds -> total time: 0.20731 seconds
+300 / 7977 = 3.761 % done in 0.00775 seconds -> total time: 0.20597 seconds
+400 / 7977 = 5.014 % done in 0.01020 seconds -> total time: 0.20331 seconds
+500 / 7977 = 6.268 % done in 0.01276 seconds -> total time: 0.20358 seconds
+600 / 7977 = 7.522 % done in 0.01541 seconds -> total time: 0.20491 seconds
+700 / 7977 = 8.775 % done in 0.01805 seconds -> total time: 0.20572 seconds
+800 / 7977 = 10.029 % done in 0.02056 seconds -> total time: 0.20505 seconds
+900 / 7977 = 11.282 % done in 0.02302 seconds -> total time: 0.20401 seconds
+1000 / 7977 = 12.536 % done in 0.02545 seconds -> total time: 0.20305 seconds
+2000 / 7977 = 25.072 % done in 0.05065 seconds -> total time: 0.20201 seconds
+3000 / 7977 = 37.608 % done in 0.07566 seconds -> total time: 0.20117 seconds
+4000 / 7977 = 50.144 % done in 0.10105 seconds -> total time: 0.20152 seconds
+5000 / 7977 = 62.680 % done in 0.12603 seconds -> total time: 0.20107 seconds
+6000 / 7977 = 75.216 % done in 0.14902 seconds -> total time: 0.19812 seconds
+7000 / 7977 = 87.752 % done in 0.17298 seconds -> total time: 0.19712 seconds
+7977 / 7977 = 100.000 % done in 0.19639 seconds -> total time: 0.19639 seconds
+min = 0 (12), max = 3 (7470), avr = 2.915005641218503; dmax = 3.5, nmax = 4
+function findNeighboursKDT() took: 0.23482 seconds
+Neighbours' stats for wmolset:
+    min = 1 (12), max = 4 (7470), avr = 3.915005641218503; dmax = 3.5
+Added 3101 PBC-halo vectors to 7977 original ones
+Found 7818 molecule groups overall (159 excluded) in 0.01413 seconds
+Found 1364 unique non-overlapping molecule groups in 0.00344 seconds
+Found 2676 unique compact molecule groups with min/max scores = 2.8146018912106476 / 4.3078114607694395 in 0.18903 seconds
+Group 1993 with the max score: [2687, 6682, 5950, 3061] -> 3.612469293012964
+function refresh() took: 0.01608 seconds
+function create_cg_system() took: 1.69126 seconds
+function _create_frame() took: 0.01804 seconds
+Writing 4 frames with 4394 atoms each
+function write() took: 0.00282 seconds

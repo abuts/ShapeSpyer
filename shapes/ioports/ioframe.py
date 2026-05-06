@@ -180,10 +180,15 @@ class CellParameters:
         return np.array([self.alpha, self.beta, self.gamma])
 
     def dims_nonzero(self) -> bool:
-        return np.all(self.dims_nda() > TINY)
+        return ( self.a > TINY and self.b > TINY and self.c > TINY )
 
     def angs_nonzero(self) -> bool:
-        return np.all(self.angles_nda() > TINY)
+        return ( self.alpha > TINY and self.beta > TINY and self.gamma > TINY )
+
+    def is_populated(self):
+        if self.is_proper():
+            self._populated = True
+        return self._populated
 
     def is_proper(self):
         return self.dims_nonzero() and self.angs_nonzero()
@@ -191,7 +196,7 @@ class CellParameters:
     def is_orthorhombic(self):
         angles = np.array([self.alpha, self.beta, self.gamma])
         orthos = np.array([90.0, 90.0, 90.0])
-        return all(np.isclose(angles, orthos, atol=TINY))
+        return np.allclose(angles, orthos, atol=TINY, rtol=0.0)
 
     def sim_time(self):
         return self.stime

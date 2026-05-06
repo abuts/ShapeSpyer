@@ -29,9 +29,9 @@ dependencies = [
     "tqdm>=4.67.1",
     "typeguard>=4.4.4",
     "mdtraj>=1.11.1",
+    "nglview==4.0",
     "jupyter>=1.1.1",
     "ipywidgets>=8.1.7",
-    "nglview>=3.1.5",
 ]
 classifiers = [
   "Development Status :: 4 - Beta",

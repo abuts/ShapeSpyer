@@ -40,7 +40,8 @@ import sys
 import numpy as np
 
 from shapes.basics.functions import timing
-from shapes.basics.globals import TINY
+from shapes.basics.functions import get_mins, get_maxs
+from shapes.basics.globals import HUGE, TINY
 from shapes.ioports.iofiles import ioFile
 from shapes.stage.protoatom import Atom
 from shapes.stage.protomolecule import Molecule
@@ -83,15 +84,12 @@ class groFile(ioFile):
                 f"for file '{self._fname}' - FULL STOP!!!"
             )
             sys.exit(1)
-
     # end of __init__()
 
     @timing
     def readInMolsTot(self, inp_data: dict = None, is_close: bool = True) -> None:
-    # def readInMolsTot(self, rems: list = None, mols: list = None, dims: list | Vec3 = None,
-    #                   lenscale=1.0, is_close=True):
         # AB: read in all species from the entire .gro file
-        # AB: here the entire .gro file is first read as a string into the memory
+        # AB: where the entire .gro file is first read as a string into the memory
 
         if not isinstance(inp_data, dict):
             raise TypeError(f"ERROR! Invalid type for 'inp_data' = {inp_data} of type "
@@ -103,8 +101,24 @@ class groFile(ioFile):
         resnames = inp_data["resnames"]
         resids = inp_data["resids"]
         lenscale = inp_data["lscale"]
+        solvbuff = inp_data["sbuff"] if "sbuff" in inp_data.keys() else 0.0
 
-        dims = inp_data["simcell"].dims_vec()
+        is_input_cell = cell.is_proper()
+        if not is_input_cell:
+            # logger.warning(f"\nIll-defined input cell {cell} -> proper: "
+            #                f"{cell.is_proper()} (?); "
+            #                f"ortho: {cell.is_orthorhombic()}")
+            if not cell.angs_nonzero():
+                cell.angs_from_vec(Vec3(90.0,90.0,90.0))
+                logger.debug(f"Cell angles reset to {cell.angles_vec()} -> proper: "
+                             f"{cell.is_proper()}; "
+                             f"ortho: {cell.is_orthorhombic()}")
+            if not cell.dims_nonzero(): 
+                logger.debug(f"Cell dimensions not set {cell.dims_vec()} -> proper: "
+                             f"{cell.is_proper()}; "
+                             f"ortho: {cell.is_orthorhombic()}")
+        dims = cell.dims_vec()
+        # angs = cell.angles_vec()
 
         if rems is None:
             rems = []
@@ -135,19 +149,19 @@ class groFile(ioFile):
             f"from line # {str(self._lnum)} (file is_open = {self.is_open()})..."
         )
 
-        fstr = self.read().split("\n")
+        fstr = self._fio.read().split("\n")
 
         ierr = 0
-        # nout = 1
         nrems = 1
         mlast = 0
         matms = 0
         natms = 0
         mmols = 0
         nmols = 0
-        mspec = 0
+        mspec = len(mols)-1
         resip = 0
         resix = 0
+        resin = "none"
         resnp = "none"
         resnm = "none"
 
@@ -163,12 +177,31 @@ class groFile(ioFile):
                 control = line.strip().split()
                 matms = int(control[0])
                 logger.debug(f"Number of atoms to read: '{matms}'")
+        matot = matms
 
         # AB: helper lists for molecular species
         mnatm = []  # helper list of atom numbers per molecule
         molnm = []  # helper list of molecule names
         mnmol = []  # helper list of molecular species to be read in
+        if len(mols) > 0:
+            mnmol = [mset.nitems for mset in mols]
+            molnm = [mset.items[0].name for mset in mols]
+            mnatm = [mset.items[0].nitems*len(mset.items) for mset in mols]
+            # logger.debug(f"\nFound {len(mols)} MoleculeSet(s) in the input list:\n"
+            #                f"mol.names:  {molnm}\n"
+            #                f"mol.atoms:  {mnatm}\n"
+            #                f"mol.counts: {mnmol}\n")
+            # print(f"\nFound {len(mols)} MoleculeSet(s) in the input list:\n"
+            #                f"mol.names:  {molnm}\n"
+            #                f"mol.atoms:  {mnatm}\n"
+            #                f"mol.counts: {mnmol}\n")
+            matot += sum(mnatm)
 
+        axyz = []
+        bmin = Vec3(HUGE, HUGE, HUGE)
+        bmax = Vec3(-HUGE, -HUGE, -HUGE)
+
+        is_newspec = True
         nbeg = nrems + 1
         nend = nbeg + matms
         for line in fstr[nbeg:nend]:
@@ -185,14 +218,16 @@ class groFile(ioFile):
                     if nmols > 0:
                         # AB: assuming that the species is finished when resname changes
                         logger.debug(
-                            f"In total {nmols + 1} '{resnp}' "
+                            f"In total {nmols + 1} '{resin}' "
                             f"molecule(s) of {natms} atom(s) found ... "
                         )
                     if len(molnm) > 0 and resnm in molnm:
                         # AB: a previously encountered molecular species
+                        is_newspec = False
+                        resin = resnm
                         mspec = molnm.index(resnm)
                         nmols = mnmol[mspec]
-                        logger.warning(
+                        logger.debug(
                             f"It's not a new species "
                             f"- {len(mols)}, mspec = {mspec}, nmols = {nmols} "
                             f"(check the molecule order in the input)"
@@ -203,6 +238,8 @@ class groFile(ioFile):
                             f"Adding new molecular species "
                             f"- {len(mols)}, mspec = {mspec}, nmols = {nmols}"
                         )
+                        is_newspec = True
+                        resin = resnm
                         molnm.append(resnm)
                         if natms > 0:
                             mnatm.append(natms)
@@ -216,8 +253,9 @@ class groFile(ioFile):
                     # AB: a previously encountered and *active* molecular species
                     nmols += 1
 
-                mols[mspec - 1].addItem(Molecule(nmols, resnm, "input"))
-                mlast = len(mols[mspec - 1].items) - 1
+                mols[mspec].addItem(Molecule(nmols, resnm, "input"))
+                mlast = len(mols[mspec].items) - 1
+                nmols += 1
                 mmols += 1
                 natms = 0
 
@@ -235,34 +273,36 @@ class groFile(ioFile):
             # aname, aindx = line[10:20].strip().split()
             # aindx = line[15:20].strip()
 
-            mols[mspec-1].items[mlast].addItem(Atom(aname, atype, aindx=natms,
-                                                    arvec=lenscale*Vec3(float(latm[0]),
-                                                                        float(latm[1]),
-                                                                        float(latm[2]))))
+            avec = lenscale*Vec3(float(latm[0]), float(latm[1]), float(latm[2]))
+            axyz.append(avec)
 
-            # AB: the outputs below were mostly for testing purposes
-            # if nmols <= nout:
-            #     logger.debug(f"{self.__class__.__name__}.readInMolsTot(): "
-            #           f"{mols[mspec-1].items[mlast].items[len(mols[mspec-1].items[mlast].items)-1]}")
-            # elif nmols == nout+1 and natms < 2:
-            #     logger.debug(f"{self.__class__.__name__}.readInMolsTot(): "
-            #           f"More than {nout} '{resnm}' molecule(s) ... ")
-            # continue
+            mols[mspec].items[mlast].addItem(Atom(aname, atype, aindx=natms,
+                                            arvec=avec))
+                                            # arvec=lenscale*Vec3(float(latm[0]),
+                                            # float(latm[1]),
+                                            # float(latm[2]))))
+            # bmin[0] = min(bmin[0], avec[0])
+            # bmin[1] = min(bmin[1], avec[1])
+            # bmin[2] = min(bmin[2], avec[2])
+            # bmax[0] = max(bmax[0], avec[0])
+            # bmax[1] = max(bmax[1], avec[1])
+            # bmax[2] = max(bmax[2], avec[2])
 
         if mmols > 0:
             mnmol[0] = sum(mnmol[1:])
             if natms > 0:
-                mnatm.append(natms)
                 logger.debug(
-                    f"In total {nmols+1} '{resnp}' "
-                    f"of {natms} atom(s) found ... "
+                    f"In total(2) {nmols} '{resin}' "
+                    f"molecule(s) of {natms} atom(s) found ... "
                 )
+                if is_newspec:
+                    mnatm.append(natms)
+                else:
+                    # print(f"Adding {natms} atom(s) to the existing MoleculeSet '{resnp}', "
+                    #       f" mspec = {mspec} ({is_newspec})")
+                    mspec = molnm.index(resin)
+                    mnatm[mspec] += natms
             natms = sum(mnatm)
-
-            logger.debug(
-                f"Read-in Mmols = {str(mmols)}, "
-                f"Matms = {str(mnatm)}, MolNames = {str(molnm)}"
-            )
         else:
             logger.error(
                 f"Read-in Mmols = {str(mmols)}, "
@@ -276,9 +316,7 @@ class groFile(ioFile):
         dims[0] = float(ldims[0]) * lenscale
         dims[1] = float(ldims[1]) * lenscale
         dims[2] = float(ldims[2]) * lenscale
-        # dims.append(float(ldims[0])*lenscale)
-        # dims.append(float(ldims[1])*lenscale)
-        # dims.append(float(ldims[2])*lenscale)
+        cell.dims_from_vec(dims)
 
         # arrange for abnormal EOF handling
         if self._lnum != nend + 1:
@@ -297,13 +335,48 @@ class groFile(ioFile):
                 f"Total number of atoms: {matms} =/= {natms} number of atoms kept..."
             )
 
-        cell.dims_from_vec(dims)
-        # logger.debug(f"{cell} => proper: {cell.is_proper()}; "
-        #       f"ortho: {cell.is_orthorhombic()}")
+        # axyz = [a.rvec for mset in mols for mol in mset.items for a in mol.items]
+        bmin, imin = get_mins(axyz)
+        bmax, imax = get_maxs(axyz)
+        bbox = np.array(bmax) - np.array(bmin) + np.array([solvbuff]*3)
+
         if not cell.is_proper():
-            cell.angs_from_vec(Vec3(90.0,90.0,90.0))
-            # logger.debug(f"{cell} => proper: {cell.is_proper()}; "
+            if not cell.angs_nonzero():
+                cell.angs_from_vec(Vec3(90.0,90.0,90.0))
+                logger.debug(f"Cell angs reset to {cell.angles_vec()} -> proper: "
+                             f"{cell.is_proper()}; "
+                             f"ortho: {cell.is_orthorhombic()}")
+                # print(f"groFile::readInMols(1): Cell angs reset to {cell.angles_vec()} -> proper: "
+                #       f"{cell.is_proper()}; "
+                #       f"ortho: {cell.is_orthorhombic()}")
+            if not cell.dims_nonzero():
+                cell.dims_from_vec(bbox)
+                logger.debug(f"Cell dims reset to {cell.dims_vec()} -> proper: "
+                             f"{cell.is_proper()}; "
+                             f"ortho: {cell.is_orthorhombic()}")
+                # print(f"groFile::readInMols(1): Cell dims reset to {cell.dims_vec()} -> proper: "
+                #       f"{cell.is_proper()}; "
+                #       f"ortho: {cell.is_orthorhombic()}")
+            cell.validate()
+
+        elif ( solvbuff > TINY and 
+            any( dim < bbox[i] for i, dim in enumerate(cell.dims_vec()) )
+        ):
+            bbox[0] = max(cell.a, bbox[0])
+            bbox[1] = max(cell.b, bbox[1])
+            bbox[2] = max(cell.c, bbox[2])
+
+            cell.dims_from_vec(bbox)
+            logger.debug(f"Cell dims reset to {cell.dims_vec()} -> proper: "
+                         f"{cell.is_proper()}; "
+                         f"ortho: {cell.is_orthorhombic()}")
+            # print(f"groFile::readInMols(2): Cell dims reset to {cell.dims_vec()} -> proper: "
+            #       f"{cell.is_proper()}; "
             #       f"ortho: {cell.is_orthorhombic()}")
+            cell.validate()
+
+        # logger.debug(f"{cell} -> proper: {cell.is_proper()}; "
+        #                 f"ortho: {cell.is_orthorhombic()}")
 
         # logger.debug(f"{inp_data}")
 
@@ -311,8 +384,15 @@ class groFile(ioFile):
             self._lfrm += 1  # increment the number of frames read in
             logger.info(
                 f"File '{self._fname}' successfully read: lines = {self._lnum}, "
-                f"natms = {natms} / {matms}, frame = {self._lfrm}"
+                f"natms = {matms} -> {natms} / {matot}, frame = {self._lfrm}"
+                #f"natms = {natms} / {matms}, frame = {self._lfrm}"
             )
+            # print(
+            #     f"\nFile '{self._fname}' successfully read: lines = {self._lnum}, "
+            #     f"natms = {matms} -> {natms} / {matot}, frame = {self._lfrm}"
+            #     # f"natms = {natms} / {matms}, frame = {self._lfrm}"
+            # )
+
         if is_close:
             self.close()
         return (ierr == 0)
@@ -320,8 +400,6 @@ class groFile(ioFile):
 
 
     @timing
-    # def readInMols(self, rems: list = None, mols: list = None, dims: list = None,
-    #               resnames=(), resids=(), lenscale=1.0, is_close=True) -> None:
     def readInMols(self, inp_data: dict = None, is_close: bool = True) -> None:
         # AB: read in only the specified species (resnames) from the .gro file
         # AB: here the .gro file is read line by line
@@ -336,8 +414,24 @@ class groFile(ioFile):
         resnames = inp_data["resnames"]
         resids = inp_data["resids"]
         lenscale = inp_data["lscale"]
+        solvbuff = inp_data["sbuff"] if "sbuff" in inp_data.keys() else 0.0
 
-        dims = inp_data["simcell"].dims_vec()
+        is_input_cell = cell.is_proper()
+        if not is_input_cell:
+            # logger.warning(f"\nIll-defined input cell {cell} -> proper: "
+            #                f"{cell.is_proper()} (?); "
+            #                f"ortho: {cell.is_orthorhombic()}")
+            if not cell.angs_nonzero():
+                cell.angs_from_vec(Vec3(90.0,90.0,90.0))
+                logger.debug(f"Cell angles reset to {cell.angles_vec()} -> proper: "
+                             f"{cell.is_proper()}; "
+                             f"ortho: {cell.is_orthorhombic()}")
+            if not cell.dims_nonzero(): 
+                logger.debug(f"Cell dimensions not set {cell.dims_vec()} -> proper: "
+                             f"{cell.is_proper()}; "
+                             f"ortho: {cell.is_orthorhombic()}")
+        dims = cell.dims_vec()
+        # angs = cell.angles_vec()
 
         if rems is None:
             rems = []
@@ -372,6 +466,10 @@ class groFile(ioFile):
             f"(file is_open = {self.is_open()})..."
         )
 
+        # AB: Replicating logger messages with prints below (commented out)
+        # AB: to make them visible in Jupyter notebooks (iPython).
+        # AB: Otherwise, they are not shown or shown in the warnings subcell only.
+
         if self._lnum == 0:
             line = self._fio.readline().strip()
             self._remark = line
@@ -382,30 +480,47 @@ class groFile(ioFile):
         self._lnum += 1
         control = line.split()
         matms = int(control[0])
+        matot = matms
 
         ierr = 0
-        # nout = 1
         nrems = 1
         natms = 0
         mmols = 0
         nmols = 0
-        mspec = len(mols)
+        mspec = len(mols)-1
         resip = 0
         resix = 0
+        resin = "none"
         resnp = "none"
         resnm = "none"
-
         resname = resnames[0]
-        # resid = resids[0]
 
         # AB: helper lists for molecular species
         mnatm = []  # helper list of atom numbers per molecule
         molnm = []  # helper list of molecule names
         mnmol = []  # helper list of molecular species to be read in
+        if len(mols) > 0:
+            mnmol = [mset.nitems for mset in mols]
+            molnm = [mset.items[0].name for mset in mols]
+            mnatm = [mset.items[0].nitems*len(mset.items) for mset in mols]
+            # logger.debug(f"\nFound {len(mols)} MoleculeSet(s) in the input list:\n"
+            #                f"mol.names:  {molnm}\n"
+            #                f"mol.atoms:  {mnatm}\n"
+            #                f"mol.counts: {mnmol}\n")
+            # print(f"\nFound {len(mols)} MoleculeSet(s) in the input list:\n"
+            #                f"mol.names:  {molnm}\n"
+            #                f"mol.atoms:  {mnatm}\n"
+            #                f"mol.counts: {mnmol}\n")
+            matot += sum(mnatm)
+
+        axyz = []
+        bmin = Vec3(HUGE, HUGE, HUGE)
+        bmax = Vec3(-HUGE, -HUGE, -HUGE)
 
         # arrange for abnormal EOF handling
         if self._lnum == nrems + 1:
             is_molin = False
+            is_newspec = True
             mlast = 0
             for _ in range(matms):
                 # do not lstrip here - relying on field widths in GRO files!
@@ -424,7 +539,6 @@ class groFile(ioFile):
 
                 if is_another or resix != resip:
                     # another molecule / residue found in input
-                    # is_molin = ((resnm in resnames or resname == 'ANY') or resix in resids) \
                     is_molin = (
                         resnm in resnames
                         or resname == "ALL"
@@ -437,18 +551,25 @@ class groFile(ioFile):
                         # AB: a species with a name different from the previous one
 
                             if nmols > 0:
-                                logger.info(f"In total(1) {nmols} '{resnp}' molecule(s)"
-                                            f" of {natms} atom(s) found ... ")
+                                logger.debug(f"In total(1) {nmols} '{resin}' molecule(s)"
+                                                f" of {natms} atom(s) found ... ")
                             if len(molnm) > 0 and resnm in molnm:
                                 # AB: a previously encountered molecular species
+                                is_newspec = False
+                                resin = resnm
                                 mspec = molnm.index(resnm)
                                 nmols = mnmol[mspec]
                                 logger.debug(
-                                    f"It's not a new species "
-                                    f"- {len(mols)}, mspec = {mspec}, nmols = {nmols}"
+                                    f"Extending MoleculeSet  '{resnm}' "
+                                    f"in the input list, "
+                                    f"mspec = {mspec}, nmols -> {nmols+1}"
+                                    # f" =?= {mols[mspec].nitems + 1}"
                                 )
+                                natms = 0
                             else:
                             # AB: another molecular species encountered
+                                is_newspec = True
+                                resin = resnm
                                 molnm.append(resnm)
                                 if natms > 0:
                                     mnatm.append(natms)
@@ -457,24 +578,16 @@ class groFile(ioFile):
                                 nmols = 0
                                 mspec += 1
                                 mols.append(MolSet(mspec, 0, sname=resnm, stype='input'))
-                                logger.info(
-                                    f"Adding new molecular species '{resnm}' - {len(mols)}, "
-                                    f"mspec = {mspec}, nmols = {nmols}"
+                                logger.debug(
+                                    f"Adding new MoleculeSet '{resnm}' "
+                                    f"to the input list, "
+                                    f"mspec = {mspec}, nmols -> {nmols+1}"
+                                    # f" =?= {mols[mspec].nitems + 1}"
                                 )
-                        #else:
                         nmols += 1
-                        
-                        mols[mspec - 1].addItem(Molecule(nmols-1, resnm, "input"))
-                        mlast = len(mols[mspec - 1].items) - 1
+                        mols[mspec].addItem(Molecule(nmols-1, resnm, "input"))
+                        mlast = len(mols[mspec].items) - 1
                         mmols += 1
-
-                    # if is_another and natms > 0:
-                    #     # AB: assuming that the species is finished when resname changes
-                    #     logger.debug(f"In total {nmols + 1} '{resnp}' "
-                    #           f"molecule(s) of {int(natms/(nmols + 1))} atom(s) found ... ",
-                    #           flush=True)
-                    #     mnatm.append(natms)
-                    #     natms = 0
 
                 if is_molin:
                     natms += 1
@@ -492,30 +605,38 @@ class groFile(ioFile):
                     # aname, aindx = line[10:20].strip().split()
                     # aindx = line[15:20].strip()
 
-                    mols[mspec-1].items[mlast].addItem(Atom(aname, atype, aindx=natms,
-                                                            arvec=lenscale*Vec3(float(latm[0]),
-                                                                                float(latm[1]),
-                                                                                float(latm[2]))))
+                    avec = lenscale*Vec3(float(latm[0]), float(latm[1]), float(latm[2]))
+                    axyz.append(avec)
 
-                    # AB: the outputs below were mostly for testing purposes
-                    # if nmols <= nout:
-                    #     logger.debug(f"{self.__class__.__name__}.readInMols(): "
-                    #           f"{mols[mspec-1].items[mlast].items[len(mols[mspec-1].items[mlast].items)-1]}")
-                    # elif nmols == nout+1 and natms < 2:
-                    #     logger.debug(f"{self.__class__.__name__}.readInMols(): "
-                    #           f"More than {nout} '{resnm}' molecule(s) ... ")
+                    mols[mspec].items[mlast].addItem(Atom(aname, atype, aindx=natms,
+                                                          arvec=avec))
+                                                        #   arvec=lenscale*Vec3(float(latm[0]),
+                                                        #                       float(latm[1]),
+                                                        #                       float(latm[2]))))
+                    # bmin[0] = min(bmin[0], avec[0])
+                    # bmin[1] = min(bmin[1], avec[1])
+                    # bmin[2] = min(bmin[2], avec[2])
+                    # bmax[0] = max(bmax[0], avec[0])
+                    # bmax[1] = max(bmax[1], avec[1])
+                    # bmax[2] = max(bmax[2], avec[2])
 
             if mmols > 0:
                 mnmol[0] = sum(mnmol[1:])
                 if natms > 0:
-                    mnatm.append(natms)
-                    logger.info(
-                        f"In total(2) {nmols} '{resnp}' molecule(s) of {natms} atom(s) "
+                    logger.debug(
+                        f"In total(2) {nmols} '{resin}' molecule(s) of {natms} atom(s) "
                         "found ... "
                     )
+                    if is_newspec:
+                        mnatm.append(natms)
+                    else:
+                        # print(f"Adding {natms} atom(s) to the existing MoleculeSet '{resnp}', "
+                        #       f" mspec = {mspec} ({is_newspec})")
+                        mspec = molnm.index(resin)
+                        mnatm[mspec] += natms
                 natms = sum(mnatm)
 
-                logger.info(
+                logger.debug(
                     f"Read-in Mmols = {str(mmols)}, Matms = {mnatm}, MolNames = {molnm}"
                 )
             else:
@@ -530,9 +651,7 @@ class groFile(ioFile):
             dims[0] = float(ldims[0])*lenscale
             dims[1] = float(ldims[1])*lenscale
             dims[2] = float(ldims[2])*lenscale
-            # dims.append(float(ldims[0])*lenscale)
-            # dims.append(float(ldims[1])*lenscale)
-            # dims.append(float(ldims[2])*lenscale)
+            cell.dims_from_vec(dims)
 
             # arrange for abnormal EOF handling
             if self._lnum != nrems + matms + 1:
@@ -553,42 +672,81 @@ class groFile(ioFile):
         natms = len(
             [a for mset in mols for mol in mset.items for a in mol.items]
         )
-        if matms != natms:
+        #if matms != natms:
+        if matot != natms:
             logger.debug(
-                f"Total number of atoms: {matms} =/= {natms} number of atoms kept..."
+                f"Total number of atoms: {matot} =/= {natms} number of atoms kept..."
             )
             # logger.error(f"Oops! Inconsistent number of atoms: {matms} =/= {natms}"
             #      f" - FULL STOP!!!")
             # sys.exit(4)
 
-        cell.dims_from_vec(dims)
-        # logger.debug(f"{cell} => proper: {cell.is_proper()}; "
-        #       f"ortho: {cell.is_orthorhombic()}")
-        if not cell.is_proper():
-            cell.angs_from_vec(Vec3(90.0,90.0,90.0))
-            # logger.debug(f"{cell} => proper: {cell.is_proper()}; "
-            #       f"ortho: {cell.is_orthorhombic()}")
-
-        # logger.debug(f"{inp_data}")
-
         if ierr == 0:
             self._lfrm += 1  # increment the number of frames read in
+            # logger.info(
+            #     f"File '{self._fname}' successfully read: "
+            #     f"lines = {str(self._lnum)} & natms = {str(natms)}"
+            # )
             logger.info(
                 f"File '{self._fname}' successfully read: lines = {self._lnum}, "
-                f"natms = {natms} / {matms}, frame = {self._lfrm}"
+                f"natms = {matms} -> {natms} / {matot}, frame = {self._lfrm}"
             )
-            # logger.debug(f"File '{self._fname}' successfully read: "
-            #       f"lines = {str(self._lnum)} & natms = {str(natms)}"
+            # print(
+            #     f"File '{self._fname}' successfully read: lines = {self._lnum}, "
+            #     f"natms = {matms} -> {natms} / {matot}, frame = {self._lfrm}\n"
+            # )
+
+        # axyz = [a.rvec for mset in mols for mol in mset.items for a in mol.items]
+        bmin, imin = get_mins(axyz)
+        bmax, imax = get_maxs(axyz)
+        bbox = np.array(bmax) - np.array(bmin) + np.array([solvbuff]*3)
+
+        if not cell.is_proper():
+            if not cell.angs_nonzero():
+                cell.angs_from_vec(Vec3(90.0,90.0,90.0))
+                logger.debug(f"Cell angs reset to {cell.angles_vec()} -> proper: "
+                             f"{cell.is_proper()}; "
+                             f"ortho: {cell.is_orthorhombic()}")
+                # print(f"groFile::readInMols(1): Cell angs reset to {cell.angles_vec()} -> proper: "
+                #       f"{cell.is_proper()}; "
+                #       f"ortho: {cell.is_orthorhombic()}")
+            if not cell.dims_nonzero():
+                cell.dims_from_vec(bbox)
+                logger.debug(f"Cell dims reset to {cell.dims_vec()} -> proper: "
+                             f"{cell.is_proper()}; "
+                             f"ortho: {cell.is_orthorhombic()}")
+                # print(f"groFile::readInMols(1): Cell dims reset to {cell.dims_vec()} -> proper: "
+                #       f"{cell.is_proper()}; "
+                #       f"ortho: {cell.is_orthorhombic()}")
+            cell.validate()
+
+        elif ( solvbuff > TINY and 
+            any( dim < bbox[i] for i, dim in enumerate(cell.dims_vec()) )
+        ):
+            bbox[0] = max(cell.a, bbox[0])
+            bbox[1] = max(cell.b, bbox[1])
+            bbox[2] = max(cell.c, bbox[2])
+
+            cell.dims_from_vec(bbox)
+            logger.debug(f"Cell dims reset to {cell.dims_vec()} -> proper: "
+                         f"{cell.is_proper()}; "
+                         f"ortho: {cell.is_orthorhombic()}")
+            # print(f"groFile::readInMols(2): Cell dims reset to {cell.dims_vec()} -> proper: "
+            #       f"{cell.is_proper()}; "
+            #       f"ortho: {cell.is_orthorhombic()}")
+            cell.validate()
+
+        # logger.debug(f"{cell} -> proper: {cell.is_proper()}; "
+        #                 f"ortho: {cell.is_orthorhombic()}")
+        #
+        # logger.debug(f"{inp_data}")
+
         if is_close:
             self.close()
         return (ierr == 0)
     # end of readInMols()
 
     @timing
-    # def writeOutMols(self, rems: str = None, dims: list | Vec3 or np.ndarray = None,
-    #                  mols: list = None, lenscale=1.0):
-    ### NEED TO REFACTOR - ??? ###
-
     def writeOutMols(self, out_data: dict = None):
 
         if not isinstance(out_data, dict):
@@ -719,8 +877,8 @@ class groFile(ioFile):
 
     def close(self):
         super(groFile, self).close()
+        #self._lfrm = 0
         self._lnum = 0
-        self._lfrm = 0
         self._remark = ""
         # logger.debug(f"File '{self._fname}' closed")
 

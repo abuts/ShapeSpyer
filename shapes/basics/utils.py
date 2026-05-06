@@ -428,6 +428,7 @@ class ReaderHandler:
             "resnames": (),
             "resids": (),
             "lscale": 1.0,
+            "sbuff": 1.0,
         }
 
     def _read_sxyz(self, dfinp: str):
@@ -535,13 +536,19 @@ class ReaderHandler:
         input_options: InputOptions,
         mol_names: tuple[str, ...],
         mol_ids: tuple[int, ...],
-        lenscale: float,
+        lenscale: float = 1.0,
+        solvbuff: float = 1.0,
     ) -> list[MoleculeSet]:
+        
         if not os.path.isfile(input_options.full_path):
             raise FileNotFoundError(f"input file not found: '{input_options.full_path}'")
 
         self.cell = cell
         self.input_data["simcell"] = self.cell
+
+        self.input_data["sbuff"] = 1.0
+        if solvbuff > TINY:
+            self.input_data["sbuff"] = solvbuff
 
         if input_options.is_gro:
             self._read_sgro(input_options.full_path, mol_names, mol_ids)
@@ -1408,7 +1415,8 @@ class Generator:
             lenscale = self.opts.base.ldpd
 
         self.mols_in = self.reader_handler.read_input(
-            self.cell, input_options, mol_names, mol_ids, lenscale
+            self.cell, input_options, mol_names, mol_ids, 
+            lenscale=lenscale, solvbuff=self.opts.base.sbuff
         )
         #print(f"\nRead-in Cell = {self.cell}\n")
 

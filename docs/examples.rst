@@ -154,6 +154,8 @@ Test-bed case study is provided for DPD (coarse-grained) surfactants in aqueous 
 API workflows
 -------------
 
+- :doc:`API_INPUT <example-api-input>`
+
 - :doc:`API_TRAJ_DCD <example-api-traj-dcd>`
 
 - :doc:`API_TOP_ITP_PSF <example-api-itp-psf>`

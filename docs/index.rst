@@ -29,6 +29,7 @@
    example-cg-dopc-gmx
    example-popc-namd
    example-sds-dpd
+   example-api-input
    example-api-traj-dcd
    example-api-itp-psf
    example-api-cg-map

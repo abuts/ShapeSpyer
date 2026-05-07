@@ -58,6 +58,7 @@
 <li class="toctree-l1"><a class="reference internal" href="example-cg-dopc-gmx.html"><strong>GMX: Coarse-grain DOPC Bilayer</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="example-popc-namd.html"><strong>NAMD: Planar Lipid Bilayers</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="example-sds-dpd.html"><strong>DL_MESO DPD: SDS micelle</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-api-input.html"><strong>API: Input from multiple files</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="example-api-traj-dcd.html"><strong>API: DCD Trajectories</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="example-api-itp-psf.html"><strong>API: Topologies .ITP and .PSF</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="example-api-cg-map.html"><strong>API: Coarse-graining</strong></a></li>
@@ -180,17 +181,17 @@
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="backup/2026-March/basics.html#shapes.basics.options.AngleOptions">AngleOptions (class in shapes.basics.options)</a>, <a href="basics.html#shapes.basics.options.AngleOptions">[1]</a>
 </li>
-      <li><a href="backup/2026-March/ioports.html#shapes.ioports.ioframe.CellParameters.angles">angles() (shapes.ioports.ioframe.CellParameters method)</a>, <a href="ioports.html#shapes.ioports.ioframe.CellParameters.angles">[1]</a>
-</li>
-      <li><a href="backup/2026-March/ioports.html#shapes.ioports.ioframe.CellParameters.angles_nda">angles_nda() (shapes.ioports.ioframe.CellParameters method)</a>, <a href="ioports.html#shapes.ioports.ioframe.CellParameters.angles_nda">[1]</a>
-</li>
-      <li><a href="backup/2026-March/ioports.html#shapes.ioports.ioframe.CellParameters.angles_vec">angles_vec() (shapes.ioports.ioframe.CellParameters method)</a>, <a href="ioports.html#shapes.ioports.ioframe.CellParameters.angles_vec">[1]</a>
+      <li><a href="backup/2026-March/ioports.html#shapes.ioports.ioframe.CellParameters.angs">angs() (shapes.ioports.ioframe.CellParameters method)</a>, <a href="ioports.html#shapes.ioports.ioframe.CellParameters.angs">[1]</a>
 </li>
       <li><a href="backup/2026-March/ioports.html#shapes.ioports.ioframe.CellParameters.angs_from_nda">angs_from_nda() (shapes.ioports.ioframe.CellParameters method)</a>, <a href="ioports.html#shapes.ioports.ioframe.CellParameters.angs_from_nda">[1]</a>
 </li>
       <li><a href="backup/2026-March/ioports.html#shapes.ioports.ioframe.CellParameters.angs_from_vec">angs_from_vec() (shapes.ioports.ioframe.CellParameters method)</a>, <a href="ioports.html#shapes.ioports.ioframe.CellParameters.angs_from_vec">[1]</a>
 </li>
-      <li><a href="backup/2026-March/ioports.html#shapes.ioports.ioframe.CellParameters.angs_nonzero">angs_nonzero() (shapes.ioports.ioframe.CellParameters method)</a>, <a href="ioports.html#shapes.ioports.ioframe.CellParameters.angs_nonzero">[1]</a>
+      <li><a href="backup/2026-March/ioports.html#shapes.ioports.ioframe.CellParameters.angs_nda">angs_nda() (shapes.ioports.ioframe.CellParameters method)</a>, <a href="ioports.html#shapes.ioports.ioframe.CellParameters.angs_nda">[1]</a>
+</li>
+      <li><a href="backup/2026-March/ioports.html#shapes.ioports.ioframe.CellParameters.angs_ok">angs_ok() (shapes.ioports.ioframe.CellParameters method)</a>, <a href="ioports.html#shapes.ioports.ioframe.CellParameters.angs_ok">[1]</a>
+</li>
+      <li><a href="backup/2026-March/ioports.html#shapes.ioports.ioframe.CellParameters.angs_vec">angs_vec() (shapes.ioports.ioframe.CellParameters method)</a>, <a href="ioports.html#shapes.ioports.ioframe.CellParameters.angs_vec">[1]</a>
 </li>
       <li><a href="backup/2026-March/stage.html#shapes.stage.protovector.Vec3.append">append() (shapes.stage.protovector.Vec3 method)</a>, <a href="stage.html#shapes.stage.protovector.Vec3.append">[1]</a>
 </li>
@@ -482,7 +483,7 @@
 </li>
       <li><a href="backup/2026-March/ioports.html#shapes.ioports.ioframe.CellParameters.dims_nda">dims_nda() (shapes.ioports.ioframe.CellParameters method)</a>, <a href="ioports.html#shapes.ioports.ioframe.CellParameters.dims_nda">[1]</a>
 </li>
-      <li><a href="backup/2026-March/ioports.html#shapes.ioports.ioframe.CellParameters.dims_nonzero">dims_nonzero() (shapes.ioports.ioframe.CellParameters method)</a>, <a href="ioports.html#shapes.ioports.ioframe.CellParameters.dims_nonzero">[1]</a>
+      <li><a href="backup/2026-March/ioports.html#shapes.ioports.ioframe.CellParameters.dims_ok">dims_ok() (shapes.ioports.ioframe.CellParameters method)</a>, <a href="ioports.html#shapes.ioports.ioframe.CellParameters.dims_ok">[1]</a>
 </li>
       <li><a href="backup/2026-March/ioports.html#shapes.ioports.ioframe.CellParameters.dims_vec">dims_vec() (shapes.ioports.ioframe.CellParameters method)</a>, <a href="ioports.html#shapes.ioports.ioframe.CellParameters.dims_vec">[1]</a>
 </li>
@@ -1112,6 +1113,8 @@
         <li><a href="backup/2026-March/basics.html#shapes.basics.options.OutputOptions.is_pdb">(shapes.basics.options.OutputOptions property)</a>, <a href="basics.html#shapes.basics.options.OutputOptions.is_pdb">[1]</a>
 </li>
       </ul></li>
+      <li><a href="backup/2026-March/ioports.html#shapes.ioports.ioframe.CellParameters.is_populated">is_populated() (shapes.ioports.ioframe.CellParameters method)</a>, <a href="ioports.html#shapes.ioports.ioframe.CellParameters.is_populated">[1]</a>
+</li>
       <li><a href="backup/2026-March/ioports.html#shapes.ioports.ioframe.CellParameters.is_proper">is_proper() (shapes.ioports.ioframe.CellParameters method)</a>, <a href="ioports.html#shapes.ioports.ioframe.CellParameters.is_proper">[1]</a>
 </li>
       <li><a href="backup/2026-March/basics.html#shapes.basics.options.ShapeType.is_ring">is_ring (shapes.basics.options.ShapeType property)</a>, <a href="basics.html#shapes.basics.options.ShapeType.is_ring">[1]</a>
@@ -1740,9 +1743,11 @@
 </li>
       <li><a href="backup/2026-March/basics.html#shapes.basics.defaults.SerDesKeys.Flags.RANDOM">RANDOM (shapes.basics.defaults.SerDesKeys.Flags attribute)</a>, <a href="basics.html#shapes.basics.defaults.SerDesKeys.Flags.RANDOM">[1]</a>
 </li>
-      <li><a href="backup/2026-March/ioports.html#shapes.ioports.iotraj.DCDTrajectory.read">read() (shapes.ioports.iotraj.DCDTrajectory method)</a>, <a href="ioports.html#shapes.ioports.iotraj.DCDTrajectory.read">[1]</a>
+      <li><a href="backup/2026-March/ioports.html#shapes.ioports.iofiles.ioFile.read">read() (shapes.ioports.iofiles.ioFile method)</a>, <a href="ioports.html#shapes.ioports.iofiles.ioFile.read">[1]</a>
 
       <ul>
+        <li><a href="backup/2026-March/ioports.html#shapes.ioports.iotraj.DCDTrajectory.read">(shapes.ioports.iotraj.DCDTrajectory method)</a>, <a href="ioports.html#shapes.ioports.iotraj.DCDTrajectory.read">[1]</a>
+</li>
         <li><a href="backup/2026-March/ioports.html#shapes.ioports.iotraj.DLMHISTORYTrajectory.read">(shapes.ioports.iotraj.DLMHISTORYTrajectory method)</a>, <a href="ioports.html#shapes.ioports.iotraj.DLMHISTORYTrajectory.read">[1]</a>
 </li>
         <li><a href="backup/2026-March/ioports.html#shapes.ioports.iotraj.DLPHISTORYTrajectory.read">(shapes.ioports.iotraj.DLPHISTORYTrajectory method)</a>, <a href="ioports.html#shapes.ioports.iotraj.DLPHISTORYTrajectory.read">[1]</a>
@@ -1915,6 +1920,8 @@
       <li><a href="backup/2026-March/basics.html#shapes.basics.utils.LogConfiguration.set_file_level">set_file_level() (shapes.basics.utils.LogConfiguration method)</a>, <a href="basics.html#shapes.basics.utils.LogConfiguration.set_file_level">[1]</a>
 </li>
       <li><a href="backup/2026-March/ioports.html#shapes.ioports.iotraj.DCDTrajectory.set_frames">set_frames() (shapes.ioports.iotraj.DCDTrajectory method)</a>, <a href="ioports.html#shapes.ioports.iotraj.DCDTrajectory.set_frames">[1]</a>
+</li>
+      <li><a href="backup/2026-March/ioports.html#shapes.ioports.iofiles.ioFile.set_fullname">set_fullname() (shapes.ioports.iofiles.ioFile method)</a>, <a href="ioports.html#shapes.ioports.iofiles.ioFile.set_fullname">[1]</a>
 </li>
       <li><a href="backup/2026-March/stage.html#shapes.stage.protomolecule.Molecule.setAngles">setAngles() (shapes.stage.protomolecule.Molecule method)</a>, <a href="stage.html#shapes.stage.protomolecule.Molecule.setAngles">[1]</a>
 </li>

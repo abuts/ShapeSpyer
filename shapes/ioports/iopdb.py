@@ -105,24 +105,22 @@ class pdbFile(ioFile):
         lenscale = inp_data["lscale"]
         solvbuff = inp_data["sbuff"] if "sbuff" in inp_data.keys() else 0.0
 
-        # dims = cell.dims_vec()
-        # angs = cell.angles_vec()
         is_input_cell = cell.is_proper()
         if not is_input_cell:
             # logger.warning(f"\nIll-defined input cell {cell} -> proper: "
             #                f"{cell.is_proper()} (?); "
             #                f"ortho: {cell.is_orthorhombic()}")
-            if not cell.angs_nonzero():
+            if not cell.angs_ok():
                 cell.angs_from_vec(Vec3(90.0,90.0,90.0))
-                logger.debug(f"Cell angles reset to {cell.angles_vec()} -> proper: "
+                logger.debug(f"Cell angles reset to {cell.angs_vec()} -> proper: "
                              f"{cell.is_proper()}; "
                              f"ortho: {cell.is_orthorhombic()}")
-            if not cell.dims_nonzero(): 
+            if not cell.dims_ok(): 
                 logger.debug(f"Cell dimensions not set {cell.dims_vec()} -> proper: "
                              f"{cell.is_proper()}; "
                              f"ortho: {cell.is_orthorhombic()}")
         dims = cell.dims_vec()
-        angs = cell.angles_vec()
+        angs = cell.angs_vec()
 
         if rems is None:
             rems = []
@@ -195,6 +193,7 @@ class pdbFile(ioFile):
                 iscryst = True
                 cell.dims_from_vec(dims)
                 cell.angs_from_vec(angs)
+                cell.validate()
 
         if nrems == 0:
             # logger.error(f"No HEADER found in PDB file '{self._fname}' "
@@ -429,15 +428,15 @@ class pdbFile(ioFile):
         bmax, imax = get_maxs(axyz)
         bbox = np.array(bmax) - np.array(bmin) + np.array([solvbuff]*3)
         if not is_input_cell:
-            if not cell.angs_nonzero():
+            if not cell.angs_ok():
                 cell.angs_from_vec(Vec3(90.0,90.0,90.0))
-                logger.debug(f"pdbFile::readInMols(1): Cell angs reset to {cell.angles_vec()} -> proper: "
+                logger.debug(f"pdbFile::readInMols(1): Cell angs reset to {cell.angs_vec()} -> proper: "
                              f"{cell.is_proper()}; "
                              f"ortho: {cell.is_orthorhombic()}")
-                # print(f"pdbFile::readInMols(1): Cell angs reset to {cell.angles_vec()} -> proper: "
+                # print(f"pdbFile::readInMols(1): Cell angs reset to {cell.angs_vec()} -> proper: "
                 #       f"{cell.is_proper()}; "
                 #       f"ortho: {cell.is_orthorhombic()}")
-            if not cell.dims_nonzero():
+            if not cell.dims_ok():
                 cell.dims_from_vec(bbox)
                 logger.debug(f"pdbFile::readInMols(1): Cell dims reset to {cell.dims_vec()} -> proper: "
                              f"{cell.is_proper()}; "
@@ -488,9 +487,8 @@ class pdbFile(ioFile):
         cell = out_data["simcell"]
         lenscale = out_data["lscale"]
 
-        #dims = cell.dims_vec()
         dims = list(cell.dims())
-        dims.extend(list(cell.angles()))
+        dims.extend(list(cell.angs()))
         logger.info(f"output cell: {cell}")
 
         logger.info(f"output dims: {dims}")

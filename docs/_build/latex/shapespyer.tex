@@ -62,14 +62,14 @@
 \usepackage{sphinxmessages}
 \setcounter{tocdepth}{1}
 
-
 \usepackage{authblk}
 \renewcommand\Affilfont{\fontsize{11}{10}\selectfont\it}
 %\renewcommand\sphinxVerbatim{\fontsize{10}{9}}
 
-\title{Shapespyer Documentation}
-\date{Apr 20, 2026}
+\title{shapespyer Documentation}
+\date{May 07, 2026}
 \release{0.2.6.dev}
+
 %\author{Dr Andrey V Brukhno}
 \author[1]{Andrey Brukhno}
 \author[1]{Michael Seaton}
@@ -111,8 +111,6 @@
 \label{\detokenize{intro:introduction}}\label{\detokenize{intro:intro}}\label{\detokenize{intro::doc}}
 \sphinxAtStartPar
 \sphinxstylestrong{DOI:10.5281/zenodo.19074587} (all versions)  \sphinxhyphen{} \sphinxurl{https://zenodo.org/records/19074587}
-
-\sphinxAtStartPar
 \sphinxstylestrong{DOI:10.5281/zenodo.19074588} (ver.0.2.5.dev) \sphinxhyphen{} \sphinxurl{https://zenodo.org/records/19074588}
 
 \sphinxAtStartPar
@@ -1344,6 +1342,10 @@ Test\sphinxhyphen{}bed case studies are provided for surfactants in aqueous solu
 
 \item {} 
 \sphinxAtStartPar
+{\hyperref[\detokenize{example-blebs-gmx::doc}]{\sphinxcrossref{\DUrole{doc}{GMX\_BLEBS}}}}
+
+\item {} 
+\sphinxAtStartPar
 {\hyperref[\detokenize{example-dppc-dlf2gmx::doc}]{\sphinxcrossref{\DUrole{doc}{DLF2GMX\_DPPC}}}}
 
 \item {} 
@@ -1379,6 +1381,10 @@ Test\sphinxhyphen{}bed case study is provided for DPD (coarse\sphinxhyphen{}grai
 
 \section{API workflows}
 \label{\detokenize{examples:api-workflows}}\begin{itemize}
+\item {} 
+\sphinxAtStartPar
+{\hyperref[\detokenize{example-api-input::doc}]{\sphinxcrossref{\DUrole{doc}{API\_INPUT}}}}
+
 \item {} 
 \sphinxAtStartPar
 {\hyperref[\detokenize{example-api-traj-dcd::doc}]{\sphinxcrossref{\DUrole{doc}{API\_TRAJ\_DCD}}}}
@@ -2860,6 +2866,19 @@ The above examples of lattice cutouts are provided for illustrative purposes onl
 The users are encouraged to try different combinations of the above options to
 achieve the results suited for their purposes.
 \end{sphinxadmonition}
+
+\sphinxAtStartPar
+To illustrate a practical application of the lattice cutouts, below we show an example
+of a plausible multicomponent LNP containing inverted lipid vesicles in FCC arrangement.
+
+\noindent\sphinxincludegraphics{{shell-lfcc13_LNP_combi_Zcut-LW_650x650}.png}
+
+\sphinxAtStartPar
+Yet another example is a plausible multicomponent ‘bleb’ LNP structure,
+where one of the blebs contains lipid vesicles in FCC arrangement,
+whereas the other one can be loaded with some cargo like a drug or mRNA.
+
+\noindent\sphinxincludegraphics{{blebs2-lfcc10_LNP_combi_Ycut-LW_800x610}.png}
 
 \sphinxAtStartPar
 …
@@ -5421,6 +5440,227 @@ the above check on \sphinxcode{\sphinxupquote{define  = \sphinxhyphen{}DPOSRES}}
 \sphinxstepscope
 
 
+\chapter{\sphinxstylestrong{GMX: Generating Bleb structures}}
+\label{\detokenize{example-blebs-gmx:gmx-generating-bleb-structures}}\label{\detokenize{example-blebs-gmx:gmx-blebs}}\label{\detokenize{example-blebs-gmx::doc}}
+\sphinxAtStartPar
+\sphinxstylestrong{Author: Andrey Brukhno}
+
+\begin{sphinxadmonition}{note}{Note:}
+\sphinxAtStartPar
+\sphinxstylestrong{Interactive Jupyter notebooks} for this example can be found in
+\sphinxcode{\sphinxupquote{shapespyer/examples/GMX\_Blebs/}}.
+In case the user alters and/or breaks the code in iPython code blocks, \sphinxstylestrong{reference HTML page}
+can be found in the same folder or here: \sphinxhref{./GMX\_Blebs\_clean.html}{GMX\_BLEBS\_TUT}
+\end{sphinxadmonition}
+
+\begin{sphinxadmonition}{note}{Note:}
+\sphinxAtStartPar
+If necessary, follow the Shapespyer installation instructions:
+\sphinxurl{https://simnavi.gitlab.io/shapespyer.io/installation.html}
+\end{sphinxadmonition}
+
+
+\section{Motivation}
+\label{\detokenize{example-blebs-gmx:motivation}}
+\sphinxAtStartPar
+Bleb lipid nanoparticles (LNPs) are specialized delivery systems
+characterized by protrusions in the shape of “blebs” that contain an
+aqueous core surrounded by a lipid bilayer and aimed at delivering mRNA
+cargos. These structures, often induced by optimized composition with
+ionizable lipids and specific buffer conditions, improve stability,
+protect RNA from degradation, and enhance transfection efficiency
+compared to conventional unilamellar LNPs based on simpler liposomes.
+
+\sphinxAtStartPar
+Learn more about bleb\sphinxhyphen{}like LNPs observed in Cryo\sphinxhyphen{}TEM here:
+
+\sphinxAtStartPar
+\sphinxurl{https://www.nanoimagingservices.com/about/blog/the-bleb-blog-a-deep-dive-with-cryo-tem}
+
+\sphinxAtStartPar
+This tutorial illustrates the creation of symmetrical bleb structres
+resembling dumbbells.
+
+\sphinxAtStartPar
+For clarity of visualisation, below we exemplify the two stage protocol
+with SDS surfactant (which is not a lipid and the bleb arrangements of
+SDS won’t be stable!).
+
+\noindent\sphinxincludegraphics{{Blebs_SDS_400x600}.png}
+
+
+\section{Two stage generation strategy}
+\label{\detokenize{example-blebs-gmx:two-stage-generation-strategy}}
+\sphinxAtStartPar
+Like any lipid based structure, blebs are formed by lipid bilayers, with
+inner and outer monolayers (leaflets). That is, two hemispherical
+liposomes are fused in the mid region so that they share a portion of
+the bilayer. Therefore, it is convenient to split the generation of the
+interior and exterior leaflets and then combine them into the overall
+bleb structure.
+
+
+\subsection{1. Generating the inner blebs with shared fused bilayer}
+\label{\detokenize{example-blebs-gmx:generating-the-inner-blebs-with-shared-fused-bilayer}}
+\sphinxAtStartPar
+The following command will generate the inner bleb structure:
+
+\begin{sphinxVerbatim}[commandchars=\\\{\}]
+\PYG{k+kn}{import}\PYG{+w}{ }\PYG{n+nn}{numpy}\PYG{+w}{ }\PYG{k}{as}\PYG{+w}{ }\PYG{n+nn}{np}
+\PYG{k+kn}{import}\PYG{+w}{ }\PYG{n+nn}{nglview}\PYG{+w}{ }\PYG{k}{as}\PYG{+w}{ }\PYG{n+nn}{nv}
+\PYG{k+kn}{from}\PYG{+w}{ }\PYG{n+nn}{nglview}\PYG{+w}{ }\PYG{k+kn}{import} \PYG{n}{NGLWidget}
+\PYG{k+kn}{from}\PYG{+w}{ }\PYG{n+nn}{nglview}\PYG{n+nn}{.}\PYG{n+nn}{datafiles}\PYG{+w}{ }\PYG{k+kn}{import} \PYG{n}{GRO}
+
+\PYG{c+c1}{\PYGZsh{} layout control}
+\PYG{k+kn}{from}\PYG{+w}{ }\PYG{n+nn}{ipywidgets}\PYG{+w}{ }\PYG{k+kn}{import} \PYG{n}{Layout}\PYG{p}{,} \PYG{n}{Box}\PYG{p}{,} \PYG{n}{interact}
+
+\PYG{n}{box\PYGZus{}layout} \PYG{o}{=} \PYG{n}{Layout}\PYG{p}{(}\PYG{n}{display}\PYG{o}{=}\PYG{l+s+s1}{\PYGZsq{}}\PYG{l+s+s1}{flex}\PYG{l+s+s1}{\PYGZsq{}}\PYG{p}{,}
+                    \PYG{n}{flex\PYGZus{}flow}\PYG{o}{=}\PYG{l+s+s1}{\PYGZsq{}}\PYG{l+s+s1}{column}\PYG{l+s+s1}{\PYGZsq{}}\PYG{p}{,}
+                    \PYG{n}{width}\PYG{o}{=}\PYG{l+s+s1}{\PYGZsq{}}\PYG{l+s+s1}{100}\PYG{l+s+s1}{\PYGZpc{}}\PYG{l+s+s1}{\PYGZsq{}}\PYG{p}{)} \PYG{c+c1}{\PYGZsh{}save the box\PYGZus{}layout for all visualisations}
+\end{sphinxVerbatim}
+
+\begin{sphinxVerbatim}[commandchars=\\\{\}]
+\PYG{o}{!}shape\PYG{+w}{ }\PYGZhy{}i\PYG{+w}{ }inp/config\PYGZus{}smiles\PYGZus{}SO4C12.gro\PYG{+w}{ }\PYGZhy{}x\PYG{+w}{ }.gro\PYG{+w}{ }\PYGZhy{}o\PYG{+w}{ }config\PYG{+w}{ }\PYGZhy{}s\PYG{+w}{ }blebs\PYG{+w}{ }\PYGZhy{}r\PYG{+w}{ }SDS\PYG{+w}{ }\PYGZhy{}\PYGZhy{}rmin\PYG{+w}{ }\PYG{l+m}{2}.5\PYG{+w}{ }\PYGZhy{}t\PYG{+w}{ }\PYG{l+m}{5}\PYG{+w}{  }\PYGZhy{}\PYGZhy{}offset\PYG{o}{=}\PYG{o}{[}\PYG{l+m}{0},0,0\PYG{o}{]}\PYG{+w}{ }\PYGZhy{}\PYGZhy{}rev
+\PYG{o}{!}ls\PYG{+w}{ }config\PYGZus{}SDS\PYGZus{}blebs*
+\end{sphinxVerbatim}
+
+\begin{sphinxVerbatim}[commandchars=\\\{\}]
+\PYG{n}{view} \PYG{o}{=} \PYG{n}{nv}\PYG{o}{.}\PYG{n}{show\PYGZus{}structure\PYGZus{}file}\PYG{p}{(}\PYG{l+s+s1}{\PYGZsq{}}\PYG{l+s+s1}{config\PYGZus{}SDS\PYGZus{}blebs\PYGZus{}nmr616\PYGZus{}lr31\PYGZus{}cr25A\PYGZus{}nt5\PYGZus{}rev\PYGZus{}offs\PYGZhy{}x0y0z0A.gro}\PYG{l+s+s1}{\PYGZsq{}}\PYG{p}{,} \PYG{n}{gui}\PYG{o}{=}\PYG{k+kc}{True}\PYG{p}{)}
+\PYG{c+c1}{\PYGZsh{} uncomment next line if the GUI menus don\PYGZsq{}t pop up!}
+\PYG{n}{view}\PYG{o}{.}\PYG{n}{gui\PYGZus{}style} \PYG{o}{=} \PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+s2}{NGL}\PYG{l+s+s2}{\PYGZdq{}}
+
+\PYG{c+c1}{\PYGZsh{}view.control.spin([0, 0, 1], np.pi)}
+\PYG{n}{view}\PYG{o}{.}\PYG{n}{control}\PYG{o}{.}\PYG{n}{spin}\PYG{p}{(}\PYG{p}{[}\PYG{l+m+mi}{0}\PYG{p}{,} \PYG{l+m+mf}{0.7071}\PYG{p}{,} \PYG{l+m+mf}{0.7071}\PYG{p}{]}\PYG{p}{,} \PYG{n}{np}\PYG{o}{.}\PYG{n}{pi}\PYG{p}{)}
+\PYG{n}{view}
+\end{sphinxVerbatim}
+
+\noindent\sphinxincludegraphics{{NGLView_Blebs_SDS_655x450}.png}
+
+\begin{sphinxadmonition}{note}{Note:}
+\sphinxAtStartPar
+As in other tutorials, we use a single template SDS molecule obtained
+from SMILES string as input.
+\end{sphinxadmonition}
+
+\begin{sphinxadmonition}{note}{Note:}
+\sphinxAtStartPar
+The script generates two \sphinxstylestrong{unfinished} spheres at an appropriate
+distance between their centers. Certain number of rings in each
+‘hemispheres’ are skipped in the mid region between them, being replaced
+by a round bilayer section mimicking the result of bilayer fusion,
+so that the fused bilayer fills in the gap between the two hemispheres
+forming the blebs.
+\end{sphinxadmonition}
+
+\begin{sphinxadmonition}{note}{Note:}
+\sphinxAtStartPar
+Use sliders \sphinxstyleemphasis{clipNear} and \sphinxstyleemphasis{clipFar} in NGLView Settings
+(click on the \sphinxstyleemphasis{gears} icon) for cross\sphinxhyphen{}sectional view.
+\end{sphinxadmonition}
+
+\sphinxAtStartPar
+The following options were used:
+\begin{itemize}
+\item {} 
+\sphinxAtStartPar
+\sphinxcode{\sphinxupquote{\sphinxhyphen{}s}} (or \sphinxcode{\sphinxupquote{\sphinxhyphen{}\sphinxhyphen{}stype}}) to specify \sphinxcode{\sphinxupquote{blebs}} as the shape type to
+generate,
+
+\item {} 
+\sphinxAtStartPar
+\sphinxcode{\sphinxupquote{\sphinxhyphen{}\sphinxhyphen{}rmin}} sets the inner radius (nm) of both hemispherical blebs,
+
+\item {} 
+\sphinxAtStartPar
+\sphinxcode{\sphinxupquote{\sphinxhyphen{}t}} (or \sphinxcode{\sphinxupquote{\sphinxhyphen{}\sphinxhyphen{}turns}}) determines how many turns (rings) to skip to
+form the hemispheres (rather than spheres),
+
+\item {} 
+\sphinxAtStartPar
+\sphinxcode{\sphinxupquote{\sphinxhyphen{}\sphinxhyphen{}offset}} instructs the script to put the center of the entire
+generated structure at specified coordinates, in this case at the
+origin.
+
+\end{itemize}
+
+
+\subsection{2. Generating the outer leaflet in the form of a dumbbell}
+\label{\detokenize{example-blebs-gmx:generating-the-outer-leaflet-in-the-form-of-a-dumbbell}}
+\sphinxAtStartPar
+To accomplish the above created monolayer blebs with an appropriate
+outer shell, we will need to do a bit of trial and error. It is
+difficult to predict exactly the geometrical properties of the outer
+shell because in general the composition of both the inner and oter
+layers can be set arbitrarily by the user. Therefore, we will vary the
+atributes of the following command iteratively and then check visually
+if the result of combining the two generated structures is satisfactory.
+
+\begin{sphinxadmonition}{note}{Note:}
+\sphinxAtStartPar
+The script \sphinxcode{\sphinxupquote{shape}} with option \sphinxcode{\sphinxupquote{\sphinxhyphen{}s dbell}} will generate a dumbbell
+shape comprising two unfinished spheres murged in a single dumbbell
+structure, this time lacking the fused bilayer portion in between.
+\end{sphinxadmonition}
+
+\sphinxAtStartPar
+In this case we can estimate the inner radius of the outer hemispheres
+by adding 2 nm (roughly the head\sphinxhyphen{}to\sphinxhyphen{}tail length of the stretched SDS
+molecule) to the initial radius, i.e. using option \sphinxcode{\sphinxupquote{\sphinxhyphen{}\sphinxhyphen{}rmin=4.5}}. As
+above, we will use option \sphinxcode{\sphinxupquote{\sphinxhyphen{}t}} to define the number of turns (rings)
+in the original spheres to skip in the mid region between them. To start
+with, let us try \sphinxcode{\sphinxupquote{\sphinxhyphen{}t 6}}.
+
+\begin{sphinxVerbatim}[commandchars=\\\{\}]
+\PYG{o}{!}shape\PYG{+w}{ }\PYGZhy{}i\PYG{+w}{ }inp/config\PYGZus{}smiles\PYGZus{}SO4C12.gro\PYG{+w}{ }\PYGZhy{}x\PYG{+w}{ }.gro\PYG{+w}{ }\PYGZhy{}o\PYG{+w}{ }config\PYG{+w}{ }\PYGZhy{}s\PYG{+w}{ }dbell\PYG{+w}{ }\PYGZhy{}r\PYG{+w}{ }SDS\PYG{+w}{ }\PYGZhy{}\PYGZhy{}rmin\PYG{+w}{ }\PYG{l+m}{4}.5\PYG{+w}{ }\PYGZhy{}t\PYG{+w}{ }\PYG{l+m}{6}\PYG{+w}{ }\PYGZhy{}\PYGZhy{}offset\PYG{o}{=}\PYG{o}{[}\PYG{l+m}{0},0,0\PYG{o}{]}
+\PYG{o}{!}ls\PYG{+w}{ }config\PYGZus{}SDS\PYGZus{}dbell*
+\end{sphinxVerbatim}
+
+\begin{sphinxVerbatim}[commandchars=\\\{\}]
+\PYG{n}{view} \PYG{o}{=} \PYG{n}{nv}\PYG{o}{.}\PYG{n}{show\PYGZus{}structure\PYGZus{}file}\PYG{p}{(}\PYG{l+s+s1}{\PYGZsq{}}\PYG{l+s+s1}{config\PYGZus{}SDS\PYGZus{}dbell\PYGZus{}nmr1870\PYGZus{}lr57\PYGZus{}cr45A\PYGZus{}nt6\PYGZus{}offs\PYGZhy{}x0y0z0A.gro}\PYG{l+s+s1}{\PYGZsq{}}\PYG{p}{,} \PYG{n}{gui}\PYG{o}{=}\PYG{k+kc}{True}\PYG{p}{)}
+\PYG{n}{view}\PYG{o}{.}\PYG{n}{add\PYGZus{}component}\PYG{p}{(}\PYG{l+s+s1}{\PYGZsq{}}\PYG{l+s+s1}{config\PYGZus{}SDS\PYGZus{}blebs\PYGZus{}nmr616\PYGZus{}lr31\PYGZus{}cr25A\PYGZus{}nt5\PYGZus{}rev\PYGZus{}offs\PYGZhy{}x0y0z0A.gro}\PYG{l+s+s1}{\PYGZsq{}}\PYG{p}{)}
+
+\PYG{c+c1}{\PYGZsh{} uncomment next line if the GUI menus don\PYGZsq{}t pop up!}
+\PYG{n}{view}\PYG{o}{.}\PYG{n}{gui\PYGZus{}style} \PYG{o}{=} \PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+s2}{NGL}\PYG{l+s+s2}{\PYGZdq{}}
+
+\PYG{c+c1}{\PYGZsh{}view.control.spin([0, 0, 1], np.pi)}
+\PYG{n}{view}\PYG{o}{.}\PYG{n}{control}\PYG{o}{.}\PYG{n}{spin}\PYG{p}{(}\PYG{p}{[}\PYG{l+m+mi}{0}\PYG{p}{,} \PYG{l+m+mf}{0.7071}\PYG{p}{,} \PYG{l+m+mf}{0.7071}\PYG{p}{]}\PYG{p}{,} \PYG{n}{np}\PYG{o}{.}\PYG{n}{pi}\PYG{p}{)}
+\PYG{n}{view}
+\end{sphinxVerbatim}
+
+\noindent\sphinxincludegraphics{{NGLView_Dbells_SDS_t6_655x445}.png}
+
+\sphinxAtStartPar
+We see that \sphinxcode{\sphinxupquote{rmin = 4.5}} was a good choice but cutting 6 rings from
+the original spherical arrangments was insufficient for matching the
+inner blebs created above (note the gaps between the two leaflets at
+the top and the bottom).
+
+\sphinxAtStartPar
+The user is advised to vary the value for \sphinxcode{\sphinxupquote{\sphinxhyphen{}t}} option and find the
+sweetspot on their own. The image below illustrates the outcome.
+
+\noindent\sphinxincludegraphics{{NGLView_Dbells_SDS_t8_655x450}.png}
+
+\begin{sphinxadmonition}{note}{Note:}
+\sphinxAtStartPar
+If one chooses \sphinxcode{\sphinxupquote{\sphinxhyphen{}t 5}} or lower value, the generated outer shell
+will contain too many atoms for NGLView to handle (due to more
+rings included in the mid\sphinxhyphen{}region), so the structure will look
+incomplete. It is clear though that in the given case one needs
+to increase the value above \sphinxcode{\sphinxupquote{\sphinxhyphen{}t 6}}.
+\end{sphinxadmonition}
+
+\sphinxAtStartPar
+To illustrate a practical application of the bleb structures,
+below we show an example of a plausible multicomponent bleb LNP
+where one of the blebs contains lipid vesicles in FCC arrangement,
+whereas the other one can be loaded with some cargo like a drug or mRNA.
+
+\noindent\sphinxincludegraphics{{blebs2-lfcc10_LNP_combi_Ycut-LW_800x610}.png}
+
+\sphinxstepscope
+
+
 \chapter{\sphinxstylestrong{GMX: Inputs from DL\_FIELD}}
 \label{\detokenize{example-dppc-dlf2gmx:gmx-inputs-from-dl-field}}\label{\detokenize{example-dppc-dlf2gmx:dlf2gmx-dppc}}\label{\detokenize{example-dppc-dlf2gmx::doc}}
 \sphinxAtStartPar
@@ -6227,6 +6467,291 @@ can be found in the same folder or here: \sphinxhref{./DPD\_SDS\_Ball\_Tutorial\
 \sphinxstepscope
 
 
+\chapter{\sphinxstylestrong{API: Input from multiple files}}
+\label{\detokenize{example-api-input:api-input-from-multiple-files}}\label{\detokenize{example-api-input:api-input}}\label{\detokenize{example-api-input::doc}}
+\sphinxAtStartPar
+\sphinxstylestrong{Author: Andrey Brukhno}
+
+\begin{sphinxadmonition}{note}{Note:}
+\sphinxAtStartPar
+\sphinxstylestrong{The Interactive Jupyter notebook} for this example can be found in \sphinxcode{\sphinxupquote{shapespyer/examples/API\_INPUT}}.
+In case the user alters and/or breaks the code in iPython code blocks, the \sphinxstylestrong{reference HTML page}
+can be found in the same folder or here: \sphinxhref{./API\_INPUT\_multiple\_files.html}{API\_INPUT\_TUT}
+\end{sphinxadmonition}
+
+\sphinxAtStartPar
+If necessary, follow the Shapespyer installation instructions:
+\sphinxurl{https://simnavi.gitlab.io/shapespyer.io/installation.html}
+
+\sphinxAtStartPar
+This notebook illustrates reading template molecules’ coordinates from
+multiple input files, e.g. \sphinxcode{\sphinxupquote{.gro}} or \sphinxcode{\sphinxupquote{.pdb}}, sequentially by using
+API rather than \sphinxcode{\sphinxupquote{shape}} tool. Using API calls this way is useful in
+custom scripts when the coordinates of template molecules are stored in
+separate files, e.g. one molecule per file.
+
+\begin{sphinxadmonition}{note}{Note:}
+\sphinxAtStartPar
+Either \sphinxcode{\sphinxupquote{groFile}} or \sphinxcode{\sphinxupquote{pdbFile}} can be used in arbitray order.
+\end{sphinxadmonition}
+
+\begin{sphinxVerbatim}[commandchars=\\\{\}]
+\PYG{c+c1}{\PYGZsh{} Uncomment the following 4 lines to see log messages in this notebook:}
+\PYG{c+c1}{\PYGZsh{} import logging}
+\PYG{c+c1}{\PYGZsh{} logger = logging.getLogger()}
+\PYG{c+c1}{\PYGZsh{} logger.setLevel(logging.DEBUG)}
+\PYG{c+c1}{\PYGZsh{} logging.debug(\PYGZdq{}test\PYGZdq{})}
+
+\PYG{k+kn}{from}\PYG{+w}{ }\PYG{n+nn}{shapes}\PYG{n+nn}{.}\PYG{n+nn}{ioports}\PYG{+w}{ }\PYG{k+kn}{import} \PYG{n}{ioconfig}\PYG{p}{,} \PYG{n}{iofield}\PYG{p}{,} \PYG{n}{iogro}\PYG{p}{,} \PYG{n}{iopdb}
+\PYG{k+kn}{from}\PYG{+w}{ }\PYG{n+nn}{shapes}\PYG{n+nn}{.}\PYG{n+nn}{ioports}\PYG{n+nn}{.}\PYG{n+nn}{ioframe}\PYG{+w}{ }\PYG{k+kn}{import} \PYG{n}{CellParameters} \PYG{c+c1}{\PYGZsh{}, DCDFrame}
+
+\PYG{c+c1}{\PYGZsh{} groFile reading several input files}
+
+\PYG{n}{cell} \PYG{o}{=} \PYG{n}{CellParameters}\PYG{p}{(}\PYG{p}{)}
+\PYG{n}{input\PYGZus{}data} \PYG{o}{=} \PYG{p}{\PYGZob{}}
+    \PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+s2}{header}\PYG{l+s+s2}{\PYGZdq{}}\PYG{p}{:} \PYG{p}{[}\PYG{p}{]}\PYG{p}{,}
+    \PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+s2}{simcell}\PYG{l+s+s2}{\PYGZdq{}}\PYG{p}{:} \PYG{n}{CellParameters}\PYG{p}{(}\PYG{p}{)}\PYG{p}{,}
+    \PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+s2}{molsinp}\PYG{l+s+s2}{\PYGZdq{}}\PYG{p}{:} \PYG{p}{[}\PYG{p}{]}\PYG{p}{,}
+    \PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+s2}{resnames}\PYG{l+s+s2}{\PYGZdq{}}\PYG{p}{:} \PYG{p}{[}\PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+s2}{POPC}\PYG{l+s+s2}{\PYGZdq{}}\PYG{p}{,} \PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+s2}{CHOL}\PYG{l+s+s2}{\PYGZdq{}}\PYG{p}{]}\PYG{p}{,}
+    \PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+s2}{resids}\PYG{l+s+s2}{\PYGZdq{}}\PYG{p}{:} \PYG{p}{[}\PYG{p}{]}\PYG{p}{,}
+    \PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+s2}{lscale}\PYG{l+s+s2}{\PYGZdq{}}\PYG{p}{:} \PYG{l+m+mf}{1.0}\PYG{p}{,}
+    \PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+s2}{sbuff}\PYG{l+s+s2}{\PYGZdq{}}\PYG{p}{:} \PYG{l+m+mf}{1.0}\PYG{p}{,}
+\PYG{p}{\PYGZcb{}}
+
+\PYG{n+nb}{print}\PYG{p}{(}\PYG{l+s+sa}{f}\PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+se}{\PYGZbs{}n}\PYG{l+s+s2}{Input data: }\PYG{l+s+si}{\PYGZob{}}\PYG{n}{input\PYGZus{}data}\PYG{l+s+si}{\PYGZcb{}}\PYG{l+s+s2}{\PYGZdq{}}\PYG{p}{)}
+
+\PYG{n}{fgro} \PYG{o}{=} \PYG{n}{iogro}\PYG{o}{.}\PYG{n}{groFile}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+s2}{inp/POPC\PYGZhy{}CHOL.gro}\PYG{l+s+s2}{\PYGZdq{}}\PYG{p}{)}
+\PYG{n}{fgro}\PYG{o}{.}\PYG{n}{readInMols}\PYG{p}{(}\PYG{n}{input\PYGZus{}data}\PYG{p}{)}
+\PYG{n+nb}{print}\PYG{p}{(}\PYG{l+s+sa}{f}\PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+se}{\PYGZbs{}n}\PYG{l+s+s2}{Read\PYGZhy{}in GRO cbox: }\PYG{l+s+si}{\PYGZob{}}\PYG{n}{input\PYGZus{}data}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}}\PYG{l+s+s1}{simcell}\PYG{l+s+s1}{\PYGZsq{}}\PYG{p}{]}\PYG{l+s+si}{\PYGZcb{}}\PYG{l+s+s2}{\PYGZdq{}}\PYG{p}{)}
+\PYG{n+nb}{print}\PYG{p}{(}\PYG{l+s+sa}{f}\PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+se}{\PYGZbs{}n}\PYG{l+s+s2}{Read\PYGZhy{}in GRO mols: }\PYG{l+s+si}{\PYGZob{}}\PYG{n}{input\PYGZus{}data}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}}\PYG{l+s+s1}{molsinp}\PYG{l+s+s1}{\PYGZsq{}}\PYG{p}{]}\PYG{l+s+si}{\PYGZcb{}}\PYG{l+s+s2}{\PYGZdq{}}\PYG{p}{)}
+
+\PYG{c+c1}{\PYGZsh{}fgro = iogro.groFile(\PYGZdq{}inp/POPC.gro\PYGZdq{})}
+\PYG{n}{fgro}\PYG{o}{.}\PYG{n}{set\PYGZus{}fullname}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+s2}{inp/POPC.gro}\PYG{l+s+s2}{\PYGZdq{}}\PYG{p}{)}
+\PYG{n}{fgro}\PYG{o}{.}\PYG{n}{readInMols}\PYG{p}{(}\PYG{n}{input\PYGZus{}data}\PYG{p}{)}
+\PYG{n+nb}{print}\PYG{p}{(}\PYG{l+s+sa}{f}\PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+se}{\PYGZbs{}n}\PYG{l+s+s2}{Read\PYGZhy{}in GRO mols: }\PYG{l+s+si}{\PYGZob{}}\PYG{n}{input\PYGZus{}data}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}}\PYG{l+s+s1}{molsinp}\PYG{l+s+s1}{\PYGZsq{}}\PYG{p}{]}\PYG{l+s+si}{\PYGZcb{}}\PYG{l+s+s2}{\PYGZdq{}}\PYG{p}{)}
+
+\PYG{c+c1}{\PYGZsh{}fgro = iogro.groFile(\PYGZdq{}inp/CHOL.gro\PYGZdq{})}
+\PYG{n}{fgro}\PYG{o}{.}\PYG{n}{set\PYGZus{}fullname}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+s2}{inp/CHOL.gro}\PYG{l+s+s2}{\PYGZdq{}}\PYG{p}{)}
+\PYG{n}{fgro}\PYG{o}{.}\PYG{n}{readInMols}\PYG{p}{(}\PYG{n}{input\PYGZus{}data}\PYG{p}{)}
+\PYG{n+nb}{print}\PYG{p}{(}\PYG{l+s+sa}{f}\PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+se}{\PYGZbs{}n}\PYG{l+s+s2}{Read\PYGZhy{}in GRO mols: }\PYG{l+s+si}{\PYGZob{}}\PYG{n}{input\PYGZus{}data}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}}\PYG{l+s+s1}{molsinp}\PYG{l+s+s1}{\PYGZsq{}}\PYG{p}{]}\PYG{l+s+si}{\PYGZcb{}}\PYG{l+s+s2}{\PYGZdq{}}\PYG{p}{)}
+\PYG{n+nb}{print}\PYG{p}{(}\PYG{l+s+sa}{f}\PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+se}{\PYGZbs{}n}\PYG{l+s+s2}{Read\PYGZhy{}in TOT cbox: }\PYG{l+s+si}{\PYGZob{}}\PYG{n}{input\PYGZus{}data}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}}\PYG{l+s+s1}{simcell}\PYG{l+s+s1}{\PYGZsq{}}\PYG{p}{]}\PYG{l+s+si}{\PYGZcb{}}\PYG{l+s+se}{\PYGZbs{}n}\PYG{l+s+s2}{\PYGZdq{}}\PYG{p}{)}
+
+\PYG{c+c1}{\PYGZsh{} NOTE how the number of items (nitems) in a MoleculeSet is incremented}
+\PYG{c+c1}{\PYGZsh{} upon reading in another instance of the corresponding molecule}
+\end{sphinxVerbatim}
+
+\begin{sphinxVerbatim}[commandchars=\\\{\}]
+Input data: \PYGZob{}\PYGZsq{}header\PYGZsq{}: [], \PYGZsq{}simcell\PYGZsq{}:
+CellParameters(a = 0.0, b = 0.0, c = 0.0; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = False), \PYGZsq{}molsinp\PYGZsq{}: [], \PYGZsq{}resnames\PYGZsq{}: [\PYGZsq{}POPC\PYGZsq{}, \PYGZsq{}CHOL\PYGZsq{}], \PYGZsq{}resids\PYGZsq{}: [], \PYGZsq{}lscale\PYGZsq{}: 1.0, \PYGZsq{}sbuff\PYGZsq{}: 1.0\PYGZcb{}
+
+Read\PYGZhy{}in GRO cbox:
+CellParameters(a = 5.0, b = 5.0, c = 10.0; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = True)
+
+Read\PYGZhy{}in GRO mols: [MoleculeSet =\PYGZgt{} \PYGZob{} index: 0, name: \PYGZsq{}POPC\PYGZsq{}, type: \PYGZsq{}input\PYGZsq{}, mass: 0.0, charge: 0.0, nitems: 1;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] \PYGZcb{}, MoleculeSet =\PYGZgt{} \PYGZob{} index: 1, name: \PYGZsq{}CHOL\PYGZsq{}, type: \PYGZsq{}input\PYGZsq{}, mass: 0.0, charge: 0.0, nitems: 1;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] \PYGZcb{}]
+
+Read\PYGZhy{}in GRO mols: [MoleculeSet =\PYGZgt{} \PYGZob{} index: 0, name: \PYGZsq{}POPC\PYGZsq{}, type: \PYGZsq{}input\PYGZsq{}, mass: 0.0, charge: 0.0, nitems: 2;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] \PYGZcb{}, MoleculeSet =\PYGZgt{} \PYGZob{} index: 1, name: \PYGZsq{}CHOL\PYGZsq{}, type: \PYGZsq{}input\PYGZsq{}, mass: 0.0, charge: 0.0, nitems: 1;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] \PYGZcb{}]
+
+Read\PYGZhy{}in GRO mols: [MoleculeSet =\PYGZgt{} \PYGZob{} index: 0, name: \PYGZsq{}POPC\PYGZsq{}, type: \PYGZsq{}input\PYGZsq{}, mass: 0.0, charge: 0.0, nitems: 2;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] \PYGZcb{}, MoleculeSet =\PYGZgt{} \PYGZob{} index: 1, name: \PYGZsq{}CHOL\PYGZsq{}, type: \PYGZsq{}input\PYGZsq{}, mass: 0.0, charge: 0.0, nitems: 2;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] \PYGZcb{}]
+
+Read\PYGZhy{}in TOT cbox:
+CellParameters(a = 5.0, b = 5.0, c = 10.0; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = True)
+\end{sphinxVerbatim}
+
+\begin{sphinxadmonition}{note}{Note:}
+\sphinxAtStartPar
+The number of items (nitems) in a \sphinxcode{\sphinxupquote{MoleculeSet}} is incremented
+upon reading in another instance of the respective molecule.
+\end{sphinxadmonition}
+
+\begin{sphinxVerbatim}[commandchars=\\\{\}]
+\PYG{c+c1}{\PYGZsh{} pdbFile reading after groFile reading input files first}
+
+\PYG{n}{input\PYGZus{}data}\PYG{p}{[}\PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+s2}{resnames}\PYG{l+s+s2}{\PYGZdq{}}\PYG{p}{]}\PYG{o}{.}\PYG{n}{append}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+s2}{CHL1}\PYG{l+s+s2}{\PYGZdq{}}\PYG{p}{)}
+
+\PYG{n}{fpdb} \PYG{o}{=} \PYG{n}{iopdb}\PYG{o}{.}\PYG{n}{pdbFile}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+s2}{inp/VL\PYGZus{}CHL1.pdb}\PYG{l+s+s2}{\PYGZdq{}}\PYG{p}{)}
+\PYG{n}{fpdb}\PYG{o}{.}\PYG{n}{readInMols}\PYG{p}{(}\PYG{n}{input\PYGZus{}data}\PYG{p}{)}
+\PYG{n+nb}{print}\PYG{p}{(}\PYG{l+s+sa}{f}\PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+se}{\PYGZbs{}n}\PYG{l+s+s2}{Read\PYGZhy{}in PDB mols: }\PYG{l+s+si}{\PYGZob{}}\PYG{n}{input\PYGZus{}data}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}}\PYG{l+s+s1}{molsinp}\PYG{l+s+s1}{\PYGZsq{}}\PYG{p}{]}\PYG{l+s+si}{\PYGZcb{}}\PYG{l+s+s2}{\PYGZdq{}}\PYG{p}{)}
+
+\PYG{n}{input\PYGZus{}data}\PYG{p}{[}\PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+s2}{resnames}\PYG{l+s+s2}{\PYGZdq{}}\PYG{p}{]}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+s2}{POPC}\PYG{l+s+s2}{\PYGZdq{}}
+
+\PYG{n}{fpdb} \PYG{o}{=} \PYG{n}{iopdb}\PYG{o}{.}\PYG{n}{pdbFile}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+s2}{inp/VL\PYGZus{}POPC.pdb}\PYG{l+s+s2}{\PYGZdq{}}\PYG{p}{)}
+\PYG{n}{fpdb}\PYG{o}{.}\PYG{n}{readInMols}\PYG{p}{(}\PYG{n}{input\PYGZus{}data}\PYG{p}{)}
+\PYG{n+nb}{print}\PYG{p}{(}\PYG{l+s+sa}{f}\PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+se}{\PYGZbs{}n}\PYG{l+s+s2}{Read\PYGZhy{}in ALL mols :}\PYG{l+s+si}{\PYGZob{}}\PYG{n}{input\PYGZus{}data}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}}\PYG{l+s+s1}{molsinp}\PYG{l+s+s1}{\PYGZsq{}}\PYG{p}{]}\PYG{l+s+si}{\PYGZcb{}}\PYG{l+s+s2}{\PYGZdq{}}\PYG{p}{)}
+\PYG{n+nb}{print}\PYG{p}{(}\PYG{l+s+sa}{f}\PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+se}{\PYGZbs{}n}\PYG{l+s+s2}{Read\PYGZhy{}in TOT cbox :}\PYG{l+s+si}{\PYGZob{}}\PYG{n}{input\PYGZus{}data}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}}\PYG{l+s+s1}{simcell}\PYG{l+s+s1}{\PYGZsq{}}\PYG{p}{]}\PYG{l+s+si}{\PYGZcb{}}\PYG{l+s+s2}{\PYGZdq{}}\PYG{p}{)}
+\end{sphinxVerbatim}
+
+\begin{sphinxVerbatim}[commandchars=\\\{\}]
+No CRYST record found in PDB file \PYGZsq{}inp/VL\PYGZus{}CHL1.pdb\PYGZsq{} \PYGZhy{} cell dimensions will be estimated based on bounding box!
+No CRYST record found in PDB file \PYGZsq{}inp/VL\PYGZus{}POPC.pdb\PYGZsq{} \PYGZhy{} cell dimensions will be estimated based on bounding box!
+\end{sphinxVerbatim}
+
+\begin{sphinxVerbatim}[commandchars=\\\{\}]
+Read\PYGZhy{}in PDB mols: [MoleculeSet =\PYGZgt{} \PYGZob{} index: 0, name: \PYGZsq{}POPC\PYGZsq{}, type: \PYGZsq{}input\PYGZsq{}, mass: 0.0, charge: 0.0, nitems: 2;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] \PYGZcb{}, MoleculeSet =\PYGZgt{} \PYGZob{} index: 1, name: \PYGZsq{}CHOL\PYGZsq{}, type: \PYGZsq{}input\PYGZsq{}, mass: 0.0, charge: 0.0, nitems: 2;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] \PYGZcb{}, MoleculeSet =\PYGZgt{} \PYGZob{} index: 2, name: \PYGZsq{}CHL1\PYGZsq{}, type: \PYGZsq{}input\PYGZsq{}, mass: 0.0, charge: 0.0, nitems: 1;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] \PYGZcb{}]
+
+Read\PYGZhy{}in ALL mols :[MoleculeSet =\PYGZgt{} \PYGZob{} index: 0, name: \PYGZsq{}POPC\PYGZsq{}, type: \PYGZsq{}input\PYGZsq{}, mass: 0.0, charge: 0.0, nitems: 3;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] \PYGZcb{}, MoleculeSet =\PYGZgt{} \PYGZob{} index: 1, name: \PYGZsq{}CHOL\PYGZsq{}, type: \PYGZsq{}input\PYGZsq{}, mass: 0.0, charge: 0.0, nitems: 2;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] \PYGZcb{}, MoleculeSet =\PYGZgt{} \PYGZob{} index: 2, name: \PYGZsq{}CHL1\PYGZsq{}, type: \PYGZsq{}input\PYGZsq{}, mass: 0.0, charge: 0.0, nitems: 1;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] \PYGZcb{}]
+
+Read\PYGZhy{}in TOT cbox :
+CellParameters(a = 15.747, b = 11.596, c = 29.233; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = True)
+\end{sphinxVerbatim}
+
+\begin{sphinxadmonition}{note}{Note:}
+\sphinxAtStartPar
+You need to re\sphinxhyphen{}run all the above code\sphinxhyphen{}cells if you get the following error:
+
+\sphinxAtStartPar
+\sphinxcode{\sphinxupquote{AttributeError: \textquotesingle{}str\textquotesingle{} object has no attribute \textquotesingle{}append\textquotesingle{}}}
+\end{sphinxadmonition}
+
+\begin{sphinxadmonition}{note}{Note:}
+\sphinxAtStartPar
+A new \sphinxcode{\sphinxupquote{MoleculeSet}} is appended to the list of MoleculeSets,
+i.e. \sphinxcode{\sphinxupquote{input\_data{[}"molsinp"{]}}}, when a new residue name “CHL1” is encountered.
+\end{sphinxadmonition}
+
+\begin{sphinxadmonition}{note}{Note:}
+\sphinxAtStartPar
+The simulation cell, i.e. \sphinxcode{\sphinxupquote{input\_data{[}"simbox"{]}}} field, was updated to accommodate
+new molecules, i.e. “CHL1” and “POPC”, not fitting in the original cell dimensions
+(due to translation relative to the earlier read\sphinxhyphen{}in molecules).
+\end{sphinxadmonition}
+
+\begin{sphinxadmonition}{note}{Note:}
+\sphinxAtStartPar
+The cell dimensions are updated only if \sphinxcode{\sphinxupquote{input\_data{[}"sbuff"{]} \textgreater{} 0.0}},
+in which case a solvation buffer is created by adding 1 nm to each cell
+dimension (detemined by the bounding box).
+\end{sphinxadmonition}
+
+\begin{sphinxVerbatim}[commandchars=\\\{\}]
+\PYG{c+c1}{\PYGZsh{} pdbFile reading several input file}
+
+\PYG{c+c1}{\PYGZsh{} NOTE: If one resets the input\PYGZus{}data dictionary, the previously read\PYGZhy{}in data}
+\PYG{c+c1}{\PYGZsh{} (in \PYGZdq{}molsinp\PYGZdq{} and \PYGZdq{}simcell\PYGZdq{} fields) will be lost!}
+\PYG{c+c1}{\PYGZsh{}}
+\PYG{c+c1}{\PYGZsh{} cell = CellParameters()}
+\PYG{c+c1}{\PYGZsh{} input\PYGZus{}data = \PYGZob{}}
+\PYG{c+c1}{\PYGZsh{}     \PYGZdq{}header\PYGZdq{}: [],}
+\PYG{c+c1}{\PYGZsh{}     \PYGZdq{}simcell\PYGZdq{}: CellParameters(),}
+\PYG{c+c1}{\PYGZsh{}     \PYGZdq{}molsinp\PYGZdq{}: [],}
+\PYG{c+c1}{\PYGZsh{}     \PYGZdq{}resnames\PYGZdq{}: [\PYGZdq{}POPC\PYGZdq{}, \PYGZdq{}CHL1\PYGZdq{}, \PYGZdq{}PSM\PYGZdq{}],}
+\PYG{c+c1}{\PYGZsh{}     \PYGZdq{}resids\PYGZdq{}: [],}
+\PYG{c+c1}{\PYGZsh{}     \PYGZdq{}lscale\PYGZdq{}: 1.0,}
+\PYG{c+c1}{\PYGZsh{}     \PYGZdq{}sbuff\PYGZdq{}: 1.0,}
+\PYG{c+c1}{\PYGZsh{} \PYGZcb{}}
+
+\PYG{c+c1}{\PYGZsh{} Below the newly read molecules will be added to the existing MoleculeSet(s)}
+\PYG{c+c1}{\PYGZsh{} whereas a new MoleculeSet will be automatically created for \PYGZdq{}PSM\PYGZdq{} molecules}
+
+\PYG{c+c1}{\PYGZsh{} Reset \PYGZdq{}simcell\PYGZdq{} field with new CellParameters() object}
+\PYG{n}{input\PYGZus{}data}\PYG{p}{[}\PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+s2}{simcell}\PYG{l+s+s2}{\PYGZdq{}}\PYG{p}{]}\PYG{o}{=}\PYG{n}{CellParameters}\PYG{p}{(}\PYG{p}{)}
+
+\PYG{c+c1}{\PYGZsh{} Reset \PYGZdq{}resnames\PYGZdq{} field to read \PYGZdq{}PSM\PYGZdq{} molecules}
+\PYG{n}{input\PYGZus{}data}\PYG{p}{[}\PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+s2}{resnames}\PYG{l+s+s2}{\PYGZdq{}}\PYG{p}{]}\PYG{o}{=}\PYG{p}{[}\PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+s2}{POPC}\PYG{l+s+s2}{\PYGZdq{}}\PYG{p}{,} \PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+s2}{CHL1}\PYG{l+s+s2}{\PYGZdq{}}\PYG{p}{,} \PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+s2}{PSM}\PYG{l+s+s2}{\PYGZdq{}}\PYG{p}{]}
+
+\PYG{n}{fpdb} \PYG{o}{=} \PYG{n}{iopdb}\PYG{o}{.}\PYG{n}{pdbFile}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+s2}{inp/POPC\PYGZhy{}CHOL\PYGZhy{}PSM\PYGZus{}singles.pdb}\PYG{l+s+s2}{\PYGZdq{}}\PYG{p}{)}
+\PYG{n}{fpdb}\PYG{o}{.}\PYG{n}{readInMols}\PYG{p}{(}\PYG{n}{input\PYGZus{}data}\PYG{p}{)}
+\PYG{n+nb}{print}\PYG{p}{(}\PYG{l+s+sa}{f}\PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+se}{\PYGZbs{}n}\PYG{l+s+s2}{Read\PYGZhy{}in PDB cbox:}\PYG{l+s+si}{\PYGZob{}}\PYG{n}{input\PYGZus{}data}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}}\PYG{l+s+s1}{simcell}\PYG{l+s+s1}{\PYGZsq{}}\PYG{p}{]}\PYG{l+s+si}{\PYGZcb{}}\PYG{l+s+s2}{\PYGZdq{}}\PYG{p}{)}
+\PYG{n+nb}{print}\PYG{p}{(}\PYG{l+s+sa}{f}\PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+se}{\PYGZbs{}n}\PYG{l+s+s2}{Read\PYGZhy{}in PDB mols:}\PYG{l+s+si}{\PYGZob{}}\PYG{n}{input\PYGZus{}data}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}}\PYG{l+s+s1}{molsinp}\PYG{l+s+s1}{\PYGZsq{}}\PYG{p}{]}\PYG{l+s+si}{\PYGZcb{}}\PYG{l+s+s2}{\PYGZdq{}}\PYG{p}{)}
+
+\PYG{n}{fpdb} \PYG{o}{=} \PYG{n}{iopdb}\PYG{o}{.}\PYG{n}{pdbFile}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+s2}{inp/VL\PYGZus{}PSM.pdb}\PYG{l+s+s2}{\PYGZdq{}}\PYG{p}{)}
+\PYG{n}{fpdb}\PYG{o}{.}\PYG{n}{readInMols}\PYG{p}{(}\PYG{n}{input\PYGZus{}data}\PYG{p}{)}
+\PYG{n+nb}{print}\PYG{p}{(}\PYG{l+s+sa}{f}\PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+se}{\PYGZbs{}n}\PYG{l+s+s2}{Read\PYGZhy{}in PDB mols:}\PYG{l+s+si}{\PYGZob{}}\PYG{n}{input\PYGZus{}data}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}}\PYG{l+s+s1}{molsinp}\PYG{l+s+s1}{\PYGZsq{}}\PYG{p}{]}\PYG{l+s+si}{\PYGZcb{}}\PYG{l+s+s2}{\PYGZdq{}}\PYG{p}{)}
+
+\PYG{n}{fpdb} \PYG{o}{=} \PYG{n}{iopdb}\PYG{o}{.}\PYG{n}{pdbFile}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+s2}{inp/VL\PYGZus{}CHL1.pdb}\PYG{l+s+s2}{\PYGZdq{}}\PYG{p}{)}
+\PYG{n}{fpdb}\PYG{o}{.}\PYG{n}{readInMols}\PYG{p}{(}\PYG{n}{input\PYGZus{}data}\PYG{p}{)}
+\PYG{n+nb}{print}\PYG{p}{(}\PYG{l+s+sa}{f}\PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+se}{\PYGZbs{}n}\PYG{l+s+s2}{Read\PYGZhy{}in PDB mols:}\PYG{l+s+si}{\PYGZob{}}\PYG{n}{input\PYGZus{}data}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}}\PYG{l+s+s1}{molsinp}\PYG{l+s+s1}{\PYGZsq{}}\PYG{p}{]}\PYG{l+s+si}{\PYGZcb{}}\PYG{l+s+s2}{\PYGZdq{}}\PYG{p}{)}
+
+\PYG{n}{fpdb} \PYG{o}{=} \PYG{n}{iopdb}\PYG{o}{.}\PYG{n}{pdbFile}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+s2}{inp/VL\PYGZus{}POPC.pdb}\PYG{l+s+s2}{\PYGZdq{}}\PYG{p}{)}
+\PYG{n}{fpdb}\PYG{o}{.}\PYG{n}{readInMols}\PYG{p}{(}\PYG{n}{input\PYGZus{}data}\PYG{p}{)}
+\PYG{n+nb}{print}\PYG{p}{(}\PYG{l+s+sa}{f}\PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+se}{\PYGZbs{}n}\PYG{l+s+s2}{Read\PYGZhy{}in PDB mols:}\PYG{l+s+si}{\PYGZob{}}\PYG{n}{input\PYGZus{}data}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}}\PYG{l+s+s1}{molsinp}\PYG{l+s+s1}{\PYGZsq{}}\PYG{p}{]}\PYG{l+s+si}{\PYGZcb{}}\PYG{l+s+s2}{\PYGZdq{}}\PYG{p}{)}
+
+\PYG{n+nb}{print}\PYG{p}{(}\PYG{l+s+sa}{f}\PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+se}{\PYGZbs{}n}\PYG{l+s+s2}{Read\PYGZhy{}in PDB cbox:}\PYG{l+s+si}{\PYGZob{}}\PYG{n}{input\PYGZus{}data}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}}\PYG{l+s+s1}{simcell}\PYG{l+s+s1}{\PYGZsq{}}\PYG{p}{]}\PYG{l+s+si}{\PYGZcb{}}\PYG{l+s+s2}{\PYGZdq{}}\PYG{p}{)}
+
+\PYG{c+c1}{\PYGZsh{} \PYGZpc{}tb}
+\end{sphinxVerbatim}
+
+\begin{sphinxVerbatim}[commandchars=\\\{\}]
+No CRYST record found in PDB file \PYGZsq{}inp/POPC\PYGZhy{}CHOL\PYGZhy{}PSM\PYGZus{}singles.pdb\PYGZsq{} \PYGZhy{} cell dimensions will be estimated based on bounding box!
+No CRYST record found in PDB file \PYGZsq{}inp/VL\PYGZus{}PSM.pdb\PYGZsq{} \PYGZhy{} cell dimensions will be estimated based on bounding box!
+No CRYST record found in PDB file \PYGZsq{}inp/VL\PYGZus{}CHL1.pdb\PYGZsq{} \PYGZhy{} cell dimensions will be estimated based on bounding box!
+No CRYST record found in PDB file \PYGZsq{}inp/VL\PYGZus{}POPC.pdb\PYGZsq{} \PYGZhy{} cell dimensions will be estimated based on bounding box!
+\end{sphinxVerbatim}
+
+\begin{sphinxVerbatim}[commandchars=\\\{\}]
+Read\PYGZhy{}in PDB cbox:
+CellParameters(a = 15.747, b = 18.275, c = 39.839; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = True)
+
+Read\PYGZhy{}in PDB mols:[MoleculeSet =\PYGZgt{} \PYGZob{} index: 0, name: \PYGZsq{}POPC\PYGZsq{}, type: \PYGZsq{}input\PYGZsq{}, mass: 0.0, charge: 0.0, nitems: 4;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] \PYGZcb{}, MoleculeSet =\PYGZgt{} \PYGZob{} index: 1, name: \PYGZsq{}CHOL\PYGZsq{}, type: \PYGZsq{}input\PYGZsq{}, mass: 0.0, charge: 0.0, nitems: 2;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] \PYGZcb{}, MoleculeSet =\PYGZgt{} \PYGZob{} index: 2, name: \PYGZsq{}CHL1\PYGZsq{}, type: \PYGZsq{}input\PYGZsq{}, mass: 0.0, charge: 0.0, nitems: 2;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] \PYGZcb{}, MoleculeSet =\PYGZgt{} \PYGZob{} index: 3, name: \PYGZsq{}PSM\PYGZsq{}, type: \PYGZsq{}input\PYGZsq{}, mass: 0.0, charge: 0.0, nitems: 1;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] \PYGZcb{}]
+
+Read\PYGZhy{}in PDB mols:[MoleculeSet =\PYGZgt{} \PYGZob{} index: 0, name: \PYGZsq{}POPC\PYGZsq{}, type: \PYGZsq{}input\PYGZsq{}, mass: 0.0, charge: 0.0, nitems: 4;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] \PYGZcb{}, MoleculeSet =\PYGZgt{} \PYGZob{} index: 1, name: \PYGZsq{}CHOL\PYGZsq{}, type: \PYGZsq{}input\PYGZsq{}, mass: 0.0, charge: 0.0, nitems: 2;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] \PYGZcb{}, MoleculeSet =\PYGZgt{} \PYGZob{} index: 2, name: \PYGZsq{}CHL1\PYGZsq{}, type: \PYGZsq{}input\PYGZsq{}, mass: 0.0, charge: 0.0, nitems: 2;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] \PYGZcb{}, MoleculeSet =\PYGZgt{} \PYGZob{} index: 3, name: \PYGZsq{}PSM\PYGZsq{}, type: \PYGZsq{}input\PYGZsq{}, mass: 0.0, charge: 0.0, nitems: 2;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] \PYGZcb{}]
+
+Read\PYGZhy{}in PDB mols:[MoleculeSet =\PYGZgt{} \PYGZob{} index: 0, name: \PYGZsq{}POPC\PYGZsq{}, type: \PYGZsq{}input\PYGZsq{}, mass: 0.0, charge: 0.0, nitems: 4;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] \PYGZcb{}, MoleculeSet =\PYGZgt{} \PYGZob{} index: 1, name: \PYGZsq{}CHOL\PYGZsq{}, type: \PYGZsq{}input\PYGZsq{}, mass: 0.0, charge: 0.0, nitems: 2;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] \PYGZcb{}, MoleculeSet =\PYGZgt{} \PYGZob{} index: 2, name: \PYGZsq{}CHL1\PYGZsq{}, type: \PYGZsq{}input\PYGZsq{}, mass: 0.0, charge: 0.0, nitems: 3;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] \PYGZcb{}, MoleculeSet =\PYGZgt{} \PYGZob{} index: 3, name: \PYGZsq{}PSM\PYGZsq{}, type: \PYGZsq{}input\PYGZsq{}, mass: 0.0, charge: 0.0, nitems: 2;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] \PYGZcb{}]
+
+Read\PYGZhy{}in PDB mols:[MoleculeSet =\PYGZgt{} \PYGZob{} index: 0, name: \PYGZsq{}POPC\PYGZsq{}, type: \PYGZsq{}input\PYGZsq{}, mass: 0.0, charge: 0.0, nitems: 5;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] \PYGZcb{}, MoleculeSet =\PYGZgt{} \PYGZob{} index: 1, name: \PYGZsq{}CHOL\PYGZsq{}, type: \PYGZsq{}input\PYGZsq{}, mass: 0.0, charge: 0.0, nitems: 2;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] \PYGZcb{}, MoleculeSet =\PYGZgt{} \PYGZob{} index: 2, name: \PYGZsq{}CHL1\PYGZsq{}, type: \PYGZsq{}input\PYGZsq{}, mass: 0.0, charge: 0.0, nitems: 3;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] \PYGZcb{}, MoleculeSet =\PYGZgt{} \PYGZob{} index: 3, name: \PYGZsq{}PSM\PYGZsq{}, type: \PYGZsq{}input\PYGZsq{}, mass: 0.0, charge: 0.0, nitems: 2;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] \PYGZcb{}]
+
+Read\PYGZhy{}in PDB cbox:
+CellParameters(a = 15.747, b = 18.275, c = 39.839; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = True)
+\end{sphinxVerbatim}
+
+\sphinxstepscope
+
+
 \chapter{\sphinxstylestrong{API: DCD Trajectories}}
 \label{\detokenize{example-api-traj-dcd:api-dcd-trajectories}}\label{\detokenize{example-api-traj-dcd:api-traj-dcd}}\label{\detokenize{example-api-traj-dcd::doc}}
 \sphinxAtStartPar
@@ -6529,7 +7054,7 @@ None
 \pysigstartsignatures
 \pysiglinewithargsret
 {\sphinxbfcode{\sphinxupquote{make}}}
-{\sphinxparam{\DUrole{n}{rint}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{float}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{0.0}}\sphinxparamcomma \sphinxparam{\DUrole{n}{alpha}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{float}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{0.0}}\sphinxparamcomma \sphinxparam{\DUrole{n}{theta}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{float}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{0.0}}\sphinxparamcomma \sphinxparam{\DUrole{n}{nmols}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{int}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{0}}\sphinxparamcomma \sphinxparam{\DUrole{n}{mols\_inp}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{list\DUrole{p}{{[}}{\hyperref[\detokenize{stage:shapes.stage.protomoleculeset.MoleculeSet}]{\sphinxcrossref{MoleculeSet}}}\DUrole{p}{{]}}}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{None}}\sphinxparamcomma \sphinxparam{\DUrole{n}{mols\_out}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{list\DUrole{p}{{[}}{\hyperref[\detokenize{stage:shapes.stage.protomoleculeset.MoleculeSet}]{\sphinxcrossref{MoleculeSet}}}\DUrole{p}{{]}}}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{None}}\sphinxparamcomma \sphinxparam{\DUrole{n}{frcs}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{list}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{None}}\sphinxparamcomma \sphinxparam{\DUrole{n}{is\_flatxz}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{bool}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{False}}\sphinxparamcomma \sphinxparam{\DUrole{n}{is\_invert}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{bool}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{False}}\sphinxparamcomma \sphinxparam{\DUrole{n}{mols\_order}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{list}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{None}}\sphinxparamcomma \sphinxparam{\DUrole{n}{verbose}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{bool}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{False}}}
+{\sphinxparam{\DUrole{n}{rint}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{float}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{0.0}}\sphinxparamcomma \sphinxparam{\DUrole{n}{alpha}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{float}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{0.0}}\sphinxparamcomma \sphinxparam{\DUrole{n}{theta}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{float}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{0.0}}\sphinxparamcomma \sphinxparam{\DUrole{n}{nmols}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{int}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{0}}\sphinxparamcomma \sphinxparam{\DUrole{n}{mols\_inp}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{list\DUrole{p}{{[}}{\hyperref[\detokenize{stage:shapes.stage.protomoleculeset.MoleculeSet}]{\sphinxcrossref{MoleculeSet}}}\DUrole{p}{{]}}}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{None}}\sphinxparamcomma \sphinxparam{\DUrole{n}{mols\_out}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{list\DUrole{p}{{[}}{\hyperref[\detokenize{stage:shapes.stage.protomoleculeset.MoleculeSet}]{\sphinxcrossref{MoleculeSet}}}\DUrole{p}{{]}}}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{None}}\sphinxparamcomma \sphinxparam{\DUrole{n}{frcs}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{list}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{None}}\sphinxparamcomma \sphinxparam{\DUrole{n}{is\_flatxz}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{bool}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{False}}\sphinxparamcomma \sphinxparam{\DUrole{n}{is\_invert}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{bool}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{False}}\sphinxparamcomma \sphinxparam{\DUrole{n}{mols\_order}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{list}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{None}}}
 {{ $\rightarrow$ None}}
 \pysigstopsignatures
 \sphinxAtStartPar
@@ -6989,7 +7514,7 @@ list
 \pysigstartsignatures
 \pysiglinewithargsret
 {\sphinxbfcode{\sphinxupquote{makeRings}}}
-{\sphinxparam{\DUrole{n}{rmin}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{list\DUrole{p}{{[}}float\DUrole{w}{ }\DUrole{p}{|}\DUrole{w}{ }list\DUrole{p}{{]}}}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{0.0}}\sphinxparamcomma \sphinxparam{\DUrole{n}{nlring}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{int}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{0}}\sphinxparamcomma \sphinxparam{\DUrole{n}{mols\_inp}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{list\DUrole{p}{{[}}{\hyperref[\detokenize{stage:shapes.stage.protomoleculeset.MoleculeSet}]{\sphinxcrossref{MoleculeSet}}}\DUrole{p}{{]}}}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{None}}\sphinxparamcomma \sphinxparam{\DUrole{n}{mols\_out}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{list\DUrole{p}{{[}}{\hyperref[\detokenize{stage:shapes.stage.protomoleculeset.MoleculeSet}]{\sphinxcrossref{MoleculeSet}}}\DUrole{p}{{]}}}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{None}}\sphinxparamcomma \sphinxparam{\DUrole{n}{frcl}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{list}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{None}}\sphinxparamcomma \sphinxparam{\DUrole{n}{fill}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{str}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{\textquotesingle{}rings0\textquotesingle{}}}\sphinxparamcomma \sphinxparam{\DUrole{n}{is\_flatxz}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{bool}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{False}}\sphinxparamcomma \sphinxparam{\DUrole{n}{is\_invert}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{bool}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{False}}\sphinxparamcomma \sphinxparam{\DUrole{n}{verbose}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{bool}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{False}}}
+{\sphinxparam{\DUrole{n}{rmin}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{list\DUrole{p}{{[}}float\DUrole{w}{ }\DUrole{p}{|}\DUrole{w}{ }list\DUrole{p}{{]}}}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{0.0}}\sphinxparamcomma \sphinxparam{\DUrole{n}{nlring}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{int}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{0}}\sphinxparamcomma \sphinxparam{\DUrole{n}{mols\_inp}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{list\DUrole{p}{{[}}{\hyperref[\detokenize{stage:shapes.stage.protomoleculeset.MoleculeSet}]{\sphinxcrossref{MoleculeSet}}}\DUrole{p}{{]}}}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{None}}\sphinxparamcomma \sphinxparam{\DUrole{n}{mols\_out}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{list\DUrole{p}{{[}}{\hyperref[\detokenize{stage:shapes.stage.protomoleculeset.MoleculeSet}]{\sphinxcrossref{MoleculeSet}}}\DUrole{p}{{]}}}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{None}}\sphinxparamcomma \sphinxparam{\DUrole{n}{frcl}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{list}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{None}}\sphinxparamcomma \sphinxparam{\DUrole{n}{fill}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{str}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{\textquotesingle{}rings0\textquotesingle{}}}\sphinxparamcomma \sphinxparam{\DUrole{n}{is\_flatxz}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{bool}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{False}}\sphinxparamcomma \sphinxparam{\DUrole{n}{is\_invert}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{bool}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{False}}}
 {{ $\rightarrow$ None}}
 \pysigstopsignatures
 \sphinxAtStartPar
@@ -7060,7 +7585,7 @@ None
 \pysigstartsignatures
 \pysiglinewithargsret
 {\sphinxbfcode{\sphinxupquote{makeFibo}}}
-{\sphinxparam{\DUrole{n}{rmin}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{float}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{0.0}}\sphinxparamcomma \sphinxparam{\DUrole{n}{nmols}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{int}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{0}}\sphinxparamcomma \sphinxparam{\DUrole{n}{mols\_inp}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{list\DUrole{p}{{[}}{\hyperref[\detokenize{stage:shapes.stage.protomoleculeset.MoleculeSet}]{\sphinxcrossref{MoleculeSet}}}\DUrole{p}{{]}}}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{None}}\sphinxparamcomma \sphinxparam{\DUrole{n}{mols\_out}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{list\DUrole{p}{{[}}{\hyperref[\detokenize{stage:shapes.stage.protomoleculeset.MoleculeSet}]{\sphinxcrossref{MoleculeSet}}}\DUrole{p}{{]}}}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{None}}\sphinxparamcomma \sphinxparam{\DUrole{n}{frcl}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{list}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{None}}\sphinxparamcomma \sphinxparam{\DUrole{n}{is\_flatxz}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{bool}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{False}}\sphinxparamcomma \sphinxparam{\DUrole{n}{is\_invert}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{bool}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{False}}\sphinxparamcomma \sphinxparam{\DUrole{n}{verbose}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{bool}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{False}}}
+{\sphinxparam{\DUrole{n}{rmin}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{float}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{0.0}}\sphinxparamcomma \sphinxparam{\DUrole{n}{nmols}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{int}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{0}}\sphinxparamcomma \sphinxparam{\DUrole{n}{mols\_inp}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{list\DUrole{p}{{[}}{\hyperref[\detokenize{stage:shapes.stage.protomoleculeset.MoleculeSet}]{\sphinxcrossref{MoleculeSet}}}\DUrole{p}{{]}}}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{None}}\sphinxparamcomma \sphinxparam{\DUrole{n}{mols\_out}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{list\DUrole{p}{{[}}{\hyperref[\detokenize{stage:shapes.stage.protomoleculeset.MoleculeSet}]{\sphinxcrossref{MoleculeSet}}}\DUrole{p}{{]}}}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{None}}\sphinxparamcomma \sphinxparam{\DUrole{n}{frcl}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{list}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{None}}\sphinxparamcomma \sphinxparam{\DUrole{n}{is\_flatxz}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{bool}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{False}}\sphinxparamcomma \sphinxparam{\DUrole{n}{is\_invert}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{bool}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{False}}}
 {{ $\rightarrow$ None}}
 \pysigstopsignatures
 \sphinxAtStartPar
@@ -7094,10 +7619,6 @@ Populate a Ball using a Fibonacci spiral distribution on the sphere.
 \item {} 
 \sphinxAtStartPar
 \sphinxstyleliteralstrong{\sphinxupquote{is\_invert}} (\sphinxstyleliteralemphasis{\sphinxupquote{bool}}\sphinxstyleliteralemphasis{\sphinxupquote{, }}\sphinxstyleliteralemphasis{\sphinxupquote{optional}}) \textendash{} If \sphinxcode{\sphinxupquote{True}}, invert bone orientation.
-
-\item {} 
-\sphinxAtStartPar
-\sphinxstyleliteralstrong{\sphinxupquote{verbose}} (\sphinxstyleliteralemphasis{\sphinxupquote{bool}}\sphinxstyleliteralemphasis{\sphinxupquote{, }}\sphinxstyleliteralemphasis{\sphinxupquote{optional}}) \textendash{} Verbosity flag.
 
 \end{itemize}
 
@@ -7163,7 +7684,7 @@ If \sphinxcode{\sphinxupquote{ntcaps}} = 0 (or not specified), its value is dete
 \pysigstartsignatures
 \pysiglinewithargsret
 {\sphinxbfcode{\sphinxupquote{make}}}
-{\sphinxparam{\DUrole{n}{rmin}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{float}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{0.0}}\sphinxparamcomma \sphinxparam{\DUrole{n}{alpha}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{float}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{0.0}}\sphinxparamcomma \sphinxparam{\DUrole{n}{theta}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{float}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{0.0}}\sphinxparamcomma \sphinxparam{\DUrole{n}{nlring}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{int}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{0}}\sphinxparamcomma \sphinxparam{\DUrole{n}{ntcaps}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{int}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{0}}\sphinxparamcomma \sphinxparam{\DUrole{n}{nturns}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{int}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{0}}\sphinxparamcomma \sphinxparam{\DUrole{n}{mols\_inp}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{list\DUrole{p}{{[}}{\hyperref[\detokenize{stage:shapes.stage.protomoleculeset.MoleculeSet}]{\sphinxcrossref{MoleculeSet}}}\DUrole{p}{{]}}}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{None}}\sphinxparamcomma \sphinxparam{\DUrole{n}{mols\_out}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{list\DUrole{p}{{[}}{\hyperref[\detokenize{stage:shapes.stage.protomoleculeset.MoleculeSet}]{\sphinxcrossref{MoleculeSet}}}\DUrole{p}{{]}}}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{None}}\sphinxparamcomma \sphinxparam{\DUrole{n}{frcl}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{list}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{None}}\sphinxparamcomma \sphinxparam{\DUrole{n}{is\_flatxz}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{bool}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{False}}\sphinxparamcomma \sphinxparam{\DUrole{n}{is\_invert}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{bool}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{False}}\sphinxparamcomma \sphinxparam{\DUrole{n}{verbose}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{bool}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{False}}}
+{\sphinxparam{\DUrole{n}{rmin}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{float}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{0.0}}\sphinxparamcomma \sphinxparam{\DUrole{n}{alpha}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{float}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{0.0}}\sphinxparamcomma \sphinxparam{\DUrole{n}{theta}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{float}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{0.0}}\sphinxparamcomma \sphinxparam{\DUrole{n}{nlring}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{int}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{0}}\sphinxparamcomma \sphinxparam{\DUrole{n}{ntcaps}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{int}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{0}}\sphinxparamcomma \sphinxparam{\DUrole{n}{nturns}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{int}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{0}}\sphinxparamcomma \sphinxparam{\DUrole{n}{mols\_inp}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{list\DUrole{p}{{[}}{\hyperref[\detokenize{stage:shapes.stage.protomoleculeset.MoleculeSet}]{\sphinxcrossref{MoleculeSet}}}\DUrole{p}{{]}}}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{None}}\sphinxparamcomma \sphinxparam{\DUrole{n}{mols\_out}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{list\DUrole{p}{{[}}{\hyperref[\detokenize{stage:shapes.stage.protomoleculeset.MoleculeSet}]{\sphinxcrossref{MoleculeSet}}}\DUrole{p}{{]}}}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{None}}\sphinxparamcomma \sphinxparam{\DUrole{n}{frcl}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{list}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{None}}\sphinxparamcomma \sphinxparam{\DUrole{n}{is\_flatxz}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{bool}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{False}}\sphinxparamcomma \sphinxparam{\DUrole{n}{is\_invert}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{bool}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{False}}}
 {{ $\rightarrow$ None}}
 \pysigstopsignatures
 \sphinxAtStartPar
@@ -7215,10 +7736,6 @@ with top and bottom semispherical caps.
 \sphinxAtStartPar
 \sphinxstyleliteralstrong{\sphinxupquote{is\_invert}} (\sphinxstyleliteralemphasis{\sphinxupquote{bool}}\sphinxstyleliteralemphasis{\sphinxupquote{, }}\sphinxstyleliteralemphasis{\sphinxupquote{optional}}) \textendash{} Invert bone orientation for molecules.
 
-\item {} 
-\sphinxAtStartPar
-\sphinxstyleliteralstrong{\sphinxupquote{verbose}} (\sphinxstyleliteralemphasis{\sphinxupquote{bool}}\sphinxstyleliteralemphasis{\sphinxupquote{, }}\sphinxstyleliteralemphasis{\sphinxupquote{optional}}) \textendash{} Verbose flag.
-
 \end{itemize}
 
 \sphinxlineitem{Returns}
@@ -7230,6 +7747,109 @@ Generated molecules are appended to \sphinxcode{\sphinxupquote{mols\_out}} in\sp
 None
 
 \end{description}\end{quote}
+
+\end{fulllineitems}
+
+\index{makeBlebs() (shapes.designs.protoshape.Rod method)@\spxentry{makeBlebs()}\spxextra{shapes.designs.protoshape.Rod method}}
+
+\begin{fulllineitems}
+\phantomsection\label{\detokenize{designs:shapes.designs.protoshape.Rod.makeBlebs}}
+\pysigstartsignatures
+\pysiglinewithargsret
+{\sphinxbfcode{\sphinxupquote{makeBlebs}}}
+{\sphinxparam{\DUrole{n}{rmin}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{float}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{0.0}}\sphinxparamcomma \sphinxparam{\DUrole{n}{alpha}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{float}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{0.0}}\sphinxparamcomma \sphinxparam{\DUrole{n}{theta}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{float}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{0.0}}\sphinxparamcomma \sphinxparam{\DUrole{n}{nlring}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{int}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{0}}\sphinxparamcomma \sphinxparam{\DUrole{n}{ntcaps}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{int}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{0}}\sphinxparamcomma \sphinxparam{\DUrole{n}{nturns}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{int}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{0}}\sphinxparamcomma \sphinxparam{\DUrole{n}{mols\_inp}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{list\DUrole{p}{{[}}{\hyperref[\detokenize{stage:shapes.stage.protomoleculeset.MoleculeSet}]{\sphinxcrossref{MoleculeSet}}}\DUrole{p}{{]}}}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{None}}\sphinxparamcomma \sphinxparam{\DUrole{n}{mols\_out}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{list\DUrole{p}{{[}}{\hyperref[\detokenize{stage:shapes.stage.protomoleculeset.MoleculeSet}]{\sphinxcrossref{MoleculeSet}}}\DUrole{p}{{]}}}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{None}}\sphinxparamcomma \sphinxparam{\DUrole{n}{frcl}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{list\DUrole{p}{{[}}float\DUrole{p}{{]}}}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{None}}\sphinxparamcomma \sphinxparam{\DUrole{n}{is\_flatxz}\DUrole{o}{=}\DUrole{default_value}{False}}\sphinxparamcomma \sphinxparam{\DUrole{n}{is\_invert}\DUrole{o}{=}\DUrole{default_value}{False}}\sphinxparamcomma \sphinxparam{\DUrole{n}{is\_dbell}\DUrole{o}{=}\DUrole{default_value}{False}}\sphinxparamcomma \sphinxparam{\DUrole{n}{is\_blebs}\DUrole{o}{=}\DUrole{default_value}{True}}\sphinxparamcomma \sphinxparam{\DUrole{n}{is\_capped}\DUrole{o}{=}\DUrole{default_value}{True}}}
+{}
+\pysigstopsignatures
+\sphinxAtStartPar
+Generate a molecular structure with two bleb\sphinxhyphen{}like cavities.
+
+\sphinxAtStartPar
+This method creates two hemispherical or bleb\sphinxhyphen{}shaped cavities of radius \sphinxcode{\sphinxupquote{rmin}}
+with their centres placed on the OZ axis symmetrically w.r.t. the XY plane.
+Each bleb is generated by populating its inner spherical surface with rings
+of molecules oriented raidally outward, allowing for modeling of vesicle\sphinxhyphen{}like
+structures arranged of ‘blebbed’ membranes. The method supports configurations
+with initially XZ\sphinxhyphen{}flattened orientation of molecules, inverted bone vectors,
+and cavities with open or closed bases (in the mid\sphinxhyphen{}plane region).
+\begin{quote}\begin{description}
+\sphinxlineitem{Parameters}\begin{itemize}
+\item {} 
+\sphinxAtStartPar
+\sphinxstyleliteralstrong{\sphinxupquote{rmin}} (\sphinxstyleliteralemphasis{\sphinxupquote{float}}\sphinxstyleliteralemphasis{\sphinxupquote{, }}\sphinxstyleliteralemphasis{\sphinxupquote{default=0.0}}) \textendash{} Radius of the internal cavities \{nm\}.
+If 0.0, uses the value of \sphinxcode{\sphinxupquote{self.rint}}.
+
+\item {} 
+\sphinxAtStartPar
+\sphinxstyleliteralstrong{\sphinxupquote{alpha}} (\sphinxstyleliteralemphasis{\sphinxupquote{float}}\sphinxstyleliteralemphasis{\sphinxupquote{, }}\sphinxstyleliteralemphasis{\sphinxupquote{default=0.0}}) \textendash{} Initial azimuth angle (in XY plane) for molecule orientation \{degrees\}.
+
+\item {} 
+\sphinxAtStartPar
+\sphinxstyleliteralstrong{\sphinxupquote{theta}} (\sphinxstyleliteralemphasis{\sphinxupquote{float}}\sphinxstyleliteralemphasis{\sphinxupquote{, }}\sphinxstyleliteralemphasis{\sphinxupquote{default=0.0}}) \textendash{} Initial altitude angle (w.r.t. OZ axis) for molecule orientation \{degrees\}.
+
+\item {} 
+\sphinxAtStartPar
+\sphinxstyleliteralstrong{\sphinxupquote{nlring}} (\sphinxstyleliteralemphasis{\sphinxupquote{int}}\sphinxstyleliteralemphasis{\sphinxupquote{, }}\sphinxstyleliteralemphasis{\sphinxupquote{default=0}}) \textendash{} Number of molecules per largest ring fitting the inner hemisphere.
+Must be \textgreater{}= 10; otherwise reset to 10.
+
+\item {} 
+\sphinxAtStartPar
+\sphinxstyleliteralstrong{\sphinxupquote{ntcaps}} (\sphinxstyleliteralemphasis{\sphinxupquote{int}}\sphinxstyleliteralemphasis{\sphinxupquote{, }}\sphinxstyleliteralemphasis{\sphinxupquote{default=0}}) \textendash{} Number of rings used to build each hemisphere.
+Must be \textgreater{}= 1; otherwise calculated as (nlring/2 + 1).
+
+\item {} 
+\sphinxAtStartPar
+\sphinxstyleliteralstrong{\sphinxupquote{nturns}} (\sphinxstyleliteralemphasis{\sphinxupquote{int}}\sphinxstyleliteralemphasis{\sphinxupquote{, }}\sphinxstyleliteralemphasis{\sphinxupquote{default=0}}) \textendash{} Number of rings to skip at the cavity base and replace by a bilyer disc.
+Must be \textgreater{}= 1; otherwise reset to 1.
+
+\item {} 
+\sphinxAtStartPar
+\sphinxstyleliteralstrong{\sphinxupquote{mols\_inp}} (\sphinxstyleliteralemphasis{\sphinxupquote{list}}\sphinxstyleliteralemphasis{\sphinxupquote{{[}}}{\hyperref[\detokenize{stage:shapes.stage.protomoleculeset.MoleculeSet}]{\sphinxcrossref{\sphinxstyleliteralemphasis{\sphinxupquote{MoleculeSet}}}}}\sphinxstyleliteralemphasis{\sphinxupquote{{]}}}\sphinxstyleliteralemphasis{\sphinxupquote{, }}\sphinxstyleliteralemphasis{\sphinxupquote{optional}}) \textendash{} Input list of molecule template sets.
+If None, uses instance’s \sphinxcode{\sphinxupquote{self.mols\_inp}}.
+
+\item {} 
+\sphinxAtStartPar
+\sphinxstyleliteralstrong{\sphinxupquote{mols\_out}} (\sphinxstyleliteralemphasis{\sphinxupquote{list}}\sphinxstyleliteralemphasis{\sphinxupquote{{[}}}{\hyperref[\detokenize{stage:shapes.stage.protomoleculeset.MoleculeSet}]{\sphinxcrossref{\sphinxstyleliteralemphasis{\sphinxupquote{MoleculeSet}}}}}\sphinxstyleliteralemphasis{\sphinxupquote{{]}}}\sphinxstyleliteralemphasis{\sphinxupquote{, }}\sphinxstyleliteralemphasis{\sphinxupquote{optional}}) \textendash{} Output list to store generated molecule sets.
+If None, uses instance’s \sphinxcode{\sphinxupquote{self.mols\_out}}.
+
+\item {} 
+\sphinxAtStartPar
+\sphinxstyleliteralstrong{\sphinxupquote{frcl}} (\sphinxstyleliteralemphasis{\sphinxupquote{list}}\sphinxstyleliteralemphasis{\sphinxupquote{{[}}}\sphinxstyleliteralemphasis{\sphinxupquote{float}}\sphinxstyleliteralemphasis{\sphinxupquote{{]}}}\sphinxstyleliteralemphasis{\sphinxupquote{, }}\sphinxstyleliteralemphasis{\sphinxupquote{optional}}) \textendash{} List of fractions for different molecule types (must be normalized).
+If None, uses instance’s \sphinxcode{\sphinxupquote{self.frcl}}.
+
+\item {} 
+\sphinxAtStartPar
+\sphinxstyleliteralstrong{\sphinxupquote{is\_flatxz}} (\sphinxstyleliteralemphasis{\sphinxupquote{bool}}\sphinxstyleliteralemphasis{\sphinxupquote{, }}\sphinxstyleliteralemphasis{\sphinxupquote{default=False}}) \textendash{} Rotate molecules around bone vector to flatten in the XZ plane,
+while initially oriented along the OX axis.
+
+\item {} 
+\sphinxAtStartPar
+\sphinxstyleliteralstrong{\sphinxupquote{is\_invert}} (\sphinxstyleliteralemphasis{\sphinxupquote{bool}}\sphinxstyleliteralemphasis{\sphinxupquote{, }}\sphinxstyleliteralemphasis{\sphinxupquote{default=False}}) \textendash{} Invert molecule bone vectors (swap \sphinxcode{\sphinxupquote{mint}} and \sphinxcode{\sphinxupquote{mext}} indices).
+
+\item {} 
+\sphinxAtStartPar
+\sphinxstyleliteralstrong{\sphinxupquote{is\_dbell}} (\sphinxstyleliteralemphasis{\sphinxupquote{bool}}\sphinxstyleliteralemphasis{\sphinxupquote{, }}\sphinxstyleliteralemphasis{\sphinxupquote{default=False}}) \textendash{} Dumbbell mode for bleb generation, without bilayer disc in the middle.
+
+\item {} 
+\sphinxAtStartPar
+\sphinxstyleliteralstrong{\sphinxupquote{is\_blebs}} (\sphinxstyleliteralemphasis{\sphinxupquote{bool}}\sphinxstyleliteralemphasis{\sphinxupquote{, }}\sphinxstyleliteralemphasis{\sphinxupquote{default=True}}) \textendash{} Bleb\sphinxhyphen{}shaped structure with two hemispherical cavities, separated by a bilayer disc.
+
+\end{itemize}
+
+\sphinxlineitem{Raises}
+\sphinxAtStartPar
+\sphinxstyleliteralstrong{\sphinxupquote{ValueError}} \textendash{} If mols\_inp or mols\_out are not lists.
+
+\end{description}\end{quote}
+\subsubsection*{Notes}
+
+\sphinxAtStartPar
+The method generates molecules by:
+1. Creating bottom hemisphere with rings placed along a spherical surface
+2. Optionally creating cylindrical body with constant radius rings
+3. Creating top hemisphere symmetrically
+4. Molecule order can be randomized according to the fractions in \sphinxcode{\sphinxupquote{frcl}} list.
+5. The total number of molecules is estimated based on the geometry
+and is accumulated in \sphinxcode{\sphinxupquote{self.nmols}}.
 
 \end{fulllineitems}
 
@@ -14598,6 +15218,18 @@ Class ioFile(object) abstracts basic file operations, to be inherited by specifi
 \pysigstopsignatures
 \end{fulllineitems}
 
+\index{read() (shapes.ioports.iofiles.ioFile method)@\spxentry{read()}\spxextra{shapes.ioports.iofiles.ioFile method}}
+
+\begin{fulllineitems}
+\phantomsection\label{\detokenize{ioports:shapes.ioports.iofiles.ioFile.read}}
+\pysigstartsignatures
+\pysiglinewithargsret
+{\sphinxbfcode{\sphinxupquote{read}}}
+{\sphinxparam{\DUrole{o}{*}\DUrole{n}{args}}\sphinxparamcomma \sphinxparam{\DUrole{o}{**}\DUrole{n}{keys}}}
+{}
+\pysigstopsignatures
+\end{fulllineitems}
+
 \index{is\_open() (shapes.ioports.iofiles.ioFile method)@\spxentry{is\_open()}\spxextra{shapes.ioports.iofiles.ioFile method}}
 
 \begin{fulllineitems}
@@ -14654,6 +15286,18 @@ Class ioFile(object) abstracts basic file operations, to be inherited by specifi
 \pysiglinewithargsret
 {\sphinxbfcode{\sphinxupquote{get\_fmode}}}
 {}
+{}
+\pysigstopsignatures
+\end{fulllineitems}
+
+\index{set\_fullname() (shapes.ioports.iofiles.ioFile method)@\spxentry{set\_fullname()}\spxextra{shapes.ioports.iofiles.ioFile method}}
+
+\begin{fulllineitems}
+\phantomsection\label{\detokenize{ioports:shapes.ioports.iofiles.ioFile.set_fullname}}
+\pysigstartsignatures
+\pysiglinewithargsret
+{\sphinxbfcode{\sphinxupquote{set\_fullname}}}
+{\sphinxparam{\DUrole{n}{fname}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{str\DUrole{w}{ }\DUrole{p}{|}\DUrole{w}{ }Path}}}
 {}
 \pysigstopsignatures
 \end{fulllineitems}
@@ -15061,6 +15705,66 @@ Validate cell parameters.
 \pysigstopsignatures
 \end{fulllineitems}
 
+\index{dims\_ok() (shapes.ioports.ioframe.CellParameters method)@\spxentry{dims\_ok()}\spxextra{shapes.ioports.ioframe.CellParameters method}}
+
+\begin{fulllineitems}
+\phantomsection\label{\detokenize{ioports:shapes.ioports.ioframe.CellParameters.dims_ok}}
+\pysigstartsignatures
+\pysiglinewithargsret
+{\sphinxbfcode{\sphinxupquote{dims\_ok}}}
+{}
+{{ $\rightarrow$ bool}}
+\pysigstopsignatures
+\end{fulllineitems}
+
+\index{angs\_ok() (shapes.ioports.ioframe.CellParameters method)@\spxentry{angs\_ok()}\spxextra{shapes.ioports.ioframe.CellParameters method}}
+
+\begin{fulllineitems}
+\phantomsection\label{\detokenize{ioports:shapes.ioports.ioframe.CellParameters.angs_ok}}
+\pysigstartsignatures
+\pysiglinewithargsret
+{\sphinxbfcode{\sphinxupquote{angs\_ok}}}
+{}
+{{ $\rightarrow$ bool}}
+\pysigstopsignatures
+\end{fulllineitems}
+
+\index{is\_proper() (shapes.ioports.ioframe.CellParameters method)@\spxentry{is\_proper()}\spxextra{shapes.ioports.ioframe.CellParameters method}}
+
+\begin{fulllineitems}
+\phantomsection\label{\detokenize{ioports:shapes.ioports.ioframe.CellParameters.is_proper}}
+\pysigstartsignatures
+\pysiglinewithargsret
+{\sphinxbfcode{\sphinxupquote{is\_proper}}}
+{}
+{}
+\pysigstopsignatures
+\end{fulllineitems}
+
+\index{is\_populated() (shapes.ioports.ioframe.CellParameters method)@\spxentry{is\_populated()}\spxextra{shapes.ioports.ioframe.CellParameters method}}
+
+\begin{fulllineitems}
+\phantomsection\label{\detokenize{ioports:shapes.ioports.ioframe.CellParameters.is_populated}}
+\pysigstartsignatures
+\pysiglinewithargsret
+{\sphinxbfcode{\sphinxupquote{is\_populated}}}
+{}
+{}
+\pysigstopsignatures
+\end{fulllineitems}
+
+\index{is\_orthorhombic() (shapes.ioports.ioframe.CellParameters method)@\spxentry{is\_orthorhombic()}\spxextra{shapes.ioports.ioframe.CellParameters method}}
+
+\begin{fulllineitems}
+\phantomsection\label{\detokenize{ioports:shapes.ioports.ioframe.CellParameters.is_orthorhombic}}
+\pysigstartsignatures
+\pysiglinewithargsret
+{\sphinxbfcode{\sphinxupquote{is\_orthorhombic}}}
+{}
+{}
+\pysigstopsignatures
+\end{fulllineitems}
+
 \index{max\_cube\_box() (shapes.ioports.ioframe.CellParameters method)@\spxentry{max\_cube\_box()}\spxextra{shapes.ioports.ioframe.CellParameters method}}
 
 \begin{fulllineitems}
@@ -15157,85 +15861,37 @@ Validate cell parameters.
 \pysigstopsignatures
 \end{fulllineitems}
 
-\index{angles() (shapes.ioports.ioframe.CellParameters method)@\spxentry{angles()}\spxextra{shapes.ioports.ioframe.CellParameters method}}
+\index{angs() (shapes.ioports.ioframe.CellParameters method)@\spxentry{angs()}\spxextra{shapes.ioports.ioframe.CellParameters method}}
 
 \begin{fulllineitems}
-\phantomsection\label{\detokenize{ioports:shapes.ioports.ioframe.CellParameters.angles}}
+\phantomsection\label{\detokenize{ioports:shapes.ioports.ioframe.CellParameters.angs}}
 \pysigstartsignatures
 \pysiglinewithargsret
-{\sphinxbfcode{\sphinxupquote{angles}}}
+{\sphinxbfcode{\sphinxupquote{angs}}}
 {}
 {}
 \pysigstopsignatures
 \end{fulllineitems}
 
-\index{angles\_vec() (shapes.ioports.ioframe.CellParameters method)@\spxentry{angles\_vec()}\spxextra{shapes.ioports.ioframe.CellParameters method}}
+\index{angs\_vec() (shapes.ioports.ioframe.CellParameters method)@\spxentry{angs\_vec()}\spxextra{shapes.ioports.ioframe.CellParameters method}}
 
 \begin{fulllineitems}
-\phantomsection\label{\detokenize{ioports:shapes.ioports.ioframe.CellParameters.angles_vec}}
+\phantomsection\label{\detokenize{ioports:shapes.ioports.ioframe.CellParameters.angs_vec}}
 \pysigstartsignatures
 \pysiglinewithargsret
-{\sphinxbfcode{\sphinxupquote{angles\_vec}}}
+{\sphinxbfcode{\sphinxupquote{angs\_vec}}}
 {}
 {}
 \pysigstopsignatures
 \end{fulllineitems}
 
-\index{angles\_nda() (shapes.ioports.ioframe.CellParameters method)@\spxentry{angles\_nda()}\spxextra{shapes.ioports.ioframe.CellParameters method}}
+\index{angs\_nda() (shapes.ioports.ioframe.CellParameters method)@\spxentry{angs\_nda()}\spxextra{shapes.ioports.ioframe.CellParameters method}}
 
 \begin{fulllineitems}
-\phantomsection\label{\detokenize{ioports:shapes.ioports.ioframe.CellParameters.angles_nda}}
+\phantomsection\label{\detokenize{ioports:shapes.ioports.ioframe.CellParameters.angs_nda}}
 \pysigstartsignatures
 \pysiglinewithargsret
-{\sphinxbfcode{\sphinxupquote{angles\_nda}}}
-{}
-{}
-\pysigstopsignatures
-\end{fulllineitems}
-
-\index{dims\_nonzero() (shapes.ioports.ioframe.CellParameters method)@\spxentry{dims\_nonzero()}\spxextra{shapes.ioports.ioframe.CellParameters method}}
-
-\begin{fulllineitems}
-\phantomsection\label{\detokenize{ioports:shapes.ioports.ioframe.CellParameters.dims_nonzero}}
-\pysigstartsignatures
-\pysiglinewithargsret
-{\sphinxbfcode{\sphinxupquote{dims\_nonzero}}}
-{}
-{{ $\rightarrow$ bool}}
-\pysigstopsignatures
-\end{fulllineitems}
-
-\index{angs\_nonzero() (shapes.ioports.ioframe.CellParameters method)@\spxentry{angs\_nonzero()}\spxextra{shapes.ioports.ioframe.CellParameters method}}
-
-\begin{fulllineitems}
-\phantomsection\label{\detokenize{ioports:shapes.ioports.ioframe.CellParameters.angs_nonzero}}
-\pysigstartsignatures
-\pysiglinewithargsret
-{\sphinxbfcode{\sphinxupquote{angs\_nonzero}}}
-{}
-{{ $\rightarrow$ bool}}
-\pysigstopsignatures
-\end{fulllineitems}
-
-\index{is\_proper() (shapes.ioports.ioframe.CellParameters method)@\spxentry{is\_proper()}\spxextra{shapes.ioports.ioframe.CellParameters method}}
-
-\begin{fulllineitems}
-\phantomsection\label{\detokenize{ioports:shapes.ioports.ioframe.CellParameters.is_proper}}
-\pysigstartsignatures
-\pysiglinewithargsret
-{\sphinxbfcode{\sphinxupquote{is\_proper}}}
-{}
-{}
-\pysigstopsignatures
-\end{fulllineitems}
-
-\index{is\_orthorhombic() (shapes.ioports.ioframe.CellParameters method)@\spxentry{is\_orthorhombic()}\spxextra{shapes.ioports.ioframe.CellParameters method}}
-
-\begin{fulllineitems}
-\phantomsection\label{\detokenize{ioports:shapes.ioports.ioframe.CellParameters.is_orthorhombic}}
-\pysigstartsignatures
-\pysiglinewithargsret
-{\sphinxbfcode{\sphinxupquote{is\_orthorhombic}}}
+{\sphinxbfcode{\sphinxupquote{angs\_nda}}}
 {}
 {}
 \pysigstopsignatures
@@ -18679,6 +19335,14 @@ Dedicated for shape attributes checks based on the shape type.
 
 \item {} 
 \sphinxAtStartPar
+\sphinxstyleliteralstrong{\sphinxupquote{is\_dbell}} (\sphinxstyleliteralemphasis{\sphinxupquote{bool}}) \textendash{} Is shape type \sphinxtitleref{dbell}.
+
+\item {} 
+\sphinxAtStartPar
+\sphinxstyleliteralstrong{\sphinxupquote{is\_blebs}} (\sphinxstyleliteralemphasis{\sphinxupquote{bool}}) \textendash{} Is shape type \sphinxtitleref{blebs}.
+
+\item {} 
+\sphinxAtStartPar
 \sphinxstyleliteralstrong{\sphinxupquote{ishape}} (\sphinxstyleliteralemphasis{\sphinxupquote{bool}}) \textendash{} Numeric value for the shape type.
 
 \end{itemize}
@@ -18831,6 +19495,26 @@ Dedicated for shape attributes checks based on the shape type.
 \pysigstartsignatures
 \pysigline
 {\sphinxbfcode{\sphinxupquote{MIX}}\sphinxbfcode{\sphinxupquote{\DUrole{w}{ }\DUrole{p}{=}\DUrole{w}{ }4}}}
+\pysigstopsignatures
+\end{fulllineitems}
+
+\index{BLEBS (shapes.basics.options.ShapeType attribute)@\spxentry{BLEBS}\spxextra{shapes.basics.options.ShapeType attribute}}
+
+\begin{fulllineitems}
+\phantomsection\label{\detokenize{basics:shapes.basics.options.ShapeType.BLEBS}}
+\pysigstartsignatures
+\pysigline
+{\sphinxbfcode{\sphinxupquote{BLEBS}}\sphinxbfcode{\sphinxupquote{\DUrole{w}{ }\DUrole{p}{=}\DUrole{w}{ }9}}}
+\pysigstopsignatures
+\end{fulllineitems}
+
+\index{DBELL (shapes.basics.options.ShapeType attribute)@\spxentry{DBELL}\spxextra{shapes.basics.options.ShapeType attribute}}
+
+\begin{fulllineitems}
+\phantomsection\label{\detokenize{basics:shapes.basics.options.ShapeType.DBELL}}
+\pysigstartsignatures
+\pysigline
+{\sphinxbfcode{\sphinxupquote{DBELL}}\sphinxbfcode{\sphinxupquote{\DUrole{w}{ }\DUrole{p}{=}\DUrole{w}{ }\sphinxhyphen{}9}}}
 \pysigstopsignatures
 \end{fulllineitems}
 
@@ -19125,6 +19809,52 @@ Check if the shape type is \sphinxtitleref{ring}.
 \sphinxlineitem{Returns}
 \sphinxAtStartPar
 Is shape type \sphinxtitleref{ring}.
+
+\sphinxlineitem{Return type}
+\sphinxAtStartPar
+bool
+
+\end{description}\end{quote}
+
+\end{fulllineitems}
+
+\index{is\_dbell (shapes.basics.options.ShapeType property)@\spxentry{is\_dbell}\spxextra{shapes.basics.options.ShapeType property}}
+
+\begin{fulllineitems}
+\phantomsection\label{\detokenize{basics:shapes.basics.options.ShapeType.is_dbell}}
+\pysigstartsignatures
+\pysigline
+{\sphinxbfcode{\sphinxupquote{\DUrole{k}{property}\DUrole{w}{ }}}\sphinxbfcode{\sphinxupquote{is\_dbell}}\sphinxbfcode{\sphinxupquote{\DUrole{p}{:}\DUrole{w}{ }bool}}}
+\pysigstopsignatures
+\sphinxAtStartPar
+Check if the shape type is \sphinxtitleref{dbell}.
+\begin{quote}\begin{description}
+\sphinxlineitem{Returns}
+\sphinxAtStartPar
+Is shape type \sphinxtitleref{dbell}.
+
+\sphinxlineitem{Return type}
+\sphinxAtStartPar
+bool
+
+\end{description}\end{quote}
+
+\end{fulllineitems}
+
+\index{is\_blebs (shapes.basics.options.ShapeType property)@\spxentry{is\_blebs}\spxextra{shapes.basics.options.ShapeType property}}
+
+\begin{fulllineitems}
+\phantomsection\label{\detokenize{basics:shapes.basics.options.ShapeType.is_blebs}}
+\pysigstartsignatures
+\pysigline
+{\sphinxbfcode{\sphinxupquote{\DUrole{k}{property}\DUrole{w}{ }}}\sphinxbfcode{\sphinxupquote{is\_blebs}}\sphinxbfcode{\sphinxupquote{\DUrole{p}{:}\DUrole{w}{ }bool}}}
+\pysigstopsignatures
+\sphinxAtStartPar
+Check if the shape type is \sphinxtitleref{blebs}.
+\begin{quote}\begin{description}
+\sphinxlineitem{Returns}
+\sphinxAtStartPar
+Is shape type \sphinxtitleref{blebs}.
 
 \sphinxlineitem{Return type}
 \sphinxAtStartPar
@@ -21998,7 +22728,7 @@ Bases: \sphinxcode{\sphinxupquote{object}}
 \pysigstartsignatures
 \pysiglinewithargsret
 {\sphinxbfcode{\sphinxupquote{read\_input}}}
-{\sphinxparam{\DUrole{n}{cell}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{{\hyperref[\detokenize{ioports:shapes.ioports.ioframe.CellParameters}]{\sphinxcrossref{CellParameters}}}}}\sphinxparamcomma \sphinxparam{\DUrole{n}{input\_options}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{{\hyperref[\detokenize{basics:shapes.basics.options.InputOptions}]{\sphinxcrossref{InputOptions}}}}}\sphinxparamcomma \sphinxparam{\DUrole{n}{mol\_names}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{tuple\DUrole{p}{{[}}str\DUrole{p}{,}\DUrole{w}{ }\DUrole{p}{...}\DUrole{p}{{]}}}}\sphinxparamcomma \sphinxparam{\DUrole{n}{mol\_ids}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{tuple\DUrole{p}{{[}}int\DUrole{p}{,}\DUrole{w}{ }\DUrole{p}{...}\DUrole{p}{{]}}}}\sphinxparamcomma \sphinxparam{\DUrole{n}{lenscale}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{float}}}
+{\sphinxparam{\DUrole{n}{cell}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{{\hyperref[\detokenize{ioports:shapes.ioports.ioframe.CellParameters}]{\sphinxcrossref{CellParameters}}}}}\sphinxparamcomma \sphinxparam{\DUrole{n}{input\_options}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{{\hyperref[\detokenize{basics:shapes.basics.options.InputOptions}]{\sphinxcrossref{InputOptions}}}}}\sphinxparamcomma \sphinxparam{\DUrole{n}{mol\_names}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{tuple\DUrole{p}{{[}}str\DUrole{p}{,}\DUrole{w}{ }\DUrole{p}{...}\DUrole{p}{{]}}}}\sphinxparamcomma \sphinxparam{\DUrole{n}{mol\_ids}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{tuple\DUrole{p}{{[}}int\DUrole{p}{,}\DUrole{w}{ }\DUrole{p}{...}\DUrole{p}{{]}}}}\sphinxparamcomma \sphinxparam{\DUrole{n}{lenscale}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{float}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{1.0}}\sphinxparamcomma \sphinxparam{\DUrole{n}{solvbuff}\DUrole{p}{:}\DUrole{w}{ }\DUrole{n}{float}\DUrole{w}{ }\DUrole{o}{=}\DUrole{w}{ }\DUrole{default_value}{1.0}}}
 {{ $\rightarrow$ list\DUrole{p}{{[}}{\hyperref[\detokenize{stage:shapes.stage.protomoleculeset.MoleculeSet}]{\sphinxcrossref{MoleculeSet}}}\DUrole{p}{{]}}}}
 \pysigstopsignatures
 \end{fulllineitems}

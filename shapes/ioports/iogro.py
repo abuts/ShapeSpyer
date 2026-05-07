@@ -108,17 +108,17 @@ class groFile(ioFile):
             # logger.warning(f"\nIll-defined input cell {cell} -> proper: "
             #                f"{cell.is_proper()} (?); "
             #                f"ortho: {cell.is_orthorhombic()}")
-            if not cell.angs_nonzero():
+            if not cell.angs_ok():
                 cell.angs_from_vec(Vec3(90.0,90.0,90.0))
-                logger.debug(f"Cell angles reset to {cell.angles_vec()} -> proper: "
+                logger.debug(f"Cell angles reset to {cell.angs_vec()} -> proper: "
                              f"{cell.is_proper()}; "
                              f"ortho: {cell.is_orthorhombic()}")
-            if not cell.dims_nonzero(): 
+            if not cell.dims_ok(): 
                 logger.debug(f"Cell dimensions not set {cell.dims_vec()} -> proper: "
                              f"{cell.is_proper()}; "
                              f"ortho: {cell.is_orthorhombic()}")
         dims = cell.dims_vec()
-        # angs = cell.angles_vec()
+        # angs = cell.angs_vec()
 
         if rems is None:
             rems = []
@@ -341,15 +341,15 @@ class groFile(ioFile):
         bbox = np.array(bmax) - np.array(bmin) + np.array([solvbuff]*3)
 
         if not cell.is_proper():
-            if not cell.angs_nonzero():
+            if not cell.angs_ok():
                 cell.angs_from_vec(Vec3(90.0,90.0,90.0))
-                logger.debug(f"Cell angs reset to {cell.angles_vec()} -> proper: "
+                logger.debug(f"Cell angs reset to {cell.angs_vec()} -> proper: "
                              f"{cell.is_proper()}; "
                              f"ortho: {cell.is_orthorhombic()}")
-                # print(f"groFile::readInMols(1): Cell angs reset to {cell.angles_vec()} -> proper: "
+                # print(f"groFile::readInMols(1): Cell angs reset to {cell.angs_vec()} -> proper: "
                 #       f"{cell.is_proper()}; "
                 #       f"ortho: {cell.is_orthorhombic()}")
-            if not cell.dims_nonzero():
+            if not cell.dims_ok():
                 cell.dims_from_vec(bbox)
                 logger.debug(f"Cell dims reset to {cell.dims_vec()} -> proper: "
                              f"{cell.is_proper()}; "
@@ -421,17 +421,17 @@ class groFile(ioFile):
             # logger.warning(f"\nIll-defined input cell {cell} -> proper: "
             #                f"{cell.is_proper()} (?); "
             #                f"ortho: {cell.is_orthorhombic()}")
-            if not cell.angs_nonzero():
+            if not cell.angs_ok():
                 cell.angs_from_vec(Vec3(90.0,90.0,90.0))
-                logger.debug(f"Cell angles reset to {cell.angles_vec()} -> proper: "
+                logger.debug(f"Cell angles reset to {cell.angs_vec()} -> proper: "
                              f"{cell.is_proper()}; "
                              f"ortho: {cell.is_orthorhombic()}")
-            if not cell.dims_nonzero(): 
+            if not cell.dims_ok(): 
                 logger.debug(f"Cell dimensions not set {cell.dims_vec()} -> proper: "
                              f"{cell.is_proper()}; "
                              f"ortho: {cell.is_orthorhombic()}")
         dims = cell.dims_vec()
-        # angs = cell.angles_vec()
+        # angs = cell.angs_vec()
 
         if rems is None:
             rems = []
@@ -652,6 +652,7 @@ class groFile(ioFile):
             dims[1] = float(ldims[1])*lenscale
             dims[2] = float(ldims[2])*lenscale
             cell.dims_from_vec(dims)
+            cell.validate()
 
             # arrange for abnormal EOF handling
             if self._lnum != nrems + matms + 1:
@@ -702,15 +703,15 @@ class groFile(ioFile):
         bbox = np.array(bmax) - np.array(bmin) + np.array([solvbuff]*3)
 
         if not cell.is_proper():
-            if not cell.angs_nonzero():
+            if not cell.angs_ok():
                 cell.angs_from_vec(Vec3(90.0,90.0,90.0))
-                logger.debug(f"Cell angs reset to {cell.angles_vec()} -> proper: "
+                logger.debug(f"Cell angs reset to {cell.angs_vec()} -> proper: "
                              f"{cell.is_proper()}; "
                              f"ortho: {cell.is_orthorhombic()}")
-                # print(f"groFile::readInMols(1): Cell angs reset to {cell.angles_vec()} -> proper: "
+                # print(f"groFile::readInMols(1): Cell angs reset to {cell.angs_vec()} -> proper: "
                 #       f"{cell.is_proper()}; "
                 #       f"ortho: {cell.is_orthorhombic()}")
-            if not cell.dims_nonzero():
+            if not cell.dims_ok():
                 cell.dims_from_vec(bbox)
                 logger.debug(f"Cell dims reset to {cell.dims_vec()} -> proper: "
                              f"{cell.is_proper()}; "

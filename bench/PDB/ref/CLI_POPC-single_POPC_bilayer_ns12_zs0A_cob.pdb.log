@@ -24,7 +24,7 @@ INFO: input.py.parseCLI::
     Given origin = COB (cob)
 
 DEBUG: input.py.parseCLI::
-    Namespace(sname='/home/avb7119/.local/bin/shape', yaml=None, verbose=True, dio='inp,.', box=None, inp='POPC-single.pdb', out='CLI_POPC-single', xout='.pdb', shape=None, stype='bilayer', fill=None, lring=None, turns=None, nmols=None, layers=None, nside='12', zsep=None, molids=None, rnames=None, resnames='POPC', cavr=None, rmin=None, dmin=None, ldpd=None, origin='cob', offset=None, alpha=None, theta=None, sbuff=None, fxz=False, rev=False, frc=None, fracs=None, mint=None, mext=None, nl=None, nx=None, ny=None, nz=None)
+    Namespace(sname='/home/avb7119/.local/bin/shape', yaml=None, verbose=True, dio='inp,.', box=None, inp='POPC-single.pdb', out='CLI_POPC-single', xout='.pdb', shape=None, stype='bilayer', fill=None, lring=None, turns=None, nmols=None, layers=None, nside='12', zsep=None, molids=None, rnames=None, resnames='POPC', rmin=None, rmin=None, dmin=None, ldpd=None, origin='cob', offset=None, alpha=None, theta=None, sbuff=None, fxz=False, rev=False, frc=None, fracs=None, mint=None, mext=None, nl=None, nx=None, ny=None, nz=None)
 
 INFO: shape_structure.py.main::
     Parsing input parameters - DONE

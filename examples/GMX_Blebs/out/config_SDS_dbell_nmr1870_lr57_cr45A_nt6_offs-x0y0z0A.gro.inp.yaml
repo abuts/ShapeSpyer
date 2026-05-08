@@ -1,0 +1,61 @@
+angle:
+  alpha: 0.0
+  theta: 0.0
+base:
+  ldpd: 0.1
+  offset:
+  - 0.0
+  - 0.0
+  - 0.0
+  origin: cog
+  sbuff: 1.0
+density:
+  names:
+  - NONE
+flags:
+  alignz: false
+  fxz: false
+  rev: false
+input:
+  base: inp/config_smiles_SO4C12
+  ext: .gro
+  file: inp/config_smiles_SO4C12.gro
+  path: .
+lattice:
+  nlatt:
+  - 0
+  - 0
+  - 0
+membrane:
+  nside: 10
+  zsep: 0.0
+molecule:
+  fracs: []
+  mext: []
+  mint: []
+  molids:
+  - 1
+  resnames:
+  - SDS
+output:
+  base: config
+  ext: .gro
+  file: null
+  path: .
+shape:
+  dmin:
+  - 0.5
+  fill: rings0
+  layers:
+  - 1
+  - 1.0
+  - 1.0
+  lring: 57
+  nmols:
+  - 0
+  rmin:
+  - 4.5
+  stype: dbell
+  turns: 6
+smiles:
+  dbcis: []

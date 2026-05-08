@@ -120,96 +120,85 @@ class help:
     opt_help   = "-h          | --help            : "
     HELP       = "show this help message and exit"
     opt_yaml   = "-y          | --yaml            : "
-    YAML       = "use a .yaml file to configure options"
-    opt_gopt   = "-g          | --gopt            : "
-    GETOPT     = "use 'getopt' for parsing the script arguments (parameters); if not present, use 'argparser'"
+    YAML       = "use a .yaml file to read-in options (instead of command line arguments)"
+    # opt_gopt   = "-g          | --gopt            : "
+    # GETOPT     = "use 'getopt' for parsing the script arguments (parameters); if not present, use 'argparser'"
     # IO
     opt_dir    = "-d <IODIR>  | --dio=<IODIR>     : "
-    DIRIO      = "directory or list of (two) directories for input/output files {'.'*}; example: 'input,output'"
+    DIRIO      = "directory or list of two directories for input/output files {'.'*}; example: '--dio=inp,out'"
     opt_boxi   = "-b <IBOX>   | --box=<IBOX>      : "
     BOXINP     = "input file specifying box dimensions (3 values) or cell matrix (9 values) {shape.box*/<name>.box}"
     opt_finp   = "-i <IFILE>  | --inp=<IFILE>     : "
-    FINAME     = "input configuration file containing molecule(s) coordinates {config_inp.gro*/<name>.gro/<name>.xyz/CONFIG(*)/FIELD(*)}"
+    FINAME     = "input configuration file containing molecule(s) coordinates {config_inp.gro*/<finame>.gro/<finame>.xyz/CONFIG(*)/FIELD(*)}"
     opt_fout   = "-o <ONAME>  | --out=<ONAME>     : "
-    FONAME     = "base name of the output configuration file without extension {config_out*}"
+    FONAME     = "base name of the output configuration file without extension {config_out*/<foname>.gro}"
     opt_xout   = "-x <OEXT>   | --xout=<OEXT>     : "
-    FOEXT      = "output configuration file extension {.gro*/.xyz/.pdb/.dlp/.dlm}; .dlp/.dlm not used in filename"
+    FOEXT      = "output configuration file extension {.gro*/.xyz/.pdb/.dlp/.dlm}; NOTE: .dlp/.dlm not used in filename"
     # parameters
-    # shapes = ['ring', 'rod', 'ball', 'ves', 'lat', 'lat2', 'lat3']
-    opt_shape  = "    n/a     | --shape=<SHAPE>   : "
-    SHAPE      = "DEPRECATED. Use --stype instead. geometrical shape to create {ring*/rod/ball/ves/lat/lat2/lat3/bilayer/monolayer}"
     opt_stype  = "-s <STYPE>  | --stype=<STYPE>   : "
-    STYPE      = "geometrical shape to create {ring*/rod/ball/ves/lat/lat2/lat3/bilayer/monolayer}"
+    STYPE      = "geometrical shape to create {ring*/rod/ball/ves/bilayer/monolayer/lcub/lbcc/lfcc/lhcp}"
     opt_fill   = "-f <FILL>   | --fill=<FILL>     : "
-    FILL       = "type of molecules' placement for filling in the 'ball' or 'ves' structures {rings*/fibo/mesh}"
-    opt_npick  = "-p <NPICK>  | --npick=<NPICK>   : "
-    NPICK      = "number of molecules to pick up from input {1*}"
+    FILL       = "type of molecules' placement for filling in the 'ball' or 'ves' structures {rings*/fibo}"
     opt_lring  = "-l <LRING>  | --lring=<LRING>   : "
-    LRING      = "number of molecules in the largest ring within the output structure (>9) {0*}"
+    LRING      = "number of molecules in the largest ring in the output structure (>9) {0*}"
     opt_nmols  = "-n <NMOLS>  | --nmols=<NMOLS>   : "
-    NMOLS      = "number of molecules in the (inner) ball for 'ball' or 'ves' structures, for 'fibo' filling only (>9) {0*}"
+    NMOLS      = "number molecules (or list of #) to use for layer(s) in 'ball' or 'ves' structures ('--fill=fibo' only) {10*}"
     opt_molids = "-m <MOLIDS> | --molids=<MOLIDS> : "
-    MOLIDS     = "list of molecule (residue) indices to pick up from input {1*}; example: '1,3'"
-    opt_rnames = "--rnames=<RNAMES> : "
-    RNAMES     = "DEPRECATED. Use '--resnames' instead. List of residue (molecule) names to pick up from input {ANY*}; example: 'SDS,CTAB'"
-    opt_resnames = "-r <RESNAMES> | --resnames=<RESNAMES> : "
-    RESNAMES     = "list of residue (molecule) names to pick up from input {ANY*}; example: 'SDS,CTAB'"
+    MOLIDS     = "list of residue (molecule) indices to pick up from input {1*}; example: '--molids=[1,3]'"
     opt_turns  = "-t <TURNS>  | --turns=<TURNS>   : "
     TURNS      = "number of full turns in a 'rod', i.e. stack of rings {0*}"
+    opt_rnames = "-r <RNAMES> | --rnames=<RNAMES> : "
+    RNAMES     = "list of residue (molecule) names to pick up from input {ANY*}; example: 'SDS,CTAB'"
+    opt_resnames = "    n/a   | --resnames=<RESNAMES> : "
+    RESNAMES     = "ALIAS for '--rnames': list of residue (molecule) names to pick up from input {ANY*}; example: 'SDS,CTAB'"
     opt_dnames = "    n/a     | --dnames=<DNAMES> : "
     DNAMES     = "list of density names to calculate {NONE*} (using '--shape=dens'); example: '[CH2,C,H,O]'"
     opt_layers = "    n/a     | --layers=<LAYERS> : "
-    LAYERS     = "number of (mono-)layers in the output 'ves' structure and scaling factors for dmin and layer radii {1*}"
+    LAYERS     = "number of (mono-)layers in the output 'ves' structure and scaling factors for 'dmin' and 'rmin' {1*, [1,1,1]}"
     opt_nside  = "    n/a     | --nside=NSIDE>    : "
     NSIDE      = "number of molecules on the side of a bilayer"
     opt_zsep   = "    n/a     | --zsep=<ZSEP>     : "
-    ZSEP       = "xy distance between molecules in a bilayer"
+    ZSEP       = "minimum z-separation between molecules in different leaflets of a bilayer"
     opt_origin = "    n/a     | --origin=<ORIGIN> : "
-    ORIGIN     = "either COG, COM or COB (center of bounding box) is placed at the origin {'cog'*,'com','cob'}"
+    ORIGIN     = "either COG, COM or COB (center of bounding box) to be placed at the origin {'cog'*,'com','cob'}"
     opt_offset = "    n/a     | --offset=<OFFSET> : "
     OFFSET     = "offset (shift) for the structure's origin {[0,0,0]*}"
     opt_alpha  = "    n/a     | --alpha=<ALPHA>   : "
     ALPHA      = "initial azimuth angle (in XY plane), for molecules on the 'equator' ring (0,...,360) {0.0* degrees}"
     opt_theta  = "    n/a     | --theta=<THETA>   : "
-    THETA      = "initial altitude angle (w.r.t. OZ axis), for molecules on the 'equator' ring (0,...,180) {0.0* degrees}"
-    opt_cavr   = "-c <CAVR>   | --cavr=<CAVR>     : "
-    CAVR       = "DEPRECATED. Use '--rmin' instead. minimum radius of internal cavity in the center of the generated structure {0.25* nm}"
+    THETA      = "initial altitude angle (towards OZ axis), for molecules on the 'equator' ring (0,...,180) {0.0* degrees}"
     opt_rmin   = "    n/a     | --rmin=<RMIN>     : "
-    RMIN       = "minimum radius of internal cavity in the center of the generated structure {0.25* nm}"
+    RMIN       = "radius or list of radii of inner bounding sphere(s) in the center of 'ball', 'ves' or 'rod' {0.25* nm}"
+    opt_rcut   = "    n/a     | --rcut=<RCUT>     : "
+    RCUT       = "cutout radius or two radii for extracting a subset of nodes from the generated lattice (around the central node) {0.25* nm}"
     opt_sbuff  = "    n/a     | --sbuff=<SBUFF>   : "
     SBUFF      = "solvation buffer size around the generated structure {1.0* nm}"
     opt_dmin   = "    n/a     | --dmin=<DMIN>     : "
-    DMIN       = "minimum distance between 'bone' atoms in the generated structure {0.5 * nm}"
+    DMIN       = "minimum distance between 'bone' atoms in the generated structure {0.5* nm}"
     opt_ldpd   = "    n/a     | --linp=<LINP>     : "
-    LDPD         = "DPD length scale of input/output configuration files in nm {0.1 nm}; only needed for DL_MESO"
+    LDPD       = "DPD length scale of input/output configuration files in nm {0.1 nm}; only needed for DL_MESO"
     opt_mint   = "    n/a     | --mint=<MINT>     : "
-    MINT       = "'interior' atom indices (one per input species), closer to the structure center {1*}; example: '41,40'"
+    MINT       = "'interior' atom indices (one per input species), closer to the structure center {0*}; example: '41,40'"
     opt_mext   = "    n/a     | --mext=<MEXT>     : "
-    MEXT       = "'exterior' atom indices (one per input species), farther from the structure center {2*}; example: '0,16'"
+    MEXT       = "'exterior' atom indices (one per input species), farther from the structure center {N-1*}; example: '0,16'"
     opt_frc    = "    n/a     | --frc=<FRC>       : "
-    FRC        = "DEPRECATED. Use '--fracs' instead. Average fractions of the compounds in the structure; example: [0.4,0.6]"
-    opt_fracs    = "    n/a     | --fracs=<FRACS>       : "
-    FRACS        = "average fractions of the compounds in the structure; example: [0.4,0.6]"
+    FRC        = "average fractions of the input compounds in the structure"
+    opt_fracs  = "    n/a     | --fracs=<FRACS>       : "
+    FRACS      = "ALIAS for '--frc': average fractions of the compounds in the structure; example: '--fracs=[0.4,0.6]'"
     opt_nlat   = "    n/a     | --nl=<NL>         : "
-    NL         = "3D lattice number or a list of 3 numbers, i.e. number of nodes in each dimension on a cubic 3D lattice {1*}"
-    opt_nlatx  = "    n/a     | --nx=<NX>         : "
-    NX         = "DEPRECATED. Use --nl instead. lattice number in X, i.e. number of nodes in X dimension on a rectangular 3D lattice {1*}"
-    opt_nlaty  = "    n/a     | --ny=<NY>         : "
-    NY         = "DEPRECATED. Use --nl instead. lattice number in Y, i.e. number of nodes in Y dimension on a rectangular 3D lattice {1*}"
-    opt_nlatz  = "    n/a     | --nz=<NZ>         : "
-    NZ         = "DEPRECATED. Use --nl instead. lattice number in Z, i.e. number of nodes in Z dimension on a rectangular 3D lattice {1*}"
+    NL         = "single number or a list of 3 numbers for repeating lattice unit cells {1*}"
     opt_rev    = "    n/a     | --rev             : "
-    REVERSE    = "reverse 'internal' <-> 'external' atom indexing in each of the picked-up molecules"
+    REVERSE    = "reverse 'internal' <-> 'external' atom indexing in all picked-up molecules"
     opt_fxz    = "    n/a     | --fxz             : "
-    FLATTEN    = "use 'XZ-flattened' initial molecule orientation to minimise its 'spread' along Y axis"
+    FLATTEN    = "use 'XZ-flattened' initial molecule orientation to minimise its tangential 'spread'"
     opt_alignz = "    n/a     | --alignz          : "
-    ALIGNZ     = "align initial molecule configuration along Z axis (only valid with 'smiles' input)"
+    ALIGNZ     = "align initial molecule configuration (i.e. its 'bone vector') along Z axis"
     opt_verb   = "-v          | --verbose         : "
     VERBOSE    = "switch to verbose output with additional info"
     opt_dbkinks = "    n/a     | --dbkinks        : "
-    DBKINKS = "double bond 'kinks' for atoms"
-    opt_cis = "    n/a     | --cis        : "
-    CIS = "double bond 'kinks' for atoms"
+    DBKINKS     = "alias for double bond 'cis' option"
+    opt_cis     = "    n/a     | --cis            : "
+    CIS         = "elements capable of forming double bonds, i.e. to form 'cis-kinks'"
 
     def show(self, script = "shape"):
         tb = beauty()
@@ -228,30 +217,30 @@ class help:
         print(self.opt_ldpd + self.LDPD)
         print(self.opt_fout + self.FONAME)
         print(self.opt_xout + self.FOEXT)
+        print(self.opt_resnames + self.RESNAMES)
+        print(self.opt_rnames + self.RNAMES)
+        print(self.opt_molids + self.MOLIDS)
         print(self.opt_stype + self.STYPE)
         print(self.opt_fill + self.FILL)
-        print(self.opt_resnames + self.RESNAMES)
-        print(self.opt_molids + self.MOLIDS)
-        print(self.opt_rmin + self.RMIN)
         print(self.opt_nmols + self.NMOLS)
         print(self.opt_lring + self.LRING)
         print(self.opt_turns + self.TURNS)
         print(self.opt_dnames + self.DNAMES)
+        print(self.opt_mint + self.MINT)
+        print(self.opt_mext + self.MEXT)
+        print(self.opt_dmin + self.DMIN)
+        print(self.opt_rmin + self.RMIN)
         print(self.opt_layers + self.LAYERS)
+        print(self.opt_frc + self.FRC)
+        print(self.opt_fracs + self.FRACS)
         print(self.opt_nside + self.NSIDE)
         print(self.opt_origin + self.ORIGIN)
         print(self.opt_offset + self.OFFSET)
+        print(self.opt_sbuff + self.SBUFF)
         print(self.opt_alpha + self.ALPHA)
         print(self.opt_theta + self.THETA)
-        print(self.opt_sbuff + self.SBUFF)
-        print(self.opt_dmin + self.DMIN)
-        print(self.opt_mint + self.MINT)
-        print(self.opt_mext + self.MEXT)
-        print(self.opt_fracs + self.FRACS)
         print(self.opt_nlat + self.NL)
-        print(self.opt_nlatx + self.NX)
-        print(self.opt_nlaty + self.NY)
-        print(self.opt_nlatz + self.NZ)
+        print(self.opt_rcut + self.RCUT)
         print(self.opt_rev + self.REVERSE)
         print(self.opt_fxz + self.FLATTEN)
         print(self.opt_alignz + self.ALIGNZ)

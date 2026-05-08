@@ -2,7 +2,7 @@
 \contentsline {chapter}{\numberline {1}\sphinxstylestrong {Introduction}}{1}{chapter.1}%
 \contentsline {section}{\numberline {1.1}Historical perspective}{1}{section.1.1}%
 \contentsline {section}{\numberline {1.2}Project objectives}{1}{section.1.2}%
-\contentsline {section}{\numberline {1.3}Package description}{1}{section.1.3}%
+\contentsline {section}{\numberline {1.3}Package description}{2}{section.1.3}%
 \contentsline {section}{\numberline {1.4}Motivation}{2}{section.1.4}%
 \contentsline {section}{\numberline {1.5}Key features}{2}{section.1.5}%
 \contentsline {section}{\numberline {1.6}Contributors}{2}{section.1.6}%
@@ -48,51 +48,99 @@
 \contentsline {subsection}{\numberline {6.5.4}4.4 Post\sphinxhyphen {}simulation analyses}{36}{subsection.6.5.4}%
 \contentsline {chapter}{\numberline {7}\sphinxstylestrong {GMX: SDS\sphinxhyphen {}CTAB mixed micelles}}{47}{chapter.7}%
 \contentsline {section}{\numberline {7.1}1. Generating a ‘rod’ with random molecule distribution}{47}{section.7.1}%
-\contentsline {section}{\numberline {7.2}2. Replicating the rod and placing the replicas on a lattice}{50}{section.7.2}%
-\contentsline {chapter}{\numberline {8}\sphinxstylestrong {GMX: Aligning Lipid Tails}}{53}{chapter.8}%
-\contentsline {chapter}{\numberline {9}\sphinxstylestrong {GMX: Relative Placement of Lipids}}{55}{chapter.9}%
-\contentsline {chapter}{\numberline {10}\sphinxstylestrong {GMX: Mixed Lipid Vesicle}}{57}{chapter.10}%
-\contentsline {chapter}{\numberline {11}\sphinxstylestrong {GMX: DOPC vesicle in Water + Ethanol}}{59}{chapter.11}%
-\contentsline {chapter}{\numberline {12}\sphinxstylestrong {GMX: Inputs from DL\_FIELD}}{61}{chapter.12}%
-\contentsline {chapter}{\numberline {13}\sphinxstylestrong {GMX: Coarse\sphinxhyphen {}grain DOPC Bilayer}}{67}{chapter.13}%
-\contentsline {chapter}{\numberline {14}\sphinxstylestrong {NAMD: Planar Lipid Bilayers}}{69}{chapter.14}%
-\contentsline {chapter}{\numberline {15}\sphinxstylestrong {DL\_MESO DPD: SDS micelle}}{71}{chapter.15}%
-\contentsline {chapter}{\numberline {16}\sphinxstylestrong {API: DCD Trajectories}}{73}{chapter.16}%
-\contentsline {chapter}{\numberline {17}\sphinxstylestrong {API: Topologies .ITP and .PSF}}{75}{chapter.17}%
-\contentsline {chapter}{\numberline {18}\sphinxstylestrong {API: Coarse\sphinxhyphen {}graining}}{77}{chapter.18}%
-\contentsline {chapter}{\numberline {19}\sphinxstylestrong {Library / API}}{79}{chapter.19}%
-\contentsline {section}{\numberline {19.1}shapes.designs package}{79}{section.19.1}%
-\contentsline {subsection}{\numberline {19.1.1}shapes.designs.protoshape module}{79}{subsection.19.1.1}%
-\contentsline {subsection}{\numberline {19.1.2}shapes.designs.protolayer module}{87}{subsection.19.1.2}%
-\contentsline {subsection}{\numberline {19.1.3}shapes.designs.protolattice module}{88}{subsection.19.1.3}%
-\contentsline {subsection}{\numberline {19.1.4}shapes.designs.smiles module}{90}{subsection.19.1.4}%
-\contentsline {section}{\numberline {19.2}shapes.stage package}{99}{section.19.2}%
-\contentsline {subsection}{\numberline {19.2.1}shapes.stage.protoatom module}{99}{subsection.19.2.1}%
-\contentsline {subsection}{\numberline {19.2.2}shapes.stage.protoatomset module}{102}{subsection.19.2.2}%
-\contentsline {subsection}{\numberline {19.2.3}shapes.stage.protomolecule module}{108}{subsection.19.2.3}%
-\contentsline {subsection}{\numberline {19.2.4}shapes.stage.protomoleculeset module}{118}{subsection.19.2.4}%
-\contentsline {subsection}{\numberline {19.2.5}shapes.stage.protomolecularsystem module}{124}{subsection.19.2.5}%
-\contentsline {subsection}{\numberline {19.2.6}shapes.stage.protovector module}{130}{subsection.19.2.6}%
-\contentsline {subsubsection}{Example 0}{131}{subsubsection*.221}%
-\contentsline {subsubsection}{Example 1}{131}{subsubsection*.222}%
-\contentsline {subsubsection}{Example 2}{132}{subsubsection*.223}%
-\contentsline {section}{\numberline {19.3}shapes.cgmap package}{134}{section.19.3}%
-\contentsline {subsection}{\numberline {19.3.1}shapes.cgmap.coarse\_grainer module}{134}{subsection.19.3.1}%
-\contentsline {subsection}{\numberline {19.3.2}shapes.cgmap.molecule\_mapper module}{135}{subsection.19.3.2}%
-\contentsline {subsection}{\numberline {19.3.3}shapes.cgmap.martini\_converter module}{138}{subsection.19.3.3}%
-\contentsline {section}{\numberline {19.4}shapes.ioports package}{139}{section.19.4}%
-\contentsline {subsection}{\numberline {19.4.1}shapes.ioports.iofiles module}{139}{subsection.19.4.1}%
-\contentsline {subsection}{\numberline {19.4.2}shapes.ioports.iogro module}{140}{subsection.19.4.2}%
-\contentsline {subsection}{\numberline {19.4.3}shapes.ioports.iopdb module}{140}{subsection.19.4.3}%
-\contentsline {subsection}{\numberline {19.4.4}shapes.ioports.ioframe module}{140}{subsection.19.4.4}%
-\contentsline {subsection}{\numberline {19.4.5}shapes.ioports.iotraj module}{148}{subsection.19.4.5}%
-\contentsline {subsection}{\numberline {19.4.6}shapes.ioports.ioconfig module}{155}{subsection.19.4.6}%
-\contentsline {subsection}{\numberline {19.4.7}shapes.ioports.iofield module}{156}{subsection.19.4.7}%
-\contentsline {section}{\numberline {19.5}shapes.basics package}{156}{section.19.5}%
-\contentsline {subsection}{\numberline {19.5.1}shapes.basics.input module}{156}{subsection.19.5.1}%
-\contentsline {subsection}{\numberline {19.5.2}shapes.basics.options module}{158}{subsection.19.5.2}%
-\contentsline {subsection}{\numberline {19.5.3}shapes.basics.defaults module}{172}{subsection.19.5.3}%
-\contentsline {subsection}{\numberline {19.5.4}shapes.basics.utils module}{177}{subsection.19.5.4}%
-\contentsline {chapter}{\numberline {20}Indices and tables}{181}{chapter.20}%
-\contentsline {chapter}{Python Module Index}{183}{section*.782}%
-\contentsline {chapter}{Index}{185}{section*.783}%
+\contentsline {section}{\numberline {7.2}2. Replicating the rod and placing the replicas on a lattice}{51}{section.7.2}%
+\contentsline {section}{\numberline {7.3}3. Extracting replicas on a lattice within a radial cutoff}{59}{section.7.3}%
+\contentsline {subsection}{\numberline {7.3.1}Extracting spherical cutouts of a simple cubic lattice}{60}{subsection.7.3.1}%
+\contentsline {subsection}{\numberline {7.3.2}Extracting spherical cutouts of body\sphinxhyphen {}centered cubic lattice}{62}{subsection.7.3.2}%
+\contentsline {subsection}{\numberline {7.3.3}Extracting spherical cutouts of face\sphinxhyphen {}centered cubic lattice}{66}{subsection.7.3.3}%
+\contentsline {subsection}{\numberline {7.3.4}Extracting spherical cutouts of hexagonal\sphinxhyphen {}closed\sphinxhyphen {}packed lattice}{71}{subsection.7.3.4}%
+\contentsline {chapter}{\numberline {8}\sphinxstylestrong {GMX: Aligning Lipid Tails}}{79}{chapter.8}%
+\contentsline {section}{\numberline {8.1}Motivation}{79}{section.8.1}%
+\contentsline {section}{\numberline {8.2}Distance restraints}{80}{section.8.2}%
+\contentsline {section}{\numberline {8.3}Workflow}{80}{section.8.3}%
+\contentsline {chapter}{\numberline {9}\sphinxstylestrong {GMX: Relative Placement of Lipids}}{83}{chapter.9}%
+\contentsline {section}{\numberline {9.1}Motivation}{83}{section.9.1}%
+\contentsline {section}{\numberline {9.2}‘Bone director’ of a molecule}{83}{section.9.2}%
+\contentsline {section}{\numberline {9.3}Mixing Cholesterol with POPC lipid}{84}{section.9.3}%
+\contentsline {chapter}{\numberline {10}\sphinxstylestrong {GMX: Mixed Lipid Vesicle}}{93}{chapter.10}%
+\contentsline {section}{\numberline {10.1}Workflow for Mixed Lipids vesicle}{93}{section.10.1}%
+\contentsline {section}{\numberline {10.2}1. Generating a vesicle}{95}{section.10.2}%
+\contentsline {section}{\numberline {10.3}2. Solvating the vesicle in water}{101}{section.10.3}%
+\contentsline {section}{\numberline {10.4}3. Staged equilibration of the created system}{105}{section.10.4}%
+\contentsline {section}{\numberline {10.5}4. Post\sphinxhyphen {}simulation analysis}{108}{section.10.5}%
+\contentsline {subsection}{\numberline {10.5.1}Calculation of radial densities.}{109}{subsection.10.5.1}%
+\contentsline {subsection}{\numberline {10.5.2}Cluster analysis.}{110}{subsection.10.5.2}%
+\contentsline {subsection}{\numberline {10.5.3}4.1 Density profiles}{110}{subsection.10.5.3}%
+\contentsline {subsection}{\numberline {10.5.4}4.2 Cluster analysis}{121}{subsection.10.5.4}%
+\contentsline {chapter}{\numberline {11}\sphinxstylestrong {GMX: DOPC vesicle in Water + Ethanol}}{127}{chapter.11}%
+\contentsline {section}{\numberline {11.1}Motivation}{127}{section.11.1}%
+\contentsline {section}{\numberline {11.2}General workflow}{128}{section.11.2}%
+\contentsline {section}{\numberline {11.3}1. Creating DOPC lipid vesicles with 5\% of ethanol near the mid\sphinxhyphen {}surface.}{128}{section.11.3}%
+\contentsline {section}{\numberline {11.4}2. Inserting additional ethanol molecules to make solution with approximately 10\% of ethanol.}{129}{section.11.4}%
+\contentsline {section}{\numberline {11.5}3 \& 4 Adding ionic species (if any) and water}{134}{section.11.5}%
+\contentsline {section}{\numberline {11.6}Running staged equilibration simulations}{137}{section.11.6}%
+\contentsline {chapter}{\numberline {12}\sphinxstylestrong {GMX: Generating Bleb structures}}{141}{chapter.12}%
+\contentsline {section}{\numberline {12.1}Motivation}{141}{section.12.1}%
+\contentsline {section}{\numberline {12.2}Two stage generation strategy}{142}{section.12.2}%
+\contentsline {subsection}{\numberline {12.2.1}1. Generating the inner blebs with shared fused bilayer}{142}{subsection.12.2.1}%
+\contentsline {subsection}{\numberline {12.2.2}2. Generating the outer leaflet in the form of a dumbbell}{144}{subsection.12.2.2}%
+\contentsline {chapter}{\numberline {13}\sphinxstylestrong {GMX: Inputs from DL\_FIELD}}{149}{chapter.13}%
+\contentsline {chapter}{\numberline {14}\sphinxstylestrong {GMX: Coarse\sphinxhyphen {}grain DOPC Bilayer}}{155}{chapter.14}%
+\contentsline {section}{\numberline {14.1}The initial directory structure}{157}{section.14.1}%
+\contentsline {section}{\numberline {14.2}Defining useful aliases (string constants)}{157}{section.14.2}%
+\contentsline {section}{\numberline {14.3}Creating the initial all\sphinxhyphen {}atom DOPC bilayer structure}{157}{section.14.3}%
+\contentsline {subsection}{\numberline {14.3.1}Using \sphinxstyleliteralintitle {\sphinxupquote {shape}}}{157}{subsection.14.3.1}%
+\contentsline {subsection}{\numberline {14.3.2}Downloading force field and topology Files}{158}{subsection.14.3.2}%
+\contentsline {section}{\numberline {14.4}Creating overall topology file}{158}{section.14.4}%
+\contentsline {subsection}{\numberline {14.4.1}Details:}{158}{subsection.14.4.1}%
+\contentsline {section}{\numberline {14.5}Coarse\sphinxhyphen {}graining the bilayer}{159}{section.14.5}%
+\contentsline {section}{\numberline {14.6}Energy minimization}{160}{section.14.6}%
+\contentsline {section}{\numberline {14.7}Adding water}{160}{section.14.7}%
+\contentsline {subsection}{\numberline {14.7.1}Command Details:}{161}{subsection.14.7.1}%
+\contentsline {section}{\numberline {14.8}Update the Topology File with Water Molecules}{161}{section.14.8}%
+\contentsline {subsection}{\numberline {14.8.1}Updated Composition:}{161}{subsection.14.8.1}%
+\contentsline {section}{\numberline {14.9}Copy MDP Files}{161}{section.14.9}%
+\contentsline {section}{\numberline {14.10}Running the Simulation}{162}{section.14.10}%
+\contentsline {subsection}{\numberline {14.10.1}Next Steps}{162}{subsection.14.10.1}%
+\contentsline {chapter}{\numberline {15}\sphinxstylestrong {NAMD: Planar Lipid Bilayers}}{163}{chapter.15}%
+\contentsline {chapter}{\numberline {16}\sphinxstylestrong {DL\_MESO DPD: SDS micelle}}{165}{chapter.16}%
+\contentsline {chapter}{\numberline {17}\sphinxstylestrong {API: Input from multiple files}}{167}{chapter.17}%
+\contentsline {chapter}{\numberline {18}\sphinxstylestrong {API: DCD Trajectories}}{175}{chapter.18}%
+\contentsline {chapter}{\numberline {19}\sphinxstylestrong {API: Topologies .ITP and .PSF}}{177}{chapter.19}%
+\contentsline {chapter}{\numberline {20}\sphinxstylestrong {API: Coarse\sphinxhyphen {}graining}}{179}{chapter.20}%
+\contentsline {chapter}{\numberline {21}\sphinxstylestrong {Library / API}}{181}{chapter.21}%
+\contentsline {section}{\numberline {21.1}shapes.designs package}{181}{section.21.1}%
+\contentsline {subsection}{\numberline {21.1.1}shapes.designs.protoshape module}{181}{subsection.21.1.1}%
+\contentsline {subsection}{\numberline {21.1.2}shapes.designs.protolayer module}{190}{subsection.21.1.2}%
+\contentsline {subsection}{\numberline {21.1.3}shapes.designs.protolattice module}{192}{subsection.21.1.3}%
+\contentsline {subsection}{\numberline {21.1.4}shapes.designs.smiles module}{193}{subsection.21.1.4}%
+\contentsline {section}{\numberline {21.2}shapes.stage package}{202}{section.21.2}%
+\contentsline {subsection}{\numberline {21.2.1}shapes.stage.protoatom module}{202}{subsection.21.2.1}%
+\contentsline {subsection}{\numberline {21.2.2}shapes.stage.protoatomset module}{205}{subsection.21.2.2}%
+\contentsline {subsection}{\numberline {21.2.3}shapes.stage.protomolecule module}{211}{subsection.21.2.3}%
+\contentsline {subsection}{\numberline {21.2.4}shapes.stage.protomoleculeset module}{221}{subsection.21.2.4}%
+\contentsline {subsection}{\numberline {21.2.5}shapes.stage.protomolecularsystem module}{227}{subsection.21.2.5}%
+\contentsline {subsection}{\numberline {21.2.6}shapes.stage.protovector module}{233}{subsection.21.2.6}%
+\contentsline {subsubsection}{Example 0}{234}{subsubsection*.221}%
+\contentsline {subsubsection}{Example 1}{234}{subsubsection*.222}%
+\contentsline {subsubsection}{Example 2}{235}{subsubsection*.223}%
+\contentsline {section}{\numberline {21.3}shapes.cgmap package}{237}{section.21.3}%
+\contentsline {subsection}{\numberline {21.3.1}shapes.cgmap.coarse\_grainer module}{237}{subsection.21.3.1}%
+\contentsline {subsection}{\numberline {21.3.2}shapes.cgmap.molecule\_mapper module}{238}{subsection.21.3.2}%
+\contentsline {subsection}{\numberline {21.3.3}shapes.cgmap.martini\_converter module}{241}{subsection.21.3.3}%
+\contentsline {section}{\numberline {21.4}shapes.ioports package}{242}{section.21.4}%
+\contentsline {subsection}{\numberline {21.4.1}shapes.ioports.iofiles module}{242}{subsection.21.4.1}%
+\contentsline {subsection}{\numberline {21.4.2}shapes.ioports.iogro module}{243}{subsection.21.4.2}%
+\contentsline {subsection}{\numberline {21.4.3}shapes.ioports.iopdb module}{243}{subsection.21.4.3}%
+\contentsline {subsection}{\numberline {21.4.4}shapes.ioports.ioframe module}{243}{subsection.21.4.4}%
+\contentsline {subsection}{\numberline {21.4.5}shapes.ioports.iotraj module}{251}{subsection.21.4.5}%
+\contentsline {subsection}{\numberline {21.4.6}shapes.ioports.ioconfig module}{259}{subsection.21.4.6}%
+\contentsline {subsection}{\numberline {21.4.7}shapes.ioports.iofield module}{259}{subsection.21.4.7}%
+\contentsline {section}{\numberline {21.5}shapes.basics package}{259}{section.21.5}%
+\contentsline {subsection}{\numberline {21.5.1}shapes.basics.input module}{259}{subsection.21.5.1}%
+\contentsline {subsection}{\numberline {21.5.2}shapes.basics.options module}{261}{subsection.21.5.2}%
+\contentsline {subsection}{\numberline {21.5.3}shapes.basics.defaults module}{276}{subsection.21.5.3}%
+\contentsline {subsection}{\numberline {21.5.4}shapes.basics.utils module}{281}{subsection.21.5.4}%
+\contentsline {chapter}{\numberline {22}Indices and tables}{285}{chapter.22}%
+\contentsline {chapter}{Python Module Index}{287}{section*.793}%
+\contentsline {chapter}{Index}{289}{section*.794}%

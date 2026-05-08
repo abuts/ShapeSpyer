@@ -43,7 +43,8 @@ import sys
 
 import numpy as np
 
-from shapes.basics.globals import TINY
+from shapes.basics.functions import get_mins, get_maxs
+from shapes.basics.globals import HUGE, TINY
 from shapes.ioports.iofiles import ioFile
 from shapes.stage.protoatom import Atom
 from shapes.stage.protomolecule import Molecule
@@ -102,16 +103,24 @@ class pdbFile(ioFile):
         resnames = inp_data["resnames"]
         resids = inp_data["resids"]
         lenscale = inp_data["lscale"]
+        solvbuff = inp_data["sbuff"] if "sbuff" in inp_data.keys() else 0.0
 
+        is_input_cell = cell.is_proper()
+        if not is_input_cell:
+            # logger.warning(f"\nIll-defined input cell {cell} -> proper: "
+            #                f"{cell.is_proper()} (?); "
+            #                f"ortho: {cell.is_orthorhombic()}")
+            if not cell.angs_ok():
+                cell.angs_from_vec(Vec3(90.0,90.0,90.0))
+                logger.debug(f"Cell angles reset to {cell.angs_vec()} -> proper: "
+                             f"{cell.is_proper()}; "
+                             f"ortho: {cell.is_orthorhombic()}")
+            if not cell.dims_ok(): 
+                logger.debug(f"Cell dimensions not set {cell.dims_vec()} -> proper: "
+                             f"{cell.is_proper()}; "
+                             f"ortho: {cell.is_orthorhombic()}")
         dims = cell.dims_vec()
-        angs = cell.angles_vec()
-        if not cell.is_proper():
-            cell.angs_from_vec(Vec3(90.0,90.0,90.0))
-            # logger.debug(f"{cell} -> proper: {cell.is_proper()}; "
-            #       f"ortho: {cell.is_orthorhombic()}")
-        else:
-            logger.error(f"Ill-defined Cell = {cell} -> proper: {cell.is_proper()} (?); "
-                  f"ortho: {cell.is_orthorhombic()}")
+        angs = cell.angs_vec()
 
         if rems is None:
             rems = []
@@ -165,8 +174,6 @@ class pdbFile(ioFile):
                 self._lnum += 1
                 ldims = line[6:].split()
                 #logger.debug(f"Reading CRYST1: {ldims}")
-                # AB: make sure the dims is an empty list
-                #dims = []
                 # MS: convert dims size (unit cube) from Angstroems to nm,
                 # MS: but keep angles in degrees
                 for lb in range(3):
@@ -184,6 +191,9 @@ class pdbFile(ioFile):
                 line = self._fio.readline().rstrip()
                 isread = False
                 iscryst = True
+                cell.dims_from_vec(dims)
+                cell.angs_from_vec(angs)
+                cell.validate()
 
         if nrems == 0:
             # logger.error(f"No HEADER found in PDB file '{self._fname}' "
@@ -195,32 +205,52 @@ class pdbFile(ioFile):
                            f"- cell dimensions will be estimated based "
                            f"on bounding box!")
 
+        # AB: Replicating logger messages with prints below (commented out)
+        # AB: to make them visible in Jupyter notebooks (iPython).
+        # AB: Otherwise, they are not shown or shown in the warnings subcell only.
+
         matms = 0
         ierr = 0
         nout = 1
         natms = 0
         mmols = 0
         nmols = 0
-        mspec = len(mols)
+        mspec = len(mols)-1
         resip = 0
         resix = 0
+        resin = "none"
         resnp = "none"
         resnm = "none"
 
         resname = resnames[0]
-        resid   = resids[0]
-        mres   = len(resnames)
-        mids   = len(resids)
+        # resid = resids[0]
 
         # AB: helper lists for molecular species
         # previously declared in globals.py, now only used locally here, in iopdb.readInMols()
         mnatm = []  # helper list of atom numbers per molecule
         molnm = []  # helper list of molecule names
         mnmol = []  # helper list of molecular species to be read in
+        if len(mols) > 0:
+            mnmol = [mset.nitems for mset in mols]
+            molnm = [mset.items[0].name for mset in mols]
+            mnatm = [mset.items[0].nitems*len(mset.items) for mset in mols]
+            # logger.debug(f"\nFound {len(mols)} MoleculeSet(s) in the input list:\n"
+            #                f"mol.names:  {molnm}\n"
+            #                f"mol.atoms:  {mnatm}\n"
+            #                f"mol.counts: {mnmol}\n")
+            # print(f"\nFound {len(mols)} MoleculeSet(s) in the input list:\n"
+            #                 f"mol.names:  {molnm}\n"
+            #                 f"mol.atoms:  {mnatm}\n"
+            #                 f"mol.counts: {mnmol}\n")
+
+        axyz = []
+        bmin = Vec3(HUGE, HUGE, HUGE)
+        bmax = Vec3(-HUGE, -HUGE, -HUGE)
 
         # arrange for abnormal EOF handling
         if self._lnum == nrems:
             is_molin = False
+            is_newspec = True
             mlast = 0
             # for i in range(matms):
             while True:
@@ -250,41 +280,40 @@ class pdbFile(ioFile):
                 resnm = line[16:21].strip()
                 is_another = resnm != resnp  # another molecular species
 
-                # logger.debug(f"Read-in resix = {resix} "
-                #      f", resnm = {resnm} at line # {self._lnum}")
+                # logger.debug(f"Read-in resix = "+str(resix)+", resnm = "+resnm+"")
 
                 if is_another or resix != resip:
-                    # if resnm != resnp or resix != resip:
                     # another molecule / residue found in input
                     is_molin = (
                         resnm in resnames
                         or resname == "ALL"
                         or (resname == "ANY" and resix in resids)
                     )
+
                     if is_molin:
+
                         if is_another:
-                            # AB: a species with a name different from the previous one
+                        # AB: a species with a name different from the previous one
 
                             if nmols > 0:
-                                logger.debug(
-                                    f"In total {nmols+1} '{resnp}' "
-                                    f"molecule(s) of {natms} atom(s) found ... "
-                                )
-
+                                logger.debug(f"In total(1) {nmols} '{resin}' molecule(s)"
+                                            f" of {natms} atom(s) found ... ")
                             if len(molnm) > 0 and resnm in molnm:
                                 # AB: a previously encountered molecular species
+                                is_newspec = False
+                                resin = resnm
                                 mspec = molnm.index(resnm)
                                 nmols = mnmol[mspec]
                                 logger.debug(
-                                    f"It's not a new species "
-                                    f"- {len(mols)}, mspec = {mspec}, nmols = {nmols}"
+                                    f"Extending MoleculeSet  '{resnm}' "
+                                    f"in the input list, "
+                                    f"mspec = {mspec}, nmols -> {nmols + 1}"
+                                    # f" =?= {mols[mspec].nitems + 1}"
                                 )
                             else:
-                                # AB: another molecular species encountered
-                                logger.debug(
-                                    f"Adding new molecular species "
-                                    f"- {len(mols)}, mspec = {mspec}, nmols = {nmols}"
-                                )
+                            # AB: another molecular species encountered
+                                is_newspec = True
+                                resin = resnm
                                 molnm.append(resnm)
                                 if natms > 0:
                                     mnatm.append(natms)
@@ -294,23 +323,15 @@ class pdbFile(ioFile):
                                 mspec += 1
                                 mols.append(MolSet(mspec, 0, sname=resnm, stype='input'))
                                 logger.debug(
-                                    f"Adding new molecular species "
-                                    f"- {len(mols)}, mspec = {mspec}, nmols = {nmols}"
+                                    f"Adding new MoleculeSet '{resnm}' "
+                                    f"to the input list, "
+                                    f"mspec = {mspec}, nmols -> {nmols + 1}"
+                                    # f" =?= {mols[mspec].nitems + 1}"
                                 )
-                        else:
-                            nmols += 1
-                        mols[mspec - 1].addItem(
-                            Molecule(nmols, resnm, "input")
-                        )
-                        mlast = len(mols[mspec - 1].items) - 1
+                        nmols += 1
+                        mols[mspec].addItem(Molecule(nmols-1, resnm, "input"))
+                        mlast = len(mols[mspec].items) - 1
                         mmols += 1
-
-                    # if is_another and natms > 0:
-                    #     # AB: assuming that the species is finished when resname changes
-                    #     logger.debug(f"In total {nmols + 1} '{resnp}' "
-                    #           f"molecule(s) of {int(natms/(nmols + 1))} atom(s) found ... "
-                    #     mnatm.append(natms)
-                    #     natms = 0
 
                 if is_molin:
                     natms += 1
@@ -331,17 +352,15 @@ class pdbFile(ioFile):
                     # logger.debug(f"Read-in resix = "+str(resix)+", resnm = "+resnm+", atnm = "+atms[i]+ \
                     #      ", coords = "+'({:>8.3f},{:>8.3f},{:>8.3f})'.format(*axyz[i]))
 
+                    avec = lenscale*Vec3(float(latm[0]), float(latm[1]), float(latm[2]))
+                    axyz.append(avec)
+
                     # MS: convert atom coordinates from angstroms to nm for assignment
-                    mols[mspec - 1].items[mlast].addItem(
-                        Atom(
-                            aname,
-                            atype,
-                            aindx=natms,
-                            arvec=lenscale
-                            * Vec3(
-                                float(latm[0]), float(latm[1]), float(latm[2])
-                            ),
-                        )
+                    mols[mspec].items[mlast].addItem(
+                        Atom(aname, atype, aindx=natms, arvec=avec)
+                            # arvec=lenscale * Vec3(
+                            #     float(latm[0]), float(latm[1]), float(latm[2])
+                            # ),)
                     )
 
                     # AB: the outputs below were mostly for testing purposes
@@ -349,14 +368,19 @@ class pdbFile(ioFile):
                     #     logger.debug(f"{mols[mspec-1].items[mlast].items[len(mols[mspec-1].items[mlast].items)-1]}")
                     # elif nmols == nout+1 and natms < 2:
                     #     logger.debug(f"More than {nout} '{resnm}' molecule(s) ... ")
-            if mmols > 0:
-                mnmol[0] = sum(mnmol[1:])
-                if natms > 0:
+
+            if natms > 0:
+                logger.debug(
+                    f"In total(2) {nmols} '{resin}' molecule(s) of {natms} atom(s) "
+                    "found ... "
+                )
+                if is_newspec:
                     mnatm.append(natms)
-                    logger.debug(
-                        f"In total {nmols+1} '{resnp}' molecule(s) of {natms} atom(s) "
-                        "found ... "
-                    )
+                else:
+                    # print(f"Adding {natms} atom(s) to the existing MoleculeSet '{resnp}', "
+                    #       f" mspec = {mspec} ({is_newspec})")
+                    mspec = molnm.index(resin)
+                    mnatm[mspec] += natms
                 natms = sum(mnatm)
 
                 logger.debug(
@@ -365,40 +389,89 @@ class pdbFile(ioFile):
             else:
                 logger.error(f"Read-in Mmols = {mmols}, no molecule '{resname}' with "
                              f"resid in {resids} found - FULL STOP!!!")
+                # print(f"Read-in Mmols = {mmols}, no molecule '{resname}' with "
+                #              f"resid in {resids} found - FULL STOP!!!")
                 sys.exit(2)
+
+        matot = sum(mnatm)
 
         natms = len(
             [a for mset in mols for mol in mset.items for a in mol.items]
         )
-        if matms != natms:
+        # if matms != natms:
+        if matot != natms:
+
             logger.debug(
-                f"Total number of atoms: {matms} =/= {natms} number of atoms kept..."
+                f"Total number of atoms: {matot} =/= {natms} number of atoms kept..."
             )
             # logger.debug(f"Oops! Inconsistent number of atoms: {matms} =/= {natms}"
             #      " - FULL STOP!!!")
             # sys.exit(4)
 
         if ierr == 0:
+            self._lfrm += 1  # increment the number of frames read in
+            # logger.info(
+            #     f"File '{self._fname}' successfully read: "
+            #     f"lines = {str(self._lnum)} & natms = {str(natms)}"
+            # )
             logger.info(
-                f"File '{self._fname}' successfully read: "
-                f"lines = {str(self._lnum)} & natms = {str(natms)}"
+                f"File '{self._fname}' successfully read: lines = {self._lnum}, "
+                f"natms = {matms} -> {natms} / {matot}, frame = {self._lfrm}"
             )
+            # print(
+            #     f"File '{self._fname}' successfully read: lines = {self._lnum}, "
+            #     f"natms = {matms} -> {natms} / {matot}, frame = {self._lfrm}\n"
+            # )
 
-        cell.dims_from_vec(dims)
-        cell.angs_from_vec(angs)
-        # logger.debug(f"{cell} -> proper: {cell.is_proper()}; "
-        #       f"ortho: {cell.is_orthorhombic()}")
-        if not cell.is_proper():
-            cell.angs_from_vec(Vec3(90.0,90.0,90.0))
-            # logger.debug(f"{cell} -> proper: {cell.is_proper()}; "
+        # axyz = [a.rvec for mset in mols for mol in mset.items for a in mol.items]
+        bmin, imin = get_mins(axyz)
+        bmax, imax = get_maxs(axyz)
+        bbox = np.array(bmax) - np.array(bmin) + np.array([solvbuff]*3)
+        if not is_input_cell:
+            if not cell.angs_ok():
+                cell.angs_from_vec(Vec3(90.0,90.0,90.0))
+                logger.debug(f"pdbFile::readInMols(1): Cell angs reset to {cell.angs_vec()} -> proper: "
+                             f"{cell.is_proper()}; "
+                             f"ortho: {cell.is_orthorhombic()}")
+                # print(f"pdbFile::readInMols(1): Cell angs reset to {cell.angs_vec()} -> proper: "
+                #       f"{cell.is_proper()}; "
+                #       f"ortho: {cell.is_orthorhombic()}")
+            if not cell.dims_ok():
+                cell.dims_from_vec(bbox)
+                logger.debug(f"pdbFile::readInMols(1): Cell dims reset to {cell.dims_vec()} -> proper: "
+                             f"{cell.is_proper()}; "
+                             f"ortho: {cell.is_orthorhombic()}")
+                # print(f"pdbFile::readInMols(1): Cell dims reset to {cell.dims_vec()} -> proper: "
+                #       f"{cell.is_proper()}; "
+                #       f"ortho: {cell.is_orthorhombic()}")
+            cell.validate()
+
+        elif ( solvbuff > TINY and 
+            any( dim < bbox[i] for i, dim in enumerate(cell.dims_vec()) )
+        ):
+            bbox[0] = max(cell.a, bbox[0])
+            bbox[1] = max(cell.b, bbox[1])
+            bbox[2] = max(cell.c, bbox[2])
+
+            cell.dims_from_vec(bbox)
+            logger.debug(f"pdbFile::readInMols(2): Cell dims reset to {cell.dims_vec()} -> proper: "
+                         f"{cell.is_proper()}; "
+                         f"ortho: {cell.is_orthorhombic()}")
+            # print(f"pdbFile::readInMols(2): Cell dims reset to {cell.dims_vec()} -> proper: "
+            #       f"{cell.is_proper()}; "
             #       f"ortho: {cell.is_orthorhombic()}")
+            cell.validate()
+
+        # logger.warning(f"{cell} -> proper: {cell.is_proper()}; "
+        #                 f"ortho: {cell.is_orthorhombic()}")
 
         # logger.debug(f"{inp_data}")
 
         if is_close:
             self.close()
         return (ierr == 0)
-#   end of readInMols(...)
+    # end of readInMols(...)
+
 
     # def writeOutMols(self, rems: str or list = None, dims: list | Vec3 or np.ndarray = None,
     #                  mols: list = None, lenscale=1.0):
@@ -414,9 +487,8 @@ class pdbFile(ioFile):
         cell = out_data["simcell"]
         lenscale = out_data["lscale"]
 
-        #dims = cell.dims_vec()
         dims = list(cell.dims())
-        dims.extend(list(cell.angles()))
+        dims.extend(list(cell.angs()))
         logger.info(f"output cell: {cell}")
 
         logger.info(f"output dims: {dims}")
@@ -557,9 +629,8 @@ class pdbFile(ioFile):
 
     def close(self):
         super(pdbFile, self).close()
-        # self._fio.close()
+        #self._lfrm = 0
         self._lnum = 0
-        self._lfrm = 0
         self._remark = ""
 
     def __del__(self):

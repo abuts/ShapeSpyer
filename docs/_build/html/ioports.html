@@ -19,6 +19,7 @@
     <script src="_static/js/theme.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="shapes.basics package" href="basics.html" />
     <link rel="prev" title="shapes.cgmap package" href="cgmap.html" /> 
 </head>
 
@@ -55,6 +56,7 @@
 <li class="toctree-l1"><a class="reference internal" href="example-popc-chol-gmx.html"><strong>GMX: Relative Placement of Lipids</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="example-lips-ves-gmx.html"><strong>GMX: Mixed Lipid Vesicle</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="example-dopc-etoh-gmx.html"><strong>GMX: DOPC vesicle in Water + Ethanol</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-blebs-gmx.html"><strong>GMX: Generating Bleb structures</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="example-dppc-dlf2gmx.html"><strong>GMX: Inputs from DL_FIELD</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="example-cg-dopc-gmx.html"><strong>GMX: Coarse-grain DOPC Bilayer</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="example-popc-namd.html"><strong>NAMD: Planar Lipid Bilayers</strong></a></li>
@@ -106,6 +108,7 @@
 </li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="basics.html">shapes.basics package</a></li>
 </ul>
 </li>
 </ul>
@@ -131,6 +134,7 @@
       </li>
   </ul><div class="rst-breadcrumbs-buttons" role="navigation" aria-label="Sequential page navigation">
         <a href="cgmap.html" class="btn btn-neutral float-left" title="shapes.cgmap package" accesskey="p"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="basics.html" class="btn btn-neutral float-right" title="shapes.basics package" accesskey="n">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
   </div>
   <hr/>
 </div>
@@ -162,6 +166,11 @@
 <dd></dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="shapes.ioports.iofiles.ioFile.read">
+<span class="sig-name descname"><span class="pre">read</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">keys</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#shapes.ioports.iofiles.ioFile.read" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="shapes.ioports.iofiles.ioFile.is_open">
 <span class="sig-name descname"><span class="pre">is_open</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#shapes.ioports.iofiles.ioFile.is_open" title="Link to this definition"></a></dt>
 <dd></dd></dl>
@@ -184,6 +193,11 @@
 <dl class="py method">
 <dt class="sig sig-object py" id="shapes.ioports.iofiles.ioFile.get_fmode">
 <span class="sig-name descname"><span class="pre">get_fmode</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#shapes.ioports.iofiles.ioFile.get_fmode" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="shapes.ioports.iofiles.ioFile.set_fullname">
+<span class="sig-name descname"><span class="pre">set_fullname</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fname</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Path</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#shapes.ioports.iofiles.ioFile.set_fullname" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py method">
@@ -373,6 +387,31 @@ in DPD time units for DL_MESO_DPD)</p></li>
 <dd></dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="shapes.ioports.ioframe.CellParameters.dims_ok">
+<span class="sig-name descname"><span class="pre">dims_ok</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#shapes.ioports.ioframe.CellParameters.dims_ok" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="shapes.ioports.ioframe.CellParameters.angs_ok">
+<span class="sig-name descname"><span class="pre">angs_ok</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#shapes.ioports.ioframe.CellParameters.angs_ok" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="shapes.ioports.ioframe.CellParameters.is_proper">
+<span class="sig-name descname"><span class="pre">is_proper</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#shapes.ioports.ioframe.CellParameters.is_proper" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="shapes.ioports.ioframe.CellParameters.is_populated">
+<span class="sig-name descname"><span class="pre">is_populated</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#shapes.ioports.ioframe.CellParameters.is_populated" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="shapes.ioports.ioframe.CellParameters.is_orthorhombic">
+<span class="sig-name descname"><span class="pre">is_orthorhombic</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#shapes.ioports.ioframe.CellParameters.is_orthorhombic" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="shapes.ioports.ioframe.CellParameters.max_cube_box">
 <span class="sig-name descname"><span class="pre">max_cube_box</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#shapes.ioports.ioframe.CellParameters.max_cube_box" title="Link to this definition"></a></dt>
 <dd></dd></dl>
@@ -413,38 +452,18 @@ in DPD time units for DL_MESO_DPD)</p></li>
 <dd></dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="shapes.ioports.ioframe.CellParameters.angles">
-<span class="sig-name descname"><span class="pre">angles</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#shapes.ioports.ioframe.CellParameters.angles" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="shapes.ioports.ioframe.CellParameters.angs">
+<span class="sig-name descname"><span class="pre">angs</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#shapes.ioports.ioframe.CellParameters.angs" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="shapes.ioports.ioframe.CellParameters.angles_vec">
-<span class="sig-name descname"><span class="pre">angles_vec</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#shapes.ioports.ioframe.CellParameters.angles_vec" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="shapes.ioports.ioframe.CellParameters.angs_vec">
+<span class="sig-name descname"><span class="pre">angs_vec</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#shapes.ioports.ioframe.CellParameters.angs_vec" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="shapes.ioports.ioframe.CellParameters.angles_nda">
-<span class="sig-name descname"><span class="pre">angles_nda</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#shapes.ioports.ioframe.CellParameters.angles_nda" title="Link to this definition"></a></dt>
-<dd></dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="shapes.ioports.ioframe.CellParameters.dims_nonzero">
-<span class="sig-name descname"><span class="pre">dims_nonzero</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#shapes.ioports.ioframe.CellParameters.dims_nonzero" title="Link to this definition"></a></dt>
-<dd></dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="shapes.ioports.ioframe.CellParameters.angs_nonzero">
-<span class="sig-name descname"><span class="pre">angs_nonzero</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#shapes.ioports.ioframe.CellParameters.angs_nonzero" title="Link to this definition"></a></dt>
-<dd></dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="shapes.ioports.ioframe.CellParameters.is_proper">
-<span class="sig-name descname"><span class="pre">is_proper</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#shapes.ioports.ioframe.CellParameters.is_proper" title="Link to this definition"></a></dt>
-<dd></dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="shapes.ioports.ioframe.CellParameters.is_orthorhombic">
-<span class="sig-name descname"><span class="pre">is_orthorhombic</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#shapes.ioports.ioframe.CellParameters.is_orthorhombic" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="shapes.ioports.ioframe.CellParameters.angs_nda">
+<span class="sig-name descname"><span class="pre">angs_nda</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#shapes.ioports.ioframe.CellParameters.angs_nda" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py method">

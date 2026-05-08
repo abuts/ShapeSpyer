@@ -103,23 +103,33 @@ class CellParameters:
         ValueError
             If any parameters are invalid
         """
-
-        # Cell lengths must be positive
-        if any(param <= 0.0 for param in [self.a, self.b, self.c]):
-            raise ValueError("Cell lengths must be positive.")
-
-        # Angles must be between 0 and 180 degrees
-        if any(not 0.0 <= angle <= 180.0 for angle in [self.alpha, self.beta, self.gamma]):
-            raise ValueError("Angles must be between 0 and 180 degrees.")
-
+        if not self.dims_ok():
+            raise ValueError("Cell dimensions must be positive!")
+        if not self.angs_ok():
+            raise ValueError("Cell angles must be between 0 and 180 degrees!")
         if self.stime < 0.0:
-            raise ValueError("Cell time must be positive.")
+            raise ValueError("Cell time must be positive!")
 
-        if not self._populated:
-            self._populated = True
-            if verbose:
-                logger.info(f"Populated as {self}")
-            return
+        self._populated = True
+        if verbose:
+            logger.info(f"Cell is populated as {self}")
+
+        # # Cell lengths must be positive
+        # if any(param <= 0.0 for param in [self.a, self.b, self.c]):
+        #     raise ValueError("Cell lengths must be positive.")
+
+        # # Angles must be between 0 and 180 degrees
+        # if any(not 0.0 <= angle <= 180.0 for angle in [self.alpha, self.beta, self.gamma]):
+        #     raise ValueError("Angles must be between 0 and 180 degrees.")
+
+        # if self.stime < 0.0:
+        #     raise ValueError("Cell time must be positive.")
+
+        # self._populated = True
+        # if verbose:
+        #     logger.info(f"Cell is populated as {self}")
+
+        return
 
     @property
     def hbox_vec(self):
@@ -136,6 +146,26 @@ class CellParameters:
     @property
     def matrix_nda(self):
         return self.to_matrix(as_nda = True)
+
+    def dims_ok(self) -> bool:
+        return all(dim > TINY for dim in [self.a, self.b, self.c])
+        #return ( self.a > TINY and self.b > TINY and self.c > TINY )
+
+    def angs_ok(self) -> bool:
+        return all( 0.0 <= ang <= 180.0 for ang in [self.alpha, self.beta, self.gamma])
+        #return ( self.alpha > TINY and self.beta > TINY and self.gamma > TINY )
+
+    def is_proper(self):
+        return self.dims_ok() and self.angs_ok()
+
+    def is_populated(self):
+        self._populated = self.is_proper()
+        return self._populated
+
+    def is_orthorhombic(self):
+        angles = np.array([self.alpha, self.beta, self.gamma])
+        orthos = np.array([90.0, 90.0, 90.0])
+        return np.allclose(angles, orthos, atol=TINY, rtol=0.0)
 
     def max_cube_box(self):
         bmax = np.max(self.dims_nda())
@@ -170,28 +200,14 @@ class CellParameters:
         self.beta  = vangs[1]
         self.gamma = vangs[2]
 
-    def angles(self):
+    def angs(self):
         return (self.alpha, self.beta, self.gamma)
 
-    def angles_vec(self):
+    def angs_vec(self):
         return Vec3(*[self.alpha, self.beta, self.gamma])
 
-    def angles_nda(self):
+    def angs_nda(self):
         return np.array([self.alpha, self.beta, self.gamma])
-
-    def dims_nonzero(self) -> bool:
-        return np.all(self.dims_nda() > TINY)
-
-    def angs_nonzero(self) -> bool:
-        return np.all(self.angles_nda() > TINY)
-
-    def is_proper(self):
-        return self.dims_nonzero() and self.angs_nonzero()
-
-    def is_orthorhombic(self):
-        angles = np.array([self.alpha, self.beta, self.gamma])
-        orthos = np.array([90.0, 90.0, 90.0])
-        return all(np.isclose(angles, orthos, atol=TINY))
 
     def sim_time(self):
         return self.stime
@@ -205,7 +221,7 @@ class CellParameters:
         float
             Cell volume
         """
-        if self._populated and self.is_proper():
+        if self.is_populated():
             if self.is_orthorhombic():
                 volume = self.a * self.b * self.c
             else:
@@ -332,7 +348,7 @@ class CellParameters:
         if len(cm) == 10:
             self.stime = cm[9]
 
-        if self.is_proper:
+        if self.is_proper():
             self._populated = True
         else:
             raise ValueError(f"ERROR: Could not populate properly CellParameteres "
@@ -400,7 +416,7 @@ class CellParameters:
         cmatrix = [avec, bvec, cvec]
         if as_nda:
             cmatrix = np.array([ np.array(vec) for vec in cmatrix])
-        logger.debug(f"The cell converted to matrix -> {cmatrix}")
+        logger.debug(f"The cell {self} converted to matrix -> {cmatrix}")
         return cmatrix  # [avec, bvec, cvec]
 
     def to_dict(self) -> dict[str, float]:

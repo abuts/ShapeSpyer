@@ -4931,7 +4931,8 @@ class Smiles(object):
         #     logger.info(line)
         # logger.info('{:>10.5f}{:>10.5f}{:>10.5f}'.format(*gbox))
 
-        elif len(dbkinks) < 1 and self._mol in {
+        # elif len(dbkinks) < 1 and self._mol in {
+        elif self._mol in {
             "DLinK",
             "DSPC2",
             "DSPE2",
@@ -4944,6 +4945,8 @@ class Smiles(object):
             "DPPC2",
             "DPPA2",
             "POPE2",
+            "POPG2",
+            "PVCL2",
             "DLPE2",
             "PEGDS",
             "PEGPO",
@@ -5119,6 +5122,16 @@ class Smiles(object):
                 rbonds.append((11, 12, 28, -38.0))
                 rbonds.append((12, 14, 28, -4.0))
                 rbonds.append((14, 15, 28, -20.0))
+            elif self._mol == "POPG2":
+                # straighten long tail
+                rbonds.append((41, 42, 50, 178.0))
+                rbonds.append((11, 12, 50, 60.0))
+                #rbonds.append((10, 11, 50, -60.0))
+                #rbonds.append((10, 11, 50, -90.0))
+                #rbonds.append((9, 10, 50,  -120.0))
+            elif self._mol == "PVCL2":
+                # straighten long tail
+                rbonds.append((2, 3, 76, 90.0))
             elif self._mol == "DLPE2":
                 # straighten long tail
                 # rbonds.append(( 9, 10, 30, -45.0))
@@ -5201,6 +5214,16 @@ class Smiles(object):
                         verbose=verbose,
                         )
                 self.molecule.refresh()
+
+            self.molecule.setBoneBeg(123)
+            self.molecule.setBoneEnd(75)
+            self.molecule.alignBoneToVec(
+                    avec=Vec3(0.0, 0.0, 1.0),
+                    is_flatxz=is_flatxz,
+                    is_invert=False,
+                    be_verbose=verbose,
+                    )
+            self.molecule.refresh()
 
         return self.molecule
 

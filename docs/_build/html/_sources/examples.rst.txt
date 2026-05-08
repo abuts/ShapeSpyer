@@ -131,6 +131,8 @@ Test-bed case studies are provided for surfactants in aqueous solution:
 
 - :doc:`GMX_DOPC_ETOH <example-dopc-etoh-gmx>`
 
+- :doc:`GMX_BLEBS <example-blebs-gmx>`
+
 - :doc:`DLF2GMX_DPPC <example-dppc-dlf2gmx>`
 
 - :doc:`GMX_CG_DOPC <example-cg-dopc-gmx>`
@@ -151,6 +153,8 @@ Test-bed case study is provided for DPD (coarse-grained) surfactants in aqueous 
 
 API workflows
 -------------
+
+- :doc:`API_INPUT <example-api-input>`
 
 - :doc:`API_TRAJ_DCD <example-api-traj-dcd>`
 

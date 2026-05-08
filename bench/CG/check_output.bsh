@@ -41,7 +41,10 @@ for FOUT in "${FOUTS[@]}"; do
       echo
       echo "Reference file '${REF}/${BOUT}' not found! - NEW TEST CASE CREATED"
       echo
-      [[ "${BOUT}" == "$FOUT" ]] && mv -v ${FOUT} ${REF}/
+      [[ ! -d ${REF} ]] && mkdir ${REF}
+      [[ -f "${LOG}" ]] && mv -v ${LOG} ${REF}/
+      #[[ "${BOUT}" == "$FOUT" ]] && 
+      mv -v ${FOUT} ${REF}/
     fi
     [[ -f ${BOUT} ]] && rm -v ${BOUT}
   else

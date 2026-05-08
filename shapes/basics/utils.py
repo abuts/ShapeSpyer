@@ -39,7 +39,7 @@ from shapes.designs.protolayer import Layer
 from shapes.designs.protoshape import Ball, Ring, Rod
 from shapes.designs.smiles import Smiles, smlFile
 from shapes.ioports import ioconfig, iofield, iogro, iopdb
-from shapes.ioports.ioframe import CellParameters  # , DCDFrame
+from shapes.ioports.ioframe import CellParameters  #, DCDFrame
 from shapes.ioports.ioxyz import read_mol_xyz
 from shapes.stage.protoatom import Atom
 from shapes.stage.protomolecularsystem import MolecularSystem
@@ -175,10 +175,27 @@ class WriterHandler:
 
         elif shape_opts.stype.is_lattice:
             suffixes.append(
-                f"lat{self.opts.lattice.nlatx}"
+                f"nl-{self.opts.lattice.nlatx}"
                 f"x{self.opts.lattice.nlaty}"
                 f"x{self.opts.lattice.nlatz}"
             )
+            if len(shape_opts.rmin_list) > 1:
+                srads = ""
+                for rc in shape_opts.rmin_list:
+                    srads += str(f"-{sfx_rval(rc)}")
+                suffixes.append(f"rc{srads[1:]}CU")
+            elif shape_opts.rmin > 0.5:  # non-default shape_opts.rmin
+                suffixes.append(f"rc{sfx_rval(shape_opts.rmin)}CU")
+
+            if self.opts.angle.alpha > 0.0:  # non-default LEFT
+                suffixes.append(f"azml{self.opts.angle.alpha}")
+            elif self.opts.angle.alpha < 0.0:  # non-default RIGHT
+                suffixes.append(f"azmr{abs(self.opts.angle.alpha)}")
+
+            if self.opts.angle.theta > 0.0:  # non-default UP
+                suffixes.append(f"altu{self.opts.angle.theta}")
+            elif self.opts.angle.theta < 0.0:  # non-default DOWN
+                suffixes.append(f"altd{abs(self.opts.angle.theta)}")
 
         # elif(shape_opts.lring + shape_opts.nmols >=
         #       shape_opts.MINIMUM_NMOLS + shape_opts.MINIMUM_LRING
@@ -201,11 +218,11 @@ class WriterHandler:
                 sscales = ""
                 if (
                     abs(abs(shape_opts.layers.dmin_scaling) - 1.0) > TINY
-                    or abs(abs(shape_opts.layers.cavr_scaling) - 1.0) > TINY
+                    or abs(abs(shape_opts.layers.rmin_scaling) - 1.0) > TINY
                 ):
                     sscales = str(
                         f"x{abs(shape_opts.layers.dmin_scaling)}"
-                        f"x{abs(shape_opts.layers.cavr_scaling)}"
+                        f"x{abs(shape_opts.layers.rmin_scaling)}"
                     )
 
                 if sscales or shape_opts.layers.quantity > 2:
@@ -223,10 +240,10 @@ class WriterHandler:
                         suffixes.append(f"dens-{den_names}")
                     
                     if len(shape_opts.rmin_list) > 1:
-                        scavrs = ""
-                        for cavr in shape_opts.rmin_list:
-                            scavrs += str(f"-{sfx_rval(cavr * 10.0)}")
-                        suffixes.append(f"cr{scavrs[1:]}A")
+                        srads = ""
+                        for rc in shape_opts.rmin_list:
+                            srads += str(f"-{sfx_rval(rc * 10.0)}")
+                        suffixes.append(f"cr{srads[1:]}A")
                     #else:
                     elif not is_density:
                         suffixes.append(f"cr{sfx_rval(shape_opts.rmin * 10.0)}A")
@@ -279,8 +296,10 @@ class WriterHandler:
 
         # non-default shape_opts.abs_slv_buff
         if abs(self.opts.base.abs_slv_buff - Defaults.Base.SBUFF) > TINY:
-        # or self.opts.shape.stype.is_smiles:
-            suffixes.append(f"sb{sfx_rval(self.opts.base.abs_slv_buff * 10)}A")
+            if self.opts.shape.stype.is_lattice:
+                suffixes.append(f"sb{sfx_rval(self.opts.base.sbuff * 10)}A") 
+            else:
+                suffixes.append(f"sb{sfx_rval(self.opts.base.abs_slv_buff * 10)}A")
 
         logger.info(f"Suffixes to add to base file name = {suffixes}\n")
 
@@ -312,12 +331,12 @@ class WriterHandler:
             f"Replacing '{sub}' -> '{sub + '_' + sfx}' in the output file name ..."
         )
 
-    def update_cavr_suffix(self, new_rmin: float, rmin0: float):
+    def update_rmin_suffix(self, new_rmin: float, rmin0: float):
         if (
             abs(new_rmin - rmin0) > TINY
             and self.opts.shape.lring < self.opts.shape.MINIMUM_LRING
         ):
-            # AB: in case '--cavr' option was provided and rmin changed
+            # AB: in case '--rmin' option was provided and rmin changed
             subr = "_" + str(self.opts.shape.stype) + "_cr"
             if subr in self.dfout:
                 srm = sfx_rval(new_rmin * 10.0)
@@ -409,6 +428,7 @@ class ReaderHandler:
             "resnames": (),
             "resids": (),
             "lscale": 1.0,
+            "sbuff": 1.0,
         }
 
     def _read_sxyz(self, dfinp: str):
@@ -516,13 +536,19 @@ class ReaderHandler:
         input_options: InputOptions,
         mol_names: tuple[str, ...],
         mol_ids: tuple[int, ...],
-        lenscale: float,
+        lenscale: float = 1.0,
+        solvbuff: float = 1.0,
     ) -> list[MoleculeSet]:
+        
         if not os.path.isfile(input_options.full_path):
             raise FileNotFoundError(f"input file not found: '{input_options.full_path}'")
 
         self.cell = cell
         self.input_data["simcell"] = self.cell
+
+        self.input_data["sbuff"] = 1.0
+        if solvbuff > TINY:
+            self.input_data["sbuff"] = solvbuff
 
         if input_options.is_gro:
             self._read_sgro(input_options.full_path, mol_names, mol_ids)
@@ -560,11 +586,12 @@ class StructurePlacer:
         self.rlen = rlen
         self.opts = options
         self.cell = cell
-
         molsys = MolecularSystem(
-            sname=sname, stype=stype, molsets=mols_out, vbox=self.cell.dims_vec()
+            sname = sname, 
+            stype = stype, 
+            molsets = mols_out, 
+            vbox = self.cell.dims_vec()
         )
-
         mtot = molsys.getMass()
         isElemMass = molsys.setMassElems()
         if not isElemMass:
@@ -579,7 +606,6 @@ class StructurePlacer:
                 f"{int(mtot)} atoms -> {molsys.getMass()} "
                 f"(isMassElems = {molsys.isMassElems})"
             )
-
         self.molsys = molsys
 
     def place(self) -> None:
@@ -605,19 +631,11 @@ class StructurePlacer:
         else:
             # MS: if using GRO file as output, retain nm as lengthscale
             #     but still calculate Rcom and Rcog for entire system
-            # rcom = molsys.items[0].getRcom(isupdate=True)
-            # rcog = molsys.items[0].getRcog(isupdate=True)
-            # logger.info(f"MolSys initial Rcom[0] = {rcom}")
-            # logger.info(f"MolSys initial Rcog[0] = {rcog}")
-            # if len(molsys) > 1:
-            #     rcom = molsys.items[1].getRcom(isupdate=True)
-            #     rcog = molsys.items[1].getRcog(isupdate=True)
-            #     logger.info(f"MolSys initial Rcom[1] = {rcom}")
-            #     logger.info(f"MolSys initial Rcog[1] = {rcog}")
             rcom, rcog = self.molsys.getRvecs(isupdate=True)
 
-        # MS: all distances and box sizes from this point onwards using and reporting
-        # in correct units for output file
+        # MS: all distances and box sizes from this point onwards 
+        #     using and reporting in correct units for output file
+
         logger.info(f"MolSys initial Rcom = {rcom}")
         logger.info(f"MolSys initial Rcog = {rcog}")
 
@@ -628,6 +646,8 @@ class StructurePlacer:
         bmin, bmax = self.molsys.getDims()
 
         cbox: np.ndarray = np.array(bmax) - np.array(bmin)
+        if self.opts.shape.stype.is_lattice:
+            cbox = np.array(self.cell.dims())
 
         logger.info(f"MolSys cbox before solvbuffer = {cbox}")
 
@@ -638,66 +658,84 @@ class StructurePlacer:
         sbuf = self.opts.base.abs_slv_buff  # abs(shape_options.slv_buff)
         if sbuf > TINY:
             # AB: add solvation buffer to the bounding box dimensions
-            #if self.opts.shape.stype.is_lattice: sbuf *= 0.5
             if not self.opts.shape.stype.is_lattice:
                 cbox += np.array([sbuf, sbuf, sbuf]) * self.rlen
 
-            is_planar = (self.opts.shape.stype.is_bilayer or 
-                         self.opts.shape.stype.is_monolayer)
-            if is_planar:
-                # AB: for bilayer/monolayer systems set XY box dimensions as (dmin * nside)
-                cbox_xy = (
-                    self.opts.shape.dmin
-                    * float(self.opts.membrane.nside)
-                    * self.rlen
-                )
-                cbox[0] = cbox_xy
-                cbox[1] = cbox_xy
-                # AB: Z dimension already has buffer added above
-                #cbox[2] += sbuf * self.rlen 
-            else:
-                # AB: non-planar shape geometry, including smiles
-                maxb = max(cbox)
-
-                # AB: keep the two if-blocks separate (!) even though they repeat the same action
-                if self.opts.input.is_smiles:
-                    # AB: in case of SMILES input, ensure cubic box with max dimensions
-                    cbox[0] = maxb
-                    cbox[1] = maxb
-                    cbox[2] = maxb
-                elif self.opts.base.sbuff < -TINY:
-                    # AB: negative input for solvation buffer => cubic box with max dimensions
-                    cbox[0] = maxb
-                    cbox[1] = maxb
-                    cbox[2] = maxb
+                is_planar = (self.opts.shape.stype.is_bilayer or 
+                            self.opts.shape.stype.is_monolayer)
+                if is_planar:
+                    # AB: for bilayer/monolayer systems set XY box dimensions as (dmin * nside)
+                    cbox_xy = (
+                        self.opts.shape.dmin
+                        * float(self.opts.membrane.nside)
+                        * self.rlen
+                    )
+                    cbox[0] = cbox_xy
+                    cbox[1] = cbox_xy
+                    # AB: Z dimension already has buffer added above
+                    #cbox[2] += sbuf * self.rlen 
                 else:
-                #elif not is_planar:
-                    # AB: set box size(s) to max dimension if box lengths differ by < 1%
-                    maxr = 1.01
-                    if maxb / cbox[0] < maxr:
+                    # AB: non-planar shape geometry, including smiles
+                    maxb = max(cbox)
+
+                    # AB: keep the two if-blocks separate (!) even though they repeat the same action
+                    if self.opts.input.is_smiles:
+                        # AB: in case of SMILES input, ensure cubic box with max dimensions
                         cbox[0] = maxb
-                    if maxb / cbox[1] < maxr:
                         cbox[1] = maxb
-                    if maxb / cbox[2] < maxr:
                         cbox[2] = maxb
+                    elif self.opts.base.sbuff < -TINY:
+                        # AB: negative input for solvation buffer => cubic box with max dimensions
+                        cbox[0] = maxb
+                        cbox[1] = maxb
+                        cbox[2] = maxb
+                    else:
+                        # AB: set box size(s) to max dimension if box lengths differ by < 1%
+                        maxr = 1.01
+                        if maxb / cbox[0] < maxr:
+                            cbox[0] = maxb
+                        if maxb / cbox[1] < maxr:
+                            cbox[1] = maxb
+                        if maxb / cbox[2] < maxr:
+                            cbox[2] = maxb
 
         logger.info(f"MolSys cbox after solvbuffer = {cbox}")
 
+        is_MolPBC = (not len(self.opts.base.offset) == 3)
+
+        if (self.opts.input.is_smiles or 
+            self.opts.shape.stype.is_lattice):
+            rcom, rcog = self.molsys.getRvecs(isupdate=True)
+        elif is_MolPBC:
+            rcom_pbc, rcog_pbc = self.molsys.getRvecs(
+                isupdate=True, box=cbox, isMolPBC=is_MolPBC
+            )
+            logger.info(f"MolSys *PBC* Rcom = {rcom_pbc}")
+            logger.info(f"MolSys *PBC* Rcog = {rcog_pbc}")
+
         hbox = cbox * 0.5
         obox = hbox  # set to [0.,0.,0.] in non-Gromacs cases
-        if self.rlen > 1.0:
+        if self.rlen > 1.0: #or self.opts.shape.stype.is_lattice :
             obox = np.array([0.0, 0.0, 0.0])
 
+        shift = Vec3()
         if len(self.opts.base.offset) == 3:
             rvoff = self.opts.base.offset
             if abs(rvoff[0]) + abs(rvoff[1]) + abs(rvoff[2]) < TINY:
                 shift = -Vec3(*list(obox))
             else:
                 shift = Vec3(*rvoff)
-            # logger.info("MolSys will move structure "
-            #       f"by offset {np.array(shift)} ...")
-        else:
-            shift = Vec3()
+
+            if self.opts.shape.stype.is_lattice:
+                # AB: lattice systems are completely defined by the lattice nodes
+                # AB: so, one can shift a lattice by offset but not by its COB, COG or COM
+                rcob = Vec3()
+                rcog = Vec3()
+                rcom = Vec3()
+                shift = Vec3(*rvoff) - Vec3(*list(obox))
+
+            logger.debug("MolSys will move the structure "
+                        f"by offset {np.array(shift)} ...")
 
         logger.info(
             f"MolSys rcob = {list(rcob)}{NL_INDENT}"
@@ -705,46 +743,38 @@ class StructurePlacer:
             f"MolSys orig = {obox} + {list(shift)}"
         )
 
-        if not self.opts.input.is_smiles:
-            # AB: just a test
-            rcom_pbc, rcog_pbc = self.molsys.getRvecs(
-                isupdate=True, box=cbox, isMolPBC=True
-            )
-            logger.info(f"MolSys *PBC* Rcom = {rcom_pbc}")
-            logger.info(f"MolSys *PBC* Rcog = {rcog_pbc}")
-        else:
-            rcom, rcog = self.molsys.getRvecs(isupdate=True)
-
         if self.opts.base.origin is Origin.COB:
             self.molsys.moveBy(shift - rcob)
-            logger.info(f"MolSys placing bounding box at {np.array(shift + obox)} ...")
+            logger.info(f"MolSys placing bounding box {rcob} at {np.array(shift + obox)} ...")
             rcom += shift - rcob
             rcog += shift - rcob
         elif self.opts.base.origin is Origin.COG:
             self.molsys.moveBy(shift - rcog)
-            logger.info(f"MolSys placing structure COG at {np.array(shift + obox)} ...")
+            logger.info(f"MolSys placing structure COG {rcog} at {np.array(shift + obox)} ...")
             rcob += shift - rcog
             rcom += shift - rcog
         elif self.opts.base.origin is Origin.COM:
             self.molsys.moveBy(shift - rcom)
-            logger.info(f"MolSys placing structure COM at {np.array(shift + obox)} ...")
+            logger.info(f"MolSys placing structure COM {rcom} at {np.array(shift + obox)} ...")
             rcob += shift - rcom
             rcog += shift - rcom
 
-        if not self.opts.input.is_smiles:
-            rcom, rcog = self.molsys.getRvecs(isupdate=True, box=cbox, isMolPBC=True)
-        else:
+        if (self.opts.input.is_smiles or 
+            self.opts.shape.stype.is_lattice):
             rcom, rcog = self.molsys.getRvecs(isupdate=True)
-
-        # AB: just a test
-        logger.debug(f"MolSys *PBC* Rcom = {self.molsys.getRcomPBC(cbox)}")
-        logger.debug(f"MolSys *PBC* Rcog = {self.molsys.getRcogPBC(cbox)}")
+        elif is_MolPBC:
+            rcom, rcog = self.molsys.getRvecs(isupdate=True, 
+                                              box=cbox, 
+                                              isMolPBC=is_MolPBC,
+                                              )
+            # AB: just a test
+            logger.debug(f"MolSys *PBC* Rcom = {self.molsys.getRcomPBC(cbox)}")
+            logger.debug(f"MolSys *PBC* Rcog = {self.molsys.getRcogPBC(cbox)}")
 
         logger.debug(f"MolSys final Rcob = {rcob + obox}")
         logger.debug(f"MolSys final Rcom = {rcom + obox}")
         logger.debug(f"MolSys final Rcog = {rcog + obox}")
 
-        # self.cell.cbox = cbox
         self.cell.dims_from_vec(Vec3(*list(cbox)))
         logger.debug(f"MolSys cell after solvbuffer = {self.cell}")
 
@@ -1069,7 +1099,6 @@ class Generator:
             )
             fio.write(line + "\n")
         fio.close()
-
         self.opts.base.sbuff = 0.0
         self.cell.dims_from_vec(Vec3(xmax - xmin, ymax - ymin, zmax - zmin))
         logger.debug(f"MolSys cell upon setup = {self.cell}")
@@ -1096,7 +1125,6 @@ class Generator:
                 is_flatxz=self.opts.flags.fxz,
                 is_invert=self.opts.flags.rev,
             )
-
         elif self.opts.shape.fill is Fill.FIBO:
             shape.makeFibo(
                 nmols=self.opts.shape.nmols,
@@ -1104,9 +1132,8 @@ class Generator:
                 is_flatxz=self.opts.flags.fxz,
                 is_invert=self.opts.flags.rev,
             )
-
         self._calc_mols_num()
-        self.writer_handler.update_cavr_suffix(shape.getRint(), self.opts.shape.rmin)
+        self.writer_handler.update_rmin_suffix(shape.getRint(), self.opts.shape.rmin)
         self.writer_handler.update_nmr_suffix(self.mols_total)
 
         if shape.getNmols() != self.mols_total:
@@ -1114,6 +1141,25 @@ class Generator:
                 f"Inconsistent Nmols = {shape.getNmols()} != {self.mols_total} !.."
             )
         self.cell.max_cube_box()
+
+    def _gen_blebs(self, ovec: Vec3) -> None:
+        shape = Rod(
+            nturns=self.opts.shape.turns,
+            rint=self.opts.shape.rmin,
+            dmin=self.opts.shape.dmin,
+            ovec=ovec,
+            mols_inp=self.mols_in,
+            mols_out=self.mols_out,
+        )
+        shape.makeBlebs(
+            nlring=self.opts.shape.lring,
+            frcl=self.opts.molecule.cumulative_fracs,
+            is_flatxz=self.opts.flags.fxz,
+            is_invert=self.opts.flags.rev,
+            is_dbell=(self.opts.shape.stype.is_dbell),
+        )
+        self._calc_mols_num()
+        self.writer_handler.update_nmr_suffix(self.mols_total)
 
     def _gen_rod(self, ovec: Vec3) -> None:
         shape = Rod(
@@ -1130,7 +1176,6 @@ class Generator:
             is_flatxz=self.opts.flags.fxz,
             is_invert=self.opts.flags.rev,
         )
-
         self._calc_mols_num()
         self.writer_handler.update_nmr_suffix(self.mols_total)
 
@@ -1170,17 +1215,25 @@ class Generator:
                 self.opts.lattice.nlatx,
                 self.opts.lattice.nlaty,
                 self.opts.lattice.nlatz,
-            ]
+            ],
+            latt_type = self.opts.shape.stype,
         )
-        shape.make(
+        cbox = shape.make(
             gbox=self.cell.dims_vec(),
             mols_inp=self.mols_in,
             mols_out=self.mols_out,
             alpha=self.opts.angle.alpha,
             theta=self.opts.angle.theta,
             hbuf=self.opts.base.sbuff,
+            origin=self.opts.base.origin,
             ishape=self.opts.shape.stype.ishape,
+            rcut=self.opts.shape.rmin_list,
         )
+        self.cell.dims_from_vec(Vec3(*cbox))
+        logger.info(f"MolSys cell upon lattice setup = {self.cell} <- {cbox}")
+        if len(self.opts.base.offset) == 3:
+            logger.info(f"MolSys will shift lattice {self.opts.base.origin} "
+                        f"to {self.opts.base.offset}")
 
     def _gen_ring(self, ovec: Vec3) -> None:
         shape = Ring(
@@ -1190,7 +1243,6 @@ class Generator:
             mols_inp=self.mols_in,
             mols_out=self.mols_out,
         )
-
         shape.make(
             alpha=self.opts.angle.alpha,
             theta=self.opts.angle.theta,
@@ -1310,6 +1362,10 @@ class Generator:
         elif self.opts.shape.stype.is_ball:
             self._gen_ball(ovec)
 
+        elif ( self.opts.shape.stype.is_blebs or 
+               self.opts.shape.stype.is_dbell ):
+            self._gen_blebs(ovec)
+
         elif self.opts.shape.stype.is_rod:
             self._gen_rod(ovec)
 
@@ -1359,7 +1415,8 @@ class Generator:
             lenscale = self.opts.base.ldpd
 
         self.mols_in = self.reader_handler.read_input(
-            self.cell, input_options, mol_names, mol_ids, lenscale
+            self.cell, input_options, mol_names, mol_ids, 
+            lenscale=lenscale, solvbuff=self.opts.base.sbuff
         )
         #print(f"\nRead-in Cell = {self.cell}\n")
 
@@ -1538,7 +1595,9 @@ class Generator:
                 rcog_mset = Vec3()
                 for mol in molset:
                     rcom_mol, rcog_mol = mol.getRvecs(
-                        isupdate=True, box=self.cell.dims_vec(), isMolPBC=True
+                        isupdate=True, 
+                        box=self.cell.dims_vec(), 
+                        isMolPBC=True
                     )
                     rcom_mset += rcom_mol * mol.getMass()
                     rcog_mset += rcog_mol
@@ -1567,7 +1626,8 @@ class Generator:
             logger.debug(f"MolSet *PBC* Rcog[:] (msys tst.calc) = {rcog_pbc1} - initial")
         else:
             rcom_pbc, rcog_pbc = molsys.getRvecs(
-                isupdate=True, box=self.cell.dims_vec()
+                isupdate=True, 
+                box=self.cell.dims_vec(),
             )  # , isMolPBC=True)
             logger.debug(
                 f"MolSys *PBC* Rcom[1] (no water all.calc) = {rcom_pbc} - initial"
@@ -1617,7 +1677,10 @@ class Generator:
             mass_mset = 0.0
             for im, molset in enumerate(molsys.items[:-1]):
                 rcom_mset, rcog_mset = molset.getRvecs(
-                    isupdate=True, box=self.cell.dims_vec(), isMolPBC=True, dmax=1.6,
+                    isupdate=True, 
+                    box=self.cell.dims_vec(), 
+                    isMolPBC=True, 
+                    dmax=1.6,
                 )
                 logger.debug(
                     f"MolSet *PBC* Rcom[{im}] (mset tst.calc) = {rcom_mset} "
@@ -1636,7 +1699,10 @@ class Generator:
             logger.info(f"MolSet *PBC* R'cog[:] (msys tst.calc) = {rcog_pbc} - final")
         else:
             rcom_pbc, rcog_pbc = molsys.getRvecs(
-                isupdate=True, box=self.cell.dims_vec(), isMolPBC=False, dmax=1.6,
+                isupdate=True, 
+                box=self.cell.dims_vec(), 
+                isMolPBC=False, 
+                dmax=1.6,
             )
             logger.info(f"MolSys *PBC* R'com (no water all.calc) = {rcom_pbc} - final")
             logger.info(f"MolSys *PBC* R'cog (no water all.calc) = {rcog_pbc} - final")

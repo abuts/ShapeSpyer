@@ -80,7 +80,7 @@ ${OTIME}./test_shape.bsh SDS-single2.gro ".gro" SDS ball "-l 15 --fxz --fill rin
 
 #[[ $? -gt 0 ]] && exit 1
 
-${OTIME}./test_shape.bsh SDS-single2.gro ".gro" SDS ball "--cavr 1.275 --fxz --fill fibo"
+${OTIME}./test_shape.bsh SDS-single2.gro ".gro" SDS ball "--rmin 1.275 --fxz --fill fibo"
 
 #[[ $? -gt 0 ]] && exit 1
 
@@ -100,7 +100,7 @@ ${OTIME}./test_shape.bsh SDS-single2.gro ".gro" SDS ves "-l 15 --fxz --rev --fil
 
 #[[ $? -gt 0 ]] && exit 1
 
-${OTIME}./test_shape.bsh SDS-single2.gro ".gro" SDS ves "--cavr 1.275 --fxz --fill fibo"
+${OTIME}./test_shape.bsh SDS-single2.gro ".gro" SDS ves "--rmin 1.275 --fxz --fill fibo"
 
 #[[ $? -gt 0 ]] && exit 1
 
@@ -320,31 +320,31 @@ if [ "$DIFF" != "" ]; then
   #exit 1
 fi
 
-${OTIME}./test_shape.bsh SO4C12_smiles_az.gro .gro SDS rod "--cavr 1.0 -t 10 --mint=5 --mext=41 --sbuff=2.0"
+${OTIME}./test_shape.bsh SO4C12_smiles_az.gro .gro SDS rod "--rmin 1.0 -t 10 --mint=5 --mext=41 --sbuff=2.0"
 
 #[[ $? -gt 0 ]] && exit 1
 
-${OTIME}./test_shape.bsh SO4C12_smiles_az.gro .gro SDS ball "--cavr 1.0 --fxz"
+${OTIME}./test_shape.bsh SO4C12_smiles_az.gro .gro SDS ball "--rmin 1.0 --fxz"
 
 #[[ $? -gt 0 ]] && exit 1
 
-${OTIME}./test_shape.bsh SO4C12_smiles_az.gro .gro SDS ves "--cavr 1.274 --fxz"
+${OTIME}./test_shape.bsh SO4C12_smiles_az.gro .gro SDS ves "--rmin 1.274 --fxz"
 
 #[[ $? -gt 0 ]] && exit 1
 
-${OTIME}./test_shape.bsh SO4C12_smiles_az.gro .gro SDS ves "--cavr=[1.274,3.4033] --dmin=[0.5,0.6] --fxz --rev"
+${OTIME}./test_shape.bsh SO4C12_smiles_az.gro .gro SDS ves "--rmin=[1.274,3.4033] --dmin=[0.5,0.6] --fxz --rev"
 
 #[[ $? -gt 0 ]] && exit 1
 
-${OTIME}./test_shape.bsh SO4C12_smiles_az.gro .gro SDS ves "--cavr=[1.274,3.4033] --dmin=[0.5,0.6] --fxz --rev --fill=fibo"
+${OTIME}./test_shape.bsh SO4C12_smiles_az.gro .gro SDS ves "--rmin=[1.274,3.4033] --dmin=[0.5,0.6] --fxz --rev --fill=fibo"
 
 #[[ $? -gt 0 ]] && exit 1
 
-${OTIME}./test_shape.bsh SO4C12_smiles_az.gro .gro SDS ves "--layers [2,1.25,0.975] --cavr 1.275 --fxz --rev"
+${OTIME}./test_shape.bsh SO4C12_smiles_az.gro .gro SDS ves "--layers [2,1.25,0.975] --rmin 1.275 --fxz --rev"
 
 #[[ $? -gt 0 ]] && exit 1
 
-${OTIME}./test_shape.bsh SO4C12_smiles_az.gro .gro SDS ball "--layers [2,1.25,0.975] --cavr 1.275 --fxz --rev"
+${OTIME}./test_shape.bsh SO4C12_smiles_az.gro .gro SDS ball "--layers [2,1.25,0.975] --rmin 1.275 --fxz --rev"
 
 #[[ $? -gt 0 ]] && exit 1
 
@@ -359,11 +359,11 @@ if [ "$DIFF" != "" ]; then
   #exit 1
 fi
 
-${OTIME}./test_shape.bsh SO4C12_smiles_az.gro .gro SDS ves "--layers 3 --cavr 1.274 --dmin [0.5,0.55,0.6] --fxz"
+${OTIME}./test_shape.bsh SO4C12_smiles_az.gro .gro SDS ves "--layers 3 --rmin 1.274 --dmin [0.5,0.55,0.6] --fxz"
 
 #[[ $? -gt 0 ]] && exit 1
 
-${OTIME}./test_shape.bsh SO4C12_smiles_az.gro .gro SDS ves "--layers 3 --cavr [1.274,3.033,5.5326] --fxz --rev"
+${OTIME}./test_shape.bsh SO4C12_smiles_az.gro .gro SDS ves "--layers 3 --rmin [1.274,3.033,5.5326] --fxz --rev"
 
 #[[ $? -gt 0 ]] && exit 1
 

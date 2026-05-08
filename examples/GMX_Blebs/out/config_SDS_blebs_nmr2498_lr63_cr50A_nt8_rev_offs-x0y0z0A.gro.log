@@ -1,0 +1,326 @@
+
+INFO: input.py.parseCLI::
+    Verbose mode is OFF
+
+INFO: options.py.file::
+    User-provided input file name 'inp/config_smiles_SO4C12.gro'
+
+INFO: options.py.ext::
+    User-provided output file extension '.gro' (given separately or by default)
+
+INFO: input.py.parseCLI::
+    Given offset = [0,0,0] ([0.0, 0.0, 0.0])
+
+INFO: shape.py.main::
+    Check globals & defaults:
+    Pi = 3.141592653589793, 2*pi = 6.283185307179586, TINY = 1e-12, HUGE = 1e+100
+    BUFF = 1.0, DMIN = 0.5, RMIN = 5.0
+
+INFO: shape.py.main::
+    Requested molecule names and ids: ['SDS'] -> SDS & [1] -> 1
+
+INFO: shape.py.main::
+    Requested shape 'bone' indices: [] ... []
+
+INFO: shape.py.main::
+    Using Nmol = 63
+
+INFO: shape.py.main::
+    Using Nlay = 1
+
+INFO: shape.py.main::
+    Using Nlay = 1
+
+INFO: shape.py.main::
+    Using Dmin = 0.5 for min separation between heavy atoms
+
+INFO: shape.py.main::
+    Using Rmin = 5.0 for target internal radius (if applicable)
+
+INFO: shape.py.main::
+    Using Rbuf = 1.0 for solvation buffer
+
+INFO: shape.py.main::
+    Doing: input 'inp/config_smiles_SO4C12.gro' => output 'None'
+
+INFO: utils.py.__init__::
+    Initial user-provided output name = None
+
+INFO: utils.py.__init__::
+    Flags: options.must_add_suffixes / shape_sfx / mol_suffixes = True / True / True
+
+INFO: utils.py._construct_shape_suffixes::
+    Required origin offset = [0.0, 0.0, 0.0]
+
+
+INFO: utils.py._construct_shape_suffixes::
+    Suffixes to add to base file name = ['blebs', 'lr63', 'cr50A', 'nt8', 'rev', 'offs-x0y0z0A']
+
+
+INFO: utils.py._construct_mol_suffixes::
+    res-names suffix = 'SDS'  based on unique names '['SDS']' ...
+
+INFO: utils.py.__init__::
+    input-based output file name = './config_SDS_blebs_lr63_cr50A_nt8_rev_offs-x0y0z0A.gro'
+
+INFO: utils.py.__init__::
+    Created [] - empty (output) list of species
+
+INFO: iogro.py.readInMols::
+    Reading GRO file './inp/config_smiles_SO4C12.gro' from line # 0 (file is_open = True)...
+
+INFO: iogro.py.readInMols::
+    Adding new molecular species 'SDS' - 1, mspec = 1, nmols = 0
+
+INFO: iogro.py.readInMols::
+    In total(2) 1 'SDS' molecule(s) of 42 atom(s) found ... 
+
+INFO: iogro.py.readInMols::
+    Read-in Mmols = 1, Matms = [42], MolNames = ['SDS']
+
+INFO: iogro.py.readInMols::
+    File './inp/config_smiles_SO4C12.gro' successfully read: lines = 44, natms = 42 / 42, frame = 1
+
+INFO: utils.py.generate_shape::
+    Added MoleculeSet => { index: 0, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: None;
+ rcog: None } to the output list of species
+
+INFO: utils.py.order_species::
+    Read-in M_mols = 1, Mol_Names = ['SDS'], N_mols = [1], N_atms = [42], M_atms = 42
+
+WARNING! protoshape.py.makeBlebs::
+    Number of turns per cap in a rod 0 too small - reset to 33
+
+INFO: protoshape.py.makeBlebs::
+    Estimated molecule number in the blebs (caps) of Rmin = 5.0 : 2498 = 2498
+
+INFO: protoshape.py.makeBlebs::
+    Rod.make(cap1): Placing 1 ring of 1 mols at zorg = -11.625, theta = -90.0, rmin = 0.0
+
+INFO: protoshape.py.makeBlebs::
+    Rod.make(cap1): Placing 2 ring of 6 mols at zorg = -11.600923633360985, theta = -84.375, rmin = 0.49008570164780274
+
+INFO: protoshape.py.makeBlebs::
+    Rod.make(cap1): Placing 3 ring of 12 mols at zorg = -11.528926402016152, theta = -78.75, rmin = 0.9754516100806416
+
+INFO: protoshape.py.makeBlebs::
+    Rod.make(cap1): Placing 4 ring of 18 mols at zorg = -11.409701678661044, theta = -73.125, rmin = 1.4514233862723116
+
+INFO: protoshape.py.makeBlebs::
+    Rod.make(cap1): Placing 5 ring of 24 mols at zorg = -11.244397662556434, theta = -67.5, rmin = 1.9134171618254492
+
+INFO: protoshape.py.makeBlebs::
+    Rod.make(cap1): Placing 6 ring of 29 mols at zorg = -11.034606321741776, theta = -61.875, rmin = 2.356983684129988
+
+INFO: protoshape.py.makeBlebs::
+    Rod.make(cap1): Placing 7 ring of 34 mols at zorg = -10.782348061512726, theta = -56.25, rmin = 2.7778511650980113
+
+INFO: protoshape.py.makeBlebs::
+    Rod.make(cap1): Placing 8 ring of 39 mols at zorg = -10.490052266813684, theta = -50.625, rmin = 3.171966420818228
+
+INFO: protoshape.py.makeBlebs::
+    Rod.make(cap1): Placing 9 ring of 44 mols at zorg = -10.160533905932738, theta = -45.0, rmin = 3.5355339059327378
+
+INFO: protoshape.py.makeBlebs::
+    Rod.make(cap1): Placing 10 ring of 48 mols at zorg = -9.796966420818228, theta = -39.375, rmin = 3.865052266813685
+
+INFO: protoshape.py.makeBlebs::
+    Rod.make(cap1): Placing 11 ring of 52 mols at zorg = -9.40285116509801, theta = -33.75, rmin = 4.157348061512726
+
+INFO: protoshape.py.makeBlebs::
+    Rod.make(cap1): Placing 12 ring of 55 mols at zorg = -8.981983684129988, theta = -28.125, rmin = 4.409606321741776
+
+INFO: protoshape.py.makeBlebs::
+    Rod.make(cap1): Placing 13 ring of 58 mols at zorg = -8.53841716182545, theta = -22.5, rmin = 4.619397662556434
+
+INFO: protoshape.py.makeBlebs::
+    Rod.make(cap1): Placing 14 ring of 60 mols at zorg = -8.076423386272312, theta = -16.875, rmin = 4.784701678661044
+
+INFO: protoshape.py.makeBlebs::
+    Rod.make(cap1): Placing 15 ring of 61 mols at zorg = -7.600451610080642, theta = -11.25, rmin = 4.903926402016152
+
+INFO: protoshape.py.makeBlebs::
+    Rod.make(cap1): Placing 16 ring of 62 mols at zorg = -7.115085701647803, theta = -5.625, rmin = 4.975923633360985
+
+INFO: protoshape.py.makeBlebs::
+    Rod.make(cap1): Placing 17 ring of 62 mols at zorg = -6.625, theta = 0.0, rmin = 5.0
+
+INFO: protoshape.py.makeBlebs::
+    Rod.make(cap1): Placing 18 ring of 62 mols at zorg = -6.134914298352197, theta = 5.625, rmin = 4.975923633360985
+
+INFO: protoshape.py.makeBlebs::
+    Rod.make(cap1): Placing 19 ring of 61 mols at zorg = -5.649548389919358, theta = 11.25, rmin = 4.903926402016152
+
+INFO: protoshape.py.makeBlebs::
+    Rod.make(cap1): Placing 20 ring of 60 mols at zorg = -5.173576613727688, theta = 16.875, rmin = 4.784701678661044
+
+INFO: protoshape.py.makeBlebs::
+    Rod.make(cap1): Placing 21 ring of 58 mols at zorg = -4.711582838174551, theta = 22.5, rmin = 4.619397662556434
+
+INFO: protoshape.py.makeBlebs::
+    Rod.make(cap1): Placing 22 ring of 55 mols at zorg = -4.268016315870012, theta = 28.125, rmin = 4.409606321741776
+
+INFO: protoshape.py.makeBlebs::
+    Rod.make(cap1): Placing 23 ring of 52 mols at zorg = -3.847148834901989, theta = 33.75, rmin = 4.157348061512726
+
+INFO: protoshape.py.makeBlebs::
+    Rod.make(cap1): Placing 24 ring of 48 mols at zorg = -3.4530335791817723, theta = 39.375, rmin = 3.865052266813685
+
+INFO: protoshape.py.makeBlebs::
+    Rod.make(cap1): Placing 25 ring of 44 mols at zorg = -3.0894660940672627, theta = 45.0, rmin = 3.5355339059327378
+
+INFO: protoshape.py.makeBlebs::
+    Rod.make(cap1): Placing 26 ring of 39 mols at zorg = -2.7599477331863156, theta = 50.625, rmin = 3.171966420818228
+
+INFO: protoshape.py.makeBlebs::
+    Rod.make(cap1): Placing 27 ring of 33 mols at zorg = -2.7599477331863156, theta = 56.25, rmin = 2.671966420818228
+
+INFO: protoshape.py.makeBlebs::
+    Rod.make(cap1): Placing 28 ring of 27 mols at zorg = -2.7599477331863156, theta = 61.875, rmin = 2.171966420818228
+
+INFO: protoshape.py.makeBlebs::
+    Rod.make(cap1): Placing 29 ring of 21 mols at zorg = -2.7599477331863156, theta = 67.5, rmin = 1.671966420818228
+
+INFO: protoshape.py.makeBlebs::
+    Rod.make(cap1): Placing 30 ring of 14 mols at zorg = -2.7599477331863156, theta = 73.125, rmin = 1.171966420818228
+
+INFO: protoshape.py.makeBlebs::
+    Rod.make(cap1): Placing 31 ring of 8 mols at zorg = -2.7599477331863156, theta = 78.75, rmin = 0.6719664208182281
+
+INFO: protoshape.py.makeBlebs::
+    Rod.make(cap1): Placing 32 ring of 2 mols at zorg = -2.7599477331863156, theta = 84.375, rmin = 0.1719664208182281
+
+INFO: protoshape.py.makeBlebs::
+    Rod.make(cap2): Placing 1 ring of 1 mols at zorg = 9.738698709021886, theta = 90.0, rmin = 3.061616997868383e-16
+
+INFO: protoshape.py.makeBlebs::
+    Rod.make(cap2): Placing 2 ring of 6 mols at zorg = 9.71462234238287, theta = 84.375, rmin = 0.49008570164780274
+
+INFO: protoshape.py.makeBlebs::
+    Rod.make(cap2): Placing 3 ring of 12 mols at zorg = 9.642625111038036, theta = 78.75, rmin = 0.9754516100806416
+
+INFO: protoshape.py.makeBlebs::
+    Rod.make(cap2): Placing 4 ring of 18 mols at zorg = 9.52340038768293, theta = 73.125, rmin = 1.4514233862723116
+
+INFO: protoshape.py.makeBlebs::
+    Rod.make(cap2): Placing 5 ring of 24 mols at zorg = 9.35809637157832, theta = 67.5, rmin = 1.9134171618254492
+
+INFO: protoshape.py.makeBlebs::
+    Rod.make(cap2): Placing 6 ring of 29 mols at zorg = 9.14830503076366, theta = 61.875, rmin = 2.356983684129988
+
+INFO: protoshape.py.makeBlebs::
+    Rod.make(cap2): Placing 7 ring of 34 mols at zorg = 8.89604677053461, theta = 56.25, rmin = 2.7778511650980113
+
+INFO: protoshape.py.makeBlebs::
+    Rod.make(cap2): Placing 8 ring of 39 mols at zorg = 8.60375097583557, theta = 50.625, rmin = 3.171966420818228
+
+INFO: protoshape.py.makeBlebs::
+    Rod.make(cap2): Placing 9 ring of 44 mols at zorg = 8.274232614954622, theta = 45.0, rmin = 3.5355339059327378
+
+INFO: protoshape.py.makeBlebs::
+    Rod.make(cap2): Placing 10 ring of 48 mols at zorg = 7.910665129840113, theta = 39.375, rmin = 3.865052266813685
+
+INFO: protoshape.py.makeBlebs::
+    Rod.make(cap2): Placing 11 ring of 52 mols at zorg = 7.516549874119896, theta = 33.75, rmin = 4.157348061512726
+
+INFO: protoshape.py.makeBlebs::
+    Rod.make(cap2): Placing 12 ring of 55 mols at zorg = 7.095682393151874, theta = 28.125, rmin = 4.409606321741776
+
+INFO: protoshape.py.makeBlebs::
+    Rod.make(cap2): Placing 13 ring of 58 mols at zorg = 6.652115870847334, theta = 22.5, rmin = 4.619397662556434
+
+INFO: protoshape.py.makeBlebs::
+    Rod.make(cap2): Placing 14 ring of 60 mols at zorg = 6.190122095294196, theta = 16.875, rmin = 4.784701678661044
+
+INFO: protoshape.py.makeBlebs::
+    Rod.make(cap2): Placing 15 ring of 61 mols at zorg = 5.714150319102526, theta = 11.25, rmin = 4.903926402016152
+
+INFO: protoshape.py.makeBlebs::
+    Rod.make(cap2): Placing 16 ring of 62 mols at zorg = 5.228784410669688, theta = 5.625, rmin = 4.975923633360985
+
+INFO: protoshape.py.makeBlebs::
+    Rod.make(cap2): Placing 17 ring of 62 mols at zorg = 4.738698709021885, theta = 0.0, rmin = 5.0
+
+INFO: protoshape.py.makeBlebs::
+    Rod.make(cap2): Placing 18 ring of 62 mols at zorg = 4.248613007374082, theta = -5.625, rmin = 4.975923633360985
+
+INFO: protoshape.py.makeBlebs::
+    Rod.make(cap2): Placing 19 ring of 61 mols at zorg = 3.763247098941244, theta = -11.25, rmin = 4.903926402016152
+
+INFO: protoshape.py.makeBlebs::
+    Rod.make(cap2): Placing 20 ring of 60 mols at zorg = 3.2872753227495735, theta = -16.875, rmin = 4.784701678661044
+
+INFO: protoshape.py.makeBlebs::
+    Rod.make(cap2): Placing 21 ring of 58 mols at zorg = 2.825281547196436, theta = -22.5, rmin = 4.619397662556434
+
+INFO: protoshape.py.makeBlebs::
+    Rod.make(cap2): Placing 22 ring of 55 mols at zorg = 2.381715024891897, theta = -28.125, rmin = 4.409606321741776
+
+INFO: protoshape.py.makeBlebs::
+    Rod.make(cap2): Placing 23 ring of 52 mols at zorg = 1.9608475439238742, theta = -33.75, rmin = 4.157348061512726
+
+INFO: protoshape.py.makeBlebs::
+    Rod.make(cap2): Placing 24 ring of 48 mols at zorg = 1.5667322882036574, theta = -39.375, rmin = 3.865052266813685
+
+INFO: protoshape.py.makeBlebs::
+    Rod.make(cap2): Placing 25 ring of 44 mols at zorg = 1.2031648030891477, theta = -45.0, rmin = 3.5355339059327378
+
+INFO: protoshape.py.makeBlebs::
+    Rod.make(cap2): Placing 26 ring of 39 mols at zorg = 0.8736464422082006, theta = -50.625, rmin = 3.171966420818228
+
+INFO: protoshape.py.makeBlebs::
+    Rod.make(cap2): Placing 27 ring of 33 mols at zorg = 0.8736464422082006, theta = -56.25, rmin = 2.671966420818228
+
+INFO: protoshape.py.makeBlebs::
+    Rod.make(cap2): Placing 28 ring of 27 mols at zorg = 0.8736464422082006, theta = -61.875, rmin = 2.171966420818228
+
+INFO: protoshape.py.makeBlebs::
+    Rod.make(cap2): Placing 29 ring of 21 mols at zorg = 0.8736464422082006, theta = -67.5, rmin = 1.671966420818228
+
+INFO: protoshape.py.makeBlebs::
+    Rod.make(cap2): Placing 30 ring of 14 mols at zorg = 0.8736464422082006, theta = -73.125, rmin = 1.171966420818228
+
+INFO: protoshape.py.makeBlebs::
+    Rod.make(cap2): Placing 31 ring of 8 mols at zorg = 0.8736464422082006, theta = -78.75, rmin = 0.6719664208182281
+
+INFO: protoshape.py.makeBlebs::
+    Rod.make(cap2): Placing 32 ring of 2 mols at zorg = 0.8736464422082006, theta = -84.375, rmin = 0.1719664208182281
+
+INFO: utils.py._calc_mols_num::
+    Total number of molecules = 2498
+
+INFO: utils.py._calc_mols_num::
+    Molecule distribution = [2498]
+
+INFO: utils.py.update_nmr_suffix::
+    Replacing '_blebs' -> '_blebs_nmr2498' in the output file name ...
+
+INFO: utils.py.__init__::
+    MolSys resetting mass (a.u.) of all 104916 atoms -> 662939.2240000004 (isMassElems = True)
+
+INFO: protomoleculeset.py.updateRvecs::
+    Skipping 'undo PBC' for molecules in set 'SDS': box = None & isMolSetPBC = False & isMolPBC = False
+
+INFO: utils.py.place::
+    MolSys initial Rcom = Vec3[-0.0, -0.0, -0.9451736]
+
+INFO: utils.py.place::
+    MolSys initial Rcog = Vec3[-0.0, -0.0, -0.9468584]
+
+INFO: utils.py._move_structure::
+    MolSys cbox before solvbuffer = [13.42926778 13.41203141 24.79296648]
+
+INFO: utils.py._move_structure::
+    MolSys cbox after solvbuffer = [14.42926778 14.41203141 25.79296648]
+
+INFO: utils.py._move_structure::
+    MolSys rcob = [0.0, 0.0, -0.9431506454933434]
+    MolSys hbox = [ 7.21463389  7.2060157  12.89648324]
+    MolSys orig = [ 7.21463389  7.2060157  12.89648324] + [-7.2146338878793355, -7.206015703435237, -12.896483242385992]
+
+INFO: utils.py._move_structure::
+    MolSys placing structure COG Vec3[-7.21463389, -7.2060157, -12.89648324] at [0. 0. 0.] ...
+
+INFO: iogro.py.writeOutMols::
+    Writing GRO file './config_SDS_blebs_nmr2498_lr63_cr50A_nt8_rev_offs-x0y0z0A.gro' from line # 0 with 104916 atoms in total ...

@@ -190,9 +190,7 @@ def get_mins(axyz):
             # del mini[k][1:]
     return vmin, imin
 
-
 # end of get_mins()
-
 
 def get_maxs(axyz):
     vmax = [0.0, 0.0, 0.0]  # [-HUGE,-HUGE,-HUGE]
@@ -220,7 +218,6 @@ def get_maxs(axyz):
             # maxi[k][0] = maxi[k][int(len(maxi[k])/2)]
             # del maxi[k][1:]
     return vmax, imax
-
 
 # end of get_maxs()
 

@@ -122,8 +122,15 @@ class ioFile(object):
 
     # end of open()
 
-    # def read(self, *args, **keys):
-    #     return self._fio.read( *args, **keys)
+    def read(self, *args, **keys):
+        if self._fio and self._is_rmode():
+            return self._fio.read(*args, **keys).split("\n")
+        else:
+            logger.error(
+                f"Oops! File '{self._fname}' is not open for reading - FULL STOP!!!"
+            )
+            sys.exit(1)
+        return ""
 
     def is_open(self):
         return self._is_open
@@ -139,6 +146,12 @@ class ioFile(object):
 
     def get_fmode(self):
         return self._fmode
+
+    def set_fullname(self, fname: str | Path):
+        if self._is_open:
+            self.close()
+        self._fname = str(fname)
+        self._name, self._ext = os.path.splitext(os.path.basename(self._fname))
 
     def get_fullname(self):
         return self._fname

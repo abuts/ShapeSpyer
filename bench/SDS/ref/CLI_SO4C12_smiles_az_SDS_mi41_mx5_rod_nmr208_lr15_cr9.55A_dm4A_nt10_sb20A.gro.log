@@ -30,7 +30,7 @@ INFO: input.py.parseCLI::
     Given sbuff = 2.0 (2.0)
 
 DEBUG: input.py.parseCLI::
-    Namespace(sname='/home/avb7119/.local/bin/shape', yaml=None, verbose=True, dio='inp,.', box=None, inp='SO4C12_smiles_az.gro', out='CLI_SO4C12_smiles_az', xout='.gro', shape=None, stype='rod', fill=None, lring='15', turns='10', nmols=None, layers=None, nside=None, zsep=None, molids=None, rnames=None, resnames='SDS', cavr=None, rmin=None, dmin='0.4', ldpd=None, origin=None, offset=None, alpha=None, theta=None, sbuff='2.0', fxz=False, rev=False, frc=None, fracs=None, mint='41', mext='5', nl=None, nx=None, ny=None, nz=None)
+    Namespace(sname='/home/avb7119/.local/bin/shape', yaml=None, verbose=True, dio='inp,.', box=None, inp='SO4C12_smiles_az.gro', out='CLI_SO4C12_smiles_az', xout='.gro', shape=None, stype='rod', fill=None, lring='15', turns='10', nmols=None, layers=None, nside=None, zsep=None, molids=None, rnames=None, resnames='SDS', rmin=None, rmin=None, dmin='0.4', ldpd=None, origin=None, offset=None, alpha=None, theta=None, sbuff='2.0', fxz=False, rev=False, frc=None, fracs=None, mint='41', mext='5', nl=None, nx=None, ny=None, nz=None)
 
 INFO: shape_structure.py.main::
     Parsing input parameters - DONE

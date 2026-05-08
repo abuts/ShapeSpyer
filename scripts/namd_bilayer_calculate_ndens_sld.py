@@ -52,7 +52,7 @@ from shapes.stage.protovector import Vec3
 from shapes.ioports.iotop import ITPTopology, PSFTopology
 from shapes.ioports.ioframe import Frame
 from shapes.ioports.iotraj import DCDTrajectory
-from docopt import docopt
+import argparse
 
 # AB: The following import only works upon installing Shapespyer:
 # pip3 install $PATH_TO_shapespyer
@@ -60,6 +60,41 @@ from shapes.basics.functions import timing
 from shapes.basics.mendeleyev import Chemistry
 
 logger = logging.getLogger("__main__")
+
+
+def parse_args():
+    parser = argparse.ArgumentParser(
+        prog="namd-bilayer-calculate-ndens-sld",
+        description=(
+            "Calculate number densities and scattering length densities (SLD) "
+            "for atoms in a trajectory."
+        ),
+    )
+    parser.add_argument("-r", dest="ref_file", required=True,
+                        help="Reference configuration file (.gro/.pdb)")
+    parser.add_argument("-d", dest="dcd_file", required=True,
+                        help="Input trajectory file (.dcd)")
+    parser.add_argument("-t", dest="top_file", default=None,
+                        help="Input topology file (.psf)")
+    parser.add_argument("-b", dest="z_bin_size", default=None,
+                        help="The bin size along OZ axis (Angstrom)")
+    parser.add_argument("-s", dest="save_file", default=None,
+                        help="Save evolution for the cell to a file (cell_evolution.dat)")
+    parser.add_argument("-o", "--outdir", dest="outdir", default="ND_SLD",
+                        help="Output directory for NDENS & SLD files [default: ND_SLD].")
+    parser.add_argument("--sld", action="store_true",
+                        help="Calculate scattering length densities.")
+    ns = parser.parse_args()
+    return {
+        "-r": ns.ref_file,
+        "-d": ns.dcd_file,
+        "-t": ns.top_file,
+        "-b": ns.z_bin_size,
+        "-s": ns.save_file,
+        "-o": ns.outdir,
+        "--outdir": ns.outdir,
+        "--sld": ns.sld,
+    }
 
 class NumberDensityCalculator:
     """
@@ -361,7 +396,7 @@ def main():
     """
     LogConfiguration()
 
-    args = docopt(__doc__)  # Parse arguments using docopt
+    args = parse_args()
 
     bsize = 0.5
     if args['-b']:

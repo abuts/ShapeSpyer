@@ -26,13 +26,17 @@ The module contains class Lattice(object)
 __author__ = "Andrey Brukhno"
 
 
-import logging
 import sys
-from math import sin, cos
+import itertools 
+import logging
+
+from math import sin, cos, sqrt
 from numpy import array, dot
 from numpy.linalg import norm
 
-from shapes.basics.globals import TINY, Degs2Rad
+from shapes.basics.globals import TINY, HUGE, Pi, TwoPi, Degs2Rad, InvM1
+from shapes.basics.defaults import Origin
+from shapes.basics.options import ShapeType
 from shapes.basics.functions import get_mins, get_maxs
 from shapes.stage.protovector import Vec3
 from shapes.stage.protoatom import Atom
@@ -60,10 +64,12 @@ class Lattice(object):
         nlat: list[int] = [1, 1, 1],
         mols_inp: list[MoleculeSet] = None,
         mols_out: list[MoleculeSet] = None,
+        latt_type: ShapeType = ShapeType.LCUB
     ):
         self.nx = 1
         self.ny = 1
         self.nz = 1
+        self.nlat = nlat
         if nlat[0] > 1:
             self.nx = nlat[0]
         if nlat[1] > 1:
@@ -72,6 +78,13 @@ class Lattice(object):
             self.nz = nlat[2]
         self.mols_inp = mols_inp
         self.mols_out = mols_out
+        self.type = ShapeType.LCUB
+        if latt_type in {
+            ShapeType.LCUB,
+            ShapeType.LBCC,
+            ShapeType.LFCC,
+            ShapeType.LHCP}:
+            self.type = latt_type
 
     def __del__(self):
         if self.mols_inp is not None:
@@ -82,335 +95,18 @@ class Lattice(object):
     def make(
         self,
         nlat: list[int] = [1, 1, 1],
-        gbox: list = None,
+        gbox: list | Vec3 = None,
         mols_inp: list[MoleculeSet] = None,
         mols_out: list[MoleculeSet] = None,
         alpha: float = 0.0,
         theta: float = 0.0,
-        hbuf: float = 0.0,
-        ishape: int = 6,
-        verbose = False,
-    ):
-        mmols = sum(mols.nitems for mols in mols_inp)
-        matms = sum(mol.nitems for mols in mols_inp for mol in mols)
-
-        logger.info(
-            f"Got {mmols} molecules of {len(mols_inp)} species "
-            f"with {matms} atoms in total ..."
-        )
-
-        atoms = [
-            a for molset in mols_inp for mol in molset.items for a in mol.items
-        ]
-        atms0 = [a.getName() for a in atoms]
-        axyz0 = [a.getRvec() for a in atoms]
-        matms = len(atms0)
-
-        logger.debug(
-            f"Got {matms} =?= {len(atoms)} atoms with {len(atms0)} names "
-            f"and {len(axyz0)} positions ..."
-        )
-
-        hbox = 0.0
-        if len(gbox) > 0:
-            hbox = array(gbox) * 0.5
-        else:
-            logger.error("Missing box dimensions - FULL STOP!!!")
-            sys.exit(5)
-
-        if nlat[0] > 1:
-            self.nx = nlat[0]
-        if nlat[1] > 1:
-            self.ny = nlat[1]
-        if nlat[2] > 1:
-            self.nz = nlat[2]
-
-        # dbx = gbox[0] / float(self.nx)
-        # dby = gbox[1] / float(self.ny)
-        # dbz = gbox[2] / float(self.nz)
-        # hbx = dbx / 2.0
-        # hby = dby / 2.0
-        # hbz = dbz / 2.0
-
-        vmin = []
-        imin = []
-        vmax = []
-        imax = []
-
-        if abs(alpha) > TINY or abs(theta) > TINY:
-            alpha = (
-                alpha * Degs2Rad
-            )  # initial rotation angle on XY plane   (azimuth)
-            theta = (
-                theta * Degs2Rad
-            )  # initial rotation angle from XY plane (polar)
-            cosa = cos(alpha)
-            sina = sin(alpha)
-            cost = cos(theta)
-            sint = sin(theta)
-
-            vmin, imin = get_mins(axyz0)
-            vmax, imax = get_maxs(axyz0)
-
-            logger.info(f"Box(xyz) = {gbox}")
-            logger.info(f"Hbx(xyz) = {hbox}")
-            logger.info(f"Min(xyz) = {vmin} @ {imin}")
-            logger.info(f"Max(xyz) = {vmax} @ {imax}")
-
-            mint = imin[2]
-            mext = imax[2]
-
-            # the primary alignment vector for molecule
-            # vec0 = array(axyz0[mext]) - array(axyz0[mint])
-            vec0 = axyz0[mext] - axyz0[mint]
-
-            # the initial alignment vector (director)
-            # vec2 = array([cosa * cost, sina * cost, sint])
-            vec2 = Vec3(*[cosa * cost, sina * cost, sint])
-
-            # rotation matrix to align vec0 || vec2 (no scaling)
-            rotM = vec0.getMatrixAligningTo(vec2)
-
-            # the 'origin' is midway between the tips
-            # vorg = (axyz0[mext] + axyz0[mint]) * 0.5
-
-            # place the read-in molecule(s) in correct orientation
-            for i in range(matms):
-                vec1 = axyz0[i].arr3()  # - vorg.arr3()
-                vec3 = dot(rotM, vec1)
-                diff = norm(vec1) - norm(vec3)
-                if diff * diff > TINY:
-                    logger.info(f"Vector diff upon rotation ({i}) = {diff}")
-                axyz0[i] = list(vec3)
-
-        vmin, imin = get_mins(axyz0)
-        vmax, imax = get_maxs(axyz0)
-
-        logger.debug(f"Box(xyz) = {gbox}")
-        logger.debug(f"Hbx(xyz) = {hbox}")
-        logger.debug(f"Min(xyz) = {vmin} @ {imin}")
-        logger.debug(f"Max(xyz) = {vmax} @ {imax}")
-
-        # put the COG at the origin
-
-        vcog = array([0.0, 0.0, 0.0])
-        for i in range(matms):
-            vcog += array(axyz0[i])
-        vcog = vcog / float(matms)
-
-        for i in range(matms):
-            axyz0[i][0] = axyz0[i][0] - vcog[0]
-            axyz0[i][1] = axyz0[i][1] - vcog[1]
-            axyz0[i][2] = axyz0[i][2] - vcog[2]
-
-        vmin, imin = get_mins(axyz0)
-        vmax, imax = get_maxs(axyz0)
-
-        cbox = array(
-            [
-                vmax[0] - vmin[0] + hbuf,
-                vmax[1] - vmin[1] + hbuf,
-                vmax[2] - vmin[2] + hbuf,
-            ]
-        )
-        dims = min(cbox)
-        cbox[0] = dims
-        cbox[1] = dims
-        cbox[2] = dims
-        lbox = array(
-            [
-                cbox[0] * float(self.nx),
-                cbox[1] * float(self.ny),
-                cbox[2] * float(self.nz),
-            ]
-        )
-
-        gbox[0] = lbox[0]
-        gbox[1] = lbox[1]
-        gbox[2] = lbox[2]
-
-        logger.debug(f"Lbox(xyz) = {list(lbox)}")
-        logger.debug(f"Cbox(xyz) = {list(cbox)}")
-        logger.debug(f"Min(xyz)  = {vmin} @ {imin}")
-        logger.debug(f"Max(xyz)  = {vmax} @ {imax}")
-
-        mmols = len(mols_inp)
-
-        # generate the lattice
-
-        if abs(ishape) == 6:
-            dxyz = array(-(lbox - cbox) * 0.5)
-            for i in range(self.nx):
-                dxyz[0] += cbox[0]
-                dxyz[1] = -(lbox[1] - cbox[1]) * 0.5
-                for j in range(self.ny):
-                    dxyz[1] += cbox[1]
-                    dxyz[2] = -(lbox[2] - cbox[2]) * 0.5
-                    for k in range(self.nz):
-                        dxyz[2] += cbox[2]
-                        natm = 0
-                        for m in range(mmols):
-                            if m >= len(mols_out):
-                                mols_out.append(
-                                    MoleculeSet(
-                                        m, 0, sname=mols_inp[m].name, stype="output"
-                                    )
-                                )
-                            for n in range(len(mols_inp[m])):
-                                mlast = len(mols_out[m])
-                                mols_out[m].addItem(
-                                    Molecule(
-                                        mindx=mlast,
-                                        aname=mols_inp[m][n].name,
-                                        atype="output",
-                                    )
-                                )
-                                matms = mols_inp[m][0].nitems
-                                for ia in range(matms):
-                                    mols_out[m].items[mlast].addItem(
-                                        Atom(
-                                            aname=mols_inp[m][n][ia].name,
-                                            atype=mols_inp[m][n][ia].type,
-                                            aindx=ia,
-                                            arvec=Vec3(*(axyz0[natm].arr3() + dxyz)),
-                                        )
-                                    )
-                                    # arvec = list(array(mols_inp[m][n][ia].getRvec() + dxyz))))
-                                    natm += 1
-
-            if ishape < 0:
-                dxyz = array(-lbox * 0.5)
-                for i in range(self.nx):
-                    dxyz[0] += cbox[0]
-                    dxyz[1] = -lbox[1] * 0.5
-                    for j in range(self.ny):
-                        dxyz[1] += cbox[1]
-                        dxyz[2] = -lbox[2] * 0.5
-                        for k in range(self.nz):
-                            dxyz[2] += cbox[2]
-                            natm = 0
-                            # for m in range(len(mols_inp)):
-                            for m in range(mmols):
-                                if m >= len(mols_out):
-                                    mols_out.append(
-                                        MoleculeSet(
-                                            m, 0, sname=mols_inp[m].name, stype="output"
-                                        )
-                                    )
-                                for n in range(len(mols_inp[m])):
-                                    mlast = len(mols_out[m])
-                                    mols_out[m].addItem(
-                                        Molecule(
-                                            mindx=mlast,
-                                            aname=mols_inp[m][n].name,
-                                            atype="output",
-                                        )
-                                    )
-                                    matms = mols_inp[m][0].nitems
-                                    for ia in range(matms):
-                                        mols_out[m].items[mlast].addItem(
-                                            Atom(
-                                                aname=mols_inp[m][n][ia].name,
-                                                atype=mols_inp[m][n][ia].type,
-                                                aindx=ia,
-                                                arvec=Vec3(
-                                                    *(axyz0[natm].arr3() + dxyz)
-                                                ),
-                                            )
-                                        )
-                                        # arvec = list(array(mols_inp[m][n][ia].getRvec() + dxyz))))
-                                        natm += 1
-
-        else:
-            cos30 = 0.866025403784
-
-            cell = min(cbox)
-            cbox[0] = cell
-            cbox[1] = cell
-            cbox[2] = cell
-            lbox = array(
-                [
-                    cbox[0] * float(self.nx),
-                    cbox[1] * float(self.ny) * cos30,
-                    cbox[2] * float(self.nz) * cos30,
-                ]
-            )
-
-            gbox[0] = lbox[0]
-            gbox[1] = lbox[1]
-            gbox[2] = lbox[2]
-
-            dxyz = array(-cbox * 0.5)
-
-            dxyz[2] = -cbox[2] * cos30 * 0.5
-            for k in range(self.nz):
-                dxyz[2] += cbox[2] * cos30
-                dxyz[1] = -cbox[1] * cos30 * 0.5
-                nyd = k % 2
-                # dx = 0.0
-                if nyd == 0:
-                    dxyz[1] += cbox[1] * cos30 / 3.0  # *0.25
-                    # dx = cbox[0]*0.25
-                else:
-                    dxyz[1] -= cbox[1] * cos30 / 3.0  # *0.25
-                    # dx = -cbox[0]*0.25
-                for j in range(self.ny):
-                    dxyz[1] += cbox[1] * cos30
-
-                    dxyz[0] = -cbox[0] * 0.5
-                    nxd = j % 2
-                    if nxd == 0:
-                        dxyz[0] += cbox[0] * 0.25
-                    else:
-                        dxyz[0] -= cbox[0] * 0.25
-                    for i in range(self.nx):  # range(self.nx+nxd) :
-                        dxyz[0] += cbox[0]
-
-                        natm = 0
-                        for m in range(mmols):
-                            if m >= len(mols_out):
-                                mols_out.append(
-                                    MoleculeSet(
-                                        m, 0, sname=mols_inp[m].name, stype="output"
-                                    )
-                                )
-                            for n in range(len(mols_inp[m])):
-                                mlast = len(mols_out[m])
-                                mols_out[m].addItem(
-                                    Molecule(
-                                        mindx=mlast,
-                                        aname=mols_inp[m][n].name,
-                                        atype="output",
-                                    )
-                                )
-                                matms = mols_inp[m][0].nitems
-                                for ia in range(matms):
-                                    mols_out[m].items[mlast].addItem(
-                                        Atom(
-                                            aname=mols_inp[m][n][ia].name,
-                                            atype=mols_inp[m][n][ia].type,
-                                            aindx=ia,
-                                            arvec=Vec3(*(axyz0[natm].arr3() + dxyz)),
-                                        )
-                                    )
-                                    # arvec = list(array(mols_inp[m][n][ia].getRvec() + dxyz))))
-                                    natm += 1
-    # end Lattice.make(...)
-
-    def makeNew(
-        self,
-        nlat: list[int] = [1, 1, 1],
-        gbox: list = None,
-        mols_inp: list[MoleculeSet] = None,
-        mols_out: list[MoleculeSet] = None,
-        alpha: float = 0.0,
-        theta: float = 0.0,
-        hbuf: float = 0.0,
-        ishape: int = 6,
-        verbose=False,
+        hbuf:  float = 0.0,
+        origin: Origin = Origin.COG,
+        ishape:  int = 6,
+        rcut: float | list[float] = 0.0,
     ):
         """
-        Pythonic refactoring of the lattice generation method.
+        Refactor of the lattice(s) generation method.
 
         Parameters
         ----------
@@ -430,6 +126,8 @@ class Lattice(object):
             Buffer distance added to bounding box.
         ishape : int, optional
             Lattice geometry: 6 for cubic, other for hexagonal.
+        rcut: float | list[float], optional
+            Cutoff radius or radii for lattice node inclusion when extracting subsets.
         verbose : bool, optional
             Verbose logging flag.
 
@@ -438,115 +136,321 @@ class Lattice(object):
         None
             Modifies ``mols_out`` and ``gbox`` in-place.
         """
-        # Extract all atoms from input molecules
-        atoms = [
-            a for molset in mols_inp for mol in molset.items for a in mol.items
-        ]
-        atms0 = [a.getRvec() for a in atoms]
-        matms = len(atms0)
+        Sqrt3o2 = sqrt(3.0)/2.0
+        Sqrt2o3 = sqrt(2.0/3.0)
 
-        logger.info(
-            f"Got {sum(mols.nitems for mols in mols_inp)} molecules "
-            f"with {matms} total atoms"
-        )
+        # AB: definitions from shapes.options.ShapeType
+        # LCUB = 6  # simple cubic lattice (CUB)
+        # LBCC =-6  # body-centered cubic (BCC)
+        # LFCC = 7  # face-centered cubic (BCC)
+        # LHCP =-7  # hexagonal close packing (HCP : {AB}_n)
 
-        if not gbox or len(gbox) == 0:
-            logger.error("Missing box dimensions - FULL STOP!!!")
+        is_cub = (self.type == ShapeType.LCUB)
+        is_bcc = (self.type == ShapeType.LBCC)
+        is_fcc = (self.type == ShapeType.LFCC)
+        is_hcp = (self.type == ShapeType.LHCP)
+
+        M = 0
+        N = max(self.nx, self.ny, self.nz)  # self.nx
+
+        # if N % 2 == 1:
+        # offset the lattice to center about the origin 
+        # can be useful for odd M only
+        #     M = int(N/2)
+        #     N = 0
+
+        # AB: unit cell range for all lattices but HCP
+        Mrange = list(range(-M, M + N))
+        cubCrd = list(itertools.product(Mrange, repeat=3))
+
+        # AB: double the range for HCP
+        Mrange2= list(range(-M, M + 2*N))
+        cubCrd2= list(itertools.product(Mrange2, repeat=3))
+
+        # print(f"\nMrange ({M}, {N}) = {Mrange}\n")
+        # print(f"Coords: \n{sorted(cubCrd)}")
+
+        # AB: 'rmax' is set to half the box size (in units of the lattice cell)
+        # for a particular number of cell repetitions;
+        # One has to reduce it slightly to exclude artifacts at the boundaries
+        # upon shifting the lattice to make the 'central node' coincide with the origin.
+        #
+        # AB: Recall that for all lattices (but simple cubic) the repeated cell contains 
+        # even number of nodes (rows & columns), so when origin coincides with a node,
+        # one can only cut out "half - delta" of the lattice in each direction, 
+        # which is what 'rmax' is for.
+        #
+        # 'shift' puts the origin at the center of the aggregate (i.e. the central node)
+
+        shift = Vec3()
+        rlim = 0.5*float(M+N+1) - 1000.0*TINY
+        rmax = 0.0
+        rmin = 0.0
+        if isinstance(rcut, list) and rcut[0] > 0.5:
+            rmax = rcut[0]
+            if len(rcut) > 1 and rcut[1] > 0.5:
+                rmin = rcut[1]
+                if rmin > rmax:
+                    rmax = rcut[1]
+                    rmin = rcut[0]
+        elif isinstance(rcut, float) and rcut > 0.5:
+            rmax = rcut
+
+        if rmax > rlim:
+            logger.warning(
+                f"Max cutoff radius is too large for the lattice size : {rmax} > {rlim}"
+                f" - resetting to {rlim}."
+            )
+            rmax = rlim
+
+        if rmin > rmax:
+            logger.warning(
+                f"Min cutoff radius is greater than max cutoff radius : {rmin} > {rmax}"
+                f" - resetting to 0.0."
+            )
+            rmin = 0.0
+
+        bscl  = 1.0
+        if is_hcp:
+            bscl  = 1.0
+            nodd  = (M + N) % 2
+            shift = Vec3(-1.0,-Sqrt3o2,-Sqrt2o3)*(M+N-nodd)
+            # shift = Vec3(-1.0,-sqrt(3.0)/2.0,-sqrt(2.0)/3.0)*(M+N-1)
+        elif is_fcc:
+            bscl  = sqrt(2.0)
+            nodd  = (M + N) % 2
+            shift = Vec3(-float(M+N-1)*0.5,-float(M+N-1)*0.5,-float(M+N-nodd)*0.5) 
+        elif is_bcc:
+            bscl  = 2.0/sqrt(3.0)
+            shift = Vec3(-float(M+N-1)*0.5,-float(M+N-1)*0.5,-float(M+N-1)*0.5)
+        else:
+            shift = Vec3(-float(M+N-1)*0.5,-float(M+N-1)*0.5,-float(M+N-1)*0.5) 
+
+        # print(f"\nishape = {ishape} ({is_cub,is_bcc,is_fcc,is_hcp}) hbuf = {hbuf}\n")
+
+        hbox = 0.0
+        if len(gbox) > 0:
+            hbox = array(gbox) * 0.5
+        else:
+            logger.error("Missing box dimensions - FULL STOP!")
             sys.exit(5)
 
-        # Update lattice dimensions
-        self.nx, self.ny, self.nz = (
-            nlat[0] if nlat[0] > 1 else self.nx,
-            nlat[1] if nlat[1] > 1 else self.ny,
-            nlat[2] if nlat[2] > 1 else self.nz,
+        if mols_inp:
+            self.mols_inp = mols_inp
+        if mols_out:
+            self.mols_out = mols_out
+
+        mmols = sum(mols.nitems for mols in mols_inp)
+        matms = sum(mol.nitems for mols in mols_inp for mol in mols)
+
+        logger.info(
+            f"Got {mmols} molecules of {len(mols_inp)} species "
+            f"with {matms} atoms in total ..."
         )
 
-        # Apply rotation if angles are significant
+        atmsR = [
+            a.getRvec() 
+            for molset in mols_inp for mol in molset.items for a in mol.items
+        ]
+
+        logger.debug(
+            f"Got {matms} =?= {len(atmsR)} atoms with {len(atmsR)} positions ..."
+        )
+
+        logger.info(f"Input Box(xyz) = {gbox}")
+        logger.info(f"Input Hbx(xyz) = {hbox}")
+
+        if nlat[0] > 1:
+            self.nx = nlat[0]
+        if nlat[1] > 1:
+            self.ny = nlat[1]
+        if nlat[2] > 1:
+            self.nz = nlat[2]
+
+        # AB: Get the bounding box dimensions
+        vmin, _ = get_mins(atmsR)
+        vmax, _ = get_maxs(atmsR)
+        # AB: convert to the unit cell and the total box dimensions
+        cbox, lbox = self._get_bounds(vmin, vmax, hbuf, bscl)
+
+        # AB: remove the input molecules' origin offset 
+        # AB: to place them at the origin of the lattice
+        # AB: initially use the center of bounds (COB) as 
+        # AB: the default origin for the input molecules
+        rorg = (array(vmax) + array(vmin))*0.5
+        atmsR = self._place_mols_at_origin(mols_inp, rorg, origin)
+
+        # Apply rotation if polar angles are not negligible
         if abs(alpha) > TINY or abs(theta) > TINY:
-            atms0 = self._rotate_atoms(atms0, alpha, theta)
+            self._rotate_mols(atmsR, alpha, theta)
 
-        # Center atoms at COG
-        atms0 = self._center_at_cog(atms0)
+        # Update the simulation box
+        gbox = lbox[:]
 
-        # Compute box dimensions
-        vmin, _ = get_mins(atms0)
-        vmax, _ = get_maxs(atms0)
-        cbox, lbox = self._compute_boxes(vmin, vmax, hbuf)
+        crdPln = []
+        bccPln = []
+        bccCrd = []
+        fccPln = []
+        fccPln = []
+        fccPln = []
+        fccCrd = []
+        fccCrd1= []
+        fccCrd2= []
+        fccCrd3= []
+        hcpPln = []
+        hcpCrd = []
 
-        # Update global box
-        gbox[:] = lbox
-
-        # Generate lattice based on geometry
-        if abs(ishape) == 6:
-            self._generate_cubic_lattice(atms0, cbox, lbox, mols_inp, mols_out)
-            if ishape < 0:
-                self._generate_cubic_lattice_wrapped(
-                    atms0, cbox, lbox, mols_inp, mols_out
+        offset = array([0.5, 0.5, 0.5])
+        crdNodes = cubCrd
+        if is_bcc:
+            # CUB -> BCC
+            offset = array([0.25, 0.25, 0.25])
+            bccCrd = cubCrd[:]
+            for crd in cubCrd:
+                bcc = (
+                    float(crd[0]) + 0.5,
+                    float(crd[1]) + 0.5,
+                    float(crd[2]) + 0.5,
                 )
-        else:
-            self._generate_hexagonal_lattice(
-                atms0, cbox, lbox, mols_inp, mols_out
-            )
+                bccCrd.append(bcc)
+                if len(crdPln) < 1 or crd[0] != crdPln[-1][-1][0]:
+                    crdPln.append([crd])
+                    bccPln.append([bcc])
+                else:
+                    crdPln[-1].append(crd)
+                    bccPln[-1].append(bcc)
 
-    # end Lattice.makeNew(...)
+            crdNodes = bccCrd
+            #print(f"\nBCC coords: \n{sorted(bccCrd)} of {len(bccCrd)} "
+            #      f"points\n\n{array(sorted(bccPln))}")
+        elif is_fcc:
+            # CUB -> FCC
+            offset = array([0.25, 0.25, 0.25])
+            fccCrd = cubCrd[:]
+            for crd in cubCrd:
+                fcc1 = (
+                    float(crd[0]),
+                    float(crd[1]) + 0.5,
+                    float(crd[2]) + 0.5,
+                )
+                fccCrd.append(fcc1)
+                fccCrd1.append(fcc1)
+                fcc2 = (
+                    float(crd[0]) + 0.5,
+                    float(crd[1]) + 0.5,
+                    float(crd[2]),
+                )
+                fccCrd.append(fcc2)
+                fccCrd2.append(fcc2)
+                fcc3 = (
+                    float(crd[0]) + 0.5,
+                    float(crd[1]),
+                    float(crd[2]) + 0.5,
+                )
+                fccCrd.append(fcc3)
+                fccCrd3.append(fcc3)
+                if len(crdPln) < 1 or crd[0] != crdPln[-1][-1][0]:
+                    crdPln.append([crd])
+                    fccPln.append([fcc1,fcc2,fcc3])
+                else:
+                    crdPln[-1].append(crd)
+                    fccPln[-1].extend([fcc1,fcc2,fcc3])
 
-    def _rotate_atoms(self, atms, alpha: float, theta: float):
+            crdNodes = fccCrd
+            #print(f"\nFCC coords: \n{sorted(fccCrd)} of {len(fccCrd)} "
+            #        f"points\n\n{array(sorted(fccPln))}")
+
+        elif is_hcp:
+            # CUB -> HCP
+            # offset = array([0.0, 0.0, 0.0])
+            offset = array([0.25, Sqrt3o2/3.0, Sqrt2o3*0.5])
+
+            Mrange2= list(range(-M, M + 2*N))
+            cubCrd2= list(itertools.product(Mrange2, repeat=3))
+            #print(f"\nMrange2 ({M}, {N}) = {Mrange2}\n")
+            #print(f"Coords ({len(cubCrd2)}): \n{sorted(cubCrd2)}")
+
+            gbox[0] *= 2.0
+            gbox[1] *= Sqrt3o2*2.0
+            gbox[2] *= Sqrt2o3*2.0
+            for crd in cubCrd2:
+                hcp = (
+                    float(crd[0]) + ( (crd[1] + crd[2]) % 2 ) * 0.5,    # x
+                    (float(crd[1]) + ( crd[2] % 2 ) / 3.0 ) * Sqrt3o2,  # y
+                    float(crd[2]) * Sqrt2o3,                            # z
+                )
+                hcpCrd.append(hcp)
+                if len(crdPln) < 1 or crd[0] != crdPln[-1][-1][0]:
+                    hcpPln.append([hcp])
+                else:
+                    hcpPln[-1].append(hcp)
+
+            crdNodes = hcpCrd
+            # print(f"\nHCP coords: \n{sorted(hcpCrd)} of {len(hcpCrd)} "
+            #       f"points\n\n{array(sorted(hcpPln))}")
+
+        # else:
+        #     # CUB
+        #     print(f"\nCUB coords: \n{sorted(cubCrd)} of {len(cubCrd)} "
+        #           f"points\n\n{array(sorted(crdPln))}")
+
+        hbox = gbox*0.5
+        #print(f"Boxes: {cbox} -> {lbox} -> {gbox} -> {hbox}")
+
+        is_cut = False
+        if rmax > 0.5:
+            is_cut = True
+            logger.info(f"Extracting lattice subset around "
+                        f"the origin within {rmax} ({is_cut}).") 
+
+        natms = 0
+        for cn in crdNodes:
+            acn = (cn + offset)*cbox - hbox
+            # print(f"Node {cn} -> {acn} {shift}")
+
+            if is_hcp:
+                ccn = cn * array([0.5, 0.5/Sqrt3o2, 0.5/Sqrt2o3])
+                # print(f"Node {cn+ shift.arr3()} -> {ccn} <?> {self.nlat}")
+                if is_cut:
+                    if ( 
+                        ccn[0] < float(self.nlat[0]) and 
+                        ccn[1] < float(self.nlat[1]) and 
+                        ccn[2] < float(self.nlat[2]) and
+                        rmin <= (Vec3(*cn)+shift).norm() <= rmax
+                    ):
+                        acn = (cn + shift.arr3())*cbox # - hbox
+                        # print(f"Node {cn + shift.arr3()} -> {ccn} <?* {acn}\n")
+                        self._add_mols_at_node(acn, mols_inp, mols_out)
+                elif (
+                    ccn[0] < float(self.nlat[0]) and 
+                    ccn[1] < float(self.nlat[1]) and 
+                    ccn[2] < float(self.nlat[2])
+                ):
+                    # print(f"Node {cn} -> {ccn} *?< {acn}\n")
+                    self._add_mols_at_node(acn, mols_inp, mols_out)
+            elif is_cut: 
+                if (
+                    cn[0] < float(self.nlat[0]) and 
+                    cn[1] < float(self.nlat[1]) and 
+                    cn[2] < float(self.nlat[2]) and
+                    rmin <= (Vec3(*cn)+shift).norm() <= rmax
+                ):
+                    acn = (cn + shift.arr3())*cbox # - hbox
+                    self._add_mols_at_node(acn, mols_inp, mols_out)
+            elif (
+                cn[0] < float(self.nlat[0]) and 
+                cn[1] < float(self.nlat[1]) and 
+                cn[2] < float(self.nlat[2]) 
+            ):
+                self._add_mols_at_node(acn, mols_inp, mols_out)
+
+        return gbox
+
+    # end Lattice.make(...)
+
+    def _get_bounds(self, vmin: float, vmax: float, hbuf: float, bscl: float) -> tuple[array, array]:
         """
-        Rotate atoms to align with specified angles.
-
-        Parameters
-        ----------
-        atms : list[Vec3]
-            Atom position vectors.
-        alpha : float
-            Azimuth angle (degrees).
-        theta : float
-            Polar angle (degrees).
-
-        Returns
-        -------
-        list[Vec3]
-            Rotated atom positions.
-        """
-        alpha_rad = alpha * Degs2Rad
-        theta_rad = theta * Degs2Rad
-        cosa, sina = cos(alpha_rad), sin(alpha_rad)
-        cost, sint = cos(theta_rad), sin(theta_rad)
-
-        vmin, imin = get_mins(atms)
-        vmax, imax = get_maxs(atms)
-
-        mint, mext = imin[2], imax[2]
-        vec0 = atms[mext] - atms[mint]
-        vec2 = Vec3(cosa * cost, sina * cost, sint)
-        rotM = vec0.getMatrixAligningTo(vec2)
-
-        logger.info(f"Min(xyz) = {vmin} @ {imin}, Max(xyz) = {vmax} @ {imax}")
-
-        return [Vec3(*dot(rotM, a.arr3())) for a in atms]
-
-    def _center_at_cog(self, atms):
-        """
-        Center atoms at their center of geometry.
-
-        Parameters
-        ----------
-        atms : list[Vec3]
-            Atom position vectors.
-
-        Returns
-        -------
-        list[Vec3]
-            Centered atom positions.
-        """
-        vcog = sum((array(a.arr3()) for a in atms), array([0.0, 0.0, 0.0])) / len(
-            atms
-        )
-        return [Vec3(*(array(a.arr3()) - vcog)) for a in atms]
-
-    def _compute_boxes(self, vmin, vmax, hbuf: float):
-        """
-        Compute per-molecule and total lattice box dimensions.
+        Obtain input and output box dimensions.
 
         Parameters
         ----------
@@ -556,14 +460,16 @@ class Lattice(object):
             Maximum coordinates.
         hbuf : float
             Buffer added to box size.
+        bscl : float
+            Unit cell scaling factor.
 
         Returns
         -------
         tuple[array, array]
-            (per-molecule box, total lattice box)
+            (unit cell box, total lattice box)
         """
         cbox = array(
-            [vmax[i] - vmin[i] + hbuf for i in range(3)]
+            [(vmax[i] - vmin[i] + hbuf)*bscl for i in range(3)]
         )
         lbox = array(
             [
@@ -572,153 +478,147 @@ class Lattice(object):
                 cbox[2] * self.nz,
             ]
         )
+
         logger.debug(f"Lbox(xyz) = {lbox}, Cbox(xyz) = {cbox}")
         return cbox, lbox
+    
+    # end of _get_bounds()
 
-    def _generate_cubic_lattice(self, atms, cbox, lbox, mols_inp, mols_out):
+    def _place_mols_at_origin(self, 
+                              mols: list[MoleculeSet] = None, 
+                              rorg: Vec3 = Vec3(),
+                              origin: Origin = Origin.COG,
+                              ) -> list[Vec3]:
         """
-        Generate a cubic (rectangular) lattice.
+        Remove the input molecules' origin `rorg`, i.e. place it at the actual origin.
 
         Parameters
         ----------
-        atms : list[Vec3]
-            Centered atom positions.
-        cbox : array
-            Per-molecule box size.
-        lbox : array
-            Total lattice box size.
-        mols_inp : list[MoleculeSet]
-            Input molecular templates.
-        mols_out : list[MoleculeSet]
-            Output container to populate.
+        mols : list[MoleculeSet]
+            List of molecule sets to center.
+        rorg : Vec3
+            Molecules' reference origin (initially 'COB', default is 'COG').
+        origin : Origin
+            Molecule set origin type.
 
         Returns
         -------
-        None
+        list[Vec3]
+            Atom positions around the origin.
         """
-        offset = -(lbox - cbox) * 0.5
-        natm = 0
+        if origin == Origin.COB:  # "cob":
+            logger.debug(f"Placing input molecules' center of bounds at origin ({origin}).")
+        elif origin == Origin.COM:  #  "com":
+            logger.debug(f"Placing input molecules' center of mass at origin ({origin}).")
+            rcom = array([0.0, 0.0, 0.0])
+            for mol in mols:
+                rcom += array(mol.getRcom(isupdate=True))*mol.getMass() # isupdate=True)
+            rcom = rcom / sum([mol.getMass() for mol in mols])
+            rorg = rcom
+        else:  # origin == "cog"
+            logger.debug(f"Placing input molecules' center of geometry at origin ({origin}).")
+            rcog = array([0.0, 0.0, 0.0])
+            for mol in mols:
+                rcog += array(mol.getRcog(isupdate=True))
+            rcog = rcog / len(mols)
+            rorg = rcog
 
-        for i in range(self.nx):
-            offset[0] += cbox[0]
-            offset[1] = -(lbox[1] - cbox[1]) * 0.5
-            for j in range(self.ny):
-                offset[1] += cbox[1]
-                offset[2] = -(lbox[2] - cbox[2]) * 0.5
-                for k in range(self.nz):
-                    offset[2] += cbox[2]
-                    natm = self._place_molecules_at_position(
-                        atms, offset, mols_inp, mols_out, natm
-                    )
+        for molset in mols:
+            molset.moveBy(-Vec3(*rorg))
 
-    def _generate_cubic_lattice_wrapped(self, atms, cbox, lbox, mols_inp, mols_out):
+        return [a.getRvec() for molset in mols for mol in molset.items for a in mol.items]
+  
+    # end of _place_mols_at_origin()
+
+    def _rotate_mols(self, 
+                     axyz: list[Vec3] = None, 
+                     alpha: float = 0.0, 
+                     theta: float = 0.0, 
+                     gbox: Vec3 = None, 
+                     hbox: Vec3 = None
+                     ) -> None :
         """
-        Generate a periodic cubic lattice with boundary wrapping.
+        Rotate input molecule set to align with specified angles.
 
         Parameters
         ----------
-        atms : list[Vec3]
-            Centered atom positions.
-        cbox : array
-            Per-molecule box size.
-        lbox : array
-            Total lattice box size.
-        mols_inp : list[MoleculeSet]
-            Input molecular templates.
-        mols_out : list[MoleculeSet]
-            Output container to populate.
-
-        Returns
-        -------
-        None
+        axyz : list[Vec3]
+            List of atom positions (to be updated in-place).
+        alpha : float
+            Azimuth angle (degrees).
+        theta : float
+            Polar angle (degrees).
         """
-        offset = -lbox * 0.5
-        natm = 0
 
-        for i in range(self.nx):
-            offset[0] += cbox[0]
-            offset[1] = -lbox[1] * 0.5
-            for j in range(self.ny):
-                offset[1] += cbox[1]
-                offset[2] = -lbox[2] * 0.5
-                for k in range(self.nz):
-                    offset[2] += cbox[2]
-                    natm = self._place_molecules_at_position(
-                        atms, offset, mols_inp, mols_out, natm
-                    )
+        matms = len(axyz)
+        vmin = []
+        imin = []
+        vmax = []
+        imax = []
 
-    def _generate_hexagonal_lattice(self, atms, cbox, lbox, mols_inp, mols_out):
+        if abs(alpha) > TINY or abs(theta) > TINY:
+            # initial rotation angle on XY plane
+            alpha = alpha * Degs2Rad
+            # initial rotation angle between Z-axis and XY plane
+            theta = theta * Degs2Rad
+            cosa = cos(alpha)
+            sina = sin(alpha)
+            cost = cos(theta)
+            sint = sin(theta)
+
+            vmin, imin = get_mins(axyz)
+            vmax, imax = get_maxs(axyz)
+
+            logger.info(f"Box(xyz) = {gbox}")
+            logger.info(f"Hbx(xyz) = {hbox}")
+            logger.info(f"Min(xyz) = {vmin} @ {imin}")
+            logger.info(f"Max(xyz) = {vmax} @ {imax}")
+            #logger.info(f"Min(xyz) = {vmin} @ {imin}, Max(xyz) = {vmax} @ {imax}")
+            #logger.info(f"Min(xyz) = {vmin} @ {imin}, Max(xyz) = {vmax} @ {imax}")
+
+            mint = imin[2]
+            mext = imax[2]
+
+            # the primary alignment vector for molecule
+            # vec0 = array(axyz[mext]) - array(axyz[mint])
+            vec0 = axyz[mext] - axyz[mint]
+
+            # the initial alignment vector (director)
+            # vec2 = array([cosa * cost, sina * cost, sint])
+            vec2 = Vec3(*[cosa * cost, sina * cost, sint])
+
+            # rotation matrix to align vec0 || vec2 (no scaling)
+            rotM = vec0.getMatrixAligningTo(vec2)
+
+            # rotate the molecule(s) to the requested orientation
+            for i in range(matms):
+                vec1 = axyz[i].arr3()
+                vec3 = dot(rotM, vec1)
+                diff = norm(vec1) - norm(vec3)
+                if diff * diff > TINY:
+                    logger.info(f"Vector diff upon rotation ({i}) = {diff}")
+                # axyz[i] = Vec3(*list(vec3))
+                axyz[i][0] = vec3[0]
+                axyz[i][1] = vec3[1]
+                axyz[i][2] = vec3[2]
+
+    def _add_mols_at_node(self, 
+                          offset: Vec3 = Vec3(), 
+                          mols_inp: list[MoleculeSet] = None, 
+                          mols_out: list[MoleculeSet] = None, 
+                          ) -> None:
         """
-        Generate a hexagonal close-packed (staggered) lattice.
+        Place template molecules `mols_inp` at a lattice node 
+        and add their replicas to `mols_out`.
 
         Parameters
         ----------
-        atms : list[Vec3]
-            Centered atom positions.
-        cbox : array
-            Per-molecule box size.
-        lbox : array
-            Total lattice box size.
-        mols_inp : list[MoleculeSet]
-            Input molecular templates.
-        mols_out : list[MoleculeSet]
-            Output container to populate.
-
-        Returns
-        -------
-        None
-        """
-        cos30 = 0.866025403784
-        cell = min(cbox)
-        cbox[:] = cell
-        lbox[:] = [
-            cell * self.nx,
-            cell * self.ny * cos30,
-            cell * self.nz * cos30,
-        ]
-
-        offset = array([-cell * 0.5, -cell * cos30 * 0.5, -cell * cos30 * 0.5])
-        natm = 0
-
-        for k in range(self.nz):
-            offset[2] += cell * cos30
-            offset[1] = -cell * cos30 * 0.5
-            nyd = k % 2
-            offset[1] += cell * cos30 / 3.0 if nyd == 0 else -cell * cos30 / 3.0
-
-            for j in range(self.ny):
-                offset[1] += cell * cos30
-                offset[0] = -cell * 0.5
-                nxd = j % 2
-                offset[0] += cell * 0.25 if nxd == 0 else -cell * 0.25
-
-                for i in range(self.nx):
-                    offset[0] += cell
-                    natm = self._place_molecules_at_position(
-                        atms, offset, mols_inp, mols_out, natm
-                    )
-
-    def _place_molecules_at_position(self, atms, offset, mols_inp, mols_out, natm):
-        """
-        Place all molecules at a specific lattice position.
-
-        Parameters
-        ----------
-        atms : list[Vec3]
-            Template atom positions (centered).
         offset : array
-            Displacement vector for this lattice node.
+            Displacement vector for the current lattice node.
         mols_inp : list[MoleculeSet]
-            Input molecular templates.
+            Input molecules' templates.
         mols_out : list[MoleculeSet]
-            Output container.
-        natm : int
-            Current atom index tracker.
-
-        Returns
-        -------
-        int
-            Updated atom index.
+            Output molecules' container.
         """
         for m, molset_inp in enumerate(mols_inp):
             # Ensure output container has this species
@@ -726,7 +626,6 @@ class Lattice(object):
                 mols_out.append(
                     MoleculeSet(m, 0, sname=molset_inp.name, stype="output")
                 )
-
             for mol_template in molset_inp.items:
                 mlast = len(mols_out[m].items)
                 mols_out[m].addItem(
@@ -734,7 +633,7 @@ class Lattice(object):
                 )
 
                 for ia in range(mol_template.nitems):
-                    new_pos = atms[natm].arr3() + offset
+                    new_pos = mol_template.items[ia].getRvec().arr3() + offset
                     mols_out[m].items[mlast].addItem(
                         Atom(
                             aname=mol_template.items[ia].name,
@@ -743,10 +642,6 @@ class Lattice(object):
                             arvec=Vec3(*new_pos),
                         )
                     )
-                    natm += 1
-
-        return natm
-
-    # end Lattice.makeNew(...)
+    # end of _add_mols_at_node()
 
 # end of class Lattice()

@@ -39,7 +39,7 @@ INFO: input.py.parseCLI::
     Species' fractions = [[0.34, 0.33, 0.33, 0.0, 0.0], [0.0, 0.0, 0.17, 0.66, 0.17]]
 
 DEBUG: input.py.parseCLI::
-    Namespace(sname='/home/avb7119/.local/bin/shape', yaml=None, verbose=True, dio='inp,.', box=None, inp='POPC-PSM-CHL1-POPE-POPG_singles.pdb', out='CLI_POPC-PSM-CHL1-POPE-POPG_singles', xout='.pdb', shape=None, stype='bilayer', fill=None, lring=None, turns=None, nmols=None, layers=None, nside=None, zsep='3', molids=None, rnames=None, resnames='POPC,PSM,CHL1,POPE,POPG', cavr=None, rmin=None, dmin=None, ldpd=None, origin=None, offset=None, alpha=None, theta=None, sbuff=None, fxz=False, rev=False, frc=None, fracs='[[0.34,0.33,0.33,0.0,0.0],[0.0,0.0,0.17,0.66,0.17]]', mint=None, mext=None, nl=None, nx=None, ny=None, nz=None)
+    Namespace(sname='/home/avb7119/.local/bin/shape', yaml=None, verbose=True, dio='inp,.', box=None, inp='POPC-PSM-CHL1-POPE-POPG_singles.pdb', out='CLI_POPC-PSM-CHL1-POPE-POPG_singles', xout='.pdb', shape=None, stype='bilayer', fill=None, lring=None, turns=None, nmols=None, layers=None, nside=None, zsep='3', molids=None, rnames=None, resnames='POPC,PSM,CHL1,POPE,POPG', rmin=None, rmin=None, dmin=None, ldpd=None, origin=None, offset=None, alpha=None, theta=None, sbuff=None, fxz=False, rev=False, frc=None, fracs='[[0.34,0.33,0.33,0.0,0.0],[0.0,0.0,0.17,0.66,0.17]]', mint=None, mext=None, nl=None, nx=None, ny=None, nz=None)
 
 INFO: shape_structure.py.main::
     Parsing input parameters - DONE

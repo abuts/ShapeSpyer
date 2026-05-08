@@ -39,7 +39,7 @@ DEBUG: utils.py.update::
     Attribute rmin was auto-updated to 1.274 due to the changes in one of it's prime attributes
 
 DEBUG: input.py.parseCLI::
-    Namespace(yaml=None, verbose=True, dio='inp,.', box=None, inp='SO4C12_smiles_az.gro', out='CLI_SO4C12_smiles_az', xout='.gro', stype='ves', fill='fibo', lring=None, turns=None, nmols=None, layers=None, nside=None, zsep=None, molids=None, rnames=None, resnames='SDS', cavr='[1.274,3.4033]', rmin=None, dmin='[0.5,0.6]', ldpd=None, origin=None, offset=None, alpha=None, theta=None, sbuff=None, fxz=True, rev=True, frc=None, fracs=None, mint=None, mext=None, nl=None, nx=None, ny=None, nz=None)
+    Namespace(yaml=None, verbose=True, dio='inp,.', box=None, inp='SO4C12_smiles_az.gro', out='CLI_SO4C12_smiles_az', xout='.gro', stype='ves', fill='fibo', lring=None, turns=None, nmols=None, layers=None, nside=None, zsep=None, molids=None, rnames=None, resnames='SDS', rmin='[1.274,3.4033]', rmin=None, dmin='[0.5,0.6]', ldpd=None, origin=None, offset=None, alpha=None, theta=None, sbuff=None, fxz=True, rev=True, frc=None, fracs=None, mint=None, mext=None, nl=None, nx=None, ny=None, nz=None)
 
 INFO: shape_structure.py.main::
     Check globals & defaults:

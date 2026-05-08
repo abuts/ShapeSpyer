@@ -10,7 +10,9 @@ It takes three mandatory arguments:
 
 ``--out <output_file_name>``
 
-``--shape <shape>``
+``--rnames <rnames>``
+
+``--stype <shape>``
 
 All other arguments are optional and control different *non-default* aspects of
 both the input and output (e.g. separate directories for input and output files),
@@ -30,12 +32,13 @@ the form of short or long arguments supplied with the relevant values where nece
 Usage
 -----
 
-**shape -i <INP> -o <OUT> -s <SHAPE> [options]**
+**shape -i <INP> -o <OUT> -r <RNAMES> -s <SHAPE> [options]**
 
 In order to see the help page, type the following command and press 'Enter'.
 
 .. code-block:: text
-
+        
+    $ shape -h
     ============
     Notation :
     ------------
@@ -48,59 +51,47 @@ In order to see the help page, type the following command and press 'Enter'.
     {*}         - no default value assumed
     ============
 
-    usage: shape -i <INP> -o <OUT> -s <SHAPE> [options]
+    usage: shape -i <INP> -o <OUT> -r <RNAMES> -s <SHAPE> [options]
 
     options:
-      -h, --help            show this help message and exit
-      -y YAML, --yaml YAML  use a .yaml file to configure options
-      -v, --verbose         switch to verbose output with additional info
-      -d IODIR, --dio IODIR
-                            directory or list of (two) directories for input/output files {'.'*}; example: 'input,output'
-      -b IBOX, --box IBOX   input file specifying box dimensions (3 values) or cell matrix (9 values) {shape.box*/<name>.box}
-      -i IFILE, --inp IFILE
-                            input configuration file containing molecule(s) coordinates {config_inp.gro*/<name>.gro/<name>.xyz/CONFIG(*)/FIELD(*)}
-      -o ONAME, --out ONAME
-                            base name of the output configuration file without extension {config_out*}
-      -x OEXT, --xout OEXT  output configuration file extension {.gro*/.xyz/.pdb/.dlp/.dlm}; .dlp/.dlm not used in filename
-      --shape SHAPE         DEPRECATED. Use --stype instead. geometrical shape to create {ring*/rod/ball/ves/lat/lat2/lat3/bilayer/monolayer}
-      -s STYPE, --stype STYPE
-                            geometrical shape to create {ring*/rod/ball/ves/lat/lat2/lat3/bilayer/monolayer}
-      -f FILL, --fill FILL  type of molecules' placement for filling in the 'ball' or 'ves' structures {rings*/fibo/mesh}
-      -l LRING, --lring LRING
-                            number of molecules in the largest ring within the output structure (>9) {0*}
-      -t TURNS, --turns TURNS
-                            number of full turns in a 'rod', i.e. stack of rings {0*}
-      -n NMOLS, --nmols NMOLS
-                            number of molecules in the (inner) ball for 'ball' or 'ves' structures, for 'fibo' filling only (>9) {0*}
-      --layers LAYERS       number of (mono-)layers in the output 'ves' structure and scaling factors for dmin and layer radii {1*}
-      --nside NSIDE         number of molecules on the side of a bilayer
-      --zsep ZSEP           xy distance between molecules in a bilayer
-      -m MOLIDS, --molids MOLIDS
-                            list of molecule (residue) indices to pick up from input {1*}; example: '1,3'
-      --rnames RNAMES       DEPRECATED. Use '--resnames' instead. List of residue (molecule) names to pick up from input {ANY*}; example: 'SDS,CTAB'
-      -r RESNAMES, --resnames RESNAMES
-                            list of residue (molecule) names to pick up from input {ANY*}; example: 'SDS,CTAB'
-      -c CAVR, --cavr CAVR  DEPRECATED. Use '--rmin' instead. minimum radius of internal cavity in the center of the generated structure {0.25* nm}
-      --rmin RMIN           minimum radius of internal cavity in the center of the generated structure {0.25* nm}
-      --dmin DMIN           minimum distance between 'bone' atoms in the generated structure {0.5 * nm}
-      --ldpd LDPD           DPD length scale of input/output configuration files in nm {0.1 nm}; only needed for DL_MESO
-      --origin ORIGIN       either COG, COM or COB (center of bounding box) is placed at the origin {'cog'*,'com','cob'}
-      --offset OFFSET       offset (shift) for the structure's origin {[0,0,0]*}
-      --alpha ALPHA         initial azimuth angle (in XY plane), for molecules on the 'equator' ring (0,...,360) {0.0* degrees}
-      --theta THETA         initial altitude angle (w.r.t. OZ axis), for molecules on the 'equator' ring (0,...,180) {0.0* degrees}
-      --sbuff SBUFF         solvation buffer size around the generated structure {1.0* nm}
-      --fxz                 use 'XZ-flattened' initial molecule orientation to minimise its 'spread' along Y axis
-      --rev                 reverse 'internal' <-> 'external' atom indexing in each of the picked-up molecules
-      --frc FRC             DEPRECATED. Use '--fracs' instead. Average fractions of the compounds in the structure; example: [0.4,0.6]
-      --fracs FRACS         average fractions of the compounds in the structure; example: [0.4,0.6]
-      --mint MINT           'interior' atom indices (one per input species), closer to the structure center {1*}; example: '41,40'
-      --mext MEXT           'exterior' atom indices (one per input species), farther from the structure center {2*}; example: '0,16'
-      --nl NL               3D lattice number or a list of 3 numbers, i.e. number of nodes in each dimension on a cubic 3D lattice {1*}
-      --nx NX               DEPRECATED. Use --nl instead. lattice number in X, i.e. number of nodes in X dimension on a rectangular 3D lattice {1*}
-      --ny NY               DEPRECATED. Use --nl instead. lattice number in Y, i.e. number of nodes in Y dimension on a rectangular 3D lattice {1*}
-      --nz NZ               DEPRECATED. Use --nl instead. lattice number in Z, i.e. number of nodes in Z dimension on a rectangular 3D lattice {1*}
+    -h, --help           show this help message and exit
+    -y, --yaml YAML      use a .yaml file to read-in options (instead of command line arguments)
+    -v, --verbose        switch to verbose output with additional info
+    -d, --dio IODIR      directory or list of two directories for input/output files {'.'*}; example: '--dio=inp,out'
+    -b, --box IBOX       input file specifying box dimensions (3 values) or cell matrix (9 values) {shape.box*/<name>.box}
+    -i, --inp IFILE      input configuration file containing molecule(s) coordinates {config_inp.gro*/<finame>.gro/<finame>.xyz/CONFIG(*)/FIELD(*)}
+    -o, --out ONAME      base name of the output configuration file without extension {config_out*/<foname>.gro}
+    -x, --xout OEXT      output configuration file extension {.gro*/.xyz/.pdb/.dlp/.dlm}; NOTE: .dlp/.dlm not used in filename
+    -m, --molids MOLIDS  list of residue (molecule) indices to pick up from input {1*}; example: '--molids=[1,3]'
+    -r, --rnames RNAMES  list of residue (molecule) names to pick up from input {ANY*}; example: 'SDS,CTAB'
+    --resnames RESNAMES  ALIAS for '--rnames': list of residue (molecule) names to pick up from input {ANY*}; example: 'SDS,CTAB'
+    -s, --stype STYPE    geometrical shape to create {ring*/rod/ball/ves/bilayer/monolayer/lcub/lbcc/lfcc/lhcp}
+    -l, --lring LRING    number of molecules in the largest ring in the output structure (>9) {0*}
+    -t, --turns TURNS    number of full turns in a 'rod', i.e. stack of rings {0*}
+    -f, --fill FILL      type of molecules' placement for filling in the 'ball' or 'ves' structures {rings*/fibo}
+    -n, --nmols NMOLS    number molecules (or list of #) to use for layer(s) in 'ball' or 'ves' structures ('--fill=fibo' only) {10*}
+    --mint MINT          'interior' atom indices (one per input species), closer to the structure center {0*}; example: '41,40'
+    --mext MEXT          'exterior' atom indices (one per input species), farther from the structure center {N-1*}; example: '0,16'
+    --dmin DMIN          minimum distance between 'bone' atoms in the generated structure {0.5* nm}
+    --rmin RMIN          radius or list of radii of inner bounding sphere(s) in the center of 'ball', 'ves' or 'rod' {0.25* nm}
+    --layers LAYERS      number of (mono-)layers in the output 'ves' structure and scaling factors for 'dmin' and 'rmin' {1*, [1,1,1]}
+    --frc FRC            average fractions of the input compounds in the structure
+    --fracs FRACS        ALIAS for '--frc': average fractions of the compounds in the structure; example: '[0.4,0.6]'
+    --sbuff SBUFF        solvation buffer size around the generated structure {1.0* nm}
+    --origin ORIGIN      either COG, COM or COB (center of bounding box) to be placed at the origin {'cog'*,'com','cob'}
+    --offset OFFSET      offset (shift) for the structure's origin {[0,0,0]*}
+    --alpha ALPHA        initial azimuth angle (in XY plane), for molecules on the 'equator' ring (0,...,360) {0.0* degrees}
+    --theta THETA        initial altitude angle (towards OZ axis), for molecules on the 'equator' ring (0,...,180) {0.0* degrees}
+    --nside NSIDE        number of molecules on the side of a bilayer
+    --zsep ZSEP          minimum z-separation between molecules in different leaflets of a bilayer
+    --ldpd LDPD          DPD length scale of input/output configuration files in nm {0.1 nm}; only needed for DL_MESO
+    --fxz                use 'XZ-flattened' initial molecule orientation to minimise its tangential 'spread'
+    --rev                reverse 'internal' <-> 'external' atom indexing in all picked-up molecules
+    --nl NL              single number or a list of 3 numbers for repeating lattice unit cells {1*}
+    --rcut RCUT          cutout radius or two radii for extracting a subset of nodes from the generated lattice (around the central node) {0.25* nm}
 
     End of help (nothing done)
+
 
 ..
     automodule:: shape    :members:    :undoc-members:    :show-inheritance:

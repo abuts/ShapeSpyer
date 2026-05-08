@@ -411,8 +411,8 @@ class Layers(ValidatedAttrs):
         The amount of layers to generate for the Vesicle shape.
     dmin_scaling: float
         A coefficient for the scaling factor for the dmin shape property.
-    cavr_scaling: float
-        A coefficient for the scaling factor for the cavr shape property.
+    rmin_scaling: float
+        A coefficient for the scaling factor for the rmin shape property.
     """
 
     def __init__(self, *args: float | int) -> None:
@@ -420,7 +420,7 @@ class Layers(ValidatedAttrs):
 
         Sets the default values of `ValidatedAttrs` and takes in a list of
         values, of which up to 3 are used for the layers definition:
-        quantity, dmin_scaling and cavr_scaling. If any are missing, the
+        quantity, dmin_scaling and rmin_scaling. If any are missing, the
         default values are used. Any values after the first 3 are ignored.
 
         Raises
@@ -447,7 +447,7 @@ class Layers(ValidatedAttrs):
 
         self.quantity: int = int(vals[0])
         self.dmin_scaling: float = float(vals[1])
-        self.cavr_scaling: float = float(vals[2])
+        self.rmin_scaling: float = float(vals[2])
 
     def __eq__(self, other: any) -> bool:
         """Compares the instances of the `Layers` class.
@@ -468,12 +468,12 @@ class Layers(ValidatedAttrs):
             return (
                 self.quantity == other.quantity
                 and self.dmin_scaling == other.dmin_scaling
-                and self.cavr_scaling == other.cavr_scaling
+                and self.rmin_scaling == other.rmin_scaling
             )
 
     def __repr__(self) -> None:
-        return f"[{self.quantity}, {self.dmin_scaling}, {self.cavr_scaling}]"
-        #return f"Layers(quantity={self.quantity}, dmin_scaling={self.dmin_scaling}, cavr_scaling={self.cavr_scaling})"
+        return f"[{self.quantity}, {self.dmin_scaling}, {self.rmin_scaling}]"
+        #return f"Layers(quantity={self.quantity}, dmin_scaling={self.dmin_scaling}, rmin_scaling={self.rmin_scaling})"
 
     @property
     def as_list(self) -> list[float | int]:
@@ -482,9 +482,9 @@ class Layers(ValidatedAttrs):
         Returns
         -------
         List[int | float]
-            Quantity, dmin_scaling and cavr_scaling.
+            Quantity, dmin_scaling and rmin_scaling.
         """
-        return [self.quantity, self.dmin_scaling, self.cavr_scaling]
+        return [self.quantity, self.dmin_scaling, self.rmin_scaling]
 
 
 class ShapeType(ValidatedAttrs, Enum):
@@ -501,7 +501,7 @@ class ShapeType(ValidatedAttrs, Enum):
     is_vesicle : bool
         Is shape type `ves` or `vesp`.
     can_have_fracs : bool
-        Is shape type not `smiles`, `mix`, `lat`, `lat2`, `lat3`, `bilayer`, `monolayer`.
+        Is shape type not `smiles`, `mix`, `lcub`, `lbcc`, `lfcc`, `lhcp`, `bilayer`, `monolayer`.
     is_spherical : bool
         Is shape type `ball`, `balp`, `ves` or `vesp`.
     is_partially_spherical : bool
@@ -511,15 +511,19 @@ class ShapeType(ValidatedAttrs, Enum):
     is_monolayer : bool
         Is shape type `monolayer`.
     is_lattice : bool
-        Is shape type `lat`, `lat2` or `lat3`.
+        Is shape type `lcub`, `lbcc`, `lfcc` or `lhcp`.
     is_backboned : bool
-        Is shape type `lat`, `lat2`, `lat3` or `mix`.
+        Is shape type not in {{`lcub`, `lbcc`, `lfcc`, `lhcp` or `mix`}}.
     is_waves : bool
         Is shape type `waves`.
     is_rod : bool
         Is shape type `rod`.
     is_ring : bool
         Is shape type `ring`.
+    is_dbell : bool
+        Is shape type `dbell`.
+    is_blebs : bool
+        Is shape type `blebs`.
     ishape : bool
         Numeric value for the shape type.
     """
@@ -531,13 +535,16 @@ class ShapeType(ValidatedAttrs, Enum):
     BALP = -3
     VES = 5
     VESP = -5
-    LAT = 6
-    LAT2 = -6
-    LAT3 = 7
+    LCUB = 6
+    LBCC = -6
+    LFCC = 7
+    LHCP = -7
     WAVES = -2
     BILAYER = 8
     MONOLAYER = -8
     MIX = 4
+    BLEBS = 9
+    DBELL = -9
 
     def __init__(self, *args) -> None:
         """Initializes the object with the default values."""
@@ -614,7 +621,7 @@ class ShapeType(ValidatedAttrs, Enum):
             Is shape type not `mix`, `lat`, `lat2`, `lat3`,
             `bilayer` or `monolayer`.
         """
-        return self.name not in ("SMILES", "MIX", "LAT", "LAT2", "LAT3")
+        return self.name not in ("SMILES", "MIX", "LCUB", "LBCC", "LFCC", "LHCP")
 
     @property
     def is_spherical(self) -> bool:
@@ -662,23 +669,24 @@ class ShapeType(ValidatedAttrs, Enum):
 
     @property
     def is_lattice(self) -> bool:
-        """Check if the shape type is `lat`, `lat2` or `lat3`.
+        """Check if the shape type is `lcub`, `lbcc`, `lfcc` or `lhcp`.
 
         Returns
         -------
         bool
-            Is shape type `lat`, `lat2` or `lat3`.
+            Is shape type `lcub`, `lbcc`, `lfcc` or `lhcp`.
         """
-        return self.name == "LAT" or self.name == "LAT2" or self.name == "LAT3"
+        return ( self.name == "LCUB" or self.name == "LBCC" or 
+                 self.name == "LFCC" or self.name == "LHCP" )
 
     @property
     def is_backboned(self) -> bool:
-        """Check if the shape type is not `lat`, `lat2`, `lat3` or `mix`.
+        """Check if the shape type is not `lcub`, `lbcc`, `lfcc`, `lhcp` or `mix`.
 
         Returns
         -------
         bool
-            Is shape type `lat`, `lat2`, `lat3` or `mix`.
+            Is shape type not in {{`lcub`, `lbcc`, `lfcc`, `lhcp` or `mix`}}.
         """
         return not (self.name == "MIX" or self.is_lattice)
 
@@ -714,6 +722,28 @@ class ShapeType(ValidatedAttrs, Enum):
             Is shape type `ring`.
         """
         return self.name == "RING"
+
+    @property
+    def is_dbell(self) -> bool:
+        """Check if the shape type is `dbell`.
+
+        Returns
+        -------
+        bool
+            Is shape type `dbell`.
+        """
+        return self.name == "DBELL"
+
+    @property
+    def is_blebs(self) -> bool:
+        """Check if the shape type is `blebs`.
+
+        Returns
+        -------
+        bool
+            Is shape type `blebs`.
+        """
+        return self.name == "BLEBS"
 
     @property
     def ishape(self) -> int:
@@ -939,9 +969,9 @@ class ShapeOptions(ValidatedAttrs):
                 f"for fill FIBO - reset to dmin!"
             )
             update = True
-        elif (
-            self.fill is Fill.RINGS or self.fill is Fill.RINGS0
-        ) and first_value < 0.5 * self.dmin:
+        elif ( 
+            self.fill is Fill.RINGS or self.fill is Fill.RINGS0 
+            ) and first_value < 0.5 * self.dmin:
             first_value = 0.5 * self.dmin
             logger.info(
                 f"Input cavity radius {self.rmin} < 0.5 dmin = {self.dmin} nm "
@@ -1088,19 +1118,12 @@ class ShapeOptions(ValidatedAttrs):
                     # AB: conversion to float prevents having scrambled numpy types in Yaml files!
             logger.info(f"NOTE: Resetting Nmols = {self.nmols_list} -> {new_nmols}")
 
-            # AB: make sure dmin value is not less than the minimum allowed (2 nm)
+            # AB: make sure dmin value is not less than the minimum allowed
             if new_dmin[0] >= Defaults.Shape.DMIN*0.5:
                 logger.info(f"NOTE: Resetting Dmin  = {self.dmin_list} -> {new_dmin}")
                 self._dmin  = new_dmin
                 self._nmols = new_nmols
                 self._notify_updated_attributes("dmin")
-            # else:
-            #     self.rmin = new_cavr
-            #     self._nmols = new_nmols
-            # self._dmin  = new_dmin
-            # AB: no need to create a recursive loop here since
-            # AB: Dmin and Rmin are (re)set here based on Nmols 
-            # self._notify_updated_attributes("dmin")
         elif self.stype.is_waves:
             first_value = Defaults.Shape.NMOLS
         else:
@@ -1109,63 +1132,18 @@ class ShapeOptions(ValidatedAttrs):
         if first_value < self.MINIMUM_NMOLS:
             raise ValueError(
                 f"Nmols cannot be less than {self.MINIMUM_NMOLS} due to Dmin "
-                "/ Cavr constraints!"
+                "/ Rmin constraints!"
             )
 
         if self._nmols[0] != first_value:
             self._nmols[0] = first_value
 
         # AB: conversion to float prevents having scrambled numpy types in Yaml files!
-        new_cavr = float(np.sqrt(self.dmin**2 * first_value / (3.04 * np.pi)))
-        logger.info(f"NOTE: Resetting Rmin  = {self.rmin_list} -> {new_cavr}")
-        if abs(self.rmin - new_cavr) > TINY:
-            self.rmin = new_cavr
-            # AB: no need to create a recursive loop here since
-            # AB: Dmin and Rmin are (re)set here based on Nmols 
+        new_rmin = float(np.sqrt(self.dmin**2 * first_value / (3.04 * np.pi)))
+        logger.info(f"NOTE: Resetting Rmin  = {self.rmin_list} -> {new_rmin}")
+        if abs(self.rmin - new_rmin) > TINY:
+            self.rmin = new_rmin
             self._notify_updated_attributes("rmin")
-
-    # @nmols.setter
-    # def nmols_dmin2rmin(self, value: int) -> None:
-    #     """Number of molecules in the inner ball for 'ball' or 'ves' structures.
-    #
-    #     Parameters
-    #     ----------
-    #     value : int
-    #         Number of molecules in the (inner) ball for 'ball' or 'ves'
-    #         structures.
-    #
-    #     Raises
-    #     ------
-    #     ValueError
-    #         Raised if the number specified is less than required by `dmin`/
-    #         `cavr` (see the formula in the getter and assume `cavr` can't be
-    #         less than `dmin`).
-    #     ValueError
-    #         Raised if `Fill` is not correct to use with `nmols`.
-    #     ValueError
-    #         Raised if `ShapeType` is not correct to use with `nmols`.
-    #     """
-    #     if value < self.MINIMUM_NMOLS:
-    #         raise ValueError(
-    #             f"Nmols cannot be less than {self.MINIMUM_NMOLS} due to Dmin "
-    #             "/ Cavr constraints!"
-    #         )
-    #
-    #     if self.fill is not Fill.FIBO:
-    #         raise ValueError("Nmols cannot be set for Fill values other than FIBO.")
-    #
-    #     if not self.stype.is_partially_spherical:
-    #         raise ValueError(
-    #             "Nmols can only be set for a spherical or a partially spherical shape."
-    #         )
-    #
-    #     self._nmols = value
-    #
-    #     # AB: conversion to float prevents having scrambled numpy types in Yaml files!
-    #     new_cavr = float(np.sqrt(self.dmin**2 * value / (3.04 * np.pi)))
-    #     if self.rmin != new_cavr:
-    #         self.rmin = new_cavr
-    #         self._notify_updated_attributes("rmin")
 
     @property
     def lring(self) -> int:
@@ -1194,7 +1172,7 @@ class ShapeOptions(ValidatedAttrs):
         ------
         ValueError
             Raised if the number specified is less than required by `dmin`/
-            `cavr` (see the formula in the getter and assume `cavr` can't be
+            `rmin` (see the formula in the getter and assume `rmin` can't be
             less than `dmin`).
         ValueError
             Raised if `Fill` is not correct to use with `lring`.
@@ -1204,7 +1182,7 @@ class ShapeOptions(ValidatedAttrs):
         if value < self.MINIMUM_LRING:
             raise ValueError(
                 f"Lring cannot be less than {self.MINIMUM_LRING} due to Dmin "
-                "/ Cavr constraints!"
+                "/ Rmin constraints!"
             )
 
         if self.fill is not Fill.RINGS and self.fill is not Fill.RINGS0:
@@ -1217,9 +1195,9 @@ class ShapeOptions(ValidatedAttrs):
                 "Lring can only be set for a spherical or a partially spherical shape."
             )
 
-        new_cavr = self.dmin * value / (2 * np.pi)
-        if self.rmin != new_cavr:
-            self.rmin = new_cavr
+        new_rmin = self.dmin * value / (2 * np.pi)
+        if self.rmin != new_rmin:
+            self.rmin = new_rmin
             self._notify_updated_attributes("rmin")
 
     @property
@@ -1249,7 +1227,7 @@ class ShapeOptions(ValidatedAttrs):
         value : Layers | int | list[float | int]
             int to set only the number of `layer`s, iterable to set possibly
             other values in the following order: number of `layer`s, scaling
-            factor for `dmin`, scaling factor for `cavr`.
+            factor for `dmin`, scaling factor for `rmin`.
 
         Raises
         ------
@@ -1286,7 +1264,7 @@ class ShapeOptions(ValidatedAttrs):
 
         lnmol = len(self._nmols)
         ldmin = len(self._dmin)
-        lcavr = len(self._rmin)
+        lrmin = len(self._rmin)
         if lnmol == new_layers.quantity > 1:
             new_layers.quantity = lnmol
             new_layers.dmin_scaling = -1.0
@@ -1300,8 +1278,8 @@ class ShapeOptions(ValidatedAttrs):
                 f"NOTE: Resetting Layers -> {new_layers.as_list} "
                 f"(due to dmin = {self._dmin} given explicitly)"
             )
-        if lcavr == new_layers.quantity > 1:
-            new_layers.cavr_scaling = -1.0
+        if lrmin == new_layers.quantity > 1:
+            new_layers.rmin_scaling = -1.0
             logger.info(
                 f"NOTE: Resetting Layers -> {new_layers.as_list} "
                 f"(due to rmin = {self._rmin} given explicitly)"
@@ -1312,8 +1290,8 @@ class ShapeOptions(ValidatedAttrs):
                     f"Number of Dmin values {self._dmin} does not match "
                     f"layers = {new_layers.as_list} "
                 )
-        if new_layers.cavr_scaling < 0.0:
-            if lcavr != new_layers.quantity:
+        if new_layers.rmin_scaling < 0.0:
+            if lrmin != new_layers.quantity:
                 raise ValueError(
                     f"Number of Rmin values {self._rmin} does not match "
                     f"layers = {new_layers.as_list} "
@@ -1487,9 +1465,9 @@ class LatticeOptions:
     def nlatt(self, value: list[int] | int) -> None:
         if isinstance(value, int):
             self._nlatt = [value, value, value]
+        elif len(value) != 3:
+            raise ValueError("nlatt as list must contain exactly 3 numbers")
         else:
-            if len(value) != 3:
-                raise ValueError("nlatt as list must contain exactly 3 numbers")
             self._nlatt = value
 
     @property
@@ -1945,7 +1923,7 @@ class Options:
         val.set_dependency("stype", "dmin", self.shape)
         val.set_dependency("stype", "rmin", self.shape)
         val.set_dependency("quantity", "layers", self.shape.layers, self.shape)
-        val.set_dependency("cavr_scaling", "layers", self.shape.layers, self.shape)
+        val.set_dependency("rmin_scaling", "layers", self.shape.layers, self.shape)
         val.set_dependency("dmin_scaling", "layers", self.shape.layers, self.shape)
         val.set_dependency("stype", "layers", self.shape)
         val.set_dependency("stype", "fill", self.shape)
@@ -2131,8 +2109,8 @@ class OptionsSerDes:
         # AB: when reading YAML input it's important to set layers before fracs!
         # opts.molecule.fracs = molecule.get(keys.Molecule.FRACS, Defaults.Molecule.FRACS)
 
-        # AB: To read 'dmin'/'cavr' as lists and not trigger errors in Layer.__init__()
-        # AB: we need to set opts.shape.dmin and opts.shape.cavr before opts.shape.layers
+        # AB: To read 'dmin'/'rmin' as lists and not trigger errors in Layer.__init__()
+        # AB: we need to set opts.shape.dmin and opts.shape.rmin before opts.shape.layers
         other = options.get(keys.BASE, {})
         logger.debug(f"Yaml read options.other = {other} ...")
 

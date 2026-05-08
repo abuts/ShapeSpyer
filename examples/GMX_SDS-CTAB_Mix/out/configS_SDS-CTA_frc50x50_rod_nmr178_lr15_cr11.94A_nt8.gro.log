@@ -1,0 +1,227 @@
+
+INFO: input.py.parseCLI::
+    Verbose mode is OFF
+
+INFO: options.py.file::
+    User-provided input file name 'config_smiles_SDS-C10TAB.gro'
+
+INFO: options.py.ext::
+    User-provided output file extension '.gro' (given separately or by default)
+
+INFO: options.py.fracs::
+    Species' fractions from input = [[50.0, 50.0]]
+
+INFO: options.py.fracs::
+    Species' normalised fractions = [[0.5, 0.5]]
+
+INFO: options.py.fracs::
+    Species' cumulative fractions = [[0.5, 1.0]]
+
+WARNING! input.py.parseCLI::
+    DEPRECATED flag '--frc' used. Next time use '--fracs' instead.
+
+INFO: input.py.parseCLI::
+    Species' fractions = [[50.0, 50.0]]
+
+INFO: shape.py.main::
+    Check globals & defaults:
+    Pi = 3.141592653589793, 2*pi = 6.283185307179586, TINY = 1e-12, HUGE = 1e+100
+    BUFF = 1.0, DMIN = 0.5, RMIN = 1.1936620731892151
+
+INFO: shape.py.main::
+    Requested molecule names and ids: ['SDS', 'CTA'] -> SDS & [1] -> 1
+
+INFO: shape.py.main::
+    Requested shape 'bone' indices: [] ... []
+
+INFO: shape.py.main::
+    Using Nmol = 15
+
+INFO: shape.py.main::
+    Using Nlay = 1
+
+INFO: shape.py.main::
+    Using Nlay = 1
+
+INFO: shape.py.main::
+    Using Dmin = 0.5 for min separation between heavy atoms
+
+INFO: shape.py.main::
+    Using Rmin = 1.1936620731892151 for target internal radius (if applicable)
+
+INFO: shape.py.main::
+    Using Rbuf = 1.0 for solvation buffer
+
+INFO: shape.py.main::
+    Doing: input 'config_smiles_SDS-C10TAB.gro' => output 'None'
+
+INFO: utils.py.__init__::
+    Initial user-provided output name = None
+
+INFO: utils.py.__init__::
+    Flags: options.must_add_suffixes / shape_sfx / mol_suffixes = True / True / True
+
+INFO: utils.py._construct_shape_suffixes::
+    Suffixes to add to base file name = ['rod', 'lr15', 'rc11.94A', 'nt8']
+
+
+INFO: utils.py._construct_mol_suffixes::
+    res-names suffix = 'SDS-CTA'  based on unique names '['SDS', 'CTA']' ...
+
+INFO: utils.py.__init__::
+    input-based output file name = 'out/configS_SDS-CTA_frc50x50_rod_lr15_rc11.94A_nt8.gro'
+
+INFO: utils.py.__init__::
+    Created [] - empty (output) list of species
+
+INFO: iogro.py.readInMols::
+    Reading GRO file 'inp/config_smiles_SDS-C10TAB.gro' from line # 0 (file is_open = True)...
+
+INFO: iogro.py.readInMols::
+    Adding new molecular species 'SDS' - 1, mspec = 1, nmols = 0
+
+INFO: iogro.py.readInMols::
+    In total(1) 1 'SDS' molecule(s) of 42 atom(s) found ... 
+
+INFO: iogro.py.readInMols::
+    Adding new molecular species 'CTA' - 2, mspec = 2, nmols = 0
+
+INFO: iogro.py.readInMols::
+    In total(2) 1 'CTA' molecule(s) of 44 atom(s) found ... 
+
+INFO: iogro.py.readInMols::
+    Read-in Mmols = 2, Matms = [42, 44], MolNames = ['SDS', 'CTA']
+
+INFO: iogro.py.readInMols::
+    File 'inp/config_smiles_SDS-C10TAB.gro' successfully read: lines = 88, natms = 86 / 86, frame = 1
+
+INFO: utils.py.generate_shape::
+    Added MoleculeSet => { index: 0, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: None;
+ rcog: None } to the output list of species
+
+INFO: utils.py.generate_shape::
+    Added MoleculeSet => { index: 1, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: None;
+ rcog: None } to the output list of species
+
+INFO: utils.py.order_species::
+    Read-in M_mols = 2, Mol_Names = ['SDS', 'CTA'], N_mols = [1, 1], N_atms = [42, 44], M_atms = 86
+
+WARNING! protoshape.py.make::
+    Number of turns per cap in a rod 0 too small - reset to 9
+
+INFO: protoshape.py.make::
+    Estimated molecule number in the rod (caps & cylinder) of Rmin = 1.1936620731892151 : 178 = 58 + 120
+
+INFO: protoshape.py.sortMolsInserts::
+    Check estimated and actual molecule numbers: 178 =?= 178
+    frcd0 = [0.5, 0.5] -> counts = [89, 89] -> 
+    frcdN = [0.5, 0.5]
+
+INFO: protoshape.py.make::
+    (cap1): Placing 0-th ring of 1 mols at zorg = -2.9436620731892154, theta = -90.0, rmin = 0.0
+
+INFO: protoshape.py.make::
+    (cap1): Placing 1-th ring of 5 mols at zorg = -2.852799958154505, theta = -67.5, rmin = 0.45679469925207794
+
+INFO: protoshape.py.make::
+    (cap1): Placing 2-th ring of 10 mols at zorg = -2.594046546397287, theta = -45.0, rmin = 0.844046546397287
+
+INFO: protoshape.py.make::
+    (cap1): Placing 3-th ring of 13 mols at zorg = -2.206794699252078, theta = -22.5, rmin = 1.1027999581545054
+
+INFO: protoshape.py.make::
+    (tube): Placing 0-th ring of 15 mols at zorg = -1.75, theta = 0.0, rmin = 1.1936620731892151
+
+INFO: protoshape.py.make::
+    (tube): Placing 1-th ring of 15 mols at zorg = -1.25, theta = 0.0, rmin = 1.1936620731892151
+
+INFO: protoshape.py.make::
+    (tube): Placing 2-th ring of 15 mols at zorg = -0.75, theta = 0.0, rmin = 1.1936620731892151
+
+INFO: protoshape.py.make::
+    (tube): Placing 3-th ring of 15 mols at zorg = -0.25, theta = 0.0, rmin = 1.1936620731892151
+
+INFO: protoshape.py.make::
+    (tube): Placing 4-th ring of 15 mols at zorg = 0.25, theta = 0.0, rmin = 1.1936620731892151
+
+INFO: protoshape.py.make::
+    (tube): Placing 5-th ring of 15 mols at zorg = 0.75, theta = 0.0, rmin = 1.1936620731892151
+
+INFO: protoshape.py.make::
+    (tube): Placing 6-th ring of 15 mols at zorg = 1.25, theta = 0.0, rmin = 1.1936620731892151
+
+INFO: protoshape.py.make::
+    (tube): Placing 7-th ring of 15 mols at zorg = 1.75, theta = 0.0, rmin = 1.1936620731892151
+
+INFO: protoshape.py.make::
+    (cap2): Placing 0-th ring of 13 mols at zorg = 2.206794699252078, theta = 22.5, rmin = 1.1027999581545054
+
+INFO: protoshape.py.make::
+    (cap2): Placing 1-th ring of 10 mols at zorg = 2.594046546397287, theta = 45.0, rmin = 0.844046546397287
+
+INFO: protoshape.py.make::
+    (cap2): Placing 2-th ring of 5 mols at zorg = 2.852799958154505, theta = 67.5, rmin = 0.45679469925207794
+
+INFO: protoshape.py.make::
+    (cap2): Placing 3-th ring of 1 mols at zorg = 2.9436620731892154, theta = 90.0, rmin = 7.30907218597383e-17
+
+INFO: utils.py._calc_mols_num::
+    Total number of molecules = 178
+
+INFO: utils.py._calc_mols_num::
+    Molecule distribution = [89, 89]
+
+INFO: utils.py.update_nmr_suffix::
+    Replacing '_rod' -> '_rod_nmr178' in the output file name ...
+
+INFO: utils.py.__init__::
+    MolSys resetting mass (a.u.) of all 7654 atoms -> 41453.70800000001 (isMassElems = True)
+
+INFO: protomoleculeset.py.updateRvecs::
+    Skipping 'undo PBC' for molecules in set 'SDS': box = None & isMolSetPBC = False & isMolPBC = False
+
+INFO: protomoleculeset.py.updateRvecs::
+    Skipping 'undo PBC' for molecules in set 'CTA': box = None & isMolSetPBC = False & isMolPBC = False
+
+INFO: utils.py.place::
+    MolSys initial Rcom = Vec3[-0.00622104, -0.00030295, -0.01766027]
+
+INFO: utils.py.place::
+    MolSys initial Rcog = Vec3[0.00421826, 0.00067236, -0.0129104]
+
+INFO: utils.py._move_structure::
+    MolSys cbox before solvbuffer = [5.91961319 5.94062472 9.42733836]
+
+INFO: utils.py._move_structure::
+    MolSys cbox after solvbuffer = [ 6.91961319  6.94062472 10.42733836]
+
+INFO: protomoleculeset.py.updateRvecs::
+    Undoing PBC for molecules in set 'SDS': box = [ 6.91961319  6.94062472 10.42733836] & isMolSetPBC = False & isMolPBC = True
+
+INFO: protomoleculeset.py.updateRvecs::
+    Undoing PBC for molecules in set 'CTA': box = [ 6.91961319  6.94062472 10.42733836] & isMolSetPBC = False & isMolPBC = True
+
+INFO: utils.py._move_structure::
+    MolSys *PBC* Rcom = Vec3[-0.00622104, -0.00030295, -0.01766027]
+
+INFO: utils.py._move_structure::
+    MolSys *PBC* Rcog = Vec3[0.00421826, 0.00067236, -0.0129104]
+
+INFO: utils.py._move_structure::
+    MolSys rcob = [0.023342411348858283, 0.005797676576026589, -0.01947982688689276]
+    MolSys hbox = [3.4598066  3.47031236 5.21366918]
+    MolSys orig = [3.4598066  3.47031236 5.21366918] + [0.0, 0.0, 0.0]
+
+INFO: utils.py._move_structure::
+    MolSys placing structure COG at [3.4598066  3.47031236 5.21366918] ...
+
+INFO: protomoleculeset.py.updateRvecs::
+    Undoing PBC for molecules in set 'SDS': box = [ 6.91961319  6.94062472 10.42733836] & isMolSetPBC = False & isMolPBC = True
+
+INFO: protomoleculeset.py.updateRvecs::
+    Undoing PBC for molecules in set 'CTA': box = [ 6.91961319  6.94062472 10.42733836] & isMolSetPBC = False & isMolPBC = True
+
+INFO: iogro.py.writeOutMols::
+    Writing GRO file 'out/configS_SDS-CTA_frc50x50_rod_nmr178_lr15_rc11.94A_nt8.gro' from line # 0 with 7654 atoms in total ...

@@ -707,7 +707,7 @@ class LatticeStructure(Structure):
         nlaty: int = Defaults.Lattice.NLATT[1],
         nlatz: int = Defaults.Lattice.NLATT[2],
         sbuff: float = Defaults.Base.SBUFF,
-        lattice_type: ShapeType = ShapeType.LAT,
+        lattice_type: ShapeType = ShapeType.LCUB,
         substructure: DiscreteStructure | None = None,
         **kwargs: Any,
     ) -> None:
@@ -733,8 +733,8 @@ class LatticeStructure(Structure):
             3D lattice {1*}.
         sbuff : float, default=Defaults.Base.SBUFF
             Solvation buffer size around the generated structure {1.0* nm}.
-        lattice_type: ShapeType, default=ShapeType.LAT
-            Lattice type, the only allowed values are LAT, LAT2 and LAT3.
+        lattice_type: ShapeType, default=ShapeType.LCUB
+            Lattice type, the only allowed values are LCUB, LBCC and LFCC.
         substructure : DiscreteStructure | None, default=None, optional
             A discrete substructure to use as a node in the lattice.
         **kwargs : Any
@@ -791,8 +791,8 @@ class LatticeStructure(Structure):
         ----------
         value : str | ShapeType
             The value representing the shape type. Can be a string, integer, or a
-            ShapeType enum. Accepted values: 'LAT' for ShapeType.LAT, 'LAT2'
-            for ShapeType.LAT2, 'LAT3' for ShapeType.LAT3.
+            ShapeType enum. Accepted values: 'LCUB' for ShapeType.LCUB, 'LBCC'
+            for ShapeType.LBCC, 'LFCC' for ShapeType.LFCC.
 
         Raises
         ------
@@ -899,7 +899,10 @@ class StructureFactory:
             ShapeType.ROD: RodStructure,
             ShapeType.BILAYER: BilayerStructure,
             ShapeType.MONOLAYER: MonolayerStructure,
-            ShapeType.LAT: LatticeStructure,
+            ShapeType.LCUB: LatticeStructure,
+            ShapeType.LBCC: LatticeStructure,
+            ShapeType.LFCC: LatticeStructure,
+            ShapeType.LHCP: LatticeStructure,
         }
         self._aliases = {
             "BAL": "BALL",

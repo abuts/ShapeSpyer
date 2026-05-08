@@ -56,6 +56,7 @@
 <li class="toctree-l1"><a class="reference internal" href="example-popc-chol-gmx.html"><strong>GMX: Relative Placement of Lipids</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="example-lips-ves-gmx.html"><strong>GMX: Mixed Lipid Vesicle</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="example-dopc-etoh-gmx.html"><strong>GMX: DOPC vesicle in Water + Ethanol</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-blebs-gmx.html"><strong>GMX: Generating Bleb structures</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="example-dppc-dlf2gmx.html"><strong>GMX: Inputs from DL_FIELD</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="example-cg-dopc-gmx.html"><strong>GMX: Coarse-grain DOPC Bilayer</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="example-popc-namd.html"><strong>NAMD: Planar Lipid Bilayers</strong></a></li>
@@ -132,6 +133,7 @@
 </li>
 <li class="toctree-l3"><a class="reference internal" href="designs.html#shapes.designs.protoshape.Rod"><code class="docutils literal notranslate"><span class="pre">Rod</span></code></a><ul>
 <li class="toctree-l4"><a class="reference internal" href="designs.html#shapes.designs.protoshape.Rod.make"><code class="docutils literal notranslate"><span class="pre">Rod.make</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="designs.html#shapes.designs.protoshape.Rod.makeBlebs"><code class="docutils literal notranslate"><span class="pre">Rod.makeBlebs</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -148,7 +150,6 @@
 <li class="toctree-l2"><a class="reference internal" href="designs.html#module-shapes.designs.protolattice">shapes.designs.protolattice module</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="designs.html#shapes.designs.protolattice.Lattice"><code class="docutils literal notranslate"><span class="pre">Lattice</span></code></a><ul>
 <li class="toctree-l4"><a class="reference internal" href="designs.html#shapes.designs.protolattice.Lattice.make"><code class="docutils literal notranslate"><span class="pre">Lattice.make</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="designs.html#shapes.designs.protolattice.Lattice.makeNew"><code class="docutils literal notranslate"><span class="pre">Lattice.makeNew</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -442,11 +443,13 @@
 <li class="toctree-l2"><a class="reference internal" href="ioports.html#module-shapes.ioports.iofiles">shapes.ioports.iofiles module</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="ioports.html#shapes.ioports.iofiles.ioFile"><code class="docutils literal notranslate"><span class="pre">ioFile</span></code></a><ul>
 <li class="toctree-l4"><a class="reference internal" href="ioports.html#shapes.ioports.iofiles.ioFile.open"><code class="docutils literal notranslate"><span class="pre">ioFile.open</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="ioports.html#shapes.ioports.iofiles.ioFile.read"><code class="docutils literal notranslate"><span class="pre">ioFile.read</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="ioports.html#shapes.ioports.iofiles.ioFile.is_open"><code class="docutils literal notranslate"><span class="pre">ioFile.is_open</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="ioports.html#shapes.ioports.iofiles.ioFile.is_rmode"><code class="docutils literal notranslate"><span class="pre">ioFile.is_rmode</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="ioports.html#shapes.ioports.iofiles.ioFile.is_wmode"><code class="docutils literal notranslate"><span class="pre">ioFile.is_wmode</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="ioports.html#shapes.ioports.iofiles.ioFile.is_amode"><code class="docutils literal notranslate"><span class="pre">ioFile.is_amode</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="ioports.html#shapes.ioports.iofiles.ioFile.get_fmode"><code class="docutils literal notranslate"><span class="pre">ioFile.get_fmode</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="ioports.html#shapes.ioports.iofiles.ioFile.set_fullname"><code class="docutils literal notranslate"><span class="pre">ioFile.set_fullname</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="ioports.html#shapes.ioports.iofiles.ioFile.get_fullname"><code class="docutils literal notranslate"><span class="pre">ioFile.get_fullname</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="ioports.html#shapes.ioports.iofiles.ioFile.get_basename"><code class="docutils literal notranslate"><span class="pre">ioFile.get_basename</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="ioports.html#shapes.ioports.iofiles.ioFile.get_extension"><code class="docutils literal notranslate"><span class="pre">ioFile.get_extension</span></code></a></li>
@@ -488,6 +491,11 @@
 <li class="toctree-l4"><a class="reference internal" href="ioports.html#shapes.ioports.ioframe.CellParameters.hbox_nda"><code class="docutils literal notranslate"><span class="pre">CellParameters.hbox_nda</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="ioports.html#shapes.ioports.ioframe.CellParameters.matrix_vecs"><code class="docutils literal notranslate"><span class="pre">CellParameters.matrix_vecs</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="ioports.html#shapes.ioports.ioframe.CellParameters.matrix_nda"><code class="docutils literal notranslate"><span class="pre">CellParameters.matrix_nda</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="ioports.html#shapes.ioports.ioframe.CellParameters.dims_ok"><code class="docutils literal notranslate"><span class="pre">CellParameters.dims_ok</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="ioports.html#shapes.ioports.ioframe.CellParameters.angs_ok"><code class="docutils literal notranslate"><span class="pre">CellParameters.angs_ok</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="ioports.html#shapes.ioports.ioframe.CellParameters.is_proper"><code class="docutils literal notranslate"><span class="pre">CellParameters.is_proper</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="ioports.html#shapes.ioports.ioframe.CellParameters.is_populated"><code class="docutils literal notranslate"><span class="pre">CellParameters.is_populated</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="ioports.html#shapes.ioports.ioframe.CellParameters.is_orthorhombic"><code class="docutils literal notranslate"><span class="pre">CellParameters.is_orthorhombic</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="ioports.html#shapes.ioports.ioframe.CellParameters.max_cube_box"><code class="docutils literal notranslate"><span class="pre">CellParameters.max_cube_box</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="ioports.html#shapes.ioports.ioframe.CellParameters.dims_from_vec"><code class="docutils literal notranslate"><span class="pre">CellParameters.dims_from_vec</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="ioports.html#shapes.ioports.ioframe.CellParameters.dims_from_nda"><code class="docutils literal notranslate"><span class="pre">CellParameters.dims_from_nda</span></code></a></li>
@@ -496,13 +504,9 @@
 <li class="toctree-l4"><a class="reference internal" href="ioports.html#shapes.ioports.ioframe.CellParameters.dims_nda"><code class="docutils literal notranslate"><span class="pre">CellParameters.dims_nda</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="ioports.html#shapes.ioports.ioframe.CellParameters.angs_from_vec"><code class="docutils literal notranslate"><span class="pre">CellParameters.angs_from_vec</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="ioports.html#shapes.ioports.ioframe.CellParameters.angs_from_nda"><code class="docutils literal notranslate"><span class="pre">CellParameters.angs_from_nda</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="ioports.html#shapes.ioports.ioframe.CellParameters.angles"><code class="docutils literal notranslate"><span class="pre">CellParameters.angles</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="ioports.html#shapes.ioports.ioframe.CellParameters.angles_vec"><code class="docutils literal notranslate"><span class="pre">CellParameters.angles_vec</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="ioports.html#shapes.ioports.ioframe.CellParameters.angles_nda"><code class="docutils literal notranslate"><span class="pre">CellParameters.angles_nda</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="ioports.html#shapes.ioports.ioframe.CellParameters.dims_nonzero"><code class="docutils literal notranslate"><span class="pre">CellParameters.dims_nonzero</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="ioports.html#shapes.ioports.ioframe.CellParameters.angs_nonzero"><code class="docutils literal notranslate"><span class="pre">CellParameters.angs_nonzero</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="ioports.html#shapes.ioports.ioframe.CellParameters.is_proper"><code class="docutils literal notranslate"><span class="pre">CellParameters.is_proper</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="ioports.html#shapes.ioports.ioframe.CellParameters.is_orthorhombic"><code class="docutils literal notranslate"><span class="pre">CellParameters.is_orthorhombic</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="ioports.html#shapes.ioports.ioframe.CellParameters.angs"><code class="docutils literal notranslate"><span class="pre">CellParameters.angs</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="ioports.html#shapes.ioports.ioframe.CellParameters.angs_vec"><code class="docutils literal notranslate"><span class="pre">CellParameters.angs_vec</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="ioports.html#shapes.ioports.ioframe.CellParameters.angs_nda"><code class="docutils literal notranslate"><span class="pre">CellParameters.angs_nda</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="ioports.html#shapes.ioports.ioframe.CellParameters.sim_time"><code class="docutils literal notranslate"><span class="pre">CellParameters.sim_time</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="ioports.html#shapes.ioports.ioframe.CellParameters.volume"><code class="docutils literal notranslate"><span class="pre">CellParameters.volume</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="ioports.html#shapes.ioports.ioframe.CellParameters.from_P1_vecs"><code class="docutils literal notranslate"><span class="pre">CellParameters.from_P1_vecs</span></code></a></li>
@@ -727,6 +731,9 @@
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="basics.html#shapes.basics.options.Layers"><code class="docutils literal notranslate"><span class="pre">Layers</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.Layers.quantity"><code class="docutils literal notranslate"><span class="pre">Layers.quantity</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.Layers.dmin_scaling"><code class="docutils literal notranslate"><span class="pre">Layers.dmin_scaling</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.Layers.rmin_scaling"><code class="docutils literal notranslate"><span class="pre">Layers.rmin_scaling</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.Layers.as_list"><code class="docutils literal notranslate"><span class="pre">Layers.as_list</span></code></a></li>
 </ul>
 </li>
@@ -738,13 +745,16 @@
 <li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeType.BALP"><code class="docutils literal notranslate"><span class="pre">ShapeType.BALP</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeType.VES"><code class="docutils literal notranslate"><span class="pre">ShapeType.VES</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeType.VESP"><code class="docutils literal notranslate"><span class="pre">ShapeType.VESP</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeType.LAT"><code class="docutils literal notranslate"><span class="pre">ShapeType.LAT</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeType.LAT2"><code class="docutils literal notranslate"><span class="pre">ShapeType.LAT2</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeType.LAT3"><code class="docutils literal notranslate"><span class="pre">ShapeType.LAT3</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeType.LCUB"><code class="docutils literal notranslate"><span class="pre">ShapeType.LCUB</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeType.LBCC"><code class="docutils literal notranslate"><span class="pre">ShapeType.LBCC</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeType.LFCC"><code class="docutils literal notranslate"><span class="pre">ShapeType.LFCC</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeType.LHCP"><code class="docutils literal notranslate"><span class="pre">ShapeType.LHCP</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeType.WAVES"><code class="docutils literal notranslate"><span class="pre">ShapeType.WAVES</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeType.BILAYER"><code class="docutils literal notranslate"><span class="pre">ShapeType.BILAYER</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeType.MONOLAYER"><code class="docutils literal notranslate"><span class="pre">ShapeType.MONOLAYER</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeType.MIX"><code class="docutils literal notranslate"><span class="pre">ShapeType.MIX</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeType.BLEBS"><code class="docutils literal notranslate"><span class="pre">ShapeType.BLEBS</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeType.DBELL"><code class="docutils literal notranslate"><span class="pre">ShapeType.DBELL</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeType.is_smiles"><code class="docutils literal notranslate"><span class="pre">ShapeType.is_smiles</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeType.is_ball"><code class="docutils literal notranslate"><span class="pre">ShapeType.is_ball</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeType.is_vesicle"><code class="docutils literal notranslate"><span class="pre">ShapeType.is_vesicle</span></code></a></li>
@@ -758,6 +768,8 @@
 <li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeType.is_waves"><code class="docutils literal notranslate"><span class="pre">ShapeType.is_waves</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeType.is_rod"><code class="docutils literal notranslate"><span class="pre">ShapeType.is_rod</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeType.is_ring"><code class="docutils literal notranslate"><span class="pre">ShapeType.is_ring</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeType.is_dbell"><code class="docutils literal notranslate"><span class="pre">ShapeType.is_dbell</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeType.is_blebs"><code class="docutils literal notranslate"><span class="pre">ShapeType.is_blebs</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeType.ishape"><code class="docutils literal notranslate"><span class="pre">ShapeType.ishape</span></code></a></li>
 </ul>
 </li>
@@ -936,7 +948,7 @@
 </li>
 <li class="toctree-l3"><a class="reference internal" href="basics.html#shapes.basics.utils.WriterHandler"><code class="docutils literal notranslate"><span class="pre">WriterHandler</span></code></a><ul>
 <li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.utils.WriterHandler.update_nmr_suffix"><code class="docutils literal notranslate"><span class="pre">WriterHandler.update_nmr_suffix</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.utils.WriterHandler.update_cavr_suffix"><code class="docutils literal notranslate"><span class="pre">WriterHandler.update_cavr_suffix</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.utils.WriterHandler.update_rmin_suffix"><code class="docutils literal notranslate"><span class="pre">WriterHandler.update_rmin_suffix</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.utils.WriterHandler.write_output"><code class="docutils literal notranslate"><span class="pre">WriterHandler.write_output</span></code></a></li>
 </ul>
 </li>

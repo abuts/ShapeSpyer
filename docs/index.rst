@@ -24,10 +24,12 @@
    example-popc-chol-gmx
    example-lips-ves-gmx
    example-dopc-etoh-gmx
+   example-blebs-gmx
    example-dppc-dlf2gmx
    example-cg-dopc-gmx
    example-popc-namd
    example-sds-dpd
+   example-api-input
    example-api-traj-dcd
    example-api-itp-psf
    example-api-cg-map

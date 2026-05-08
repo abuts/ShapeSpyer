@@ -1,0 +1,61 @@
+angle:
+  alpha: 0.0
+  theta: 0.0
+base:
+  ldpd: 0.1
+  offset:
+  - 0.0
+  - 0.0
+  - 0.0
+  origin: cog
+  sbuff: 1.0
+density:
+  names:
+  - NONE
+flags:
+  alignz: false
+  fxz: false
+  rev: false
+input:
+  base: ./configS_SDS_mi41_ball_nmr80_lr16_dm4A
+  ext: .gro
+  file: ./configS_SDS_mi41_ball_nmr80_lr16_dm4A.gro
+  path: .
+lattice:
+  nlatt:
+  - 3
+  - 3
+  - 3
+membrane:
+  nside: 10
+  zsep: 0.0
+molecule:
+  fracs: []
+  mext: []
+  mint: []
+  molids:
+  - 1
+  resnames:
+  - SDS
+output:
+  base: configL
+  ext: .gro
+  file: null
+  path: .
+shape:
+  dmin:
+  - 0.5
+  fill: rings0
+  layers:
+  - 1
+  - 1.0
+  - 1.0
+  lring: 19
+  nmols:
+  - 0
+  rmin:
+  - 1.5
+  stype: lcub
+  turns: 0
+smiles:
+  dbcis: []

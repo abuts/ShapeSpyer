@@ -52,10 +52,16 @@
 <li class="toctree-l1"><a class="reference internal" href="examples.html"><strong>Examples</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="example-sds-gmx.html"><strong>GMX: SDS micelle</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="example-sds-cta-gmx.html"><strong>GMX: SDS-CTAB mixed micelles</strong></a></li>
-<li class="toctree-l1 current"><a class="current reference internal" href="#"><strong>GMX: Aligning Lipid Tails</strong></a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#"><strong>GMX: Aligning Lipid Tails</strong></a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#motivation">Motivation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#distance-restraints">Distance restraints</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#workflow">Workflow</a></li>
+</ul>
+</li>
 <li class="toctree-l1"><a class="reference internal" href="example-popc-chol-gmx.html"><strong>GMX: Relative Placement of Lipids</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="example-lips-ves-gmx.html"><strong>GMX: Mixed Lipid Vesicle</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="example-dopc-etoh-gmx.html"><strong>GMX: DOPC vesicle in Water + Ethanol</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example-blebs-gmx.html"><strong>GMX: Generating Bleb structures</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="example-dppc-dlf2gmx.html"><strong>GMX: Inputs from DL_FIELD</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="example-cg-dopc-gmx.html"><strong>GMX: Coarse-grain DOPC Bilayer</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="example-popc-namd.html"><strong>NAMD: Planar Lipid Bilayers</strong></a></li>
@@ -102,6 +108,104 @@
 In case the user alters and/or breaks the code in iPython code blocks, <strong>reference HTML pages</strong>
 can be found in the same folder or here: <a class="reference external" href="./GMX_DPPC_Tails.html">GMX_DPPC_Tails_Tut</a></p>
 </div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>If necessary, follow the Shapespyer installation instructions:
+<a class="reference external" href="https://simnavi.gitlab.io/shapespyer.io/installation.html">https://simnavi.gitlab.io/shapespyer.io/installation.html</a></p>
+</div>
+<section id="motivation">
+<h2>Motivation<a class="headerlink" href="#motivation" title="Link to this heading"></a></h2>
+<p>For creating a usable initial structure containing lipids, be it a
+vesicle or a planar bilayer, it is beneficial to start with template
+lipid molecules in which hydrophobic (hydrocarbon) tails are initially
+brought together and, preferably, aligned with respect to each other.
+The issue is especially profound when the template lipid 3D
+configuration originates from the canonical SMILES string, where the
+lipid tails are normally spread out, as illustrated below.</p>
+<img alt="DPPC tails" src="_images/DPPC_tails.png" />
+<p>Here we describe a straightforward procedure of bringing lipid tails
+together by using <code class="docutils literal notranslate"><span class="pre">distance</span> <span class="pre">restraints</span></code> in a relatively short Gromacs
+simulation for a single (template) lipid molecule.</p>
+</section>
+<section id="distance-restraints">
+<h2>Distance restraints<a class="headerlink" href="#distance-restraints" title="Link to this heading"></a></h2>
+<p>The basic idea is to add so-called ‘distance restraints’ between
+carefully selected atom pairs on the lipid molecule. We exemplify this
+in the case of a DPPC lipid for which a modified topology file
+(<strong>DPPC_PRB.itp</strong>) contains additional section specifying the pairwise
+atom restraints as follows, see Gromacs documentation for additional
+details.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>;[ distance restraints ]
+      1     84   10     2.4  2.6  1000.00  1000.00  ; N - C216
+      1    127   10     2.4  2.6  1000.00  1000.00  ; N - C316
+     84    127   10     0.4  0.6  1000.00  1000.00  ; C216 - C316
+     78    121   10     0.4  0.6  1000.00  1000.00  ; C214 - C314
+     72    115   10     0.4  0.6  1000.00  1000.00  ; C212 - C312
+     66    109   10     0.4  0.6  1000.00  1000.00  ; C210 - C310
+</pre></div>
+</div>
+</section>
+<section id="workflow">
+<h2>Workflow<a class="headerlink" href="#workflow" title="Link to this heading"></a></h2>
+<p>The simulation workflow is virtually the same as is normal for
+pre-equilibration with position restraints.</p>
+<p>Switch to <code class="docutils literal notranslate"><span class="pre">shapespyer/examples/GMX_DPPC_tails</span></code>. The necessary input
+files are found in <code class="docutils literal notranslate"><span class="pre">./inp</span></code>, whereas the topology (<code class="docutils literal notranslate"><span class="pre">*.itp</span></code>) files are
+located in <code class="docutils literal notranslate"><span class="pre">./toppar</span></code>.</p>
+<p>Start with a single DPPC molecule in <code class="docutils literal notranslate"><span class="pre">DPPC1.gro</span></code> and solvate it in
+water without adding any ionic species (unnecessary for a zwitterionic
+lipid).</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&gt; cp inp/DPPC1.gro ./
+
+&gt; gmx-setup-equil DPPC1.gro DPPC 130
+
+&gt; ls
+DPPC1.gro  DPPC1-wspce.gro  DPPC1-wTIP3.gro  DPPC1-wTIP3.top toppar
+</pre></div>
+</div>
+<p>Now you can run a restrained pre-equilibration simulation in 4 stages
+(using 8 logical CPU cores in total).</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&gt; cp inp/DPPC1-wTIP3*.mdp ./
+
+&gt; gmx-equilibrate DPPC1-wTIP3 0 3 8
+</pre></div>
+</div>
+<p>The latter command will iterate through four stages (one energy
+minimization, two NVT and one NPT), after which the results will be
+stored in subdirs: <code class="docutils literal notranslate"><span class="pre">eq0</span></code>, <code class="docutils literal notranslate"><span class="pre">eq1</span></code>, <code class="docutils literal notranslate"><span class="pre">eq2</span></code> and <code class="docutils literal notranslate"><span class="pre">eq3</span></code>. The trajectory
+files (<code class="docutils literal notranslate"><span class="pre">eq?/DPPC1-wTIP3-eq?.xtc</span></code>) will contain plenty of lipid
+conformations to choose from for the initial template DPPC 3D structure.</p>
+<p><strong>NOTE:</strong> You can view the trajectories and check the relevant distances
+between C-atoms on the two DPPC tails in VMD (a simulation visualisation
+software), from where you can also store the chosen conformation to a
+separate GRO file.</p>
+<p>Below you can use NGLView to visualise the final conformations obtained
+at each of the stages (merely change the stage index in the GRO
+path/file name).</p>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">nglview</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nv</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">nglview</span><span class="w"> </span><span class="kn">import</span> <span class="n">NGLWidget</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">nglview.datafiles</span><span class="w"> </span><span class="kn">import</span> <span class="n">GRO</span>
+<span class="c1"># layout control</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ipywidgets</span><span class="w"> </span><span class="kn">import</span> <span class="n">Layout</span><span class="p">,</span> <span class="n">Box</span>
+
+<span class="c1"># box_layout = Layout(display=&#39;flex&#39;,</span>
+<span class="c1">#                     flex_flow=&#39;column&#39;,</span>
+<span class="c1">#                     width=&#39;100%&#39;) #save the box_layout for all visualisations</span>
+
+<span class="n">view</span> <span class="o">=</span> <span class="n">nv</span><span class="o">.</span><span class="n">show_structure_file</span><span class="p">(</span><span class="s1">&#39;eq1/DPPC1-wTIP3-eq1.gro&#39;</span><span class="p">,</span> <span class="n">gui</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="c1"># uncomment next line if the GUI menus don&#39;t pop up!</span>
+<span class="c1"># view.gui_style = &quot;NGL&quot;</span>
+
+<span class="c1">#view.control.spin([0, 0, 1], np.pi)</span>
+<span class="c1">#view.control.spin([0, 0.7071, 0.7071], np.pi)</span>
+<span class="n">view</span>
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>NGLWidget()
+</pre></div>
+</div>
+</section>
 </section>
 
 

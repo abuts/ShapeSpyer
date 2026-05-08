@@ -185,7 +185,7 @@ and (o) store output configuration files;
 will contain the coordinates of all the generated molecules placed in the requested (ring)
 configuration;
 
-**-s** stands for the *shape* specification, which takes **ring** as an argument in this case;
+**-s** stands for the *stype* (shape type) specification, which takes **ring** as an argument in this case;
 
 **-r** stands for the *residue name(s)* to be found and matched in the input configuration file
 (**SDS** in this case);
@@ -217,7 +217,7 @@ Compare this configuration with the one generated for the second SDS sample inpu
 
 .. code-block:: text
 
-  $ shape --dio=inp,out -i SDS-single2.gro -o config2 -x .gro --shape='ring' -r SDS -l 16 > shape_ring_for_SDS-single2_l16.log
+  $ shape --dio=inp,out -i SDS-single2.gro -o config2 -x .gro -s 'ring' -r SDS -l 16 > shape_ring_for_SDS-single2_l16.log
 
 a) In the XY plane (from above):
 
@@ -240,8 +240,8 @@ the molecules' thickness in Z dimension, even when the original molecular config
 
 .. code-block:: text
 
-  $ shape --dio=inp,out -i SDS-single1.gro -o config1 -x .gro --shape='ring' -r SDS -l 16 --fxz > shape_ring_for_SDS-single1_l16_fxz.log
-  $ shape --dio=inp,out -i SDS-single2.gro -o config2 -x .gro --shape='ring' -r SDS -l 16 --fxz > shape_ring_for_SDS-single2_l16_fxz.log
+  $ shape --dio=inp,out -i SDS-single1.gro -o config1 -x .gro -s 'ring' -r SDS -l 16 --fxz > shape_ring_for_SDS-single1_l16_fxz.log
+  $ shape --dio=inp,out -i SDS-single2.gro -o config2 -x .gro -s 'ring' -r SDS -l 16 --fxz > shape_ring_for_SDS-single2_l16_fxz.log
 
 a) Sample 1 along the Z axiz:
 
@@ -259,7 +259,7 @@ Compare the previous configurations with the outcome of the following command:
 
 .. code-block:: text
 
-  $ shape --dio=inp,out -i config_SO4C12_smiles_az.gro -o configS -x .gro --shape='ring' -r SDS -l 16 --mint=41 --mext=0 > shape_ring_for_SO4C12-smiles_lr16_mint41.log
+  $ shape --dio=inp,out -i config_SO4C12_smiles_az.gro -o configS -x .gro -s 'ring' -r SDS -l 16 --mint=41 --mext=0 > shape_ring_for_SO4C12-smiles_lr16_mint41.log
 
 a) In the XY plane (from above):
 

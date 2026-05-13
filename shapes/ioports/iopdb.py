@@ -162,15 +162,21 @@ class pdbFile(ioFile):
             f"Reading PDB file '{self._fname}' "
             f"from line # {str(self._lnum)} (file is_open = {self.is_open()})..."
         )
-
         line = ""
         nrems = 0
-        isread  = True
+        isread = True
         iscryst = False
+
         if self._lnum == 0:
             line = self._fio.readline().rstrip()
-            while line[:6] in {"HEADER", "TITLE ", "REMARK"}:
-                # if "REMARK" in line: # checking if the file starts with comments
+
+            # Skip blank lines, if any
+            while line == "":
+                self._lnum += 1
+                line = self._fio.readline().rstrip()
+
+            # Read optional PDB header/title/remark records
+            while line.startswith(("HEADER", "TITLE", "REMARK")):
                 self._remark += line[9:].lstrip() + " "
                 self._lnum += 1
                 nrems += 1
@@ -178,41 +184,35 @@ class pdbFile(ioFile):
                 rems.append(line[9:].lstrip())
                 line = self._fio.readline().rstrip()
                 isread = False
-            if line[:5] == "CRYST":
+
+            # Read optional CRYST/CRYST1 box record
+            if line.startswith(("CRYST1", "CRYST")):
                 nrems += 1
                 self._lnum += 1
+
                 ldims = line[6:].split()
-                #logger.debug(f"Reading CRYST1: {ldims}")
-                # MS: convert dims size (unit cube) from Angstroems to nm,
-                # MS: but keep angles in degrees
+
                 for lb in range(3):
                     dims[lb] = float(ldims[lb]) * lenscale
-                    #dims.append(float(ldims[lb])*(lenscale if lb < 3 else 1.0))
-                #for lb in range(min(6,len(ldims))):
-                for lb in range(3):
-                    angs[lb] = float(ldims[lb+3])
-                    #dims.append(float(ldims[lb])*(lenscale if lb < 3 else 1.0))
 
-                # if len(ldims) > 6:
-                #     lb = line.rfind(str(ldims[5])) + len(str(ldims[5]))
-                #     dims.append(line[lb:])
+                for lb in range(3):
+                    angs[lb] = float(ldims[lb + 3])
+
                 logger.info(f"PDB CRYST (dims): '{dims}'")
+
                 line = self._fio.readline().rstrip()
                 isread = False
                 iscryst = True
+
                 cell.dims_from_vec(dims)
                 cell.angs_from_vec(angs)
                 cell.validate()
 
-        if nrems == 0:
-            # logger.error(f"No HEADER found in PDB file '{self._fname}' "
-            #              f"- FULL STOP!!!")
-            raise Exception(f"No HEADER found in PDB file '{self._fname}' "
-                            f"- FULL STOP!!!")
-        elif not iscryst:
-            logger.warning(f"No CRYST record found in PDB file '{self._fname}' "
-                           f"- cell dimensions will be estimated based "
-                           f"on bounding box!")
+        if not iscryst:
+            logger.warning(
+                f"No CRYST record found in PDB file '{self._fname}' "
+                f"- cell dimensions will be estimated based on bounding box!"
+            )
 
         # AB: Replicating logger messages with prints below (commented out)
         # AB: to make them visible in Jupyter notebooks (iPython).
@@ -639,15 +639,20 @@ class pdbFile(ioFile):
                     nlines += 1
                     natms += 1
                     # iprn = natms % 100000
+                    atom = mols[m][k][i]
 
-                    avec = mols[m][k][i].rvec * lenscale
+                    avec = atom.rvec * lenscale
                     # round tiny negative coordinates up to zero and avoid printing -0.0
                     rvec = [0.0 if abs(rv) < TINY else round(rv, 3) for rv in avec]
+
+                    out_resnm = getattr(atom, "resname", resnm)
+                    out_resid = getattr(atom, "resid", resid)
+
                     line = "ATOM  " + '{:>5}{:>5}'.format((natms % 100000),
-                           mols[m][k][i].name) + \
-                           '{:>5} {:>4}'.format(resnm, (resid % 100000)) + \
-                           ''.join('{:>12.3f}{:>8.3f}{:>8.3f}'.format(*rvec))
-                    #" " + '{:>5}{:>4}'.format(resnm, resid) + ''.join('{:>12.3f}{:>8.3f}{:>8.3f}'.format(*rvec))
+                        atom.name) + \
+                        '{:>5} {:>4}'.format(out_resnm, (out_resid % 100000)) + \
+                        ''.join('{:>12.3f}{:>8.3f}{:>8.3f}'.format(*rvec))
+                        #" " + '{:>5}{:>4}'.format(resnm, resid) + ''.join('{:>12.3f}{:>8.3f}{:>8.3f}'.format(*rvec))
                     self._fio.write(line + "\n")
 
                     # logger.debug("File '"+self._fname+"' : successfully written n_lines = "+str(nlines)+ \

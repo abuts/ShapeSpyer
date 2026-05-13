@@ -105,6 +105,16 @@ class pdbFile(ioFile):
         lenscale = inp_data["lscale"]
         solvbuff = inp_data["sbuff"] if "sbuff" in inp_data.keys() else 0.0
 
+        mol_mode = inp_data.get("mol_mode", "by_residue")
+        mol_name = inp_data.get("mol_name", None)
+        keep_resinfo = inp_data.get("keep_resinfo", True)
+
+        is_protein_mode = mol_mode == "protein"
+
+        if is_protein_mode and mol_name is None:
+            mol_name = "PROT"
+
+
         is_input_cell = cell.is_proper()
         if not is_input_cell:
             # logger.warning(f"\nIll-defined input cell {cell} -> proper: "
@@ -280,12 +290,23 @@ class pdbFile(ioFile):
                 resnm = line[16:21].strip()
                 is_another = resnm != resnp  # another molecular species
 
+                if is_protein_mode:
+                    group_resnm = mol_name
+                else:
+                    group_resnm = resnm
+
                 # logger.debug(f"Read-in resix = "+str(resix)+", resnm = "+resnm+"")
 
-                if is_another or resix != resip:
+                if is_protein_mode:
+                    start_new_molecule = (mmols == 0)
+                else:
+                    start_new_molecule = (is_another or resix != resip)
+
+                if start_new_molecule:
+
                     # another molecule / residue found in input
                     is_molin = (
-                        resnm in resnames
+                        group_resnm  in resnames
                         or resname == "ALL"
                         or (resname == "ANY" and resix in resids)
                     )
@@ -298,11 +319,11 @@ class pdbFile(ioFile):
                             if nmols > 0:
                                 logger.debug(f"In total(1) {nmols} '{resin}' molecule(s)"
                                             f" of {natms} atom(s) found ... ")
-                            if len(molnm) > 0 and resnm in molnm:
+                            if len(molnm) > 0 and group_resnm in molnm:
                                 # AB: a previously encountered molecular species
                                 is_newspec = False
-                                resin = resnm
-                                mspec = molnm.index(resnm)
+                                resin = group_resnm
+                                mspec = molnm.index(group_resnm)
                                 nmols = mnmol[mspec]
                                 logger.debug(
                                     f"Extending MoleculeSet  '{resnm}' "
@@ -313,15 +334,15 @@ class pdbFile(ioFile):
                             else:
                             # AB: another molecular species encountered
                                 is_newspec = True
-                                resin = resnm
-                                molnm.append(resnm)
+                                resin = group_resnm
+                                molnm.append(group_resnm)
                                 if natms > 0:
                                     mnatm.append(natms)
                                     natms = 0
                                 mnmol.append(nmols)
                                 nmols = 0
                                 mspec += 1
-                                mols.append(MolSet(mspec, 0, sname=resnm, stype='input'))
+                                mols.append(MolSet(mspec, 0, sname=group_resnm, stype='input'))
                                 logger.debug(
                                     f"Adding new MoleculeSet '{resnm}' "
                                     f"to the input list, "
@@ -329,7 +350,7 @@ class pdbFile(ioFile):
                                     # f" =?= {mols[mspec].nitems + 1}"
                                 )
                         nmols += 1
-                        mols[mspec].addItem(Molecule(nmols-1, resnm, "input"))
+                        mols[mspec].addItem(Molecule(nmols-1, group_resnm, "input"))
                         mlast = len(mols[mspec].items) - 1
                         mmols += 1
 
@@ -356,12 +377,20 @@ class pdbFile(ioFile):
                     axyz.append(avec)
 
                     # MS: convert atom coordinates from angstroms to nm for assignment
-                    mols[mspec].items[mlast].addItem(
-                        Atom(aname, atype, aindx=natms, arvec=avec)
+                    atom = Atom(aname, atype, aindx=natms, arvec=avec)
+
+                    if keep_resinfo:
+                        atom.resname = resnm
+                        atom.resid = resix
+                        atom.chainid = line[21].strip()
+                        atom.pdb_index = int(line[6:11].strip())
+
+                    mols[mspec].items[mlast].addItem(atom)
+
                             # arvec=lenscale * Vec3(
                             #     float(latm[0]), float(latm[1]), float(latm[2])
                             # ),)
-                    )
+                   # )
 
                     # AB: the outputs below were mostly for testing purposes
                     # if nmols <= nout:

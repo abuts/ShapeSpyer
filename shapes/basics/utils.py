@@ -1180,8 +1180,17 @@ class Generator:
         self.writer_handler.update_nmr_suffix(self.mols_total)
 
     def _gen_bilayer(self) -> None:
+        protein_molset = None
+        lipid_mols_in = []
+
+        for mset in self.mols_in:
+            if mset.items[0].name == "PROT":
+                protein_molset = mset
+            else:
+                lipid_mols_in.append(mset)
+
         shape = Layer(
-            mols_inp=self.mols_in,
+            mols_inp=lipid_mols_in,
             mols_out=self.mols_out,
             nside=self.opts.membrane.nside,
             layer_type="bilayer",
@@ -1191,12 +1200,32 @@ class Generator:
             zsep=self.opts.membrane.zsep,
             dmin=self.opts.shape.dmin,
             layer_type="bilayer",
+            mols_inp=lipid_mols_in,
+            mols_out=self.mols_out,
             frcs=self.opts.molecule.norm_fracs,
         )
 
+        if protein_molset is not None:
+            shape.add_protein(
+                protein_molset=protein_molset,
+                mols_out=self.mols_out,
+                center_xy=True,
+                zshift=0.0,
+                name="PROT",
+            )
+
     def _gen_monolayer(self) -> None:
+        protein_molset = None
+        lipid_mols_in = []
+
+        for mset in self.mols_in:
+            if mset.items[0].name == "PROT":
+                protein_molset = mset
+            else:
+                lipid_mols_in.append(mset)
+
         shape = Layer(
-            mols_inp=self.mols_in,
+            mols_inp=lipid_mols_in,
             mols_out=self.mols_out,
             nside=self.opts.membrane.nside,
             layer_type="monolayer",
@@ -1206,8 +1235,19 @@ class Generator:
             zsep=self.opts.membrane.zsep,
             dmin=self.opts.shape.dmin,
             layer_type="monolayer",
+            mols_inp=lipid_mols_in,
+            mols_out=self.mols_out,
             frcs=self.opts.molecule.norm_fracs,
         )
+
+        if protein_molset is not None:
+            shape.add_protein(
+                protein_molset=protein_molset,
+                mols_out=self.mols_out,
+                center_xy=True,
+                zshift=0.0,
+                name="PROT",
+            )
 
     def _gen_lattice(self) -> None:
         shape = Lattice(

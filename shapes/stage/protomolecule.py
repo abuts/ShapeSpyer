@@ -98,6 +98,8 @@ class Molecule(AtomSet):
                 kwargs.pop('isMolPBC')
 
         super(Molecule, self).__init__(*args, **kwargs)
+        # Residue hierarchy
+        self.residues = []
         # AB: molecule index (in a Molecule set)
         self.indx = mindx
         self.bone_int = self.bone_end
@@ -2684,6 +2686,39 @@ class Molecule(AtomSet):
     # [ dihedrals ]
     # ; ai	aj	ak	al	funct	phi0	cp	mult
     # ; ...
+
+    def build_residues(self):
+
+        from shapes.stage.protoresidue import Residue
+
+        residue_map = {}
+        residue_order = []
+
+        for atom in self.items:
+ 
+            resname = getattr(atom, "resname", "UNK")
+            resid = getattr(atom, "resid", -1)
+            chainid = getattr(atom, "chainid", "")
+
+            key = (chainid, resid, resname)
+
+            if key not in residue_map:
+
+                residue = Residue(
+                    resid=resid,
+                    resname=resname,
+                    chainid=chainid
+                )
+
+                residue_map[key] = residue
+                residue_order.append(key)
+
+            residue_map[key].addItem(atom)
+
+        self.residues = [
+            residue_map[k] for k in residue_order
+        ]
+
 
     def writeITP(self, fname: str = "") -> None:
         """

@@ -144,7 +144,6 @@ class pdbFile(ioFile):
             mols = []
         elif not isinstance(mols, list):
             raise TypeError(f"Invalid type for 'mols' list : {type(mols)}")
-
         if not self.is_open():
             self.open(fmode="r")
             logger.debug(f" Ready for reading PDB file '{self._fname}' ...")
@@ -495,6 +494,11 @@ class pdbFile(ioFile):
         #                 f"ortho: {cell.is_orthorhombic()}")
 
         # logger.debug(f"{inp_data}")
+        if is_protein_mode:
+            for mset in mols:
+                if mset.name == mol_name:
+                    for mol in mset.items:
+                        mol.build_residues()
 
         if is_close:
             self.close()

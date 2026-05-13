@@ -489,4 +489,115 @@ class Layer(object):
 
     # end of create_monolayer0()
 
+
+    def add_protein(
+        self,
+        protein_molset,
+        mols_out,
+        center_xy=True,
+        zshift=0.0,
+        name="PROT",
+    ):
+        """
+        Add one protein molecule to an existing layer output.
+
+        Parameters
+        ----------
+        protein_molset
+            MoleculeSet containing the protein molecule.
+        mols_out
+            Existing output MoleculeSet list from Layer.make().
+        center_xy
+            If True, move protein XY center to the layer XY center.
+        zshift
+            Shift protein along z.
+        name
+            Output molecule-set name for the protein.
+        """
+
+        if protein_molset is None or len(protein_molset) == 0:
+            raise ValueError("protein_molset is empty")
+
+        protein = protein_molset[0]
+
+        # Determine current layer XY extent from output molecules
+        xs = []
+        ys = []
+
+        for mset in mols_out:
+            for mol in mset:
+                for atom in mol:
+                    xs.append(atom.rvec[0])
+                    ys.append(atom.rvec[1])
+
+        if len(xs) == 0:
+            raise ValueError("mols_out is empty; build the layer before adding protein")
+
+        layer_cx = 0.5 * (min(xs) + max(xs))
+        layer_cy = 0.5 * (min(ys) + max(ys))
+
+        # Determine protein center
+        px = [atom.rvec[0] for atom in protein]
+        py = [atom.rvec[1] for atom in protein]
+        pz = [atom.rvec[2] for atom in protein]
+
+        prot_cx = 0.5 * (min(px) + max(px))
+        prot_cy = 0.5 * (min(py) + max(py))
+
+        dx = layer_cx - prot_cx if center_xy else 0.0
+        dy = layer_cy - prot_cy if center_xy else 0.0
+        dz = zshift
+
+        # Find / create output MoleculeSet for protein
+        prot_out = None
+        for mset in mols_out:
+            if mset.name == name:
+                prot_out = mset
+                break
+
+        if prot_out is None:
+            prot_out = MoleculeSet(len(mols_out), 0, sname=name, stype="output")
+            mols_out.append(prot_out)
+
+        new_mol = Molecule(
+            mindx=prot_out.nitems,
+            aname=name,
+            atype="output",
+        )
+
+        natms = sum(len(mol) for mset in mols_out for mol in mset)
+
+        for atom in protein:
+            new_atom = Atom(
+                aname=atom.name,
+                atype=atom.type,
+                aindx=natms,
+                arvec=Vec3(
+                    atom.rvec[0] + dx,
+                    atom.rvec[1] + dy,
+                    atom.rvec[2] + dz,
+                ),
+            )
+
+            # Preserve protein residue metadata
+            if hasattr(atom, "resname"):
+                new_atom.resname = atom.resname
+            if hasattr(atom, "resid"):
+                new_atom.resid = atom.resid
+            if hasattr(atom, "chainid"):
+                new_atom.chainid = atom.chainid
+            if hasattr(atom, "pdb_index"):
+                new_atom.pdb_index = atom.pdb_index
+
+            new_mol.addItem(new_atom)
+            natms += 1
+
+        if hasattr(new_mol, "build_residues"):
+            new_mol.build_residues()
+
+        prot_out.addItem(new_mol)
+
+        return prot_out
+
+
 # end of class Layer(object)

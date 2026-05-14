@@ -10,7 +10,7 @@ import uuid
 import warnings
 from enum import Enum
 from pathlib import Path
-from typing import Any, Literal, TypeAlias, TypeVar
+from typing import Any, Literal, Self, TypeAlias, TypeVar
 
 logger = logging.getLogger("__main__")
 
@@ -71,16 +71,16 @@ class BaseItem:
             are not defined in the _attr_param_map, a warning will be issued indicating that some
             attributes were not assigned.
         """
-        
+
         super().__init__()
         if name is None:
             self._name = f"{self.__class__.__name__[:3]}{str(uuid.uuid4())[-12:]}"
         else:
             self._name = str(name)
         if kwargs:
-            warnings.warn(
-                f"While initializing {self._name} some attributes were not assigned: {kwargs}"
-            )
+            err_msg = (f"While initializing {self._name} "
+                       f"some attributes were not assigned: {kwargs}")
+            warnings.warn(err_msg, stacklevel=2)
 
     def __str__(self) -> str:
         """Return a string representation of the object.
@@ -107,8 +107,8 @@ class BaseItem:
             A string in the format "<ClassName>(<items>)".
         """
         attrs = ", ".join(
-            f"{param}={getattr(self, attr)}" 
-            for attr, param 
+            f"{param}={getattr(self, attr)}"
+            for attr, param
             in self._attr_param_map.items()
         )
         return f"{type(self).__module__}.{type(self).__qualname__}({attrs})"
@@ -123,7 +123,40 @@ class BaseItem:
                 hashing_info.add(str(getattr(self, attr_name)))
         return hash(frozenset(hashing_info))
 
-    def __eq__(self, other: Any) -> bool:
+    @staticmethod
+    def _compare_collection_attr(
+            self_attr: Any,
+            other_attr: Any,
+            keys: tuple[str, ...] | tuple[int, ...]
+        ) -> bool:
+        """Compare collection attributes for equality.
+
+        Parameters
+        ----------
+        self_attr : Any
+            The attribute from the first object to compare.
+        other_attr : Any
+            The attribute from the second object to compare.
+        keys : tuple[str, ...] | tuple[int, ...]
+            Keys or indices to compare within the collections.
+
+        Returns
+        -------
+        bool
+            True if collections are equal at the specified keys, False otherwise.
+        """
+        if len(self_attr) != len(other_attr):
+            return False
+        for key in keys:
+            if isinstance(self_attr[key], Path):
+                continue
+            if isinstance(other_attr[key], Path):
+                continue
+            if self_attr[key] != other_attr[key]:
+                return False
+        return True
+
+    def __eq__(self, other: object) -> bool:
         """Equality comparison method override for general use."""
         if not isinstance(self, type(other)):
             return False
@@ -137,25 +170,11 @@ class BaseItem:
             if isinstance(self_attr, Path) or isinstance(other_attr, Path):
                 continue
             elif isinstance(self_attr, dict) and isinstance(other_attr, dict):
-                if len(self_attr) != len(other_attr):
-                    return False
-                for key in self_attr.keys():
-                    if isinstance(self_attr[key], Path):
-                        continue
-                    if isinstance(other_attr[key], Path):
-                        continue
-                    if self_attr[key] != other_attr[key]:
-                        return False
+                keys = tuple(self_attr.keys())
+                return self._compare_collection_attr(self_attr, other_attr, keys)
             elif hasattr(self_attr, "__iter__") and hasattr(other_attr, "__iter__"):
-                if len(self_attr) != len(other_attr):
-                    return False
-                for idx in range(len(self_attr)):
-                    if isinstance(self_attr[idx], Path):
-                        continue
-                    if isinstance(other_attr[idx], Path):
-                        continue
-                    if self_attr[idx] != other_attr[idx]:
-                        return False
+                keys = tuple(range(len(self_attr)))
+                return self._compare_collection_attr(self_attr, other_attr, keys)
             else:
                 return getattr(self, attr_name) == getattr(other, attr_name)
         return True
@@ -179,14 +198,16 @@ class BaseItem:
         try:
             module = __import__(module_name, globals(), locals(), [class_name], 0)
         except ImportError as e:
-            raise ImportError(f"Could not import module {module_name}") from e
+            err_msg = f"Could not import module {module_name}"
+            raise ImportError(err_msg) from e
 
         if not hasattr(module, class_name):
-            raise ValueError(f"Class {class_name} not found in module {module_name}.")
+            err_msg = f"Class {class_name} not found in module {module_name}."
+            raise ValueError(err_msg)
 
         return getattr(module, class_name)
 
-    def _serialize_attr_value(self, attr_value: Any, skip_id: bool = False) -> SerializedObj:
+    def _serialize_attr_value(self, attr_value: Any, *, skip_id: bool = False) -> SerializedObj:
         """Serialize an attribute value for the serialized representation of the
         object.
 
@@ -223,21 +244,22 @@ class BaseItem:
             ser_data = str(attr_value)
 
         elif isinstance(attr_value, (list, tuple, set)):
-            ser_data = [self._serialize_attr_value(item, skip_id) for item in attr_value]
+            ser_data = [self._serialize_attr_value(item, skip_id=skip_id) for item in attr_value]
 
         elif isinstance(attr_value, dict):
             for key in attr_value.keys():
                 if not isinstance(key, (str, int, float)):
-                    raise ValueError(
-                        f"Can't serialize dict with atypical keys: {type(key).__name__}"
-                    )
+                    err_msg = f"Can't serialize dict with atypical keys: {type(key).__name__}"
+                    raise TypeError(err_msg)
             ser_data = {
-                key: self._serialize_attr_value(val, skip_id) for key, val in attr_value.items()
+                key: self._serialize_attr_value(val, skip_id=skip_id)
+                for key, val in attr_value.items()
             }
         elif isinstance(attr_value, (str, int, float)) or attr_value is None:
             ser_data = attr_value
         else:
-            raise ValueError(f"Unexpected type {type(attr_value).__name__} to serialize")
+            err_msg = f"Unexpected type {type(attr_value).__name__} to serialize"
+            raise ValueError(err_msg)
 
         attr_dict: SerializedObj = {"dtype": attr_type, "data": ser_data}
         if attr_module is not None:
@@ -245,7 +267,7 @@ class BaseItem:
 
         return attr_dict
 
-    def to_dict(self, skip_id: bool = False) -> SerializedObj:
+    def to_dict(self, *, skip_id: bool = False) -> SerializedObj:
         """Serialize the object to a dictionary representation.
 
         This method constructs a dictionary representation of the object, including its type
@@ -282,16 +304,18 @@ class BaseItem:
 
         for attr_name, parameter in self._attr_param_map.items():
             if not hasattr(self, attr_name):
-                raise KeyError(
+                err_msg = (
                     f"Object '{self}' does not have the attribute '{attr_name}' "
                     "which was listed for serialization"
                 )
+                raise KeyError(err_msg)
 
             attr_value = getattr(self, attr_name)
             try:
-                attr_dict = self._serialize_attr_value(attr_value, skip_id)
+                attr_dict = self._serialize_attr_value(attr_value, skip_id=skip_id)
             except ValueError as ve:
-                raise ValueError(f"Failed to serialize {attr_name} in {self}") from ve
+                err_msg = f"Failed to serialize {attr_name} in {self}"
+                raise ValueError(err_msg) from ve
 
             obj_data[parameter] = attr_dict
 
@@ -299,8 +323,8 @@ class BaseItem:
 
     @classmethod
     def _deserialize_attr_value(
-        cls, 
-        attr_value: SerializedObj, 
+        cls,
+        attr_value: SerializedObj,
         obj_map: dict[str, Any] | None = None
     ) -> Any:
         """Deserialize an attribute value from its serialized representation.
@@ -345,12 +369,14 @@ class BaseItem:
 
         elif issubclass(attr_cls, Enum):
             if not isinstance(attr_data, int):
-                raise ValueError(f"Expected serialized int value for attr_dtype {attr_dtype}")
+                err_msg = f"Expected serialized int value for attr_dtype {attr_dtype}"
+                raise TypeError(err_msg)
             deser_value = attr_cls(attr_data)
 
         elif issubclass(attr_cls, Path):
             if not isinstance(attr_data, str):
-                raise ValueError(f"Expected serialized str value for attr_dtype {attr_dtype}")
+                err_msg = f"Expected serialized str value for attr_dtype {attr_dtype}"
+                raise TypeError(err_msg)
             deser_value = attr_cls(attr_data)
 
         elif issubclass(attr_cls, (list, tuple, set)):
@@ -360,27 +386,30 @@ class BaseItem:
 
         elif issubclass(attr_cls, dict):
             if not isinstance(attr_data, dict):
-                raise ValueError(f"Expected serialized dict value for attr_dtype {attr_dtype}")
+                err_msg = f"Expected serialized dict value for attr_dtype {attr_dtype}"
+                raise TypeError(err_msg)
             deser_value = {
                 key: cls._deserialize_attr_value(val, obj_map) for key, val in attr_data.items()
             }
 
         elif issubclass(attr_cls, (int, float, str)):
             if not isinstance(attr_data, (int, float, str)):
-                raise ValueError(f"Expected int or float or str value for attr_dtype {attr_dtype}")
+                err_msg = f"Expected int or float or str value for attr_dtype {attr_dtype}"
+                raise TypeError(err_msg)
             deser_value = attr_cls(attr_data)
 
         else:
-            raise ValueError(f"Unexpected dtype {attr_cls} for attribute {attr_value}")
+            err_msg = f"Unexpected dtype {attr_cls} for attribute {attr_value}"
+            raise TypeError(err_msg)
 
         return deser_value
 
     @classmethod
     def from_dict(
-        cls: type[TBaseItem], 
-        ser_data: SerializedObj, 
+        cls,
+        ser_data: SerializedObj,
         obj_map: dict[str, Any] | None = None
-    ) -> TBaseItem:
+    ) -> Self:
         """Deserialize an object from its serialized dictionary representation.
 
         This method reconstructs an object from its serialized representation, which includes type
@@ -420,10 +449,11 @@ class BaseItem:
             if serialize_id in obj_map:
                 deser_obj = obj_map[serialize_id]
                 if deser_obj is None:
-                    raise ValueError(
+                    err_msg = (
                         f"Found a cyclic dependency in ser_data. Object {deser_obj} "
                         f"multiple in {ser_data}"
                     )
+                    raise ValueError(err_msg)
                 return deser_obj
             obj_map[serialize_id] = None
 
@@ -432,14 +462,16 @@ class BaseItem:
 
         deser_cls = cls._import_class(dtype, module)
         if deser_cls != cls:
-            raise ValueError(
+            err_msg = (
                 f"Provided data is supposed to serialize {dtype} class, but was passed"
                 f" to {cls.__name__}. Pick the fitting class or use other data"
             )
+            raise ValueError(err_msg)
 
         data: dict[str, SerializedObj] = ser_data["data"]
         if not isinstance(data, dict):
-            raise ValueError(f"Unexpected data composition. Expected dict, got {type(data)}")
+            err_msg = f"Unexpected data composition. Expected dict, got {type(data)}"
+            raise TypeError(err_msg)
 
         kwargs = {}
         for attr_name, attr_value in data.items():
@@ -493,7 +525,7 @@ class BaseItem:
             are their corresponding parameter names.
         """
         attrs = {}
-        for attr_name in self.__dir__():
+        for attr_name in dir(self):
             if attr_name.startswith("_"):
                 continue
             try:

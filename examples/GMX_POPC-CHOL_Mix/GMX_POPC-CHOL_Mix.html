@@ -3,7 +3,7 @@
 <html lang="en">
 <head><meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>GMX_POPC-CHOL_Mix</title><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
+<title>GMX_POPC-CHOL_Mix2</title><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
 <style type="text/css">
     pre { line-height: 125%; }
 td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
@@ -7570,7 +7570,19 @@ First, we generate a ring with inner radius = 2.0 nm, using defaults.</p>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>config_POPC-CHOL_ring_lr25_cr20A.gro
+<pre>config_POPC-CHOL_mi87-70_mx0-2_ring_lr25_cr20A_rev.gro
+config_POPC-CHOL_mi87-70_mx0-2_ring_lr25_cr20A_rev.gro.inp.yaml
+config_POPC-CHOL_mi87-70_mx0-2_ring_lr25_cr20A_rev.gro.log
+config_POPC-CHOL_mi87-70_mx0-2_ring_lr25_cr20A_rev.gro.yaml
+config_POPC-CHOL_mi87-70_mx19-2_ring_lr25_cr20A_rev.gro
+config_POPC-CHOL_mi87-70_mx19-2_ring_lr25_cr20A_rev.gro.inp.yaml
+config_POPC-CHOL_mi87-70_mx19-2_ring_lr25_cr20A_rev.gro.log
+config_POPC-CHOL_mi87-70_mx19-2_ring_lr25_cr20A_rev.gro.yaml
+config_POPC-CHOL_mi87-70_mx29-2_ring_lr31_cr25A_fxz_rev.gro
+config_POPC-CHOL_mi87-70_mx29-2_ring_lr31_cr25A_fxz_rev.gro.inp.yaml
+config_POPC-CHOL_mi87-70_mx29-2_ring_lr31_cr25A_fxz_rev.gro.log
+config_POPC-CHOL_mi87-70_mx29-2_ring_lr31_cr25A_fxz_rev.gro.yaml
+config_POPC-CHOL_ring_lr25_cr20A.gro
 config_POPC-CHOL_ring_lr25_cr20A.gro.inp.yaml
 config_POPC-CHOL_ring_lr25_cr20A.gro.log
 config_POPC-CHOL_ring_lr25_cr20A.gro.yaml
@@ -7594,9 +7606,9 @@ config_POPC-CHOL_ring_lr25_cr20A.gro.yaml
 <span class="c1"># layout control</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">ipywidgets</span><span class="w"> </span><span class="kn">import</span> <span class="n">Layout</span><span class="p">,</span> <span class="n">Box</span>
 
-<span class="c1"># box_layout = Layout(display='flex',</span>
-<span class="c1">#                     flex_flow='column',</span>
-<span class="c1">#                     width='100%') #save the box_layout for all visualisations</span>
+<span class="n">box_layout</span> <span class="o">=</span> <span class="n">Layout</span><span class="p">(</span><span class="n">display</span><span class="o">=</span><span class="s1">'flex'</span><span class="p">,</span>
+                    <span class="n">flex_flow</span><span class="o">=</span><span class="s1">'column'</span><span class="p">,</span>
+                    <span class="n">width</span><span class="o">=</span><span class="s1">'100%'</span><span class="p">)</span> <span class="c1">#save the box_layout for all visualisations</span>
 
 <span class="n">view</span> <span class="o">=</span> <span class="n">nv</span><span class="o">.</span><span class="n">show_structure_file</span><span class="p">(</span><span class="s1">'config_POPC-CHOL_ring_lr25_cr20A.gro'</span><span class="p">,</span> <span class="n">gui</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="c1"># uncomment next line if the GUI menus don't pop up!</span>
@@ -7662,11 +7674,9 @@ config_POPC-CHOL_ring_lr25_cr20A.gro.yaml
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>WARNING! utils.py._backbone_director::
-WARNING! utils.py._backbone_director::
-    Requested shape 'bone' indices: [] ... []
-WARNING! utils.py._backbone_director::
-WARNING! utils.py._backbone_director::
+<pre>    Requested shape 'bone' indices: [] ... []
+DEBUG: utils.py._backbone_director::
+DEBUG: utils.py._backbone_director::
 DEBUG: utils.py._backbone_director::
     Setting molecule 'bone' indices: [130, 70] ... [0, 0] -&gt;  [130, 70] ... [0, 0]
 </pre>
@@ -7701,6 +7711,14 @@ DEBUG: utils.py._backbone_director::
 config_POPC-CHOL_mi87-70_mx0-2_ring_lr25_cr20A_rev.gro.inp.yaml
 config_POPC-CHOL_mi87-70_mx0-2_ring_lr25_cr20A_rev.gro.log
 config_POPC-CHOL_mi87-70_mx0-2_ring_lr25_cr20A_rev.gro.yaml
+config_POPC-CHOL_mi87-70_mx19-2_ring_lr25_cr20A_rev.gro
+config_POPC-CHOL_mi87-70_mx19-2_ring_lr25_cr20A_rev.gro.inp.yaml
+config_POPC-CHOL_mi87-70_mx19-2_ring_lr25_cr20A_rev.gro.log
+config_POPC-CHOL_mi87-70_mx19-2_ring_lr25_cr20A_rev.gro.yaml
+config_POPC-CHOL_mi87-70_mx29-2_ring_lr31_cr25A_fxz_rev.gro
+config_POPC-CHOL_mi87-70_mx29-2_ring_lr31_cr25A_fxz_rev.gro.inp.yaml
+config_POPC-CHOL_mi87-70_mx29-2_ring_lr31_cr25A_fxz_rev.gro.log
+config_POPC-CHOL_mi87-70_mx29-2_ring_lr31_cr25A_fxz_rev.gro.yaml
 config_POPC-CHOL_ring_lr25_cr20A.gro
 config_POPC-CHOL_ring_lr25_cr20A.gro.inp.yaml
 config_POPC-CHOL_ring_lr25_cr20A.gro.log
@@ -7785,6 +7803,10 @@ config_POPC-CHOL_mi87-70_mx19-2_ring_lr25_cr20A_rev.gro
 config_POPC-CHOL_mi87-70_mx19-2_ring_lr25_cr20A_rev.gro.inp.yaml
 config_POPC-CHOL_mi87-70_mx19-2_ring_lr25_cr20A_rev.gro.log
 config_POPC-CHOL_mi87-70_mx19-2_ring_lr25_cr20A_rev.gro.yaml
+config_POPC-CHOL_mi87-70_mx29-2_ring_lr31_cr25A_fxz_rev.gro
+config_POPC-CHOL_mi87-70_mx29-2_ring_lr31_cr25A_fxz_rev.gro.inp.yaml
+config_POPC-CHOL_mi87-70_mx29-2_ring_lr31_cr25A_fxz_rev.gro.log
+config_POPC-CHOL_mi87-70_mx29-2_ring_lr31_cr25A_fxz_rev.gro.yaml
 config_POPC-CHOL_ring_lr25_cr20A.gro
 config_POPC-CHOL_ring_lr25_cr20A.gro.inp.yaml
 config_POPC-CHOL_ring_lr25_cr20A.gro.log

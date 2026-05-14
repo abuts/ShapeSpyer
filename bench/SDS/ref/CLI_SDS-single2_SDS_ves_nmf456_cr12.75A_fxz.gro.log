@@ -39,7 +39,7 @@ WARNING! utils.py.update::
     Attribute rmin was auto-updated to 1.275 due to the changes in one of it's prime attributes
 
 DEBUG: input.py.parseCLI::
-    Namespace(sname='/home/avb7119/.local/bin/shape', yaml=None, verbose=True, dio='inp,.', box=None, inp='SDS-single2.gro', out='CLI_SDS-single2', xout='.gro', shape=None, stype='ves', fill='fibo', lring=None, turns=None, nmols=None, layers=None, nside=None, zsep=None, molids=None, rnames=None, resnames='SDS', cavr='1.275', rmin=None, dmin=None, ldpd=None, origin=None, offset=None, alpha=None, theta=None, sbuff=None, fxz=True, rev=False, frc=None, fracs=None, mint=None, mext=None, nl=None, nx=None, ny=None, nz=None)
+    Namespace(sname='/home/avb7119/.local/bin/shape', yaml=None, verbose=True, dio='inp,.', box=None, inp='SDS-single2.gro', out='CLI_SDS-single2', xout='.gro', shape=None, stype='ves', fill='fibo', lring=None, turns=None, nmols=None, layers=None, nside=None, zsep=None, molids=None, rnames=None, resnames='SDS', rmin='1.275', rmin=None, dmin=None, ldpd=None, origin=None, offset=None, alpha=None, theta=None, sbuff=None, fxz=True, rev=False, frc=None, fracs=None, mint=None, mext=None, nl=None, nx=None, ny=None, nz=None)
 
 INFO: shape_structure.py.main::
     Parsing input parameters - DONE

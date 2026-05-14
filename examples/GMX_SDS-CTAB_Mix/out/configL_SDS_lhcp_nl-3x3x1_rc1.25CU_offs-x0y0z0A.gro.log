@@ -1,0 +1,150 @@
+
+INFO: input.py.parseCLI::
+    Verbose mode is OFF
+
+INFO: options.py.file::
+    User-provided input file name 'configS_SDS_mi41_ball_nmr80_lr16_dm4A.gro'
+
+INFO: options.py.ext::
+    User-provided output file extension '.gro' (given separately or by default)
+
+INFO: input.py.parseCLI::
+    Given offset = [0,0,0] ([0.0, 0.0, 0.0])
+
+INFO: shape.py.main::
+    Check globals & defaults:
+    Pi = 3.141592653589793, 2*pi = 6.283185307179586, TINY = 1e-12, HUGE = 1e+100
+    BUFF = 1.0, DMIN = 0.5, RMIN = 1.25
+
+INFO: shape.py.main::
+    Requested molecule names and ids: ['SDS'] -> SDS & [1] -> 1
+
+INFO: shape.py.main::
+    Requested shape 'bone' indices: [] ... []
+
+INFO: shape.py.main::
+    Using Nmol = 16
+
+INFO: shape.py.main::
+    Using Nlay = 1
+
+INFO: shape.py.main::
+    Using Nlay = 1
+
+INFO: shape.py.main::
+    Using Dmin = 0.5 for min separation between heavy atoms
+
+INFO: shape.py.main::
+    Using Rmin = 1.25 for target internal radius (if applicable)
+
+INFO: shape.py.main::
+    Using Rbuf = 1.0 for solvation buffer
+
+INFO: shape.py.main::
+    Doing: input 'configS_SDS_mi41_ball_nmr80_lr16_dm4A.gro' => output 'None'
+
+INFO: utils.py.__init__::
+    Initial user-provided output name = None
+
+INFO: utils.py.__init__::
+    Flags: options.must_add_suffixes / shape_sfx / mol_suffixes = True / True / True
+
+INFO: utils.py._construct_shape_suffixes::
+    Required origin offset = [0.0, 0.0, 0.0]
+
+
+INFO: utils.py._construct_shape_suffixes::
+    Suffixes to add to base file name = ['lhcp', 'nl-3x3x1', 'rc1.25CU', 'offs-x0y0z0A']
+
+
+INFO: utils.py._construct_mol_suffixes::
+    res-names suffix = 'SDS'  based on unique names '['SDS']' ...
+
+INFO: utils.py.__init__::
+    input-based output file name = './configL_SDS_lhcp_nl-3x3x1_rc1.25CU_offs-x0y0z0A.gro'
+
+INFO: utils.py.__init__::
+    Created [] - empty (output) list of species
+
+INFO: iogro.py.readInMols::
+    Reading GRO file 'inp/configS_SDS_mi41_ball_nmr80_lr16_dm4A.gro' from line # 0 (file is_open = True)...
+
+INFO: iogro.py.readInMols::
+    Adding new molecular species 'SDS' - 1, mspec = 1, nmols = 0
+
+INFO: iogro.py.readInMols::
+    In total(2) 80 'SDS' molecule(s) of 3360 atom(s) found ... 
+
+INFO: iogro.py.readInMols::
+    Read-in Mmols = 80, Matms = [3360], MolNames = ['SDS']
+
+INFO: iogro.py.readInMols::
+    File 'inp/configS_SDS_mi41_ball_nmr80_lr16_dm4A.gro' successfully read: lines = 3362, natms = 3360 / 3360, frame = 1
+
+INFO: utils.py.generate_shape::
+    Added MoleculeSet => { index: 0, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: None;
+ rcog: None } to the output list of species
+
+INFO: utils.py.order_species::
+    Read-in M_mols = 1, Mol_Names = ['SDS'], N_mols = [80], N_atms = [42], M_atms = 3360
+
+INFO: protolattice.py.make::
+    Got 80 molecules of 1 species with 3360 atoms in total ...
+
+INFO: protolattice.py.make::
+    Input Box(xyz) = Vec3[6.71863, 6.71863, 6.71863]
+
+INFO: protolattice.py.make::
+    Input Hbx(xyz) = [3.359315 3.359315 3.359315]
+
+INFO: protolattice.py.make::
+    Extracting lattice subset around the origin within 1.25 (True).
+
+INFO: utils.py._gen_lattice::
+    MolSys cell upon lattice setup = 
+CellParameters(a = 40.314, b = 34.913, c = 10.972; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = False) <- [40.314      34.91294813 10.97208105]
+
+INFO: utils.py._gen_lattice::
+    MolSys will shift lattice cog to [0.0, 0.0, 0.0]
+
+INFO: utils.py._calc_mols_num::
+    Total number of molecules = 800
+
+INFO: utils.py._calc_mols_num::
+    Molecule distribution = [800]
+
+INFO: utils.py.__init__::
+    MolSys resetting mass (a.u.) of all 33600 atoms -> 212310.4000000033 (isMassElems = True)
+
+INFO: protomoleculeset.py.updateRvecs::
+    Skipping 'undo PBC' for molecules in set 'SDS': box = None & isMolSetPBC = False & isMolPBC = False
+
+INFO: utils.py.place::
+    MolSys initial Rcom = Vec3[-5.69e-06, 2.55e-06, -1.64041044]
+
+INFO: utils.py.place::
+    MolSys initial Rcog = Vec3[-0.0, -0.0, -1.64581216]
+
+INFO: utils.py._move_structure::
+    MolSys cbox before solvbuffer = [40.314      34.91294813 10.97208105]
+
+INFO: utils.py._move_structure::
+    MolSys cbox after solvbuffer = [40.314      34.91294813 10.97208105]
+
+INFO: protomoleculeset.py.updateRvecs::
+    Skipping 'undo PBC' for molecules in set 'SDS': box = None & isMolSetPBC = False & isMolPBC = False
+
+INFO: utils.py._move_structure::
+    MolSys rcob = [0.0, 0.0, 0.0]
+    MolSys hbox = [20.157      17.45647406  5.48604053]
+    MolSys orig = [20.157      17.45647406  5.48604053] + [-20.157, -17.45647406408293, -5.48604052725339]
+
+INFO: utils.py._move_structure::
+    MolSys placing structure COG Vec3[0.0, 0.0, 0.0] at [0. 0. 0.] ...
+
+INFO: protomoleculeset.py.updateRvecs::
+    Skipping 'undo PBC' for molecules in set 'SDS': box = None & isMolSetPBC = False & isMolPBC = False
+
+INFO: iogro.py.writeOutMols::
+    Writing GRO file './configL_SDS_lhcp_nl-3x3x1_rc1.25CU_offs-x0y0z0A.gro' from line # 0 with 33600 atoms in total ...

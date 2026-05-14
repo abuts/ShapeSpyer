@@ -121,7 +121,7 @@ def main(argv: list[str] = sys.argv):
     logger.info(f"Using Nlay = {options.shape.layers.quantity}")
     if options.shape.layers.quantity > 1:
         logger.info(f"Dmin scale = {options.shape.layers.dmin_scaling}")
-        logger.info(f"Rcav scale = {options.shape.layers.cavr_scaling}")
+        logger.info(f"Rcav scale = {options.shape.layers.rmin_scaling}")
     logger.info(f"Using Nlay = {options.shape.layers.quantity}")
     logger.info(
         f"Using Dmin = {options.shape.dmin} for min separation between heavy atoms"
@@ -163,8 +163,11 @@ def main(argv: list[str] = sys.argv):
         logger.exception(e)
         sys.exit(2)
 
-    os.rename(log_file, f"{gen.writer_handler.dfout}.log")
-    os.rename(inp_dump_file, f"{gen.writer_handler.dfout}.inp.yaml")
+    try:
+        os.rename(log_file, f"{gen.writer_handler.dfout}.log")
+        os.rename(inp_dump_file, f"{gen.writer_handler.dfout}.inp.yaml")
+    except PermissionError as e:
+        logger.warning("Unable to rename log file, no permission")
 # end of main(argv)
 
 

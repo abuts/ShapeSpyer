@@ -1,0 +1,59 @@
+angle:
+  alpha: -60.0
+  theta: -30.0
+base:
+  ldpd: 0.1
+  offset: []
+  origin: cog
+  sbuff: 1.0
+density:
+  names:
+  - NONE
+flags:
+  alignz: false
+  fxz: false
+  rev: false
+input:
+  base: out/configS_SDS-CTA_frc50x50_rod_nmr178_lr15_cr9.55A_dm4A_nt8
+  ext: .gro
+  file: out/configS_SDS-CTA_frc50x50_rod_nmr178_lr15_cr9.55A_dm4A_nt8.gro
+  path: .
+lattice:
+  nlatt:
+  - 2
+  - 2
+  - 2
+membrane:
+  nside: 10
+  zsep: 0.0
+molecule:
+  fracs: []
+  mext: []
+  mint: []
+  molids:
+  - 1
+  resnames:
+  - SDS
+  - CTA
+output:
+  base: configL
+  ext: .gro
+  file: null
+  path: .
+shape:
+  dmin:
+  - 0.5
+  fill: rings0
+  layers:
+  - 1
+  - 1.0
+  - 1.0
+  lring: 3
+  nmols:
+  - 0
+  rmin:
+  - 0.25
+  stype: lcub
+  turns: 0
+smiles:
+  dbcis: []

@@ -1,0 +1,345 @@
+
+INFO: input.py.parseCLI::
+    Verbose mode is ON
+
+INFO: options.py.file::
+    User-provided input file name './configS_SDS_mi41_ball_nmr80_lr16_dm4A.gro'
+
+DEBUG: options.py.file::
+    Input file extension: '.gro'
+
+DEBUG: input.py.parseCLI::
+    User-provided output file name base 'configL' (given separately)
+
+DEBUG: utils.py.update::
+    Attribute rmin was auto-updated to 1.5 due to the changes in one of it's prime attributes
+
+INFO: input.py.parseCLI::
+    Given origin = COM (com)
+
+INFO: input.py.parseCLI::
+    Given offset = [0,0,6.719] ([0.0, 0.0, 6.719])
+
+WARNING! input.py.parseCLI::
+    Nlatt ('3,3,1' -> [3, 3, 1]) overrides options nx, ny, nz
+
+DEBUG: input.py.parseCLI::
+    Namespace(yaml=None, verbose=True, dio=None, box=None, inp='./configS_SDS_mi41_ball_nmr80_lr16_dm4A.gro', out='configL', xout=None, shape=None, stype='lcub', fill=None, lring=None, turns=None, nmols=None, layers=None, nside=None, zsep=None, molids=None, rnames=None, resnames='SDS', cavr=None, rmin='1.5', dmin=None, ldpd=None, origin='com', offset='[0,0,6.719]', alpha=None, theta=None, sbuff=None, fxz=False, rev=False, frc=None, fracs=None, mint=None, mext=None, nl='3,3,1', nx=None, ny=None, nz=None)
+
+INFO: shape.py.main::
+    Check globals & defaults:
+    Pi = 3.141592653589793, 2*pi = 6.283185307179586, TINY = 1e-12, HUGE = 1e+100
+    BUFF = 1.0, DMIN = 0.5, RMIN = 1.5
+
+INFO: shape.py.main::
+    Requested molecule names and ids: ['SDS'] -> SDS & [1] -> 1
+
+INFO: shape.py.main::
+    Requested shape 'bone' indices: [] ... []
+
+INFO: shape.py.main::
+    Using Nmol = 19
+
+INFO: shape.py.main::
+    Using Nlay = 1
+
+INFO: shape.py.main::
+    Using Nlay = 1
+
+INFO: shape.py.main::
+    Using Dmin = 0.5 for min separation between heavy atoms
+
+INFO: shape.py.main::
+    Using Rmin = 1.5 for target internal radius (if applicable)
+
+INFO: shape.py.main::
+    Using Rbuf = 1.0 for solvation buffer
+
+INFO: shape.py.main::
+    Doing: input './configS_SDS_mi41_ball_nmr80_lr16_dm4A.gro' => output 'None'
+
+INFO: utils.py.__init__::
+    Initial user-provided output name = None
+
+INFO: utils.py.__init__::
+    Flags: options.must_add_suffixes / shape_sfx / mol_suffixes = True / True / True
+
+INFO: utils.py._construct_shape_suffixes::
+    Required origin offset = [0.0, 0.0, 6.719]
+
+
+INFO: utils.py._construct_shape_suffixes::
+    Suffixes to add to base file name = ['lcub', 'nl-3x3x1', 'rc1.5CU', 'com', 'offs-x0y0z67.19A']
+
+
+INFO: utils.py._construct_mol_suffixes::
+    res-names suffix = 'SDS'  based on unique names '['SDS']' ...
+
+INFO: utils.py.__init__::
+    input-based output file name = './configL_SDS_lcub_nl-3x3x1_rc1.5CU_com_offs-x0y0z67.19A.gro'
+
+DEBUG: utils.py.__init__::
+    Created [] - empty input list of species
+
+INFO: utils.py.__init__::
+    Created [] - empty (output) list of species
+
+DEBUG: iogro.py.readInMols::
+    Ready for reading GRO file '././configS_SDS_mi41_ball_nmr80_lr16_dm4A.gro' ...
+
+INFO: iogro.py.readInMols::
+    Reading GRO file '././configS_SDS_mi41_ball_nmr80_lr16_dm4A.gro' from line # 0 (file is_open = True)...
+
+DEBUG: iogro.py.readInMols::
+    GRO title: 'GRO coords for molecule set SDS'
+
+INFO: iogro.py.readInMols::
+    Adding new molecular species 'SDS' - 1, mspec = 1, nmols = 0
+
+INFO: iogro.py.readInMols::
+    In total(2) 80 'SDS' molecule(s) of 3360 atom(s) found ... 
+
+INFO: iogro.py.readInMols::
+    Read-in Mmols = 80, Matms = [3360], MolNames = ['SDS']
+
+INFO: iogro.py.readInMols::
+    File '././configS_SDS_mi41_ball_nmr80_lr16_dm4A.gro' successfully read: lines = 3362, natms = 3360 / 3360, frame = 1
+
+DEBUG: functions.py.wrap::
+    function readInMols() took: 0.04039 seconds
+
+DEBUG: utils.py._read_sgro::
+    Read-in GRO box:
+CellParameters(a = 6.719, b = 6.719, c = 6.719; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = False)
+
+INFO: utils.py.generate_shape::
+    Added MoleculeSet => { index: 0, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: None;
+ rcog: None } to the output list of species
+
+DEBUG: utils.py.order_species::
+    Read-in [MoleculeSet => { index: 0, name: 'SDS', type: 'input', mass: 0.0, charge: 0.0, nitems: 80;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] }]
+
+DEBUG: utils.py.order_species::
+    Ordered [MoleculeSet => { index: 0, name: 'SDS', type: 'input', mass: 0.0, charge: 0.0, nitems: 80;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] }]
+
+INFO: utils.py.order_species::
+    Read-in M_mols = 1, Mol_Names = ['SDS'], N_mols = [80], N_atms = [42], M_atms = 3360
+
+DEBUG: utils.py._backbone_director::
+    The number of mint indices 0 < 1 (number of species read in) - resetting ...
+
+DEBUG: utils.py._backbone_director::
+    The number of mext indices 0 < 1 (number of species read in) - resetting ...
+
+INFO: protolattice.py.make::
+    Got 80 molecules of 1 species with 3360 atoms in total ...
+
+DEBUG: protolattice.py.make::
+    Got 3360 =?= 3360 atoms with 3360 names and 3360 positions ...
+
+INFO: protolattice.py.make::
+    Box(xyz) = Vec3[6.71863, 6.71863, 6.71863]
+
+INFO: protolattice.py.make::
+    Hbx(xyz) = [3.359315 3.359315 3.359315]
+
+DEBUG: functions.py.get_mins::
+    get_mins(0): Min(x) = 0.5 @ [1684]
+
+DEBUG: functions.py.get_mins::
+    get_mins(1): Min(y) = 0.5 @ [1852]
+
+DEBUG: functions.py.get_mins::
+    get_mins(2): Min(z) = 0.522 @ [4]
+
+DEBUG: functions.py.get_maxs::
+    get_maxs(0): Max(x) = 6.219 @ [1348]
+
+DEBUG: functions.py.get_maxs::
+    get_maxs(1): Max(y) = 6.219 @ [1516]
+
+DEBUG: functions.py.get_maxs::
+    get_maxs(2): Max(z) = 6.241 @ [3322]
+
+DEBUG: protolattice.py._get_bounds::
+    Lbox(xyz) = [20.157 20.157  6.719], Cbox(xyz) = [6.719 6.719 6.719]
+
+DEBUG: protolattice.py.make::
+    Centering input molecules at their center of mass ({origin}).
+
+INFO: protolattice.py.make::
+    Extracting lattice subset around the origin within 1.5 (True).
+
+INFO: utils.py._gen_lattice::
+    MolSys cell upon lattice setup = 
+CellParameters(a = 20.157, b = 20.157, c = 6.719; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = False) <- [20.157 20.157  6.719]
+
+INFO: utils.py._gen_lattice::
+    MolSys will shift lattice com to [0.0, 0.0, 6.719]
+
+INFO: utils.py._calc_mols_num::
+    Total number of molecules = 400
+
+INFO: utils.py._calc_mols_num::
+    Molecule distribution = [400]
+
+DEBUG: functions.py.wrap::
+    function refresh() took: 0.02882 seconds
+
+INFO: utils.py.__init__::
+    MolSys resetting mass (a.u.) of all 16800 atoms -> 106155.20000000081 (isMassElems = True)
+
+INFO: protomoleculeset.py.updateRvecs::
+    Skipping 'undo PBC' for molecules in set 'SDS': box = None & isMolSetPBC = False & isMolPBC = False
+
+DEBUG: functions.py.wrap::
+    function updateRvecs() took: 0.02747 seconds
+
+DEBUG: functions.py.wrap::
+    function updateRvecs() took: 0.02753 seconds
+
+INFO: utils.py.place::
+    MolSys initial Rcom = Vec3[-5.69e-06, 2.55e-06, -6.71359828]
+
+INFO: utils.py.place::
+    MolSys initial Rcog = Vec3[0.0, 0.0, -6.719]
+
+DEBUG: protomolecularsystem.py.getDims::
+    min_xyz, min_ids = [-9.578307440476191, -9.578251785714285, -9.556358035714286] @ (1684, 5212, 4)
+
+DEBUG: protomolecularsystem.py.getDims::
+    max_xyz, max_ids = [9.57869255952381, 9.578748214285717, -3.8373580357142867] @ (14788, 11596, 3322)
+
+INFO: utils.py._move_structure::
+    MolSys cbox before solvbuffer = [20.157 20.157  6.719]
+
+INFO: utils.py._move_structure::
+    MolSys cbox after solvbuffer = [20.157 20.157  6.719]
+
+INFO: protomoleculeset.py.updateRvecs::
+    Skipping 'undo PBC' for molecules in set 'SDS': box = None & isMolSetPBC = False & isMolPBC = False
+
+DEBUG: functions.py.wrap::
+    function updateRvecs() took: 0.02898 seconds
+
+DEBUG: functions.py.wrap::
+    function updateRvecs() took: 0.02911 seconds
+
+DEBUG: utils.py._move_structure::
+    MolSys will move the structure by offset [-10.0785 -10.0785   3.3595] ...
+
+INFO: utils.py._move_structure::
+    MolSys rcob = [0.0, 0.0, 0.0]
+    MolSys hbox = [10.0785 10.0785  3.3595]
+    MolSys orig = [10.0785 10.0785  3.3595] + [-10.0785, -10.0785, 3.3595000000000006]
+
+INFO: utils.py._move_structure::
+    MolSys placing structure COM Vec3[-10.0785, -10.0785, 3.3595] at [0.    0.    6.719] ...
+
+INFO: protomoleculeset.py.updateRvecs::
+    Skipping 'undo PBC' for molecules in set 'SDS': box = None & isMolSetPBC = False & isMolPBC = False
+
+DEBUG: functions.py.wrap::
+    function updateRvecs() took: 0.02860 seconds
+
+DEBUG: functions.py.wrap::
+    function updateRvecs() took: 0.02870 seconds
+
+DEBUG: utils.py._move_structure::
+    MolSys final Rcob = Vec3[10.0785, 10.0785, 3.3595]
+
+DEBUG: utils.py._move_structure::
+    MolSys final Rcom = Vec3[0.0, 0.0, 6.719]
+
+DEBUG: utils.py._move_structure::
+    MolSys final Rcog = Vec3[5.69e-06, -2.55e-06, 6.71359828]
+
+DEBUG: utils.py._move_structure::
+    MolSys cell after solvbuffer = 
+CellParameters(a = 20.157, b = 20.157, c = 6.719; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = False)
+
+DEBUG: options.py.dump_validated_yaml::
+    dump Yaml file ./configL_SDS_lcub_nl-3x3x1_rc1.5CU_com_offs-x0y0z67.19A.gro.yaml exists, overwriting!
+
+DEBUG: iogro.py.writeOutMols::
+    Ready for writing GRO file './configL_SDS_lcub_nl-3x3x1_rc1.5CU_com_offs-x0y0z67.19A.gro' ...
+
+INFO: iogro.py.writeOutMols::
+    Writing GRO file './configL_SDS_lcub_nl-3x3x1_rc1.5CU_com_offs-x0y0z67.19A.gro' from line # 0 with 16800 atoms in total ...
+
+DEBUG: iogro.py.writeOutMols::
+    Writing molecule '1SDS' into GRO file './configL_SDS_lcub_nl-3x3x1_rc1.5CU_com_offs-x0y0z67.19A.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    Appending molecule '2SDS' to file './configL_SDS_lcub_nl-3x3x1_rc1.5CU_com_offs-x0y0z67.19A.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    Appending molecule '3SDS' to file './configL_SDS_lcub_nl-3x3x1_rc1.5CU_com_offs-x0y0z67.19A.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    Appending molecule '4SDS' to file './configL_SDS_lcub_nl-3x3x1_rc1.5CU_com_offs-x0y0z67.19A.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    Appending molecule '5SDS' to file './configL_SDS_lcub_nl-3x3x1_rc1.5CU_com_offs-x0y0z67.19A.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    Appending molecule '6SDS' to file './configL_SDS_lcub_nl-3x3x1_rc1.5CU_com_offs-x0y0z67.19A.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    Appending molecule '7SDS' to file './configL_SDS_lcub_nl-3x3x1_rc1.5CU_com_offs-x0y0z67.19A.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    Appending molecule '8SDS' to file './configL_SDS_lcub_nl-3x3x1_rc1.5CU_com_offs-x0y0z67.19A.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    Appending molecule '9SDS' to file './configL_SDS_lcub_nl-3x3x1_rc1.5CU_com_offs-x0y0z67.19A.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    Appending molecule '10SDS' to file './configL_SDS_lcub_nl-3x3x1_rc1.5CU_com_offs-x0y0z67.19A.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    Appending molecule '20SDS' to file './configL_SDS_lcub_nl-3x3x1_rc1.5CU_com_offs-x0y0z67.19A.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    Appending molecule '30SDS' to file './configL_SDS_lcub_nl-3x3x1_rc1.5CU_com_offs-x0y0z67.19A.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    Appending molecule '40SDS' to file './configL_SDS_lcub_nl-3x3x1_rc1.5CU_com_offs-x0y0z67.19A.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    Appending molecule '50SDS' to file './configL_SDS_lcub_nl-3x3x1_rc1.5CU_com_offs-x0y0z67.19A.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    Appending molecule '60SDS' to file './configL_SDS_lcub_nl-3x3x1_rc1.5CU_com_offs-x0y0z67.19A.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    Appending molecule '70SDS' to file './configL_SDS_lcub_nl-3x3x1_rc1.5CU_com_offs-x0y0z67.19A.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    Appending molecule '80SDS' to file './configL_SDS_lcub_nl-3x3x1_rc1.5CU_com_offs-x0y0z67.19A.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    Appending molecule '90SDS' to file './configL_SDS_lcub_nl-3x3x1_rc1.5CU_com_offs-x0y0z67.19A.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    Appending molecule '100SDS' to file './configL_SDS_lcub_nl-3x3x1_rc1.5CU_com_offs-x0y0z67.19A.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    Appending molecule '200SDS' to file './configL_SDS_lcub_nl-3x3x1_rc1.5CU_com_offs-x0y0z67.19A.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    Appending molecule '300SDS' to file './configL_SDS_lcub_nl-3x3x1_rc1.5CU_com_offs-x0y0z67.19A.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    Appending molecule '400SDS' to file './configL_SDS_lcub_nl-3x3x1_rc1.5CU_com_offs-x0y0z67.19A.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    File './configL_SDS_lcub_nl-3x3x1_rc1.5CU_com_offs-x0y0z67.19A.gro' successfully written: lines = 16803, nmols = 400, natms = 16800 / 16800
+
+DEBUG: functions.py.wrap::
+    function writeOutMols() took: 0.27057 seconds

@@ -5,1337 +5,1353 @@
 \let\spxextra \sphinxstyleindexextra
 
   \bigletter A
-  \item \spxentry{a}\spxextra{shapes.ioports.ioframe.CellParameters attribute}, \hyperpage{141}
-  \item \spxentry{abs()}\spxextra{shapes.stage.protovector.Vec3 method}, \hyperpage{133}
+  \item \spxentry{a}\spxextra{shapes.ioports.ioframe.CellParameters attribute}, \hyperpage{244}
+  \item \spxentry{abs()}\spxextra{shapes.stage.protovector.Vec3 method}, \hyperpage{236}
   \item \spxentry{abs\_slv\_buff}\spxextra{shapes.basics.options.BaseOptions property}, 
-		\hyperpage{171}
+		\hyperpage{275}
   \item \spxentry{add\_frame()}\spxextra{shapes.ioports.iotraj.DCDTrajectory method}, 
-		\hyperpage{152}
+		\hyperpage{255}
   \item \spxentry{add\_frame()}\spxextra{shapes.ioports.iotraj.DLMHISTORYTrajectory method}, 
-		\hyperpage{154}
+		\hyperpage{257}
   \item \spxentry{add\_frame()}\spxextra{shapes.ioports.iotraj.DLPHISTORYTrajectory method}, 
-		\hyperpage{155}
+		\hyperpage{258}
   \item \spxentry{add\_listener()}\spxextra{shapes.basics.options.ValidatedAttrs method}, 
-		\hyperpage{160}
+		\hyperpage{263}
   \item \spxentry{add\_validator()}\spxextra{shapes.basics.options.ValidatedAttrs method}, 
-		\hyperpage{160}
-  \item \spxentry{addItem()}\spxextra{shapes.stage.protoatomset.AtomSet method}, \hyperpage{103}
+		\hyperpage{263}
+  \item \spxentry{addItem()}\spxextra{shapes.stage.protoatomset.AtomSet method}, \hyperpage{206}
   \item \spxentry{addItem()}\spxextra{shapes.stage.protomoleculeset.MoleculeSet method}, 
-		\hyperpage{118}
+		\hyperpage{221}
   \item \spxentry{alignBoneToOX()}\spxextra{shapes.stage.protomolecule.Molecule method}, 
-		\hyperpage{113}
+		\hyperpage{216}
   \item \spxentry{alignBoneToVec()}\spxextra{shapes.stage.protomolecule.Molecule method}, 
-		\hyperpage{113}
-  \item \spxentry{alignMolsTo()}\spxextra{shapes.designs.protoshape.Ring method}, \hyperpage{80}
+		\hyperpage{216}
+  \item \spxentry{alignMolsTo()}\spxextra{shapes.designs.protoshape.Ring method}, \hyperpage{182}
   \item \spxentry{alignMolsToAngs()}\spxextra{shapes.designs.protoshape.Ring method}, 
-		\hyperpage{81}
-  \item \spxentry{alignMolTo()}\spxextra{shapes.designs.protoshape.Ring method}, \hyperpage{80}
+		\hyperpage{183}
+  \item \spxentry{alignMolTo()}\spxextra{shapes.designs.protoshape.Ring method}, \hyperpage{182}
   \item \spxentry{ALIGNZ}\spxextra{shapes.basics.defaults.Defaults.Flags attribute}, 
-		\hyperpage{174}
+		\hyperpage{278}
   \item \spxentry{ALIGNZ}\spxextra{shapes.basics.defaults.SerDesKeys.Flags attribute}, 
-		\hyperpage{177}
-  \item \spxentry{alignz}\spxextra{shapes.basics.options.FlagsOptions attribute}, \hyperpage{169}
-  \item \spxentry{ALPHA}\spxextra{shapes.basics.defaults.Defaults.Angle attribute}, \hyperpage{174}
+		\hyperpage{280}
+  \item \spxentry{alignz}\spxextra{shapes.basics.options.FlagsOptions attribute}, \hyperpage{273}
+  \item \spxentry{ALPHA}\spxextra{shapes.basics.defaults.Defaults.Angle attribute}, \hyperpage{278}
   \item \spxentry{ALPHA}\spxextra{shapes.basics.defaults.SerDesKeys.Angle attribute}, 
-		\hyperpage{176}
-  \item \spxentry{alpha}\spxextra{shapes.basics.options.AngleOptions attribute}, \hyperpage{169}
-  \item \spxentry{alpha}\spxextra{shapes.ioports.ioframe.CellParameters attribute}, \hyperpage{141}
-  \item \spxentry{ANGLE}\spxextra{shapes.basics.defaults.SerDesKeys attribute}, \hyperpage{176}
-  \item \spxentry{angleFrom()}\spxextra{shapes.stage.protovector.Vec3 method}, \hyperpage{133}
-  \item \spxentry{AngleOptions}\spxextra{class in shapes.basics.options}, \hyperpage{169}
-  \item \spxentry{angles()}\spxextra{shapes.ioports.ioframe.CellParameters method}, \hyperpage{141}
-  \item \spxentry{angles\_nda()}\spxextra{shapes.ioports.ioframe.CellParameters method}, 
-		\hyperpage{141}
-  \item \spxentry{angles\_vec()}\spxextra{shapes.ioports.ioframe.CellParameters method}, 
-		\hyperpage{141}
+		\hyperpage{280}
+  \item \spxentry{alpha}\spxextra{shapes.basics.options.AngleOptions attribute}, \hyperpage{273}
+  \item \spxentry{alpha}\spxextra{shapes.ioports.ioframe.CellParameters attribute}, \hyperpage{244}
+  \item \spxentry{ANGLE}\spxextra{shapes.basics.defaults.SerDesKeys attribute}, \hyperpage{280}
+  \item \spxentry{angleFrom()}\spxextra{shapes.stage.protovector.Vec3 method}, \hyperpage{236}
+  \item \spxentry{AngleOptions}\spxextra{class in shapes.basics.options}, \hyperpage{273}
+  \item \spxentry{angs()}\spxextra{shapes.ioports.ioframe.CellParameters method}, \hyperpage{245}
   \item \spxentry{angs\_from\_nda()}\spxextra{shapes.ioports.ioframe.CellParameters method}, 
-		\hyperpage{141}
+		\hyperpage{245}
   \item \spxentry{angs\_from\_vec()}\spxextra{shapes.ioports.ioframe.CellParameters method}, 
-		\hyperpage{141}
-  \item \spxentry{angs\_nonzero()}\spxextra{shapes.ioports.ioframe.CellParameters method}, 
-		\hyperpage{142}
-  \item \spxentry{append()}\spxextra{shapes.stage.protovector.Vec3 method}, \hyperpage{133}
+		\hyperpage{245}
+  \item \spxentry{angs\_nda()}\spxextra{shapes.ioports.ioframe.CellParameters method}, 
+		\hyperpage{245}
+  \item \spxentry{angs\_ok()}\spxextra{shapes.ioports.ioframe.CellParameters method}, 
+		\hyperpage{244}
+  \item \spxentry{angs\_vec()}\spxextra{shapes.ioports.ioframe.CellParameters method}, 
+		\hyperpage{245}
+  \item \spxentry{append()}\spxextra{shapes.stage.protovector.Vec3 method}, \hyperpage{236}
   \item \spxentry{applyAtomsPBC()}\spxextra{shapes.stage.protomolecule.Molecule method}, 
-		\hyperpage{111}
-  \item \spxentry{ARGUMENTS}\spxextra{shapes.basics.input.InputParser attribute}, \hyperpage{156}
-  \item \spxentry{arr3()}\spxextra{shapes.stage.protovector.Vec3 method}, \hyperpage{133}
-  \item \spxentry{arr3alignedTo()}\spxextra{shapes.stage.protovector.Vec3 method}, \hyperpage{133}
-  \item \spxentry{as\_list}\spxextra{shapes.basics.options.Layers property}, \hyperpage{162}
+		\hyperpage{214}
+  \item \spxentry{ARGUMENTS}\spxextra{shapes.basics.input.InputParser attribute}, \hyperpage{259}
+  \item \spxentry{arr3()}\spxextra{shapes.stage.protovector.Vec3 method}, \hyperpage{236}
+  \item \spxentry{arr3alignedTo()}\spxextra{shapes.stage.protovector.Vec3 method}, \hyperpage{236}
+  \item \spxentry{as\_list}\spxextra{shapes.basics.options.Layers property}, \hyperpage{265}
   \item \spxentry{assignBonds()}\spxextra{shapes.stage.protomolecule.Molecule method}, 
-		\hyperpage{114}
-  \item \spxentry{Atom}\spxextra{class in shapes.stage.protoatom}, \hyperpage{99}
+		\hyperpage{217}
+  \item \spxentry{Atom}\spxextra{class in shapes.stage.protoatom}, \hyperpage{202}
   \item \spxentry{atom\_charges}\spxextra{shapes.ioports.iotraj.DLMHISTORYTrajectory property}, 
-		\hyperpage{154}
+		\hyperpage{257}
   \item \spxentry{atom\_charges}\spxextra{shapes.ioports.iotraj.DLPHISTORYTrajectory property}, 
-		\hyperpage{155}
+		\hyperpage{258}
   \item \spxentry{atom\_frozen}\spxextra{shapes.ioports.iotraj.DLMHISTORYTrajectory property}, 
-		\hyperpage{154}
+		\hyperpage{257}
   \item \spxentry{atom\_masses}\spxextra{shapes.ioports.iotraj.DLMHISTORYTrajectory property}, 
-		\hyperpage{153}
+		\hyperpage{257}
   \item \spxentry{atom\_masses}\spxextra{shapes.ioports.iotraj.DLPHISTORYTrajectory property}, 
-		\hyperpage{155}
+		\hyperpage{258}
   \item \spxentry{atom\_names}\spxextra{shapes.ioports.iotraj.DLMHISTORYTrajectory property}, 
-		\hyperpage{153}
+		\hyperpage{256}
   \item \spxentry{atom\_names}\spxextra{shapes.ioports.iotraj.DLPHISTORYTrajectory property}, 
-		\hyperpage{155}
+		\hyperpage{258}
   \item \spxentry{atom\_sizes}\spxextra{shapes.ioports.iotraj.DLMHISTORYTrajectory property}, 
-		\hyperpage{153}
-  \item \spxentry{AtomSet}\spxextra{class in shapes.stage.protoatomset}, \hyperpage{102}
+		\hyperpage{257}
+  \item \spxentry{AtomSet}\spxextra{class in shapes.stage.protoatomset}, \hyperpage{205}
   \item \spxentry{attributes\_are\_valid}\spxextra{shapes.basics.options.Options property}, 
-		\hyperpage{171}
+		\hyperpage{275}
 
   \indexspace
   \bigletter B
-  \item \spxentry{b}\spxextra{shapes.ioports.ioframe.CellParameters attribute}, \hyperpage{141}
-  \item \spxentry{Ball}\spxextra{class in shapes.designs.protoshape}, \hyperpage{82}
-  \item \spxentry{BALL}\spxextra{shapes.basics.options.ShapeType attribute}, \hyperpage{163}
-  \item \spxentry{BALP}\spxextra{shapes.basics.options.ShapeType attribute}, \hyperpage{163}
-  \item \spxentry{BASE}\spxextra{shapes.basics.defaults.Defaults.Input attribute}, \hyperpage{173}
-  \item \spxentry{BASE}\spxextra{shapes.basics.defaults.Defaults.Output attribute}, \hyperpage{173}
-  \item \spxentry{BASE}\spxextra{shapes.basics.defaults.SerDesKeys attribute}, \hyperpage{177}
+  \item \spxentry{b}\spxextra{shapes.ioports.ioframe.CellParameters attribute}, \hyperpage{244}
+  \item \spxentry{Ball}\spxextra{class in shapes.designs.protoshape}, \hyperpage{184}
+  \item \spxentry{BALL}\spxextra{shapes.basics.options.ShapeType attribute}, \hyperpage{266}
+  \item \spxentry{BALP}\spxextra{shapes.basics.options.ShapeType attribute}, \hyperpage{266}
+  \item \spxentry{BASE}\spxextra{shapes.basics.defaults.Defaults.Input attribute}, \hyperpage{276}
+  \item \spxentry{BASE}\spxextra{shapes.basics.defaults.Defaults.Output attribute}, \hyperpage{277}
+  \item \spxentry{BASE}\spxextra{shapes.basics.defaults.SerDesKeys attribute}, \hyperpage{281}
   \item \spxentry{BASE}\spxextra{shapes.basics.defaults.SerDesKeys.Input attribute}, 
-		\hyperpage{175}
+		\hyperpage{279}
   \item \spxentry{BASE}\spxextra{shapes.basics.defaults.SerDesKeys.Output attribute}, 
-		\hyperpage{175}
-  \item \spxentry{base}\spxextra{shapes.basics.options.InputOptions property}, \hyperpage{170}
-  \item \spxentry{base}\spxextra{shapes.basics.options.OutputOptions property}, \hyperpage{170}
-  \item \spxentry{BaseOptions}\spxextra{class in shapes.basics.options}, \hyperpage{171}
-  \item \spxentry{beta}\spxextra{shapes.ioports.ioframe.CellParameters attribute}, \hyperpage{141}
+		\hyperpage{279}
+  \item \spxentry{base}\spxextra{shapes.basics.options.InputOptions property}, \hyperpage{273}
+  \item \spxentry{base}\spxextra{shapes.basics.options.OutputOptions property}, \hyperpage{274}
+  \item \spxentry{BaseOptions}\spxextra{class in shapes.basics.options}, \hyperpage{275}
+  \item \spxentry{beta}\spxextra{shapes.ioports.ioframe.CellParameters attribute}, \hyperpage{244}
   \item \spxentry{BIG\_ENDIAN\_PREFIX}\spxextra{shapes.ioports.iotraj.DCDTrajectory attribute}, 
-		\hyperpage{150}
+		\hyperpage{253}
   \item \spxentry{BIG\_ENDIAN\_PREFIX}\spxextra{shapes.ioports.iotraj.DLMHISTORYTrajectory attribute}, 
-		\hyperpage{153}
-  \item \spxentry{BILAYER}\spxextra{shapes.basics.options.ShapeType attribute}, \hyperpage{163}
+		\hyperpage{256}
+  \item \spxentry{BILAYER}\spxextra{shapes.basics.options.ShapeType attribute}, \hyperpage{266}
+  \item \spxentry{BLEBS}\spxextra{shapes.basics.options.ShapeType attribute}, \hyperpage{266}
   \item \spxentry{bonds}\spxextra{shapes.ioports.iotraj.DLMHISTORYTrajectory property}, 
-		\hyperpage{154}
-  \item \spxentry{BOX}\spxextra{shapes.basics.defaults.Defaults.Input attribute}, \hyperpage{173}
-  \item \spxentry{BOX}\spxextra{shapes.basics.defaults.SerDesKeys.Input attribute}, \hyperpage{175}
+		\hyperpage{257}
+  \item \spxentry{BOX}\spxextra{shapes.basics.defaults.Defaults.Input attribute}, \hyperpage{276}
+  \item \spxentry{BOX}\spxextra{shapes.basics.defaults.SerDesKeys.Input attribute}, \hyperpage{279}
   \item \spxentry{BYTES\_PER\_CELL\_PARAMETER}\spxextra{shapes.ioports.iotraj.DCDTrajectory attribute}, 
-		\hyperpage{150}
+		\hyperpage{253}
   \item \spxentry{BYTES\_PER\_COORDINATE}\spxextra{shapes.ioports.iotraj.DCDTrajectory attribute}, 
-		\hyperpage{150}
+		\hyperpage{253}
   \item \spxentry{BYTES\_PER\_DOUBLE}\spxextra{shapes.ioports.iotraj.DLMHISTORYTrajectory attribute}, 
-		\hyperpage{153}
+		\hyperpage{256}
   \item \spxentry{BYTES\_PER\_FLOAT}\spxextra{shapes.ioports.iotraj.DLMHISTORYTrajectory attribute}, 
-		\hyperpage{153}
+		\hyperpage{256}
   \item \spxentry{BYTES\_PER\_INT}\spxextra{shapes.ioports.iotraj.DLMHISTORYTrajectory attribute}, 
-		\hyperpage{153}
+		\hyperpage{256}
 
   \indexspace
   \bigletter C
-  \item \spxentry{c}\spxextra{shapes.ioports.ioframe.CellParameters attribute}, \hyperpage{141}
+  \item \spxentry{c}\spxextra{shapes.ioports.ioframe.CellParameters attribute}, \hyperpage{244}
   \item \spxentry{can\_have\_fracs}\spxextra{shapes.basics.options.ShapeType property}, 
-		\hyperpage{163}
+		\hyperpage{267}
   \item \spxentry{CELL\_PARAMETER\_COUNT}\spxextra{shapes.ioports.iotraj.DCDTrajectory attribute}, 
-		\hyperpage{150}
-  \item \spxentry{cell\_params}\spxextra{shapes.ioports.ioframe.DCDFrame property}, \hyperpage{145}
-  \item \spxentry{cell\_params}\spxextra{shapes.ioports.ioframe.DLMFrame property}, \hyperpage{146}
-  \item \spxentry{cell\_params}\spxextra{shapes.ioports.ioframe.DLPFrame property}, \hyperpage{147}
-  \item \spxentry{cell\_params}\spxextra{shapes.ioports.ioframe.Frame property}, \hyperpage{144}
+		\hyperpage{253}
+  \item \spxentry{cell\_params}\spxextra{shapes.ioports.ioframe.DCDFrame property}, \hyperpage{248}
+  \item \spxentry{cell\_params}\spxextra{shapes.ioports.ioframe.DLMFrame property}, \hyperpage{249}
+  \item \spxentry{cell\_params}\spxextra{shapes.ioports.ioframe.DLPFrame property}, \hyperpage{250}
+  \item \spxentry{cell\_params}\spxextra{shapes.ioports.ioframe.Frame property}, \hyperpage{247}
   \item \spxentry{cell\_params}\spxextra{shapes.ioports.iotraj.DCDTrajectory property}, 
-		\hyperpage{151}
+		\hyperpage{254}
   \item \spxentry{cell\_params\_size}\spxextra{shapes.ioports.iotraj.DCDTrajectory property}, 
-		\hyperpage{151}
-  \item \spxentry{CellParameters}\spxextra{class in shapes.ioports.ioframe}, \hyperpage{140}
+		\hyperpage{254}
+  \item \spxentry{CellParameters}\spxextra{class in shapes.ioports.ioframe}, \hyperpage{243}
   \item \spxentry{CHARMM\_VERSION\_FLAG}\spxextra{shapes.ioports.iotraj.DCDTrajectory attribute}, 
-		\hyperpage{150}
-  \item \spxentry{close()}\spxextra{shapes.designs.smiles.smlFile method}, \hyperpage{91}
-  \item \spxentry{close()}\spxextra{shapes.ioports.ioconfig.CONFIGFile method}, \hyperpage{156}
-  \item \spxentry{close()}\spxextra{shapes.ioports.iofield.FIELDFile method}, \hyperpage{156}
-  \item \spxentry{close()}\spxextra{shapes.ioports.iofiles.ioFile method}, \hyperpage{139}
-  \item \spxentry{close()}\spxextra{shapes.ioports.iogro.groFile method}, \hyperpage{140}
-  \item \spxentry{close()}\spxextra{shapes.ioports.iopdb.pdbFile method}, \hyperpage{140}
-  \item \spxentry{close()}\spxextra{shapes.ioports.iotraj.DCDTrajectory method}, \hyperpage{152}
+		\hyperpage{254}
+  \item \spxentry{close()}\spxextra{shapes.designs.smiles.smlFile method}, \hyperpage{194}
+  \item \spxentry{close()}\spxextra{shapes.ioports.ioconfig.CONFIGFile method}, \hyperpage{259}
+  \item \spxentry{close()}\spxextra{shapes.ioports.iofield.FIELDFile method}, \hyperpage{259}
+  \item \spxentry{close()}\spxextra{shapes.ioports.iofiles.ioFile method}, \hyperpage{243}
+  \item \spxentry{close()}\spxextra{shapes.ioports.iogro.groFile method}, \hyperpage{243}
+  \item \spxentry{close()}\spxextra{shapes.ioports.iopdb.pdbFile method}, \hyperpage{243}
+  \item \spxentry{close()}\spxextra{shapes.ioports.iotraj.DCDTrajectory method}, \hyperpage{255}
   \item \spxentry{close()}\spxextra{shapes.ioports.iotraj.DLMHISTORYTrajectory method}, 
-		\hyperpage{154}
+		\hyperpage{257}
   \item \spxentry{close()}\spxextra{shapes.ioports.iotraj.DLPHISTORYTrajectory method}, 
-		\hyperpage{155}
+		\hyperpage{258}
   \item \spxentry{coarse\_grain\_structure()}\spxextra{shapes.cgmap.coarse\_grainer.CoarseGrainer method}, 
-		\hyperpage{134}
+		\hyperpage{237}
   \item \spxentry{coarse\_grain\_trajectory()}\spxextra{shapes.cgmap.coarse\_grainer.CoarseGrainer method}, 
-		\hyperpage{134}
+		\hyperpage{237}
   \item \spxentry{coarse\_grainer}
-    \subitem \spxentry{module}, \hyperpage{134}
-  \item \spxentry{CoarseGrainer}\spxextra{class in shapes.cgmap.coarse\_grainer}, \hyperpage{134}
-  \item \spxentry{COB}\spxextra{shapes.basics.defaults.Origin attribute}, \hyperpage{173}
-  \item \spxentry{COG}\spxextra{shapes.basics.defaults.Origin attribute}, \hyperpage{172}
-  \item \spxentry{COM}\spxextra{shapes.basics.defaults.Origin attribute}, \hyperpage{173}
-  \item \spxentry{CONFIGFile}\spxextra{class in shapes.ioports.ioconfig}, \hyperpage{155}
+    \subitem \spxentry{module}, \hyperpage{237}
+  \item \spxentry{CoarseGrainer}\spxextra{class in shapes.cgmap.coarse\_grainer}, \hyperpage{237}
+  \item \spxentry{COB}\spxextra{shapes.basics.defaults.Origin attribute}, \hyperpage{276}
+  \item \spxentry{COG}\spxextra{shapes.basics.defaults.Origin attribute}, \hyperpage{276}
+  \item \spxentry{COM}\spxextra{shapes.basics.defaults.Origin attribute}, \hyperpage{276}
+  \item \spxentry{CONFIGFile}\spxextra{class in shapes.ioports.ioconfig}, \hyperpage{259}
   \item \spxentry{convert\_mapping}
-    \subitem \spxentry{module}, \hyperpage{138}
+    \subitem \spxentry{module}, \hyperpage{241}
   \item \spxentry{COORDINATE\_FORMAT\_ID}\spxextra{shapes.ioports.iotraj.DCDTrajectory attribute}, 
-		\hyperpage{150}
-  \item \spxentry{coordinates}\spxextra{shapes.ioports.ioframe.DCDFrame property}, \hyperpage{145}
-  \item \spxentry{coordinates}\spxextra{shapes.ioports.ioframe.DLMFrame property}, \hyperpage{146}
-  \item \spxentry{coordinates}\spxextra{shapes.ioports.ioframe.DLPFrame property}, \hyperpage{147}
-  \item \spxentry{coordinates}\spxextra{shapes.ioports.ioframe.Frame property}, \hyperpage{144}
-  \item \spxentry{copy()}\spxextra{shapes.stage.protoatom.Atom method}, \hyperpage{99}
-  \item \spxentry{copy()}\spxextra{shapes.stage.protoatomset.AtomSet method}, \hyperpage{102}
+		\hyperpage{253}
+  \item \spxentry{coordinates}\spxextra{shapes.ioports.ioframe.DCDFrame property}, \hyperpage{248}
+  \item \spxentry{coordinates}\spxextra{shapes.ioports.ioframe.DLMFrame property}, \hyperpage{249}
+  \item \spxentry{coordinates}\spxextra{shapes.ioports.ioframe.DLPFrame property}, \hyperpage{250}
+  \item \spxentry{coordinates}\spxextra{shapes.ioports.ioframe.Frame property}, \hyperpage{247}
+  \item \spxentry{copy()}\spxextra{shapes.stage.protoatom.Atom method}, \hyperpage{202}
+  \item \spxentry{copy()}\spxextra{shapes.stage.protoatomset.AtomSet method}, \hyperpage{205}
   \item \spxentry{copy()}\spxextra{shapes.stage.protomolecularsystem.MolecularSystem method}, 
-		\hyperpage{124}
-  \item \spxentry{copy()}\spxextra{shapes.stage.protomolecule.Molecule method}, \hyperpage{108}
+		\hyperpage{227}
+  \item \spxentry{copy()}\spxextra{shapes.stage.protomolecule.Molecule method}, \hyperpage{211}
   \item \spxentry{copy()}\spxextra{shapes.stage.protomoleculeset.MoleculeSet method}, 
-		\hyperpage{118}
-  \item \spxentry{copy()}\spxextra{shapes.stage.protovector.Vec3 method}, \hyperpage{132}
-  \item \spxentry{cosAngleFrom()}\spxextra{shapes.stage.protovector.Vec3 method}, \hyperpage{133}
+		\hyperpage{221}
+  \item \spxentry{copy()}\spxextra{shapes.stage.protovector.Vec3 method}, \hyperpage{235}
+  \item \spxentry{cosAngleFrom()}\spxextra{shapes.stage.protovector.Vec3 method}, \hyperpage{236}
   \item \spxentry{create\_cg\_system()}\spxextra{shapes.cgmap.coarse\_grainer.CoarseGrainer method}, 
-		\hyperpage{134}
+		\hyperpage{237}
   \item \spxentry{create\_monolayer()}\spxextra{shapes.designs.protolayer.Layer method}, 
-		\hyperpage{88}
+		\hyperpage{191}
   \item \spxentry{create\_monolayer0()}\spxextra{shapes.designs.protolayer.Layer method}, 
-		\hyperpage{88}
+		\hyperpage{191}
   \item \spxentry{cumulative\_fracs}\spxextra{shapes.basics.options.MoleculeOptions property}, 
-		\hyperpage{168}
+		\hyperpage{272}
 
   \indexspace
   \bigletter D
   \item \spxentry{DBCIS}\spxextra{shapes.basics.defaults.Defaults.Smiles attribute}, 
-		\hyperpage{175}
+		\hyperpage{278}
   \item \spxentry{DBCIS}\spxextra{shapes.basics.defaults.SerDesKeys.Smiles attribute}, 
-		\hyperpage{177}
-  \item \spxentry{dbcis}\spxextra{shapes.basics.options.SmilesOptions attribute}, \hyperpage{171}
-  \item \spxentry{DCDFrame}\spxextra{class in shapes.ioports.ioframe}, \hyperpage{145}
-  \item \spxentry{DCDTrajectory}\spxextra{class in shapes.ioports.iotraj}, \hyperpage{150}
-  \item \spxentry{Defaults}\spxextra{class in shapes.basics.defaults}, \hyperpage{173}
-  \item \spxentry{Defaults.Angle}\spxextra{class in shapes.basics.defaults}, \hyperpage{174}
-  \item \spxentry{Defaults.Base}\spxextra{class in shapes.basics.defaults}, \hyperpage{175}
-  \item \spxentry{Defaults.Density}\spxextra{class in shapes.basics.defaults}, \hyperpage{174}
-  \item \spxentry{Defaults.Flags}\spxextra{class in shapes.basics.defaults}, \hyperpage{174}
-  \item \spxentry{Defaults.Input}\spxextra{class in shapes.basics.defaults}, \hyperpage{173}
-  \item \spxentry{Defaults.Lattice}\spxextra{class in shapes.basics.defaults}, \hyperpage{174}
-  \item \spxentry{Defaults.Membrane}\spxextra{class in shapes.basics.defaults}, \hyperpage{174}
-  \item \spxentry{Defaults.Molecule}\spxextra{class in shapes.basics.defaults}, \hyperpage{173}
-  \item \spxentry{Defaults.Output}\spxextra{class in shapes.basics.defaults}, \hyperpage{173}
-  \item \spxentry{Defaults.Shape}\spxextra{class in shapes.basics.defaults}, \hyperpage{174}
-  \item \spxentry{Defaults.Smiles}\spxextra{class in shapes.basics.defaults}, \hyperpage{175}
+		\hyperpage{280}
+  \item \spxentry{dbcis}\spxextra{shapes.basics.options.SmilesOptions attribute}, \hyperpage{274}
+  \item \spxentry{DBELL}\spxextra{shapes.basics.options.ShapeType attribute}, \hyperpage{266}
+  \item \spxentry{DCDFrame}\spxextra{class in shapes.ioports.ioframe}, \hyperpage{248}
+  \item \spxentry{DCDTrajectory}\spxextra{class in shapes.ioports.iotraj}, \hyperpage{253}
+  \item \spxentry{Defaults}\spxextra{class in shapes.basics.defaults}, \hyperpage{276}
+  \item \spxentry{Defaults.Angle}\spxextra{class in shapes.basics.defaults}, \hyperpage{278}
+  \item \spxentry{Defaults.Base}\spxextra{class in shapes.basics.defaults}, \hyperpage{278}
+  \item \spxentry{Defaults.Density}\spxextra{class in shapes.basics.defaults}, \hyperpage{278}
+  \item \spxentry{Defaults.Flags}\spxextra{class in shapes.basics.defaults}, \hyperpage{278}
+  \item \spxentry{Defaults.Input}\spxextra{class in shapes.basics.defaults}, \hyperpage{276}
+  \item \spxentry{Defaults.Lattice}\spxextra{class in shapes.basics.defaults}, \hyperpage{278}
+  \item \spxentry{Defaults.Membrane}\spxextra{class in shapes.basics.defaults}, \hyperpage{278}
+  \item \spxentry{Defaults.Molecule}\spxextra{class in shapes.basics.defaults}, \hyperpage{277}
+  \item \spxentry{Defaults.Output}\spxextra{class in shapes.basics.defaults}, \hyperpage{277}
+  \item \spxentry{Defaults.Shape}\spxextra{class in shapes.basics.defaults}, \hyperpage{277}
+  \item \spxentry{Defaults.Smiles}\spxextra{class in shapes.basics.defaults}, \hyperpage{278}
   \item \spxentry{dens\_range}\spxextra{shapes.basics.options.ShapeOptions property}, 
-		\hyperpage{168}
+		\hyperpage{271}
   \item \spxentry{Densities()}\spxextra{shapes.stage.protomolecularsystem.MolecularSystem method}, 
-		\hyperpage{129}
+		\hyperpage{232}
   \item \spxentry{DENSITIES\_ARGS}\spxextra{shapes.basics.input.InputParser attribute}, 
-		\hyperpage{158}
-  \item \spxentry{DENSITY}\spxextra{shapes.basics.defaults.SerDesKeys attribute}, \hyperpage{177}
-  \item \spxentry{DensityOptions}\spxextra{class in shapes.basics.options}, \hyperpage{171}
+		\hyperpage{261}
+  \item \spxentry{DENSITY}\spxextra{shapes.basics.defaults.SerDesKeys attribute}, \hyperpage{281}
+  \item \spxentry{DensityOptions}\spxextra{class in shapes.basics.options}, \hyperpage{274}
   \item \spxentry{deserialize()}\spxextra{shapes.basics.options.OptionsSerDes static method}, 
-		\hyperpage{172}
-  \item \spxentry{dims()}\spxextra{shapes.ioports.ioframe.CellParameters method}, \hyperpage{141}
+		\hyperpage{275}
+  \item \spxentry{dims()}\spxextra{shapes.ioports.ioframe.CellParameters method}, \hyperpage{245}
   \item \spxentry{dims\_from\_nda()}\spxextra{shapes.ioports.ioframe.CellParameters method}, 
-		\hyperpage{141}
+		\hyperpage{245}
   \item \spxentry{dims\_from\_vec()}\spxextra{shapes.ioports.ioframe.CellParameters method}, 
-		\hyperpage{141}
+		\hyperpage{244}
   \item \spxentry{dims\_nda()}\spxextra{shapes.ioports.ioframe.CellParameters method}, 
-		\hyperpage{141}
-  \item \spxentry{dims\_nonzero()}\spxextra{shapes.ioports.ioframe.CellParameters method}, 
-		\hyperpage{142}
+		\hyperpage{245}
+  \item \spxentry{dims\_ok()}\spxextra{shapes.ioports.ioframe.CellParameters method}, 
+		\hyperpage{244}
   \item \spxentry{dims\_vec()}\spxextra{shapes.ioports.ioframe.CellParameters method}, 
-		\hyperpage{141}
-  \item \spxentry{DLMFrame}\spxextra{class in shapes.ioports.ioframe}, \hyperpage{146}
-  \item \spxentry{DLMHISTORYTrajectory}\spxextra{class in shapes.ioports.iotraj}, \hyperpage{153}
-  \item \spxentry{DLPFrame}\spxextra{class in shapes.ioports.ioframe}, \hyperpage{147}
-  \item \spxentry{DLPHISTORYTrajectory}\spxextra{class in shapes.ioports.iotraj}, \hyperpage{154}
-  \item \spxentry{DMIN}\spxextra{shapes.basics.defaults.Defaults.Shape attribute}, \hyperpage{174}
+		\hyperpage{245}
+  \item \spxentry{DLMFrame}\spxextra{class in shapes.ioports.ioframe}, \hyperpage{249}
+  \item \spxentry{DLMHISTORYTrajectory}\spxextra{class in shapes.ioports.iotraj}, \hyperpage{256}
+  \item \spxentry{DLPFrame}\spxextra{class in shapes.ioports.ioframe}, \hyperpage{250}
+  \item \spxentry{DLPHISTORYTrajectory}\spxextra{class in shapes.ioports.iotraj}, \hyperpage{257}
+  \item \spxentry{DMIN}\spxextra{shapes.basics.defaults.Defaults.Shape attribute}, \hyperpage{277}
   \item \spxentry{DMIN}\spxextra{shapes.basics.defaults.SerDesKeys.Shape attribute}, 
-		\hyperpage{176}
-  \item \spxentry{dmin}\spxextra{shapes.basics.options.ShapeOptions property}, \hyperpage{166}
+		\hyperpage{279}
+  \item \spxentry{dmin}\spxextra{shapes.basics.options.ShapeOptions property}, \hyperpage{270}
   \item \spxentry{dmin\_item}\spxextra{shapes.basics.options.ShapeOptions property}, 
-		\hyperpage{166}
+		\hyperpage{270}
   \item \spxentry{dmin\_list}\spxextra{shapes.basics.options.ShapeOptions property}, 
-		\hyperpage{166}
-  \item \spxentry{dotProd()}\spxextra{shapes.stage.protovector.Vec3 method}, \hyperpage{133}
-  \item \spxentry{dump\_file()}\spxextra{shapes.basics.utils.Generator method}, \hyperpage{178}
+		\hyperpage{270}
+  \item \spxentry{dmin\_scaling}\spxextra{shapes.basics.options.Layers attribute}, \hyperpage{265}
+  \item \spxentry{dotProd()}\spxextra{shapes.stage.protovector.Vec3 method}, \hyperpage{236}
+  \item \spxentry{dump\_file()}\spxextra{shapes.basics.utils.Generator method}, \hyperpage{282}
   \item \spxentry{dump\_validated\_yaml()}\spxextra{shapes.basics.options.OptionsSerDes class method}, 
-		\hyperpage{172}
+		\hyperpage{275}
 
   \indexspace
   \bigletter E
   \item \spxentry{EXPECTED\_ENDIAN\_MARKER}\spxextra{shapes.ioports.iotraj.DCDTrajectory attribute}, 
-		\hyperpage{150}
+		\hyperpage{253}
   \item \spxentry{EXPECTED\_ENDIAN\_VALUE}\spxextra{shapes.ioports.iotraj.DLMHISTORYTrajectory attribute}, 
-		\hyperpage{153}
-  \item \spxentry{EXT}\spxextra{shapes.basics.defaults.Defaults.Input attribute}, \hyperpage{173}
-  \item \spxentry{EXT}\spxextra{shapes.basics.defaults.Defaults.Output attribute}, \hyperpage{173}
-  \item \spxentry{EXT}\spxextra{shapes.basics.defaults.SerDesKeys.Input attribute}, \hyperpage{175}
+		\hyperpage{256}
+  \item \spxentry{EXT}\spxextra{shapes.basics.defaults.Defaults.Input attribute}, \hyperpage{276}
+  \item \spxentry{EXT}\spxextra{shapes.basics.defaults.Defaults.Output attribute}, \hyperpage{277}
+  \item \spxentry{EXT}\spxextra{shapes.basics.defaults.SerDesKeys.Input attribute}, \hyperpage{279}
   \item \spxentry{EXT}\spxextra{shapes.basics.defaults.SerDesKeys.Output attribute}, 
-		\hyperpage{175}
-  \item \spxentry{ext}\spxextra{shapes.basics.options.InputOptions property}, \hyperpage{170}
-  \item \spxentry{ext}\spxextra{shapes.basics.options.OutputOptions property}, \hyperpage{170}
-  \item \spxentry{extend()}\spxextra{shapes.stage.protovector.Vec3 method}, \hyperpage{133}
+		\hyperpage{279}
+  \item \spxentry{ext}\spxextra{shapes.basics.options.InputOptions property}, \hyperpage{273}
+  \item \spxentry{ext}\spxextra{shapes.basics.options.OutputOptions property}, \hyperpage{274}
+  \item \spxentry{extend()}\spxextra{shapes.stage.protovector.Vec3 method}, \hyperpage{236}
 
   \indexspace
   \bigletter F
-  \item \spxentry{FIBO}\spxextra{shapes.basics.defaults.Fill attribute}, \hyperpage{172}
-  \item \spxentry{FIELDFile}\spxextra{class in shapes.ioports.iofield}, \hyperpage{156}
-  \item \spxentry{FILE}\spxextra{shapes.basics.defaults.Defaults.Input attribute}, \hyperpage{173}
-  \item \spxentry{FILE}\spxextra{shapes.basics.defaults.Defaults.Output attribute}, \hyperpage{173}
+  \item \spxentry{FIBO}\spxextra{shapes.basics.defaults.Fill attribute}, \hyperpage{276}
+  \item \spxentry{FIELDFile}\spxextra{class in shapes.ioports.iofield}, \hyperpage{259}
+  \item \spxentry{FILE}\spxextra{shapes.basics.defaults.Defaults.Input attribute}, \hyperpage{276}
+  \item \spxentry{FILE}\spxextra{shapes.basics.defaults.Defaults.Output attribute}, \hyperpage{277}
   \item \spxentry{FILE}\spxextra{shapes.basics.defaults.SerDesKeys.Input attribute}, 
-		\hyperpage{175}
+		\hyperpage{279}
   \item \spxentry{FILE}\spxextra{shapes.basics.defaults.SerDesKeys.Output attribute}, 
-		\hyperpage{175}
-  \item \spxentry{file}\spxextra{shapes.basics.options.InputOptions property}, \hyperpage{170}
-  \item \spxentry{file}\spxextra{shapes.basics.options.OutputOptions property}, \hyperpage{170}
-  \item \spxentry{Fill}\spxextra{class in shapes.basics.defaults}, \hyperpage{172}
-  \item \spxentry{FILL}\spxextra{shapes.basics.defaults.Defaults.Shape attribute}, \hyperpage{174}
+		\hyperpage{279}
+  \item \spxentry{file}\spxextra{shapes.basics.options.InputOptions property}, \hyperpage{273}
+  \item \spxentry{file}\spxextra{shapes.basics.options.OutputOptions property}, \hyperpage{274}
+  \item \spxentry{Fill}\spxextra{class in shapes.basics.defaults}, \hyperpage{276}
+  \item \spxentry{FILL}\spxextra{shapes.basics.defaults.Defaults.Shape attribute}, \hyperpage{278}
   \item \spxentry{FILL}\spxextra{shapes.basics.defaults.SerDesKeys.Shape attribute}, 
-		\hyperpage{176}
-  \item \spxentry{fill}\spxextra{shapes.basics.options.ShapeOptions property}, \hyperpage{166}
+		\hyperpage{280}
+  \item \spxentry{fill}\spxextra{shapes.basics.options.ShapeOptions property}, \hyperpage{270}
   \item \spxentry{filter()}\spxextra{shapes.basics.utils.LogConfiguration.DebugFilter method}, 
-		\hyperpage{179}
+		\hyperpage{282}
   \item \spxentry{filter()}\spxextra{shapes.basics.utils.LogConfiguration.ErrorFilter method}, 
-		\hyperpage{179}
+		\hyperpage{283}
   \item \spxentry{filter()}\spxextra{shapes.basics.utils.LogConfiguration.InfoFilter method}, 
-		\hyperpage{179}
+		\hyperpage{283}
   \item \spxentry{filter()}\spxextra{shapes.basics.utils.LogConfiguration.WarningFilter method}, 
-		\hyperpage{179}
+		\hyperpage{283}
   \item \spxentry{findClusters()}\spxextra{shapes.stage.protomoleculeset.MoleculeSet method}, 
-		\hyperpage{123}
+		\hyperpage{226}
   \item \spxentry{findNeighbours()}\spxextra{shapes.stage.protomoleculeset.MoleculeSet method}, 
-		\hyperpage{123}
+		\hyperpage{226}
   \item \spxentry{findNeighboursKDT()}\spxextra{shapes.stage.protomoleculeset.MoleculeSet method}, 
-		\hyperpage{122}
+		\hyperpage{225}
   \item \spxentry{findNeighboursSSD()}\spxextra{shapes.stage.protomoleculeset.MoleculeSet method}, 
-		\hyperpage{123}
+		\hyperpage{226}
   \item \spxentry{fixed\_coords\_size}\spxextra{shapes.ioports.iotraj.DCDTrajectory property}, 
-		\hyperpage{151}
-  \item \spxentry{FLAGS}\spxextra{shapes.basics.defaults.SerDesKeys attribute}, \hyperpage{176}
-  \item \spxentry{FlagsOptions}\spxextra{class in shapes.basics.options}, \hyperpage{169}
+		\hyperpage{254}
+  \item \spxentry{FLAGS}\spxextra{shapes.basics.defaults.SerDesKeys attribute}, \hyperpage{280}
+  \item \spxentry{FlagsOptions}\spxextra{class in shapes.basics.options}, \hyperpage{273}
   \item \spxentry{formatted\_iterable()}\spxextra{shapes.basics.utils.LogConfiguration static method}, 
-		\hyperpage{180}
+		\hyperpage{283}
   \item \spxentry{FRACS}\spxextra{shapes.basics.defaults.Defaults.Molecule attribute}, 
-		\hyperpage{173}
+		\hyperpage{277}
   \item \spxentry{FRACS}\spxextra{shapes.basics.defaults.SerDesKeys.Molecule attribute}, 
-		\hyperpage{176}
-  \item \spxentry{fracs}\spxextra{shapes.basics.options.MoleculeOptions property}, \hyperpage{168}
-  \item \spxentry{Frame}\spxextra{class in shapes.ioports.ioframe}, \hyperpage{143}
-  \item \spxentry{frame}\spxextra{shapes.ioports.ioframe.FrameMolSys property}, \hyperpage{145}
-  \item \spxentry{FrameMolSys}\spxextra{class in shapes.ioports.ioframe}, \hyperpage{144}
-  \item \spxentry{frames}\spxextra{shapes.ioports.iotraj.Trajectory property}, \hyperpage{149}
+		\hyperpage{279}
+  \item \spxentry{fracs}\spxextra{shapes.basics.options.MoleculeOptions property}, \hyperpage{272}
+  \item \spxentry{Frame}\spxextra{class in shapes.ioports.ioframe}, \hyperpage{246}
+  \item \spxentry{frame}\spxextra{shapes.ioports.ioframe.FrameMolSys property}, \hyperpage{248}
+  \item \spxentry{FrameMolSys}\spxextra{class in shapes.ioports.ioframe}, \hyperpage{248}
+  \item \spxentry{frames}\spxextra{shapes.ioports.iotraj.Trajectory property}, \hyperpage{252}
   \item \spxentry{from\_coordinates()}\spxextra{shapes.ioports.ioframe.Frame class method}, 
-		\hyperpage{143}
+		\hyperpage{246}
   \item \spxentry{from\_dict()}\spxextra{shapes.ioports.ioframe.CellParameters class method}, 
-		\hyperpage{143}
+		\hyperpage{246}
   \item \spxentry{from\_dict()}\spxextra{shapes.ioports.ioframe.DCDFrame class method}, 
-		\hyperpage{146}
+		\hyperpage{249}
   \item \spxentry{from\_dict()}\spxextra{shapes.ioports.ioframe.DLMFrame class method}, 
-		\hyperpage{147}
+		\hyperpage{250}
   \item \spxentry{from\_dict()}\spxextra{shapes.ioports.ioframe.DLPFrame class method}, 
-		\hyperpage{148}
+		\hyperpage{251}
   \item \spxentry{from\_dict()}\spxextra{shapes.ioports.ioframe.Frame class method}, 
-		\hyperpage{144}
+		\hyperpage{247}
   \item \spxentry{from\_file()}\spxextra{shapes.cgmap.martini\_converter.MartiniMapConverter class method}, 
-		\hyperpage{138}
+		\hyperpage{241}
   \item \spxentry{from\_file()}\spxextra{shapes.cgmap.molecule\_mapper.MoleculeMapper class method}, 
-		\hyperpage{135}
+		\hyperpage{238}
   \item \spxentry{from\_file()}\spxextra{shapes.ioports.iotraj.Trajectory class method}, 
-		\hyperpage{148}
+		\hyperpage{252}
   \item \spxentry{from\_matrix()}\spxextra{shapes.ioports.ioframe.CellParameters method}, 
-		\hyperpage{142}
+		\hyperpage{245}
   \item \spxentry{from\_P1\_vecs()}\spxextra{shapes.ioports.ioframe.CellParameters method}, 
-		\hyperpage{142}
+		\hyperpage{245}
   \item \spxentry{full\_path}\spxextra{shapes.basics.options.InputOptions property}, 
-		\hyperpage{170}
+		\hyperpage{273}
   \item \spxentry{full\_path}\spxextra{shapes.basics.options.OutputOptions property}, 
-		\hyperpage{170}
-  \item \spxentry{FXZ}\spxextra{shapes.basics.defaults.Defaults.Flags attribute}, \hyperpage{174}
-  \item \spxentry{FXZ}\spxextra{shapes.basics.defaults.SerDesKeys.Flags attribute}, \hyperpage{177}
-  \item \spxentry{fxz}\spxextra{shapes.basics.options.FlagsOptions attribute}, \hyperpage{169}
+		\hyperpage{274}
+  \item \spxentry{FXZ}\spxextra{shapes.basics.defaults.Defaults.Flags attribute}, \hyperpage{278}
+  \item \spxentry{FXZ}\spxextra{shapes.basics.defaults.SerDesKeys.Flags attribute}, \hyperpage{280}
+  \item \spxentry{fxz}\spxextra{shapes.basics.options.FlagsOptions attribute}, \hyperpage{273}
 
   \indexspace
   \bigletter G
-  \item \spxentry{gamma}\spxextra{shapes.ioports.ioframe.CellParameters attribute}, \hyperpage{141}
-  \item \spxentry{genBranch()}\spxextra{shapes.designs.smiles.Smiles method}, \hyperpage{97}
+  \item \spxentry{gamma}\spxextra{shapes.ioports.ioframe.CellParameters attribute}, \hyperpage{244}
+  \item \spxentry{genBranch()}\spxextra{shapes.designs.smiles.Smiles method}, \hyperpage{200}
   \item \spxentry{generate\_densities()}\spxextra{shapes.basics.utils.Generator method}, 
-		\hyperpage{178}
+		\hyperpage{282}
   \item \spxentry{generate\_shape()}\spxextra{shapes.basics.utils.Generator method}, 
-		\hyperpage{178}
+		\hyperpage{282}
   \item \spxentry{generate\_smiles()}\spxextra{shapes.basics.utils.Generator method}, 
-		\hyperpage{178}
-  \item \spxentry{Generator}\spxextra{class in shapes.basics.utils}, \hyperpage{178}
-  \item \spxentry{genMolBranch()}\spxextra{shapes.designs.smiles.Smiles method}, \hyperpage{97}
-  \item \spxentry{genMolRing()}\spxextra{shapes.designs.smiles.Smiles method}, \hyperpage{95}
-  \item \spxentry{genRingC5P()}\spxextra{shapes.designs.smiles.Smiles method}, \hyperpage{96}
-  \item \spxentry{genRingC6A()}\spxextra{shapes.designs.smiles.Smiles method}, \hyperpage{96}
-  \item \spxentry{genRingC6B()}\spxextra{shapes.designs.smiles.Smiles method}, \hyperpage{96}
-  \item \spxentry{genRingC6C()}\spxextra{shapes.designs.smiles.Smiles method}, \hyperpage{96}
-  \item \spxentry{genRingC6P()}\spxextra{shapes.designs.smiles.Smiles method}, \hyperpage{95}
+		\hyperpage{282}
+  \item \spxentry{Generator}\spxextra{class in shapes.basics.utils}, \hyperpage{282}
+  \item \spxentry{genMolBranch()}\spxextra{shapes.designs.smiles.Smiles method}, \hyperpage{200}
+  \item \spxentry{genMolRing()}\spxextra{shapes.designs.smiles.Smiles method}, \hyperpage{198}
+  \item \spxentry{genRingC5P()}\spxextra{shapes.designs.smiles.Smiles method}, \hyperpage{199}
+  \item \spxentry{genRingC6A()}\spxextra{shapes.designs.smiles.Smiles method}, \hyperpage{199}
+  \item \spxentry{genRingC6B()}\spxextra{shapes.designs.smiles.Smiles method}, \hyperpage{199}
+  \item \spxentry{genRingC6C()}\spxextra{shapes.designs.smiles.Smiles method}, \hyperpage{199}
+  \item \spxentry{genRingC6P()}\spxextra{shapes.designs.smiles.Smiles method}, \hyperpage{198}
   \item \spxentry{get\_all\_residues()}\spxextra{shapes.cgmap.molecule\_mapper.MoleculeMapper method}, 
-		\hyperpage{137}
+		\hyperpage{240}
   \item \spxentry{get\_angles\_for\_bead()}\spxextra{shapes.cgmap.molecule\_mapper.MoleculeMapper method}, 
-		\hyperpage{136}
-  \item \spxentry{get\_basename()}\spxextra{shapes.ioports.iofiles.ioFile method}, \hyperpage{139}
+		\hyperpage{239}
+  \item \spxentry{get\_basename()}\spxextra{shapes.ioports.iofiles.ioFile method}, \hyperpage{242}
   \item \spxentry{get\_bead\_info()}\spxextra{shapes.cgmap.molecule\_mapper.MoleculeMapper method}, 
-		\hyperpage{136}
+		\hyperpage{239}
   \item \spxentry{get\_bead\_names()}\spxextra{shapes.cgmap.molecule\_mapper.MoleculeMapper method}, 
-		\hyperpage{137}
+		\hyperpage{240}
   \item \spxentry{get\_bead\_types()}\spxextra{shapes.cgmap.molecule\_mapper.MoleculeMapper method}, 
-		\hyperpage{137}
+		\hyperpage{240}
   \item \spxentry{get\_beads\_for\_residue()}\spxextra{shapes.cgmap.molecule\_mapper.MoleculeMapper method}, 
-		\hyperpage{136}
+		\hyperpage{239}
   \item \spxentry{get\_bonded\_beads()}\spxextra{shapes.cgmap.molecule\_mapper.MoleculeMapper method}, 
-		\hyperpage{137}
+		\hyperpage{240}
   \item \spxentry{get\_bonds\_for\_bead()}\spxextra{shapes.cgmap.molecule\_mapper.MoleculeMapper method}, 
-		\hyperpage{136}
+		\hyperpage{239}
   \item \spxentry{get\_coordinate\_bounds()}\spxextra{shapes.ioports.ioframe.DCDFrame method}, 
-		\hyperpage{145}
+		\hyperpage{249}
   \item \spxentry{get\_coordinate\_bounds()}\spxextra{shapes.ioports.ioframe.DLMFrame method}, 
-		\hyperpage{146}
+		\hyperpage{250}
   \item \spxentry{get\_coordinate\_bounds()}\spxextra{shapes.ioports.ioframe.DLPFrame method}, 
-		\hyperpage{147}
+		\hyperpage{251}
   \item \spxentry{get\_coordinate\_bounds()}\spxextra{shapes.ioports.ioframe.Frame method}, 
-		\hyperpage{144}
+		\hyperpage{247}
   \item \spxentry{get\_dim\_stats()}\spxextra{shapes.ioports.iotraj.DCDTrajectory method}, 
-		\hyperpage{152}
+		\hyperpage{255}
   \item \spxentry{get\_dims\_stats()}\spxextra{shapes.ioports.iotraj.DCDTrajectory method}, 
-		\hyperpage{152}
-  \item \spxentry{get\_extension()}\spxextra{shapes.ioports.iofiles.ioFile method}, \hyperpage{139}
-  \item \spxentry{get\_fmode()}\spxextra{shapes.ioports.iofiles.ioFile method}, \hyperpage{139}
-  \item \spxentry{get\_frame()}\spxextra{shapes.ioports.iotraj.Trajectory method}, \hyperpage{149}
-  \item \spxentry{get\_fullname()}\spxextra{shapes.ioports.iofiles.ioFile method}, \hyperpage{139}
+		\hyperpage{255}
+  \item \spxentry{get\_extension()}\spxextra{shapes.ioports.iofiles.ioFile method}, \hyperpage{242}
+  \item \spxentry{get\_fmode()}\spxextra{shapes.ioports.iofiles.ioFile method}, \hyperpage{242}
+  \item \spxentry{get\_frame()}\spxextra{shapes.ioports.iotraj.Trajectory method}, \hyperpage{253}
+  \item \spxentry{get\_fullname()}\spxextra{shapes.ioports.iofiles.ioFile method}, \hyperpage{242}
   \item \spxentry{get\_vol\_stats()}\spxextra{shapes.ioports.iotraj.DCDTrajectory method}, 
-		\hyperpage{152}
-  \item \spxentry{get\_volume()}\spxextra{shapes.ioports.ioframe.DCDFrame method}, \hyperpage{145}
-  \item \spxentry{get\_volume()}\spxextra{shapes.ioports.ioframe.DLMFrame method}, \hyperpage{146}
-  \item \spxentry{get\_volume()}\spxextra{shapes.ioports.ioframe.DLPFrame method}, \hyperpage{147}
-  \item \spxentry{get\_volume()}\spxextra{shapes.ioports.ioframe.Frame method}, \hyperpage{144}
+		\hyperpage{256}
+  \item \spxentry{get\_volume()}\spxextra{shapes.ioports.ioframe.DCDFrame method}, \hyperpage{249}
+  \item \spxentry{get\_volume()}\spxextra{shapes.ioports.ioframe.DLMFrame method}, \hyperpage{249}
+  \item \spxentry{get\_volume()}\spxextra{shapes.ioports.ioframe.DLPFrame method}, \hyperpage{250}
+  \item \spxentry{get\_volume()}\spxextra{shapes.ioports.ioframe.Frame method}, \hyperpage{247}
   \item \spxentry{get\_volume\_statistics()}\spxextra{shapes.ioports.iotraj.DCDTrajectory method}, 
-		\hyperpage{152}
+		\hyperpage{256}
   \item \spxentry{get\_volume\_statistics()}\spxextra{shapes.ioports.iotraj.DLMHISTORYTrajectory method}, 
-		\hyperpage{154}
+		\hyperpage{257}
   \item \spxentry{get\_volume\_statistics()}\spxextra{shapes.ioports.iotraj.DLPHISTORYTrajectory method}, 
-		\hyperpage{155}
+		\hyperpage{258}
   \item \spxentry{get\_volume\_statistics()}\spxextra{shapes.ioports.iotraj.Trajectory method}, 
-		\hyperpage{150}
+		\hyperpage{253}
   \item \spxentry{getAngles()}\spxextra{shapes.stage.protomolecule.Molecule method}, 
-		\hyperpage{116}
+		\hyperpage{219}
   \item \spxentry{getBondDist()}\spxextra{shapes.stage.protomolecule.Molecule method}, 
-		\hyperpage{114}
-  \item \spxentry{getBondFeatures()}\spxextra{shapes.designs.smiles.Smiles method}, \hyperpage{95}
-  \item \spxentry{getBondFeatures0()}\spxextra{shapes.designs.smiles.Smiles method}, \hyperpage{94}
-  \item \spxentry{getBondRank()}\spxextra{shapes.designs.smiles.Smiles method}, \hyperpage{94}
-  \item \spxentry{getBonds()}\spxextra{shapes.stage.protomolecule.Molecule method}, \hyperpage{115}
-  \item \spxentry{getBoneBeg()}\spxextra{shapes.stage.protoatomset.AtomSet method}, \hyperpage{104}
-  \item \spxentry{getBoneEnd()}\spxextra{shapes.stage.protoatomset.AtomSet method}, \hyperpage{104}
+		\hyperpage{217}
+  \item \spxentry{getBondFeatures()}\spxextra{shapes.designs.smiles.Smiles method}, \hyperpage{198}
+  \item \spxentry{getBondFeatures0()}\spxextra{shapes.designs.smiles.Smiles method}, 
+		\hyperpage{197}
+  \item \spxentry{getBondRank()}\spxextra{shapes.designs.smiles.Smiles method}, \hyperpage{197}
+  \item \spxentry{getBonds()}\spxextra{shapes.stage.protomolecule.Molecule method}, \hyperpage{218}
+  \item \spxentry{getBoneBeg()}\spxextra{shapes.stage.protoatomset.AtomSet method}, \hyperpage{207}
+  \item \spxentry{getBoneEnd()}\spxextra{shapes.stage.protoatomset.AtomSet method}, \hyperpage{207}
   \item \spxentry{getBoneExt()}\spxextra{shapes.stage.protomolecule.Molecule method}, 
-		\hyperpage{112}
+		\hyperpage{215}
   \item \spxentry{getBoneInt()}\spxextra{shapes.stage.protomolecule.Molecule method}, 
-		\hyperpage{112}
+		\hyperpage{215}
   \item \spxentry{getBoneRvec()}\spxextra{shapes.stage.protoatomset.AtomSet method}, 
-		\hyperpage{107}
+		\hyperpage{210}
   \item \spxentry{getBoneRvecExtToInt()}\spxextra{shapes.stage.protomolecule.Molecule method}, 
-		\hyperpage{113}
+		\hyperpage{216}
   \item \spxentry{getBoneRvecIntToExt()}\spxextra{shapes.stage.protomolecule.Molecule method}, 
-		\hyperpage{112}
-  \item \spxentry{getCharge()}\spxextra{shapes.stage.protoatom.Atom method}, \hyperpage{101}
-  \item \spxentry{getCharge()}\spxextra{shapes.stage.protoatomset.AtomSet method}, \hyperpage{105}
+		\hyperpage{215}
+  \item \spxentry{getCharge()}\spxextra{shapes.stage.protoatom.Atom method}, \hyperpage{204}
+  \item \spxentry{getCharge()}\spxextra{shapes.stage.protoatomset.AtomSet method}, \hyperpage{208}
   \item \spxentry{getCharge()}\spxextra{shapes.stage.protomolecularsystem.MolecularSystem method}, 
-		\hyperpage{125}
+		\hyperpage{228}
   \item \spxentry{getCharge()}\spxextra{shapes.stage.protomoleculeset.MoleculeSet method}, 
-		\hyperpage{119}
+		\hyperpage{222}
   \item \spxentry{getDims()}\spxextra{shapes.stage.protomolecularsystem.MolecularSystem method}, 
-		\hyperpage{129}
-  \item \spxentry{getElemCSL()}\spxextra{shapes.stage.protoatom.Atom method}, \hyperpage{101}
-  \item \spxentry{getElems()}\spxextra{shapes.stage.protoatom.Atom method}, \hyperpage{100}
-  \item \spxentry{getIndex()}\spxextra{shapes.stage.protoatom.Atom method}, \hyperpage{99}
-  \item \spxentry{getLayers()}\spxextra{shapes.designs.protoshape.Ball method}, \hyperpage{84}
-  \item \spxentry{getLayersN()}\spxextra{shapes.designs.protoshape.Ball method}, \hyperpage{84}
+		\hyperpage{232}
+  \item \spxentry{getElemCSL()}\spxextra{shapes.stage.protoatom.Atom method}, \hyperpage{204}
+  \item \spxentry{getElems()}\spxextra{shapes.stage.protoatom.Atom method}, \hyperpage{203}
+  \item \spxentry{getIndex()}\spxextra{shapes.stage.protoatom.Atom method}, \hyperpage{202}
+  \item \spxentry{getLayers()}\spxextra{shapes.designs.protoshape.Ball method}, \hyperpage{186}
+  \item \spxentry{getLayersN()}\spxextra{shapes.designs.protoshape.Ball method}, \hyperpage{186}
   \item \spxentry{getLayersScaleDmin()}\spxextra{shapes.designs.protoshape.Ball method}, 
-		\hyperpage{84}
+		\hyperpage{186}
   \item \spxentry{getLayersScaleRadii()}\spxextra{shapes.designs.protoshape.Ball method}, 
-		\hyperpage{84}
-  \item \spxentry{getLmols()}\spxextra{shapes.designs.protoshape.Ball method}, \hyperpage{85}
-  \item \spxentry{getLradii()}\spxextra{shapes.designs.protoshape.Ball method}, \hyperpage{84}
-  \item \spxentry{getLrings()}\spxextra{shapes.designs.protoshape.Ball method}, \hyperpage{85}
-  \item \spxentry{getLturns()}\spxextra{shapes.designs.protoshape.Ball method}, \hyperpage{85}
-  \item \spxentry{getMass()}\spxextra{shapes.stage.protoatom.Atom method}, \hyperpage{101}
-  \item \spxentry{getMass()}\spxextra{shapes.stage.protoatomset.AtomSet method}, \hyperpage{104}
+		\hyperpage{186}
+  \item \spxentry{getLmols()}\spxextra{shapes.designs.protoshape.Ball method}, \hyperpage{186}
+  \item \spxentry{getLradii()}\spxextra{shapes.designs.protoshape.Ball method}, \hyperpage{186}
+  \item \spxentry{getLrings()}\spxextra{shapes.designs.protoshape.Ball method}, \hyperpage{187}
+  \item \spxentry{getLturns()}\spxextra{shapes.designs.protoshape.Ball method}, \hyperpage{187}
+  \item \spxentry{getMass()}\spxextra{shapes.stage.protoatom.Atom method}, \hyperpage{204}
+  \item \spxentry{getMass()}\spxextra{shapes.stage.protoatomset.AtomSet method}, \hyperpage{207}
   \item \spxentry{getMass()}\spxextra{shapes.stage.protomolecularsystem.MolecularSystem method}, 
-		\hyperpage{125}
+		\hyperpage{228}
   \item \spxentry{getMass()}\spxextra{shapes.stage.protomoleculeset.MoleculeSet method}, 
-		\hyperpage{119}
+		\hyperpage{222}
   \item \spxentry{getMatrixAligningTo()}\spxextra{shapes.stage.protovector.Vec3 method}, 
-		\hyperpage{133}
-  \item \spxentry{getMolecule()}\spxextra{shapes.designs.smiles.Smiles method}, \hyperpage{98}
+		\hyperpage{236}
+  \item \spxentry{getMolecule()}\spxextra{shapes.designs.smiles.Smiles method}, \hyperpage{201}
   \item \spxentry{getMolRcoms()}\spxextra{shapes.stage.protomoleculeset.MoleculeSet method}, 
-		\hyperpage{121}
+		\hyperpage{224}
   \item \spxentry{getMolRcomsArr3()}\spxextra{shapes.stage.protomoleculeset.MoleculeSet method}, 
-		\hyperpage{121}
-  \item \spxentry{getName()}\spxextra{shapes.stage.protoatom.Atom method}, \hyperpage{100}
+		\hyperpage{224}
+  \item \spxentry{getName()}\spxextra{shapes.stage.protoatom.Atom method}, \hyperpage{203}
   \item \spxentry{getNitems()}\spxextra{shapes.stage.protomolecularsystem.MolecularSystem method}, 
-		\hyperpage{124}
-  \item \spxentry{getNmols()}\spxextra{shapes.designs.protoshape.Ball method}, \hyperpage{84}
+		\hyperpage{227}
+  \item \spxentry{getNmols()}\spxextra{shapes.designs.protoshape.Ball method}, \hyperpage{186}
   \item \spxentry{getNspecies()}\spxextra{shapes.stage.protomolecularsystem.MolecularSystem method}, 
-		\hyperpage{125}
-  \item \spxentry{getRcog()}\spxextra{shapes.stage.protoatomset.AtomSet method}, \hyperpage{106}
+		\hyperpage{228}
+  \item \spxentry{getRcog()}\spxextra{shapes.stage.protoatomset.AtomSet method}, \hyperpage{209}
   \item \spxentry{getRcog()}\spxextra{shapes.stage.protomolecularsystem.MolecularSystem method}, 
-		\hyperpage{127}
-  \item \spxentry{getRcog()}\spxextra{shapes.stage.protomolecule.Molecule method}, \hyperpage{111}
+		\hyperpage{230}
+  \item \spxentry{getRcog()}\spxextra{shapes.stage.protomolecule.Molecule method}, \hyperpage{214}
   \item \spxentry{getRcog()}\spxextra{shapes.stage.protomoleculeset.MoleculeSet method}, 
-		\hyperpage{120}
+		\hyperpage{223}
   \item \spxentry{getRcogPBC()}\spxextra{shapes.stage.protomolecularsystem.MolecularSystem method}, 
-		\hyperpage{128}
+		\hyperpage{231}
   \item \spxentry{getRcogPBC()}\spxextra{shapes.stage.protomoleculeset.MoleculeSet method}, 
-		\hyperpage{121}
+		\hyperpage{224}
   \item \spxentry{getRcogScaled()}\spxextra{shapes.stage.protomolecularsystem.MolecularSystem method}, 
-		\hyperpage{128}
-  \item \spxentry{getRcom()}\spxextra{shapes.stage.protoatomset.AtomSet method}, \hyperpage{105}
+		\hyperpage{231}
+  \item \spxentry{getRcom()}\spxextra{shapes.stage.protoatomset.AtomSet method}, \hyperpage{208}
   \item \spxentry{getRcom()}\spxextra{shapes.stage.protomolecularsystem.MolecularSystem method}, 
-		\hyperpage{126}
-  \item \spxentry{getRcom()}\spxextra{shapes.stage.protomolecule.Molecule method}, \hyperpage{111}
+		\hyperpage{229}
+  \item \spxentry{getRcom()}\spxextra{shapes.stage.protomolecule.Molecule method}, \hyperpage{214}
   \item \spxentry{getRcom()}\spxextra{shapes.stage.protomoleculeset.MoleculeSet method}, 
-		\hyperpage{120}
+		\hyperpage{223}
   \item \spxentry{getRcomCls()}\spxextra{shapes.stage.protomoleculeset.MoleculeSet method}, 
-		\hyperpage{121}
+		\hyperpage{224}
   \item \spxentry{getRcomPBC()}\spxextra{shapes.stage.protomolecularsystem.MolecularSystem method}, 
-		\hyperpage{127}
+		\hyperpage{230}
   \item \spxentry{getRcomPBC()}\spxextra{shapes.stage.protomoleculeset.MoleculeSet method}, 
-		\hyperpage{120}
+		\hyperpage{223}
   \item \spxentry{getRcomScaled()}\spxextra{shapes.stage.protomolecularsystem.MolecularSystem method}, 
-		\hyperpage{127}
-  \item \spxentry{getRint()}\spxextra{shapes.designs.protoshape.Ball method}, \hyperpage{83}
-  \item \spxentry{getRvec()}\spxextra{shapes.stage.protoatom.Atom method}, \hyperpage{102}
-  \item \spxentry{getRvec()}\spxextra{shapes.stage.protoatomset.AtomSet method}, \hyperpage{105}
-  \item \spxentry{getRvec()}\spxextra{shapes.stage.protomolecule.Molecule method}, \hyperpage{110}
+		\hyperpage{230}
+  \item \spxentry{getRint()}\spxextra{shapes.designs.protoshape.Ball method}, \hyperpage{185}
+  \item \spxentry{getRvec()}\spxextra{shapes.stage.protoatom.Atom method}, \hyperpage{205}
+  \item \spxentry{getRvec()}\spxextra{shapes.stage.protoatomset.AtomSet method}, \hyperpage{208}
+  \item \spxentry{getRvec()}\spxextra{shapes.stage.protomolecule.Molecule method}, \hyperpage{213}
   \item \spxentry{getRvec()}\spxextra{shapes.stage.protomoleculeset.MoleculeSet method}, 
-		\hyperpage{120}
+		\hyperpage{223}
   \item \spxentry{getRvecBetween()}\spxextra{shapes.stage.protoatomset.AtomSet method}, 
-		\hyperpage{107}
-  \item \spxentry{getRvecPBC()}\spxextra{shapes.stage.protoatom.Atom method}, \hyperpage{102}
-  \item \spxentry{getRvecs()}\spxextra{shapes.stage.protoatomset.AtomSet method}, \hyperpage{106}
+		\hyperpage{210}
+  \item \spxentry{getRvecPBC()}\spxextra{shapes.stage.protoatom.Atom method}, \hyperpage{205}
+  \item \spxentry{getRvecs()}\spxextra{shapes.stage.protoatomset.AtomSet method}, \hyperpage{209}
   \item \spxentry{getRvecs()}\spxextra{shapes.stage.protomolecularsystem.MolecularSystem method}, 
-		\hyperpage{128}
-  \item \spxentry{getRvecs()}\spxextra{shapes.stage.protomolecule.Molecule method}, \hyperpage{110}
+		\hyperpage{231}
+  \item \spxentry{getRvecs()}\spxextra{shapes.stage.protomolecule.Molecule method}, \hyperpage{213}
   \item \spxentry{getRvecs()}\spxextra{shapes.stage.protomoleculeset.MoleculeSet method}, 
-		\hyperpage{124}
+		\hyperpage{227}
   \item \spxentry{getRvecsScaled()}\spxextra{shapes.stage.protomolecularsystem.MolecularSystem method}, 
-		\hyperpage{129}
+		\hyperpage{232}
   \item \spxentry{getSmlAngles()}\spxextra{shapes.stage.protomolecule.Molecule method}, 
-		\hyperpage{115}
+		\hyperpage{218}
   \item \spxentry{getSmlBonds()}\spxextra{shapes.stage.protomolecule.Molecule method}, 
-		\hyperpage{115}
+		\hyperpage{218}
   \item \spxentry{getSpecies()}\spxextra{shapes.stage.protomolecularsystem.MolecularSystem method}, 
-		\hyperpage{125}
-  \item \spxentry{getTetraC()}\spxextra{shapes.designs.smiles.Smiles method}, \hyperpage{91}
-  \item \spxentry{getTetraI()}\spxextra{shapes.designs.smiles.Smiles method}, \hyperpage{92}
-  \item \spxentry{getTetraO()}\spxextra{shapes.designs.smiles.Smiles method}, \hyperpage{92}
-  \item \spxentry{getTetraP()}\spxextra{shapes.designs.smiles.Smiles method}, \hyperpage{93}
-  \item \spxentry{getTetraT()}\spxextra{shapes.designs.smiles.Smiles method}, \hyperpage{92}
+		\hyperpage{228}
+  \item \spxentry{getTetraC()}\spxextra{shapes.designs.smiles.Smiles method}, \hyperpage{194}
+  \item \spxentry{getTetraI()}\spxextra{shapes.designs.smiles.Smiles method}, \hyperpage{195}
+  \item \spxentry{getTetraO()}\spxextra{shapes.designs.smiles.Smiles method}, \hyperpage{195}
+  \item \spxentry{getTetraP()}\spxextra{shapes.designs.smiles.Smiles method}, \hyperpage{196}
+  \item \spxentry{getTetraT()}\spxextra{shapes.designs.smiles.Smiles method}, \hyperpage{195}
   \item \spxentry{getTopAngles()}\spxextra{shapes.stage.protomolecule.Molecule method}, 
-		\hyperpage{116}
+		\hyperpage{219}
   \item \spxentry{getTopBonds()}\spxextra{shapes.stage.protomolecule.Molecule method}, 
-		\hyperpage{116}
-  \item \spxentry{getTopology()}\spxextra{shapes.designs.smiles.Smiles method}, \hyperpage{91}
+		\hyperpage{219}
+  \item \spxentry{getTopology()}\spxextra{shapes.designs.smiles.Smiles method}, \hyperpage{194}
   \item \spxentry{getTopology()}\spxextra{shapes.stage.protomolecule.Molecule method}, 
-		\hyperpage{117}
-  \item \spxentry{getTriplet()}\spxextra{shapes.designs.smiles.Smiles method}, \hyperpage{93}
-  \item \spxentry{getTripletI()}\spxextra{shapes.designs.smiles.Smiles method}, \hyperpage{93}
-  \item \spxentry{getTripletO()}\spxextra{shapes.designs.smiles.Smiles method}, \hyperpage{93}
-  \item \spxentry{getType()}\spxextra{shapes.stage.protoatom.Atom method}, \hyperpage{100}
-  \item \spxentry{groFile}\spxextra{class in shapes.ioports.iogro}, \hyperpage{140}
+		\hyperpage{220}
+  \item \spxentry{getTriplet()}\spxextra{shapes.designs.smiles.Smiles method}, \hyperpage{196}
+  \item \spxentry{getTripletI()}\spxextra{shapes.designs.smiles.Smiles method}, \hyperpage{196}
+  \item \spxentry{getTripletO()}\spxextra{shapes.designs.smiles.Smiles method}, \hyperpage{196}
+  \item \spxentry{getType()}\spxextra{shapes.stage.protoatom.Atom method}, \hyperpage{203}
+  \item \spxentry{groFile}\spxextra{class in shapes.ioports.iogro}, \hyperpage{243}
   \item \spxentry{guessBondsFromAtomNames()}\spxextra{shapes.stage.protomolecule.Molecule method}, 
-		\hyperpage{114}
+		\hyperpage{217}
   \item \spxentry{guessBondsFromDistances()}\spxextra{shapes.stage.protomolecule.Molecule method}, 
-		\hyperpage{114}
+		\hyperpage{217}
 
   \indexspace
   \bigletter H
   \item \spxentry{has\_config\_prefix}\spxextra{shapes.basics.options.OutputOptions property}, 
-		\hyperpage{170}
+		\hyperpage{274}
   \item \spxentry{hbox\_nda}\spxextra{shapes.ioports.ioframe.CellParameters property}, 
-		\hyperpage{141}
+		\hyperpage{244}
   \item \spxentry{hbox\_vec}\spxextra{shapes.ioports.ioframe.CellParameters property}, 
-		\hyperpage{141}
+		\hyperpage{244}
 
   \indexspace
   \bigletter I
-  \item \spxentry{idBondPair()}\spxextra{shapes.designs.smiles.Smiles method}, \hyperpage{94}
+  \item \spxentry{idBondPair()}\spxextra{shapes.designs.smiles.Smiles method}, \hyperpage{197}
   \item \spxentry{imagesVec3()}\spxextra{shapes.stage.protomoleculeset.MoleculeSet method}, 
-		\hyperpage{122}
+		\hyperpage{225}
   \item \spxentry{imagesVecs3()}\spxextra{shapes.stage.protomoleculeset.MoleculeSet method}, 
-		\hyperpage{121}
+		\hyperpage{224}
   \item \spxentry{INITIAL\_HEADER\_SIZE}\spxextra{shapes.ioports.iotraj.DCDTrajectory attribute}, 
-		\hyperpage{150}
+		\hyperpage{253}
   \item \spxentry{INITIAL\_HEADER\_SIZE}\spxextra{shapes.ioports.iotraj.DLMHISTORYTrajectory attribute}, 
-		\hyperpage{153}
+		\hyperpage{256}
   \item \spxentry{INITIAL\_HEADER\_SIZE}\spxextra{shapes.ioports.iotraj.DLPHISTORYTrajectory attribute}, 
-		\hyperpage{154}
+		\hyperpage{258}
   \item \spxentry{INPBOX}\spxextra{shapes.basics.defaults.SerDesKeys.Flags attribute}, 
-		\hyperpage{177}
+		\hyperpage{280}
   \item \spxentry{input}
-    \subitem \spxentry{module}, \hyperpage{156}
-  \item \spxentry{INPUT}\spxextra{shapes.basics.defaults.SerDesKeys attribute}, \hyperpage{175}
-  \item \spxentry{InputOptions}\spxextra{class in shapes.basics.options}, \hyperpage{170}
-  \item \spxentry{InputParser}\spxextra{class in shapes.basics.input}, \hyperpage{156}
-  \item \spxentry{insert()}\spxextra{shapes.stage.protovector.Vec3 method}, \hyperpage{133}
+    \subitem \spxentry{module}, \hyperpage{259}
+  \item \spxentry{INPUT}\spxextra{shapes.basics.defaults.SerDesKeys attribute}, \hyperpage{278}
+  \item \spxentry{InputOptions}\spxextra{class in shapes.basics.options}, \hyperpage{273}
+  \item \spxentry{InputParser}\spxextra{class in shapes.basics.input}, \hyperpage{259}
+  \item \spxentry{insert()}\spxextra{shapes.stage.protovector.Vec3 method}, \hyperpage{236}
   \item \spxentry{invalid\_attributes}\spxextra{shapes.basics.options.ValidatedAttrs property}, 
-		\hyperpage{160}
+		\hyperpage{263}
   \item \spxentry{ioconfig}
-    \subitem \spxentry{module}, \hyperpage{155}
+    \subitem \spxentry{module}, \hyperpage{259}
   \item \spxentry{iofield}
-    \subitem \spxentry{module}, \hyperpage{156}
-  \item \spxentry{ioFile}\spxextra{class in shapes.ioports.iofiles}, \hyperpage{139}
+    \subitem \spxentry{module}, \hyperpage{259}
+  \item \spxentry{ioFile}\spxextra{class in shapes.ioports.iofiles}, \hyperpage{242}
   \item \spxentry{iofiles}
-    \subitem \spxentry{module}, \hyperpage{139}
+    \subitem \spxentry{module}, \hyperpage{242}
   \item \spxentry{ioframe}
-    \subitem \spxentry{module}, \hyperpage{140}
+    \subitem \spxentry{module}, \hyperpage{243}
   \item \spxentry{iogro}
-    \subitem \spxentry{module}, \hyperpage{140}
+    \subitem \spxentry{module}, \hyperpage{243}
   \item \spxentry{iopdb}
-    \subitem \spxentry{module}, \hyperpage{140}
+    \subitem \spxentry{module}, \hyperpage{243}
   \item \spxentry{iotraj}
-    \subitem \spxentry{module}, \hyperpage{148}
-  \item \spxentry{is\_amode()}\spxextra{shapes.ioports.iofiles.ioFile method}, \hyperpage{139}
+    \subitem \spxentry{module}, \hyperpage{251}
+  \item \spxentry{is\_amode()}\spxextra{shapes.ioports.iofiles.ioFile method}, \hyperpage{242}
   \item \spxentry{is\_backboned}\spxextra{shapes.basics.options.ShapeType property}, 
-		\hyperpage{164}
-  \item \spxentry{is\_ball}\spxextra{shapes.basics.options.ShapeType property}, \hyperpage{163}
+		\hyperpage{268}
+  \item \spxentry{is\_ball}\spxextra{shapes.basics.options.ShapeType property}, \hyperpage{266}
   \item \spxentry{IS\_BASE}\spxextra{shapes.basics.defaults.Defaults.Input attribute}, 
-		\hyperpage{173}
+		\hyperpage{276}
   \item \spxentry{IS\_BASE}\spxextra{shapes.basics.defaults.Defaults.Output attribute}, 
-		\hyperpage{173}
+		\hyperpage{277}
   \item \spxentry{IS\_BASE}\spxextra{shapes.basics.defaults.SerDesKeys.Input attribute}, 
-		\hyperpage{175}
-  \item \spxentry{is\_bilayer}\spxextra{shapes.basics.options.ShapeType property}, \hyperpage{164}
+		\hyperpage{279}
+  \item \spxentry{is\_bilayer}\spxextra{shapes.basics.options.ShapeType property}, \hyperpage{267}
+  \item \spxentry{is\_blebs}\spxextra{shapes.basics.options.ShapeType property}, \hyperpage{268}
   \item \spxentry{IS\_CELL}\spxextra{shapes.basics.defaults.Defaults.Input attribute}, 
-		\hyperpage{173}
+		\hyperpage{277}
   \item \spxentry{is\_cell\_var}\spxextra{shapes.ioports.iotraj.DCDTrajectory property}, 
-		\hyperpage{150}
+		\hyperpage{254}
   \item \spxentry{is\_config}\spxextra{shapes.basics.options.InputOptions property}, 
-		\hyperpage{170}
-  \item \spxentry{is\_dlm}\spxextra{shapes.basics.options.InputOptions property}, \hyperpage{170}
-  \item \spxentry{is\_dlp}\spxextra{shapes.basics.options.InputOptions property}, \hyperpage{170}
-  \item \spxentry{is\_field}\spxextra{shapes.basics.options.InputOptions property}, \hyperpage{170}
-  \item \spxentry{is\_gro}\spxextra{shapes.basics.options.InputOptions property}, \hyperpage{170}
-  \item \spxentry{is\_gro}\spxextra{shapes.basics.options.OutputOptions property}, \hyperpage{170}
-  \item \spxentry{is\_lattice}\spxextra{shapes.basics.options.ShapeType property}, \hyperpage{164}
+		\hyperpage{274}
+  \item \spxentry{is\_dbell}\spxextra{shapes.basics.options.ShapeType property}, \hyperpage{268}
+  \item \spxentry{is\_dlm}\spxextra{shapes.basics.options.InputOptions property}, \hyperpage{274}
+  \item \spxentry{is\_dlp}\spxextra{shapes.basics.options.InputOptions property}, \hyperpage{274}
+  \item \spxentry{is\_field}\spxextra{shapes.basics.options.InputOptions property}, \hyperpage{274}
+  \item \spxentry{is\_gro}\spxextra{shapes.basics.options.InputOptions property}, \hyperpage{273}
+  \item \spxentry{is\_gro}\spxextra{shapes.basics.options.OutputOptions property}, \hyperpage{274}
+  \item \spxentry{is\_lattice}\spxextra{shapes.basics.options.ShapeType property}, \hyperpage{267}
   \item \spxentry{is\_monolayer}\spxextra{shapes.basics.options.ShapeType property}, 
-		\hyperpage{164}
-  \item \spxentry{is\_open()}\spxextra{shapes.ioports.iofiles.ioFile method}, \hyperpage{139}
+		\hyperpage{267}
+  \item \spxentry{is\_open()}\spxextra{shapes.ioports.iofiles.ioFile method}, \hyperpage{242}
   \item \spxentry{is\_orthorhombic()}\spxextra{shapes.ioports.ioframe.CellParameters method}, 
-		\hyperpage{142}
+		\hyperpage{244}
   \item \spxentry{is\_partially\_spherical}\spxextra{shapes.basics.options.ShapeType property}, 
-		\hyperpage{164}
-  \item \spxentry{is\_pdb}\spxextra{shapes.basics.options.InputOptions property}, \hyperpage{170}
-  \item \spxentry{is\_pdb}\spxextra{shapes.basics.options.OutputOptions property}, \hyperpage{171}
+		\hyperpage{267}
+  \item \spxentry{is\_pdb}\spxextra{shapes.basics.options.InputOptions property}, \hyperpage{274}
+  \item \spxentry{is\_pdb}\spxextra{shapes.basics.options.OutputOptions property}, \hyperpage{274}
+  \item \spxentry{is\_populated()}\spxextra{shapes.ioports.ioframe.CellParameters method}, 
+		\hyperpage{244}
   \item \spxentry{is\_proper()}\spxextra{shapes.ioports.ioframe.CellParameters method}, 
-		\hyperpage{142}
-  \item \spxentry{is\_ring}\spxextra{shapes.basics.options.ShapeType property}, \hyperpage{165}
-  \item \spxentry{is\_rmode()}\spxextra{shapes.ioports.iofiles.ioFile method}, \hyperpage{139}
-  \item \spxentry{is\_rod}\spxextra{shapes.basics.options.ShapeType property}, \hyperpage{165}
+		\hyperpage{244}
+  \item \spxentry{is\_ring}\spxextra{shapes.basics.options.ShapeType property}, \hyperpage{268}
+  \item \spxentry{is\_rmode()}\spxextra{shapes.ioports.iofiles.ioFile method}, \hyperpage{242}
+  \item \spxentry{is\_rod}\spxextra{shapes.basics.options.ShapeType property}, \hyperpage{268}
   \item \spxentry{is\_smiles}\spxextra{shapes.basics.options.InputOptions property}, 
-		\hyperpage{170}
-  \item \spxentry{is\_smiles}\spxextra{shapes.basics.options.ShapeType property}, \hyperpage{163}
+		\hyperpage{273}
+  \item \spxentry{is\_smiles}\spxextra{shapes.basics.options.ShapeType property}, \hyperpage{266}
   \item \spxentry{is\_spherical}\spxextra{shapes.basics.options.ShapeType property}, 
-		\hyperpage{164}
+		\hyperpage{267}
   \item \spxentry{is\_valid\_residue()}\spxextra{shapes.cgmap.molecule\_mapper.MoleculeMapper method}, 
-		\hyperpage{136}
-  \item \spxentry{is\_vesicle}\spxextra{shapes.basics.options.ShapeType property}, \hyperpage{163}
+		\hyperpage{239}
+  \item \spxentry{is\_vesicle}\spxextra{shapes.basics.options.ShapeType property}, \hyperpage{266}
   \item \spxentry{IS\_WAVES}\spxextra{shapes.basics.defaults.Defaults.Input attribute}, 
-		\hyperpage{173}
-  \item \spxentry{is\_waves}\spxextra{shapes.basics.options.ShapeType property}, \hyperpage{164}
-  \item \spxentry{is\_wmode()}\spxextra{shapes.ioports.iofiles.ioFile method}, \hyperpage{139}
-  \item \spxentry{is\_xyz}\spxextra{shapes.basics.options.InputOptions property}, \hyperpage{170}
-  \item \spxentry{is\_xyz}\spxextra{shapes.basics.options.OutputOptions property}, \hyperpage{170}
-  \item \spxentry{ishape}\spxextra{shapes.basics.options.ShapeType property}, \hyperpage{165}
-  \item \spxentry{isVesicle()}\spxextra{shapes.designs.protoshape.Ball method}, \hyperpage{83}
+		\hyperpage{277}
+  \item \spxentry{is\_waves}\spxextra{shapes.basics.options.ShapeType property}, \hyperpage{268}
+  \item \spxentry{is\_wmode()}\spxextra{shapes.ioports.iofiles.ioFile method}, \hyperpage{242}
+  \item \spxentry{is\_xyz}\spxextra{shapes.basics.options.InputOptions property}, \hyperpage{274}
+  \item \spxentry{is\_xyz}\spxextra{shapes.basics.options.OutputOptions property}, \hyperpage{274}
+  \item \spxentry{ishape}\spxextra{shapes.basics.options.ShapeType property}, \hyperpage{268}
+  \item \spxentry{isVesicle()}\spxextra{shapes.designs.protoshape.Ball method}, \hyperpage{185}
 
   \indexspace
   \bigletter L
-  \item \spxentry{LAT}\spxextra{shapes.basics.options.ShapeType attribute}, \hyperpage{163}
-  \item \spxentry{LAT2}\spxextra{shapes.basics.options.ShapeType attribute}, \hyperpage{163}
-  \item \spxentry{LAT3}\spxextra{shapes.basics.options.ShapeType attribute}, \hyperpage{163}
-  \item \spxentry{Lattice}\spxextra{class in shapes.designs.protolattice}, \hyperpage{88}
-  \item \spxentry{LATTICE}\spxextra{shapes.basics.defaults.SerDesKeys attribute}, \hyperpage{176}
-  \item \spxentry{LatticeOptions}\spxextra{class in shapes.basics.options}, \hyperpage{168}
-  \item \spxentry{Layer}\spxextra{class in shapes.designs.protolayer}, \hyperpage{87}
-  \item \spxentry{Layers}\spxextra{class in shapes.basics.options}, \hyperpage{161}
+  \item \spxentry{Lattice}\spxextra{class in shapes.designs.protolattice}, \hyperpage{192}
+  \item \spxentry{LATTICE}\spxextra{shapes.basics.defaults.SerDesKeys attribute}, \hyperpage{280}
+  \item \spxentry{LatticeOptions}\spxextra{class in shapes.basics.options}, \hyperpage{272}
+  \item \spxentry{Layer}\spxextra{class in shapes.designs.protolayer}, \hyperpage{190}
+  \item \spxentry{Layers}\spxextra{class in shapes.basics.options}, \hyperpage{264}
   \item \spxentry{LAYERS}\spxextra{shapes.basics.defaults.Defaults.Shape attribute}, 
-		\hyperpage{174}
+		\hyperpage{277}
   \item \spxentry{LAYERS}\spxextra{shapes.basics.defaults.SerDesKeys.Shape attribute}, 
-		\hyperpage{176}
-  \item \spxentry{layers}\spxextra{shapes.basics.options.ShapeOptions property}, \hyperpage{167}
-  \item \spxentry{LDPD}\spxextra{shapes.basics.defaults.Defaults.Base attribute}, \hyperpage{175}
-  \item \spxentry{LDPD}\spxextra{shapes.basics.defaults.SerDesKeys.Base attribute}, \hyperpage{177}
+		\hyperpage{280}
+  \item \spxentry{layers}\spxextra{shapes.basics.options.ShapeOptions property}, \hyperpage{271}
+  \item \spxentry{LBCC}\spxextra{shapes.basics.options.ShapeType attribute}, \hyperpage{266}
+  \item \spxentry{LCUB}\spxextra{shapes.basics.options.ShapeType attribute}, \hyperpage{266}
+  \item \spxentry{LDPD}\spxextra{shapes.basics.defaults.Defaults.Base attribute}, \hyperpage{278}
+  \item \spxentry{LDPD}\spxextra{shapes.basics.defaults.SerDesKeys.Base attribute}, \hyperpage{281}
+  \item \spxentry{LFCC}\spxextra{shapes.basics.options.ShapeType attribute}, \hyperpage{266}
+  \item \spxentry{LHCP}\spxextra{shapes.basics.options.ShapeType attribute}, \hyperpage{266}
   \item \spxentry{list\_of\_abs\_ints()}\spxextra{shapes.basics.input.InputParser class method}, 
-		\hyperpage{158}
+		\hyperpage{261}
   \item \spxentry{list\_of\_floats()}\spxextra{shapes.basics.input.InputParser class method}, 
-		\hyperpage{158}
+		\hyperpage{261}
   \item \spxentry{list\_of\_ints()}\spxextra{shapes.basics.input.InputParser class method}, 
-		\hyperpage{158}
+		\hyperpage{261}
   \item \spxentry{list\_of\_list\_of\_floats()}\spxextra{shapes.basics.input.InputParser class method}, 
-		\hyperpage{158}
+		\hyperpage{261}
   \item \spxentry{list\_of\_strings()}\spxextra{shapes.basics.input.InputParser static method}, 
-		\hyperpage{158}
-  \item \spxentry{Listener}\spxextra{class in shapes.basics.options}, \hyperpage{159}
+		\hyperpage{261}
+  \item \spxentry{Listener}\spxextra{class in shapes.basics.options}, \hyperpage{262}
   \item \spxentry{LITTLE\_ENDIAN\_PREFIX}\spxextra{shapes.ioports.iotraj.DCDTrajectory attribute}, 
-		\hyperpage{150}
+		\hyperpage{253}
   \item \spxentry{LITTLE\_ENDIAN\_PREFIX}\spxextra{shapes.ioports.iotraj.DLMHISTORYTrajectory attribute}, 
-		\hyperpage{153}
-  \item \spxentry{LogConfiguration}\spxextra{class in shapes.basics.utils}, \hyperpage{178}
+		\hyperpage{256}
+  \item \spxentry{LogConfiguration}\spxextra{class in shapes.basics.utils}, \hyperpage{282}
   \item \spxentry{LogConfiguration.DebugFilter}\spxextra{class in shapes.basics.utils}, 
-		\hyperpage{179}
+		\hyperpage{282}
   \item \spxentry{LogConfiguration.ErrorFilter}\spxextra{class in shapes.basics.utils}, 
-		\hyperpage{179}
+		\hyperpage{283}
   \item \spxentry{LogConfiguration.InfoFilter}\spxextra{class in shapes.basics.utils}, 
-		\hyperpage{179}
+		\hyperpage{282}
   \item \spxentry{LogConfiguration.WarningFilter}\spxextra{class in shapes.basics.utils}, 
-		\hyperpage{179}
-  \item \spxentry{LogListener}\spxextra{class in shapes.basics.utils}, \hyperpage{177}
-  \item \spxentry{LRING}\spxextra{shapes.basics.defaults.Defaults.Shape attribute}, \hyperpage{174}
+		\hyperpage{283}
+  \item \spxentry{LogListener}\spxextra{class in shapes.basics.utils}, \hyperpage{281}
+  \item \spxentry{LRING}\spxextra{shapes.basics.defaults.Defaults.Shape attribute}, \hyperpage{277}
   \item \spxentry{LRING}\spxextra{shapes.basics.defaults.SerDesKeys.Shape attribute}, 
-		\hyperpage{176}
-  \item \spxentry{lring}\spxextra{shapes.basics.options.ShapeOptions property}, \hyperpage{167}
+		\hyperpage{279}
+  \item \spxentry{lring}\spxextra{shapes.basics.options.ShapeOptions property}, \hyperpage{271}
 
   \indexspace
   \bigletter M
-  \item \spxentry{make()}\spxextra{shapes.designs.protolattice.Lattice method}, \hyperpage{89}
-  \item \spxentry{make()}\spxextra{shapes.designs.protolayer.Layer method}, \hyperpage{88}
-  \item \spxentry{make()}\spxextra{shapes.designs.protoshape.Ring method}, \hyperpage{81}
-  \item \spxentry{make()}\spxextra{shapes.designs.protoshape.Rod method}, \hyperpage{87}
-  \item \spxentry{makeFibo()}\spxextra{shapes.designs.protoshape.Ball method}, \hyperpage{86}
-  \item \spxentry{makeNew()}\spxextra{shapes.designs.protolattice.Lattice method}, \hyperpage{89}
-  \item \spxentry{makeRings()}\spxextra{shapes.designs.protoshape.Ball method}, \hyperpage{85}
+  \item \spxentry{make()}\spxextra{shapes.designs.protolattice.Lattice method}, \hyperpage{192}
+  \item \spxentry{make()}\spxextra{shapes.designs.protolayer.Layer method}, \hyperpage{191}
+  \item \spxentry{make()}\spxextra{shapes.designs.protoshape.Ring method}, \hyperpage{183}
+  \item \spxentry{make()}\spxextra{shapes.designs.protoshape.Rod method}, \hyperpage{189}
+  \item \spxentry{makeBlebs()}\spxextra{shapes.designs.protoshape.Rod method}, \hyperpage{189}
+  \item \spxentry{makeFibo()}\spxextra{shapes.designs.protoshape.Ball method}, \hyperpage{188}
+  \item \spxentry{makeRings()}\spxextra{shapes.designs.protoshape.Ball method}, \hyperpage{187}
   \item \spxentry{makeWhole()}\spxextra{shapes.stage.protomolecule.Molecule method}, 
-		\hyperpage{109}
+		\hyperpage{212}
   \item \spxentry{MartiniMapConverter}\spxextra{class in shapes.cgmap.martini\_converter}, 
-		\hyperpage{138}
+		\hyperpage{241}
   \item \spxentry{matrix\_nda}\spxextra{shapes.ioports.ioframe.CellParameters property}, 
-		\hyperpage{141}
+		\hyperpage{244}
   \item \spxentry{matrix\_vecs}\spxextra{shapes.ioports.ioframe.CellParameters property}, 
-		\hyperpage{141}
+		\hyperpage{244}
   \item \spxentry{max\_cube\_box()}\spxextra{shapes.ioports.ioframe.CellParameters method}, 
-		\hyperpage{141}
+		\hyperpage{244}
   \item \spxentry{MAX\_TITLE\_LINES}\spxextra{shapes.ioports.iotraj.DCDTrajectory attribute}, 
-		\hyperpage{150}
-  \item \spxentry{MEMBRANE}\spxextra{shapes.basics.defaults.SerDesKeys attribute}, \hyperpage{176}
-  \item \spxentry{MembraneOptions}\spxextra{class in shapes.basics.options}, \hyperpage{169}
-  \item \spxentry{MESH}\spxextra{shapes.basics.defaults.Fill attribute}, \hyperpage{172}
+		\hyperpage{254}
+  \item \spxentry{MEMBRANE}\spxextra{shapes.basics.defaults.SerDesKeys attribute}, \hyperpage{280}
+  \item \spxentry{MembraneOptions}\spxextra{class in shapes.basics.options}, \hyperpage{272}
+  \item \spxentry{MESH}\spxextra{shapes.basics.defaults.Fill attribute}, \hyperpage{276}
   \item \spxentry{MEXT}\spxextra{shapes.basics.defaults.Defaults.Molecule attribute}, 
-		\hyperpage{173}
+		\hyperpage{277}
   \item \spxentry{MEXT}\spxextra{shapes.basics.defaults.SerDesKeys.Molecule attribute}, 
-		\hyperpage{176}
-  \item \spxentry{mext}\spxextra{shapes.basics.options.MoleculeOptions attribute}, \hyperpage{168}
+		\hyperpage{279}
+  \item \spxentry{mext}\spxextra{shapes.basics.options.MoleculeOptions attribute}, \hyperpage{271}
   \item \spxentry{min\_max\_dims()}\spxextra{shapes.ioports.ioframe.Frame static method}, 
-		\hyperpage{144}
+		\hyperpage{247}
   \item \spxentry{min\_max\_zdim()}\spxextra{shapes.ioports.ioframe.Frame static method}, 
-		\hyperpage{144}
+		\hyperpage{247}
   \item \spxentry{MINIMUM\_LRING}\spxextra{shapes.basics.options.ShapeOptions attribute}, 
-		\hyperpage{166}
+		\hyperpage{269}
   \item \spxentry{MINIMUM\_NMOLS}\spxextra{shapes.basics.options.ShapeOptions attribute}, 
-		\hyperpage{166}
+		\hyperpage{269}
   \item \spxentry{MINT}\spxextra{shapes.basics.defaults.Defaults.Molecule attribute}, 
-		\hyperpage{173}
+		\hyperpage{277}
   \item \spxentry{MINT}\spxextra{shapes.basics.defaults.SerDesKeys.Molecule attribute}, 
-		\hyperpage{176}
-  \item \spxentry{mint}\spxextra{shapes.basics.options.MoleculeOptions attribute}, \hyperpage{168}
-  \item \spxentry{MIX}\spxextra{shapes.basics.options.ShapeType attribute}, \hyperpage{163}
+		\hyperpage{279}
+  \item \spxentry{mint}\spxextra{shapes.basics.options.MoleculeOptions attribute}, \hyperpage{271}
+  \item \spxentry{MIX}\spxextra{shapes.basics.options.ShapeType attribute}, \hyperpage{266}
   \item \spxentry{module}
-    \subitem \spxentry{coarse\_grainer}, \hyperpage{134}
-    \subitem \spxentry{convert\_mapping}, \hyperpage{138}
-    \subitem \spxentry{input}, \hyperpage{156}
-    \subitem \spxentry{ioconfig}, \hyperpage{155}
-    \subitem \spxentry{iofield}, \hyperpage{156}
-    \subitem \spxentry{iofiles}, \hyperpage{139}
-    \subitem \spxentry{ioframe}, \hyperpage{140}
-    \subitem \spxentry{iogro}, \hyperpage{140}
-    \subitem \spxentry{iopdb}, \hyperpage{140}
-    \subitem \spxentry{iotraj}, \hyperpage{148}
-    \subitem \spxentry{MoleculeMapper}, \hyperpage{135}
-    \subitem \spxentry{options}, \hyperpage{158}
-    \subitem \spxentry{protoatom}, \hyperpage{99}
-    \subitem \spxentry{protoatomset}, \hyperpage{102}
-    \subitem \spxentry{protolattice}, \hyperpage{88}
-    \subitem \spxentry{protolayer}, \hyperpage{87}
-    \subitem \spxentry{protomolecularsystem}, \hyperpage{124}
-    \subitem \spxentry{protomolecule}, \hyperpage{108}
-    \subitem \spxentry{protoshape}, \hyperpage{79}
-    \subitem \spxentry{protosmoleculeset}, \hyperpage{118}
-    \subitem \spxentry{protovector}, \hyperpage{130}
-    \subitem \spxentry{shapes.basics.defaults}, \hyperpage{172}
-    \subitem \spxentry{shapes.basics.input}, \hyperpage{156}
-    \subitem \spxentry{shapes.basics.options}, \hyperpage{158}
-    \subitem \spxentry{shapes.basics.utils}, \hyperpage{177}
-    \subitem \spxentry{shapes.cgmap.coarse\_grainer}, \hyperpage{134}
-    \subitem \spxentry{shapes.cgmap.martini\_converter}, \hyperpage{138}
-    \subitem \spxentry{shapes.cgmap.molecule\_mapper}, \hyperpage{135}
-    \subitem \spxentry{shapes.designs.protolattice}, \hyperpage{88}
-    \subitem \spxentry{shapes.designs.protolayer}, \hyperpage{87}
-    \subitem \spxentry{shapes.designs.protoshape}, \hyperpage{79}
-    \subitem \spxentry{shapes.designs.smiles}, \hyperpage{90}
-    \subitem \spxentry{shapes.ioports.ioconfig}, \hyperpage{155}
-    \subitem \spxentry{shapes.ioports.iofield}, \hyperpage{156}
-    \subitem \spxentry{shapes.ioports.iofiles}, \hyperpage{139}
-    \subitem \spxentry{shapes.ioports.ioframe}, \hyperpage{140}
-    \subitem \spxentry{shapes.ioports.iogro}, \hyperpage{140}
-    \subitem \spxentry{shapes.ioports.iopdb}, \hyperpage{140}
-    \subitem \spxentry{shapes.ioports.iotraj}, \hyperpage{148}
-    \subitem \spxentry{shapes.stage.protoatom}, \hyperpage{99}
-    \subitem \spxentry{shapes.stage.protoatomset}, \hyperpage{102}
-    \subitem \spxentry{shapes.stage.protomolecularsystem}, \hyperpage{124}
-    \subitem \spxentry{shapes.stage.protomolecule}, \hyperpage{108}
-    \subitem \spxentry{shapes.stage.protomoleculeset}, \hyperpage{118}
-    \subitem \spxentry{shapes.stage.protovector}, \hyperpage{130}
-    \subitem \spxentry{smiles}, \hyperpage{90}
-    \subitem \spxentry{utils}, \hyperpage{177}
+    \subitem \spxentry{coarse\_grainer}, \hyperpage{237}
+    \subitem \spxentry{convert\_mapping}, \hyperpage{241}
+    \subitem \spxentry{input}, \hyperpage{259}
+    \subitem \spxentry{ioconfig}, \hyperpage{259}
+    \subitem \spxentry{iofield}, \hyperpage{259}
+    \subitem \spxentry{iofiles}, \hyperpage{242}
+    \subitem \spxentry{ioframe}, \hyperpage{243}
+    \subitem \spxentry{iogro}, \hyperpage{243}
+    \subitem \spxentry{iopdb}, \hyperpage{243}
+    \subitem \spxentry{iotraj}, \hyperpage{251}
+    \subitem \spxentry{MoleculeMapper}, \hyperpage{238}
+    \subitem \spxentry{options}, \hyperpage{261}
+    \subitem \spxentry{protoatom}, \hyperpage{202}
+    \subitem \spxentry{protoatomset}, \hyperpage{205}
+    \subitem \spxentry{protolattice}, \hyperpage{192}
+    \subitem \spxentry{protolayer}, \hyperpage{190}
+    \subitem \spxentry{protomolecularsystem}, \hyperpage{227}
+    \subitem \spxentry{protomolecule}, \hyperpage{211}
+    \subitem \spxentry{protoshape}, \hyperpage{181}
+    \subitem \spxentry{protosmoleculeset}, \hyperpage{221}
+    \subitem \spxentry{protovector}, \hyperpage{233}
+    \subitem \spxentry{shapes.basics.defaults}, \hyperpage{276}
+    \subitem \spxentry{shapes.basics.input}, \hyperpage{259}
+    \subitem \spxentry{shapes.basics.options}, \hyperpage{261}
+    \subitem \spxentry{shapes.basics.utils}, \hyperpage{281}
+    \subitem \spxentry{shapes.cgmap.coarse\_grainer}, \hyperpage{237}
+    \subitem \spxentry{shapes.cgmap.martini\_converter}, \hyperpage{241}
+    \subitem \spxentry{shapes.cgmap.molecule\_mapper}, \hyperpage{238}
+    \subitem \spxentry{shapes.designs.protolattice}, \hyperpage{192}
+    \subitem \spxentry{shapes.designs.protolayer}, \hyperpage{190}
+    \subitem \spxentry{shapes.designs.protoshape}, \hyperpage{181}
+    \subitem \spxentry{shapes.designs.smiles}, \hyperpage{193}
+    \subitem \spxentry{shapes.ioports.ioconfig}, \hyperpage{259}
+    \subitem \spxentry{shapes.ioports.iofield}, \hyperpage{259}
+    \subitem \spxentry{shapes.ioports.iofiles}, \hyperpage{242}
+    \subitem \spxentry{shapes.ioports.ioframe}, \hyperpage{243}
+    \subitem \spxentry{shapes.ioports.iogro}, \hyperpage{243}
+    \subitem \spxentry{shapes.ioports.iopdb}, \hyperpage{243}
+    \subitem \spxentry{shapes.ioports.iotraj}, \hyperpage{251}
+    \subitem \spxentry{shapes.stage.protoatom}, \hyperpage{202}
+    \subitem \spxentry{shapes.stage.protoatomset}, \hyperpage{205}
+    \subitem \spxentry{shapes.stage.protomolecularsystem}, \hyperpage{227}
+    \subitem \spxentry{shapes.stage.protomolecule}, \hyperpage{211}
+    \subitem \spxentry{shapes.stage.protomoleculeset}, \hyperpage{221}
+    \subitem \spxentry{shapes.stage.protovector}, \hyperpage{233}
+    \subitem \spxentry{smiles}, \hyperpage{193}
+    \subitem \spxentry{utils}, \hyperpage{281}
   \item \spxentry{mol\_names}\spxextra{shapes.ioports.iotraj.DLMHISTORYTrajectory property}, 
-		\hyperpage{153}
+		\hyperpage{257}
   \item \spxentry{mol\_numbers}\spxextra{shapes.ioports.iotraj.DLMHISTORYTrajectory property}, 
-		\hyperpage{153}
+		\hyperpage{257}
   \item \spxentry{MolecularSystem}\spxextra{class in shapes.stage.protomolecularsystem}, 
-		\hyperpage{124}
-  \item \spxentry{Molecule}\spxextra{class in shapes.stage.protomolecule}, \hyperpage{108}
-  \item \spxentry{MOLECULE}\spxextra{shapes.basics.defaults.SerDesKeys attribute}, \hyperpage{175}
+		\hyperpage{227}
+  \item \spxentry{Molecule}\spxextra{class in shapes.stage.protomolecule}, \hyperpage{211}
+  \item \spxentry{MOLECULE}\spxextra{shapes.basics.defaults.SerDesKeys attribute}, \hyperpage{279}
   \item \spxentry{MOLECULE\_NAME\_LENGTH}\spxextra{shapes.ioports.iotraj.DLMHISTORYTrajectory attribute}, 
-		\hyperpage{153}
+		\hyperpage{256}
   \item \spxentry{MoleculeMapper}
-    \subitem \spxentry{module}, \hyperpage{135}
-  \item \spxentry{MoleculeMapper}\spxextra{class in shapes.cgmap.molecule\_mapper}, \hyperpage{135}
-  \item \spxentry{MoleculeOptions}\spxextra{class in shapes.basics.options}, \hyperpage{168}
-  \item \spxentry{MoleculeSet}\spxextra{class in shapes.stage.protomoleculeset}, \hyperpage{118}
+    \subitem \spxentry{module}, \hyperpage{238}
+  \item \spxentry{MoleculeMapper}\spxextra{class in shapes.cgmap.molecule\_mapper}, \hyperpage{238}
+  \item \spxentry{MoleculeOptions}\spxextra{class in shapes.basics.options}, \hyperpage{271}
+  \item \spxentry{MoleculeSet}\spxextra{class in shapes.stage.protomoleculeset}, \hyperpage{221}
   \item \spxentry{MOLID}\spxextra{shapes.basics.defaults.Defaults.Molecule attribute}, 
-		\hyperpage{174}
+		\hyperpage{277}
   \item \spxentry{MOLID}\spxextra{shapes.basics.defaults.SerDesKeys.Molecule attribute}, 
-		\hyperpage{176}
-  \item \spxentry{molid}\spxextra{shapes.basics.options.MoleculeOptions property}, \hyperpage{168}
+		\hyperpage{279}
+  \item \spxentry{molid}\spxextra{shapes.basics.options.MoleculeOptions property}, \hyperpage{271}
   \item \spxentry{MOLIDS}\spxextra{shapes.basics.defaults.Defaults.Molecule attribute}, 
-		\hyperpage{173}
+		\hyperpage{277}
   \item \spxentry{MOLIDS}\spxextra{shapes.basics.defaults.SerDesKeys.Molecule attribute}, 
-		\hyperpage{176}
-  \item \spxentry{molids}\spxextra{shapes.basics.options.MoleculeOptions property}, \hyperpage{168}
-  \item \spxentry{molsys}\spxextra{shapes.ioports.ioframe.FrameMolSys property}, \hyperpage{145}
-  \item \spxentry{molsys}\spxextra{shapes.ioports.iotraj.DCDTrajectory property}, \hyperpage{151}
+		\hyperpage{279}
+  \item \spxentry{molids}\spxextra{shapes.basics.options.MoleculeOptions property}, \hyperpage{271}
+  \item \spxentry{molsys}\spxextra{shapes.ioports.ioframe.FrameMolSys property}, \hyperpage{248}
+  \item \spxentry{molsys}\spxextra{shapes.ioports.iotraj.DCDTrajectory property}, \hyperpage{255}
   \item \spxentry{molsys\_shift\_flag}\spxextra{shapes.ioports.ioframe.FrameMolSys property}, 
-		\hyperpage{145}
+		\hyperpage{248}
   \item \spxentry{molsys\_shift\_flag}\spxextra{shapes.ioports.iotraj.DCDTrajectory property}, 
-		\hyperpage{150}
-  \item \spxentry{MONOLAYER}\spxextra{shapes.basics.options.ShapeType attribute}, \hyperpage{163}
-  \item \spxentry{moveBy()}\spxextra{shapes.stage.protoatomset.AtomSet method}, \hyperpage{107}
+		\hyperpage{254}
+  \item \spxentry{MONOLAYER}\spxextra{shapes.basics.options.ShapeType attribute}, \hyperpage{266}
+  \item \spxentry{moveBy()}\spxextra{shapes.stage.protoatomset.AtomSet method}, \hyperpage{210}
   \item \spxentry{moveBy()}\spxextra{shapes.stage.protomolecularsystem.MolecularSystem method}, 
-		\hyperpage{129}
+		\hyperpage{232}
   \item \spxentry{moveBy()}\spxextra{shapes.stage.protomoleculeset.MoleculeSet method}, 
-		\hyperpage{124}
-  \item \spxentry{msurf}\spxextra{shapes.basics.options.MoleculeOptions property}, \hyperpage{168}
+		\hyperpage{227}
+  \item \spxentry{msurf}\spxextra{shapes.basics.options.MoleculeOptions property}, \hyperpage{272}
   \item \spxentry{must\_add\_mol\_sfx}\spxextra{shapes.basics.options.OutputOptions attribute}, 
-		\hyperpage{170}
+		\hyperpage{274}
   \item \spxentry{MUST\_ADD\_MOL\_SUFFIXES}\spxextra{shapes.basics.defaults.Defaults.Output attribute}, 
-		\hyperpage{173}
+		\hyperpage{277}
   \item \spxentry{must\_add\_shape\_sfx}\spxextra{shapes.basics.options.OutputOptions attribute}, 
-		\hyperpage{170}
+		\hyperpage{274}
   \item \spxentry{MUST\_ADD\_SHAPE\_SUFFIXES}\spxextra{shapes.basics.defaults.Defaults.Output attribute}, 
-		\hyperpage{173}
+		\hyperpage{277}
   \item \spxentry{must\_add\_suffixes}\spxextra{shapes.basics.options.OutputOptions property}, 
-		\hyperpage{170}
+		\hyperpage{274}
 
   \indexspace
   \bigletter N
   \item \spxentry{NAMES}\spxextra{shapes.basics.defaults.Defaults.Density attribute}, 
-		\hyperpage{174}
+		\hyperpage{278}
   \item \spxentry{NAMES}\spxextra{shapes.basics.defaults.Defaults.Molecule attribute}, 
-		\hyperpage{173}
+		\hyperpage{277}
   \item \spxentry{NAMES}\spxextra{shapes.basics.defaults.SerDesKeys.Density attribute}, 
-		\hyperpage{177}
-  \item \spxentry{names}\spxextra{shapes.basics.options.DensityOptions property}, \hyperpage{171}
+		\hyperpage{281}
+  \item \spxentry{names}\spxextra{shapes.basics.options.DensityOptions property}, \hyperpage{274}
   \item \spxentry{NLATT}\spxextra{shapes.basics.defaults.Defaults.Lattice attribute}, 
-		\hyperpage{174}
+		\hyperpage{278}
   \item \spxentry{NLATT}\spxextra{shapes.basics.defaults.SerDesKeys.Lattice attribute}, 
-		\hyperpage{176}
-  \item \spxentry{nlatt}\spxextra{shapes.basics.options.LatticeOptions property}, \hyperpage{168}
-  \item \spxentry{nlatx}\spxextra{shapes.basics.options.LatticeOptions property}, \hyperpage{168}
-  \item \spxentry{nlaty}\spxextra{shapes.basics.options.LatticeOptions property}, \hyperpage{168}
-  \item \spxentry{nlatz}\spxextra{shapes.basics.options.LatticeOptions property}, \hyperpage{169}
-  \item \spxentry{NMOLS}\spxextra{shapes.basics.defaults.Defaults.Shape attribute}, \hyperpage{174}
+		\hyperpage{280}
+  \item \spxentry{nlatt}\spxextra{shapes.basics.options.LatticeOptions property}, \hyperpage{272}
+  \item \spxentry{nlatx}\spxextra{shapes.basics.options.LatticeOptions property}, \hyperpage{272}
+  \item \spxentry{nlaty}\spxextra{shapes.basics.options.LatticeOptions property}, \hyperpage{272}
+  \item \spxentry{nlatz}\spxextra{shapes.basics.options.LatticeOptions property}, \hyperpage{272}
+  \item \spxentry{NMOLS}\spxextra{shapes.basics.defaults.Defaults.Shape attribute}, \hyperpage{277}
   \item \spxentry{NMOLS}\spxextra{shapes.basics.defaults.SerDesKeys.Shape attribute}, 
-		\hyperpage{176}
-  \item \spxentry{nmols}\spxextra{shapes.basics.options.ShapeOptions property}, \hyperpage{167}
+		\hyperpage{280}
+  \item \spxentry{nmols}\spxextra{shapes.basics.options.ShapeOptions property}, \hyperpage{270}
   \item \spxentry{nmols\_item}\spxextra{shapes.basics.options.ShapeOptions property}, 
-		\hyperpage{167}
+		\hyperpage{270}
   \item \spxentry{nmols\_list}\spxextra{shapes.basics.options.ShapeOptions property}, 
-		\hyperpage{167}
-  \item \spxentry{norm()}\spxextra{shapes.stage.protovector.Vec3 method}, \hyperpage{133}
+		\hyperpage{270}
+  \item \spxentry{norm()}\spxextra{shapes.stage.protovector.Vec3 method}, \hyperpage{236}
   \item \spxentry{norm\_fracs}\spxextra{shapes.basics.options.MoleculeOptions property}, 
-		\hyperpage{168}
+		\hyperpage{272}
   \item \spxentry{NPICK}\spxextra{shapes.basics.defaults.Defaults.Molecule attribute}, 
-		\hyperpage{174}
+		\hyperpage{277}
   \item \spxentry{NSIDE}\spxextra{shapes.basics.defaults.Defaults.Membrane attribute}, 
-		\hyperpage{174}
+		\hyperpage{278}
   \item \spxentry{NSIDE}\spxextra{shapes.basics.defaults.SerDesKeys.Membrane attribute}, 
-		\hyperpage{176}
-  \item \spxentry{nside}\spxextra{shapes.basics.options.MembraneOptions attribute}, \hyperpage{169}
-  \item \spxentry{NSTEP}\spxextra{shapes.basics.defaults.Defaults.Shape attribute}, \hyperpage{174}
+		\hyperpage{280}
+  \item \spxentry{nside}\spxextra{shapes.basics.options.MembraneOptions attribute}, \hyperpage{273}
+  \item \spxentry{NSTEP}\spxextra{shapes.basics.defaults.Defaults.Shape attribute}, \hyperpage{277}
   \item \spxentry{NUM\_COORDINATE\_DIMENSIONS}\spxextra{shapes.ioports.iotraj.DCDTrajectory attribute}, 
-		\hyperpage{150}
+		\hyperpage{253}
   \item \spxentry{num\_fixed\_atoms}\spxextra{shapes.ioports.iotraj.DCDTrajectory property}, 
-		\hyperpage{151}
+		\hyperpage{254}
   \item \spxentry{num\_free\_atoms}\spxextra{shapes.ioports.iotraj.DCDTrajectory property}, 
-		\hyperpage{151}
+		\hyperpage{254}
   \item \spxentry{num\_step\_beg}\spxextra{shapes.ioports.iotraj.DCDTrajectory property}, 
-		\hyperpage{151}
+		\hyperpage{254}
   \item \spxentry{num\_step\_end}\spxextra{shapes.ioports.iotraj.DCDTrajectory property}, 
-		\hyperpage{151}
+		\hyperpage{254}
   \item \spxentry{num\_step\_skp}\spxextra{shapes.ioports.iotraj.DCDTrajectory property}, 
-		\hyperpage{151}
+		\hyperpage{254}
   \item \spxentry{number\_of\_atoms}\spxextra{shapes.ioports.iotraj.DCDTrajectory property}, 
-		\hyperpage{151}
+		\hyperpage{254}
   \item \spxentry{number\_of\_atoms}\spxextra{shapes.ioports.iotraj.DLMHISTORYTrajectory property}, 
-		\hyperpage{153}
+		\hyperpage{256}
   \item \spxentry{number\_of\_atoms}\spxextra{shapes.ioports.iotraj.DLPHISTORYTrajectory property}, 
-		\hyperpage{154}
+		\hyperpage{258}
   \item \spxentry{number\_of\_atoms}\spxextra{shapes.ioports.iotraj.Trajectory property}, 
-		\hyperpage{149}
+		\hyperpage{252}
   \item \spxentry{number\_of\_frames}\spxextra{shapes.ioports.iotraj.DCDTrajectory property}, 
-		\hyperpage{151}
+		\hyperpage{254}
   \item \spxentry{number\_of\_frames}\spxextra{shapes.ioports.iotraj.DLMHISTORYTrajectory property}, 
-		\hyperpage{153}
+		\hyperpage{256}
   \item \spxentry{number\_of\_frames}\spxextra{shapes.ioports.iotraj.DLPHISTORYTrajectory property}, 
-		\hyperpage{155}
+		\hyperpage{258}
   \item \spxentry{number\_of\_frames}\spxextra{shapes.ioports.iotraj.Trajectory property}, 
-		\hyperpage{149}
+		\hyperpage{252}
 
   \indexspace
   \bigletter O
-  \item \spxentry{OFFSET}\spxextra{shapes.basics.defaults.Defaults.Base attribute}, \hyperpage{175}
+  \item \spxentry{OFFSET}\spxextra{shapes.basics.defaults.Defaults.Base attribute}, \hyperpage{278}
   \item \spxentry{OFFSET}\spxextra{shapes.basics.defaults.SerDesKeys.Base attribute}, 
-		\hyperpage{177}
-  \item \spxentry{offset}\spxextra{shapes.basics.options.BaseOptions property}, \hyperpage{171}
-  \item \spxentry{open()}\spxextra{shapes.ioports.iofiles.ioFile method}, \hyperpage{139}
+		\hyperpage{281}
+  \item \spxentry{offset}\spxextra{shapes.basics.options.BaseOptions property}, \hyperpage{275}
+  \item \spxentry{open()}\spxextra{shapes.ioports.iofiles.ioFile method}, \hyperpage{242}
   \item \spxentry{options}
-    \subitem \spxentry{module}, \hyperpage{158}
-  \item \spxentry{Options}\spxextra{class in shapes.basics.options}, \hyperpage{171}
-  \item \spxentry{OptionsSerDes}\spxextra{class in shapes.basics.options}, \hyperpage{171}
-  \item \spxentry{order\_species()}\spxextra{shapes.basics.utils.Generator method}, \hyperpage{178}
-  \item \spxentry{Origin}\spxextra{class in shapes.basics.defaults}, \hyperpage{172}
-  \item \spxentry{ORIGIN}\spxextra{shapes.basics.defaults.Defaults.Base attribute}, \hyperpage{175}
+    \subitem \spxentry{module}, \hyperpage{261}
+  \item \spxentry{Options}\spxextra{class in shapes.basics.options}, \hyperpage{275}
+  \item \spxentry{OptionsSerDes}\spxextra{class in shapes.basics.options}, \hyperpage{275}
+  \item \spxentry{order\_species()}\spxextra{shapes.basics.utils.Generator method}, \hyperpage{282}
+  \item \spxentry{Origin}\spxextra{class in shapes.basics.defaults}, \hyperpage{276}
+  \item \spxentry{ORIGIN}\spxextra{shapes.basics.defaults.Defaults.Base attribute}, \hyperpage{278}
   \item \spxentry{ORIGIN}\spxextra{shapes.basics.defaults.SerDesKeys.Base attribute}, 
-		\hyperpage{177}
-  \item \spxentry{OUTPUT}\spxextra{shapes.basics.defaults.SerDesKeys attribute}, \hyperpage{175}
-  \item \spxentry{OutputOptions}\spxextra{class in shapes.basics.options}, \hyperpage{170}
+		\hyperpage{281}
+  \item \spxentry{OUTPUT}\spxextra{shapes.basics.defaults.SerDesKeys attribute}, \hyperpage{279}
+  \item \spxentry{OutputOptions}\spxextra{class in shapes.basics.options}, \hyperpage{274}
 
   \indexspace
   \bigletter P
   \item \spxentry{parse\_map\_str()}\spxextra{shapes.cgmap.martini\_converter.MartiniMapConverter method}, 
-		\hyperpage{138}
-  \item \spxentry{parseCLI()}\spxextra{shapes.basics.input.InputParser method}, \hyperpage{158}
-  \item \spxentry{PATH}\spxextra{shapes.basics.defaults.Defaults.Input attribute}, \hyperpage{173}
-  \item \spxentry{PATH}\spxextra{shapes.basics.defaults.Defaults.Output attribute}, \hyperpage{173}
+		\hyperpage{241}
+  \item \spxentry{parseCLI()}\spxextra{shapes.basics.input.InputParser method}, \hyperpage{261}
+  \item \spxentry{PATH}\spxextra{shapes.basics.defaults.Defaults.Input attribute}, \hyperpage{276}
+  \item \spxentry{PATH}\spxextra{shapes.basics.defaults.Defaults.Output attribute}, \hyperpage{277}
   \item \spxentry{PATH}\spxextra{shapes.basics.defaults.SerDesKeys.Input attribute}, 
-		\hyperpage{175}
+		\hyperpage{279}
   \item \spxentry{PATH}\spxextra{shapes.basics.defaults.SerDesKeys.Output attribute}, 
-		\hyperpage{175}
-  \item \spxentry{path}\spxextra{shapes.basics.options.InputOptions property}, \hyperpage{170}
-  \item \spxentry{path}\spxextra{shapes.basics.options.OutputOptions property}, \hyperpage{170}
-  \item \spxentry{pdbFile}\spxextra{class in shapes.ioports.iopdb}, \hyperpage{140}
-  \item \spxentry{place()}\spxextra{shapes.basics.utils.StructurePlacer method}, \hyperpage{178}
-  \item \spxentry{pop()}\spxextra{shapes.stage.protovector.Vec3 method}, \hyperpage{132}
-  \item \spxentry{popItem()}\spxextra{shapes.stage.protoatomset.AtomSet method}, \hyperpage{103}
+		\hyperpage{279}
+  \item \spxentry{path}\spxextra{shapes.basics.options.InputOptions property}, \hyperpage{273}
+  \item \spxentry{path}\spxextra{shapes.basics.options.OutputOptions property}, \hyperpage{274}
+  \item \spxentry{pdbFile}\spxextra{class in shapes.ioports.iopdb}, \hyperpage{243}
+  \item \spxentry{place()}\spxextra{shapes.basics.utils.StructurePlacer method}, \hyperpage{281}
+  \item \spxentry{pop()}\spxextra{shapes.stage.protovector.Vec3 method}, \hyperpage{235}
+  \item \spxentry{popItem()}\spxextra{shapes.stage.protoatomset.AtomSet method}, \hyperpage{206}
   \item \spxentry{print\_frame\_details()}\spxextra{shapes.ioports.ioframe.DCDFrame method}, 
-		\hyperpage{146}
+		\hyperpage{249}
   \item \spxentry{print\_frame\_details()}\spxextra{shapes.ioports.ioframe.DLMFrame method}, 
-		\hyperpage{147}
+		\hyperpage{250}
   \item \spxentry{print\_frame\_details()}\spxextra{shapes.ioports.ioframe.DLPFrame method}, 
-		\hyperpage{148}
+		\hyperpage{251}
   \item \spxentry{print\_frame\_details()}\spxextra{shapes.ioports.ioframe.Frame method}, 
-		\hyperpage{144}
+		\hyperpage{247}
   \item \spxentry{print\_statistics()}\spxextra{shapes.ioports.iotraj.DCDTrajectory method}, 
-		\hyperpage{153}
+		\hyperpage{256}
   \item \spxentry{print\_statistics()}\spxextra{shapes.ioports.iotraj.DLMHISTORYTrajectory method}, 
-		\hyperpage{154}
+		\hyperpage{257}
   \item \spxentry{print\_statistics()}\spxextra{shapes.ioports.iotraj.DLPHISTORYTrajectory method}, 
-		\hyperpage{155}
+		\hyperpage{258}
   \item \spxentry{print\_statistics()}\spxextra{shapes.ioports.iotraj.Trajectory method}, 
-		\hyperpage{150}
+		\hyperpage{253}
   \item \spxentry{protoatom}
-    \subitem \spxentry{module}, \hyperpage{99}
+    \subitem \spxentry{module}, \hyperpage{202}
   \item \spxentry{protoatomset}
-    \subitem \spxentry{module}, \hyperpage{102}
+    \subitem \spxentry{module}, \hyperpage{205}
   \item \spxentry{protolattice}
-    \subitem \spxentry{module}, \hyperpage{88}
+    \subitem \spxentry{module}, \hyperpage{192}
   \item \spxentry{protolayer}
-    \subitem \spxentry{module}, \hyperpage{87}
+    \subitem \spxentry{module}, \hyperpage{190}
   \item \spxentry{protomolecularsystem}
-    \subitem \spxentry{module}, \hyperpage{124}
+    \subitem \spxentry{module}, \hyperpage{227}
   \item \spxentry{protomolecule}
-    \subitem \spxentry{module}, \hyperpage{108}
+    \subitem \spxentry{module}, \hyperpage{211}
   \item \spxentry{protoshape}
-    \subitem \spxentry{module}, \hyperpage{79}
+    \subitem \spxentry{module}, \hyperpage{181}
   \item \spxentry{protosmoleculeset}
-    \subitem \spxentry{module}, \hyperpage{118}
+    \subitem \spxentry{module}, \hyperpage{221}
   \item \spxentry{protovector}
-    \subitem \spxentry{module}, \hyperpage{130}
+    \subitem \spxentry{module}, \hyperpage{233}
+
+  \indexspace
+  \bigletter Q
+  \item \spxentry{quantity}\spxextra{shapes.basics.options.Layers attribute}, \hyperpage{265}
 
   \indexspace
   \bigletter R
   \item \spxentry{radialDensities()}\spxextra{shapes.stage.protomolecularsystem.MolecularSystem method}, 
-		\hyperpage{130}
+		\hyperpage{233}
   \item \spxentry{RANDOM}\spxextra{shapes.basics.defaults.SerDesKeys.Flags attribute}, 
-		\hyperpage{177}
-  \item \spxentry{read()}\spxextra{shapes.ioports.iotraj.DCDTrajectory method}, \hyperpage{152}
+		\hyperpage{280}
+  \item \spxentry{read()}\spxextra{shapes.ioports.iofiles.ioFile method}, \hyperpage{242}
+  \item \spxentry{read()}\spxextra{shapes.ioports.iotraj.DCDTrajectory method}, \hyperpage{255}
   \item \spxentry{read()}\spxextra{shapes.ioports.iotraj.DLMHISTORYTrajectory method}, 
-		\hyperpage{154}
+		\hyperpage{257}
   \item \spxentry{read()}\spxextra{shapes.ioports.iotraj.DLPHISTORYTrajectory method}, 
-		\hyperpage{155}
-  \item \spxentry{read()}\spxextra{shapes.ioports.iotraj.Trajectory method}, \hyperpage{149}
-  \item \spxentry{read\_fortran\_rec()}\spxextra{in module shapes.ioports.iotraj}, \hyperpage{148}
+		\hyperpage{258}
+  \item \spxentry{read()}\spxextra{shapes.ioports.iotraj.Trajectory method}, \hyperpage{252}
+  \item \spxentry{read\_fortran\_rec()}\spxextra{in module shapes.ioports.iotraj}, \hyperpage{251}
   \item \spxentry{read\_header()}\spxextra{shapes.ioports.iotraj.DCDTrajectory method}, 
-		\hyperpage{152}
-  \item \spxentry{read\_input()}\spxextra{shapes.basics.utils.Generator method}, \hyperpage{178}
+		\hyperpage{255}
+  \item \spxentry{read\_input()}\spxextra{shapes.basics.utils.Generator method}, \hyperpage{282}
   \item \spxentry{read\_input()}\spxextra{shapes.basics.utils.ReaderHandler method}, 
-		\hyperpage{178}
+		\hyperpage{281}
   \item \spxentry{read\_validated\_yaml()}\spxextra{shapes.basics.options.OptionsSerDes class method}, 
-		\hyperpage{172}
-  \item \spxentry{ReaderHandler}\spxextra{class in shapes.basics.utils}, \hyperpage{178}
+		\hyperpage{276}
+  \item \spxentry{ReaderHandler}\spxextra{class in shapes.basics.utils}, \hyperpage{281}
   \item \spxentry{readInMols()}\spxextra{shapes.ioports.ioconfig.CONFIGFile method}, 
-		\hyperpage{156}
-  \item \spxentry{readInMols()}\spxextra{shapes.ioports.iofield.FIELDFile method}, \hyperpage{156}
-  \item \spxentry{readInMols()}\spxextra{shapes.ioports.iogro.groFile method}, \hyperpage{140}
-  \item \spxentry{readInMols()}\spxextra{shapes.ioports.iopdb.pdbFile method}, \hyperpage{140}
-  \item \spxentry{readInMolsTot()}\spxextra{shapes.ioports.iogro.groFile method}, \hyperpage{140}
-  \item \spxentry{readInSmiles()}\spxextra{shapes.designs.smiles.smlFile method}, \hyperpage{90}
+		\hyperpage{259}
+  \item \spxentry{readInMols()}\spxextra{shapes.ioports.iofield.FIELDFile method}, \hyperpage{259}
+  \item \spxentry{readInMols()}\spxextra{shapes.ioports.iogro.groFile method}, \hyperpage{243}
+  \item \spxentry{readInMols()}\spxextra{shapes.ioports.iopdb.pdbFile method}, \hyperpage{243}
+  \item \spxentry{readInMolsTot()}\spxextra{shapes.ioports.iogro.groFile method}, \hyperpage{243}
+  \item \spxentry{readInSmiles()}\spxextra{shapes.designs.smiles.smlFile method}, \hyperpage{193}
   \item \spxentry{RECORD\_MARKER\_SIZE}\spxextra{shapes.ioports.iotraj.DCDTrajectory attribute}, 
-		\hyperpage{150}
-  \item \spxentry{refresh()}\spxextra{shapes.stage.protoatomset.AtomSet method}, \hyperpage{105}
+		\hyperpage{253}
+  \item \spxentry{refresh()}\spxextra{shapes.stage.protoatomset.AtomSet method}, \hyperpage{208}
   \item \spxentry{refresh()}\spxextra{shapes.stage.protomolecularsystem.MolecularSystem method}, 
-		\hyperpage{126}
-  \item \spxentry{refresh()}\spxextra{shapes.stage.protomolecule.Molecule method}, \hyperpage{109}
+		\hyperpage{229}
+  \item \spxentry{refresh()}\spxextra{shapes.stage.protomolecule.Molecule method}, \hyperpage{212}
   \item \spxentry{refresh()}\spxextra{shapes.stage.protomoleculeset.MoleculeSet method}, 
-		\hyperpage{120}
+		\hyperpage{223}
   \item \spxentry{refreshScaled()}\spxextra{shapes.stage.protomolecularsystem.MolecularSystem method}, 
-		\hyperpage{126}
+		\hyperpage{229}
   \item \spxentry{register\_frame\_type()}\spxextra{shapes.ioports.ioframe.Frame class method}, 
-		\hyperpage{143}
+		\hyperpage{246}
   \item \spxentry{register\_invalid\_attributes()}\spxextra{shapes.basics.options.ValidatedAttrs method}, 
-		\hyperpage{160}
+		\hyperpage{263}
   \item \spxentry{register\_trajectory\_type()}\spxextra{shapes.ioports.iotraj.Trajectory class method}, 
-		\hyperpage{148}
-  \item \spxentry{remove()}\spxextra{shapes.stage.protovector.Vec3 method}, \hyperpage{133}
-  \item \spxentry{renorm()}\spxextra{shapes.stage.protovector.Vec3 method}, \hyperpage{133}
+		\hyperpage{251}
+  \item \spxentry{remove()}\spxextra{shapes.stage.protovector.Vec3 method}, \hyperpage{236}
+  \item \spxentry{renorm()}\spxextra{shapes.stage.protovector.Vec3 method}, \hyperpage{236}
   \item \spxentry{resetAtomNamesFromTop()}\spxextra{shapes.stage.protomolecule.Molecule method}, 
-		\hyperpage{117}
+		\hyperpage{220}
   \item \spxentry{RESNAMES}\spxextra{shapes.basics.defaults.SerDesKeys.Molecule attribute}, 
-		\hyperpage{175}
+		\hyperpage{279}
   \item \spxentry{resnames}\spxextra{shapes.basics.options.MoleculeOptions property}, 
-		\hyperpage{168}
+		\hyperpage{271}
   \item \spxentry{RESNM}\spxextra{shapes.basics.defaults.Defaults.Molecule attribute}, 
-		\hyperpage{173}
+		\hyperpage{277}
   \item \spxentry{RESNM}\spxextra{shapes.basics.defaults.SerDesKeys.Molecule attribute}, 
-		\hyperpage{175}
-  \item \spxentry{resnm}\spxextra{shapes.basics.options.MoleculeOptions property}, \hyperpage{168}
-  \item \spxentry{REV}\spxextra{shapes.basics.defaults.Defaults.Flags attribute}, \hyperpage{174}
-  \item \spxentry{REV}\spxextra{shapes.basics.defaults.SerDesKeys.Flags attribute}, \hyperpage{177}
-  \item \spxentry{rev}\spxextra{shapes.basics.options.FlagsOptions attribute}, \hyperpage{169}
+		\hyperpage{279}
+  \item \spxentry{resnm}\spxextra{shapes.basics.options.MoleculeOptions property}, \hyperpage{271}
+  \item \spxentry{REV}\spxextra{shapes.basics.defaults.Defaults.Flags attribute}, \hyperpage{278}
+  \item \spxentry{REV}\spxextra{shapes.basics.defaults.SerDesKeys.Flags attribute}, \hyperpage{280}
+  \item \spxentry{rev}\spxextra{shapes.basics.options.FlagsOptions attribute}, \hyperpage{273}
   \item \spxentry{revBoneOrder()}\spxextra{shapes.stage.protomolecule.Molecule method}, 
-		\hyperpage{112}
-  \item \spxentry{Ring}\spxextra{class in shapes.designs.protoshape}, \hyperpage{79}
-  \item \spxentry{RING}\spxextra{shapes.basics.options.ShapeType attribute}, \hyperpage{163}
-  \item \spxentry{RINGS}\spxextra{shapes.basics.defaults.Fill attribute}, \hyperpage{172}
-  \item \spxentry{RINGS0}\spxextra{shapes.basics.defaults.Fill attribute}, \hyperpage{172}
-  \item \spxentry{RMIN}\spxextra{shapes.basics.defaults.Defaults.Shape attribute}, \hyperpage{174}
+		\hyperpage{215}
+  \item \spxentry{Ring}\spxextra{class in shapes.designs.protoshape}, \hyperpage{181}
+  \item \spxentry{RING}\spxextra{shapes.basics.options.ShapeType attribute}, \hyperpage{266}
+  \item \spxentry{RINGS}\spxextra{shapes.basics.defaults.Fill attribute}, \hyperpage{276}
+  \item \spxentry{RINGS0}\spxextra{shapes.basics.defaults.Fill attribute}, \hyperpage{276}
+  \item \spxentry{RMIN}\spxextra{shapes.basics.defaults.Defaults.Shape attribute}, \hyperpage{277}
   \item \spxentry{RMIN}\spxextra{shapes.basics.defaults.SerDesKeys.Shape attribute}, 
-		\hyperpage{176}
-  \item \spxentry{rmin}\spxextra{shapes.basics.options.ShapeOptions property}, \hyperpage{166}
+		\hyperpage{279}
+  \item \spxentry{rmin}\spxextra{shapes.basics.options.ShapeOptions property}, \hyperpage{270}
   \item \spxentry{rmin\_item}\spxextra{shapes.basics.options.ShapeOptions property}, 
-		\hyperpage{166}
+		\hyperpage{270}
   \item \spxentry{rmin\_list}\spxextra{shapes.basics.options.ShapeOptions property}, 
-		\hyperpage{166}
-  \item \spxentry{rnames}\spxextra{shapes.ioports.ioframe.FrameMolSys property}, \hyperpage{145}
-  \item \spxentry{Rod}\spxextra{class in shapes.designs.protoshape}, \hyperpage{86}
-  \item \spxentry{ROD}\spxextra{shapes.basics.options.ShapeType attribute}, \hyperpage{163}
+		\hyperpage{270}
+  \item \spxentry{rmin\_scaling}\spxextra{shapes.basics.options.Layers attribute}, \hyperpage{265}
+  \item \spxentry{rnames}\spxextra{shapes.ioports.ioframe.FrameMolSys property}, \hyperpage{248}
+  \item \spxentry{Rod}\spxextra{class in shapes.designs.protoshape}, \hyperpage{188}
+  \item \spxentry{ROD}\spxextra{shapes.basics.options.ShapeType attribute}, \hyperpage{266}
   \item \spxentry{rotateBoneTo()}\spxextra{shapes.stage.protomolecule.Molecule method}, 
-		\hyperpage{113}
+		\hyperpage{216}
 
   \indexspace
   \bigletter S
   \item \spxentry{save\_cell\_evolution()}\spxextra{shapes.ioports.iotraj.DCDTrajectory method}, 
-		\hyperpage{153}
+		\hyperpage{256}
   \item \spxentry{save\_to\_file()}\spxextra{shapes.cgmap.molecule\_mapper.MoleculeMapper method}, 
-		\hyperpage{137}
-  \item \spxentry{SBUFF}\spxextra{shapes.basics.defaults.Defaults.Base attribute}, \hyperpage{175}
+		\hyperpage{240}
+  \item \spxentry{SBUFF}\spxextra{shapes.basics.defaults.Defaults.Base attribute}, \hyperpage{278}
   \item \spxentry{SBUFF}\spxextra{shapes.basics.defaults.SerDesKeys.Base attribute}, 
-		\hyperpage{177}
-  \item \spxentry{SerDesKeys}\spxextra{class in shapes.basics.defaults}, \hyperpage{175}
-  \item \spxentry{SerDesKeys.Angle}\spxextra{class in shapes.basics.defaults}, \hyperpage{176}
-  \item \spxentry{SerDesKeys.Base}\spxextra{class in shapes.basics.defaults}, \hyperpage{177}
-  \item \spxentry{SerDesKeys.Density}\spxextra{class in shapes.basics.defaults}, \hyperpage{177}
-  \item \spxentry{SerDesKeys.Flags}\spxextra{class in shapes.basics.defaults}, \hyperpage{177}
-  \item \spxentry{SerDesKeys.Input}\spxextra{class in shapes.basics.defaults}, \hyperpage{175}
-  \item \spxentry{SerDesKeys.Lattice}\spxextra{class in shapes.basics.defaults}, \hyperpage{176}
-  \item \spxentry{SerDesKeys.Membrane}\spxextra{class in shapes.basics.defaults}, \hyperpage{176}
-  \item \spxentry{SerDesKeys.Molecule}\spxextra{class in shapes.basics.defaults}, \hyperpage{175}
-  \item \spxentry{SerDesKeys.Output}\spxextra{class in shapes.basics.defaults}, \hyperpage{175}
-  \item \spxentry{SerDesKeys.Shape}\spxextra{class in shapes.basics.defaults}, \hyperpage{176}
-  \item \spxentry{SerDesKeys.Smiles}\spxextra{class in shapes.basics.defaults}, \hyperpage{177}
+		\hyperpage{281}
+  \item \spxentry{SerDesKeys}\spxextra{class in shapes.basics.defaults}, \hyperpage{278}
+  \item \spxentry{SerDesKeys.Angle}\spxextra{class in shapes.basics.defaults}, \hyperpage{280}
+  \item \spxentry{SerDesKeys.Base}\spxextra{class in shapes.basics.defaults}, \hyperpage{281}
+  \item \spxentry{SerDesKeys.Density}\spxextra{class in shapes.basics.defaults}, \hyperpage{281}
+  \item \spxentry{SerDesKeys.Flags}\spxextra{class in shapes.basics.defaults}, \hyperpage{280}
+  \item \spxentry{SerDesKeys.Input}\spxextra{class in shapes.basics.defaults}, \hyperpage{278}
+  \item \spxentry{SerDesKeys.Lattice}\spxextra{class in shapes.basics.defaults}, \hyperpage{280}
+  \item \spxentry{SerDesKeys.Membrane}\spxextra{class in shapes.basics.defaults}, \hyperpage{280}
+  \item \spxentry{SerDesKeys.Molecule}\spxextra{class in shapes.basics.defaults}, \hyperpage{279}
+  \item \spxentry{SerDesKeys.Output}\spxextra{class in shapes.basics.defaults}, \hyperpage{279}
+  \item \spxentry{SerDesKeys.Shape}\spxextra{class in shapes.basics.defaults}, \hyperpage{279}
+  \item \spxentry{SerDesKeys.Smiles}\spxextra{class in shapes.basics.defaults}, \hyperpage{280}
   \item \spxentry{serialize()}\spxextra{shapes.basics.options.OptionsSerDes static method}, 
-		\hyperpage{171}
+		\hyperpage{275}
   \item \spxentry{set\_cgmol\_elems()}\spxextra{shapes.cgmap.coarse\_grainer.CoarseGrainer method}, 
-		\hyperpage{135}
+		\hyperpage{238}
   \item \spxentry{set\_console\_handlers()}\spxextra{shapes.basics.utils.LogConfiguration method}, 
-		\hyperpage{179}
+		\hyperpage{283}
   \item \spxentry{set\_console\_level()}\spxextra{shapes.basics.utils.LogConfiguration method}, 
-		\hyperpage{179}
+		\hyperpage{283}
   \item \spxentry{set\_debug\_formatting\_for\_files()}\spxextra{shapes.basics.utils.LogConfiguration method}, 
-		\hyperpage{180}
+		\hyperpage{283}
   \item \spxentry{set\_dependency()}\spxextra{shapes.basics.options.Validator method}, 
-		\hyperpage{161}
+		\hyperpage{264}
   \item \spxentry{set\_file\_handlers()}\spxextra{shapes.basics.utils.LogConfiguration method}, 
-		\hyperpage{179}
+		\hyperpage{283}
   \item \spxentry{set\_file\_level()}\spxextra{shapes.basics.utils.LogConfiguration method}, 
-		\hyperpage{180}
+		\hyperpage{283}
   \item \spxentry{set\_frames()}\spxextra{shapes.ioports.iotraj.DCDTrajectory method}, 
-		\hyperpage{152}
+		\hyperpage{255}
+  \item \spxentry{set\_fullname()}\spxextra{shapes.ioports.iofiles.ioFile method}, \hyperpage{242}
   \item \spxentry{setAngles()}\spxextra{shapes.stage.protomolecule.Molecule method}, 
-		\hyperpage{116}
-  \item \spxentry{setBonds()}\spxextra{shapes.stage.protomolecule.Molecule method}, \hyperpage{115}
-  \item \spxentry{setBoneBeg()}\spxextra{shapes.stage.protoatomset.AtomSet method}, \hyperpage{104}
-  \item \spxentry{setBoneEnd()}\spxextra{shapes.stage.protoatomset.AtomSet method}, \hyperpage{104}
+		\hyperpage{219}
+  \item \spxentry{setBonds()}\spxextra{shapes.stage.protomolecule.Molecule method}, \hyperpage{218}
+  \item \spxentry{setBoneBeg()}\spxextra{shapes.stage.protoatomset.AtomSet method}, \hyperpage{207}
+  \item \spxentry{setBoneEnd()}\spxextra{shapes.stage.protoatomset.AtomSet method}, \hyperpage{207}
   \item \spxentry{setBoneOrder()}\spxextra{shapes.stage.protomolecule.Molecule method}, 
-		\hyperpage{112}
+		\hyperpage{215}
   \item \spxentry{setBoneOrderBegToEnd()}\spxextra{shapes.stage.protomolecule.Molecule method}, 
-		\hyperpage{112}
+		\hyperpage{215}
   \item \spxentry{setBoneOrderEndToBeg()}\spxextra{shapes.stage.protomolecule.Molecule method}, 
-		\hyperpage{112}
+		\hyperpage{215}
   \item \spxentry{setBonesAng()}\spxextra{shapes.stage.protomolecule.Molecule method}, 
-		\hyperpage{117}
+		\hyperpage{220}
   \item \spxentry{setBonesBnd()}\spxextra{shapes.stage.protomolecule.Molecule method}, 
-		\hyperpage{117}
+		\hyperpage{220}
   \item \spxentry{setBonesFromSmiles()}\spxextra{shapes.stage.protomolecule.Molecule method}, 
-		\hyperpage{117}
-  \item \spxentry{setCharge()}\spxextra{shapes.stage.protoatom.Atom method}, \hyperpage{101}
-  \item \spxentry{setCharge()}\spxextra{shapes.stage.protoatomset.AtomSet method}, \hyperpage{104}
+		\hyperpage{220}
+  \item \spxentry{setCharge()}\spxextra{shapes.stage.protoatom.Atom method}, \hyperpage{204}
+  \item \spxentry{setCharge()}\spxextra{shapes.stage.protoatomset.AtomSet method}, \hyperpage{207}
   \item \spxentry{setCharge()}\spxextra{shapes.stage.protomoleculeset.MoleculeSet method}, 
-		\hyperpage{119}
-  \item \spxentry{setElemCSL()}\spxextra{shapes.stage.protoatom.Atom method}, \hyperpage{100}
-  \item \spxentry{setElemCSL()}\spxextra{shapes.stage.protoatomset.AtomSet method}, \hyperpage{103}
-  \item \spxentry{setElems()}\spxextra{shapes.stage.protoatom.Atom method}, \hyperpage{100}
-  \item \spxentry{setIndex()}\spxextra{shapes.stage.protoatom.Atom method}, \hyperpage{99}
-  \item \spxentry{setMass()}\spxextra{shapes.stage.protoatom.Atom method}, \hyperpage{101}
-  \item \spxentry{setMass()}\spxextra{shapes.stage.protoatomset.AtomSet method}, \hyperpage{104}
+		\hyperpage{222}
+  \item \spxentry{setElemCSL()}\spxextra{shapes.stage.protoatom.Atom method}, \hyperpage{203}
+  \item \spxentry{setElemCSL()}\spxextra{shapes.stage.protoatomset.AtomSet method}, \hyperpage{206}
+  \item \spxentry{setElems()}\spxextra{shapes.stage.protoatom.Atom method}, \hyperpage{203}
+  \item \spxentry{setIndex()}\spxextra{shapes.stage.protoatom.Atom method}, \hyperpage{202}
+  \item \spxentry{setMass()}\spxextra{shapes.stage.protoatom.Atom method}, \hyperpage{204}
+  \item \spxentry{setMass()}\spxextra{shapes.stage.protoatomset.AtomSet method}, \hyperpage{207}
   \item \spxentry{setMass()}\spxextra{shapes.stage.protomoleculeset.MoleculeSet method}, 
-		\hyperpage{119}
-  \item \spxentry{setMassElem()}\spxextra{shapes.stage.protoatom.Atom method}, \hyperpage{101}
+		\hyperpage{222}
+  \item \spxentry{setMassElem()}\spxextra{shapes.stage.protoatom.Atom method}, \hyperpage{204}
   \item \spxentry{setMassElems()}\spxextra{shapes.stage.protoatomset.AtomSet method}, 
-		\hyperpage{104}
+		\hyperpage{207}
   \item \spxentry{setMassElems()}\spxextra{shapes.stage.protomolecularsystem.MolecularSystem method}, 
-		\hyperpage{125}
+		\hyperpage{228}
   \item \spxentry{setMassElems()}\spxextra{shapes.stage.protomoleculeset.MoleculeSet method}, 
-		\hyperpage{119}
-  \item \spxentry{setName()}\spxextra{shapes.stage.protoatom.Atom method}, \hyperpage{99}
-  \item \spxentry{setRcogAt()}\spxextra{shapes.stage.protoatomset.AtomSet method}, \hyperpage{108}
-  \item \spxentry{setRvec()}\spxextra{shapes.stage.protoatom.Atom method}, \hyperpage{101}
-  \item \spxentry{setRvecAt()}\spxextra{shapes.stage.protoatomset.AtomSet method}, \hyperpage{107}
+		\hyperpage{222}
+  \item \spxentry{setName()}\spxextra{shapes.stage.protoatom.Atom method}, \hyperpage{202}
+  \item \spxentry{setRcogAt()}\spxextra{shapes.stage.protoatomset.AtomSet method}, \hyperpage{211}
+  \item \spxentry{setRvec()}\spxextra{shapes.stage.protoatom.Atom method}, \hyperpage{204}
+  \item \spxentry{setRvecAt()}\spxextra{shapes.stage.protoatomset.AtomSet method}, \hyperpage{210}
   \item \spxentry{setRvecForAtom()}\spxextra{shapes.stage.protoatomset.AtomSet method}, 
-		\hyperpage{108}
+		\hyperpage{211}
   \item \spxentry{setRvecsForAtoms()}\spxextra{shapes.stage.protoatomset.AtomSet method}, 
-		\hyperpage{108}
+		\hyperpage{211}
   \item \spxentry{setSample()}\spxextra{shapes.stage.protomoleculeset.MoleculeSet method}, 
-		\hyperpage{119}
+		\hyperpage{222}
   \item \spxentry{setSmilesTopology()}\spxextra{shapes.stage.protomolecule.Molecule method}, 
-		\hyperpage{117}
+		\hyperpage{220}
   \item \spxentry{setSmlAngles()}\spxextra{shapes.stage.protomolecule.Molecule method}, 
-		\hyperpage{115}
+		\hyperpage{218}
   \item \spxentry{setSmlBonds()}\spxextra{shapes.stage.protomolecule.Molecule method}, 
-		\hyperpage{115}
+		\hyperpage{218}
   \item \spxentry{setTopAngles()}\spxextra{shapes.stage.protomolecule.Molecule method}, 
-		\hyperpage{116}
+		\hyperpage{219}
   \item \spxentry{setTopBonds()}\spxextra{shapes.stage.protomolecule.Molecule method}, 
-		\hyperpage{116}
-  \item \spxentry{setType()}\spxextra{shapes.stage.protoatom.Atom method}, \hyperpage{100}
-  \item \spxentry{SHAPE}\spxextra{shapes.basics.defaults.SerDesKeys attribute}, \hyperpage{176}
-  \item \spxentry{SHAPE\_ARGS}\spxextra{shapes.basics.input.InputParser attribute}, \hyperpage{158}
-  \item \spxentry{ShapeOptions}\spxextra{class in shapes.basics.options}, \hyperpage{165}
+		\hyperpage{219}
+  \item \spxentry{setType()}\spxextra{shapes.stage.protoatom.Atom method}, \hyperpage{203}
+  \item \spxentry{SHAPE}\spxextra{shapes.basics.defaults.SerDesKeys attribute}, \hyperpage{279}
+  \item \spxentry{SHAPE\_ARGS}\spxextra{shapes.basics.input.InputParser attribute}, \hyperpage{261}
+  \item \spxentry{ShapeOptions}\spxextra{class in shapes.basics.options}, \hyperpage{269}
   \item \spxentry{shapes.basics.defaults}
-    \subitem \spxentry{module}, \hyperpage{172}
+    \subitem \spxentry{module}, \hyperpage{276}
   \item \spxentry{shapes.basics.input}
-    \subitem \spxentry{module}, \hyperpage{156}
+    \subitem \spxentry{module}, \hyperpage{259}
   \item \spxentry{shapes.basics.options}
-    \subitem \spxentry{module}, \hyperpage{158}
+    \subitem \spxentry{module}, \hyperpage{261}
   \item \spxentry{shapes.basics.utils}
-    \subitem \spxentry{module}, \hyperpage{177}
+    \subitem \spxentry{module}, \hyperpage{281}
   \item \spxentry{shapes.cgmap.coarse\_grainer}
-    \subitem \spxentry{module}, \hyperpage{134}
+    \subitem \spxentry{module}, \hyperpage{237}
   \item \spxentry{shapes.cgmap.martini\_converter}
-    \subitem \spxentry{module}, \hyperpage{138}
+    \subitem \spxentry{module}, \hyperpage{241}
   \item \spxentry{shapes.cgmap.molecule\_mapper}
-    \subitem \spxentry{module}, \hyperpage{135}
+    \subitem \spxentry{module}, \hyperpage{238}
   \item \spxentry{shapes.designs.protolattice}
-    \subitem \spxentry{module}, \hyperpage{88}
+    \subitem \spxentry{module}, \hyperpage{192}
   \item \spxentry{shapes.designs.protolayer}
-    \subitem \spxentry{module}, \hyperpage{87}
+    \subitem \spxentry{module}, \hyperpage{190}
   \item \spxentry{shapes.designs.protoshape}
-    \subitem \spxentry{module}, \hyperpage{79}
+    \subitem \spxentry{module}, \hyperpage{181}
   \item \spxentry{shapes.designs.smiles}
-    \subitem \spxentry{module}, \hyperpage{90}
+    \subitem \spxentry{module}, \hyperpage{193}
   \item \spxentry{shapes.ioports.ioconfig}
-    \subitem \spxentry{module}, \hyperpage{155}
+    \subitem \spxentry{module}, \hyperpage{259}
   \item \spxentry{shapes.ioports.iofield}
-    \subitem \spxentry{module}, \hyperpage{156}
+    \subitem \spxentry{module}, \hyperpage{259}
   \item \spxentry{shapes.ioports.iofiles}
-    \subitem \spxentry{module}, \hyperpage{139}
+    \subitem \spxentry{module}, \hyperpage{242}
   \item \spxentry{shapes.ioports.ioframe}
-    \subitem \spxentry{module}, \hyperpage{140}
+    \subitem \spxentry{module}, \hyperpage{243}
   \item \spxentry{shapes.ioports.iogro}
-    \subitem \spxentry{module}, \hyperpage{140}
+    \subitem \spxentry{module}, \hyperpage{243}
   \item \spxentry{shapes.ioports.iopdb}
-    \subitem \spxentry{module}, \hyperpage{140}
+    \subitem \spxentry{module}, \hyperpage{243}
   \item \spxentry{shapes.ioports.iotraj}
-    \subitem \spxentry{module}, \hyperpage{148}
+    \subitem \spxentry{module}, \hyperpage{251}
   \item \spxentry{shapes.stage.protoatom}
-    \subitem \spxentry{module}, \hyperpage{99}
+    \subitem \spxentry{module}, \hyperpage{202}
   \item \spxentry{shapes.stage.protoatomset}
-    \subitem \spxentry{module}, \hyperpage{102}
+    \subitem \spxentry{module}, \hyperpage{205}
   \item \spxentry{shapes.stage.protomolecularsystem}
-    \subitem \spxentry{module}, \hyperpage{124}
+    \subitem \spxentry{module}, \hyperpage{227}
   \item \spxentry{shapes.stage.protomolecule}
-    \subitem \spxentry{module}, \hyperpage{108}
+    \subitem \spxentry{module}, \hyperpage{211}
   \item \spxentry{shapes.stage.protomoleculeset}
-    \subitem \spxentry{module}, \hyperpage{118}
+    \subitem \spxentry{module}, \hyperpage{221}
   \item \spxentry{shapes.stage.protovector}
-    \subitem \spxentry{module}, \hyperpage{130}
-  \item \spxentry{ShapeType}\spxextra{class in shapes.basics.options}, \hyperpage{162}
+    \subitem \spxentry{module}, \hyperpage{233}
+  \item \spxentry{ShapeType}\spxextra{class in shapes.basics.options}, \hyperpage{265}
   \item \spxentry{sim\_time()}\spxextra{shapes.ioports.ioframe.CellParameters method}, 
-		\hyperpage{142}
+		\hyperpage{245}
   \item \spxentry{single\_frame\_size}\spxextra{shapes.ioports.iotraj.DCDTrajectory property}, 
-		\hyperpage{151}
+		\hyperpage{254}
   \item \spxentry{smiles}
-    \subitem \spxentry{module}, \hyperpage{90}
-  \item \spxentry{Smiles}\spxextra{class in shapes.designs.smiles}, \hyperpage{91}
-  \item \spxentry{SMILES}\spxextra{shapes.basics.defaults.SerDesKeys attribute}, \hyperpage{177}
+    \subitem \spxentry{module}, \hyperpage{193}
+  \item \spxentry{Smiles}\spxextra{class in shapes.designs.smiles}, \hyperpage{194}
+  \item \spxentry{SMILES}\spxextra{shapes.basics.defaults.SerDesKeys attribute}, \hyperpage{280}
   \item \spxentry{SMILES}\spxextra{shapes.basics.defaults.SerDesKeys.Flags attribute}, 
-		\hyperpage{177}
-  \item \spxentry{SMILES}\spxextra{shapes.basics.options.ShapeType attribute}, \hyperpage{162}
+		\hyperpage{280}
+  \item \spxentry{SMILES}\spxextra{shapes.basics.options.ShapeType attribute}, \hyperpage{266}
   \item \spxentry{SMILES\_ARGS}\spxextra{shapes.basics.input.InputParser attribute}, 
-		\hyperpage{158}
-  \item \spxentry{SmilesOptions}\spxextra{class in shapes.basics.options}, \hyperpage{171}
-  \item \spxentry{smlFile}\spxextra{class in shapes.designs.smiles}, \hyperpage{90}
+		\hyperpage{261}
+  \item \spxentry{SmilesOptions}\spxextra{class in shapes.basics.options}, \hyperpage{274}
+  \item \spxentry{smlFile}\spxextra{class in shapes.designs.smiles}, \hyperpage{193}
   \item \spxentry{sort\_beads\_as\_martini()}\spxextra{shapes.cgmap.martini\_converter.MartiniMapConverter method}, 
-		\hyperpage{138}
+		\hyperpage{241}
   \item \spxentry{sortMolsInserts()}\spxextra{shapes.designs.protoshape.Ring method}, 
-		\hyperpage{80}
+		\hyperpage{182}
   \item \spxentry{SPECIES\_NAME\_LENGTH}\spxextra{shapes.ioports.iotraj.DLMHISTORYTrajectory attribute}, 
-		\hyperpage{153}
-  \item \spxentry{stime}\spxextra{shapes.ioports.ioframe.CellParameters attribute}, \hyperpage{141}
-  \item \spxentry{StructurePlacer}\spxextra{class in shapes.basics.utils}, \hyperpage{178}
-  \item \spxentry{STYPE}\spxextra{shapes.basics.defaults.Defaults.Shape attribute}, \hyperpage{174}
+		\hyperpage{256}
+  \item \spxentry{stime}\spxextra{shapes.ioports.ioframe.CellParameters attribute}, \hyperpage{244}
+  \item \spxentry{StructurePlacer}\spxextra{class in shapes.basics.utils}, \hyperpage{281}
+  \item \spxentry{STYPE}\spxextra{shapes.basics.defaults.Defaults.Shape attribute}, \hyperpage{277}
   \item \spxentry{STYPE}\spxextra{shapes.basics.defaults.SerDesKeys.Shape attribute}, 
-		\hyperpage{176}
-  \item \spxentry{stype}\spxextra{shapes.basics.options.ShapeOptions property}, \hyperpage{166}
+		\hyperpage{279}
+  \item \spxentry{stype}\spxextra{shapes.basics.options.ShapeOptions property}, \hyperpage{270}
 
   \indexspace
   \bigletter T
-  \item \spxentry{THETA}\spxextra{shapes.basics.defaults.Defaults.Angle attribute}, \hyperpage{174}
+  \item \spxentry{THETA}\spxextra{shapes.basics.defaults.Defaults.Angle attribute}, \hyperpage{278}
   \item \spxentry{THETA}\spxextra{shapes.basics.defaults.SerDesKeys.Angle attribute}, 
-		\hyperpage{176}
-  \item \spxentry{theta}\spxextra{shapes.basics.options.AngleOptions attribute}, \hyperpage{170}
-  \item \spxentry{timestep}\spxextra{shapes.ioports.iotraj.DCDTrajectory property}, \hyperpage{151}
+		\hyperpage{280}
+  \item \spxentry{theta}\spxextra{shapes.basics.options.AngleOptions attribute}, \hyperpage{273}
+  \item \spxentry{timestep}\spxextra{shapes.ioports.iotraj.DCDTrajectory property}, \hyperpage{254}
   \item \spxentry{TITLE\_LINE\_LENGTH}\spxextra{shapes.ioports.iotraj.DCDTrajectory attribute}, 
-		\hyperpage{150}
+		\hyperpage{254}
   \item \spxentry{TITLE\_LINE\_LENGTH}\spxextra{shapes.ioports.iotraj.DLMHISTORYTrajectory attribute}, 
-		\hyperpage{153}
+		\hyperpage{256}
   \item \spxentry{TITLE\_LINE\_LENGTH}\spxextra{shapes.ioports.iotraj.DLPHISTORYTrajectory attribute}, 
-		\hyperpage{154}
+		\hyperpage{258}
   \item \spxentry{to\_dict()}\spxextra{shapes.cgmap.martini\_converter.MartiniMapConverter method}, 
-		\hyperpage{139}
+		\hyperpage{242}
   \item \spxentry{to\_dict()}\spxextra{shapes.ioports.ioframe.CellParameters method}, 
-		\hyperpage{143}
-  \item \spxentry{to\_dict()}\spxextra{shapes.ioports.ioframe.DCDFrame method}, \hyperpage{146}
-  \item \spxentry{to\_dict()}\spxextra{shapes.ioports.ioframe.DLMFrame method}, \hyperpage{147}
-  \item \spxentry{to\_dict()}\spxextra{shapes.ioports.ioframe.DLPFrame method}, \hyperpage{148}
-  \item \spxentry{to\_dict()}\spxextra{shapes.ioports.ioframe.Frame method}, \hyperpage{144}
+		\hyperpage{246}
+  \item \spxentry{to\_dict()}\spxextra{shapes.ioports.ioframe.DCDFrame method}, \hyperpage{249}
+  \item \spxentry{to\_dict()}\spxextra{shapes.ioports.ioframe.DLMFrame method}, \hyperpage{250}
+  \item \spxentry{to\_dict()}\spxextra{shapes.ioports.ioframe.DLPFrame method}, \hyperpage{251}
+  \item \spxentry{to\_dict()}\spxextra{shapes.ioports.ioframe.Frame method}, \hyperpage{247}
   \item \spxentry{to\_matrix()}\spxextra{shapes.ioports.ioframe.CellParameters method}, 
-		\hyperpage{143}
+		\hyperpage{246}
   \item \spxentry{total\_frames\_size}\spxextra{shapes.ioports.iotraj.DCDTrajectory property}, 
-		\hyperpage{151}
-  \item \spxentry{Trajectory}\spxextra{class in shapes.ioports.iotraj}, \hyperpage{148}
-  \item \spxentry{TURNS}\spxextra{shapes.basics.defaults.Defaults.Shape attribute}, \hyperpage{174}
+		\hyperpage{254}
+  \item \spxentry{Trajectory}\spxextra{class in shapes.ioports.iotraj}, \hyperpage{251}
+  \item \spxentry{TURNS}\spxextra{shapes.basics.defaults.Defaults.Shape attribute}, \hyperpage{277}
   \item \spxentry{TURNS}\spxextra{shapes.basics.defaults.SerDesKeys.Shape attribute}, 
-		\hyperpage{176}
-  \item \spxentry{turns}\spxextra{shapes.basics.options.ShapeOptions property}, \hyperpage{167}
+		\hyperpage{280}
+  \item \spxentry{turns}\spxextra{shapes.basics.options.ShapeOptions property}, \hyperpage{271}
 
   \indexspace
   \bigletter U
-  \item \spxentry{unit()}\spxextra{shapes.stage.protovector.Vec3 method}, \hyperpage{133}
+  \item \spxentry{unit()}\spxextra{shapes.stage.protovector.Vec3 method}, \hyperpage{236}
   \item \spxentry{unwrapPBC()}\spxextra{shapes.stage.protomolecule.Molecule method}, 
-		\hyperpage{109}
-  \item \spxentry{update()}\spxextra{shapes.basics.options.Listener method}, \hyperpage{159}
-  \item \spxentry{update()}\spxextra{shapes.basics.utils.LogListener method}, \hyperpage{177}
-  \item \spxentry{update\_cavr\_suffix()}\spxextra{shapes.basics.utils.WriterHandler method}, 
-		\hyperpage{178}
+		\hyperpage{212}
+  \item \spxentry{update()}\spxextra{shapes.basics.options.Listener method}, \hyperpage{262}
+  \item \spxentry{update()}\spxextra{shapes.basics.utils.LogListener method}, \hyperpage{281}
   \item \spxentry{update\_from\_itp()}\spxextra{shapes.cgmap.martini\_converter.MartiniMapConverter method}, 
-		\hyperpage{138}
+		\hyperpage{241}
   \item \spxentry{update\_molsys()}\spxextra{shapes.ioports.ioframe.FrameMolSys method}, 
-		\hyperpage{145}
+		\hyperpage{248}
   \item \spxentry{update\_molsys()}\spxextra{shapes.ioports.iotraj.DCDTrajectory method}, 
-		\hyperpage{151}
+		\hyperpage{255}
   \item \spxentry{update\_nmr\_suffix()}\spxextra{shapes.basics.utils.WriterHandler method}, 
-		\hyperpage{178}
-  \item \spxentry{updateRcog()}\spxextra{shapes.stage.protoatomset.AtomSet method}, \hyperpage{106}
+		\hyperpage{281}
+  \item \spxentry{update\_rmin\_suffix()}\spxextra{shapes.basics.utils.WriterHandler method}, 
+		\hyperpage{281}
+  \item \spxentry{updateRcog()}\spxextra{shapes.stage.protoatomset.AtomSet method}, \hyperpage{209}
   \item \spxentry{updateRcog()}\spxextra{shapes.stage.protomolecularsystem.MolecularSystem method}, 
-		\hyperpage{127}
+		\hyperpage{230}
   \item \spxentry{updateRcog()}\spxextra{shapes.stage.protomolecule.Molecule method}, 
-		\hyperpage{111}
+		\hyperpage{214}
   \item \spxentry{updateRcog()}\spxextra{shapes.stage.protomoleculeset.MoleculeSet method}, 
-		\hyperpage{120}
+		\hyperpage{223}
   \item \spxentry{updateRcogScaled()}\spxextra{shapes.stage.protomolecularsystem.MolecularSystem method}, 
-		\hyperpage{127}
-  \item \spxentry{updateRcom()}\spxextra{shapes.stage.protoatomset.AtomSet method}, \hyperpage{105}
+		\hyperpage{230}
+  \item \spxentry{updateRcom()}\spxextra{shapes.stage.protoatomset.AtomSet method}, \hyperpage{208}
   \item \spxentry{updateRcom()}\spxextra{shapes.stage.protomolecularsystem.MolecularSystem method}, 
-		\hyperpage{126}
+		\hyperpage{229}
   \item \spxentry{updateRcom()}\spxextra{shapes.stage.protomolecule.Molecule method}, 
-		\hyperpage{110}
+		\hyperpage{213}
   \item \spxentry{updateRcom()}\spxextra{shapes.stage.protomoleculeset.MoleculeSet method}, 
-		\hyperpage{120}
+		\hyperpage{223}
   \item \spxentry{updateRcomScaled()}\spxextra{shapes.stage.protomolecularsystem.MolecularSystem method}, 
-		\hyperpage{126}
+		\hyperpage{229}
   \item \spxentry{updateRvecs()}\spxextra{shapes.stage.protoatomset.AtomSet method}, 
-		\hyperpage{106}
+		\hyperpage{209}
   \item \spxentry{updateRvecs()}\spxextra{shapes.stage.protomolecularsystem.MolecularSystem method}, 
-		\hyperpage{128}
+		\hyperpage{231}
   \item \spxentry{updateRvecs()}\spxextra{shapes.stage.protomolecule.Molecule method}, 
-		\hyperpage{110}
+		\hyperpage{213}
   \item \spxentry{updateRvecs()}\spxextra{shapes.stage.protomoleculeset.MoleculeSet method}, 
-		\hyperpage{123}
+		\hyperpage{226}
   \item \spxentry{utils}
-    \subitem \spxentry{module}, \hyperpage{177}
+    \subitem \spxentry{module}, \hyperpage{281}
 
   \indexspace
   \bigletter V
   \item \spxentry{validate()}\spxextra{shapes.ioports.ioframe.CellParameters method}, 
-		\hyperpage{141}
+		\hyperpage{244}
   \item \spxentry{validate\_dependencies()}\spxextra{shapes.basics.options.Validator method}, 
-		\hyperpage{161}
-  \item \spxentry{ValidatedAttrs}\spxextra{class in shapes.basics.options}, \hyperpage{159}
-  \item \spxentry{Validator}\spxextra{class in shapes.basics.options}, \hyperpage{160}
-  \item \spxentry{Vec3}\spxextra{class in shapes.stage.protovector}, \hyperpage{132}
-  \item \spxentry{vec3alignedTo()}\spxextra{shapes.stage.protovector.Vec3 method}, \hyperpage{133}
-  \item \spxentry{vecProd()}\spxextra{shapes.stage.protovector.Vec3 method}, \hyperpage{133}
-  \item \spxentry{VES}\spxextra{shapes.basics.options.ShapeType attribute}, \hyperpage{163}
-  \item \spxentry{VESP}\spxextra{shapes.basics.options.ShapeType attribute}, \hyperpage{163}
-  \item \spxentry{volume()}\spxextra{shapes.ioports.ioframe.CellParameters method}, \hyperpage{142}
+		\hyperpage{264}
+  \item \spxentry{ValidatedAttrs}\spxextra{class in shapes.basics.options}, \hyperpage{262}
+  \item \spxentry{Validator}\spxextra{class in shapes.basics.options}, \hyperpage{263}
+  \item \spxentry{Vec3}\spxextra{class in shapes.stage.protovector}, \hyperpage{235}
+  \item \spxentry{vec3alignedTo()}\spxextra{shapes.stage.protovector.Vec3 method}, \hyperpage{236}
+  \item \spxentry{vecProd()}\spxextra{shapes.stage.protovector.Vec3 method}, \hyperpage{236}
+  \item \spxentry{VES}\spxextra{shapes.basics.options.ShapeType attribute}, \hyperpage{266}
+  \item \spxentry{VESP}\spxextra{shapes.basics.options.ShapeType attribute}, \hyperpage{266}
+  \item \spxentry{volume()}\spxextra{shapes.ioports.ioframe.CellParameters method}, \hyperpage{245}
 
   \indexspace
   \bigletter W
   \item \spxentry{water\_cg\_molset()}\spxextra{shapes.cgmap.coarse\_grainer.CoarseGrainer method}, 
-		\hyperpage{135}
-  \item \spxentry{WAV}\spxextra{shapes.basics.defaults.SerDesKeys.Flags attribute}, \hyperpage{177}
-  \item \spxentry{WAVES}\spxextra{shapes.basics.options.ShapeType attribute}, \hyperpage{163}
-  \item \spxentry{write()}\spxextra{shapes.ioports.iotraj.DCDTrajectory method}, \hyperpage{152}
+		\hyperpage{238}
+  \item \spxentry{WAV}\spxextra{shapes.basics.defaults.SerDesKeys.Flags attribute}, \hyperpage{280}
+  \item \spxentry{WAVES}\spxextra{shapes.basics.options.ShapeType attribute}, \hyperpage{266}
+  \item \spxentry{write()}\spxextra{shapes.ioports.iotraj.DCDTrajectory method}, \hyperpage{255}
   \item \spxentry{write()}\spxextra{shapes.ioports.iotraj.DLMHISTORYTrajectory method}, 
-		\hyperpage{154}
+		\hyperpage{257}
   \item \spxentry{write()}\spxextra{shapes.ioports.iotraj.DLPHISTORYTrajectory method}, 
-		\hyperpage{155}
-  \item \spxentry{write()}\spxextra{shapes.ioports.iotraj.Trajectory method}, \hyperpage{149}
+		\hyperpage{258}
+  \item \spxentry{write()}\spxextra{shapes.ioports.iotraj.Trajectory method}, \hyperpage{252}
   \item \spxentry{write\_output()}\spxextra{shapes.basics.utils.WriterHandler method}, 
-		\hyperpage{178}
-  \item \spxentry{writeITP()}\spxextra{shapes.stage.protomolecule.Molecule method}, \hyperpage{118}
+		\hyperpage{281}
+  \item \spxentry{writeITP()}\spxextra{shapes.stage.protomolecule.Molecule method}, \hyperpage{221}
   \item \spxentry{writeOutMols()}\spxextra{shapes.ioports.ioconfig.CONFIGFile method}, 
-		\hyperpage{156}
-  \item \spxentry{writeOutMols()}\spxextra{shapes.ioports.iogro.groFile method}, \hyperpage{140}
-  \item \spxentry{writeOutMols()}\spxextra{shapes.ioports.iopdb.pdbFile method}, \hyperpage{140}
-  \item \spxentry{WriterHandler}\spxextra{class in shapes.basics.utils}, \hyperpage{177}
+		\hyperpage{259}
+  \item \spxentry{writeOutMols()}\spxextra{shapes.ioports.iogro.groFile method}, \hyperpage{243}
+  \item \spxentry{writeOutMols()}\spxextra{shapes.ioports.iopdb.pdbFile method}, \hyperpage{243}
+  \item \spxentry{WriterHandler}\spxextra{class in shapes.basics.utils}, \hyperpage{281}
   \item \spxentry{writeTop2YAML()}\spxextra{shapes.stage.protomolecule.Molecule method}, 
-		\hyperpage{118}
+		\hyperpage{221}
 
   \indexspace
   \bigletter Z
   \item \spxentry{ZSEP}\spxextra{shapes.basics.defaults.Defaults.Membrane attribute}, 
-		\hyperpage{174}
+		\hyperpage{278}
   \item \spxentry{ZSEP}\spxextra{shapes.basics.defaults.SerDesKeys.Membrane attribute}, 
-		\hyperpage{176}
-  \item \spxentry{zsep}\spxextra{shapes.basics.options.MembraneOptions attribute}, \hyperpage{169}
+		\hyperpage{280}
+  \item \spxentry{zsep}\spxextra{shapes.basics.options.MembraneOptions attribute}, \hyperpage{273}
 
 \end{sphinxtheindex}

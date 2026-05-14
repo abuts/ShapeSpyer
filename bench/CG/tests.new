@@ -3,206 +3,152 @@
 
 Out-files to check: inp/DPPC_martini_cgmap.json DPPC_CG_conf_pdb2.pdb
 Log-file  to check: convert-aa2cg_pdb2pdb.log
-total 4
-drwxr-xr-x 2 avb7119 avb7119 4096 Sep 30 19:14 data
 
 Reference file 'ref/DPPC_martini_cgmap.json' not found! - NEW TEST CASE CREATED
 
-total 4
-drwxr-xr-x 2 avb7119 avb7119 4096 Sep 30 19:14 data
+renamed 'convert-aa2cg_pdb2pdb.log' -> 'ref/convert-aa2cg_pdb2pdb.log'
+renamed 'inp/DPPC_martini_cgmap.json' -> 'ref/DPPC_martini_cgmap.json'
 
 Reference file 'ref/DPPC_CG_conf_pdb2.pdb' not found! - NEW TEST CASE CREATED
 
 renamed 'DPPC_CG_conf_pdb2.pdb' -> 'ref/DPPC_CG_conf_pdb2.pdb'
-removed 'convert-aa2cg_pdb2pdb.log'
 
 > convert-aa2cg --map inp/DPPC_martini.map --itp inp/DPPC_martini.itp --inp inp/DPPC_AA_conf.pdb --out ./DPPC_CG_conf_pdb2.gro 2>&1 > convert-aa2cg_pdb2gro.log
 
 Out-files to check: inp/DPPC_martini_cgmap.json DPPC_CG_conf_pdb2.gro
 Log-file  to check: convert-aa2cg_pdb2gro.log
-total 140
-drwxr-xr-x 2 avb7119 avb7119   4096 Sep 30 19:14 data
--rw-rw-r-- 1 avb7119 avb7119 132113 Sep 30 19:15 DPPC_CG_conf_pdb2.pdb
 
-Reference file 'ref/DPPC_martini_cgmap.json' not found! - NEW TEST CASE CREATED
-
-total 140
-drwxr-xr-x 2 avb7119 avb7119   4096 Sep 30 19:14 data
--rw-rw-r-- 1 avb7119 avb7119 132113 Sep 30 19:15 DPPC_CG_conf_pdb2.pdb
+TEST PASSED for output file 'inp/DPPC_martini_cgmap.json'
 
 Reference file 'ref/DPPC_CG_conf_pdb2.gro' not found! - NEW TEST CASE CREATED
 
+renamed 'convert-aa2cg_pdb2gro.log' -> 'ref/convert-aa2cg_pdb2gro.log'
 renamed 'DPPC_CG_conf_pdb2.gro' -> 'ref/DPPC_CG_conf_pdb2.gro'
-removed 'convert-aa2cg_pdb2gro.log'
 
 > convert-aa2cg --map inp/DPPC_martini.map --itp inp/DPPC_martini.itp --inp inp/DPPC_AA_conf.gro --out ./DPPC_CG_conf_gro2.gro 2>&1 > convert-aa2cg_gro2gro.log
 
 Out-files to check: inp/DPPC_martini_cgmap.json DPPC_CG_conf_gro2.gro
 Log-file  to check: convert-aa2cg_gro2gro.log
-total 252
-drwxr-xr-x 2 avb7119 avb7119   4096 Sep 30 19:14 data
--rw-rw-r-- 1 avb7119 avb7119 108068 Sep 30 19:15 DPPC_CG_conf_pdb2.gro
--rw-rw-r-- 1 avb7119 avb7119 132113 Sep 30 19:15 DPPC_CG_conf_pdb2.pdb
 
-Reference file 'ref/DPPC_martini_cgmap.json' not found! - NEW TEST CASE CREATED
-
-total 252
-drwxr-xr-x 2 avb7119 avb7119   4096 Sep 30 19:14 data
--rw-rw-r-- 1 avb7119 avb7119 108068 Sep 30 19:15 DPPC_CG_conf_pdb2.gro
--rw-rw-r-- 1 avb7119 avb7119 132113 Sep 30 19:15 DPPC_CG_conf_pdb2.pdb
+TEST PASSED for output file 'inp/DPPC_martini_cgmap.json'
 
 Reference file 'ref/DPPC_CG_conf_gro2.gro' not found! - NEW TEST CASE CREATED
 
+renamed 'convert-aa2cg_gro2gro.log' -> 'ref/convert-aa2cg_gro2gro.log'
 renamed 'DPPC_CG_conf_gro2.gro' -> 'ref/DPPC_CG_conf_gro2.gro'
-removed 'convert-aa2cg_gro2gro.log'
 
 > convert-aa2cg --map inp/DPPC_martini.map --itp inp/DPPC_martini.itp --inp inp/DPPC_AA_conf.gro --out ./DPPC_CG_conf_gro2.pdb 2>&1 > convert-aa2cg_gro2pdb.log
 
 Out-files to check: inp/DPPC_martini_cgmap.json DPPC_CG_conf_gro2.pdb
 Log-file  to check: convert-aa2cg_gro2pdb.log
-total 364
-drwxr-xr-x 2 avb7119 avb7119   4096 Sep 30 19:14 data
--rw-rw-r-- 1 avb7119 avb7119 108068 Sep 30 19:15 DPPC_CG_conf_gro2.gro
--rw-rw-r-- 1 avb7119 avb7119 108068 Sep 30 19:15 DPPC_CG_conf_pdb2.gro
--rw-rw-r-- 1 avb7119 avb7119 132113 Sep 30 19:15 DPPC_CG_conf_pdb2.pdb
 
-Reference file 'ref/DPPC_martini_cgmap.json' not found! - NEW TEST CASE CREATED
-
-total 364
-drwxr-xr-x 2 avb7119 avb7119   4096 Sep 30 19:14 data
--rw-rw-r-- 1 avb7119 avb7119 108068 Sep 30 19:15 DPPC_CG_conf_gro2.gro
--rw-rw-r-- 1 avb7119 avb7119 108068 Sep 30 19:15 DPPC_CG_conf_pdb2.gro
--rw-rw-r-- 1 avb7119 avb7119 132113 Sep 30 19:15 DPPC_CG_conf_pdb2.pdb
+TEST PASSED for output file 'inp/DPPC_martini_cgmap.json'
 
 Reference file 'ref/DPPC_CG_conf_gro2.pdb' not found! - NEW TEST CASE CREATED
 
+renamed 'convert-aa2cg_gro2pdb.log' -> 'ref/convert-aa2cg_gro2pdb.log'
 renamed 'DPPC_CG_conf_gro2.pdb' -> 'ref/DPPC_CG_conf_gro2.pdb'
-removed 'convert-aa2cg_gro2pdb.log'
 
 > convert-aa2cg -j inp/DPPC_martini_cgmap.json --ref inp/DPPC-wTIP3.pdb --inp inp/DPPC-wTIP3_3frames.dcd --out DPPC-wTIP3_3frames_cg4-dmax3.5.dcd --wname [TIP3,TIP3,WCG] --wnmax=4 --wdmax=3.5 2>&1 > convert-aa2cg4-dmax3.5_DPPC-wTIP3_3frames_dcd.log
 
 Out-files to check: DPPC-wTIP3_3frames_cg4-dmax3.5.pdb DPPC-wTIP3_3frames_cg4-dmax3.5.dcd
 Log-file  to check: convert-aa2cg4-dmax3.5_DPPC-wTIP3_3frames_dcd.log
-total 500
-drwxr-xr-x 2 avb7119 avb7119   4096 Sep 30 19:14 data
--rw-rw-r-- 1 avb7119 avb7119 108068 Sep 30 19:15 DPPC_CG_conf_gro2.gro
--rw-rw-r-- 1 avb7119 avb7119 132113 Sep 30 19:15 DPPC_CG_conf_gro2.pdb
--rw-rw-r-- 1 avb7119 avb7119 108068 Sep 30 19:15 DPPC_CG_conf_pdb2.gro
--rw-rw-r-- 1 avb7119 avb7119 132113 Sep 30 19:15 DPPC_CG_conf_pdb2.pdb
 
 Reference file 'ref/DPPC-wTIP3_3frames_cg4-dmax3.5.pdb' not found! - NEW TEST CASE CREATED
 
+renamed 'convert-aa2cg4-dmax3.5_DPPC-wTIP3_3frames_dcd.log' -> 'ref/convert-aa2cg4-dmax3.5_DPPC-wTIP3_3frames_dcd.log'
 renamed 'DPPC-wTIP3_3frames_cg4-dmax3.5.pdb' -> 'ref/DPPC-wTIP3_3frames_cg4-dmax3.5.pdb'
-total 744
-drwxr-xr-x 2 avb7119 avb7119   4096 Sep 30 19:14 data
--rw-rw-r-- 1 avb7119 avb7119 108068 Sep 30 19:15 DPPC_CG_conf_gro2.gro
--rw-rw-r-- 1 avb7119 avb7119 132113 Sep 30 19:15 DPPC_CG_conf_gro2.pdb
--rw-rw-r-- 1 avb7119 avb7119 108068 Sep 30 19:15 DPPC_CG_conf_pdb2.gro
--rw-rw-r-- 1 avb7119 avb7119 132113 Sep 30 19:15 DPPC_CG_conf_pdb2.pdb
--rw-rw-r-- 1 avb7119 avb7119 241783 Sep 30 19:15 DPPC-wTIP3_3frames_cg4-dmax3.5.pdb
 
 Reference file 'ref/DPPC-wTIP3_3frames_cg4-dmax3.5.dcd' not found! - NEW TEST CASE CREATED
 
 renamed 'DPPC-wTIP3_3frames_cg4-dmax3.5.dcd' -> 'ref/DPPC-wTIP3_3frames_cg4-dmax3.5.dcd'
-removed 'convert-aa2cg4-dmax3.5_DPPC-wTIP3_3frames_dcd.log'
 
-> namd-bilayer-calculate-ndens -r ref/DPPC-wTIP3_3frames_cg4-dmax3.5.pdb -d ref/DPPC-wTIP3_3frames_cg4-dmax3.5.dcd -s DPPC-wTIP3_3frames_cg4-dmax3.5_cell.dat > namd-bilayer-calculate-ndens_DPPC-wTIP3_3frames_cg4-dmax3.5.log
+> namd-bilayer-calculate-ndens-sld -r ref/DPPC-wTIP3_3frames_cg4-dmax3.5.pdb -d ref/DPPC-wTIP3_3frames_cg4-dmax3.5.dcd -s DPPC-wTIP3_3frames_cg4-dmax3.5_cell.dat -o . > namd-bilayer-calculate-ndens_DPPC-wTIP3_3frames_cg4-dmax3.5.log
 
 Out-files to check: C1A_DPPC.dat C1B_DPPC.dat C2A_DPPC.dat C2B_DPPC.dat C3A_DPPC.dat C3B_DPPC.dat C4A_DPPC.dat C4B_DPPC.dat DPPC-wTIP3_3frames_cg4-dmax3.5_cell.dat GL1_DPPC.dat GL2_DPPC.dat NC3_DPPC.dat PO4_DPPC.dat WCG_TIP3.dat
 Log-file  to check: namd-bilayer-calculate-ndens_DPPC-wTIP3_3frames_cg4-dmax3.5.log
 
-TEST PASSED for output file 'C1A_DPPC.dat'
-removed 'C1A_DPPC.dat'
-TEST PASSED for output file 'C1B_DPPC.dat'
-removed 'C1B_DPPC.dat'
-TEST PASSED for output file 'C2A_DPPC.dat'
-removed 'C2A_DPPC.dat'
-TEST PASSED for output file 'C2B_DPPC.dat'
-removed 'C2B_DPPC.dat'
-TEST PASSED for output file 'C3A_DPPC.dat'
-removed 'C3A_DPPC.dat'
-TEST PASSED for output file 'C3B_DPPC.dat'
-removed 'C3B_DPPC.dat'
-TEST PASSED for output file 'C4A_DPPC.dat'
-removed 'C4A_DPPC.dat'
-TEST PASSED for output file 'C4B_DPPC.dat'
-removed 'C4B_DPPC.dat'
-TEST PASSED for output file 'DPPC-wTIP3_3frames_cg4-dmax3.5_cell.dat'
-removed 'DPPC-wTIP3_3frames_cg4-dmax3.5_cell.dat'
-TEST PASSED for output file 'GL1_DPPC.dat'
-removed 'GL1_DPPC.dat'
-TEST PASSED for output file 'GL2_DPPC.dat'
-removed 'GL2_DPPC.dat'
-TEST PASSED for output file 'NC3_DPPC.dat'
-removed 'NC3_DPPC.dat'
-TEST PASSED for output file 'PO4_DPPC.dat'
-removed 'PO4_DPPC.dat'
-TEST PASSED for output file 'WCG_TIP3.dat'
-removed 'WCG_TIP3.dat'
-removed 'namd-bilayer-calculate-ndens_DPPC-wTIP3_3frames_cg4-dmax3.5.log'
+Reference file 'ref/data/C1A_DPPC.dat' not found! - NEW TEST CASE CREATED
+
+renamed 'namd-bilayer-calculate-ndens_DPPC-wTIP3_3frames_cg4-dmax3.5.log' -> 'ref/data/namd-bilayer-calculate-ndens_DPPC-wTIP3_3frames_cg4-dmax3.5.log'
+renamed 'C1A_DPPC.dat' -> 'ref/data/C1A_DPPC.dat'
+
+Reference file 'ref/data/C1B_DPPC.dat' not found! - NEW TEST CASE CREATED
+
+renamed 'C1B_DPPC.dat' -> 'ref/data/C1B_DPPC.dat'
+
+Reference file 'ref/data/C2A_DPPC.dat' not found! - NEW TEST CASE CREATED
+
+renamed 'C2A_DPPC.dat' -> 'ref/data/C2A_DPPC.dat'
+
+Reference file 'ref/data/C2B_DPPC.dat' not found! - NEW TEST CASE CREATED
+
+renamed 'C2B_DPPC.dat' -> 'ref/data/C2B_DPPC.dat'
+
+Reference file 'ref/data/C3A_DPPC.dat' not found! - NEW TEST CASE CREATED
+
+renamed 'C3A_DPPC.dat' -> 'ref/data/C3A_DPPC.dat'
+
+Reference file 'ref/data/C3B_DPPC.dat' not found! - NEW TEST CASE CREATED
+
+renamed 'C3B_DPPC.dat' -> 'ref/data/C3B_DPPC.dat'
+
+Reference file 'ref/data/C4A_DPPC.dat' not found! - NEW TEST CASE CREATED
+
+renamed 'C4A_DPPC.dat' -> 'ref/data/C4A_DPPC.dat'
+
+Reference file 'ref/data/C4B_DPPC.dat' not found! - NEW TEST CASE CREATED
+
+renamed 'C4B_DPPC.dat' -> 'ref/data/C4B_DPPC.dat'
+
+Reference file 'ref/data/DPPC-wTIP3_3frames_cg4-dmax3.5_cell.dat' not found! - NEW TEST CASE CREATED
+
+renamed 'DPPC-wTIP3_3frames_cg4-dmax3.5_cell.dat' -> 'ref/data/DPPC-wTIP3_3frames_cg4-dmax3.5_cell.dat'
+
+Reference file 'ref/data/GL1_DPPC.dat' not found! - NEW TEST CASE CREATED
+
+renamed 'GL1_DPPC.dat' -> 'ref/data/GL1_DPPC.dat'
+
+Reference file 'ref/data/GL2_DPPC.dat' not found! - NEW TEST CASE CREATED
+
+renamed 'GL2_DPPC.dat' -> 'ref/data/GL2_DPPC.dat'
+
+Reference file 'ref/data/NC3_DPPC.dat' not found! - NEW TEST CASE CREATED
+
+renamed 'NC3_DPPC.dat' -> 'ref/data/NC3_DPPC.dat'
+
+Reference file 'ref/data/PO4_DPPC.dat' not found! - NEW TEST CASE CREATED
+
+renamed 'PO4_DPPC.dat' -> 'ref/data/PO4_DPPC.dat'
+
+Reference file 'ref/data/WCG_TIP3.dat' not found! - NEW TEST CASE CREATED
+
+renamed 'WCG_TIP3.dat' -> 'ref/data/WCG_TIP3.dat'
 
 > convert-aa2cg -j inp/SDS-charm36-martini_cgmap.json --ref inp/SDS80-NAT80-wTIP3.gro --inp inp/SDS80-NAT80-wTIP3_3frames.dcd --out ./SDS80_3frames_cg.dcd 2>&1 > convert-aa2cg_SDS80_3frames_dcd.log
 
 Out-files to check: SDS80_3frames_cg.gro SDS80_3frames_cg.dcd
 Log-file  to check: convert-aa2cg_SDS80_3frames_dcd.log
-total 956
-drwxr-xr-x 2 avb7119 avb7119   4096 Sep 30 19:14 data
--rw-rw-r-- 1 avb7119 avb7119 108068 Sep 30 19:15 DPPC_CG_conf_gro2.gro
--rw-rw-r-- 1 avb7119 avb7119 132113 Sep 30 19:15 DPPC_CG_conf_gro2.pdb
--rw-rw-r-- 1 avb7119 avb7119 108068 Sep 30 19:15 DPPC_CG_conf_pdb2.gro
--rw-rw-r-- 1 avb7119 avb7119 132113 Sep 30 19:15 DPPC_CG_conf_pdb2.pdb
--rw-rw-r-- 1 avb7119 avb7119 211508 Sep 30 19:15 DPPC-wTIP3_3frames_cg4-dmax3.5.dcd
--rw-rw-r-- 1 avb7119 avb7119 241783 Sep 30 19:15 DPPC-wTIP3_3frames_cg4-dmax3.5.pdb
 
 Reference file 'ref/SDS80_3frames_cg.gro' not found! - NEW TEST CASE CREATED
 
+renamed 'convert-aa2cg_SDS80_3frames_dcd.log' -> 'ref/convert-aa2cg_SDS80_3frames_dcd.log'
 renamed 'SDS80_3frames_cg.gro' -> 'ref/SDS80_3frames_cg.gro'
-total 972
-drwxr-xr-x 2 avb7119 avb7119   4096 Sep 30 19:14 data
--rw-rw-r-- 1 avb7119 avb7119 108068 Sep 30 19:15 DPPC_CG_conf_gro2.gro
--rw-rw-r-- 1 avb7119 avb7119 132113 Sep 30 19:15 DPPC_CG_conf_gro2.pdb
--rw-rw-r-- 1 avb7119 avb7119 108068 Sep 30 19:15 DPPC_CG_conf_pdb2.gro
--rw-rw-r-- 1 avb7119 avb7119 132113 Sep 30 19:15 DPPC_CG_conf_pdb2.pdb
--rw-rw-r-- 1 avb7119 avb7119 211508 Sep 30 19:15 DPPC-wTIP3_3frames_cg4-dmax3.5.dcd
--rw-rw-r-- 1 avb7119 avb7119 241783 Sep 30 19:15 DPPC-wTIP3_3frames_cg4-dmax3.5.pdb
--rw-rw-r-- 1 avb7119 avb7119  14467 Sep 30 19:15 SDS80_3frames_cg.gro
 
 Reference file 'ref/SDS80_3frames_cg.dcd' not found! - NEW TEST CASE CREATED
 
 renamed 'SDS80_3frames_cg.dcd' -> 'ref/SDS80_3frames_cg.dcd'
-removed 'convert-aa2cg_SDS80_3frames_dcd.log'
 
 > convert-aa2cg -j inp/SDS-charm36-martini_cgmap.json --ref inp/SDS80-NAT80-wTIP3.gro --inp inp/SDS80-NAT80-wTIP3_3frames.dcd --out ./SDS80-wM_3frames_cg4.dcd --wname [TIP3,TIP3,WCG] --wnmax=4 --wdmax=3.5 2>&1 > convert-aa2cg4-dmax3.5_SDS80_wM_3frames_dcd.log
 
 Out-files to check: SDS80-wM_3frames_cg4.gro SDS80-wM_3frames_cg4.dcd
 Log-file  to check: convert-aa2cg4-dmax3.5_SDS80_wM_3frames_dcd.log
-total 984
-drwxr-xr-x 2 avb7119 avb7119   4096 Sep 30 19:14 data
--rw-rw-r-- 1 avb7119 avb7119 108068 Sep 30 19:15 DPPC_CG_conf_gro2.gro
--rw-rw-r-- 1 avb7119 avb7119 132113 Sep 30 19:15 DPPC_CG_conf_gro2.pdb
--rw-rw-r-- 1 avb7119 avb7119 108068 Sep 30 19:15 DPPC_CG_conf_pdb2.gro
--rw-rw-r-- 1 avb7119 avb7119 132113 Sep 30 19:15 DPPC_CG_conf_pdb2.pdb
--rw-rw-r-- 1 avb7119 avb7119 211508 Sep 30 19:15 DPPC-wTIP3_3frames_cg4-dmax3.5.dcd
--rw-rw-r-- 1 avb7119 avb7119 241783 Sep 30 19:15 DPPC-wTIP3_3frames_cg4-dmax3.5.pdb
--rw-rw-r-- 1 avb7119 avb7119  12036 Sep 30 19:15 SDS80_3frames_cg.dcd
--rw-rw-r-- 1 avb7119 avb7119  14467 Sep 30 19:15 SDS80_3frames_cg.gro
 
 Reference file 'ref/SDS80-wM_3frames_cg4.gro' not found! - NEW TEST CASE CREATED
 
+renamed 'convert-aa2cg4-dmax3.5_SDS80_wM_3frames_dcd.log' -> 'ref/convert-aa2cg4-dmax3.5_SDS80_wM_3frames_dcd.log'
 renamed 'SDS80-wM_3frames_cg4.gro' -> 'ref/SDS80-wM_3frames_cg4.gro'
-total 1100
-drwxr-xr-x 2 avb7119 avb7119   4096 Sep 30 19:14 data
--rw-rw-r-- 1 avb7119 avb7119 108068 Sep 30 19:15 DPPC_CG_conf_gro2.gro
--rw-rw-r-- 1 avb7119 avb7119 132113 Sep 30 19:15 DPPC_CG_conf_gro2.pdb
--rw-rw-r-- 1 avb7119 avb7119 108068 Sep 30 19:15 DPPC_CG_conf_pdb2.gro
--rw-rw-r-- 1 avb7119 avb7119 132113 Sep 30 19:15 DPPC_CG_conf_pdb2.pdb
--rw-rw-r-- 1 avb7119 avb7119 211508 Sep 30 19:15 DPPC-wTIP3_3frames_cg4-dmax3.5.dcd
--rw-rw-r-- 1 avb7119 avb7119 241783 Sep 30 19:15 DPPC-wTIP3_3frames_cg4-dmax3.5.pdb
--rw-rw-r-- 1 avb7119 avb7119  12036 Sep 30 19:15 SDS80_3frames_cg.dcd
--rw-rw-r-- 1 avb7119 avb7119  14467 Sep 30 19:15 SDS80_3frames_cg.gro
--rw-rw-r-- 1 avb7119 avb7119 111488 Sep 30 19:15 SDS80-wM_3frames_cg4.gro
 
 Reference file 'ref/SDS80-wM_3frames_cg4.dcd' not found! - NEW TEST CASE CREATED
 
 renamed 'SDS80-wM_3frames_cg4.dcd' -> 'ref/SDS80-wM_3frames_cg4.dcd'
-removed 'convert-aa2cg4-dmax3.5_SDS80_wM_3frames_dcd.log'

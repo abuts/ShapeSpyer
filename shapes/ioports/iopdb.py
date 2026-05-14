@@ -651,7 +651,7 @@ class pdbFile(ioFile):
                     nlines += 1
                     natms += 1
                     # iprn = natms % 100000
-
+                    atom = mols[m][k][i]
                     avec = mols[m][k][i].rvec * lenscale
                     # round tiny negative coordinates up to zero and avoid printing -0.0
                     rvec = [0.0 if abs(rv) < TINY else round(rv, 3) for rv in avec]

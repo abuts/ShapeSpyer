@@ -1183,11 +1183,23 @@ class Generator:
         protein_molset = None
         lipid_mols_in = []
 
+        # input molecule sets are split into:
+        #  lipid_mols_in
+        #  protein_molset
+
         for mset in self.mols_in:
             if mset.items[0].name == "PROT":
                 protein_molset = mset
             else:
                 lipid_mols_in.append(mset)
+
+        # Then:
+        # Layer.make()      -> lipids only
+        # Layer.add_protein() -> protein once
+        # if PROT is included in mols_in, the old logic 
+        # would treat it like a lipid template and potentially 
+        # replicate it. This way instead we keep bilayer generation lipid-only first 
+        # and then we add the protein separately.
 
         shape = Layer(
             mols_inp=lipid_mols_in,
@@ -1205,6 +1217,7 @@ class Generator:
             frcs=self.opts.molecule.norm_fracs,
         )
 
+        # now add the protein
         if protein_molset is not None:
             shape.add_protein(
                 protein_molset=protein_molset,
@@ -1214,6 +1227,7 @@ class Generator:
                 name="PROT",
             )
 
+    # same things for monolayer
     def _gen_monolayer(self) -> None:
         protein_molset = None
         lipid_mols_in = []

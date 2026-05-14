@@ -190,7 +190,7 @@ class pdbFile(ioFile):
                 rems.append(line[9:].lstrip())
                 line = self._fio.readline().rstrip()
                 isread = False
-            if line.startswith "CRYST":
+            if line.startswith("CRYST"):
                 nrems += 1
                 self._lnum += 1
                 ldims = line[6:].split()

@@ -148,7 +148,7 @@ class Layer(object):
                 f"{self.__class__.__name__}.make(): "
                 f"Incorrect type of 'mols_inp' - must be non-empty list"
             )
-        print ("mols inp=", mols_inp)
+
         if isinstance(mols_out, list) and len(mols_out) > 0:
             # reset self.mols_out with the current input
             self.mols_out = mols_out
@@ -488,5 +488,136 @@ class Layer(object):
                             natms += 1
 
     # end of create_monolayer0()
+
+    def add_protein(
+        self,
+        protein_molset,
+        mols_out,
+        center_xy=True,
+        zshift=0.0,
+        name="PROT",
+    ):
+        """
+        takes a protein MoleculeSet, inserts one protein molecule into 
+        generated mols_out, centers it in XY relative to the generated 
+        membrane, applies a user-controlled zshift, preserves atom/residue 
+        data, rebuilds protein residues after insertion. This way
+        proteins are not replicated like lipids during bilayer generation, 
+        and exactly one protein is inserted after the membrane is built.
+
+        Parameters
+        ----------
+        protein_molset
+            MoleculeSet containing the protein molecule.
+        mols_out
+            Existing output MoleculeSet list from Layer.make().
+        center_xy
+            If True, move protein XY center to the layer XY center.
+        zshift
+            Shift protein along z.
+        name
+            Output molecule-set name for the protein.
+        """
+
+        # make sure that protein input exists
+        if protein_molset is None or len(protein_molset) == 0:
+            raise ValueError("protein_molset is empty")
+
+        # get the first molecule from the protein MolSet
+        protein = protein_molset[0]
+
+        # Determine current layer XY extent from output lipid molecules, to center the protein
+        xs = []
+        ys = []
+
+        for mset in mols_out: # loop over lipid molecule sets: POPC, CHL1, PSM...
+            for mol in mset:  # loop over each molecule in that set
+                for atom in mol:  # loop over atoms in each molecule
+                    xs.append(atom.rvec[0])
+                    ys.append(atom.rvec[1])
+
+        # if there are no lipid coordinates, we can't place the protein
+        if len(xs) == 0:
+            raise ValueError("mols_out is empty; build the layer before adding protein")
+        # compute membrane center in XY using the bounding box
+        layer_cx = 0.5 * (min(xs) + max(xs))
+        layer_cy = 0.5 * (min(ys) + max(ys))
+
+        # compute protein geometric center
+        px = [atom.rvec[0] for atom in protein]
+        py = [atom.rvec[1] for atom in protein]
+        pz = [atom.rvec[2] for atom in protein]
+
+        prot_cx = 0.5 * (min(px) + max(px))
+        prot_cy = 0.5 * (min(py) + max(py))
+
+        # compute translation needed to place protein at membrane center in XY.
+        # z is controlled only by the user-provided zshift.
+        dx = layer_cx - prot_cx if center_xy else 0.0
+        dy = layer_cy - prot_cy if center_xy else 0.0
+        dz = zshift
+
+        # find / create output MoleculeSet for protein
+        prot_out = None
+        # check whether an output MolSet called PROT already exists
+        for mset in mols_out:
+            if mset.name == name:
+                prot_out = mset
+                break
+        # if it doesn't exist, create a new output MolSet for the protein
+        if prot_out is None:
+            prot_out = MoleculeSet(len(mols_out), 0, sname=name, stype="output")
+            mols_out.append(prot_out)
+
+        # create a new output Molecule for the inserted protein.
+        # We do not directly reuse the input protein object, because we need
+        # translated coordinates.
+        new_mol = Molecule(
+            mindx=prot_out.nitems,
+            aname=name,
+            atype="output",
+        )
+
+        # compute the next atom index after all atoms already in mols_out
+        natms = sum(len(mol) for mset in mols_out for mol in mset)
+
+        # copy every protein atom into the new molecule with translated coordinates.
+        for atom in protein:
+            new_atom = Atom(
+                aname=atom.name,
+                atype=atom.type,
+                aindx=natms,
+                arvec=Vec3(
+                    atom.rvec[0] + dx,
+                    atom.rvec[1] + dy,
+                    atom.rvec[2] + dz,
+                ),
+            )
+
+            # preserve protein residue metadata
+            if hasattr(atom, "resname"):
+                new_atom.resname = atom.resname
+            if hasattr(atom, "resid"):
+                new_atom.resid = atom.resid
+            if hasattr(atom, "chainid"):
+                new_atom.chainid = atom.chainid
+            if hasattr(atom, "pdb_index"):
+                new_atom.pdb_index = atom.pdb_index
+
+            # add copied atom to the translated protein molecule
+            new_mol.addItem(new_atom)
+            # increment atom index
+            natms += 1
+
+        # rebuild residue hierarchy on the translated protein molecule.
+        # This recreates:
+        # PROT molecule -> LEU 1, SER 2, ...
+        if hasattr(new_mol, "build_residues"):
+            new_mol.build_residues()
+        # add the translated protein molecule to the output protein MolSet
+        prot_out.addItem(new_mol)
+        # return the output protein MolSet
+        return prot_out
+
 
 # end of class Layer(object)

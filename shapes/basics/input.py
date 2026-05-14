@@ -69,7 +69,6 @@ class InputParser(object):
         ("-d", "--dio"): {"metavar": "IODIR", "help": help.DIRIO,},
         ("-b", "--box"): {"metavar": "IBOX", "help": help.BOXINP,},
         ("-i", "--inp"): {"metavar": "IFILE", "help": help.FINAME,},
-        ("-p", "--protein"): {"metavar": "PFILE", "help": help.PINAME,},
         ("-o", "--out"): {"metavar": "ONAME", "help": help.FONAME,},
         ("-x", "--xout"): {"metavar": "OEXT", "help": help.FOEXT,},
         #("--shape",): {"help": help.SHAPE},
@@ -286,9 +285,6 @@ class InputParser(object):
 
         if args.inp:
             options.input.file = args.inp.strip()
-
-        if args.protein:
-            options.protein.file = args.protein.strip()
 
         if args.out:
             fout = args.out.strip()

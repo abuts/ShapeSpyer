@@ -108,7 +108,6 @@ VALIDATED_OPTIONS_FILE_NAME = "input-dump.yaml"
 
 class SerDesKeys:
     INPUT = "input"
-    PROTEIN = "protein"
 
     class Input:
         PATH = "path"
@@ -117,12 +116,6 @@ class SerDesKeys:
         EXT = "ext"
         BOX = "box"
         IS_BASE = "isbase"
-
-    class Protein:
-        PATH = "path"
-        FILE = "file"
-        BASE = "base"
-        EXT = "ext"
 
     OUTPUT = "output"
 

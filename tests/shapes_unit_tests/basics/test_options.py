@@ -831,12 +831,6 @@ def input_params_options() -> dict[str, Any]:
             "file": "config_inp.gro",
             "path": ".",
         },
-        "protein": {
-            "path": ".",
-            "file": "config_inp.gro",
-            "base": "config_inp",
-            "ext": ".gro",
-        },
         "lattice": {
             "nlatt": [0, 0, 0],
         },

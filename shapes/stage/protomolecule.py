@@ -2689,29 +2689,29 @@ class Molecule(AtomSet):
 
     def build_residues(self):
 
-    """
-    Build residue objects from the atoms contained in this molecule.
-    The molecule is assumed to already contain atoms with residue data:
-        atom.resname
-        atom.resid
-        atom.chainid
-    This function groups atoms into Residue objects using:
-        (chainid, resid, resname)
-    as the grouping key.
-    Result:
-        self.residues becomes a list like:
-                Residue(LEU 1),
-                Residue(SER 2),
-    Basically the process is:
-    flat atom list
-           |
-    group atoms by:
-       chainid + resid + resname
-           |
-    create Residue objects
-           |
-    store residues inside Molecule
-    """
+        """
+        Build residue objects from the atoms contained in this molecule.
+        The molecule is assumed to already contain atoms with residue data:
+            atom.resname
+            atom.resid
+            atom.chainid
+        This function groups atoms into Residue objects using:
+            (chainid, resid, resname)
+        as the grouping key.
+        Result:
+            self.residues becomes a list like:
+                    Residue(LEU 1),
+                    Residue(SER 2),
+        Basically the process is:
+        flat atom list
+               |
+        group atoms by:
+           chainid + resid + resname
+               |
+        create Residue objects
+               |
+        store residues inside Molecule
+        """
 
         # import Residue container class
         from shapes.stage.protoresidue import Residue

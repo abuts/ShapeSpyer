@@ -107,13 +107,16 @@ class InputParser(object):
         ("--dbcis",): {"help": help.CIS},
         ("--alignz",): {"action": "store_true", "help": help.ALIGNZ},
         ("--dnames",): {"help": help.DNAMES},
+        ("--protein",): {"help": "Protein PDB file(s) to add to membrane systems. Use comma-separated list, e.g. --protein prot1.pdb,prot2.pdb",
+        },
+
     }
     SHAPE_ARGS = [
         "--yaml", "--verbose", "--dio", "--box", "--inp", "--out", "--xout", "--molids", 
-        "--rnames", "--resnames", "--stype", "--lring", "--turns", "--fill", "--nmols", 
+        "--rnames", "--resnames", "--stype", "--lring", "--turns", "--fill", "--nmols",
         "--mint", "--mext", "--dmin", "--rmin", "--layers", "--frc", "--fracs", "--sbuff", 
         "--origin", "--offset", "--alpha", "--theta", "--nside", "--zsep", "--ldpd", 
-        "--fxz", "--rev", "--nl", "--rcut",
+        "--fxz", "--rev", "--nl", "--rcut", "--protein",
     ]  # fmt: skip
     SMILES_ARGS = [
         "--yaml", "--verbose", "--dio", "--inp", "--out", "--xout", "--molids", 
@@ -285,6 +288,9 @@ class InputParser(object):
 
         if args.inp:
             options.input.file = args.inp.strip()
+            # read list of protein files after the "--protein" flag
+            if getattr(args, "protein", False):
+                options.input.protein_files = self.list_of_strings(args.protein)
 
         if args.out:
             fout = args.out.strip()

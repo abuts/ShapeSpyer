@@ -489,6 +489,37 @@ class ReaderHandler:
         # logger.debug(f"NOTE: The data read in:{NL_INDENT}{self.input_data}")
         logger.debug(f"Read-in PDB box:{self.input_data['simcell']}")
 
+    def _read_protein_pdb(
+        self,
+        dfinp: str,
+        mol_name: str,
+        lenscale: float = 0.1,
+    ) -> None:
+        """
+        Read a protein PDB as one molecule set named mol_name.
+
+        The amino-acid residue identity is preserved on atoms as:
+            atom.resname
+            atom.resid
+            atom.chainid
+
+        This is the equivalent of the API block for the multiple protein example. 
+        """
+
+        fpdb = iopdb.pdbFile(dfinp)
+
+        self.input_data["molsinp"] = self.mols_in
+        self.input_data["resnames"] = [mol_name]
+        self.input_data["resids"] = []
+        self.input_data["lscale"] = lenscale
+        self.input_data["mol_mode"] = "protein"
+        self.input_data["mol_name"] = mol_name
+        self.input_data["keep_resinfo"] = True
+
+        fpdb.readInMols(self.input_data)
+
+        logger.info(f"Read protein input '{dfinp}' as '{mol_name}'")
+
     def _read_config(
         self, dfinp: str, mol_names: tuple[str, ...], lenscale: float
     ) -> None:
@@ -570,7 +601,30 @@ class ReaderHandler:
         self.cell = self.input_data["simcell"]
         self.mols_in = self.input_data["molsinp"]
 
+        self.cell = self.input_data["simcell"]
+        self.mols_in = self.input_data["molsinp"]
+
+        # read additional protein PDB inputs, if provided.
+        protein_files = getattr(input_options, "protein_files", [])
+
+        for iprot, protein_file in enumerate(protein_files, start=1):
+            prot_name = f"PROT{iprot}"
+
+            if not os.path.isfile(protein_file):
+                raise FileNotFoundError(f"protein input file not found: '{protein_file}'")
+
+            self._read_protein_pdb(
+                dfinp=protein_file,
+                mol_name=prot_name,
+                lenscale=0.1,
+            )
+
+        self.cell = self.input_data["simcell"]
+        self.mols_in = self.input_data["molsinp"]
+
         return self.mols_in
+
+
 
 
 class StructurePlacer:
@@ -808,10 +862,13 @@ class Generator:
             "*** Topology guessing based on .gro file (experimental) - END ***\n"
         )
         ##### - Figuring out bonding connections within molecule(s) - DONE
-
     def order_species(self):
         ##### - Ordering species - START
         # AB: making sure the order of species is as specified in the input
+        # VL: some little changes to make sure that this function orders/validates lipids only, not proteins (appending proteins is done afterwards).
+        # VL: this is to avoid errors such as for example
+        # ERROR!! shape.py.main:: Numbers of read-in ['POPC', 'CHL1', 'PSM', 'PROT1', 'PROT2'] and expected distinct molecules ['POPC', 'CHL1', 'PSM'] differ: 5 =/= 3
+
         if len(self.opts.molecule.resnames) < 1:
             raise RuntimeError(
                 f"\n Number of requested molecules {self.opts.molecule.resnames} "
@@ -824,35 +881,51 @@ class Generator:
                 f" (should be > 0)"
             )
 
+        # Separate protein molecule sets from normal molecule/lipid sets.
+        # Protein names are automatically generated as PROT1, PROT2, ...
+        # They should not be counted against opts.molecule.resnames, which
+        # only describes the membrane/lipid composition.
+        protein_mols_in = []
+        nonprotein_mols_in = []
+
+        for molset in self.mols_in:
+            mol_name = molset[0].getName()
+
+            if mol_name.startswith("PROT"):
+                protein_mols_in.append(molset)
+            else:
+                nonprotein_mols_in.append(molset)
+
         slen = -1
         if self.opts.output.ext == SPDB:
             slen = 4
 
         mols_inp = []
         names_upd = []
-        names_inp = [mol.name for mol in self.mols_in]
-        for j in range(len(self.mols_in)):
+        names_inp = [mol.name for mol in nonprotein_mols_in]
+        for j in range(len(nonprotein_mols_in)):
             for i in range(len(self.opts.molecule.resnames)):
                 is_name_new = self.opts.molecule.resnames[i] not in names_inp
 
                 l = i
                 if is_name_new:
                     l = j
-                    names_upd.append(self.mols_in[j][0].getName())
+                    names_upd.append(nonprotein_mols_in[j][0].getName())
                 if slen == 4:
                     if (
                         is_name_new
                         or self.opts.molecule.resnames[i][:slen]
-                        == self.mols_in[j][0].getName()[:slen]
+                        == nonprotein_mols_in[j][0].getName()[:slen]
                     ):
-                        mols_inp.append(self.mols_in[l])
+                        mols_inp.append(nonprotein_mols_in[l])
                         mols_inp[-1].indx = j
                         break
                 elif (
                     is_name_new
-                    or self.opts.molecule.resnames[i] == self.mols_in[j][0].getName()
+                    or self.opts.molecule.resnames[i]
+                    == nonprotein_mols_in[j][0].getName()
                 ):
-                    mols_inp.append(self.mols_in[l])
+                    mols_inp.append(nonprotein_mols_in[l])
                     mols_inp[-1].indx = j
                     break
 
@@ -874,13 +947,18 @@ class Generator:
                 self.mols_out.append(new_set)
                 logger.info(f"Added {new_set} to the output list of species")
 
-        if len(self.mols_in) != len(mols_inp):
-            names_inp = [mol.name for mol in self.mols_in]
+        if len(nonprotein_mols_in) != len(mols_inp):
+            names_inp = [mol.name for mol in nonprotein_mols_in]
             raise RuntimeError(
                 f"\n Numbers of read-in {names_inp} and expected distinct molecules "
-                f"{self.opts.molecule.resnames} differ: {len(self.mols_in)} "
+                f"{self.opts.molecule.resnames} differ: {len(nonprotein_mols_in)} "
                 f"=/= {len(mols_inp)}"
             )
+
+        # Append protein molecule sets after the ordered lipid/nonprotein species.
+        # This preserves them for later insertion by _gen_bilayer/_gen_monolayer,
+        # but prevents them from interfering with lipid ordering/fractions.
+        mols_inp.extend(protein_mols_in)
 
         logger.debug(f"Read-in {self.mols_in}")
 
@@ -897,6 +975,9 @@ class Generator:
                 f"N_atms = {[len(molset[0]) for molset in self.mols_in]}, "
                 f"M_atms = {sum(len(mols) for molset in self.mols_in for mols in molset)}"
             )
+
+
+
 
     def _calc_mols_num(self):
         self.mols_distr = [len(mols) for mols in self.mols_out]
@@ -1180,23 +1261,30 @@ class Generator:
         self.writer_handler.update_nmr_suffix(self.mols_total)
 
     def _gen_bilayer(self) -> None:
-        protein_molset = None
+
+        # separate lipid and protein molecule sets
+        # lipids will be generated by Layer.make()
+        # proteins will be inserted afterwards one by one
+        protein_molsets = []
         lipid_mols_in = []
 
-        # input molecule sets are split into:
-        #  lipid_mols_in
-        #  protein_molset
-
         for mset in self.mols_in:
-            if mset.items[0].name == "PROT":
-                protein_molset = mset
+
+            mol_name = mset.items[0].name
+
+            # detect protein molecule sets
+            # Supports: PROT1, PROT2, PROT3...
+            if mol_name.startswith("PROT"):
+                protein_molsets.append(mset)
+
+            # everything else is treated as a lipid/template molecule.
             else:
                 lipid_mols_in.append(mset)
 
         # Then:
         # Layer.make()      -> lipids only
         # Layer.add_protein() -> protein once
-        # if PROT is included in mols_in, the old logic 
+        # if PROT* is included in mols_in, the old logic 
         # would treat it like a lipid template and potentially 
         # replicate it. This way instead we keep bilayer generation lipid-only first 
         # and then we add the protein separately.
@@ -1217,26 +1305,40 @@ class Generator:
             frcs=self.opts.molecule.norm_fracs,
         )
 
-        # now add the protein
-        if protein_molset is not None:
+        # Insert all proteins after membrane generation.
+        for protein_molset in protein_molsets:
+            prot_name = protein_molset.items[0].name
             shape.add_protein(
                 protein_molset=protein_molset,
                 mols_out=self.mols_out,
                 center_xy=True,
                 zshift=0.0,
-                name="PROT",
-            )
+                name=prot_name,
+                )
+
 
     # same things for monolayer
     def _gen_monolayer(self) -> None:
-        protein_molset = None
+
+        # separate lipid and protein molecule sets
+        # lipids will be generated by Layer.make()
+        # proteins will be inserted afterwards one by one
+        protein_molsets = []
         lipid_mols_in = []
 
         for mset in self.mols_in:
-            if mset.items[0].name == "PROT":
-                protein_molset = mset
+
+            mol_name = mset.items[0].name
+
+            # detect protein molecule sets
+            # Supports: PROT1, PROT2, PROT3...
+            if mol_name.startswith("PROT"):
+                protein_molsets.append(mset)
+
+            # everything else is treated as a lipid/template molecule.
             else:
                 lipid_mols_in.append(mset)
+
 
         shape = Layer(
             mols_inp=lipid_mols_in,
@@ -1254,14 +1356,18 @@ class Generator:
             frcs=self.opts.molecule.norm_fracs,
         )
 
-        if protein_molset is not None:
+       # Insert all proteins after membrane generation.
+        for protein_molset in protein_molsets:
+            prot_name = protein_molset.items[0].name
             shape.add_protein(
                 protein_molset=protein_molset,
                 mols_out=self.mols_out,
                 center_xy=True,
                 zshift=0.0,
-                name="PROT",
-            )
+                name=prot_name,
+                )
+
+
 
     def _gen_lattice(self) -> None:
         shape = Lattice(

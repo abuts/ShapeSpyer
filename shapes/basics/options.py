@@ -1579,6 +1579,7 @@ class InputOptions:
             self._path: str = Defaults.Input.PATH
         self.is_cell = Defaults.Input.IS_CELL
         self.is_waves = Defaults.Input.IS_WAVES
+        self.protein_files: list[str] = []
 
     @property
     def full_path(self) -> str:

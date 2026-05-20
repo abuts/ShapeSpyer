@@ -17,7 +17,11 @@ lipid_pdbs = [
 
 lipid_resnames = ["POPC", "CHL1", "PSM"]
 
-protein_pdb = "inp/peptide.pdb"
+protein_pdbs = [
+    "inp/peptide.pdb",
+    "inp/peptide2.pdb",
+    # "inp/protein3.pdb",
+]
 
 out_pdb = "out/test_bilayer_with_protein.pdb"
 
@@ -62,16 +66,29 @@ for mset in input_data["molsinp"]:
 
 
 # ==========================================================
-# Read protein as one molecule
+# Read proteins as single molecules
 # ==========================================================
 
-input_data["resnames"] = ["PROT"]
-input_data["mol_mode"] = "protein"
-input_data["mol_name"] = "PROT"
-input_data["keep_resinfo"] = True
+#input_data["resnames"] = ["PROT"]
+#input_data["mol_mode"] = "protein"
+#input_data["mol_name"] = "PROT"
+#input_data["keep_resinfo"] = True
 
-fpdb = iopdb.pdbFile(protein_pdb)
-fpdb.readInMols(input_data)
+#fpdb = iopdb.pdbFile(protein_pdb)
+#fpdb.readInMols(input_data)
+
+for iprot, protein_pdb in enumerate(protein_pdbs, start=1):
+    prot_name = f"PROT{iprot}"
+
+    input_data["resnames"] = [prot_name]
+    input_data["mol_mode"] = "protein"
+    input_data["mol_name"] = prot_name
+    input_data["keep_resinfo"] = True
+
+    fpdb = iopdb.pdbFile(protein_pdb)
+    fpdb.readInMols(input_data)
+
+    print(f"Read {protein_pdb} as {prot_name}")
 
 print("\nInput templates after protein:")
 for mset in input_data["molsinp"]:
@@ -82,23 +99,37 @@ for mset in input_data["molsinp"]:
 # Split lipids and protein
 # ==========================================================
 
-protein_molset = None
+#protein_molset = None
+#lipid_mols_in = []
+
+#for mset in input_data["molsinp"]:
+#    if mset.items[0].name == "PROT":
+#        protein_molset = mset
+#    else:
+#        lipid_mols_in.append(mset)
+
+#if protein_molset is None:
+ #   raise RuntimeError("No PROT molecule set found")
+
+protein_molsets = []
 lipid_mols_in = []
 
 for mset in input_data["molsinp"]:
-    if mset.items[0].name == "PROT":
-        protein_molset = mset
+    mol_name = mset.items[0].name
+
+    if mol_name.startswith("PROT"):
+        protein_molsets.append(mset)
     else:
         lipid_mols_in.append(mset)
 
-if protein_molset is None:
-    raise RuntimeError("No PROT molecule set found")
+if len(protein_molsets) == 0:
+    raise RuntimeError("No protein molecule sets found")
+
 
 print("\nLipids passed to Layer.make():")
 for mset in lipid_mols_in:
     print(mset.items[0].name)
 
-print("Protein passed to add_protein():", protein_molset.items[0].name)
 
 
 # ==========================================================
@@ -144,16 +175,31 @@ for mset in mols_out:
 
 
 # ==========================================================
-# Add protein once
+# Add proteins one by one
 # ==========================================================
 
-shape.add_protein(
-    protein_molset=protein_molset,
-    mols_out=mols_out,
-    center_xy=True,
-    zshift=protein_zshift,
-    name="PROT",
-)
+#shape.add_protein(
+#    protein_molset=protein_molset,
+#    mols_out=mols_out,
+#    center_xy=True,
+#    zshift=protein_zshift,
+#    name="PROT",
+#)
+
+for iprot, protein_molset in enumerate(protein_molsets, start=1):
+    prot_name = protein_molset.items[0].name
+
+    shape.add_protein(
+        protein_molset=protein_molset,
+        mols_out=mols_out,
+        center_xy=True,
+        zshift=protein_zshift,
+        name=prot_name,
+    )
+
+    print(f"Inserted {prot_name}")
+
+
 
 print("\nAfter add_protein():")
 for mset in mols_out:

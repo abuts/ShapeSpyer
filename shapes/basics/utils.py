@@ -520,6 +520,32 @@ class ReaderHandler:
 
         logger.info(f"Read protein input '{dfinp}' as '{mol_name}'")
 
+    def _read_protein_gro(
+        self,
+        dfinp: str,
+        mol_name: str,
+        lenscale: float = 1.0,
+    ) -> None:
+        """
+        Read a protein GRO as one molecule set named mol_name.
+        GRO coordinates are already in nm, so lenscale defaults to 1.0.
+        """
+
+        fgro = iogro.groFile(dfinp)
+
+        self.input_data["molsinp"] = self.mols_in
+        self.input_data["resnames"] = [mol_name]
+        self.input_data["resids"] = []
+        self.input_data["lscale"] = lenscale
+        self.input_data["mol_mode"] = "protein"
+        self.input_data["mol_name"] = mol_name
+        self.input_data["keep_resinfo"] = True
+
+        fgro.readInMols(self.input_data)
+
+        logger.info(f"Read protein input '{dfinp}' as '{mol_name}'")
+
+
     def _read_config(
         self, dfinp: str, mol_names: tuple[str, ...], lenscale: float
     ) -> None:
@@ -604,20 +630,44 @@ class ReaderHandler:
         self.cell = self.input_data["simcell"]
         self.mols_in = self.input_data["molsinp"]
 
-        # read additional protein PDB inputs, if provided.
+        # read additional protein PDB or GRO inputs, if provided.
         protein_files = getattr(input_options, "protein_files", [])
 
         for iprot, protein_file in enumerate(protein_files, start=1):
+
             prot_name = f"PROT{iprot}"
 
             if not os.path.isfile(protein_file):
-                raise FileNotFoundError(f"protein input file not found: '{protein_file}'")
+                raise FileNotFoundError(
+                    f"protein input file not found: '{protein_file}'"
+                )
 
-            self._read_protein_pdb(
-                dfinp=protein_file,
-                mol_name=prot_name,
-                lenscale=0.1,
-            )
+            ext = os.path.splitext(protein_file)[1].lower()
+
+            # Protein PDB input
+            if ext == ".pdb":
+
+                self._read_protein_pdb(
+                    dfinp=protein_file,
+                    mol_name=prot_name,
+                    lenscale=0.1,
+                )
+
+            # Protein GRO input
+            elif ext == ".gro":
+
+                self._read_protein_gro(
+                    dfinp=protein_file,
+                    mol_name=prot_name,
+                    lenscale=1.0,
+                )
+
+            else:
+                raise RuntimeError(
+                    f"Unsupported protein input format '{ext}' "
+                    f"for file '{protein_file}'"
+                )
+
 
         self.cell = self.input_data["simcell"]
         self.mols_in = self.input_data["molsinp"]

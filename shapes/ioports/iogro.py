@@ -276,8 +276,20 @@ class groFile(ioFile):
             avec = lenscale*Vec3(float(latm[0]), float(latm[1]), float(latm[2]))
             axyz.append(avec)
 
-            mols[mspec].items[mlast].addItem(Atom(aname, atype, aindx=natms,
-                                            arvec=avec))
+           
+         #  mols[mspec].items[mlast].addItem(Atom(aname, atype, aindx=natms,
+         #                                  arvec=avec))
+         # VL: preserve residue info when creating Atom
+            atom = Atom(aname, atype, aindx=natms, arvec=avec)
+
+            if keep_resinfo:
+                atom.resname = resnm
+                atom.resid = resix
+                atom.chainid = "" # same as iopdb, but no chainID in gro
+                atom.gro_index = int(line[15:20].strip())
+
+            mols[mspec].items[mlast].addItem(atom)        
+  
                                             # arvec=lenscale*Vec3(float(latm[0]),
                                             # float(latm[1]),
                                             # float(latm[2]))))
@@ -300,7 +312,7 @@ class groFile(ioFile):
                 else:
                     # print(f"Adding {natms} atom(s) to the existing MoleculeSet '{resnp}', "
                     #       f" mspec = {mspec} ({is_newspec})")
-                    mspec = molnm.index(resin)
+                    mspec = molnm.index(resin) # VL: ok in the new logic because we defined resin = group_resnm
                     mnatm[mspec] += natms
             natms = sum(mnatm)
         else:
@@ -393,6 +405,12 @@ class groFile(ioFile):
             #     # f"natms = {natms} / {matms}, frame = {self._lfrm}"
             # )
 
+        # VL: exactly like in iopdb, in protein mode we call build_residues after reading
+        if is_protein_mode:
+            for mset in mols:
+                if mset.name == mol_name:
+                    for mol in mset.items:
+                        mol.build_residues()
         if is_close:
             self.close()
         return (ierr == 0)
@@ -415,6 +433,15 @@ class groFile(ioFile):
         resids = inp_data["resids"]
         lenscale = inp_data["lscale"]
         solvbuff = inp_data["sbuff"] if "sbuff" in inp_data.keys() else 0.0
+        # add protein_mode variables by mirroring iopdb
+        mol_mode = inp_data.get("mol_mode", "by_residue")
+        mol_name = inp_data.get("mol_name", None)
+        keep_resinfo = inp_data.get("keep_resinfo", True)
+
+        is_protein_mode = mol_mode == "protein"
+
+        if is_protein_mode and mol_name is None:
+            mol_name = "PROT"
 
         is_input_cell = cell.is_proper()
         if not is_input_cell:
@@ -535,12 +562,25 @@ class groFile(ioFile):
                 resnm = line[5:10].strip()
                 is_another = resnm != resnp
 
+
+                # if is_another or resix != resip:
+                # VL: add group_resnm and start_new_molecule like in iopdb
+                if is_protein_mode:
+                    group_resnm = mol_name
+                else:
+                    group_resnm = resnm
+
+                if is_protein_mode:
+                    start_new_molecule = (mmols == 0)
+                else:
+                    start_new_molecule = (is_another or resix != resip)
+
                 # logger.debug(f"Read-in resix = "+str(resix)+", resnm = "+resnm+"")
 
-                if is_another or resix != resip:
+                if start_new_molecule:
                     # another molecule / residue found in input
                     is_molin = (
-                        resnm in resnames
+                        group_resnm in resnames
                         or resname == "ALL"
                         or (resname == "ANY" and resix in resids)
                     )
@@ -553,11 +593,11 @@ class groFile(ioFile):
                             if nmols > 0:
                                 logger.debug(f"In total(1) {nmols} '{resin}' molecule(s)"
                                                 f" of {natms} atom(s) found ... ")
-                            if len(molnm) > 0 and resnm in molnm:
+                            if len(molnm) > 0 and group_resnm in molnm:
                                 # AB: a previously encountered molecular species
                                 is_newspec = False
-                                resin = resnm
-                                mspec = molnm.index(resnm)
+                                resin = group_resnm
+                                mspec = molnm.index(group_resnm)
                                 nmols = mnmol[mspec]
                                 logger.debug(
                                     f"Extending MoleculeSet  '{resnm}' "
@@ -569,15 +609,15 @@ class groFile(ioFile):
                             else:
                             # AB: another molecular species encountered
                                 is_newspec = True
-                                resin = resnm
-                                molnm.append(resnm)
+                                resin = group_resnm
+                                molnm.append(group_resnm)
                                 if natms > 0:
                                     mnatm.append(natms)
                                     natms = 0
                                 mnmol.append(nmols)
                                 nmols = 0
                                 mspec += 1
-                                mols.append(MolSet(mspec, 0, sname=resnm, stype='input'))
+                                mols.append(MolSet(mspec, 0, sname=group_resnm, stype='input'))
                                 logger.debug(
                                     f"Adding new MoleculeSet '{resnm}' "
                                     f"to the input list, "
@@ -585,7 +625,7 @@ class groFile(ioFile):
                                     # f" =?= {mols[mspec].nitems + 1}"
                                 )
                         nmols += 1
-                        mols[mspec].addItem(Molecule(nmols-1, resnm, "input"))
+                        mols[mspec].addItem(Molecule(nmols-1, group_resnm, "input"))
                         mlast = len(mols[mspec].items) - 1
                         mmols += 1
 
@@ -608,11 +648,21 @@ class groFile(ioFile):
                     avec = lenscale*Vec3(float(latm[0]), float(latm[1]), float(latm[2]))
                     axyz.append(avec)
 
-                    mols[mspec].items[mlast].addItem(Atom(aname, atype, aindx=natms,
-                                                          arvec=avec))
+                  #  mols[mspec].items[mlast].addItem(Atom(aname, atype, aindx=natms,
+                   #                                       arvec=avec))
                                                         #   arvec=lenscale*Vec3(float(latm[0]),
                                                         #                       float(latm[1]),
                                                         #                       float(latm[2]))))
+                    atom = Atom(aname, atype, aindx=natms, arvec=avec)
+
+                    if keep_resinfo:
+                        atom.resname = resnm
+                        atom.resid = resix
+                        atom.chainid = ""
+                        atom.gro_index = int(line[15:20].strip())
+
+                    mols[mspec].items[mlast].addItem(atom)
+
                     # bmin[0] = min(bmin[0], avec[0])
                     # bmin[1] = min(bmin[1], avec[1])
                     # bmin[2] = min(bmin[2], avec[2])
@@ -741,6 +791,14 @@ class groFile(ioFile):
         #                 f"ortho: {cell.is_orthorhombic()}")
         #
         # logger.debug(f"{inp_data}")
+        # VL: exactly like in iopdb, in protein mode we call build_residues a    fter reading
+        if is_protein_mode:
+            for mset in mols:
+                if mset.name == mol_name:
+                    for mol in mset.items:
+                        mol.build_residues()
+
+
 
         if is_close:
             self.close()
@@ -848,14 +906,23 @@ class groFile(ioFile):
 
                     # rvec = mols[m][k][i].rvec*lenscale + hdims
                     # round tiny negative coordinates up to zero and avoid printing -0.0
+                    atom = mols[m][k][i]
                     avec = mols[m][k][i].rvec*lenscale + hdims
                     rvec = [0.0 if abs(rv) < TINY else round(rv, 3) for rv in avec]
-                    line = '{:>5}{:<5}{:>5}{:>5}'.format((resid % 100000), resnm,
-                            mols[m][k][i].name, (natms % 100000)) + \
-                            ''.join('{:>8.3f}{:>8.3f}{:>8.3f}'.format(*rvec))
-
+                    # preserve resname and resid
+                    out_resnm = getattr(atom, "resname", resnm)
+                    out_resid = getattr(atom, "resid", resid)
+                 #   line = '{:>5}{:<5}{:>5}{:>5}'.format((resid % 100000), resnm,
+                  #          mols[m][k][i].name, (natms % 100000)) + \
+                   #         ''.join('{:>8.3f}{:>8.3f}{:>8.3f}'.format(*rvec))
+                    line = '{:>5}{:<5}{:>5}{:>5}'.format(
+                        (out_resid % 100000),
+                        out_resnm[:5],
+                        atom.name[:5],
+                        (natms % 100000)
+                        ) + ''.join('{:>8.3f}{:>8.3f}{:>8.3f}'.format(*rvec))
                     self._fio.write(line + "\n")
-
+ 
                     # logger.debug("File '"+self._fname+"' : successfully written n_lines = "+str(nlines)+ \
                     #      " : n_mols = " + str(resid) + " & n_atms = "+str(natms)+" / "+str(nout))
 

@@ -1362,10 +1362,12 @@ class Generator:
                 protein_molset=protein_molset,
                 mols_out=self.mols_out,
                 center_xy=True,
-                zshift=0.0,
+                zshift=self.opts.input.protein_zshift,
                 name=prot_name,
-                )
-
+                alpha=self.opts.angle.alpha,
+                theta=self.opts.angle.theta,
+                orient_axis="principal",
+            )
 
     # same things for monolayer
     def _gen_monolayer(self) -> None:
@@ -1413,9 +1415,13 @@ class Generator:
                 protein_molset=protein_molset,
                 mols_out=self.mols_out,
                 center_xy=True,
-                zshift=0.0,
+                zshift=self.opts.input.protein_zshift,
                 name=prot_name,
-                )
+                alpha=self.opts.angle.alpha,
+                theta=self.opts.angle.theta,
+                orient_axis="principal",
+            )
+
 
 
 

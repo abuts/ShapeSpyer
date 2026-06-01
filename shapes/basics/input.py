@@ -109,6 +109,8 @@ class InputParser(object):
         ("--dnames",): {"help": help.DNAMES},
         ("--protein",): {"help": "Protein PDB file(s) to add to membrane systems. Use comma-separated list, e.g. --protein prot1.pdb,prot2.pdb",
         },
+        ("--protein-zshift",): {"help": "Shift protein center along Z relative to membrane midplane, in nm.",
+        },
 
     }
     SHAPE_ARGS = [
@@ -116,7 +118,7 @@ class InputParser(object):
         "--rnames", "--resnames", "--stype", "--lring", "--turns", "--fill", "--nmols",
         "--mint", "--mext", "--dmin", "--rmin", "--layers", "--frc", "--fracs", "--sbuff", 
         "--origin", "--offset", "--alpha", "--theta", "--nside", "--zsep", "--ldpd", 
-        "--fxz", "--rev", "--nl", "--rcut", "--protein",
+        "--fxz", "--rev", "--nl", "--rcut", "--protein", "--protein-zshift",
     ]  # fmt: skip
     SMILES_ARGS = [
         "--yaml", "--verbose", "--dio", "--inp", "--out", "--xout", "--molids", 
@@ -291,6 +293,12 @@ class InputParser(object):
             # read list of protein files after the "--protein" flag
             if getattr(args, "protein", False):
                 options.input.protein_files = self.list_of_strings(args.protein)
+            if getattr(args, "protein_zshift", False):
+                options.input.protein_zshift = float(args.protein_zshift.strip())
+                logger.info(
+                    f"Given protein_zshift = {args.protein_zshift} "
+                    f"({options.input.protein_zshift})"
+                )
 
         if args.out:
             fout = args.out.strip()

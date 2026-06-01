@@ -1580,6 +1580,7 @@ class InputOptions:
         self.is_cell = Defaults.Input.IS_CELL
         self.is_waves = Defaults.Input.IS_WAVES
         self.protein_files: list[str] = []
+        self.protein_zshift: float = 0.0
 
     @property
     def full_path(self) -> str:

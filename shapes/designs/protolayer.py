@@ -496,6 +496,9 @@ class Layer(object):
         center_xy=True,
         zshift=0.0,
         name="PROT",
+        alpha=0.0,
+        theta=90.0,
+        orient_axis="principal",
     ):
         """
         takes a protein MoleculeSet, inserts one protein molecule into 
@@ -514,7 +517,8 @@ class Layer(object):
         center_xy
             If True, move protein XY center to the layer XY center.
         zshift
-            Shift protein along z.
+            Shift protein along z relative to the membrane midplane.
+            zshift = 0 places the protein center at the membrane center.
         name
             Output molecule-set name for the protein.
         """
@@ -526,22 +530,78 @@ class Layer(object):
         # get the first molecule from the protein MolSet
         protein = protein_molset[0]
 
-        # Determine current layer XY extent from output lipid molecules, to center the protein
+        # work on a copy so the input protein template is not permanently modified
+        protein_in = protein_molset[0]
+
+        protein = Molecule(
+            mindx=protein_in.indx,
+            aname=protein_in.name,
+            atype=protein_in.type,
+        )
+
+        for atom in protein_in:
+            new_atom = Atom(
+                aname=atom.name,
+                atype=atom.type,
+                aindx=atom.indx,
+                arvec=Vec3(
+                    atom.rvec[0],
+                    atom.rvec[1],
+                    atom.rvec[2],
+                ),
+            )
+
+            if hasattr(atom, "resname"):
+                new_atom.resname = atom.resname
+            if hasattr(atom, "resid"):
+                new_atom.resid = atom.resid
+            if hasattr(atom, "chainid"):
+                new_atom.chainid = atom.chainid
+            if hasattr(atom, "pdb_index"):
+                new_atom.pdb_index = atom.pdb_index
+            if hasattr(atom, "gro_index"):
+                new_atom.gro_index = atom.gro_index
+
+            protein.addItem(new_atom)
+
+        if hasattr(protein, "build_residues"):
+            protein.build_residues()
+
+        # orientation choice
+        if orient_axis == "principal":
+            protein.rotatePrincipalAxisTo(alpha=alpha, theta=theta)
+
+        elif orient_axis == "bone":
+            protein.rotateBoneTo(alpha=alpha, theta=theta)
+
+        elif orient_axis in (None, "none"):
+            pass
+
+        else:
+            raise ValueError(
+                f"Unknown orient_axis='{orient_axis}'. "
+                "Use 'principal', 'bone', or 'none'."
+            )
+
+        # Determine current layer XY extent from output lipid molecules, to center the protein. Determine also the zs for protein shift along z.
         xs = []
         ys = []
-
+        zs = []
         for mset in mols_out: # loop over lipid molecule sets: POPC, CHL1, PSM...
             for mol in mset:  # loop over each molecule in that set
                 for atom in mol:  # loop over atoms in each molecule
                     xs.append(atom.rvec[0])
                     ys.append(atom.rvec[1])
+                    zs.append(atom.rvec[2])
+
 
         # if there are no lipid coordinates, we can't place the protein
         if len(xs) == 0:
             raise ValueError("mols_out is empty; build the layer before adding protein")
-        # compute membrane center in XY using the bounding box
+        # compute membrane center in XYZ using the bounding box
         layer_cx = 0.5 * (min(xs) + max(xs))
         layer_cy = 0.5 * (min(ys) + max(ys))
+        layer_cz = 0.5 * (min(zs) + max(zs))
 
         # compute protein geometric center
         px = [atom.rvec[0] for atom in protein]
@@ -555,7 +615,7 @@ class Layer(object):
         # z is controlled only by the user-provided zshift.
         dx = layer_cx - prot_cx if center_xy else 0.0
         dy = layer_cy - prot_cy if center_xy else 0.0
-        dz = zshift
+        dz = layer_cz + zshift
 
         # find / create output MoleculeSet for protein
         prot_out = None

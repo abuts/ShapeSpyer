@@ -162,6 +162,29 @@ class WriterHandler:
                 sfx_zsep = str(f"{int(self.opts.membrane.zsep) * 10}A")
             suffixes.append("zs" + sfx_zsep)
 
+            # protein-related suffixes
+            if len(self.opts.input.protein_files) > 0:
+
+                suffixes.append(
+                    f"prot{len(self.opts.input.protein_files)}"
+                )
+
+                suffixes.append(
+                    f"alpha{int(round(self.opts.angle.alpha))}"
+                )
+
+                suffixes.append(
+                    f"theta{int(round(self.opts.angle.theta))}"
+                )
+
+                if abs(self.opts.input.protein_zshift) > TINY:
+                    pzs = int(round(self.opts.input.protein_zshift * 10.0))
+
+                    if pzs >= 0:
+                        suffixes.append(f"pzs{pzs}A")
+                    else:
+                        suffixes.append(f"pzsM{abs(pzs)}A")
+
             # non-default shape_opts.dmin
             if len(shape_opts.dmin_list) > 1:
                 # AB: allow for a list of dmins for multilayered systems

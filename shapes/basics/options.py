@@ -1972,6 +1972,8 @@ class OptionsSerDes:
                 keys.Input.FILE: opts.input.file,
                 keys.Input.BASE: opts.input.base,
                 keys.Input.EXT: opts.input.ext,
+                keys.Input.PROTEIN_FILES: opts.input.protein_files,
+                keys.Input.PROTEIN_ZSHIFT: opts.input.protein_zshift,
             },
             keys.OUTPUT: {
                 keys.Output.PATH: opts.output.path,
@@ -2084,6 +2086,17 @@ class OptionsSerDes:
         input_ext = input.get(keys.Input.EXT, Defaults.Input.EXT)
         if input_ext is not None:
             opts.input.ext = input_ext
+        protein_files = input.get(
+            keys.Input.PROTEIN_FILES,
+            []
+        )
+        opts.input.protein_files = protein_files
+        protein_zshift = input.get(
+            keys.Input.PROTEIN_ZSHIFT,
+            0.0
+        )
+        opts.input.protein_zshift = float(protein_zshift)
+
 
         output = options.get(keys.OUTPUT, {})
         output_path = output.get(keys.Output.PATH, Defaults.Output.PATH)

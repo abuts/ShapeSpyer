@@ -131,6 +131,27 @@ ret=$?
 # PSF topology generation
 ${OTIME}./test_namd.bsh "namd-setup-psf --inp ${REFDIR}/YAML_POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.pdb --out YAML_POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.psf >> namd-setup-psf.log" YAML_POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.psf
 
+# Membrane-protein bilayer with PDB protein input
+# IMPORTANT NOTE: After pulling this branch, run `uv sync` so the CLI includes the new --protein and --protein-zshift options.
+${OTIME}./test_shape.bsh POPC-CHOL-PSM_singles.pdb ".pdb" POPC,CHL1,PSM bilayer "--zsep 3 --fracs [0.34,0.33,0.33] --protein inp/peptide.pdb --alpha 0 --theta 90 --protein-zshift 0.0"
+
+ret=$?
+[[ $ret -ne 0 ]] && exit $ret
+
+# change of zshift
+${OTIME}./test_shape.bsh POPC-CHOL-PSM_singles.pdb ".pdb" POPC,CHL1,PSM bilayer "--zsep 3 --fracs [0.34,0.33,0.33] --protein inp/peptide.pdb --alpha 0 --theta 90 --protein-zshift 2.0"
+
+ret=$?
+[[ $ret -ne 0 ]] && exit $ret
+
+# two proteins
+${OTIME}./test_shape.bsh POPC-CHOL-PSM_singles.pdb ".pdb" POPC,CHL1,PSM bilayer "--zsep 3 --fracs [0.34,0.33,0.33] --protein inp/peptide.pdb,inp/peptide2.pdb --alpha 0 --theta 90 --protein-zshift 2.0"
+
+ret=$?
+[[ $ret -ne 0 ]] && exit $ret
+
+# two proteins, gro files
+${OTIME}./test_shape.bsh POPC-CHOL-PSM_singles.pdb ".gro" POPC,CHL1,PSM bilayer "--zsep 3 --fracs [0.34,0.33,0.33] --protein inp/peptide.gro,inp/peptide2.gro --alpha 0 --theta 90 --protein-zshift 0.0"
 
 ########### TESTS ON BIOLOGICALLY RELEVANT MIXTURES ###################
 #

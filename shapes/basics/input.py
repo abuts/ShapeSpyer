@@ -292,7 +292,12 @@ class InputParser(object):
             options.input.file = args.inp.strip()
             # read list of protein files after the "--protein" flag
             if getattr(args, "protein", False):
-                options.input.protein_files = self.list_of_strings(args.protein)
+                options.input.protein_files = [
+                    item.strip()
+                    for item in args.protein.split(",")
+                    if item.strip()
+                    ]
+                logger.info(f"Given protein files = {options.input.protein_files}")
             if getattr(args, "protein_zshift", False):
                 options.input.protein_zshift = float(args.protein_zshift.strip())
                 logger.info(

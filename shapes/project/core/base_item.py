@@ -10,12 +10,18 @@ import uuid
 import warnings
 from enum import Enum
 from pathlib import Path
-from typing import Any, Literal, Self, TypeAlias, TypeVar
+from typing import Any, NotRequired, Self, TypedDict, TypeVar
 
 logger = logging.getLogger("__main__")
 
-SerializedObj: TypeAlias = dict[Literal["module", "dtype", "data", "id"], Any]
 TBaseItem = TypeVar("TBaseItem", bound="BaseItem")
+
+
+class SerializedObj(TypedDict):
+    dtype: str
+    data: Any
+    module: NotRequired[str]
+    id: NotRequired[str | None]
 
 
 class BaseItem:
@@ -113,72 +119,6 @@ class BaseItem:
         )
         return f"{type(self).__module__}.{type(self).__qualname__}({attrs})"
 
-    def __hash__(self) -> int:
-        """Hashing method override for general use."""
-        hashing_info = {
-            str(type(self)),
-        }
-        for attr_name in self._attr_param_map:
-            if hasattr(self, attr_name):
-                hashing_info.add(str(getattr(self, attr_name)))
-        return hash(frozenset(hashing_info))
-
-    @staticmethod
-    def _compare_collection_attr(
-            self_attr: Any,
-            other_attr: Any,
-            keys: tuple[str, ...] | tuple[int, ...]
-        ) -> bool:
-        """Compare collection attributes for equality.
-
-        Parameters
-        ----------
-        self_attr : Any
-            The attribute from the first object to compare.
-        other_attr : Any
-            The attribute from the second object to compare.
-        keys : tuple[str, ...] | tuple[int, ...]
-            Keys or indices to compare within the collections.
-
-        Returns
-        -------
-        bool
-            True if collections are equal at the specified keys, False otherwise.
-        """
-        if len(self_attr) != len(other_attr):
-            return False
-        for key in keys:
-            if isinstance(self_attr[key], Path):
-                continue
-            if isinstance(other_attr[key], Path):
-                continue
-            if self_attr[key] != other_attr[key]:
-                return False
-        return True
-
-    def __eq__(self, other: object) -> bool:
-        """Equality comparison method override for general use."""
-        if not isinstance(self, type(other)):
-            return False
-
-        for attr_name in self._attr_param_map:
-            if not (hasattr(self, attr_name) or hasattr(other, attr_name)):
-                return False
-
-            self_attr = getattr(self, attr_name)
-            other_attr = getattr(other, attr_name)
-            if isinstance(self_attr, Path) or isinstance(other_attr, Path):
-                continue
-            elif isinstance(self_attr, dict) and isinstance(other_attr, dict):
-                keys = tuple(self_attr.keys())
-                return self._compare_collection_attr(self_attr, other_attr, keys)
-            elif hasattr(self_attr, "__iter__") and hasattr(other_attr, "__iter__"):
-                keys = tuple(range(len(self_attr)))
-                return self._compare_collection_attr(self_attr, other_attr, keys)
-            else:
-                return getattr(self, attr_name) == getattr(other, attr_name)
-        return True
-
     @staticmethod
     def _import_class(class_name: str, module_name: str) -> type:
         """Dynamically import a class from a module.
@@ -207,7 +147,7 @@ class BaseItem:
 
         return getattr(module, class_name)
 
-    def _serialize_attr_value(self, attr_value: Any, *, skip_id: bool = False) -> SerializedObj:
+    def _serialize_attr_value(self, attr_value: Any) -> SerializedObj:
         """Serialize an attribute value for the serialized representation of the
         object.
 
@@ -219,11 +159,6 @@ class BaseItem:
         ----------
         attr_value : Any
             The attribute value to serialize.
-        skip_id : bool, optional
-            A flag indicating whether to skip including the unique identifier of the object in
-            the serialized output. This is useful for comparisons and some tests where the unique
-            identifier may cause issues, comparing serialized data of different objects.
-            Default is False.
 
         Returns
         -------
@@ -235,7 +170,7 @@ class BaseItem:
         attr_module = type(attr_value).__module__
 
         if isinstance(attr_value, BaseItem):
-            return attr_value.to_dict(skip_id=skip_id)
+            return attr_value.to_dict()
 
         elif isinstance(attr_value, Enum):
             ser_data = attr_value.value
@@ -244,7 +179,7 @@ class BaseItem:
             ser_data = str(attr_value)
 
         elif isinstance(attr_value, (list, tuple, set)):
-            ser_data = [self._serialize_attr_value(item, skip_id=skip_id) for item in attr_value]
+            ser_data = [self._serialize_attr_value(item) for item in attr_value]
 
         elif isinstance(attr_value, dict):
             for key in attr_value.keys():
@@ -252,7 +187,7 @@ class BaseItem:
                     err_msg = f"Can't serialize dict with atypical keys: {type(key).__name__}"
                     raise TypeError(err_msg)
             ser_data = {
-                key: self._serialize_attr_value(val, skip_id=skip_id)
+                key: self._serialize_attr_value(val)
                 for key, val in attr_value.items()
             }
         elif isinstance(attr_value, (str, int, float)) or attr_value is None:
@@ -267,25 +202,15 @@ class BaseItem:
 
         return attr_dict
 
-    def to_dict(self, *, skip_id: bool = False) -> SerializedObj:
+    def to_dict(self) -> SerializedObj:
         """Serialize the object to a dictionary representation.
 
         This method constructs a dictionary representation of the object, including its type
         information and data. It iterates over the attributes defined in the _attr_param_map
         property and serializes their values using the _serialize_attr_value method. The resulting
-        dictionary includes the module and class name of the object, as well as the serialized
-        data for each attribute. If the skip_id flag is set to True, the unique identifier of the
-        object will not be included in the serialized output, which can be useful for comparisons
-        and some tests where the unique identifier may cause issues when comparing serialized data
-        of different objects.
-
-        Parameters
-        ----------
-        skip_id : bool, optional
-            A flag indicating whether to skip including the unique identifier of the object in
-            the serialized output. This is useful for comparisons and some tests where the unique
-            identifier may cause issues when comparing serialized data of different objects.
-            Default is False.
+        dictionary includes the module and class name of the object, the serialized data for each
+        attribute, and the object's in-memory id, which from_dict uses to resolve shared and
+        cyclic references.
 
         Returns
         -------
@@ -298,9 +223,8 @@ class BaseItem:
             "module": type(self).__module__,
             "dtype": type(self).__name__,
             "data": obj_data,
+            "id": str(id(self)),
         }
-        if not skip_id:
-            ser_data["id"] = id(self)
 
         for attr_name, parameter in self._attr_param_map.items():
             if not hasattr(self, attr_name):
@@ -312,7 +236,7 @@ class BaseItem:
 
             attr_value = getattr(self, attr_name)
             try:
-                attr_dict = self._serialize_attr_value(attr_value, skip_id=skip_id)
+                attr_dict = self._serialize_attr_value(attr_value)
             except ValueError as ve:
                 err_msg = f"Failed to serialize {attr_name} in {self}"
                 raise ValueError(err_msg) from ve
@@ -536,7 +460,8 @@ class BaseItem:
                 continue
             if hasattr(type(self), attr_name):
                 class_attr = getattr(type(self), attr_name)
-                if isinstance(class_attr, property) and class_attr.fset is None:
+                if not isinstance(class_attr, property) or (isinstance(class_attr, property)
+                                                            and class_attr.fset is None):
                     continue
             attrs[attr_name] = attr_name
         return attrs

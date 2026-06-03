@@ -1,8 +1,8 @@
 from pathlib import Path
-from typing import Any
+from typing import Any, Self
 
 from .analysis import Analysis
-from .core import BaseAsset, BaseAssetCollection, BaseItem
+from .core import BaseAsset, BaseAssetCollection, BaseItem, SerializedObj
 from .files import ProjectFileManager
 from .sample_model import SampleModel
 
@@ -35,13 +35,29 @@ class Project(BaseItem):
             value.change_manager(self._manager)
         return object.__setattr__(self, name, value)
 
+    @classmethod
+    def load(cls, path: str | Path) -> Self:
+        """Load a project by its path and initialize an instance with the project's
+        metadata.
+
+        Parameters
+        ----------
+        path : str | Path
+            The path to the project to load.
+
+        Returns
+        -------
+        Self
+            An instance of the class initialized with the loaded project's metadata.
+        """
+        metadata = SerializedObj(**ProjectFileManager.load_project(Path(path)))
+        return cls.from_dict(ser_data=metadata)
+
     def save(self) -> None:
-        err_msg = "Can't be implemented without serialization"
-        raise NotImplementedError(err_msg)
+        self._manager.save_project(self.to_dict())
 
     def save_as(self, path: str | Path) -> None:
-        err_msg = "Can't be implemented without serialization"
-        raise NotImplementedError(err_msg)
+        self.save()
         self._manager.move_all(path)
 
     @property

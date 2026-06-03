@@ -1,4 +1,3 @@
-import json
 import logging
 from typing import Any, overload
 
@@ -58,26 +57,6 @@ class Fractions(BaseItem):
             int: The amount of components in the object.
         """
         return len(self._component_fraction_map)
-
-    def __eq__(self, other: object) -> bool:
-        """Comparison method.
-
-        True if both objects are `Fractions` and have matching maps.
-        """
-        return (
-            isinstance(other, type(self))
-            and self._component_fraction_map == other._component_fraction_map
-        )
-
-    def __hash__(self) -> int:
-        """Hashing method for Fractions
-
-        Returns
-        -------
-        int
-            Hash
-        """
-        return hash(json.dumps(self._component_fraction_map, sort_keys=True))
 
     def _ensure_components_alignment(self, key: Component | str) -> str:
         """Deletes component reference if it is missing in structure components.
@@ -211,8 +190,7 @@ class Fractions(BaseItem):
         Used for serialization.
         This method overrides the parent class's `_attr_param_map` method to
         customize the mapping of attribute names to parameter names. It adds
-        a mapping for `_structure_components` to `components` and removes
-        the mapping for `DEFAULT_FRACTION`.
+        a mapping for `_structure_components` to `components`.
 
         Returns
         -------
@@ -222,7 +200,6 @@ class Fractions(BaseItem):
         """
         attrs = super()._attr_param_map
         attrs["_structure_components"] = "components"
-        del attrs["DEFAULT_FRACTION"]
         return attrs
 
     def as_list(self) -> list[float]:
@@ -244,8 +221,8 @@ class Fractions(BaseItem):
             for component in self._structure_components
         ]
 
-        if sum(frac_list) == 0 and len(self._structure_components) > 0:
+        if sum(frac_list) == 0:
             frac_list = [
-                self.DEFAULT_FRACTION for component in self._structure_components
+                self.DEFAULT_FRACTION for _ in self._structure_components
             ]
         return frac_list

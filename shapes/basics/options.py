@@ -1581,6 +1581,8 @@ class InputOptions:
         self.is_waves = Defaults.Input.IS_WAVES
         self.protein_files: list[str] = []
         self.protein_zshift: float = 0.0
+        # add storage for json  
+        self.protein_placement_json: str = ""
 
     @property
     def full_path(self) -> str:
@@ -1974,6 +1976,7 @@ class OptionsSerDes:
                 keys.Input.EXT: opts.input.ext,
                 keys.Input.PROTEIN_FILES: opts.input.protein_files,
                 keys.Input.PROTEIN_ZSHIFT: opts.input.protein_zshift,
+                keys.Input.PROTEIN_PLACEMENT_JSON: opts.input.protein_placement_json,
             },
             keys.OUTPUT: {
                 keys.Output.PATH: opts.output.path,
@@ -2096,7 +2099,10 @@ class OptionsSerDes:
             0.0
         )
         opts.input.protein_zshift = float(protein_zshift)
-
+        opts.input.protein_placement_json = input.get(
+        keys.Input.PROTEIN_PLACEMENT_JSON,
+        ""
+        )
 
         output = options.get(keys.OUTPUT, {})
         output_path = output.get(keys.Output.PATH, Defaults.Output.PATH)

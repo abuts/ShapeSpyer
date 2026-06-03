@@ -39,6 +39,7 @@ import argparse
 import logging
 import os
 import re
+import json
 
 from shapes.basics.defaults import (
     CONFIG_BASE,
@@ -107,18 +108,25 @@ class InputParser(object):
         ("--dbcis",): {"help": help.CIS},
         ("--alignz",): {"action": "store_true", "help": help.ALIGNZ},
         ("--dnames",): {"help": help.DNAMES},
-        ("--protein",): {"help": "Protein PDB file(s) to add to membrane systems. Use comma-separated list, e.g. --protein prot1.pdb,prot2.pdb",
+        ("--protein",): {
+            "help": (
+                "Protein PDB/GRO file(s) to add to membrane systems. "
+                "Use comma-separated list, e.g. --protein prot1.pdb,prot2.gro"
+                    ),
         },
-        ("--protein-zshift",): {"help": "Shift protein center along Z relative to membrane midplane, in nm.",
+        ("--protein-zshift",): {
+            "help": "Shift protein center along Z relative to membrane midplane, in nm.",
         },
-
+        ("--protein-placement-json",): {
+            "help": "JSON file containing protein structure, theta, phi and zshift.",
+        },
     }
     SHAPE_ARGS = [
         "--yaml", "--verbose", "--dio", "--box", "--inp", "--out", "--xout", "--molids", 
         "--rnames", "--resnames", "--stype", "--lring", "--turns", "--fill", "--nmols",
         "--mint", "--mext", "--dmin", "--rmin", "--layers", "--frc", "--fracs", "--sbuff", 
         "--origin", "--offset", "--alpha", "--theta", "--nside", "--zsep", "--ldpd", 
-        "--fxz", "--rev", "--nl", "--rcut", "--protein", "--protein-zshift",
+        "--fxz", "--rev", "--nl", "--rcut", "--protein", "--protein-zshift", "--protein-placement-json",
     ]  # fmt: skip
     SMILES_ARGS = [
         "--yaml", "--verbose", "--dio", "--inp", "--out", "--xout", "--molids", 
@@ -304,6 +312,19 @@ class InputParser(object):
                     f"Given protein_zshift = {args.protein_zshift} "
                     f"({options.input.protein_zshift})"
                 )
+            # parse json
+        if getattr(args, "protein_placement_json", False):
+            options.input.protein_placement_json = args.protein_placement_json
+
+            with open(args.protein_placement_json, "r", encoding="utf-8") as f:
+                placement = json.load(f)
+
+            options.input.protein_files = [placement["structure"]]
+            options.angle.theta = float(placement["theta"])
+            options.angle.alpha = float(placement["phi"])
+            options.input.protein_zshift = float(placement["zshift"])
+
+
 
         if args.out:
             fout = args.out.strip()

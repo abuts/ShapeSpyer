@@ -832,6 +832,7 @@ def input_params_options() -> dict[str, Any]:
             "path": ".",
             "protein_files": [],
             "protein_zshift": 0.0,
+            "protein_placement_json": "",
         },
         "lattice": {
             "nlatt": [0, 0, 0],

@@ -118,6 +118,7 @@ class SerDesKeys:
         IS_BASE = "isbase"
         PROTEIN_FILES = "protein_files"
         PROTEIN_ZSHIFT = "protein_zshift"
+        PROTEIN_PLACEMENT_JSON = "protein_placement_json"
 
     OUTPUT = "output"
 

@@ -22,9 +22,10 @@ The system uses a hierarchical structure where:
 - Local assets can be saved to and retrieved from the asset library
 """
 
+import logging
 import shutil
 import uuid
-from collections.abc import Iterable
+from collections.abc import Iterable, Mapping
 from copy import deepcopy
 from pathlib import Path
 from typing import Any, Self
@@ -33,6 +34,8 @@ import platformdirs
 import yaml
 
 from shapes.project.assets_lib import AssetRecord, AssetsLib
+
+logger = logging.getLogger("__main__")
 
 
 class BaseFileManager:
@@ -46,15 +49,20 @@ class BaseFileManager:
     ----------
     _items_root : Path
         Root directory where assets are organized and stored.
+    asset_registry : dict[tuple[str, str], Path]
+        Maps a tuple of class name, name tuple to a directory path.
     """
 
     def __init__(self) -> None:
         """Initialize the BaseFileManager with an empty root path.
 
-        The root path should be set by subclasses to define where assets are
-        organized and stored.
+        The root path (``_items_root``) should be set by subclasses to define where
+        assets are organized and stored. Application-level locations (the app data
+        directory, the Projects directory, and the LocalAssets library) are owned by
+        ``AppFileManager`` and are not set up here.
         """
         self._items_root = Path()
+        self.asset_registry: dict[tuple[str, str], Path] = {}
 
     @staticmethod
     def to_asset_type(asset_class_name: str) -> str:
@@ -84,6 +92,46 @@ class BaseFileManager:
         'components'
         """
         return f"{asset_class_name.lower()}s"
+
+    def locate_asset_dir(self, asset_class_name: str, asset_name: str) -> Path:
+        """Locate and retrieve a directory for a given asset.
+
+        Searches for an asset in the registry and in temp directory and returns.
+        Assets are organized by their pluralized class name and asset name:
+        `AssetClassName/AssetName/`.
+
+        Parameters
+        ----------
+        asset_class_name : str
+            The singular asset class name (e.g., "Ion", "Component").
+        asset_name : str
+            The specific name of the asset to locate.
+
+        Returns
+        -------
+        Path
+            A directory Path if it exists in the registry, with a fallback on FM root dir.
+
+        Raises
+        ------
+        ValueError
+            If the asset directory is present in the registry and does not exist on the
+            file system, or if it's not in the registry and does not exist in the FM root.
+
+        Examples
+        --------
+        >>> fm = BaseFileManager()
+        >>> fm.locate_asset_dir("Ion", "Na+")
+        PosixPath('/path/to/ions/Na+/')
+        """
+        registry_key = (asset_class_name, asset_name)
+        fallback_asset_path = self._items_root / asset_class_name / asset_name
+        asset_path = self.asset_registry.get(registry_key, fallback_asset_path)
+
+        if not asset_path.exists():
+            err_msg = f"{asset_class_name} {asset_name} does not exist."
+            raise ValueError(err_msg)
+        return asset_path
 
     def locate(self, asset_class_name: str, asset_name: str) -> tuple[Path, ...]:
         """Locate and retrieve all file paths for a given asset.
@@ -115,11 +163,368 @@ class BaseFileManager:
         >>> fm.locate("Ion", "Na+")
         (PosixPath('/path/to/ions/Na+/params.itp'),)
         """
-        asset_path = self._items_root / asset_class_name / asset_name
-        if not asset_path.exists():
-            err_msg = f"{asset_class_name} {asset_name} does not exist."
-            raise ValueError(err_msg)
+        asset_path = self.locate_asset_dir(asset_class_name, asset_name)
         return tuple(asset_path.iterdir())
+
+    @staticmethod
+    def _compose_and_validate_orders(
+            old_paths: Iterable[Path],
+            new_paths: Iterable[Path],
+            *,
+            overwrite: bool = False
+        ) -> list[tuple[Path, Path]]:
+        orders = []
+        for full_path, new_full_path in zip(old_paths, new_paths, strict=True):
+            if new_full_path == full_path and not overwrite:
+                continue
+            if new_full_path.exists() and new_full_path.samefile(full_path):
+                continue
+
+            if not full_path.exists():
+                err_msg = f"Provided `{full_path}` to move does not exist."
+                raise ValueError(err_msg)
+            if not full_path.is_file():
+                err_msg = f"Provided `{full_path}` to move is not a file."
+                raise ValueError(err_msg)
+            if new_full_path.exists() and not overwrite:
+                err_msg = f"Path `{new_full_path}` already exists"
+                raise FileExistsError(err_msg)
+            orders.append((full_path, new_full_path))
+        return orders
+
+    @staticmethod
+    def _compose_new_paths(
+        asset_class_name: str,
+        asset_name: str,
+        old_paths: Iterable[Path],
+        new_path_dir: Path,
+    ) -> Iterable[Path]:
+        new_paths = []
+        for full_path in old_paths:
+            # itp files of components have to be copied as <name>.itp
+            # to be included in the topology file
+            if asset_class_name in {"Component", "Lipid", "Surfactant", "Ion"}:
+                new_full_path = new_path_dir / (asset_name + full_path.suffix)
+            else:
+                new_full_path = new_path_dir / full_path.name
+            new_paths.append(new_full_path)
+        return new_paths
+
+    def prepare_path(self, asset_class_name: str, asset_name: str) -> Path:
+        """Create and return the directory path for storing an asset.
+
+        Creates the necessary directory structure for a new asset if it does not
+        already exist. Assets are organized by their pluralized class name and
+        asset name: `AssetType/AssetName/`.
+
+        Parameters
+        ----------
+        asset_class_name : str
+            The singular asset class name (e.g., "Ion", "Component").
+        asset_name : str
+            The specific name of the asset.
+
+        Returns
+        -------
+        Path
+            The absolute path to the asset directory, created if it did not exist.
+
+        Examples
+        --------
+        >>> fm = BaseFileManager()
+        >>> path = fm.prepare_path("Ion", "Na+")
+        >>> path.exists()
+        True
+        """
+        asset_path = self._items_root / asset_class_name / asset_name
+        asset_path.mkdir(exist_ok=True, parents=True)
+        return asset_path
+
+    def prepare_nested_path(
+            self,
+            asset_class_name: str,
+            asset_name: str,
+            root_class_name: str,
+            root_name: str,
+        ) -> Path:
+        """Create and return the directory path for storing an asset.
+
+        Creates the necessary directory structure for a nested asset inside another assets
+        directory. Assets are organized by their pluralized class name and
+        asset name: `AssetType/AssetName/`, which applies for both the root and the nested
+        assets.
+
+        Parameters
+        ----------
+        asset_class_name : str
+            The singular asset class name (e.g., "Ion", "Component").
+        asset_name : str
+            The specific name of the asset.
+        root_class_name : str
+            The root asset class name (e.g., "Vesicle", "Lattice", "SampleModel").
+        root_name : str
+            The specific name of the asset.
+
+        Returns
+        -------
+        Path
+            The absolute path to the asset directory, created if it did not exist.
+
+        Examples
+        --------
+        >>> fm = BaseFileManager()
+        >>> path = fm.prepare_nested_path("Ion", "Na+", "SampleModel", "Sam123")
+        >>> path.exists()
+        True
+        """
+        root_dir = self.locate_asset_dir(root_class_name, root_name)
+        asset_path = root_dir / asset_class_name / asset_name
+        asset_path.mkdir(exist_ok=True, parents=True)
+        return asset_path
+
+    def fork_from_custom(
+        self,
+        asset_class_name: str,
+        asset_name: str,
+        old_paths: Iterable[Path],
+        *,
+        overwrite: bool = False,
+    ) -> None:
+        """Import files from external locations into the asset directory.
+
+        Copies files from external paths into the asset's directory structure.
+        Creates the asset directory if it doesn't exist and validates that all
+        source paths are valid files before copying. Every path stem is reset
+        to asset_name (DOPC_aligned.gro -> DOPC.gro). Updates the registry, so
+        that locate would point to a forked files, instead of the originals.
+
+        Parameters
+        ----------
+        asset_class_name : str
+            The singular asset class name (e.g., "Ion", "Component").
+        asset_name : str
+            The specific name of the asset.
+        old_paths : Iterable[Path]
+            An iterable of file paths to move into the asset directory.
+        overwrite : bool, optional
+            A flag to specify whether or not the asset files should be overwritten in case
+            of conflict in the destination, defaults to False.
+
+        Returns
+        -------
+        None
+
+        Raises
+        ------
+        ValueError
+            If any provided path is invalid or not a file.
+
+        Examples
+        --------
+        >>> fm = BaseFileManager()
+        >>> fm.fork_from_custom("Ion", "Na+", ["/path/to/params.itp"])
+        >>> fm.fork_from_custom("Component", "water", [Path("/external/water.itp")])
+        """
+        new_path_dir = self.prepare_path(asset_class_name, asset_name)
+        new_paths = self._compose_new_paths(asset_class_name, asset_name, old_paths, new_path_dir)
+        move_orders = self._compose_and_validate_orders(old_paths, new_paths, overwrite=overwrite)
+
+        # if exception is raised here, need to add an appropriate check
+        # in _compose_orders for all move_orders before actually moving
+        for full_path, new_full_path in move_orders:
+            shutil.copyfile(full_path, new_full_path)
+
+        registry_key = (asset_class_name, asset_name)
+        self.asset_registry[registry_key] = new_path_dir
+
+    def fork_nested_to_lib(
+        self,
+        asset_class_name: str,
+        asset_name: str,
+        root_class_name: str | None,
+        root_name: str | None,
+        *,
+        overwrite: bool = False
+    ) -> None:
+        """Fork an asset's files into the LocalAssets library, recursing on nesting.
+
+        Runs on the calling manager: source files are resolved with ``self.locate``
+        (so a project manager forks the copies living in its project) and the
+        manager's own ``asset_registry`` is updated to the new library location.
+        The library itself is application-level: ``local_assets_path`` is supplied
+        directly by ``AppFileManager`` and delegated to it by ``ProjectFileManager``.
+
+        A top-level asset (``root_class_name`` and ``root_name`` both None) lands in
+        ``LocalAssets/<type>/<name>/``; a nested asset is placed inside its
+        already-forked root's directory via ``prepare_nested_path``.
+
+        Parameters
+        ----------
+        asset_class_name : str
+            The singular asset class name (e.g., "Ion", "Component").
+        asset_name : str
+            The specific name of the asset.
+        root_class_name : str | None
+            The root asset class name, or None for a top-level library entry.
+        root_name : str | None
+            The root asset name, or None for a top-level library entry.
+        overwrite : bool, optional
+            Whether existing destination files may be overwritten, defaults to False.
+
+        Raises
+        ------
+        ValueError
+            If exactly one of ``root_class_name`` / ``root_name`` is None.
+        """
+        asset_type = self.to_asset_type(asset_class_name)
+
+        if root_class_name is None and root_name is None:
+            new_path_dir = self.local_assets_path / asset_type / asset_name
+            new_path_dir.mkdir(exist_ok=overwrite, parents=True)
+        elif root_class_name is None or root_name is None:
+            err_msg = (
+                f"Provided root_class_name {root_class_name} and root_name {root_name}"
+                " are invalid, expected both None or both valid str"
+            )
+            raise ValueError(err_msg)
+        else:
+            new_path_dir = self.prepare_nested_path(asset_class_name, asset_name, root_class_name,
+                                                    root_name)
+
+        old_paths = self.locate(asset_class_name, asset_name)
+
+        new_paths = self._compose_new_paths(asset_class_name, asset_name, old_paths, new_path_dir)
+        move_orders = self._compose_and_validate_orders(old_paths, new_paths, overwrite=overwrite)
+
+        for full_path, new_full_path in move_orders:
+            shutil.copyfile(full_path, new_full_path)
+
+        registry_key = (asset_class_name, asset_name)
+        self.asset_registry[registry_key] = new_path_dir
+
+    def move_from_custom(
+        self,
+        asset_class_name: str,
+        asset_name: str,
+        old_paths: Iterable[Path],
+        *,
+        overwrite: bool = False,
+    ) -> None:
+        """Move files from external locations into the asset directory.
+
+        Moves files from external paths into the asset's directory structure.
+        Creates the asset directory if it doesn't exist and validates that all
+        source paths are valid files before moving. Raises errors if destination
+        files already exist or if source files are invalid. Every path stem is reset
+        to asset_name (DOPC_aligned.gro -> DOPC.gro)
+
+        Parameters
+        ----------
+        asset_class_name : str
+            The singular asset class name (e.g., "Ion", "Component").
+        asset_name : str
+            The specific name of the asset.
+        old_paths : Iterable[Path]
+            An iterable of file paths to move into the asset directory.
+        overwrite : bool, optional
+            A flag to specify whether or not the asset files should be overwritten in case
+            of conflict in the destination, defaults to False.
+
+        Returns
+        -------
+        None
+
+        Raises
+        ------
+        ValueError
+            If any provided path is invalid, does not exist, or is not a file.
+        FileExistsError
+            If a destination file already exists in the asset directory.
+
+        Examples
+        --------
+        >>> fm = BaseFileManager()
+        >>> fm.move_from_custom("Ion", "Na+", [Path("/path/to/params.itp")])
+        """
+        new_path_dir = self.prepare_path(asset_class_name, asset_name)
+        new_paths = self._compose_new_paths(asset_class_name, asset_name, old_paths, new_path_dir)
+        move_orders = self._compose_and_validate_orders(old_paths, new_paths, overwrite=overwrite)
+
+        # if exception is raised here, need to add an appropriate check
+        # in _compose_orders for all move_orders before actually moving
+        for full_path, new_full_path in move_orders:
+            shutil.move(full_path, new_full_path)
+
+    def move_nested(
+        self,
+        asset_class_name: str,
+        asset_name: str,
+        root_class_name: str | None,
+        root_name: str | None,
+        *,
+        overwrite: bool = False
+    ) -> None:
+        """Move asset files managed by BFM to the root asset's directory.
+
+        Moves asset files from their current storage into the root asset's directory structure.
+        In this context, the root asset is an asset that has other assets nested as one of its
+        attributes. Multiple nested levels resolve to the same (highest) root.
+        This is supposed to be mainly used by nested assets, such as a structure that contains
+        components, in order to save them to the library. The expectation is that when the root is
+        saved to the library and has a directory in the local assets dir, any nested asset should
+        be saved there as well. Raises if files are already present in the root unless
+        overwrite is True.
+
+        Parameters
+        ----------
+        asset_class_name : str
+            The asset class name (e.g., "Ion", "Component").
+        asset_name : str
+            The specific name of the asset.
+        root_class_name : str | None, optional
+            The root asset class name (e.g., "Vesicle", "Lattice", "SampleModel").
+        root_name : str | None, optional
+            The specific name of the root asset.
+        overwrite : bool
+            A flag to specify whether or not the asset files should be overwritten in case
+            of conflict in the destination, defaults to False.
+
+        Returns
+        -------
+        None
+
+        Raises
+        ------
+        ValueError
+            If the asset or the root asset are unknown to the File Manager.
+        FileExistsError
+            If a destination file already exists in the root asset directory
+            and overwrite is False.
+
+        Examples
+        --------
+        >>> fm = BaseFileManager()
+        >>> fm.move_nested("Ion", "Na+", "SampleModel", "Sam123", overwrite=True)
+        """
+        if root_class_name is None and root_name is None:
+            new_path_dir = self.prepare_path(asset_class_name, asset_name)
+        elif root_class_name is None or root_name is None:
+            err_msg = (
+                f"Provided root_class_name {root_class_name} and root_name {root_name}"
+                " are invalid, expected both None or both valid str"
+            )
+            raise ValueError(err_msg)
+        else:
+            new_path_dir = self.prepare_nested_path(asset_class_name, asset_name, root_class_name,
+                                                    root_name)
+        old_paths = self.locate(asset_class_name, asset_name)
+        new_paths = self._compose_new_paths(asset_class_name, asset_name, old_paths, new_path_dir)
+        move_orders = self._compose_and_validate_orders(old_paths, new_paths, overwrite=overwrite)
+
+        # if exception is raised here, need to add an appropriate check
+        # in _compose_orders for all move_orders before actually moving
+        for full_path, new_full_path in move_orders:
+            shutil.move(full_path, new_full_path)
 
     def export(
         self,
@@ -200,156 +605,6 @@ class BaseFileManager:
             if delete_flag:
                 order_to.unlink()
             shutil.copyfile(order_from, order_to)
-
-    def prepare_path(self, asset_class_name: str, asset_name: str) -> Path:
-        """Create and return the directory path for storing an asset.
-
-        Creates the necessary directory structure for a new asset if it does not
-        already exist. Assets are organized by their pluralized class name and
-        asset name: `AssetType/AssetName/`.
-
-        Parameters
-        ----------
-        asset_class_name : str
-            The singular asset class name (e.g., "Ion", "Component").
-        asset_name : str
-            The specific name of the asset.
-
-        Returns
-        -------
-        Path
-            The absolute path to the asset directory, created if it did not exist.
-
-        Examples
-        --------
-        >>> fm = BaseFileManager()
-        >>> path = fm.prepare_path("Ion", "Na+")
-        >>> path.exists()
-        True
-        """
-        asset_path = self._items_root / asset_class_name / asset_name
-        asset_path.mkdir(exist_ok=True, parents=True)
-        return asset_path
-
-    def copy_from_custom(
-        self, asset_class_name: str, asset_name: str, paths: Iterable[Path | str]
-    ) -> None:
-        """Import files from external locations into the asset directory.
-
-        Copies files from external paths into the asset's directory structure.
-        Creates the asset directory if it doesn't exist and validates that all
-        source paths are valid files before copying. Every path stem is reset
-        to asset_name (DOPC_aligned.gro -> DOPC.gro)
-
-        Parameters
-        ----------
-        asset_class_name : str
-            The singular asset class name (e.g., "Ion", "Component").
-        asset_name : str
-            The specific name of the asset.
-        paths : Iterable[Path | str]
-            An iterable of file paths to copy into the asset directory.
-
-        Returns
-        -------
-        None
-
-        Raises
-        ------
-        ValueError
-            If any provided path is invalid or not a file.
-
-        Examples
-        --------
-        >>> fm = BaseFileManager()
-        >>> fm.copy_from_custom("Ion", "Na+", ["/path/to/params.itp"])
-        >>> fm.copy_from_custom("Component", "water", [Path("/external/water.itp")])
-        """
-        asset_path = self.prepare_path(asset_class_name, asset_name)
-
-        for path in map(Path, paths):
-            full_path = path.resolve()
-            if not full_path.exists() or not full_path.is_file():
-                err_msg = f"`{full_path}` is an invalid path."
-                raise ValueError(err_msg)
-
-            # itp files of components have to be copied as <name>.itp
-            # to be included in the topology file
-            if asset_class_name in {"Component", "Lipid", "Surfactant"}:
-                name = asset_name + full_path.suffix
-                new_path = asset_path / name
-            else:
-                new_path = asset_path / full_path.name
-
-            if new_path != full_path:
-                shutil.copyfile(full_path, new_path)
-
-    def move_from_custom(
-        self, asset_class_name: str, asset_name: str, old_paths: Iterable[Path]
-    ) -> None:
-        """Move files from external locations into the asset directory.
-
-        Moves files from external paths into the asset's directory structure.
-        Creates the asset directory if it doesn't exist and validates that all
-        source paths are valid files before moving. Raises errors if destination
-        files already exist or if source files are invalid. Every path stem is reset
-        to asset_name (DOPC_aligned.gro -> DOPC.gro)
-
-        Parameters
-        ----------
-        asset_class_name : str
-            The singular asset class name (e.g., "Ion", "Component").
-        asset_name : str
-            The specific name of the asset.
-        old_paths : Iterable[Path]
-            An iterable of file paths to move into the asset directory.
-
-        Returns
-        -------
-        None
-
-        Raises
-        ------
-        ValueError
-            If any provided path is invalid, does not exist, or is not a file.
-        FileExistsError
-            If a destination file already exists in the asset directory.
-
-        Examples
-        --------
-        >>> fm = BaseFileManager()
-        >>> fm.move_from_custom("Ion", "Na+", [Path("/path/to/params.itp")])
-        """
-        move_orders = []
-        new_path = self.prepare_path(asset_class_name, asset_name)
-        for full_path in old_paths:
-            # itp files of components have to be copied as <name>.itp
-            # to be included in the topology file
-            if asset_class_name in {"Component", "Lipid", "Surfactant"}:
-                name = asset_name + full_path.suffix
-                new_full_path = new_path / name
-            new_full_path = new_path / full_path.name
-
-            if new_full_path == full_path:
-                continue
-            if new_full_path.exists() and new_full_path.samefile(full_path):
-                continue
-
-            if not full_path.exists():
-                err_msg = f"Provided `{full_path}` to move does not exist."
-                raise ValueError(err_msg)
-            if not full_path.is_file():
-                err_msg = f"Provided `{full_path}` to move is not a file."
-                raise ValueError(err_msg)
-            if new_full_path.exists():
-                err_msg = f"Path `{new_full_path}` already exists in {self}"
-                raise FileExistsError(err_msg)
-            move_orders.append((full_path, new_full_path))
-
-        # if exception is raised here, need to add an appropriate check
-        # for all move_orders before moving
-        for full_path, new_full_path in move_orders:
-            shutil.move(full_path, new_full_path)
 
     def setup_sample_model(self, structure_path: Path) -> Path:
         """Prepare a temporary directory with topology and structure files for
@@ -547,9 +802,9 @@ class AppFileManager(BaseFileManager):
         Property returning a tuple of registered project paths.
     sync_projects()
         Synchronize project index with actual filesystem state.
-    load_asset_from_lib(asset_class_name, asset_name)
-        Load an asset from the library into temporary storage.
-    save_asset_to_lib(asset_class_name, record_data, overwrite=False)
+    get_asset_record(asset_class_name, asset_name)
+        Retrieve asset record data from the library index.
+    register_asset_in_lib(asset_class_name, asset_name, ser_data=None, overwrite=False)
         Save a custom asset to the local asset library.
     delete_asset_from_lib(asset_class_name, asset_name)
         Remove an asset from the library.
@@ -619,6 +874,8 @@ class AppFileManager(BaseFileManager):
         if hasattr(self, "_initialized") and self._initialized:
             return
 
+        super().__init__()
+
         if app_path is not None:
             self.app_path = Path(app_path)
         else:
@@ -626,12 +883,13 @@ class AppFileManager(BaseFileManager):
         self.app_path = self.app_path.resolve()
         self.app_path.mkdir(exist_ok=True, parents=True)
 
-        self._items_root = self.app_path / "Temp"
-        self._items_root.mkdir(exist_ok=True, parents=True)
         self.default_proj_path = self.app_path / "Projects"
         self.default_proj_path.mkdir(exist_ok=True, parents=True)
         self.local_assets_path = self.app_path / "LocalAssets"
         self.local_assets_path.mkdir(exist_ok=True, parents=True)
+
+        self._items_root = self.app_path / "Temp"
+        self._items_root.mkdir(exist_ok=True, parents=True)
 
         proj_index_file_name = "proj_index.yml"
         self._project_index_path = self.default_proj_path / proj_index_file_name
@@ -836,154 +1094,157 @@ class AppFileManager(BaseFileManager):
         self._project_index = synced_index
         self._save_project_index()
 
-    def load_asset_from_lib(self, asset_class_name: str, asset_name: str) -> AssetRecord:
-        """Load an asset from the library into temporary storage.
+    def get_asset_record(self, asset_class_name: str, asset_name: str) -> AssetRecord:
+        """Retrieve asset record data from the library index.
 
-        Retrieves an asset from the asset library and copies all its files to the
-        temporary directory. This is useful for staging assets that will be used in
-        analysis workflows. Returns metadata about the loaded asset with updated
-        file paths pointing to the temporary copies.
+        Looks up an asset in the library and returns its record. If the library entry
+        contains a ``ser_data`` field pointing to a serialized YAML file, the full
+        record is loaded from that file. Otherwise a record with only ``name`` and ``paths``
+        is returned. File staging is not performed here — callers are responsible for making
+        files available via ``fork_from_custom`` (or equivalent) when needed.
 
         Parameters
         ----------
         asset_class_name : str
             The singular asset class name (e.g., "Ion", "Solvent", "ForceField").
         asset_name : str
-            The specific name of the asset to load from the library.
+            The specific name of the asset to retrieve from the library.
 
         Returns
         -------
-        dict[str, Any]
-            A deep copy of the asset's metadata dictionary containing:
-            - name: str - The asset name
-            - paths: list[Path] - Updated list of paths to copied files in temp directory
-            - Other metadata fields from the asset library
+        AssetRecord
+            A copy of the index entry with ``ser_data`` resolved:
+
+            - If ``ser_data`` is present and the file exists: the index entry with
+              the ``ser_data`` path string replaced by the loaded dict (the full
+              serialized state written by ``register_asset_in_lib``).
+            - Otherwise: the index entry with ``ser_data`` removed, containing at
+              minimum ``name`` and ``paths``.
 
         Raises
         ------
         LookupError
-            If the asset is not found in the library or if the index contains
-            invalid file paths.
+            If the asset is not found in the library.
 
         Notes
         -----
-        - Creates the asset directory in the temporary (Temp) directory if needed
-        - Copies all asset files from the library to the temporary location
-        - Returns paths point to the newly copied files, not originals
-        - Asset metadata is deep copied to prevent external modification
+        - If ``ser_data`` points to a missing file, an error is logged and the
+          ``ser_data`` key is dropped from the returned record.
+        - The returned dict is a deep copy of index data; modifying it does not affect
+          the library.
 
         Examples
         --------
         >>> sfm = AppFileManager()
-        >>> asset_data = sfm.load_asset_from_lib("Ion", "Na+")
-        >>> print(asset_data['name'])
+        >>> record = sfm.get_asset_record("Ion", "Na+")
+        >>> print(record['name'])
         'Na+'
-        >>> print(asset_data['paths'])
-        [PosixPath('/home/user/.local/share/Shapespyer/Temp/Ion/Na+/params.itp')]
         """
         meta_data = self._assets_lib.find(self.to_asset_type(asset_class_name), name=asset_name)
         if not meta_data:
-            err_msg = f"Asset with the name {asset_name} not available"
+            err_msg = f"Asset with the name {asset_name} was not found in the asset library."
             raise LookupError(err_msg)
-
-        asset_path = self.prepare_path(asset_class_name, asset_name)
-
-        new_paths = []
-        for path in map(Path, meta_data.get("paths", [])):
-            if not path.exists() or not path.is_file():
-                err_msg = f"Faulty Index data: `{path}` is an invalid path."
-                raise LookupError(err_msg)
-            new_path = asset_path / path.name
-            shutil.copyfile(path, new_path)
-            new_paths.append(new_path)
-
         asset_data = deepcopy(meta_data)
-        asset_data["paths"] = new_paths
+
+        if "ser_data" in asset_data:
+            path = Path(asset_data["ser_data"])
+            if path.is_file():
+                with path.open("r", encoding="utf-8") as fstream:
+                    asset_data["ser_data"] = yaml.safe_load(fstream)
+            else:
+                err_msg = f"Could not find serialized {asset_class_name} {asset_name} data file."
+                logger.error(err_msg)
+                del asset_data["ser_data"]
+
         return asset_data
 
-    def save_asset_to_lib(
-        self, asset_class_name: str, record_data: dict[str, Any], *, overwrite: bool = False
-    ) -> dict[str, Any]:
+    def register_asset_in_lib(
+        self,
+        asset_class_name: str,
+        asset_name: str,
+        ser_data: Mapping[str, Any] | None = None,
+        *,
+        overwrite: bool = False
+    ) -> None:
         """Save a custom asset to the local asset library.
 
-        Saves a user-created or modified asset to the local asset library by copying
-        its files to the LocalAssets directory and registering it in the asset index.
-        The asset metadata is updated with the new file paths in the local library.
+        Copies the asset's currently located files into ``LocalAssets/<type>/<name>/``
+        and adds the record to the asset library index. When ``ser_data`` is provided
+        it is also written to ``ser_data.yaml`` in the same directory and referenced
+        from the index entry so that ``get_asset_record`` can return the full
+        serialized state on the next lookup.
 
         Parameters
         ----------
         asset_class_name : str
             The singular asset class name (e.g., "Ion", "Component", "ForceField").
-        record_data : dict[str, Any]
-            Asset metadata dictionary containing:
-            - name: str - The asset name (required)
-            - paths: list[Path | str] - List of file paths to save (required)
-            - Other metadata fields to preserve in the library
+        asset_name : str
+            The name of the asset to register. Its files are looked up via
+            ``locate(asset_class_name, asset_name)`` and copied into the library.
+        ser_data : Mapping[str, Any] or None, optional
+            Full serialized state of the asset (e.g., the output of ``to_dict()``).
+            When provided, written verbatim to ``ser_data.yaml`` and referenced from
+            the index entry. When omitted (default), no ``ser_data.yaml`` is created
+            and ``get_asset_record`` will return only ``name`` and ``paths``.
         overwrite : bool, optional
-            If True, overwrites an existing asset with the same name.
-            If False (default), raises ValueError if asset already exists.
+            If True, replaces an existing library entry with the same name.
+            If False (default), raises ValueError if the name is already registered.
 
         Returns
         -------
-        dict[str, Any]
-            A deep copy of the asset metadata with updated paths pointing to
-            the newly saved files in the LocalAssets directory.
+        None
 
         Raises
         ------
+        TypeError
+            If ``asset_name`` is not a string.
         ValueError
-            If asset name is invalid, no paths are provided, or asset already
-            exists and overwrite is False.
+            If the asset has no located paths.
+        PermissionError
+            If the asset name is already registered and ``overwrite`` is False
+            (raised by the underlying asset index when the entry is added).
 
         Notes
         -----
-        - Creates LocalAssets directory structure if it doesn't exist
-        - Files are copied (not moved) from their original locations
-        - Asset is registered in the Assets library index for persistence
-        - LocalAssets are included in available_assets property
-        - Returned paths point to the copied files in LocalAssets, not originals
+        - All files land in a single per-asset directory: ``LocalAssets/<type>/<name>/``
+        - The asset's files must be locatable via ``locate`` at call time
+        - The caller is expected to reject duplicate names up front (see
+          ``BaseAsset.save``); this method does not pre-check the library
 
         Examples
         --------
         >>> sfm = AppFileManager()
-        >>> asset_data = {
-        ...     'name': 'custom_ion',
-        ...     'paths': [Path('/tmp/ion.itp')],
-        ...     'charge': '+1'
-        ... }
-        >>> saved = sfm.save_asset_to_lib('Ion', asset_data)
-        >>> print(saved['paths'])
-        [PosixPath('/home/user/.local/share/Shapespyer/LocalAssets/ions/custom_ion/ion.itp')]
+        >>> sfm.register_asset_in_lib('Ion', 'custom_ion')
+
+        >>> ser = {'dtype': 'Ion', 'module': 'shapes.project.core.assets', 'data': {}}
+        >>> sfm.register_asset_in_lib('Ion', 'custom_ion', ser, overwrite=True)
         """
-        local_asset = deepcopy(record_data)
-        asset_name: str = local_asset["name"]
+        paths = self.locate(asset_class_name, asset_name)
         asset_type = self.to_asset_type(asset_class_name)
 
         if not isinstance(asset_name, str):
             err_msg = f"Invalid name {asset_name}"
             raise TypeError(err_msg)
 
-        if not overwrite and self._assets_lib.find(asset_type, name=asset_name):
-            err_msg = f"Asset with he name {asset_name} is already present"
-            raise ValueError(err_msg)
-
-        if not local_asset.get("paths"):
+        if not paths:
             err_msg = f"Nothing to save for asset {asset_name}"
             raise ValueError(err_msg)
 
-        new_paths = []
-        for path in map(Path, local_asset["paths"]):
-            new_path = self.local_assets_path / asset_type / asset_name
-            new_path.mkdir(exist_ok=True, parents=True)
-            new_full_path = new_path / path.name
-            shutil.copyfile(path, new_full_path)
-            new_paths.append(new_full_path)
+        new_path = self.local_assets_path / asset_type / asset_name
+        new_path.mkdir(exist_ok=True, parents=True)
 
-        local_asset["paths"] = new_paths
+        local_asset = {
+            "name": asset_name,
+            "paths": paths,
+        }
+
+        if ser_data is not None:
+            new_ser_data_path = new_path / "ser_data.yaml"
+            with new_ser_data_path.open("w", encoding="utf-8") as fstream:
+                yaml.dump(ser_data, fstream)
+            local_asset["ser_data"] = new_ser_data_path
 
         self._assets_lib.add_asset_to_index(asset_type, local_asset, overwrite=overwrite)
-
-        return local_asset
 
     def delete_asset_from_lib(self, asset_class_name: str, asset_name: str) -> None:
         """Remove an asset from the library.
@@ -1224,12 +1485,17 @@ class AppFileManager(BaseFileManager):
         >>> # Removes only the temporary Na+ ion asset
         """
         if asset_class_name is None and asset_name is None:
-            shutil.rmtree(self._items_root)
+            if self._items_root.exists():
+                shutil.rmtree(self._items_root)
             self._items_root.mkdir()
         elif asset_name is None and asset_class_name is not None:
-            shutil.rmtree(self._items_root / asset_class_name)
+            asset_class_path = self._items_root / asset_class_name
+            if asset_class_path.exists():
+                shutil.rmtree(asset_class_path)
         elif asset_name is not None and asset_class_name is not None:
-            shutil.rmtree(self._items_root / asset_class_name / asset_name)
+            asset_path = self._items_root / asset_class_name / asset_name
+            if asset_path.exists():
+                shutil.rmtree(asset_path)
 
 
 class ProjectFileManager(BaseFileManager):
@@ -1240,19 +1506,31 @@ class ProjectFileManager(BaseFileManager):
     and automatically registers itself with the AppFileManager. It organizes assets by
     type within the project and provides functionality for staging analysis workflows.
 
+    The LocalAssets library is application-level: rather than owning one, a project
+    reaches the AppFileManager's library through ``_system_files`` (see the
+    ``local_assets_path`` property). The ``asset_registry`` is the project's own and
+    tracks where this project's files live; the inherited ``fork_nested_to_lib``
+    forks those files into the application library while updating this registry.
+
     Attributes
     ----------
     _items_root : Path
         Root directory of the managed project.
     _system_files : AppFileManager
         Reference to the singleton AppFileManager for system-level operations.
+    asset_registry : dict[tuple[str, str], Path]
+        The project's own map of (class name, name) to a staged asset directory.
 
     Methods
     -------
     __init__(path=None)
         Initialize a new or existing project with optional custom path.
+    local_assets_path
+        Property exposing the AppFileManager's LocalAssets library directory.
     move_all(new_path)
         Move the entire project to a new location and update the system index.
+    save_project(meta_data)
+        Persist project metadata to disk as project.yaml.
     stage_equilibration(sample_model_name)
         Prepare analysis directory with topology files and configuration for
         MD simulations.
@@ -1267,8 +1545,8 @@ class ProjectFileManager(BaseFileManager):
         Export asset files to external destination.
     prepare_path(asset_class_name, asset_name)
         Create and return asset directory path.
-    copy_from_custom(asset_class_name, asset_name, paths)
-        Import files from external locations.
+    fork_from_custom(asset_class_name, asset_name, old_paths)
+        Import (copy) files from external locations and update the registry.
     move_from_custom(asset_class_name, asset_name, old_paths)
         Move files from external locations.
     setup_sample_model(structure_path)
@@ -1337,6 +1615,7 @@ class ProjectFileManager(BaseFileManager):
         PosixPath('/custom/projects/my_project')
         """
         self._system_files = AppFileManager()
+        self.asset_registry: dict[tuple[str, str], Path] = {}
         if path is not None:
             self._items_root = Path(path)
         else:
@@ -1349,6 +1628,21 @@ class ProjectFileManager(BaseFileManager):
     @property
     def project_path(self) -> Path:
         return self._items_root
+
+    @property
+    def _meta_data_path(self) -> Path:
+        return self._items_root / "project.yaml"
+
+    @property
+    def local_assets_path(self) -> Path:
+        """The application-level LocalAssets library directory.
+
+        The library is owned by the AppFileManager, so a project reaches it through
+        ``_system_files``. The inherited ``fork_nested_to_lib`` uses this to copy
+        project files into the shared library while still updating this project's
+        own ``asset_registry``.
+        """
+        return self._system_files.local_assets_path
 
     def move_all(self, new_path: Path | str) -> None:
         """Move the entire project to a new location and update the system index.
@@ -1406,6 +1700,34 @@ class ProjectFileManager(BaseFileManager):
         self._system_files.update_project_path(new_path, self._items_root)
         self._items_root = new_path
         shutil.rmtree(old_path)
+
+    def save_project(self, meta_data: Mapping[str, Any]) -> None:
+        """Persist project metadata to disk in YAML format.
+
+        Writes the provided metadata dictionary to a ``project.yaml`` file in the
+        project root directory, overwriting any existing file.
+
+        Parameters
+        ----------
+        meta_data : Mapping[str, Any]
+            Arbitrary project metadata to serialize. Must be YAML-serializable.
+
+        Returns
+        -------
+        None
+        """
+        with self._meta_data_path.open("w", encoding="utf-8") as fstream:
+            yaml.dump(meta_data, fstream)
+
+    @staticmethod
+    def load_project(path: Path) -> dict[str, Any]:
+        project_data_path = path / "project.yaml"
+        if project_data_path.is_file():
+            with project_data_path.open("r", encoding="utf-8") as fstream:
+                return yaml.safe_load(fstream)
+        else:
+            err_msg = "Could not find serialized project data"
+            raise FileExistsError(err_msg)
 
     def stage_equilibration(self, sample_model_name: str) -> Path:
         """Prepare analysis directory with topology files and configuration for

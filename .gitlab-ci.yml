@@ -1,7 +1,7 @@
 variables:
   PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
   UV_VERSION: "0.8.15"
-  PYTHON_VERSION: "3.10"
+  PYTHON_VERSION: "3.13"
   # GitLab CI creates a separate mountpoint for the build directory,
   # so we need to copy instead of using hard links.
   UV_LINK_MODE: copy

@@ -1,5 +1,5 @@
 from typing import Any
-
+import json
 import pytest
 
 from shapes.basics.input import InputParser
@@ -66,3 +66,46 @@ class TestInputParser:
     )
     def test_list_of_floats(self, input_string: str, expected: list[Any]):
         assert expected == InputParser.list_of_floats(input_string)
+
+    def test_cli_overrides_prot_json(self, tmp_path):
+        placement_json = tmp_path / "protein_placement.json"
+
+        placement_json.write_text(
+            json.dumps(
+                {
+                    "structure": "json_protein.pdb",
+                    "theta": 90.0,
+                    "phi": 0.0,
+                    "zshift": 0.0,
+                }
+            ),
+            encoding="utf-8",
+        )
+
+        opts = InputParser().parseCLI(
+            [
+                "shape",
+                "-i",
+                "input.pdb",
+                "-o",
+                "out",
+                "-s",
+                "bilayer",
+                "--prot-json",
+                str(placement_json),
+                "--prot",
+                "cli_protein.pdb",
+                "--theta",
+                "45",
+                "--alpha",
+                "30",
+                "--prot-zshift",
+                "2.0",
+            ]
+        )
+
+        assert opts.input.protein_placement_json == str(placement_json)
+        assert opts.input.protein_files == ["cli_protein.pdb"]
+        assert opts.angle.theta == 45.0
+        assert opts.angle.alpha == 30.0
+        assert opts.input.protein_zshift == 2.0

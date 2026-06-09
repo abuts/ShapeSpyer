@@ -286,25 +286,10 @@ class InputParser(object):
                 f"Got inp_path = '{options.input.path}';"
                 f" out_path = '{options.output.path}'"
             )
-
         if args.inp:
             options.input.file = args.inp.strip()
-            # read list of protein files after the "--prot" flag
-            if getattr(args, "prot", False):
-                options.input.protein_files = [
-                    item.strip()
-                    for item in args.prot.split(",")
-                    if item.strip()
-                ]
-                logger.info(f"Given protein files = {options.input.protein_files}")
 
-            if getattr(args, "prot_zshift", False):
-                options.input.protein_zshift = float(args.prot_zshift.strip())
-                logger.info(
-                    f"Given protein_zshift = {args.prot_zshift} "
-                    f"({options.input.protein_zshift})"
-                )
-
+            # Read placement JSON first 
             if getattr(args, "prot_json", False):
                 options.input.protein_placement_json = args.prot_json
 
@@ -316,6 +301,29 @@ class InputParser(object):
                 options.angle.alpha = float(placement["phi"])
                 options.input.protein_zshift = float(placement["zshift"])
 
+                logger.info(
+                    f"Loaded protein placement from JSON: {args.prot_json}"
+                )
+
+            # Explicit CLI options override JSON values
+            if getattr(args, "prot", False):
+                options.input.protein_files = [
+                    item.strip()
+                    for item in args.prot.split(",")
+                    if item.strip()
+                ]
+                logger.info(
+                    f"Given protein files = {options.input.protein_files}"
+                )
+
+            if getattr(args, "prot_zshift", False):
+                options.input.protein_zshift = float(
+                    args.prot_zshift.strip()
+                )
+                logger.info(
+                    f"Given protein_zshift = {args.prot_zshift} "
+                    f"({options.input.protein_zshift})"
+                )
 
         if args.out:
             fout = args.out.strip()

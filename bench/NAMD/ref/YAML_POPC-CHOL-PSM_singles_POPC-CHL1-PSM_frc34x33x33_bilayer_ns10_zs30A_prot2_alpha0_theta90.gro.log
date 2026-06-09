@@ -199,7 +199,7 @@ DEBUG: functions.py.get_maxs::
     get_maxs(2): Max(z) = 7.971 @ [29]
 
 DEBUG: functions.py.wrap::
-    function readInMols() took: 0.00206 seconds
+    function readInMols() took: 0.00216 seconds
 
 INFO: utils.py._read_protein_gro::
     Read protein input 'inp/peptide.gro' as 'PROT1'
@@ -244,7 +244,7 @@ DEBUG: functions.py.get_maxs::
     get_maxs(2): Max(z) = 7.489 @ [27]
 
 DEBUG: functions.py.wrap::
-    function readInMols() took: 0.00065 seconds
+    function readInMols() took: 0.00066 seconds
 
 INFO: utils.py._read_protein_gro::
     Read protein input 'inp/peptide2.gro' as 'PROT2'
@@ -330,7 +330,7 @@ INFO: utils.py._calc_mols_num::
     Molecule distribution = [68, 66, 66, 1, 1]
 
 DEBUG: functions.py.wrap::
-    function refresh() took: 0.03068 seconds
+    function refresh() took: 0.03104 seconds
 
 WARNING! utils.py.__init__::
     MolSys failed to reset mass (a.u.) of all 22790 atoms -> 22790.0 (isMassElems = False)
@@ -339,19 +339,19 @@ INFO: protomoleculeset.py.updateRvecs::
     Skipping 'undo PBC' for molecules in set 'POPC': box = None & isMolSetPBC = False & isMolPBC = False
 
 DEBUG: functions.py.wrap::
-    function updateRvecs() took: 0.01172 seconds
+    function updateRvecs() took: 0.01191 seconds
 
 INFO: protomoleculeset.py.updateRvecs::
     Skipping 'undo PBC' for molecules in set 'CHL1': box = None & isMolSetPBC = False & isMolPBC = False
 
 DEBUG: functions.py.wrap::
-    function updateRvecs() took: 0.00637 seconds
+    function updateRvecs() took: 0.00650 seconds
 
 INFO: protomoleculeset.py.updateRvecs::
     Skipping 'undo PBC' for molecules in set 'PSM': box = None & isMolSetPBC = False & isMolPBC = False
 
 DEBUG: functions.py.wrap::
-    function updateRvecs() took: 0.01070 seconds
+    function updateRvecs() took: 0.01077 seconds
 
 INFO: protomoleculeset.py.updateRvecs::
     Skipping 'undo PBC' for molecules in set 'PROT1': box = None & isMolSetPBC = False & isMolPBC = False
@@ -363,10 +363,10 @@ INFO: protomoleculeset.py.updateRvecs::
     Skipping 'undo PBC' for molecules in set 'PROT2': box = None & isMolSetPBC = False & isMolPBC = False
 
 DEBUG: functions.py.wrap::
-    function updateRvecs() took: 0.00011 seconds
+    function updateRvecs() took: 0.00012 seconds
 
 DEBUG: functions.py.wrap::
-    function updateRvecs() took: 0.02939 seconds
+    function updateRvecs() took: 0.02979 seconds
 
 INFO: utils.py.place::
     MolSys initial Rcom = Vec3[2.7834624, 2.74415926, 0.00112228]
@@ -390,34 +390,34 @@ INFO: protomoleculeset.py.updateRvecs::
     Undoing PBC for molecules in set 'POPC': box = [5.         5.         4.49620575] & isMolSetPBC = False & isMolPBC = True
 
 DEBUG: functions.py.wrap::
-    function updateRvecs() took: 0.04270 seconds
+    function updateRvecs() took: 0.04310 seconds
 
 INFO: protomoleculeset.py.updateRvecs::
     Undoing PBC for molecules in set 'CHL1': box = [5.         5.         4.49620575] & isMolSetPBC = False & isMolPBC = True
 
 DEBUG: functions.py.wrap::
-    function updateRvecs() took: 0.02317 seconds
+    function updateRvecs() took: 0.02326 seconds
 
 INFO: protomoleculeset.py.updateRvecs::
     Undoing PBC for molecules in set 'PSM': box = [5.         5.         4.49620575] & isMolSetPBC = False & isMolPBC = True
 
 DEBUG: functions.py.wrap::
-    function updateRvecs() took: 0.03891 seconds
+    function updateRvecs() took: 0.03953 seconds
 
 INFO: protomoleculeset.py.updateRvecs::
     Undoing PBC for molecules in set 'PROT1': box = [5.         5.         4.49620575] & isMolSetPBC = False & isMolPBC = True
 
 DEBUG: functions.py.wrap::
-    function updateRvecs() took: 0.00154 seconds
+    function updateRvecs() took: 0.00156 seconds
 
 INFO: protomoleculeset.py.updateRvecs::
     Undoing PBC for molecules in set 'PROT2': box = [5.         5.         4.49620575] & isMolSetPBC = False & isMolPBC = True
 
 DEBUG: functions.py.wrap::
-    function updateRvecs() took: 0.00043 seconds
+    function updateRvecs() took: 0.00044 seconds
 
 DEBUG: functions.py.wrap::
-    function updateRvecs() took: 0.10685 seconds
+    function updateRvecs() took: 0.10800 seconds
 
 INFO: utils.py._move_structure::
     MolSys *PBC* Rcom = Vec3[-0.12418588, -0.03507367, 0.00112228]
@@ -437,34 +437,34 @@ INFO: protomoleculeset.py.updateRvecs::
     Undoing PBC for molecules in set 'POPC': box = [5.         5.         4.49620575] & isMolSetPBC = False & isMolPBC = True
 
 DEBUG: functions.py.wrap::
-    function updateRvecs() took: 0.04284 seconds
+    function updateRvecs() took: 0.04288 seconds
 
 INFO: protomoleculeset.py.updateRvecs::
     Undoing PBC for molecules in set 'CHL1': box = [5.         5.         4.49620575] & isMolSetPBC = False & isMolPBC = True
 
 DEBUG: functions.py.wrap::
-    function updateRvecs() took: 0.02375 seconds
+    function updateRvecs() took: 0.02355 seconds
 
 INFO: protomoleculeset.py.updateRvecs::
     Undoing PBC for molecules in set 'PSM': box = [5.         5.         4.49620575] & isMolSetPBC = False & isMolPBC = True
 
 DEBUG: functions.py.wrap::
-    function updateRvecs() took: 0.03950 seconds
+    function updateRvecs() took: 0.03982 seconds
 
 INFO: protomoleculeset.py.updateRvecs::
     Undoing PBC for molecules in set 'PROT1': box = [5.         5.         4.49620575] & isMolSetPBC = False & isMolPBC = True
 
 DEBUG: functions.py.wrap::
-    function updateRvecs() took: 0.00161 seconds
+    function updateRvecs() took: 0.00158 seconds
 
 INFO: protomoleculeset.py.updateRvecs::
     Undoing PBC for molecules in set 'PROT2': box = [5.         5.         4.49620575] & isMolSetPBC = False & isMolPBC = True
 
 DEBUG: functions.py.wrap::
-    function updateRvecs() took: 0.00045 seconds
+    function updateRvecs() took: 0.00043 seconds
 
 DEBUG: functions.py.wrap::
-    function updateRvecs() took: 0.10826 seconds
+    function updateRvecs() took: 0.10836 seconds
 
 DEBUG: utils.py._move_structure::
     MolSys *PBC* Rcom = Vec3[0.03294193, 0.0741104, -0.00674499]
@@ -558,4 +558,4 @@ DEBUG: iogro.py.writeOutMols::
     File './YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90.gro' successfully written: lines = 22793, nmols = 202, natms = 22790 / 22790
 
 DEBUG: functions.py.wrap::
-    function writeOutMols() took: 0.21378 seconds
+    function writeOutMols() took: 0.21483 seconds

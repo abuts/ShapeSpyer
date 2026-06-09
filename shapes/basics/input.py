@@ -108,25 +108,16 @@ class InputParser(object):
         ("--dbcis",): {"help": help.CIS},
         ("--alignz",): {"action": "store_true", "help": help.ALIGNZ},
         ("--dnames",): {"help": help.DNAMES},
-        ("--protein",): {
-            "help": (
-                "Protein PDB/GRO file(s) to add to membrane systems. "
-                "Use comma-separated list, e.g. --protein prot1.pdb,prot2.gro"
-                    ),
-        },
-        ("--protein-zshift",): {
-            "help": "Shift protein center along Z relative to membrane midplane, in nm.",
-        },
-        ("--protein-placement-json",): {
-            "help": "JSON file containing protein structure, theta, phi and zshift.",
-        },
+        ("--prot",): {"help": help.PROT,},
+        ("--prot-zshift",): {"help": help.PROT_ZSHIFT,},
+        ("--prot-json",): {"help": help.PROT_JSON,},
     }
     SHAPE_ARGS = [
         "--yaml", "--verbose", "--dio", "--box", "--inp", "--out", "--xout", "--molids", 
         "--rnames", "--resnames", "--stype", "--lring", "--turns", "--fill", "--nmols",
         "--mint", "--mext", "--dmin", "--rmin", "--layers", "--frc", "--fracs", "--sbuff", 
         "--origin", "--offset", "--alpha", "--theta", "--nside", "--zsep", "--ldpd", 
-        "--fxz", "--rev", "--nl", "--rcut", "--protein", "--protein-zshift", "--protein-placement-json",
+        "--fxz", "--rev", "--nl", "--rcut", "--prot", "--prot-zshift", "--prot-json",
     ]  # fmt: skip
     SMILES_ARGS = [
         "--yaml", "--verbose", "--dio", "--inp", "--out", "--xout", "--molids", 
@@ -298,32 +289,32 @@ class InputParser(object):
 
         if args.inp:
             options.input.file = args.inp.strip()
-            # read list of protein files after the "--protein" flag
-            if getattr(args, "protein", False):
+            # read list of protein files after the "--prot" flag
+            if getattr(args, "prot", False):
                 options.input.protein_files = [
                     item.strip()
-                    for item in args.protein.split(",")
+                    for item in args.prot.split(",")
                     if item.strip()
-                    ]
+                ]
                 logger.info(f"Given protein files = {options.input.protein_files}")
-            if getattr(args, "protein_zshift", False):
-                options.input.protein_zshift = float(args.protein_zshift.strip())
+
+            if getattr(args, "prot_zshift", False):
+                options.input.protein_zshift = float(args.prot_zshift.strip())
                 logger.info(
-                    f"Given protein_zshift = {args.protein_zshift} "
+                    f"Given protein_zshift = {args.prot_zshift} "
                     f"({options.input.protein_zshift})"
                 )
-            # parse json
-        if getattr(args, "protein_placement_json", False):
-            options.input.protein_placement_json = args.protein_placement_json
 
-            with open(args.protein_placement_json, "r", encoding="utf-8") as f:
-                placement = json.load(f)
+            if getattr(args, "prot_json", False):
+                options.input.protein_placement_json = args.prot_json
 
-            options.input.protein_files = [placement["structure"]]
-            options.angle.theta = float(placement["theta"])
-            options.angle.alpha = float(placement["phi"])
-            options.input.protein_zshift = float(placement["zshift"])
+                with open(args.prot_json, "r", encoding="utf-8") as f:
+                    placement = json.load(f)
 
+                options.input.protein_files = [placement["structure"]]
+                options.angle.theta = float(placement["theta"])
+                options.angle.alpha = float(placement["phi"])
+                options.input.protein_zshift = float(placement["zshift"])
 
 
         if args.out:

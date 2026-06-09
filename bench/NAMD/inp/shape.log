@@ -1,0 +1,27 @@
+
+INFO: input.py.parseCLI::
+    Verbose mode is ON
+
+ERROR!! shape.py.main::
+    Directory not found: 'inp'
+Traceback (most recent call last):
+  File "/Users/valerialosasso/shapespyer/scripts/shape.py", line 66, in main
+    options = inpPars.parseCLI(argv, options)
+  File "/Users/valerialosasso/shapespyer/shapes/basics/input.py", line 264, in parseCLI
+    return OptionsSerDes.read_validated_yaml(args.yaml.strip())
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/Users/valerialosasso/shapespyer/shapes/basics/options.py", line 2228, in read_validated_yaml
+    return cls.deserialize(saved_options)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/Users/valerialosasso/shapespyer/shapes/basics/options.py", line 2082, in deserialize
+    opts.input.path = input_path
+    ^^^^^^^^^^^^^^^
+  File "/Users/valerialosasso/shapespyer/shapes/basics/options.py", line 1598, in path
+    raise ValueError(f"Directory not found: '{value}'")
+ValueError: Directory not found: 'inp'
+
+ERROR!! shape.py.main::
+    FULL STOP!!!
+
+ERROR!! shape.py.main::
+    Try 'shape --help'

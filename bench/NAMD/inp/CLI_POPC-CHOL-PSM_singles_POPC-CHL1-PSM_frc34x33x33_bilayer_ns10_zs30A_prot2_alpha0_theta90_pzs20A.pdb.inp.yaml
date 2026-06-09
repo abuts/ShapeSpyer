@@ -21,7 +21,7 @@ input:
   protein_files:
   - inp/peptide.pdb
   - inp/peptide2.pdb
-  protein_zshift: 2.0
+  prot_zshift: 2.0
 lattice:
   nlatt:
   - 0

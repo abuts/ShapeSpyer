@@ -20,8 +20,8 @@ input:
   path: inp
   protein_files:
   - inp/peptide.pdb
-  protein_placement_json: inp/protein_placement.json
-  protein_zshift: 0.0
+  prot_json: inp/protein_placement.json
+  prot_zshift: 0.0
 lattice:
   nlatt:
   - 0

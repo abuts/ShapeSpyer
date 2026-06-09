@@ -21,6 +21,7 @@ input:
   protein_files:
   - inp/peptide.gro
   - inp/peptide2.gro
+  protein_placement_json: ''
   protein_zshift: 0.0
 lattice:
   nlatt:

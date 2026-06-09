@@ -20,7 +20,7 @@ input:
   path: inp
   protein_files:
   - inp/peptide.pdb
-  protein_zshift: 2.0
+  prot_zshift: 2.0
 lattice:
   nlatt:
   - 0

@@ -21,7 +21,7 @@ input:
   protein_files:
   - inp/peptide.gro
   - inp/peptide2.gro
-  protein_zshift: 0.0
+  prot_zshift: 0.0
 lattice:
   nlatt:
   - 0

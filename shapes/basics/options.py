@@ -1583,6 +1583,7 @@ class InputOptions:
         self.protein_zshift: float = 0.0
         # add storage for json  
         self.protein_placement_json: str = ""
+        self.protein_lipid_ratio: float = 0.0
 
     @property
     def full_path(self) -> str:
@@ -1977,6 +1978,8 @@ class OptionsSerDes:
                 keys.Input.PROTEIN_FILES: opts.input.protein_files,
                 keys.Input.PROTEIN_ZSHIFT: opts.input.protein_zshift,
                 keys.Input.PROTEIN_PLACEMENT_JSON: opts.input.protein_placement_json,
+                keys.Input.PROTEIN_LIPID_RATIO:
+                    opts.input.protein_lipid_ratio,
             },
             keys.OUTPUT: {
                 keys.Output.PATH: opts.output.path,
@@ -2102,6 +2105,11 @@ class OptionsSerDes:
         opts.input.protein_placement_json = input.get(
         keys.Input.PROTEIN_PLACEMENT_JSON,
         ""
+        )
+        opts.input.protein_lipid_ratio = float(input.get(
+            keys.Input.PROTEIN_LIPID_RATIO,
+            0.0,
+            )
         )
 
         output = options.get(keys.OUTPUT, {})

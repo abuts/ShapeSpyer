@@ -833,6 +833,7 @@ def input_params_options() -> dict[str, Any]:
             "protein_files": [],
             "protein_zshift": 0.0,
             "protein_placement_json": "",
+            "protein_lipid_ratio": 0.0,
         },
         "lattice": {
             "nlatt": [0, 0, 0],
@@ -887,6 +888,12 @@ class TestOptionsSerDes:
         assert vars(default_options.input) == vars(des_output.input)
         assert default_options.output == des_output.output
 
+    def test_protein_lipid_ratio(self):
+        opts = Options()
+        opts.input.protein_lipid_ratio = 0.05
+        data = OptionsSerDes.serialize(opts)
+        opts2 = OptionsSerDes.deserialize(data)
+        assert opts2.input.protein_lipid_ratio == 0.05
 
 @pytest.fixture
 def output_options() -> OutputOptions:

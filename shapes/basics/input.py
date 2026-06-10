@@ -299,7 +299,12 @@ class InputParser(object):
                 options.input.protein_files = [placement["structure"]]
                 options.angle.theta = float(placement["theta"])
                 options.angle.alpha = float(placement["phi"])
-                options.input.protein_zshift = float(placement["zshift"])
+                options.input.protein_zshift = float(placement["zshift"]                )
+                if "protein_lipid_ratio" in placement:
+                    options.input.protein_lipid_ratio = float(
+                        placement["protein_lipid_ratio"]
+                    )
+
 
                 logger.info(
                     f"Loaded protein placement from JSON: {args.prot_json}"

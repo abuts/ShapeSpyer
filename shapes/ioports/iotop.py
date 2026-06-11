@@ -473,6 +473,18 @@ class Topology(ioFile, ABC):
         return names
 
     @property
+    def net_charge(self) -> float:
+        """Net charge of the topology: the sum of per-atom charges.
+
+        Relies on the `Topology` contract that every `atoms` entry carries a
+        per-atom `.charge` (populated by ioports on read). It sums over whatever
+        atoms the topology holds: for a single-component `.itp` that is the
+        molecule's net charge; for a whole-system `.psf` it is the system net
+        charge - the same summation, no special-casing.
+        """
+        return sum(a.charge for a in self.atoms)
+
+    @property
     def atoms(self) -> list[TopAtom]:
         """Get atoms list."""
         return self.parameters.atoms

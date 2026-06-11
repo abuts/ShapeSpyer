@@ -398,6 +398,64 @@ class groFile(ioFile):
         return (ierr == 0)
     # end of readInMolsTot()
 
+    def _scan_species(self) -> None:
+        """Read every species + the cell once via `readInMolsTot`, caching the
+        per-resname molecule counts and the cell volume.
+
+        The heavy lifting (and all the molecule-aware parsing) is `readInMolsTot`'s;
+        the per-resname counts and the volume are then a trivial reduction over the
+        filled `molsinp` MoleculeSets and the populated `simcell`. Cached so that
+        `molecule_counts`, `count_residues` and `cell_volume_nm3` share one read.
+        """
+        if getattr(self, "_species_scanned", False):
+            return
+
+        # AB: local import avoids any module-load-time coupling between iogro and ioframe
+        from shapes.ioports.ioframe import CellParameters
+
+        molsinp: list[MolSet] = []
+        simcell = CellParameters()
+        self.readInMolsTot({
+            "header": [],
+            "molsinp": molsinp,
+            "simcell": simcell,
+            "resnames": ["ALL"],
+            "resids": (0,),
+            "lscale": 1.0,    # .gro is already in nm -> counts/volume come out in nm units
+        })
+
+        self._molecule_counts = {mset.name: mset.nitems for mset in molsinp}
+        self._cell_volume_nm3 = simcell.volume()
+        self._species_scanned = True
+    # end of _scan_species()
+
+    @property
+    def molecule_counts(self) -> dict[str, int]:
+        """Exact per-resname molecule counts, keyed by residue name.
+
+        Replaces the bash `grep -c <name>` substring miscount with an
+        exact-resname reduction over the molecule-aware read.
+        """
+        self._scan_species()
+        return dict(self._molecule_counts)
+    # end of molecule_counts
+
+    def count_residues(self, resname: str) -> int:
+        """Number of molecules of a single species `resname` (0 if absent).
+
+        The one-species reduction behind `molecule_counts`; used as the engine's
+        verify primitive against an output `.gro`.
+        """
+        self._scan_species()
+        return self._molecule_counts.get(resname, 0)
+    # end of count_residues()
+
+    @property
+    def cell_volume_nm3(self) -> float:
+        """Cell volume in nm**3, from `CellParameters.volume()` over the box vectors."""
+        self._scan_species()
+        return self._cell_volume_nm3
+    # end of cell_volume_nm3
 
     @timing
     def readInMols(self, inp_data: dict = None, is_close: bool = True) -> None:

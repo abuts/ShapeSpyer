@@ -67,6 +67,7 @@ dlm-solvate = "scripts.dlm_solvate:main"
 dlm-visualise-dcd = "scripts.dlm_visualise_dcd:main"
 dlm-visualise-vmd = "scripts.dlm_visualise_vmd:main"
 gmx-add-ions-solv = "scripts.bash_cli:gmx_add_ions_solv"
+gmx-add-ions-solv-py = "scripts.gmx_add_ions_solv:main"
 gmx-ana-clusters-for = "scripts.bash_cli:gmx_ana_clusters_for"
 gmx-ana-clusters-prl = "scripts.bash_cli:gmx_ana_clusters_prl"
 gmx-ana-clusters = "scripts.bash_cli:gmx_ana_clusters"
@@ -80,6 +81,7 @@ gmx-equilibrate = "scripts.bash_cli:gmx_equilibrate"
 gmx-posres-gro = "scripts.bash_cli:gmx_posres_gro"
 gmx-run-for = "scripts.bash_cli:gmx_equilibrate"
 gmx-setup-equil = "scripts.bash_cli:gmx_setup_equil"
+gmx-setup-equil-py = "scripts.gmx_setup_equil:main"
 gmx-setup-multi = "scripts.bash_cli:gmx_setup_multi"
 namd-bilayer-calculate-ndens-sld = "scripts.namd_bilayer_calculate_ndens_sld:main"
 namd-bilayer-postprocessing = "scripts.namd_bilayer_postprocessing:main"
@@ -206,6 +208,7 @@ exclude = [
   "shapes/designs/**",
   "shapes/ioports/**",
   "shapes/models/**",
+  "shapes/sim/**",
   "shapes/stage/**",
   # "shapes/project/**",
   "tests/CG/**",
@@ -214,6 +217,8 @@ exclude = [
   "tests/shapes_unit_tests/test_assets_file.py",
   "tests/shapes_unit_tests/project/**",
   "tests/shapes_unit_tests/basics/**",
+  "tests/shapes_unit_tests/ioports/**",
+  "tests/shapes_unit_tests/sim/**",
 ]
 
 

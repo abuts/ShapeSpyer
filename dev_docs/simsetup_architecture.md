@@ -212,22 +212,14 @@ flowchart TD
     F4 --> D4
 
     subgraph SYS["SimulationSystem — engine-agnostic plan + the one action"]
-        P1["molecule_counts {SDS:60, CTA:168}\n← reads INPUT config.gro"]
-        P2["cell_volume_nm3 ← INPUT box"]
-        P3["ions (merge counter-ions+salt by resname, sum)"]
-        P4["basename → 'CTA168-BRA168-wTIP3'"]
-        P5["title → 'CTA (168) with BRA (168) in TIP3'"]
-        V["validate() / issues — ONE gate, all engine-agnostic checks\n• structure parses · box &gt; 0 · components-only\n• per-component: resname in structure · nmol ≥ 1 · single-residue\n  · charged ⇒ counter-ion · counter-ion opposes sign · integer divisibility\n• no duplicate resnames · component/ion clash\n• salt pair net-neutral · pairs ≥ 0 · solute electroneutrality"]
-        SET["setup() — the one action\nVERIFIES: water &gt; 0  ·\noutput solute counts == input molecule_counts"]
+        V["validate() / issues — ONE gate, all engine-agnostic checks\n(reads config.gro for counts &amp; box; derives ions internally)\n• structure parses · box &gt; 0 · components-only\n• per-component: resname in structure · nmol ≥ 1 · single-residue\n  · charged ⇒ counter-ion · counter-ion opposes sign · integer divisibility\n• no duplicate resnames · component/ion clash\n• salt pair net-neutral · pairs ≥ 0 · solute electroneutrality"]
+        SET["setup() — the one action\n(derives molecule_counts, ions, basename, title internally)\nVERIFIES: water &gt; 0  ·\noutput solute counts == input molecule_counts"]
     end
 
-    A1 -->|structure| P1 & P2 & SET
-    DATA --> P3 & P4 & P5 & V & SET
-    P1 --> P3 & P4 & P5 & V
-    P2 --> V
+    A1 -->|structure| V
+    A1 ==>|"input counts (expected)"| SET
+    DATA --> V & SET
     V --> SET
-    P3 & P4 & P5 --> SET
-    P1 ==>|"expected (input counts)"| SET
 
     subgraph ENG["GromacsEngine — injected backend (only place gmx runs; private workdir)"]
         E1["setup_equil(structure, molecules[comp,count], ions, solvent,\nforcefield, title, basename)\nadd_ions → normalize_ion_names → solvate →\nnormalize_solvent_names → _includes (presence-checks source .itp) → render .top"]

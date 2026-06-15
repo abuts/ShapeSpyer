@@ -174,6 +174,79 @@ Pure / testable without any MD engine: `data.py` in full and all of `SimulationS
 `setup()`'s engine calls. Execute (needs the backend): the engine backends and `setup()`'s
 materialisation.
 
+**Data flow (the `gmx-setup-equil` CLI workflow).** CLI names resolve to `toppar/` files, which build
+the `*Data`; `SimulationSystem`'s pure plan surface consumes those plus the input `.gro`; `setup()`
+gates on `validate()`, hands the validated plan to the injected engine, then verifies the engine's
+output against the input counts before returning the two written paths.
+
+```mermaid
+flowchart TD
+    subgraph CLI["CLI interface (what the user types)"]
+        A1["config.gro"]
+        A2["solute_names (SDS,CTA)"]
+        A3["c-ion_names\npositional: NAT,BRA:80\nkeyed: CTA:BRA:charge"]
+        A4["salt_pairs (-1 ⇒ #mols)\nsalt_ion1 / salt_ion2"]
+    end
+
+    subgraph TOP["toppar/ source files — INPUT"]
+        F1["&lt;name&gt;.itp"]
+        F2["&lt;ci&gt;.itp + single-ion&lt;ci&gt;.gro"]
+        F3["&lt;cat/an&gt;.itp + single-ion&lt;cat/an&gt;.gro"]
+        F4["TIP3.itp + spc216.gro\n(fixed solvent default)"]
+    end
+    A2 -->|name→path| F1
+    A3 -->|name→path| F2
+    A4 -->|name→path| F3
+
+    subgraph DATA["*Data value classes (derive resname/charge/atoms via Topology.from_file)"]
+        D1["ComponentData\nresname,charge,atoms + counterion, mode"]
+        D2["IonData (counterion)"]
+        D3["SaltData (cation/anion:IonData + pairs)"]
+        D4["SolventData"]
+        D2 --> D1
+        D2 --> D3
+    end
+    F1 --> D1
+    F2 --> D2
+    F3 --> D3
+    F4 --> D4
+
+    subgraph SYS["SimulationSystem — engine-agnostic plan + the one action"]
+        P1["molecule_counts {SDS:60, CTA:168}\n← reads INPUT config.gro"]
+        P2["cell_volume_nm3 ← INPUT box"]
+        P3["ions (merge counter-ions+salt by resname, sum)"]
+        P4["basename → 'CTA168-BRA168-wTIP3'"]
+        P5["title → 'CTA (168) with BRA (168) in TIP3'"]
+        V["validate() / issues — ONE gate, all engine-agnostic checks\n• structure parses · box &gt; 0 · components-only\n• per-component: resname in structure · nmol ≥ 1 · single-residue\n  · charged ⇒ counter-ion · counter-ion opposes sign · integer divisibility\n• no duplicate resnames · component/ion clash\n• salt pair net-neutral · pairs ≥ 0 · solute electroneutrality"]
+        SET["setup() — the one action\nVERIFIES: water &gt; 0  ·\noutput solute counts == input molecule_counts"]
+    end
+
+    A1 -->|structure| P1 & P2 & SET
+    DATA --> P3 & P4 & P5 & V & SET
+    P1 --> P3 & P4 & P5 & V
+    P2 --> V
+    V --> SET
+    P3 & P4 & P5 --> SET
+    P1 ==>|"expected (input counts)"| SET
+
+    subgraph ENG["GromacsEngine — injected backend (only place gmx runs; private workdir)"]
+        E1["setup_equil(structure, molecules[comp,count], ions, solvent,\nforcefield, title, basename)\nadd_ions → normalize_ion_names → solvate →\nnormalize_solvent_names → _includes (presence-checks source .itp) → render .top"]
+        E2["count_residues(coords, resname)\n— reads OUTPUT .gro"]
+    end
+    SET ==>|"plan + abs paths"| E1
+
+    subgraph OUT["Outputs (only these two files)"]
+        O1["&lt;basename&gt;.gro — solvated, ionized coordinates"]
+        O2["&lt;basename&gt;.top — #include toppar/*.itp + [molecules]"]
+    end
+    E1 --> O1 & O2
+    O1 --> E2
+    E2 ==>|"actual (output counts)"| SET
+
+    PRE["RUN-TIME PREREQUISITE (user-staged, NOT produced)\ntoppar/ holding each #include'd .itp + forcefield.itp,\nbeside &lt;basename&gt;.top for grompp / MD"]
+    O2 -. "#includes resolve against" .-> PRE
+```
+
 ---
 
 ## 5. The real-world tier — the value objects + `SimulationSystem`
@@ -668,32 +741,51 @@ system.salt_molarity                  # ≈ 0.149  (reports the achieved value)
 system.setup(outdir="equil")
 ```
 
-### 7.2 CLI — the bash interface kept intact, built on
+### 7.2 CLI — the bash interface adapted (one deliberate break), built on
 
-The CLIs **don't change the existing interface — they build on it.** The bash scripts' **positional**
-argument grammar is preserved unchanged, so every existing invocation keeps working as-is; what the
-Python adds (a corrected default, an `.itp` cross-check — below) happens *within* that grammar, never by
-altering it. `gmx-setup-equil` takes the `gmx-setup-multi.bsh` arguments verbatim —
-`<config.gro> <solute_names> <solute_atom_nums> [c-ion_names] [salt_pairs_num [salt_ion1 salt_ion2]]` —
-same comma-delimited lists, `name:count` counter-ion syntax, and `-1 ⇒ #molecules` salt sentinel (which
-the CLI **actually implements**, unlike the bash where it was left commented out — resolving `-1`
-against `molecule_counts` before building `SaltData`):
+The CLIs **build on the existing interface** rather than re-deriving it — but the `gmx-setup-equil`
+grammar is **no longer a verbatim copy** of `gmx-setup-multi.bsh`. **One positional was deliberately
+dropped: `solute_atom_nums`** (the bash's arg 3). The bash needed a user-typed atoms-per-molecule to
+compute `NMOLS = NSATM / MATMS`; in Python that number is read straight from the `.itp`
+(`ComponentData.atoms`, §5.1), so the argument is *redundant by construction* — at best a cross-check,
+at worst a silent disagreement with the topology the bash trusted blindly (§8). Keeping it would mean
+asking the user for a value the tool already knows and can verify, so it is removed rather than
+cross-checked-and-kept. The cost is honest: the **trailing positionals shift up by one slot**, so a raw
+bash invocation is *not* drop-in — this is the single intentional grammar break, called out here and in
+§7.3. Everything else (comma-delimited lists, the `-1 ⇒ #molecules` salt sentinel — which the CLI
+**actually implements**, unlike the bash where it was left commented out, resolving `-1` against
+`molecule_counts` before building `SaltData`) is preserved:
 
-```bash
-gmx-setup-equil CTA168.gro CTA 168                       # solute + solvent only
-gmx-setup-equil CTA168.gro CTA 168 BRA                   # + BRA counter-ion, charge-matched (default)
-gmx-setup-equil CTA168.gro CTA 168 BRA 100               # + 100 salt pairs (default NAT/CLA)
-gmx-setup-equil CTA168.gro CTA 168 BRA 100 NAT CLA       # + explicit salt-ion names
-gmx-setup-equil config.gro SDS,CTA 60,40 NAT,BRA         # 2 solutes (comma-delimited lists)
-gmx-setup-equil config.gro SDS,CTA 60,40 NAT,BRA:80 -1   # name:count c-ion; salt -1 ⇒ #molecules
+```
+gmx-setup-equil <config.gro> <solute_names> [c-ion_names] [salt_pairs_num [salt_ion1 salt_ion2]]
 ```
 
-The `name:count` field accepts the same **three modes** as `ComponentData.counterion_count` (§5.4): an
-integer (`BRA:80`), `BRA:match` (one ion per molecule — literal bash behaviour), or `BRA:charge` (the
-valence-aware count). A bare `BRA` defaults to `charge` — identical to the bash's `match` for every
-monovalent counter-ion it handled, and *correct* (rather than silently non-neutral) for a multivalent
-one. A single component is just one entry in the lists, so this one script covers both bash
-orchestrators (N=1 and N>1).
+```bash
+gmx-setup-equil CTA168.gro CTA                       # solute + solvent only
+gmx-setup-equil CTA168.gro CTA BRA                   # + BRA counter-ion, charge-matched (default)
+gmx-setup-equil CTA168.gro CTA BRA 100               # + 100 salt pairs (default NAT/CLA)
+gmx-setup-equil CTA168.gro CTA BRA 100 NAT CLA       # + explicit salt-ion names
+gmx-setup-equil config.gro SDS,CTA NAT,BRA           # 2 solutes (comma-delimited lists)
+gmx-setup-equil config.gro SDS,CTA NAT,BRA:80 -1     # name:count c-ion; salt -1 ⇒ #molecules
+```
+
+**Two parallel counter-ion spellings** in the `c-ion_names` field, auto-detected (a token with exactly
+two colons selects the keyed form; otherwise positional):
+
+* **positional** — one field per solute, aligned to `solute_names` *by order* (the bash spelling), each
+  a `name` / `name:count` / `none`: `NAT,BRA:80,none`.
+* **keyed** — `solute:ion:mode` triples, matched to solutes *by resname* in any order, **subset allowed**
+  (a solute not listed gets no counter-ion): `CTA:BRA:charge,SDS:NAT:match`. This is what lets the
+  positional `solute_names`-ordering stop being load-bearing — counter-ions name their solute directly,
+  so the alignment that `solute_names` existed to provide is no longer needed (the groundwork for later
+  deriving `solute_names` itself from the `.gro` resnames, §7.3).
+
+The count field of either spelling accepts the same **three modes** as `ComponentData.counterion_count`
+(§5.4): an integer (`BRA:80`), `match` (one ion per molecule — literal bash behaviour), or `charge` (the
+valence-aware count). A bare `BRA` (or a keyed `mode` of `charge`) defaults to `charge` — identical to
+the bash's `match` for every monovalent counter-ion it handled, and *correct* (rather than silently
+non-neutral) for a multivalent one. A single component is just one entry in the lists, so this one
+script covers both bash orchestrators (N=1 and N>1).
 
 `gmx-add-ions-solv` mirrors `gmx-add-ions-solv.bsh` —
 `<config_name (no .gro)> <ion_number> <ion_config> [solv]` (the ion given as an **`ion_config` path**):
@@ -714,11 +806,19 @@ mistakes rather than one-per-run.
 
 ### 7.3 What the CLI *could* add (beyond bash parity)
 
-§7.2 is the drop-in; nothing here is needed for parity. Opt-in surface for once the transition (§9)
-closes:
+§7.2 is the close-as-possible adaptation; nothing here is needed for parity. Opt-in surface for once
+the transition (§9) closes:
 
-* **Drop `solute_atom_nums`** — already derived from the `.itp`; keep only as an optional `--atoms 60,40`
-  cross-check.
+* **`solute_atom_nums` — already done (§7.2).** Dropped outright (not kept as a cross-check): the count
+  lives in the `.itp`, so asking for it can only agree (noise) or disagree (a bug). An optional
+  `--atoms 60,40` *assert* could be re-added later for the paranoid, but it is not the default.
+* **Keyed counter-ions — already done (§7.2).** The `solute:ion:mode` spelling matches counter-ions to
+  solutes by resname, so the positional `solute_names` ordering is no longer what aligns them.
+* **Derive `solute_names` from the `.gro`** — the resnames in the bare-component structure *are* the
+  solute names *and* the `toppar/<name>.itp` / `single-ion<name>.gro` filename keys (the contract enforces
+  `parameters.molecule == residue_names[0]`, §5.1), so `molecule_counts.keys()` already yields them. With
+  keyed counter-ions removing the ordering dependency, `solute_names` could become optional — supplied
+  only to *restrict* to a subset. (Not yet implemented; the positional is still accepted.)
 * **Named flags** — `--counterions NAT,BRA`, `--salt 100`, `--salt-ions NAT CLA`.
 * **Salt by molarity** — `--salt-conc 0.15` resolves the pair count from the cell volume (§5.2).
 * **`none` for a zwitterionic component** — `--counterions NAT,BRA,none` (the bash can't express a
@@ -741,7 +841,7 @@ gmx-add-ions-solv CTA168.gro --ion BRA --n 168 --solvate
 | Caveat (bash) | Resolved by |
 | --- | --- |
 | `grep -c <name>` substring miscount | exact-resname counts from `groFile` |
-| `solute_atoms` user-typed, unvalidated | atoms-per-molecule from the `.itp` (`*Data.atoms`) |
+| `solute_atoms` user-typed, unvalidated | atoms-per-molecule from the `.itp` (`*Data.atoms`); the CLI arg is **dropped**, not cross-checked (§7.2) |
 | only NAT/CLA/BRA name-fix; column-exact `sed` | data-driven name maps on the parsed structure |
 | SPC→TIP3 global `sed` rename | same maps, residue-aware |
 | `insert-molecules -try 10` silent shortfall | engine reads back & verifies → raises |

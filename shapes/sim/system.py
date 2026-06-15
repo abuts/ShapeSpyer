@@ -147,7 +147,7 @@ class SimulationSystem:
     **engine-independent** (a non-neutral system is invalid for any backend) and is the
     bulk of what the bash did in shell, so it is written **once here, above the engine**.
     Collapsing to a straight ``*Data -> Engine`` call would force that logic either into
-    every backend (refattening each engine with chemistry, losing the gmx-free testable
+    every backend (growing each engine with chemistry, losing the gmx-free testable
     surface) or into every caller (the CLIs, the notebook, the `project` adapter) - so the
     resolver stays. It is a class rather than free functions because the state is real:
     `set_salt_molarity` mutates against the cell volume, the structure read caches, and
@@ -255,7 +255,7 @@ class SimulationSystem:
         """Merge counter-ions and salt **by resname**, summing counts.
 
         Two *distinct* `IonData` for one species still collapse to one summed count
-        (holding the same object is an optimisation, not a correctness invariant).
+        (holding the same object is an optimization, not a correctness invariant).
 
         Returns
         -------
@@ -458,7 +458,7 @@ class SimulationSystem:
             found.append(Issue(
                 [f"{base}.residue_names", f"{base}.resname"],
                 ValueError(f"component '{c.resname}' must be single-residue with a matching "
-                           f"moleculetype; got residues {c.residue_names}")))
+                           f"molecule type; got residues {c.residue_names}")))
         # charged => counter-ion
         if abs(c.charge) > _EPS and c.counterion is None:
             found.append(Issue(
@@ -480,7 +480,7 @@ class SimulationSystem:
                     found.append(Issue(
                         [f"{base}.charge", f"{base}.counterion.charge",
                          f"{base}.counterion_count"],
-                        ValueError(f"component '{c.resname}' charge is not neutralisable by "
+                        ValueError(f"component '{c.resname}' charge can't be neutralized by "
                                    f"an integer number of '{c.counterion.resname}' ions")))
         return found
 
@@ -506,7 +506,7 @@ class SimulationSystem:
 
         Sums ``q.nmol`` over the components and ``z.count`` over the resolved ions; the
         solvent is deliberately excluded (its count exists only after solvation) and salt
-        pairs are net-neutral by construction. Returns a single itemised `Issue` - a
+        pairs are net-neutral by construction. Returns a single itemized `Issue` - a
         per-pair residual flagging the offending pair(s) - or none.
 
         Parameters
@@ -577,7 +577,7 @@ class SimulationSystem:
         outdir = Path(outdir).resolve()            # resolve BEFORE the engine cd's into its workdir
         counts = self.molecule_counts
         arts = self._engine.setup_equil(
-            Path(self.structure).resolve(),        # absolutise every path at the engine boundary
+            Path(self.structure).resolve(),        # absolute every path at the engine boundary
             [(c, counts[c.resname]) for c in self.components],   # ordered + counts
             self.ions, self.solvent,
             forcefield=Path(self.forcefield).resolve() if self.forcefield else None,

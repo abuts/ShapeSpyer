@@ -18,20 +18,33 @@
 
 """`gmx-setup-equil` - assemble a solvated, charge-balanced GROMACS system.
 
-Preserves `gmx-setup-multi.bsh`'s positional grammar verbatim:
+Adapts `gmx-setup-multi.bsh`'s positional grammar - but **not verbatim**. The bash's
+`solute_atom_nums` (its positional arg 3) is **dropped**: atoms-per-molecule is read
+straight from the `.itp` (`ComponentData.atoms`), so a user-typed count is redundant -
+at best a cross-check, at worst a silent disagreement with the topology that the bash
+trusted blindly. Removing it shifts the trailing positionals up by one slot:
 
-    gmx-setup-equil <config.gro> <solute_names> <solute_atom_nums> \\
+    gmx-setup-equil <config.gro> <solute_names> \\
                     [c-ion_names] [salt_pairs_num [salt_ion1 salt_ion2]]
 
-with comma-delimited lists, `name:count` counter-ion syntax, and the `-1 => #molecules`
-salt sentinel (which this CLI actually implements, unlike the bash). A single component
-is just one entry in the lists, so this one script covers both bash orchestrators
-(N = 1 and N > 1).
+with comma-delimited lists, the `-1 => #molecules` salt sentinel (which this CLI
+actually implements, unlike the bash), and **two parallel counter-ion spellings** in
+the `c-ion_names` field:
 
-Two behaviours are improved *within* the grammar: `solute_atom_nums` is cross-checked
-against the `.itp` (a mismatch raises) rather than trusted, and the descriptive name is
-derived once (`SimulationSystem.basename`). The name->path glue below is the bash filename
-contract (`{name}.itp`, `single-ion{name}.gro`), CLI-local by design.
+  * **positional** - one field per solute, aligned to `solute_names` by order
+    (the bash spelling), each `name` / `name:count` / `none`::
+
+        NAT,BRA:80,none
+
+  * **keyed** - `solute:ion:mode` triples, matched to solutes by resname, in any
+    order, subset allowed (a solute not listed gets no counter-ion)::
+
+        CTA:BRA:charge,SDS:NAT:match
+
+A single component is just one entry in the lists, so this one script covers both bash
+orchestrators (N = 1 and N > 1). The descriptive name is derived once
+(`SimulationSystem.basename`). The name->path glue below is the bash filename contract
+(`{name}.itp`, `single-ion{name}.gro`), CLI-local by design.
 """
 
 import argparse
@@ -79,45 +92,107 @@ def parse_counterion_token(token: str) -> "tuple[str | None, int | str]":
     return token, "charge"
 
 
+def parse_keyed_counterion_token(
+    token: str,
+) -> "tuple[str, str | None, int | str]":
+    """Parse one keyed `solute_resname:counter-ion_name:mode` field.
+
+    Returns ``(solute_resname, counter-ion name | None, count-mode)``. The `mode` part
+    mirrors `parse_counterion_token`: an integer, ``match``, or ``charge``; a ``none`` /
+    empty ion means the solute carries no counter-ion. Exactly two colons identify this
+    spelling, disambiguating it from the positional ``name:count`` one.
+    """
+    solute, ion, count = (part.strip() for part in token.split(":"))
+    if ion.lower() in _SKIP_TOKENS:
+        return solute, None, "charge"
+    if count.lstrip("+-").isdigit():
+        return solute, ion, int(count)
+    if count.lower() in ("match", "charge"):
+        return solute, ion, count.lower()
+    raise ValueError(f"invalid counter-ion mode '{count}' in '{token}' "
+                     f"(use an integer, 'match', or 'charge')")
+
+
+def resolve_counterions(
+    field: str, names: list[str]
+) -> "list[tuple[str | None, int | str]]":
+    """Resolve the `c-ion_names` field into a per-solute ``(name | None, mode)`` list.
+
+    Two parallel spellings are auto-detected. If *every* token is a ``solute:ion:mode``
+    triple (exactly two colons) the **keyed** form is used - matched to `names` by
+    resname, in any order, subset allowed (a solute not listed gets no counter-ion).
+    Otherwise the **positional** form is used - one field per solute, aligned to `names`
+    by order (the bash spelling). The result is always aligned to `names`.
+
+    Parameters
+    ----------
+    field : str
+        The raw `c-ion_names` CLI value (may be empty for "no counter-ions").
+    names : list[str]
+        The parsed solute names, defining the output order.
+
+    Returns
+    -------
+    list[tuple[str | None, int | str]]
+        One ``(counter-ion name | None, count-mode)`` per solute, in `names` order.
+
+    Raises
+    ------
+    ValueError
+        On a positional length mismatch, a keyed duplicate / unknown solute, or a
+        malformed token.
+    """
+    if not field.strip():
+        return [(None, "charge")] * len(names)
+    tokens = InputParser.list_of_strings(field)
+    if all(token.count(":") == 2 for token in tokens if token.strip()):
+        spec: dict[str, tuple[str | None, int | str]] = {}
+        for token in tokens:
+            solute, ion, mode = parse_keyed_counterion_token(token)
+            if solute in spec:
+                raise ValueError(f"duplicate counter-ion entry for solute '{solute}'")
+            spec[solute] = (ion, mode)
+        unknown = sorted(set(spec) - set(names))
+        if unknown:
+            raise ValueError(
+                f"counter-ion spec names unknown solute(s) {unknown}; "
+                f"known solutes are {names}")
+        return [spec.get(name, (None, "charge")) for name in names]
+    if len(tokens) != len(names):
+        raise ValueError(
+            f"{len(names)} solutes but {len(tokens)} counter-ion fields")
+    return [parse_counterion_token(token) for token in tokens]
+
+
 def _build_components(
-    names: list[str], atom_nums: list[int], ci_tokens: list[str]
+    names: list[str], specs: "list[tuple[str | None, int | str]]"
 ) -> list[ComponentData]:
-    """Build one `ComponentData` per solute, cross-checking its atom count vs the .itp.
+    """Build one `ComponentData` per solute, attaching its resolved counter-ion.
 
     Parameters
     ----------
     names : list[str]
         Solute molecule names; each maps to a ``toppar/<name>.itp`` topology include.
-    atom_nums : list[int]
-        Declared atoms-per-molecule for each solute, validated against the .itp.
-    ci_tokens : list[str]
-        Per-solute counter-ion fields (``name`` / ``name:count`` / ``none``), parsed
-        by `parse_counterion_token`.
+        Atoms-per-molecule is read from that `.itp` (`ComponentData.atoms`) - no
+        user-supplied count is needed or accepted (that bash arg was dropped).
+    specs : list[tuple[str | None, int | str]]
+        Per-solute ``(counter-ion name | None, count-mode)``, aligned to `names`, as
+        resolved by `resolve_counterions` from either counter-ion spelling.
 
     Returns
     -------
     list[ComponentData]
         One component per solute, in input order, each carrying its counter-ion.
-
-    Raises
-    ------
-    ValueError
-        If a solute's declared atom count disagrees with the count in its .itp.
     """
     components: list[ComponentData] = []
-    for name, natoms, token in zip(names, atom_nums, ci_tokens):
-        ci_name, mode = parse_counterion_token(token)
+    for name, (ci_name, mode) in zip(names, specs):
         counterion = None
         if ci_name is not None:
             counterion = IonData(
                 TOPDIR / f"single-ion{ci_name}.gro", topfile=TOPDIR / f"{ci_name}.itp")
-        comp = ComponentData(counterion=counterion, counterion_count=mode,
-                             topfile=TOPDIR / f"{name}.itp")
-        if comp.atoms != natoms:
-            raise ValueError(
-                f"solute '{name}': given {natoms} atoms/molecule but its .itp has "
-                f"{comp.atoms} - mismatch (drop the count, it is read from the .itp)")
-        components.append(comp)
+        components.append(ComponentData(
+            counterion=counterion, counterion_count=mode,
+            topfile=TOPDIR / f"{name}.itp"))
     return components
 
 
@@ -147,8 +222,8 @@ def _cli_option_for(attr: str, names: list[str]) -> str:
         return "<config.gro> (arg 1)"
     if head == "salt":
         if "pairs" in parts:
-            return "<salt_pairs> (arg 5)"
-        return "<salt_ion1>/<salt_ion2> (args 6-7)"
+            return "<salt_pairs> (arg 4)"
+        return "<salt_ion1>/<salt_ion2> (args 5-6)"
     if head == "components":
         sol = ""
         if len(parts) > 1 and parts[1].isdigit() and int(parts[1]) < len(names):
@@ -156,7 +231,7 @@ def _cli_option_for(attr: str, names: list[str]) -> str:
         if "counterion_count" in parts:
             return f"<c-ion_names> NAME:count field{sol}"
         if "counterion" in parts:
-            return f"<c-ion_names> (arg 4){sol}"
+            return f"<c-ion_names> (arg 3){sol}"
         if "residue_names" in parts or "charge" in parts:
             return f"its toppar/*.itp topology{sol}"
         return f"<solute_names> (arg 2){sol}"
@@ -166,7 +241,8 @@ def _cli_option_for(attr: str, names: list[str]) -> str:
 def main(argv: list[str] = sys.argv) -> int:
     """Assemble a solvated, charge-balanced GROMACS system from the CLI grammar.
 
-    Parses ``gmx-setup-multi.bsh``'s positional arguments, builds one component per
+    Parses the (adapted, non-verbatim) ``gmx-setup-multi.bsh`` positional arguments -
+    `solute_atom_nums` dropped, atoms read from the `.itp` - builds one component per
     solute (with optional counter-ions), optionally adds salt, then solvates and
     writes the coordinates/topology pair via `SimulationSystem.setup`.
 
@@ -175,7 +251,7 @@ def main(argv: list[str] = sys.argv) -> int:
     argv : list[str], optional
         Command-line arguments including the program name at index 0, by default
         `sys.argv`. The remaining positionals are
-        ``<config.gro> <solute_names> <solute_atom_nums> [c-ion_names]
+        ``<config.gro> <solute_names> [c-ion_names]
         [salt_pairs [salt_ion1 salt_ion2]]`` with comma-delimited lists.
 
     Returns
@@ -200,12 +276,9 @@ def main(argv: list[str] = sys.argv) -> int:
         help="comma-delimited solute molecule name(s), e.g. 'SDS' or 'SDS,CTAB'",
     )
     parser.add_argument(
-        "solute_atom_nums",
-        help="comma-delimited atoms-per-molecule, one per solute (cross-checked vs the .itp)",
-    )
-    parser.add_argument(
         "c_ion_names", nargs="?", default="",
-        help="comma-delimited counter-ion field(s) (name / name:count / none), one per solute",
+        help="counter-ions, either positional (name / name:count / none, one per solute) "
+             "or keyed (solute:ion:mode triples, matched by resname, any order)",
     )
     parser.add_argument(
         "salt_pairs", nargs="?", type=int, default=None,
@@ -228,22 +301,12 @@ def main(argv: list[str] = sys.argv) -> int:
     args = parser.parse_args(argv[1:])
 
     names = InputParser.list_of_strings(args.solute_names)
-    atom_nums = InputParser.list_of_ints(args.solute_atom_nums)
-    if len(names) != len(atom_nums):
-        logger.error(
-            f"{len(names)} solute names but {len(atom_nums)} atom counts - FULL STOP!"
-        )
-        return 1
 
-    if args.c_ion_names.strip():
-        ci_tokens = InputParser.list_of_strings(args.c_ion_names)
-        if len(ci_tokens) != len(names):
-            logger.error(
-                f"{len(names)} solutes but {len(ci_tokens)} counter-ion fields - FULL STOP!"
-            )
-            return 1
-    else:
-        ci_tokens = [""] * len(names)
+    try:
+        specs = resolve_counterions(args.c_ion_names, names)
+    except ValueError as err:
+        logger.error(f"{err} - FULL STOP!")
+        return 1
 
     # salt (optional): salt_pairs (-1 => #molecules) with an optional ion-name pair;
     # a lone salt_ion1 (one name, not two) is an error, as in the bash
@@ -261,7 +324,7 @@ def main(argv: list[str] = sys.argv) -> int:
     # build the value objects + the system; a missing / garbled .itp or single-ion .gro
     # surfaces here as a clean error rather than a raw traceback
     try:
-        components = _build_components(names, atom_nums, ci_tokens)
+        components = _build_components(names, specs)
         solvent = SolventData(SOLVENT_BOX, topfile=TOPDIR / f"{SOLVENT_RESNAME}.itp")
         system = SimulationSystem(
             args.config, components, solvent=solvent, engine=GromacsEngine())

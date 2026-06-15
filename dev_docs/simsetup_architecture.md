@@ -30,7 +30,7 @@ those caveats in the process.
 
 1. **Small, typed surface.** One package `shapes/sim/`: four **value classes** (`ComponentData`,
    `IonData`, `SolventData`, `SaltData` — paths + derived chemistry) and one **resolver**
-   `SolvatedSystem`, all engine-agnostic, plus one or more **engine backends** behind a small protocol
+   `SimulationSystem`, all engine-agnostic, plus one or more **engine backends** behind a small protocol
    (`GromacsEngine` first). No file managers, no `Lipid`/`Surfactant` subtypes, no resolver protocol.
 
 2. **Objects by reference, not foreign keys.** An ion is one `IonData`; a component holds it as its
@@ -42,13 +42,13 @@ those caveats in the process.
    engine likewise composes its `#include` lines deduped by resname (§6.1). Holding the same object just
    spares the merge — it is never required for correctness.
 
-3. **Declarative state, single action.** `SolvatedSystem` holds the state; `setup()` is the one
+3. **Declarative state, single action.** `SimulationSystem` holds the state; `setup()` is the one
    action. Single- and N-component setup are the *same method* differing only in how many
    `ComponentData` you pass, so **one** `gmx-setup-equil` CLI covers N ≥ 1 — the bash
    `setup-equil` (N=1) / `setup-multi` (N>1) split does **not** survive into Python (no
    `setup-multi` twin).
 
-4. **Plan vs. execute, in one class.** `SolvatedSystem`'s validations and derivations (`validate()`,
+4. **Plan vs. execute, in one class.** `SimulationSystem`'s validations and derivations (`validate()`,
    `.ions`, `.basename`) are pure and engine-free; the engine is **injected** and touched
    only by `setup()`, so the whole plan surface is unit-testable with no MD engine installed.
 
@@ -74,7 +74,7 @@ those caveats in the process.
 
 8. **Engine-agnostic by design, GROMACS first.** The core knows chemistry, not file formats; each MD
    engine is a backend behind a coarse **operations protocol** (§6). The engine is **injected** into
-   `SolvatedSystem` — the core never defaults to a concrete backend — so a `NamdEngine` can drop in
+   `SimulationSystem` — the core never defaults to a concrete backend — so a `NamdEngine` can drop in
    later without touching the core or the `project` interface. Only the GROMACS backend requires `gmx`
    on PATH. The `scripts/gmx_*.py` CLIs are deliberately **GROMACS-only** (the `gmx_` prefix + a
    hardwired `GromacsEngine()`); a later NAMD effort adds *parallel* thin scripts
@@ -132,7 +132,7 @@ dance inline. `count_residues` (the engine's verify primitive, §6) is the same 
 applied to an output `.gro`. This is the only ioports gap the design relies on beyond `net_charge`; it is
 called out in the build order (§11).
 
-**Build:** the `shapes/sim/` package — the engine-agnostic core (the four `*Data` + `SolvatedSystem`)
+**Build:** the `shapes/sim/` package — the engine-agnostic core (the four `*Data` + `SimulationSystem`)
 and the `GromacsEngine` backend with its topology-render helper.
 
 > `shapes.project.core` already models the chemistry for the GUI (`Component`, `Ion`, `Solvent`,
@@ -148,13 +148,13 @@ shapes/sim/
   __init__.py
   data.py      # the four value classes — engine-agnostic, depend on ioports.Topology only. Leaf
                #   module imported one-way by both system.py and the backends; no engine, no plan.
-  system.py    # engine-AGNOSTIC core: SolvatedSystem (plan/validations/derivations) + the Engine
+  system.py    # engine-AGNOSTIC core: SimulationSystem (plan/validations/derivations) + the Engine
                #   protocol (§6), beside its sole consumer. No MD engine, no parser, no backend import.
   gromacs.py   # GromacsEngine — first concrete backend: subprocess `gmx`, .gro/.top/.itp
   # namd.py    # NamdEngine — planned backend: pure-Python PSF + solvate, .pdb/.psf/.conf
 
 scripts/
-  gmx_setup_equil.py    # main(argv): argparse → name→path glue → build *Data → SolvatedSystem(...).setup()
+  gmx_setup_equil.py    # main(argv): argparse → name→path glue → build *Data → SimulationSystem(...).setup()
   gmx_add_ions_solv.py  # main(argv): argparse → direct GromacsEngine calls (granular primitive)
   # namd_setup_equil.py # planned NAMD front-end: same core, engine=NamdEngine()
 ```
@@ -170,13 +170,13 @@ Each backend imports `data.py` (it receives the `*Data`) and is **imported by** 
 never by `system.py`. The `project → sim` adapter is a **function** (no class) beside
 `SampleModel.assemble()` that builds the `*Data`, **constructs the engine**, and injects it (§6.2).
 
-Pure / testable without any MD engine: `data.py` in full and all of `SolvatedSystem` except
+Pure / testable without any MD engine: `data.py` in full and all of `SimulationSystem` except
 `setup()`'s engine calls. Execute (needs the backend): the engine backends and `setup()`'s
 materialisation.
 
 ---
 
-## 5. The real-world tier — the value objects + `SolvatedSystem`
+## 5. The real-world tier — the value objects + `SimulationSystem`
 
 ### 5.1 The value objects (`*Data`)
 
@@ -185,7 +185,7 @@ three facts — `resname`/`charge`/`atoms` — off an `ioports` `Topology`. `__i
 (reading `Topology.from_file(topfile)`, or taking an injected `topology=`) and stores them as plain
 attributes; it parses nothing and runs no validation. This makes illegal states unrepresentable (you
 cannot hold a `*Data` whose facts were never resolved) with no staleness or invalidation machinery.
-Every actual *check* lives in `SolvatedSystem.validate()` (§5.5).
+Every actual *check* lives in `SimulationSystem.validate()` (§5.5).
 
 `resname` is the itp's `[moleculetype]` (`Topology.parameters.molecule`), so a separate name argument —
 and the "name == moleculetype" check — never exist. Only **one flat** `ComponentData` is needed: the
@@ -253,7 +253,7 @@ N_pairs = round( 0.6022 · C[mol/L] · V[nm³] )      # 1 mol/L = 0.6022 per nm�
 ```
 
 The formula lives on `SaltData`, but the **cell volume `V` belongs to the structure**, so it is *passed
-in*, never stored — keeping `SaltData` pure. `pairs` stays the single stored truth; `SolvatedSystem`
+in*, never stored — keeping `SaltData` pure. `pairs` stays the single stored truth; `SimulationSystem`
 injects `V` for the `salt_molarity` view (§5.4). Caveats in §9.
 
 ```python
@@ -287,10 +287,10 @@ with GROMACS. (GROMACS-backend detail; a NAMD backend solvates by its own mechan
 * **In the GUI.** Don't expose it as a free field — **derive it from the chosen solvent model** (TIP3P →
   `spc216.gro`, …), manual override behind an *advanced* affordance, so the seed and model can't drift.
 
-### 5.4 `SolvatedSystem` — the engine-agnostic resolver (+ the one action)
+### 5.4 `SimulationSystem` — the engine-agnostic resolver (+ the one action)
 
 A **regular class** (holds an engine, has behaviour). Because the engine exposes one coarse
-`setup_equil()` (§6) that owns the operation *sequence*, `SolvatedSystem` is the **resolver**, not an
+`setup_equil()` (§6) that owns the operation *sequence*, `SimulationSystem` is the **resolver**, not an
 orchestrator: its pure surface turns the declarative inputs into a concrete, validated *plan* — counts,
 counter-ion/salt resolution, merge-by-resname into per-resname ion totals, molarity ↔ count math,
 name and title. This is the bookkeeping the bash did in shell, written **once above the engine** so
@@ -302,7 +302,7 @@ clashes, counts) — a non-neutral system is invalid for any backend — so they
 Backend-specific checks (`gmx` on PATH, solvent-box geometry) stay in the engine (§5.3, §6.1).
 
 ```python
-class SolvatedSystem:
+class SimulationSystem:
     """A solvated, charge-balanced molecular system ready for simulation."""
     def __init__(
         self,
@@ -329,7 +329,9 @@ class SolvatedSystem:
     def title(self) -> str: ...                            # descriptive system title (engine places it)
     @property
     def basename(self) -> str: ...                         # derived descriptive name (once)
-    def validate(self) -> None: ...                        # all pure pre-engine checks (§5.5)
+    @property
+    def issues(self) -> list[Issue]: ...                   # ALL pure pre-engine problems, non-raising (§5.5)
+    def validate(self) -> None: ...                        # raise issues[0].error — the one gate setup() runs (§5.5)
 
     # ── the one action — the only place the engine runs ──
     def setup(self, outdir=".", *, basename=None) -> list[Path]:
@@ -350,7 +352,7 @@ class SolvatedSystem:
 
 **Absolute paths at the engine boundary.** The engine runs `gmx` in a **private workdir** and `cd`s into
 it to contain backup litter (§6.1) — so any path passed in relative-to-CWD would no longer resolve from
-inside that workdir. `SolvatedSystem` therefore hands the engine **only absolute paths**: `setup()`
+inside that workdir. `SimulationSystem` therefore hands the engine **only absolute paths**: `setup()`
 resolves `structure`, `outdir`, and `forcefield`; the `*Data` resolve their own path fields in `__init__`
 (they are immutable — `IonData.ion_config` and an explicit `SolventData.solvent_box` are stored already
 absolute, while a bare solvent name like `"spc216.gro"` is left untouched for `gmx` to resolve from its
@@ -405,32 +407,42 @@ every species — solute, ion, solvent — keeps a requested-vs-actual guard, ex
 
 ### 5.5 Where each validation lives (and which the object model drops)
 
-Every plan *check* lives in **`SolvatedSystem.validate()`**, run once before the engine. Most are
-inherently cross-object (electroneutrality, resname clashes) so could not run at any single `*Data`'s
-construction anyway; the per-object ones (charge sign, divisibility) are deferred here too so there is
-**one** barrier rather than scattered gates. `*Data` construction guarantees only that the itp *parsed*;
-engine-result checks live in the backend or just after the call.
+Every plan *check* lives in the **`SimulationSystem`** validation surface, run once before the engine.
+Most are inherently cross-object (electroneutrality, resname clashes) so could not run at any single
+`*Data`'s construction anyway; the per-object ones (charge sign, divisibility) are deferred here too so
+there is **one** barrier rather than scattered gates. `*Data` construction guarantees only that the itp
+*parsed*; engine-result checks live in the backend or just after the call.
+
+That surface is **two methods over one collector**: the `issues` **property** runs *every* check and
+returns a list of `Issue(attrs, error)` — `attrs` the dotted attribute path(s) into the system that are
+wrong (e.g. `"components.0.counterion.charge"`), `error` the exception each would raise — **without
+raising**; `validate()` is the thin authoritative gate that calls `issues` and raises `issues[0].error`
+(the first problem). The caller chooses: `setup()` calls `validate()` (fail fast on the first), while a
+CLI or GUI reads `issues` to **report them all at once** — the `gmx-setup-equil` CLI logs each at error
+level beside the CLI option that controls it (§7.2), and a live GUI can poll `issues` for red/green
+feedback (§6.3). `issues` never raises: even an unreadable structure `.gro` comes back as an `Issue` on
+`"structure"`, with the count-free chemistry checks still run alongside it.
 
 | Check | Lives in |
 | --- | --- |
 | itp exists & parses | **`*Data` construction** — a non-parsing itp can't be held |
 | topfile present on disk (the `.top`'s `#include` source) | **`GromacsEngine`** (§6.1) — cheap `exists()` per `*Data` as it composes the includes; GROMACS-specific (`.itp`/`#include`), so not in the engine-agnostic `validate()` |
-| structure parses; box non-zero; header == lines | `SolvatedSystem.validate()` (via `groFile`) |
+| structure parses; box non-zero; header == lines | `SimulationSystem.validate()` (via `groFile`) |
 | moleculetype == name | **eliminated** — `.resname` is *derived from* the itp |
-| single-residue & `parameters.molecule == residue_names[0]` | `SolvatedSystem.validate()` (per component) — guards the `resname == parameters.molecule` precondition counts and `[ molecules ]` rely on (§5.1) |
-| nmol ≥ 1 & atoms divisible | `SolvatedSystem.validate()` |
-| input is components-only | `SolvatedSystem.validate()` |
-| resname present in structure | `SolvatedSystem.validate()` |
+| single-residue & `parameters.molecule == residue_names[0]` | `SimulationSystem.validate()` (per component) — guards the `resname == parameters.molecule` precondition counts and `[ molecules ]` rely on (§5.1) |
+| nmol ≥ 1 & atoms divisible | `SimulationSystem.validate()` |
+| input is components-only | `SimulationSystem.validate()` |
+| resname present in structure | `SimulationSystem.validate()` |
 | counter-ion / salt names resolve | **eliminated** — counter-ion/salt *are* `IonData`; `.ions` derived |
-| component/ion resname clash | `SolvatedSystem.ions` / `validate()` |
+| component/ion resname clash | `SimulationSystem.ions` / `validate()` |
 | duplicate `#include` (same ion twice, copied `*Data`) | **not a check** — `GromacsEngine` dedups by resname *by construction*, keep-first (§6.1) |
-| charged ⇒ counter-ion | `SolvatedSystem.validate()` |
-| counter-ion sign & divisibility | `SolvatedSystem.validate()` |
-| salt pair neutral; pairs ≥ 0 | `SolvatedSystem.validate()` |
-| **solute** electroneutrality (components + ions; solvent excluded) | `SolvatedSystem.validate()` — see below |
+| charged ⇒ counter-ion | `SimulationSystem.validate()` |
+| counter-ion sign & divisibility | `SimulationSystem.validate()` |
+| salt pair neutral; pairs ≥ 0 | `SimulationSystem.validate()` |
+| **solute** electroneutrality (components + ions; solvent excluded) | `SimulationSystem.validate()` — see below |
 | inserted == requested | `GromacsEngine.add_ions` inside `setup_equil()` (reads back, raises) |
-| water > 0 & consistent | `SolvatedSystem.setup()` after `setup_equil()`, via `count_residues` |
-| post-solvation solute counts == input-structure counts | `SolvatedSystem.setup()` — bash-style cross-check vs. the *input* `.gro` (§5.4) |
+| water > 0 & consistent | `SimulationSystem.setup()` after `setup_equil()`, via `count_residues` |
+| post-solvation solute counts == input-structure counts | `SimulationSystem.setup()` — bash-style cross-check vs. the *input* `.gro` (§5.4) |
 
 **Solute electroneutrality (itemised error).** `validate()` proves the **prepared solute data** is
 neutral — it sums `Σ q_i·nmol_i + Σ z_j·count_j` over every component and resolved ion (**counter-ions +
@@ -457,7 +469,7 @@ pre-guarantee.
 Engines sit behind a small **operations protocol**, `Engine`, defined in `system.py` beside its sole
 consumer. It is deliberately **coarse**: one `setup_equil()` that realises the whole solvated, ionized
 system (the equilibration-ready coordinate + topology pair) plus `count_residues` for verification.
-`SolvatedSystem.setup()` calls only these, so it never encodes a file format, an operation *order*, or a
+`SimulationSystem.setup()` calls only these, so it never encodes a file format, an operation *order*, or a
 residue-naming quirk — those are the backend's private business. That is what lets a backend whose
 workflow differs from GROMACS (NAMD: solvate **then** replace waters with ions, emitting a coupled PSF +
 coordinate pair) satisfy the same contract without touching the core or the `project` interface. The
@@ -479,12 +491,12 @@ from pathlib import Path
 from typing import Protocol
 
 class Engine(Protocol):
-    """Backend-neutral contract SolvatedSystem.setup() and the project layer depend on.
+    """Backend-neutral contract SimulationSystem.setup() and the project layer depend on.
 
     Coarse on purpose: setup_equil() takes the engine-neutral *plan* and returns artifact paths. The
     backend chooses the order (gmx: insert→solvate; namd: solvate→autoionize), the formats
     (.gro+.top | .pdb/.coor+.psf), and whether coordinates and topology are one file or two — none of
-    which reaches setup(). Lives in system.py beside SolvatedSystem; since the core imports no concrete
+    which reaches setup(). Lives in system.py beside SimulationSystem; since the core imports no concrete
     backend, a nominal `class GromacsEngine(Engine)` is a single acyclic edge, but structural
     conformance (no import at all) is equally fine.
 
@@ -574,7 +586,7 @@ calls `setup()`. No `toppar/` is staged — it passes the asset paths the projec
 into the `*Data`. The point of this section is **feasibility, not the code**: every input is already
 reachable, so the translation is mechanical.
 
-| `SolvatedSystem` input | Source on `SampleModel` / assets |
+| `SimulationSystem` input | Source on `SampleModel` / assets |
 | --- | --- |
 | `structure` (bare-component `.gro`) | `model.structure` — its assembled path |
 | `components` | the structure's components → one `ComponentData` each, from the component asset's `.itp` |
@@ -608,9 +620,9 @@ topology's includes and resolve each through `locate()`) instead of copying ever
 ### 6.3 Validation under a live GUI
 
 The `project` assets stay GUI-mutable and are built empty then filled, so validation **cannot** run at
-their construction — and need not: they never feed `SolvatedSystem` directly. The §6.2 adapter reads
+their construction — and need not: they never feed `SimulationSystem` directly. The §6.2 adapter reads
 their settled paths into fresh, immutable `*Data` (the single project → sim seam, so no staleness
-concern). The **single authoritative gate is `SolvatedSystem.validate()`** (§5.5), run once by
+concern). The **single authoritative gate is `SimulationSystem.validate()`** (§5.5), run once by
 `setup()`. The GUI may optionally call a cheap continuous `check()` per edit for live red/green
 feedback — advisory only. Because the derived `resname`/`charge`/`atoms` follow the chosen itp rather
 than being typed in, this model *removes* the old `number_of_atoms`-entry errors rather than guarding
@@ -623,14 +635,14 @@ them.
 ### 7.1 Declarative (notebook) — mixed, with a zwitterionic component
 
 ```python
-from shapes.sim import SolvatedSystem, ComponentData, IonData, SolventData, SaltData
+from shapes.sim import SimulationSystem, ComponentData, IonData, SolventData, SaltData
 from shapes.sim.gromacs import GromacsEngine
 
 nat = IonData(nat_gro, topfile=nat_itp)
 bra = IonData(bra_gro, topfile=bra_itp)
 cla = IonData(cla_gro, topfile=cla_itp)
 
-system = SolvatedSystem(
+system = SimulationSystem(
     "config_SDS-CTA-DOPC_rod.gro",
     components=[
         ComponentData(counterion=nat, topfile=sds_itp),   # anionic      → Na+
@@ -647,7 +659,7 @@ system.setup(outdir="equil")              # ONE call → equil/<basename>.gro + 
 Salt by **molarity** — resolved from the box volume (§5.2):
 
 ```python
-system = SolvatedSystem("CTA168.gro",
+system = SimulationSystem("CTA168.gro",
                         [ComponentData(counterion=bra, topfile="toppar/CTA.itp")],
                         salt=SaltData(nat, cla), solvent=SolventData(topfile="toppar/TIP3.itp"),
                         engine=GromacsEngine())
@@ -692,10 +704,13 @@ gmx-add-ions-solv CTA168 168 toppar/single-ionBRA.gro solv   # insert, then solv
 ```
 
 `scripts/gmx_setup_equil.py` resolves the names to files with its **own** name→path glue (the bash
-filename contract, CLI-local), builds the `*Data` and a `SolvatedSystem`, injects `GromacsEngine()`, and
+filename contract, CLI-local), builds the `*Data` and a `SimulationSystem`, injects `GromacsEngine()`, and
 calls `.setup()`. Two behaviours are *internally* improved without changing the interface:
 `solute_atom_nums` is **cross-checked against the `.itp`** (a mismatch raises) rather than trusted, and
-the name is derived once (§2.6).
+the name is derived once (§2.6). Before running the engine it reads `system.issues` and **logs every**
+validation problem at error level — each tagged with the CLI option behind it (a non-neutral solute →
+`<c-ion_names>`, a bad box → `<config.gro>`, …) — then stops, so a single run surfaces *all* argument
+mistakes rather than one-per-run.
 
 ### 7.3 What the CLI *could* add (beyond bash parity)
 
@@ -733,7 +748,7 @@ gmx-add-ions-solv CTA168.gro --ion BRA --n 168 --solvate
 | 1:1 monovalent counter-ion assumption | charge-aware count `\|q·nmol/z\|` (`counterion_count="charge"`, default); `match`/`int` kept for parity; `validate()` rejects a wrongly-`match`ed multivalent component (§5.5) |
 | TIP3 / `spc216.gro` hardcoded | `SolventData(topfile=, solvent_box=)` |
 | `-1 ⇒ NMOLS` help/behaviour mismatch | now actually implemented — `SaltData.pairs` is always a concrete integer |
-| `TNAME` vs `CNAME` mismatch | name derived once (`SolvatedSystem.basename`) |
+| `TNAME` vs `CNAME` mismatch | name derived once (`SimulationSystem.basename`) |
 | `single-ion.gro` placeholder misnomer | solvent handled by `SolventData`, not a fake file |
 | `#*` / `-bak*` litter | engine works in a private temp dir |
 | `gmx` assumed on PATH; Windows unsupported | engine validates up front; the plan layer is pure Python |
@@ -769,7 +784,7 @@ gmx-add-ions-solv CTA168.gro --ion BRA --n 168 --solvate
   gmx-setup-multi   = "scripts.gmx_setup_equil:main"     # alias → the one script covers N ≥ 1 (§2.3)
   ```
 
-* **Keep `SolventData` and `SaltData` as value classes**, not inlined onto `SolvatedSystem`: `SaltData`
+* **Keep `SolventData` and `SaltData` as value classes**, not inlined onto `SimulationSystem`: `SaltData`
   owns the molarity ↔ count math (§5.2), `SolventData` the `-cs` seed (§5.3); a uniform set of `*Data`
   gives the adapter a single mechanical mapping target.
 * **Engine protocol is coarse** (§6): one `setup_equil()` + `count_residues`; the fine-grained `gmx` ops
@@ -778,6 +793,15 @@ gmx-add-ions-solv CTA168.gro --ion BRA --n 168 --solvate
 * **`salt` "match" (`-1`)** is resolved at the CLI edge against `molecule_counts` before `SaltData` is
   built; `SaltData.pairs` stays a concrete integer (§5.2, §7.2). The project path resolves the equivalent
   in the adapter (§6.2).
+* **Validation is collect-all, gated by one raise.** `SimulationSystem.issues` (a property) fills out
+  *every* problem as `Issue(attrs, error)` without raising; `validate()` raises only `issues[0].error`.
+  The CLI iterates `issues` and logs each beside its controlling option, so a user fixes all problems in
+  one pass instead of one-error-per-run (§5.5, §7.2).
+* **Solvent stays required (for now).** The class is renamed `SimulationSystem` (was `SolvatedSystem`) to
+  anticipate ions-only / solvent-only modes for coarse-graining — but the bash `gmx-setup-equil` /
+  `gmx-setup-multi` it ports **always** solvate (every path calls `gmx-add-ions-solv … SOLV`; there is no
+  skip flag), so `solvent: SolventData` remains a **required** argument. Making it optional is a
+  deliberate, separate change, not assumed by this port.
 
 ---
 
@@ -794,15 +818,15 @@ polymorphic substitute, not a mock; reaches the charge/count edge cases without 
 
 | Target (class · method/arg) | What to assert | Built with |
 | --- | --- | --- |
-| `SolvatedSystem.validate()` | each branch passes/raises: charged ⇒ counter-ion, sign & divisibility, salt-pair neutral & `pairs ≥ 0`, electroneutrality (**incl. divalent left on `"match"` → raises, error names the offending pair + residual**), `nmol ≥ 1` & atoms-divisible, single-residue, resname clash, components-only (all engine-agnostic chemistry — `topfile` presence moved to the engine) | `FakeTopology` |
-| `SolvatedSystem.ions` (count modes) | `"charge"` → `\|q·nmol/z\|` (monovalent: `= nmol`; **divalent: `= 2·nmol`**), `"match"` → `nmol`, `int` → verbatim; **two distinct objects, same resname → counts summed** (not double-counted); per-resname totals | `FakeTopology` |
+| `SimulationSystem.validate()` | each branch passes/raises: charged ⇒ counter-ion, sign & divisibility, salt-pair neutral & `pairs ≥ 0`, electroneutrality (**incl. divalent left on `"match"` → raises, error names the offending pair + residual**), `nmol ≥ 1` & atoms-divisible, single-residue, resname clash, components-only (all engine-agnostic chemistry — `topfile` presence moved to the engine) | `FakeTopology` |
+| `SimulationSystem.ions` (count modes) | `"charge"` → `\|q·nmol/z\|` (monovalent: `= nmol`; **divalent: `= 2·nmol`**), `"match"` → `nmol`, `int` → verbatim; **two distinct objects, same resname → counts summed** (not double-counted); per-resname totals | `FakeTopology` |
 | `SaltData.molarity` · `from_molarity` | count ↔ molarity round-trip; rounding to whole pairs | none (no IO) |
-| `SolvatedSystem.salt_molarity` · `set_salt_molarity` | injects the cell `V`; achieved value reported | `FakeTopology` + known box |
-| `SolvatedSystem.basename` | name derived **once**; component+count then ion+count ordering | `FakeTopology` |
-| `SolvatedSystem.title` | the `[ system ]` title string derived from the composition | `FakeTopology` |
+| `SimulationSystem.salt_molarity` · `set_salt_molarity` | injects the cell `V`; achieved value reported | `FakeTopology` + known box |
+| `SimulationSystem.basename` | name derived **once**; component+count then ion+count ordering | `FakeTopology` |
+| `SimulationSystem.title` | the `[ system ]` title string derived from the composition | `FakeTopology` |
 | `GromacsEngine._includes` (pure path logic — needs no `gmx`) | `#include` set (relative, `toppar/`-rooted); **two distinct objects same resname → one include (keep-first, no raise)**; deterministic order (components → ions → solvent); forcefield line always present; a set-but-missing `topfile` trips the presence check | `FakeTopology` (+ a real/missing `topfile` label for the presence branch) |
 | the gmx CLI's name→path glue | the bash filename contract (`{name}.itp`, `single-ion{name}.gro`) — path building only | none (no IO) |
-| `SolvatedSystem.molecule_counts` · `.cell_volume_nm3` | exact-resname counts and box volume | small real `.gro` fixture |
+| `SimulationSystem.molecule_counts` · `.cell_volume_nm3` | exact-resname counts and box volume | small real `.gro` fixture |
 
 **Not unit-tested here** (trusted or owned elsewhere): the `Topology` factory and accessors (ioports'
 tests), the bare field assignment in the `*Data` constructors. **Engine backends** — the side-effecting

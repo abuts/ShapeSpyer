@@ -5,7 +5,7 @@ This module defines the four value classes - `IonData`, `ComponentData`,
 The first three derive their facts (`resname` / `charge` / `atoms` / `residue_names`)
 off an `ioports` `Topology` via the shared `_TopologyData` base, built once and never
 mutated; the constructor parses nothing and runs no validation - every actual check
-lives in `SolvatedSystem.validate()`.
+lives in `SimulationSystem.validate()`.
 
 This is the leaf of `shapes.sim`: it depends on `ioports.Topology` only and is imported
 one-way by both `system.py` and the engine backends. It holds no engine and no plan.
@@ -192,7 +192,7 @@ class SaltData:
             The negative salt ion, held by reference.
         pairs : int, default=0
             Number of cation/anion pairs to add. Net-neutrality of the pair and
-            ``pairs >= 0`` are checked in `SolvatedSystem.validate()`.
+            ``pairs >= 0`` are checked in `SimulationSystem.validate()`.
         """
         self.cation, self.anion, self.pairs = cation, anion, pairs
 

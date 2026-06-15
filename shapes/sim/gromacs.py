@@ -235,7 +235,7 @@ class GromacsEngine:
             The configuration to solvate.
         solvent_box : str | Path, default="spc216.gro"
             The ``-cs`` seed (resolved by `gmx` from its share dir for a bare name); an
-            explicit path is absolutised.
+            explicit path is absolute.
         out : str | None, default=None, optional
             Output file name (within `workdir`); defaults to ``<structure stem>-w.gro``.
         workdir : str | Path | None, default=None, optional

@@ -16,7 +16,7 @@ directly under pytest's default prepend import mode without colliding with other
 from shapes.ioports.iotop import Topology, TopAtom
 
 from shapes.sim.data import ComponentData, IonData, SolventData
-from shapes.sim.system import SolvatedSystem
+from shapes.sim.system import SimulationSystem
 
 
 class FakeTopology(Topology):
@@ -111,8 +111,8 @@ class RecordingEngine:
 
 def build_system(tmp_path, components, species, *, salt=None, solvent=None,
                  box=(5.0, 5.0, 5.0)):
-    """Assemble a SolvatedSystem over a freshly written bare-component .gro."""
+    """Assemble a SimulationSystem over a freshly written bare-component .gro."""
     structure = write_structure(tmp_path, species, box)
-    return SolvatedSystem(
+    return SimulationSystem(
         structure, components, salt=salt,
         solvent=solvent or make_solvent(), engine=RecordingEngine())

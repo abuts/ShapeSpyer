@@ -1,4 +1,4 @@
-"""Unit tests for `shapes.sim.system.SolvatedSystem` - the pure plan surface.
+"""Unit tests for `shapes.sim.system.SimulationSystem` - the pure plan surface.
 
 Targets the logic that turns trusted facts into a plan (not the parsing): the `ions`
 merge / count modes, `basename` / `title`, the salt-molarity views, and every
@@ -16,7 +16,7 @@ from sim_seams import (
     write_structure,
 )
 from shapes.sim.data import SaltData
-from shapes.sim.system import SolvatedSystem
+from shapes.sim.system import SimulationSystem
 
 
 class TestStructureFacts:
@@ -235,5 +235,5 @@ class TestEngineRequired:
     def test_engine_is_required(self, tmp_path):
         structure = write_structure(tmp_path, [("SDS", 1, 1)])
         with pytest.raises(TypeError):
-            SolvatedSystem(structure, [make_component("SDS", [-1.0])],
+            SimulationSystem(structure, [make_component("SDS", [-1.0])],
                            solvent=make_solvent())   # no engine= -> TypeError

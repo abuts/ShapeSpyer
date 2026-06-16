@@ -40,17 +40,15 @@ Creates an `*Options` container with default options values.
 Creates an `*Options` container with values specified in a yaml file.
 """
 
-# This software is provided under The Modified BSD-3-Clause License 
+# This software is provided under The Modified BSD-3-Clause License
 # (Consistent with Python 3 licenses).
-# Refer to and abide by the Copyright detailed in LICENSE file found in the root 
+# Refer to and abide by the Copyright detailed in LICENSE file found in the root
 # directory of the library.
-
 
 import logging
 import os
 from enum import Enum
-from typing import Optional
-# from math import isclose
+from typing import Any
 
 import numpy as np
 import yaml
@@ -71,7 +69,7 @@ from shapes.basics.defaults import (
     Fill,
     Origin,
 )
-from shapes.basics.defaults import SerDesKeys as keys
+from shapes.basics.defaults import SerDesKeys as Keys
 from shapes.basics.globals import TINY
 
 logger = logging.getLogger("__main__")
@@ -93,7 +91,7 @@ class Layers:
         A coefficient for the scaling factor for the rmin shape property.
     """
 
-    def __init__(self, *args: float | int) -> None:
+    def __init__(self, *args: float) -> None:
         """Initializes attributes of the instance.
 
         Takes in a list of values, of which up to 3 are used for the layers
@@ -106,14 +104,15 @@ class Layers:
         ValueError
             If any of the first 3 provided values are negative.
         """
-        vals: list[float | int] = Defaults.Shape.LAYERS.copy()
+        vals: list[float] = Defaults.Shape.LAYERS.copy()
         for idx, arg in enumerate(args):
             # if arg < 0:
             #     if idx > 0 and not (isclose(arg, -1.0)):
             # AB: The above checks do not make sense and do not work!
             if idx > 0:
                 if float(arg) < 0.0 and abs(float(arg) + 1.0) > TINY:
-                    raise ValueError("Layers cannot have negative input")
+                    err_msg = "Layers cannot have negative input"
+                    raise ValueError(err_msg)
                 else:
                     logger.info(f"NOTE: Setting Layers[{idx}] -> {float(arg)}")
                     vals[idx] = float(arg)
@@ -126,12 +125,12 @@ class Layers:
         self.dmin_scaling: float = float(vals[1])
         self.rmin_scaling: float = float(vals[2])
 
-    def __eq__(self, other: any) -> bool:
+    def __eq__(self, other: object) -> bool:
         """Compares the instances of the `Layers` class.
 
         Parameters
         ----------
-        other : any
+        other : object
             An instance of another class.
 
         Returns
@@ -148,9 +147,12 @@ class Layers:
                 and self.rmin_scaling == other.rmin_scaling
             )
 
-    def __repr__(self) -> None:
+    def __hash__(self) -> int:
+        """Hashing method override."""
+        return hash((self.quantity, self.dmin_scaling, self.rmin_scaling))
+
+    def __repr__(self) -> str:
         return f"[{self.quantity}, {self.dmin_scaling}, {self.rmin_scaling}]"
-        #return f"Layers(quantity={self.quantity}, dmin_scaling={self.dmin_scaling}, rmin_scaling={self.rmin_scaling})"
 
     @property
     def as_list(self) -> list[float | int]:
@@ -223,12 +225,12 @@ class ShapeType(Enum):
     BLEBS = 9
     DBELL = -9
 
-    def __eq__(self, other: any) -> bool:
+    def __eq__(self, other: object) -> bool:
         """Compares the instances of the `ShapeType` class.
 
         Parameters
         ----------
-        other : any
+        other : object
             Instance of another class.
 
         Returns
@@ -243,12 +245,12 @@ class ShapeType(Enum):
             return False
         return self.name == other.name
 
-    def __hash__(self):
-        """Hashing mehtod override."""
+    def __hash__(self) -> int:
+        """Hashing method override."""
         return hash(str(self.name) + str(self.value))
 
     def __str__(self) -> str:
-        """String mehtod override."""
+        """String method override."""
         return self.name.lower()
 
     @property
@@ -271,7 +273,7 @@ class ShapeType(Enum):
         bool
             Is shape type `ball` or `balp`.
         """
-        return self.name == "BALL" or self.name == "BALP"
+        return self.name in {"BALL", "BALP"}
 
     @property
     def is_vesicle(self) -> bool:
@@ -282,7 +284,7 @@ class ShapeType(Enum):
         bool
             Is shape type `ves` or `vesp`.
         """
-        return self.name == "VES" or self.name == "VESP"
+        return self.name in {"VES", "VESP"}
 
     @property
     def can_have_fracs(self) -> bool:
@@ -294,7 +296,7 @@ class ShapeType(Enum):
             Is shape type not `mix`, `lat`, `lat2`, `lat3`,
             `bilayer` or `monolayer`.
         """
-        return self.name not in ("SMILES", "MIX", "LCUB", "LBCC", "LFCC", "LHCP")
+        return self.name not in {"SMILES", "MIX", "LCUB", "LBCC", "LFCC", "LHCP"}
 
     @property
     def is_spherical(self) -> bool:
@@ -316,7 +318,7 @@ class ShapeType(Enum):
         bool
             Is shape type `ball`, `balp`, `ves`, `vesp`, `ring` or `rod`.
         """
-        return self.is_spherical or self.name == "RING" or self.name == "ROD"
+        return self.is_spherical or self.name in {"RING", "ROD"}
 
     @property
     def is_bilayer(self) -> bool:
@@ -349,8 +351,7 @@ class ShapeType(Enum):
         bool
             Is shape type `lcub`, `lbcc`, `lfcc` or `lhcp`.
         """
-        return ( self.name == "LCUB" or self.name == "LBCC" or 
-                 self.name == "LFCC" or self.name == "LHCP" )
+        return self.name in {"LCUB", "LBCC", "LFCC", "LHCP"}
 
     @property
     def is_backboned(self) -> bool:
@@ -422,7 +423,7 @@ class ShapeType(Enum):
     def ishape(self) -> int:
         """Numerical value of the shape type.
 
-        Used for backwards compatability.
+        Used for backwards compatibility.
 
         Returns
         -------
@@ -484,16 +485,13 @@ class ShapeOptions:
         self._rmin: list[float] = [Defaults.Shape.RMIN]
         self._turns: int = Defaults.Shape.TURNS
         self._nmols: list[int] = [Defaults.Shape.NMOLS]
-        # self._origin = Defaults.Base.ORIGIN
-        # self._offset = Defaults.Base.OFFSET
-        # self.sbuff: float = Defaults.Base.SBUFF
 
-    def __eq__(self, other: any) -> bool:
+    def __eq__(self, other: object) -> bool:
         """Compares the instances of the `ShapeOptions` class.
 
         Parameters
         ----------
-        other : any
+        other : object
             An instance of another class.
 
         Returns
@@ -512,10 +510,19 @@ class ShapeOptions:
             and self.rmin_list == other.rmin_list
             and self.turns == other.turns
             and self.nmols == other.nmols
-            # and self.origin == other.origin
-            # and self.offset == other.offset
-            # and self.sbuff == other.sbuff
         )
+
+    def __hash__(self) -> int:
+        """Hashing method override."""
+        return hash((
+            self.stype,
+            self.dmin_list,
+            self.fill,
+            self.layers,
+            self.rmin_list,
+            self.turns,
+            self.nmols,
+        ))
 
     @property
     def stype(self) -> ShapeType:
@@ -555,17 +562,6 @@ class ShapeOptions:
         """
         return self._dmin[0]
 
-    @property
-    def dmin_list(self) -> list[float]:
-        return self._dmin[:]
-
-    @property
-    def dmin_item(self, i: int = 0) -> float:
-        if -1 < i < len(self._dmin):
-            return self._dmin[i]
-        else:
-            raise IndexError(f"Dmin index out of range: {i} / {len(self._dmin)}")
-
     @dmin.setter
     def dmin(self, value: float | list[float] | tuple[float, ...]) -> None:
         """Setter for the minimum distance between 'bone' atoms.
@@ -578,7 +574,7 @@ class ShapeOptions:
             Minimum distance between 'bone' atoms in the generated structure.
         """
 
-        if isinstance(value, list) or isinstance(value, tuple):
+        if isinstance(value, (list, tuple)):
             self._dmin = list(value)
             first_value = value[0]
         elif self.stype.is_waves:
@@ -586,10 +582,20 @@ class ShapeOptions:
         else:
             first_value = value
 
-        # if isinstance(value, list) or isinstance(value, tuple):
-        #     self._dmin = list(value[:])
         if self._dmin[0] != first_value:
             self._dmin[0] = first_value
+
+    @property
+    def dmin_list(self) -> list[float]:
+        return self._dmin[:]
+
+    def dmin_item(self, i: int = 0) -> float:
+        # AK: properties cannot have parameters, has to be a method. Not used anywhere
+        if -1 < i < len(self._dmin):
+            return self._dmin[i]
+        else:
+            err_msg = f"Dmin index out of range: {i} / {len(self._dmin)}"
+            raise IndexError(err_msg)
 
     @property
     def rmin(self) -> float:
@@ -606,12 +612,13 @@ class ShapeOptions:
     def rmin_list(self) -> list[float]:
         return self._rmin[:]
 
-    @property
     def rmin_item(self, i: int = 0) -> float:
+        # AK: properties cannot have parameters, has to be a method. Not used anywhere.
         if -1 < i < len(self._rmin):
             return self._rmin[i]
         else:
-            raise IndexError(f"Rmin index out of range: {i} / {len(self._rmin)}")
+            err_msg = f"Rmin index out of range: {i} / {len(self._rmin)}"
+            raise IndexError(err_msg)
 
     @rmin.setter
     def rmin(self, value: float | list[float] | tuple[float, ...]) -> None:
@@ -628,7 +635,7 @@ class ShapeOptions:
             The radius of internal cavity in the centre of the generated
             structure.
         """
-        if isinstance(value, list) or isinstance(value, tuple):
+        if isinstance(value, (list, tuple)):
             first_value = value[0]
         else:
             first_value = value
@@ -641,14 +648,14 @@ class ShapeOptions:
             )
         elif (
             self.fill is Fill.RINGS or self.fill is Fill.RINGS0
-            ) and first_value < 0.5 * self.dmin:
+        ) and first_value < 0.5 * self.dmin:
             first_value = 0.5 * self.dmin
             logger.info(
                 f"Input cavity radius {self.rmin} < 0.5 dmin = {self.dmin} nm "
                 "for RINGS / RINGS0 Fill - reset to 0.5*dmin!"
             )
 
-        if isinstance(value, list) or isinstance(value, tuple):
+        if isinstance(value, (list, tuple)):
             self._rmin = list(value[:])
         if self._rmin[0] != first_value:
             self._rmin[0] = first_value
@@ -685,12 +692,9 @@ class ShapeOptions:
         """
         if isinstance(value, str):
             value = Fill[value.upper()]
-        if self.stype.is_spherical and value not in (
-            Fill.RINGS,
-            Fill.RINGS0,
-            Fill.FIBO,
-        ):
-            raise ValueError(f"Unsupported option '--fill={value}'.")
+        if self.stype.is_spherical and value not in {Fill.RINGS, Fill.RINGS0, Fill.FIBO}:
+            err_msg = f"Unsupported option '--fill={value}'."
+            raise ValueError(err_msg)
         if value != self._fill:
             self._fill = value
 
@@ -708,18 +712,16 @@ class ShapeOptions:
         #     return Defaults.Shape.NMOLS
         #     #return 0
         # return int(TINY + 3.04 * np.pi * self.rmin**2 / self.dmin**2)
-        
-        # AB: Upon promoting self._nmols to a list, the logic of this getter 
-        # AB: should be similar to that of self._dmin and self._rmin so that 
-        # AB: the number of molecules in each layer can be set explicitly. 
 
-        if self.fill is not Fill.FIBO:
-            return Defaults.Shape.NMOLS
-        elif self.stype.is_waves:
+        # AB: Upon promoting self._nmols to a list, the logic of this getter
+        # AB: should be similar to that of self._dmin and self._rmin so that
+        # AB: the number of molecules in each layer can be set explicitly.
+
+        if self.fill is not Fill.FIBO or self.stype.is_waves:
             return Defaults.Shape.NMOLS
         elif len(self._nmols) < 2 and self._nmols[0] < self.MINIMUM_NMOLS:
             self._nmols = [int(TINY + 3.04 * np.pi * self.rmin**2 / self.dmin**2)]
-            #return int(TINY + 3.04 * np.pi * self.rmin**2 / self.dmin**2)
+            # return int(TINY + 3.04 * np.pi * self.rmin**2 / self.dmin**2)
         return self._nmols[0]
 
     @property
@@ -734,12 +736,13 @@ class ShapeOptions:
         """
         return self._nmols[:]
 
-    @property
     def nmols_item(self, i: int = 0) -> float:
+        # AK: properties cannot have parameters, has to be a method. Not used anywhere.
         if -1 < i < len(self._nmols):
             return self._nmols[i]
         else:
-            raise IndexError(f"Nmols index out of range: {i} / {len(self._nmols)}")
+            err_msg = f"Nmols index out of range: {i} / {len(self._nmols)}"
+            raise IndexError(err_msg)
 
     @nmols.setter
     def nmols(self, value: int | list[int] | tuple[int, ...]) -> None:
@@ -752,37 +755,37 @@ class ShapeOptions:
         """
 
         if self.fill is not Fill.FIBO:
-            raise ValueError("Nmols cannot be set for Fill values other than FIBO.")
+            err_msg = "Nmols cannot be set for Fill values other than FIBO."
+            raise ValueError(err_msg)
 
         if not self.stype.is_partially_spherical:
-            raise ValueError(
-                "Nmols can only be set for a spherical or a partially spherical shape."
-            )
+            err_msg = "Nmols can only be set for a spherical or a partially spherical shape."
+            raise ValueError(err_msg)
 
-        if isinstance(value, list) or isinstance(value, tuple):
+        if isinstance(value, (list, tuple)):
             if len(value) != len(self._rmin):
-                raise ValueError(
+                err_msg = (
                     f"Length of nmols list should be {len(self._rmin)} to match the number "
                     f"of layers due to [Rmin]."
                 )
+                raise ValueError(err_msg)
             first_value = value[0]
             new_nmols = []
             new_dmin = []
             for idx, val in enumerate(value):
                 if val < self.MINIMUM_NMOLS:
-                    raise ValueError(
-                        f"Nmols cannot be less than {self.MINIMUM_NMOLS} due to constraints!"
-                    )
+                    err_msg = f"Nmols cannot be less than {self.MINIMUM_NMOLS} due to constraints!"
+                    raise ValueError(err_msg)
                 else:
                     new_nmols.append(val)
-                    new_dmin.append(float(np.sqrt(self._rmin[idx]**2 * 3.04 * np.pi / val)))
+                    new_dmin.append(float(np.sqrt(self._rmin[idx] ** 2 * 3.04 * np.pi / val)))
                     # AB: conversion to float prevents having scrambled numpy types in Yaml files!
             logger.info(f"NOTE: Resetting Nmols = {self.nmols_list} -> {new_nmols}")
 
             # AB: make sure dmin value is not less than the minimum allowed
-            if new_dmin[0] >= Defaults.Shape.DMIN*0.5:
+            if new_dmin[0] >= Defaults.Shape.DMIN * 0.5:
                 logger.info(f"NOTE: Resetting Dmin  = {self.dmin_list} -> {new_dmin}")
-                self._dmin  = new_dmin
+                self._dmin = new_dmin
                 self._nmols = new_nmols
         elif self.stype.is_waves:
             first_value = Defaults.Shape.NMOLS
@@ -790,10 +793,10 @@ class ShapeOptions:
             first_value = value
 
         if first_value < self.MINIMUM_NMOLS:
-            raise ValueError(
-                f"Nmols cannot be less than {self.MINIMUM_NMOLS} due to Dmin "
-                "/ Rmin constraints!"
+            err_msg = (
+                f"Nmols cannot be less than {self.MINIMUM_NMOLS} due to Dmin / Rmin constraints!"
             )
+            raise ValueError(err_msg)
 
         if self._nmols[0] != first_value:
             self._nmols[0] = first_value
@@ -839,20 +842,18 @@ class ShapeOptions:
             Raised if `Shape` is not correct to use with `lring`.
         """
         if value < self.MINIMUM_LRING:
-            raise ValueError(
-                f"Lring cannot be less than {self.MINIMUM_LRING} due to Dmin "
-                "/ Rmin constraints!"
+            err_msg = (
+                f"Lring cannot be less than {self.MINIMUM_LRING} due to Dmin / Rmin constraints!"
             )
+            raise ValueError(err_msg)
 
         if self.fill is not Fill.RINGS and self.fill is not Fill.RINGS0:
-            raise ValueError(
-                "Lring cannot be set for Fill values other than Rings or Rings0."
-            )
+            err_msg = "Lring cannot be set for Fill values other than Rings or Rings0."
+            raise ValueError(err_msg)
 
         if not self.stype.is_partially_spherical:
-            raise ValueError(
-                "Lring can only be set for a spherical or a partially spherical shape."
-            )
+            err_msg = "Lring can only be set for a spherical or a partially spherical shape."
+            raise ValueError(err_msg)
 
         new_rmin = self.dmin * value / (2 * np.pi)
         if self.rmin != new_rmin:
@@ -877,7 +878,7 @@ class ShapeOptions:
     def layers(self, value: Layers | int | list[float | int]) -> None:
         """Setter for the parameters to create a layered structure.
 
-        Anumber of (mono-)`layer`s in the output `ves` structure and scaling
+        A number of (mono-)`layer`s in the output `ves` structure and scaling
         factors for `dmin` and `layer` radii {1*}.
 
         Parameters
@@ -901,22 +902,15 @@ class ShapeOptions:
         else:
             new_layers: Layers = value
 
-        if (
-            new_layers.quantity > 1
-            and not (
-                self.stype.is_vesicle
-                or self.stype.is_ball
-                or self.stype.is_bilayer
-                or self.stype.is_monolayer
-            )
+        if new_layers.quantity > 1 and not (
+            self.stype.is_vesicle
+            or self.stype.is_ball
+            or self.stype.is_bilayer
+            or self.stype.is_monolayer
         ):
             new_layers.quantity = 1
-        elif (
-            new_layers.quantity < 2 and (
-                self.stype.is_vesicle or 
-                self.stype.is_bilayer or 
-                self.stype.is_monolayer
-            )
+        elif new_layers.quantity < 2 and (
+            self.stype.is_vesicle or self.stype.is_bilayer or self.stype.is_monolayer
         ):
             new_layers.quantity = 2
 
@@ -942,18 +936,16 @@ class ShapeOptions:
                 f"NOTE: Resetting Layers -> {new_layers.as_list} "
                 f"(due to rmin = {self._rmin} given explicitly)"
             )
-        if new_layers.dmin_scaling < 0.0:
-            if ldmin != new_layers.quantity:
-                raise ValueError(
-                    f"Number of Dmin values {self._dmin} does not match "
-                    f"layers = {new_layers.as_list} "
-                )
-        if new_layers.rmin_scaling < 0.0:
-            if lrmin != new_layers.quantity:
-                raise ValueError(
-                    f"Number of Rmin values {self._rmin} does not match "
-                    f"layers = {new_layers.as_list} "
-                )
+        if new_layers.dmin_scaling < 0.0 and ldmin != new_layers.quantity:
+            err_msg = (
+                f"Number of Dmin values {self._dmin} does not match layers = {new_layers.as_list}"
+            )
+            raise ValueError(err_msg)
+        if new_layers.rmin_scaling < 0.0 and lrmin != new_layers.quantity:
+            err_msg = (
+                f"Number of Rmin values {self._rmin} does not match layers = {new_layers.as_list}"
+            )
+            raise ValueError(err_msg)
 
         self._layers = new_layers
 
@@ -985,7 +977,8 @@ class ShapeOptions:
             If the value is less than 0.
         """
         if value < 0:
-            raise ValueError("Turns can't be less than 0.")
+            err_msg = "Turns can't be less than 0."
+            raise ValueError(err_msg)
         self._turns = value
 
     @property
@@ -999,7 +992,7 @@ class ShapeOptions:
 
 
 class MoleculeOptions:
-    def __init__(self, shape: ShapeOptions):
+    def __init__(self, shape: ShapeOptions) -> None:
         self._shape = shape
 
         self.mint: list[int] = []
@@ -1013,13 +1006,15 @@ class MoleculeOptions:
     @property
     def molid(self) -> int:
         if not self.molids:
-            raise RuntimeError("molids is empty, no molid to return")
+            err_msg = "molids is empty, no molid to return"
+            raise RuntimeError(err_msg)
         return self.molids[0]
 
     @property
     def resnm(self) -> str:
         if not self.resnames:
-            raise RuntimeError("The list of names is empty, no resnm to return")
+            err_msg = "The list of names is empty, no resnm to return"
+            raise RuntimeError(err_msg)
         return self.resnames[0]
 
     @property
@@ -1028,12 +1023,9 @@ class MoleculeOptions:
 
     @molids.setter
     def molids(self, value: list[int]) -> None:
-        if (
-            not self._shape.stype.is_lattice
-            and len(self.resnames) == 0
-            and len(self.molids) == 0
-        ):
-            raise ValueError("Either molids or rnames have to be specified")
+        if not self._shape.stype.is_lattice and len(self.resnames) == 0 and len(self.molids) == 0:
+            err_msg = "Either molids or resnames have to be specified"
+            raise ValueError(err_msg)
         self._molids = value
 
     @property
@@ -1057,19 +1049,19 @@ class MoleculeOptions:
     @fracs.setter
     def fracs(self, value: list[list[float]]) -> None:
         if len(value) > self._shape.layers.quantity:
-            raise ValueError(
+            err_msg = (
                 f"Number of fraction sets {len(value)} > {self._shape.layers.quantity} "
-                f"number of (mono-)layers"
+                "number of (mono-)layers"
             )
+            raise ValueError(err_msg)
         logger.info(f"Species' fractions from input = {value}")
         self._fracs = value
 
         self._norm_fracs = []
         self._cumulative_fracs = []
         for layer in self.fracs:
-            layer_norm_fracs: list[float] = list(
-                map(lambda frac: frac / sum(layer), layer)
-            )
+            # layer_norm_fracs: list[float] = list(map(lambda frac: frac / sum(layer), layer))
+            layer_norm_fracs: list[float] = [frac / sum(layer) for frac in layer]
             # AB: 'normalised' implies summing up to 1.0 rather than 100%
             # layer_norm_fracs_pct = list(map(lambda x: int(100 * x), layer_norm_fracs))
             self._norm_fracs.append(layer_norm_fracs)
@@ -1122,7 +1114,8 @@ class LatticeOptions:
         if isinstance(value, int):
             self._nlatt = [value, value, value]
         elif len(value) != 3:
-            raise ValueError("nlatt as list must contain exactly 3 numbers")
+            err_msg = "nlatt as list must contain exactly 3 numbers"
+            raise ValueError(err_msg)
         else:
             self._nlatt = value
 
@@ -1174,7 +1167,7 @@ class MembraneOptions:
         Z distance between lipid heads
     """
 
-    def __init__(self):
+    def __init__(self) -> None:
         self.nside: int = Defaults.Membrane.NSIDE
         self.zsep: float = Defaults.Membrane.ZSEP
 
@@ -1195,7 +1188,7 @@ class FlagsOptions:
         'smiles' and 'latt' input for shape)
     """
 
-    def __init__(self):
+    def __init__(self) -> None:
         self.fxz: bool = Defaults.Flags.FXZ
         self.rev: bool = Defaults.Flags.REV
         self.alignz: bool = Defaults.Flags.ALIGNZ
@@ -1214,7 +1207,7 @@ class AngleOptions:
         ring (0,...,180)
     """
 
-    def __init__(self):
+    def __init__(self) -> None:
         self.alpha: float = Defaults.Angle.ALPHA
         self.theta: float = Defaults.Angle.THETA
 
@@ -1222,7 +1215,7 @@ class AngleOptions:
 class InputOptions:
     """Class dedicated to storing options for input handling"""
 
-    def __init__(self, file_path: Optional[str] = None) -> None:
+    def __init__(self, file_path: str | None = None) -> None:
         """Constructor method"""
         if file_path is not None:
             abs_path = os.path.abspath(file_path)
@@ -1247,7 +1240,8 @@ class InputOptions:
     @path.setter
     def path(self, value: str) -> None:
         if not os.path.isdir(value):
-            raise ValueError(f"Directory not found: '{value}'")
+            err_msg = f"Directory not found: '{value}'"
+            raise ValueError(err_msg)
         self._path = value
 
     @property
@@ -1273,10 +1267,11 @@ class InputOptions:
     @base.setter
     def base(self, value: str) -> None:
         if len(value) > 4 and value[-4:] in INPUT_EXTENSIONS:
-            raise ValueError(
+            err_msg = (
                 f"Inconsistent input for input file name base"
                 f" and extension: '{value}' + '{self._ext}'"
             )
+            raise ValueError(err_msg)
         self._base = value
 
     @property
@@ -1296,11 +1291,11 @@ class InputOptions:
         value = value.lower()
 
         if (value not in INPUT_EXTENSIONS) and not self.is_config and not self.is_field:
-            raise ValueError(
-                f"Unsupported input extension: '{value}' [.xyz/.pdb/.gro; "
-                "optional .dlp/.dlm for DL_POLY/DL_MESO"
-                f" {CONFIG_BASE}/{FIELD_BASE}]"
+            err_msg = (
+                f"Unsupported input extension: '{value}' [.xyz/.pdb/.gro; optional "
+                f".dlp/.dlm for DL_POLY/DL_MESO {CONFIG_BASE}/{FIELD_BASE}]"
             )
+            raise ValueError(err_msg)
 
         self._ext = value
 
@@ -1348,7 +1343,7 @@ class OutputOptions:
         self.must_add_mol_sfx: bool = Defaults.Output.MUST_ADD_MOL_SUFFIXES
         self.must_add_shape_sfx: bool = Defaults.Output.MUST_ADD_SHAPE_SUFFIXES
 
-    def __eq__(self, other):
+    def __eq__(self, other: object) -> bool:
         return (
             isinstance(other, type(self))
             and self.ext == other.ext
@@ -1356,6 +1351,10 @@ class OutputOptions:
             and self.file == other.file
             and self.path == other.path
         )
+
+    def __hash__(self) -> int:
+        """Hashing method override."""
+        return hash(self.full_path)
 
     @property
     def full_path(self) -> str:
@@ -1373,11 +1372,12 @@ class OutputOptions:
     @path.setter
     def path(self, value: str) -> None:
         if not os.path.isdir(value):
-            raise ValueError(f"Directory not found: '{value}'")
+            err_msg = f"Directory not found: '{value}'"
+            raise ValueError(err_msg)
         self._path = value
 
     @property
-    def file(self) -> Optional[str]:
+    def file(self) -> str | None:
         # MS: omit file extension if .dlp or .dlm is selected and add 'CONFIG_'
         # to beginning instead
         if self.must_add_suffixes:
@@ -1385,7 +1385,7 @@ class OutputOptions:
         return f"{self._base}{self._ext}"
 
     @file.setter
-    def file(self, value: Optional[str]) -> None:
+    def file(self, value: str | None) -> None:
         if value is None:
             logger.info("None-value provided for file name in OutputOptions, ignored")
             return
@@ -1397,40 +1397,39 @@ class OutputOptions:
         self.must_add_mol_sfx = False
         self.must_add_shape_sfx = False
 
-        logger.info(
-            f"User-provided output file name '{self.file}' => extension '{self._ext}'"
-        )
+        logger.info(f"User-provided output file name '{self.file}' => extension '{self._ext}'")
 
     @property
-    def base(self) -> Optional[str]:
+    def base(self) -> str | None:
         if not self.must_add_suffixes:
             return None
         return self._base
 
     @base.setter
     def base(self, value: str) -> None:
-        if len(value) > 4:
-            if value[-4:] in OUTPUT_EXTENSIONS:
-                raise ValueError(
-                    f"Inconsistent input for output file name base"
-                    f" and extension: '{value}' + '{self._ext}'"
-                )
+        if len(value) > 4 and value[-4:] in OUTPUT_EXTENSIONS:
+            err_msg = (
+                "Inconsistent input for output file name base"
+                f" and extension: '{value}' + '{self._ext}'"
+            )
+            raise ValueError(err_msg)
         self.must_add_suffixes = True
         self._base = value
 
     @property
-    def ext(self) -> Optional[str]:
+    def ext(self) -> str | None:
         if not self.must_add_suffixes:
             return None
-        if self._ext == SDLP or self._ext == SDLM:
+        if self._ext in {SDLP, SDLM}:
             return ""
         return self._ext
 
     @ext.setter
     def ext(self, value: str) -> None:
         if len(value) == 0 and not self.has_config_prefix:
-            raise ValueError("Empty output file extension")
-        elif len(value) == 0:
+            err_msg = "Empty output file extension"
+            raise ValueError(err_msg)
+        if len(value) == 0:
             self._ext = value
             return
 
@@ -1440,10 +1439,11 @@ class OutputOptions:
         value = value.lower()
 
         if value not in OUTPUT_EXTENSIONS:
-            raise ValueError(f"Output file extension `{value}` is not supported")
+            err_msg = f"Output file extension `{value}` is not supported"
+            raise ValueError(err_msg)
 
         self.must_add_suffixes = True
-        if value == SDLP or value == SDLM:
+        if value in {SDLP, SDLM}:
             logger.info(
                 f"User has provided the output file extension `{value}` - will"
                 " construct filename as 'CONFIG_' + 'base name'"
@@ -1468,7 +1468,7 @@ class OutputOptions:
         return self.must_add_mol_sfx or self.must_add_shape_sfx
 
     @must_add_suffixes.setter
-    def must_add_suffixes(self, value: bool):
+    def must_add_suffixes(self, value: bool) -> None:
         self.must_add_mol_sfx = value
         self.must_add_shape_sfx = value
 
@@ -1516,13 +1516,15 @@ class DensityOptions:
             value = [value]
         self._names = value
 
+
 class SmilesOptions:
-    def __init__(self):
+    def __init__(self) -> None:
         # AB: option dbcis/dbkinks belong to 'smiles'
         self.dbcis: list[str] = Defaults.Smiles.DBCIS
 
+
 class BaseOptions:
-    def __init__(self):
+    def __init__(self) -> None:
         self.ldpd = Defaults.Base.LDPD
         self.sbuff = Defaults.Base.SBUFF
         self.origin = Defaults.Base.ORIGIN
@@ -1581,7 +1583,7 @@ class OptionsSerDes:
     @staticmethod
     def serialize(
         opts: Options,
-    ) -> dict[str, any]:
+    ) -> dict[str, dict[str, Any]]:
         """Serialize options objects
 
         Parameters
@@ -1592,62 +1594,62 @@ class OptionsSerDes:
         Returns
         -------
         Dict
-            Serealized data from options objects
+            Serialized data from options objects
         """
         return {
-            keys.INPUT: {
-                keys.Input.PATH: opts.input.path,
-                keys.Input.FILE: opts.input.file,
-                keys.Input.BASE: opts.input.base,
-                keys.Input.EXT: opts.input.ext,
+            Keys.INPUT: {
+                Keys.Input.PATH: opts.input.path,
+                Keys.Input.FILE: opts.input.file,
+                Keys.Input.BASE: opts.input.base,
+                Keys.Input.EXT: opts.input.ext,
             },
-            keys.OUTPUT: {
-                keys.Output.PATH: opts.output.path,
-                keys.Output.FILE: opts.output.file,
-                keys.Output.BASE: opts.output.base,
-                keys.Output.EXT: opts.output.ext,
+            Keys.OUTPUT: {
+                Keys.Output.PATH: opts.output.path,
+                Keys.Output.FILE: opts.output.file,
+                Keys.Output.BASE: opts.output.base,
+                Keys.Output.EXT: opts.output.ext,
             },
-            keys.MOLECULE: {
-                keys.Molecule.RESNAMES: opts.molecule.resnames,
-                keys.Molecule.MINT: opts.molecule.mint,
-                keys.Molecule.MEXT: opts.molecule.mext,
-                keys.Molecule.FRACS: opts.molecule.fracs,
-                keys.Molecule.MOLIDS: opts.molecule.molids,
+            Keys.MOLECULE: {
+                Keys.Molecule.RESNAMES: opts.molecule.resnames,
+                Keys.Molecule.MINT: opts.molecule.mint,
+                Keys.Molecule.MEXT: opts.molecule.mext,
+                Keys.Molecule.FRACS: opts.molecule.fracs,
+                Keys.Molecule.MOLIDS: opts.molecule.molids,
             },
-            keys.SHAPE: {
-                keys.Shape.STYPE: str(opts.shape.stype),
-                keys.Shape.DMIN: opts.shape.dmin_list,
-                keys.Shape.RMIN: opts.shape.rmin_list,
-                keys.Shape.LRING: opts.shape.lring,
-                keys.Shape.TURNS: opts.shape.turns,
-                keys.Shape.NMOLS: opts.shape.nmols_list,
-                keys.Shape.LAYERS: opts.shape.layers.as_list,
-                keys.Shape.FILL: str(opts.shape.fill),
+            Keys.SHAPE: {
+                Keys.Shape.STYPE: str(opts.shape.stype),
+                Keys.Shape.DMIN: opts.shape.dmin_list,
+                Keys.Shape.RMIN: opts.shape.rmin_list,
+                Keys.Shape.LRING: opts.shape.lring,
+                Keys.Shape.TURNS: opts.shape.turns,
+                Keys.Shape.NMOLS: opts.shape.nmols_list,
+                Keys.Shape.LAYERS: opts.shape.layers.as_list,
+                Keys.Shape.FILL: str(opts.shape.fill),
             },
-            keys.ANGLE: {
-                keys.Angle.ALPHA: opts.angle.alpha,
-                keys.Angle.THETA: opts.angle.theta,
+            Keys.ANGLE: {
+                Keys.Angle.ALPHA: opts.angle.alpha,
+                Keys.Angle.THETA: opts.angle.theta,
             },
-            keys.MEMBRANE: {
-                keys.Membrane.NSIDE: int(opts.membrane.nside),
-                keys.Membrane.ZSEP: float(opts.membrane.zsep),
+            Keys.MEMBRANE: {
+                Keys.Membrane.NSIDE: int(opts.membrane.nside),
+                Keys.Membrane.ZSEP: float(opts.membrane.zsep),
             },
-            keys.LATTICE: {
-                keys.Lattice.NLATT: opts.lattice.nlatt,
+            Keys.LATTICE: {
+                Keys.Lattice.NLATT: opts.lattice.nlatt,
             },
-            keys.BASE: {
-                keys.Base.LDPD: opts.base.ldpd,
-                keys.Base.SBUFF: opts.base.sbuff,
-                keys.Base.ORIGIN: str(opts.base.origin),
-                keys.Base.OFFSET: opts.base.offset,
+            Keys.BASE: {
+                Keys.Base.LDPD: opts.base.ldpd,
+                Keys.Base.SBUFF: opts.base.sbuff,
+                Keys.Base.ORIGIN: str(opts.base.origin),
+                Keys.Base.OFFSET: opts.base.offset,
             },
-            keys.FLAGS: {
-                keys.Flags.FXZ: opts.flags.fxz,
-                keys.Flags.REV: opts.flags.rev,
-                keys.Flags.ALIGNZ: opts.flags.alignz,
+            Keys.FLAGS: {
+                Keys.Flags.FXZ: opts.flags.fxz,
+                Keys.Flags.REV: opts.flags.rev,
+                Keys.Flags.ALIGNZ: opts.flags.alignz,
             },
-            keys.DENSITY: {keys.Density.NAMES: opts.density.names},
-            keys.SMILES: {keys.Smiles.DBCIS: opts.smiles.dbcis},
+            Keys.DENSITY: {Keys.Density.NAMES: opts.density.names},
+            Keys.SMILES: {Keys.Smiles.DBCIS: opts.smiles.dbcis},
         }
 
     @classmethod
@@ -1683,13 +1685,13 @@ class OptionsSerDes:
 
     @staticmethod
     def deserialize(
-        options: dict[str, any],
+        options: dict[str, Any],
     ) -> Options:
         """Deserialize a dict into different options objects
 
         Parameters
         ----------
-        options : Dict
+        options : dict[str, Any]
             a dict with data for options that corresponds to the yaml structure
 
         Returns
@@ -1699,126 +1701,118 @@ class OptionsSerDes:
         """
         opts = Options()
 
-        input = options.get(keys.INPUT, {})
-        input_path = input.get(keys.Input.PATH, Defaults.Input.PATH)
+        input_data = options.get(Keys.INPUT, {})
+        input_path = input_data.get(Keys.Input.PATH, Defaults.Input.PATH)
         if input_path is not None:
             opts.input.path = input_path
-        input_file = input.get(keys.Input.FILE, Defaults.Input.FILE)
+        input_file = input_data.get(Keys.Input.FILE, Defaults.Input.FILE)
         if input_file is not None:
             opts.input.file = input_file
-        input_base = input.get(keys.Input.BASE, Defaults.Input.BASE)
+        input_base = input_data.get(Keys.Input.BASE, Defaults.Input.BASE)
         if input_base is not None:
             opts.input.base = input_base
-        input_ext = input.get(keys.Input.EXT, Defaults.Input.EXT)
+        input_ext = input_data.get(Keys.Input.EXT, Defaults.Input.EXT)
         if input_ext is not None:
             opts.input.ext = input_ext
 
-        output = options.get(keys.OUTPUT, {})
-        output_path = output.get(keys.Output.PATH, Defaults.Output.PATH)
+        output = options.get(Keys.OUTPUT, {})
+        output_path = output.get(Keys.Output.PATH, Defaults.Output.PATH)
         if output_path is not None:
             opts.output.path = output_path
-        output_base = output.get(keys.Output.BASE, Defaults.Output.BASE)
+        output_base = output.get(Keys.Output.BASE, Defaults.Output.BASE)
         if output_base is not None:
             opts.output.base = output_base
-        output_ext = output.get(keys.Output.EXT, Defaults.Output.EXT)
+        output_ext = output.get(Keys.Output.EXT, Defaults.Output.EXT)
         if output_ext is not None:
             opts.output.ext = output_ext
-        file = output.get(keys.Output.FILE, Defaults.Output.FILE)
+        file = output.get(Keys.Output.FILE, Defaults.Output.FILE)
         if file is not None:
             opts.output.file = file
             opts.output.must_add_suffixes = False
 
-        molecule: dict[str, any] = options.get(keys.MOLECULE, {})
-        opts.molecule.resnames = molecule.get(
-            keys.Molecule.RESNAMES, [Defaults.Molecule.RESNM]
-        )
-        opts.molecule.molids = molecule.get(keys.Molecule.MOLIDS, [Defaults.Molecule.MOLID])
-        opts.molecule.mint = molecule.get(keys.Molecule.MINT, Defaults.Molecule.MINT)
-        opts.molecule.mext = molecule.get(keys.Molecule.MEXT, Defaults.Molecule.MEXT)
+        molecule = options.get(Keys.MOLECULE, {})
+        opts.molecule.resnames = molecule.get(Keys.Molecule.RESNAMES, [Defaults.Molecule.RESNM])
+        opts.molecule.molids = molecule.get(Keys.Molecule.MOLIDS, [Defaults.Molecule.MOLID])
+        opts.molecule.mint = molecule.get(Keys.Molecule.MINT, Defaults.Molecule.MINT)
+        opts.molecule.mext = molecule.get(Keys.Molecule.MEXT, Defaults.Molecule.MEXT)
 
         # AB: when reading YAML input it's important to set layers before fracs!
         # opts.molecule.fracs = molecule.get(keys.Molecule.FRACS, Defaults.Molecule.FRACS)
 
         # AB: To read 'dmin'/'rmin' as lists and not trigger errors in Layer.__init__()
         # AB: we need to set opts.shape.dmin and opts.shape.rmin before opts.shape.layers
-        other = options.get(keys.BASE, {})
+        other = options.get(Keys.BASE, {})
         logger.debug(f"Yaml read options.other = {other} ...")
 
-        shape = options.get(keys.SHAPE, {})
-        if shape.get(keys.Shape.STYPE):
-            opts.shape.stype = ShapeType[shape.get(keys.Shape.STYPE).upper()]
+        shape = options.get(Keys.SHAPE, {})
+        if shape.get(Keys.Shape.STYPE):
+            opts.shape.stype = ShapeType[shape.get(Keys.Shape.STYPE).upper()]
         # AK: set 'fill' before 'dmin'/'rmin' so that 'rmin' clamps against the
         # AK: deserialized fill (there is no validation cascade to fix it later)
-        if shape.get(keys.Shape.FILL):
-            opts.shape.fill = Fill[shape.get(keys.Shape.FILL).upper()]
-        opts.shape.dmin = shape.get(keys.Shape.DMIN, [Defaults.Shape.DMIN])
-        opts.shape.rmin = shape.get(keys.Shape.RMIN, [Defaults.Shape.RMIN])
-        opts.shape.turns = shape.get(keys.Shape.TURNS, Defaults.Shape.TURNS)
+        if shape.get(Keys.Shape.FILL):
+            opts.shape.fill = Fill[shape.get(Keys.Shape.FILL).upper()]
+        opts.shape.dmin = shape.get(Keys.Shape.DMIN, [Defaults.Shape.DMIN])
+        opts.shape.rmin = shape.get(Keys.Shape.RMIN, [Defaults.Shape.RMIN])
+        opts.shape.turns = shape.get(Keys.Shape.TURNS, Defaults.Shape.TURNS)
 
-        if shape.get(keys.Shape.NMOLS) and opts.shape.fill == Fill.FIBO:
-            # AB: Convert single int to list[int] for backward compatibility 
+        if shape.get(Keys.Shape.NMOLS) and opts.shape.fill == Fill.FIBO:
+            # AB: Convert single int to list[int] for backward compatibility
             # AB: with old YAML files where nmols was a single int value
-            if isinstance(shape.get(keys.Shape.NMOLS), int):
-                shape[keys.Shape.NMOLS] = [shape.get(keys.Shape.NMOLS)]
-            if len(shape.get(keys.Shape.NMOLS)) > 1:
-                opts.shape.nmols = shape.get(keys.Shape.NMOLS)
-                # AB: reset Dmin values by recalculating them from nmols_list, 
-                # AB: if nmols is given explicitly as a list of values for each layer 
+            if isinstance(shape.get(Keys.Shape.NMOLS), int):
+                shape[Keys.Shape.NMOLS] = [shape.get(Keys.Shape.NMOLS)]
+            if len(shape.get(Keys.Shape.NMOLS)) > 1:
+                opts.shape.nmols = shape.get(Keys.Shape.NMOLS)
+                # AB: reset Dmin values by recalculating them from nmols_list,
+                # AB: if nmols is given explicitly as a list of values for each layer
                 # AB: for FIBO vesicles only!
-                #if len(opts.shape.nmols_list) > 1:
-                shape[keys.Shape.DMIN] = opts.shape.dmin_list
+                # if len(opts.shape.nmols_list) > 1:
+                shape[Keys.Shape.DMIN] = opts.shape.dmin_list
         # else:
         #     opts.shape.nmols = [Defaults.Shape.NMOLS]
 
-        layers = shape.get(keys.Shape.LAYERS, Defaults.Shape.LAYERS)
+        layers = shape.get(Keys.Shape.LAYERS, Defaults.Shape.LAYERS)
         layers[1] = float(layers[1])
         layers[2] = float(layers[2])
         # logger.debug(f"Yaml read options.shape.layers = {layers} ...")
         opts.shape.layers = layers
 
         # AB: when reading YAML input it's important to set layers before fracs!
-        opts.molecule.fracs = molecule.get(keys.Molecule.FRACS, Defaults.Molecule.FRACS)
+        opts.molecule.fracs = molecule.get(Keys.Molecule.FRACS, Defaults.Molecule.FRACS)
 
-        angle = options.get(keys.ANGLE, {})
-        opts.angle.alpha = angle.get(keys.Angle.ALPHA, Defaults.Angle.ALPHA)
-        opts.angle.theta = angle.get(keys.Angle.THETA, Defaults.Angle.THETA)
+        angle = options.get(Keys.ANGLE, {})
+        opts.angle.alpha = angle.get(Keys.Angle.ALPHA, Defaults.Angle.ALPHA)
+        opts.angle.theta = angle.get(Keys.Angle.THETA, Defaults.Angle.THETA)
 
-        membrane = options.get(keys.MEMBRANE, {})
-        opts.membrane.nside = int(
-            membrane.get(keys.Membrane.NSIDE, Defaults.Membrane.NSIDE)
-        )
-        opts.membrane.zsep = float(
-            membrane.get(keys.Membrane.ZSEP, Defaults.Membrane.ZSEP)
-        )
+        membrane = options.get(Keys.MEMBRANE, {})
+        opts.membrane.nside = int(membrane.get(Keys.Membrane.NSIDE, Defaults.Membrane.NSIDE))
+        opts.membrane.zsep = float(membrane.get(Keys.Membrane.ZSEP, Defaults.Membrane.ZSEP))
 
-        lattice = options.get(keys.LATTICE, {})
-        opts.lattice.nlatt = lattice.get(keys.Lattice.NLATT, Defaults.Lattice.NLATT)
+        lattice = options.get(Keys.LATTICE, {})
+        opts.lattice.nlatt = lattice.get(Keys.Lattice.NLATT, Defaults.Lattice.NLATT)
 
-        base = options.get(keys.BASE, {})
-        opts.base.ldpd = base.get(keys.Base.LDPD, Defaults.Base.LDPD)
-        opts.base.sbuff = base.get(keys.Base.SBUFF, Defaults.Base.SBUFF)
-        if base.get(keys.Base.ORIGIN):
-            opts.base.origin = Origin[base.get(keys.Base.ORIGIN).upper()]
-        if base.get(keys.Base.OFFSET):
-            opts.base.offset = base.get(keys.Base.OFFSET, Defaults.Base.OFFSET)
+        base = options.get(Keys.BASE, {})
+        opts.base.ldpd = base.get(Keys.Base.LDPD, Defaults.Base.LDPD)
+        opts.base.sbuff = base.get(Keys.Base.SBUFF, Defaults.Base.SBUFF)
+        if base.get(Keys.Base.ORIGIN):
+            opts.base.origin = Origin[base.get(Keys.Base.ORIGIN).upper()]
+        if base.get(Keys.Base.OFFSET):
+            opts.base.offset = base.get(Keys.Base.OFFSET, Defaults.Base.OFFSET)
 
-        flags = options.get(keys.FLAGS, {})
-        opts.flags.fxz = flags.get(keys.Flags.FXZ, Defaults.Flags.FXZ)
-        opts.flags.rev = flags.get(keys.Flags.REV, Defaults.Flags.REV)
-        opts.flags.alignz = flags.get(keys.Flags.ALIGNZ, Defaults.Flags.ALIGNZ)
+        flags = options.get(Keys.FLAGS, {})
+        opts.flags.fxz = flags.get(Keys.Flags.FXZ, Defaults.Flags.FXZ)
+        opts.flags.rev = flags.get(Keys.Flags.REV, Defaults.Flags.REV)
+        opts.flags.alignz = flags.get(Keys.Flags.ALIGNZ, Defaults.Flags.ALIGNZ)
 
-        density = options.get(keys.DENSITY, {})
-        opts.density.names = density.get(keys.Density.NAMES, Defaults.Density.NAMES)
+        density = options.get(Keys.DENSITY, {})
+        opts.density.names = density.get(Keys.Density.NAMES, Defaults.Density.NAMES)
 
-        smiles = options.get(keys.SMILES, {})
-        opts.smiles.dbcis = smiles.get(keys.Smiles.DBCIS, Defaults.Smiles.DBCIS)
+        smiles = options.get(Keys.SMILES, {})
+        opts.smiles.dbcis = smiles.get(Keys.Smiles.DBCIS, Defaults.Smiles.DBCIS)
 
         return opts
 
     @classmethod
-    def read_validated_yaml(
-        cls, file_name: str = VALIDATED_OPTIONS_FILE_NAME
-    ) -> Options:
+    def read_validated_yaml(cls, file_name: str = VALIDATED_OPTIONS_FILE_NAME) -> Options:
         """Create options objects from a yaml file data
 
         Parameters
@@ -1831,6 +1825,6 @@ class OptionsSerDes:
         Options
             A container for options objects
         """
-        with open(file_name, "r") as fstream:
+        with open(file_name, "r", encoding="utf-8") as fstream:
             saved_options = yaml.safe_load(fstream)
         return cls.deserialize(saved_options)

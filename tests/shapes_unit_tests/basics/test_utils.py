@@ -13,8 +13,8 @@ def options() -> Options:
     opts.shape.stype = "ves"
     opts.molecule.mint = [0, 1]
     opts.molecule.mext = [3, 4]
-    opts.molecule.fracs = [[3.0, 4.0], [5.0, 6.0]]
     opts.shape.layers = 2
+    opts.molecule.fracs = [[3.0, 4.0], [5.0, 6.0]]
     opts.shape.dmin = 0.9876
     opts.shape.lring = 16
     opts.shape.turns = 12
@@ -82,6 +82,7 @@ class TestWriterHandler:
     ) -> None:
         npick = max([len(frcs) for frcs in frc])
         options.molecule.molids = [i for i in range(npick)]
+        options.shape.layers.quantity = len(frc)
         options.molecule.fracs = frc
 
         wh = WriterHandler(options)
@@ -98,6 +99,9 @@ class TestWriterHandler:
     def test_additional_rmin_suffix(self, options: Options) -> None:
         # crA suffix is only applied when Fill is not ring(0) or fibo
         options.shape.stype = "ring"
+        # AK: re-assert layers so the ring demotes the vesicle's 2 layers back to
+        # AK: 1 (done by the setter, as there is no validation cascade anymore)
+        options.shape.layers = options.shape.layers
         options.shape.fill = Fill.MESH
         wh = WriterHandler(options)
         sfx = "ring_cr61.3A"
@@ -120,6 +124,9 @@ class TestWriterHandler:
         # crA suffix is only applied when Fill is not ring(0) or fibo
         # crA suffix is modified only if it stands right after shape_type
         options.shape.stype = "ring"
+        # AK: re-assert layers so the ring demotes the vesicle's 2 layers back to
+        # AK: 1 (done by the setter, as there is no validation cascade anymore)
+        options.shape.layers = options.shape.layers
         options.shape.fill = Fill.MESH
         wh = WriterHandler(options)
         sfx = "ring_nmr123_cr61.3A"
@@ -134,7 +141,9 @@ class TestWriterHandler:
         # AB: 'fill' option is only available for purely spherical structures
         # AB: 'fill' is set to 'MESH' for 'waves' independent of user input
         options.shape.stype = "ves"
-        #options.shape.layers = 2
+        # AK: re-assert layers so the setter forces a vesicle back to 2 layers
+        # AK: (done by the cascade before; no cascade anymore)
+        options.shape.layers = options.shape.layers
         options.shape.fill = Fill.FIBO  # Fill.MESH
         wh = WriterHandler(options)
         sfx = "ves_nmf123_cr25.15A"
@@ -146,7 +155,9 @@ class TestWriterHandler:
         assert sfx in wh.dfout
 
         options.shape.stype = "ball"
-        #options.shape.layers = 1
+        # AK: re-assert layers; a ball keeps quantity 2 (the 2 layers carried
+        # AK: over from the vesicle), reproducing the old cascade reconciliation
+        options.shape.layers = options.shape.layers
         options.shape.fill = Fill.RINGS  # Fill.MESH
         wh = WriterHandler(options)
         sfx = "ball_nmx123_ml2_cr25.15A"

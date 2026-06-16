@@ -1,6 +1,5 @@
 import os
-from typing import Any, cast
-from unittest.mock import Mock
+from typing import Any
 
 import numpy as np
 import pytest
@@ -18,116 +17,7 @@ from shapes.basics.options import (
     OptionsSerDes,
     OutputOptions,
     ShapeType,
-    ValidatedAttrs,
-    Validator,
 )
-
-
-class DummyVA(ValidatedAttrs):
-    DUMMY_EXCEPTION = ValueError("provided value is invalid")
-
-    def __init__(self) -> None:
-        super().__init__()
-        self.__prime: Any = None
-        self.__dependent: Any = None
-        self.unregistered: Any = None
-
-    @property
-    def prime(self):  # -> Any:
-        return self.__prime
-
-    @prime.setter
-    def prime(self, value: Any) -> None:
-        self.__prime = value
-
-    @property
-    def dependent(self):  # -> Any:
-        return self.__dependent
-
-    @dependent.setter
-    def dependent(self, value: Any) -> None:
-        if self.prime == value:
-            raise self.DUMMY_EXCEPTION
-        self.__dependent = value
-
-
-@pytest.fixture
-def dummy() -> DummyVA:
-    """Creates an example class, derived from ValidatedAttrs to use it's
-    dependent attributes functionality. In this example, the 'dependent' attribute
-    is tied to the 'prime' attribute: it checks not to have the same value.
-    """
-    v = Validator()
-    dummy = DummyVA()
-    v.set_dependency("prime", "dependent", dummy)
-
-    return dummy
-
-
-class TestValidatedAttrs:
-    """Coupled to dummy fixture implementation: 'dependent' is
-    dependent on 'prime' and it cannot have the same value.
-    """
-
-    def test_valid_modification(self, dummy: DummyVA, mocker: MockerFixture):
-        """ValidatedAttrs modifies __setattr__, the tests check if valid and
-        unregistered
-        attributes are set correctly.
-        """
-        m = cast(Mock, mocker.Mock())
-        dummy.add_listener(m)
-        dummy.prime = 0
-        dummy.dependent = 1
-        dummy.unregistered = 2
-
-        assert dummy.prime == 0
-        assert dummy.dependent == 1
-        assert dummy.unregistered == 2
-        m.update.assert_not_called()
-        assert len(dummy.invalid_attributes) == 0
-
-    def test_invalidating_modification(self, dummy: DummyVA):
-        dummy.dependent = 0
-        dummy.prime = 0
-
-        assert dummy.prime == 0
-        assert dummy.dependent == 0
-        assert len(dummy.invalid_attributes) == 1
-        assert (
-            dummy.invalid_attributes.get("dependent") == dummy.DUMMY_EXCEPTION
-        )
-
-    def test_validating_modification(self, dummy: DummyVA):
-        dummy.dependent = 0
-        dummy.prime = 0
-
-        assert len(dummy.invalid_attributes) == 1
-
-        dummy.prime = 1
-
-        assert len(dummy.invalid_attributes) == 0
-
-    def test_registered_notifications(
-        self, dummy: DummyVA, mocker: MockerFixture
-    ):
-        m = cast(Mock, mocker.Mock())
-
-        dummy.add_listener(m)
-
-        dummy.dependent = 1
-        dummy.prime = 1
-
-        assert dummy.prime == 1
-        m.update.assert_called_once_with(
-            dummy, "dependent", dummy.DUMMY_EXCEPTION
-        )
-
-    def test_cyclic_dependency_exception(self, dummy: DummyVA):
-        v = Validator()
-        dummy.add_validator(v)
-        v.set_dependency("prime", "dependent", dummy)
-        with pytest.raises(ValueError):
-            v.set_dependency("dependent", "prime", dummy)
 
 
 @pytest.fixture
@@ -314,16 +204,8 @@ class TestShape:
 
 
 @pytest.fixture
-def listener(mocker: MockerFixture) -> Mock:
-    lstr = cast(Mock, mocker.Mock())
-    return lstr
-
-
-@pytest.fixture
-def options(listener: Mock) -> Options:
-    opts = Options()
-    opts.shape.add_listener(listener)
-    return opts
+def options() -> Options:
+    return Options()
 
 
 class TestShapeOptions:
@@ -332,22 +214,20 @@ class TestShapeOptions:
     commit #f2776c9b148dcb0c513932e268a996304288c313
     """
 
-    def test_dmin_waves(
-        self, mocker: MockerFixture, options: Options, listener: Mock
-    ):
+    def test_dmin_waves(self, mocker: MockerFixture, options: Options):
         # 1159
         # if ishape == -2:
         #     inpPars.setMinDist(0.7)
-        # TODO what's the point of resetting the value after all other values
-        # were checked against the 'user input' dmin?
-
+        # AK: the 'waves' reset happens inside the dmin setter; without a
+        # AK: validation cascade it is applied when dmin is (re)assigned after
+        # AK: stype was changed to a 'waves' shape
         options.shape.stype = mocker.MagicMock(is_waves=False)
         options.shape.dmin = 0.2
         assert options.shape.dmin == 0.2
 
         options.shape.stype = mocker.MagicMock(is_waves=True)
+        options.shape.dmin = options.shape.dmin
         assert options.shape.dmin == 0.7
-        listener.update.assert_any_call(options.shape, "dmin")
 
     @pytest.mark.parametrize(
         "rmin, dmin, fill, expected",
@@ -360,7 +240,6 @@ class TestShapeOptions:
     def test_rmin_validation_dmin(
         self,
         options: Options,
-        listener: Mock,
         rmin: float,
         dmin: float,
         fill: Fill,
@@ -374,14 +253,11 @@ class TestShapeOptions:
         options.shape.rmin = rmin
         assert options.shape.rmin == expected
 
-        listener.update.assert_any_call(options.shape, "rmin")
-
     @pytest.mark.parametrize("fill", [Fill.RINGS, Fill.RINGS0])
     def test_rmin_validation_fill_rings(
         self,
         mocker: MockerFixture,
         options: Options,
-        listener: Mock,
         fill: Fill,
     ):
         # 241, 244-246
@@ -407,10 +283,8 @@ class TestShapeOptions:
             == options.shape.dmin * abs(options.shape.lring) / TwoPi
         )
 
-        listener.update.assert_called_with(options.shape, "rmin")
-
     def test_rmin_validation_fill_fibo(
-        self, mocker: MockerFixture, options: Options, listener: Mock
+        self, mocker: MockerFixture, options: Options
     ):
         # 241, 252-255
         # if abs(ishape) == 3 or abs(ishape) == 5 or ishape in {1, 2}:
@@ -432,14 +306,12 @@ class TestShapeOptions:
         assert options.shape.rmin == np.sqrt(
             options.shape.dmin**2 * options.shape.nmols / (3.04 * np.pi)
         )
-        listener.update.assert_any_call(options.shape, "rmin")
 
     @pytest.mark.parametrize("fill", [Fill.RINGS, Fill.RINGS0])
     def test_nmol_validation(
         self,
         mocker: MockerFixture,
         options: Options,
-        listener: Mock,
         fill: Fill,
     ):
         # 211 - 213
@@ -456,7 +328,6 @@ class TestShapeOptions:
         options.shape.fill = fill
 
         assert options.shape.nmols == 0
-        listener.update.assert_any_call(options.shape, "nmols")
 
     def test_nmol_validation_fill_fibo(
         self, mocker: MockerFixture, options: Options
@@ -613,7 +484,7 @@ class TestShapeOptions:
         assert options.shape.nmols + options.shape.lring >= 1
 
     def test_lring_validation_fibo(
-        self, mocker: MockerFixture, options: Options, listener: Mock
+        self, mocker: MockerFixture, options: Options
     ):
         # 214 - 215
         # if abs(ishape) in {3,5}:
@@ -627,7 +498,6 @@ class TestShapeOptions:
 
         options.shape.fill = Fill.FIBO
         assert options.shape.lring == 0
-        listener.update.assert_any_call(options.shape, "nmols")
 
     @pytest.mark.parametrize("fill", [Fill.RINGS, Fill.RINGS0])
     def test_lring_validation_rings(
@@ -669,7 +539,6 @@ class TestShapeOptions:
         self,
         mocker: MockerFixture,
         options: Options,
-        listener: Mock,
         illegal_lring: int,
         fill: Fill,
     ):
@@ -725,7 +594,6 @@ class TestShapeOptions:
         self,
         mocker: MockerFixture,
         options: Options,
-        listener: Mock,
         layers: int,
         expected: int,
         ves: bool,
@@ -747,7 +615,6 @@ class TestShapeOptions:
         options.shape.layers = layers
 
         assert options.shape.layers.quantity == expected
-        listener.update.assert_any_call(options.shape, "layers")
         #
         # options.shape.stype = mocker.MagicMock(
         #     is_vesicle=ves, is_pinned=pin, is_ball=bal

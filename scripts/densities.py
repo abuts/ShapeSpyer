@@ -3,7 +3,7 @@ import sys
 
 from shapes.basics.input import InputParser
 from shapes.basics.options import Options
-from shapes.basics.utils import Generator, LogListener, LogConfiguration
+from shapes.basics.utils import Generator, LogConfiguration
 
 
 def main(argv: list[str] = sys.argv):
@@ -13,15 +13,10 @@ def main(argv: list[str] = sys.argv):
 
     options = Options()
     inpPars = InputParser()
-    listener = LogListener()
-    options.shape.add_listener(listener)
-    options.molecule.add_listener(listener)
 
     logger.info("Parsing input parameters (from CLI or YAML) ...")
     try:
         options = inpPars.parseCLI(argv, options)
-        listener = LogListener()
-        options.molecule.add_listener(listener)
     except Exception as e:
         logger.exception(e)
         logger.error("FULL STOP!!!")

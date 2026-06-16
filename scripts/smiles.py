@@ -42,7 +42,7 @@ import os
 import sys
 
 from shapes.basics.input import InputParser
-from shapes.basics.utils import Generator, LogListener, LogConfiguration
+from shapes.basics.utils import Generator, LogConfiguration
 from shapes.basics.options import Options, OptionsSerDes
 
 def main(argv: list[str] = sys.argv):
@@ -52,9 +52,6 @@ def main(argv: list[str] = sys.argv):
 
     options = Options()
     inpPars = InputParser()
-    listener = LogListener()
-    options.shape.add_listener(listener)
-    options.molecule.add_listener(listener)
 
     try:
         options = inpPars.parseCLI(argv, options)

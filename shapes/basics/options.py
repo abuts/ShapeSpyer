@@ -5,29 +5,25 @@
 
 .. moduleauthor:: Dr Ales Kutsepau <ales.kutsepau[@]dtu.dk>
 
-Storing and auto-validating options used for shapes generation.
+Storing options used for shapes generation.
 
 The module contains `*Options` classes (such as `ShapeOptions`, `InputOptions`,
-etc.) that contain user input for generation.
-In cases the attribute values are dependent on other attributes (or other
-classes attributes), they are automatically validated if the prime attribute
-is changed. Conatains support-classes such as listeners and SerDes.
+etc.) that contain user input for generation. Each property validates its own
+value inside its setter (raising `ValueError` on invalid input). Some setters
+also derive related attributes (e.g. setting `nmols` recomputes `rmin`).
+
+Cross-attribute consistency is established once, at assembly time, by the
+consumers that populate the options in dependency order:
+`shapes.basics.input.InputParser.parseCLI`, `OptionsSerDes.deserialize`, and the
+`shapes.project` package. There is no automatic re-validation cascade between
+attributes - callers are responsible for assigning attributes in an order where
+each prime attribute is set before the attributes that depend on it.
 
 Notes
 -----
-`ShapeOptions` and `MoleculeOptions` are derived from `ValidatedAttrs`
-and contain attributes which may trigger validations of dependent attributes.
-Such dependencies are registered and stored in a shared `Validator`.
-
-`Options` is used as a reference point for all other `*Options` classes and also
-instantiates and binds a `Validator` to all the `*Options`.
+`Options` is a container for all other `*Options` classes.
 
 `OptionsSerDes` is used to read and write `*Options` from/to a yaml file.
-
-`Listener` abstract class has an interface of an object, that can be added to
-an object of a class derived from `ValidatedAttrs` to receive updates of auto-
-updates of attributes or error-states of dependent attributes in case their
-validation failed.
 
 .. testsetup:: *
 
@@ -37,8 +33,7 @@ Example
 -------
 >>> opts = Options()
 
-Creates an `*Options` container with default options values and a shared
-`Validator`.
+Creates an `*Options` container with default options values.
 
 >>> opts = OptionsSerDes.read_validated_yaml()
 
@@ -53,8 +48,6 @@ Creates an `*Options` container with values specified in a yaml file.
 
 import logging
 import os
-from abc import ABC, abstractmethod
-from collections import defaultdict
 from enum import Enum
 from typing import Optional
 # from math import isclose
@@ -84,322 +77,7 @@ from shapes.basics.globals import TINY
 logger = logging.getLogger("__main__")
 
 
-class Listener(ABC):
-    """Interface to use to be registered as a `ValidatedAttrs` listener.
-
-    Derive from this class and implement the `update` method. If passed to
-    `ValidatedAttrs.add_listener` call, the `update` method will be called
-    upon `ValidatedAttrs` attributes auto-updates or validation fails.
-    """
-
-    @abstractmethod
-    def update(
-        self,
-        o: "ValidatedAttrs",
-        name: str,
-        error: Exception | None = None,
-    ) -> None:
-        """Called to send notifications from `ValidatedAttrs`
-
-        Called if `ValidatedAttrs` has a new attribute in an invalid state or
-        if the actual value of an attribute is different from what was passed
-        to it due to auto-update during validation.
-
-        Parameters
-        ----------
-        o : ValidatedAttrs
-            Object, which called the update method.
-        name : str
-            `o` attribute, which was autoupdated or failed its validation.
-        error : Exception, optional
-            Outlines what failed during validation of a dependent attribute
-            (usually a `ValueError`). If error is `None`, then `name` did not
-            fail validation, but was autoupdated.
-        """
-        pass
-
-
-class ValidatedAttrs:
-    """A parent for `*Options` classes to support validation functionality.
-
-    Inherit from this class to create properties with interdependent
-    validations (within respective setters), which raise ValueError in case
-    of a failed validation. The notification method should be called from
-    `*Options` classes property setters to notify listeners in case of an
-    autoupdate (if the value which was passed to the setter is different from
-    the value which was assigned).
-
-    Attributes
-    ----------
-    _invalid_attributes : dict[str, ValueError]
-        A map between the name of an attribute that raised an exception during
-        validation and the exception itself.
-    _validation_listeners : set[Listener]
-        Listeners that get an `update` call for implicit changes
-        or failed validations of attributes.
-    _validator : Validator, optional
-        A common validator that maps dependencies between attributes.
-    """
-
-    def __init__(self) -> None:
-        """Constructor method to instantiate default values for class attrs."""
-        self._invalid_attributes: dict[str, Exception] = dict()
-        self._validation_listeners: set[Listener] = set()
-        self._validator: Validator | None = None
-
-    def __setattr__(self, name: str, value: any) -> None:
-        """Override setattr to trigger validation of dependent attributes.
-
-        Makes sure to trigger validations of dependent attributes in case if
-        the prime attribute is changed (prime attribute is whatever the setattr
-        was called for). Cleans the changed attribute or property from
-        `_invalid_attributes`.
-
-        Parameters
-        ----------
-        name : str
-            An attribute name.
-        value : any
-            A new attribute value.
-        """
-
-        if hasattr(self, "_invalid_attributes"):
-            self._invalid_attributes.pop(name, None)
-
-        prev_value = getattr(self, name) if hasattr(self, name) else None
-
-        object.__setattr__(self, name, value)
-
-        new_value = getattr(self, name)
-        if new_value != value:
-            self._notify_updated_attributes(name)
-
-        if (
-            hasattr(self, "_validator")
-            and hasattr(self, "_invalid_attributes")
-            and self._validator is not None
-            and (new_value != prev_value or value is None)
-        ):
-            self._validator.validate_dependencies(self, name)
-
-    def add_validator(self, val: "Validator") -> None:
-        """Add a reference to call to validate dependent attributes.
-
-        Parameters
-        ----------
-        val : Validator
-            A common validator that maps dependencies between attributes.
-        """
-        self._validator = val
-
-    def register_invalid_attributes(self, name: str, error: Exception) -> None:
-        """Register properties that have failed validation.
-
-        An exception (usually a `ValueError`) is raised when a property checks
-        it's value against another (prime) property with an invalid value to
-        set. If you set it directly, the exception is raised to the user who
-        tries to set it. But if it happens during validations from
-        `__setattr__`, the invalid property state is registered in the
-        `_invalid_attributes`.
-
-        Parameters
-        ----------
-        name : str
-            A property name.
-        error : Exception
-            An exception, raised from a property setter.
-        """
-        self._invalid_attributes[name] = error
-        for listener in self._validation_listeners:
-            listener.update(self, name, error)
-
-    def _notify_updated_attributes(self, name: str) -> None:
-        """Notify listeners of an autoupdate of a property.
-
-        Call this method when the actual value being set is different from
-        what was passed to the property setter.
-
-        Parameters
-        ----------
-        name : str
-            A name of a property which was auto-updated.
-        """
-        for listener in self._validation_listeners:
-            listener.update(self, name)
-
-    def add_listener(self, listener: Listener) -> None:
-        """Adds a class derived from `Listener` to the set of listeners
-
-        The listeners which were passed to this method get an update in case
-        of a failed property validation or a property autoupdate.
-
-        Parameters
-        ----------
-        listener : Listener
-            An instance of a class that implemented the `Listener` interface.
-        """
-        self._validation_listeners.add(listener)
-
-    @property
-    def invalid_attributes(self) -> dict[str, Exception]:
-        """A map of properties which are currently in an invalid state.
-
-        Provides a map between a property name to their respective exception
-        (usually `ValueError`) raised from the property setter and caught in
-        `Validator` dependencies validations.
-
-        Returns
-        -------
-        Dict[str, ValueError]
-            A copy of a map of property names and their respective exceptions.
-        """
-        return self._invalid_attributes.copy()
-
-
-class Validator:
-    """Triggers validations of dependent properties across multiple objects.
-
-    By holding references to multiple objects and holding a map of prime and
-    dependent properties, it is able to call setattrs of dependent properties
-    after a change was made to a prime attribute.
-
-    Attributes
-    ----------
-    _dependency_map : dict[str, set[str]]
-        Maps the name of a prime attribute (stored as class_name.attr) and
-        a set of properties names, which values depend on prime's value.
-    _object_refs : dict[str, any]
-        Maps the name of a class which holds dependent properties and the
-        reference to it.
-    """
-
-    def __init__(self) -> None:
-        """Constructor method to instantiate default values for class attrs."""
-        self._dependency_map: dict[str, set[str]] = defaultdict(set)
-        self._object_refs: dict[str, any] = {}
-
-    def _check_cyclic(self, key: str, path: list[str], visited: set[str]) -> bool:
-        """Recursive DFS to check if `_dependency_map` contains cycles.
-
-        Parameters
-        ----------
-        key : str
-            Name of a prime attribute
-        path : List[str]
-            Names of attributes that the algorithm walked through.
-        visited : Set[str]
-            Indicates if the attribute name was walked through.
-
-        Returns
-        -------
-        bool
-            True if contains a cyclic dependency.
-        """
-        if key in visited:
-            return False
-
-        path.append(key)
-        visited.add(key)
-
-        vals = self._dependency_map[key]
-        if len(vals) == 0:
-            return False
-
-        for val in vals:
-            if val in path:
-                return True
-            if self._check_cyclic(val, path, visited):
-                return True
-
-        return False
-
-    def set_dependency(
-        self,
-        prime_attr_name: str,
-        dependent_attr_name: str,
-        prime_object: ValidatedAttrs,
-        dependent_object: any = None,
-    ) -> None:
-        """Register a dependency between attributes of different objects.
-
-        If any classes property's (dependent) value is checked agains a
-        `ValidatedAttrs` attribute (prime), register that dependency via this
-        method to trigger validation upon change of the prime attribute.
-
-        Parameters
-        ----------
-        prime_attr_name : str
-            Name of the attribute/property that has attributes, dependent
-            on its value.
-        dependent_attr_name : str
-            Name of the attribute/property dependent on the `prime_attr_name`
-            value.
-        prime_object : ValidatedAttrs
-            Reference to the object that contains `prime_attr_name` attribute.
-        dependent_object : any, optional
-            Reference to the object that contains `dependent_attr_name`
-            property. If None, replaced with prime_object ref. By default None.
-
-        Raises
-        ------
-        ValueError
-            If a new prime:dependent pair creates a cyclic dependency.
-        """
-        if dependent_object is None:
-            dependent_object = prime_object
-        key = f"{type(prime_object).__name__}.{prime_attr_name}"
-        val = f"{type(dependent_object).__name__}.{dependent_attr_name}"
-
-        self._dependency_map[key].add(val)
-        if self._check_cyclic(key, [], set()):
-            raise ValueError(
-                f"The dependency pair {key}:{val} creates a cycle in a "
-                "dependency graph, which may freeze the application."
-            )
-        prime_object.add_validator(self)
-
-        self._object_refs[type(dependent_object).__name__] = dependent_object
-
-    def validate_dependencies(
-        self, prime_object: ValidatedAttrs, prime_attr_name: str
-    ) -> None:
-        """Triggers any dependencies registered for the prime attribute.
-
-        Parameters
-        ----------
-        prime_object : ValidatedAttrs
-            Reference to the object with the `prime_attr_name` attribute.
-        prime_attr_name : str
-            Name of the prime attribute.
-
-        Raises
-        ------
-        Exception
-            Propagates and exception from dependent attributes' setattr if it
-            does not belong to a `ValidatedAttrs` class.
-        """
-        key = f"{type(prime_object).__name__}.{prime_attr_name}"
-        dependent = self._dependency_map[key]
-        for dep_attr in dependent:
-            obj_name, attr_name = dep_attr.split(".")
-            if obj_name not in self._object_refs:
-                logger.debug(f"Could not find {obj_name} among references")
-                continue
-            dependent_object = self._object_refs[obj_name]
-            try:
-                setattr(
-                    dependent_object,
-                    attr_name,
-                    getattr(dependent_object, attr_name),
-                )
-            except Exception as e:
-                if isinstance(dependent_object, ValidatedAttrs):
-                    dependent_object.register_invalid_attributes(attr_name, e)
-                else:
-                    raise e
-
-
-class Layers(ValidatedAttrs):
+class Layers:
     """Contains properties for multi-layered structures generation.
 
     This class is intended as a transitioning point between a list-version
@@ -418,17 +96,16 @@ class Layers(ValidatedAttrs):
     def __init__(self, *args: float | int) -> None:
         """Initializes attributes of the instance.
 
-        Sets the default values of `ValidatedAttrs` and takes in a list of
-        values, of which up to 3 are used for the layers definition:
-        quantity, dmin_scaling and rmin_scaling. If any are missing, the
-        default values are used. Any values after the first 3 are ignored.
+        Takes in a list of values, of which up to 3 are used for the layers
+        definition: quantity, dmin_scaling and rmin_scaling. If any are
+        missing, the default values are used. Any values after the first 3 are
+        ignored.
 
         Raises
         ------
         ValueError
             If any of the first 3 provided values are negative.
         """
-        super().__init__()
         vals: list[float | int] = Defaults.Shape.LAYERS.copy()
         for idx, arg in enumerate(args):
             # if arg < 0:
@@ -487,7 +164,7 @@ class Layers(ValidatedAttrs):
         return [self.quantity, self.dmin_scaling, self.rmin_scaling]
 
 
-class ShapeType(ValidatedAttrs, Enum):
+class ShapeType(Enum):
     """Dedicated for shape attributes checks based on the shape type.
 
     Attributes
@@ -545,10 +222,6 @@ class ShapeType(ValidatedAttrs, Enum):
     MIX = 4
     BLEBS = 9
     DBELL = -9
-
-    def __init__(self, *args) -> None:
-        """Initializes the object with the default values."""
-        super().__init__()
 
     def __eq__(self, other: any) -> bool:
         """Compares the instances of the `ShapeType` class.
@@ -760,7 +433,7 @@ class ShapeType(ValidatedAttrs, Enum):
         return self.value
 
 
-class ShapeOptions(ValidatedAttrs):
+class ShapeOptions:
     """Container for options related to the shape generation.
 
     Attributes
@@ -804,7 +477,6 @@ class ShapeOptions(ValidatedAttrs):
 
     def __init__(self) -> None:
         """Constructor method"""
-        super().__init__()
         self._stype: ShapeType = ShapeType[Defaults.Shape.STYPE]
         self._dmin: list[float] = [Defaults.Shape.DMIN]
         self._fill: Fill = Defaults.Shape.FILL
@@ -956,7 +628,6 @@ class ShapeOptions(ValidatedAttrs):
             The radius of internal cavity in the centre of the generated
             structure.
         """
-        update = False
         if isinstance(value, list) or isinstance(value, tuple):
             first_value = value[0]
         else:
@@ -968,27 +639,19 @@ class ShapeOptions(ValidatedAttrs):
                 f"WARNING: Input cavity radius {self.rmin} < dmin {self.dmin} nm "
                 f"for fill FIBO - reset to dmin!"
             )
-            update = True
-        elif ( 
-            self.fill is Fill.RINGS or self.fill is Fill.RINGS0 
+        elif (
+            self.fill is Fill.RINGS or self.fill is Fill.RINGS0
             ) and first_value < 0.5 * self.dmin:
             first_value = 0.5 * self.dmin
             logger.info(
                 f"Input cavity radius {self.rmin} < 0.5 dmin = {self.dmin} nm "
                 "for RINGS / RINGS0 Fill - reset to 0.5*dmin!"
             )
-            update = True
 
         if isinstance(value, list) or isinstance(value, tuple):
             self._rmin = list(value[:])
         if self._rmin[0] != first_value:
             self._rmin[0] = first_value
-
-        if update:
-            if self.fill is Fill.RINGS or self.fill is Fill.RINGS0:
-                self._notify_updated_attributes("lring")
-            if self.fill is Fill.FIBO:
-                self._notify_updated_attributes("nmols")
 
     @property
     def fill(self) -> Fill:
@@ -1030,8 +693,6 @@ class ShapeOptions(ValidatedAttrs):
             raise ValueError(f"Unsupported option '--fill={value}'.")
         if value != self._fill:
             self._fill = value
-            self._notify_updated_attributes("lring")
-            self._notify_updated_attributes("nmols")
 
     @property
     def nmols(self) -> int:
@@ -1123,7 +784,6 @@ class ShapeOptions(ValidatedAttrs):
                 logger.info(f"NOTE: Resetting Dmin  = {self.dmin_list} -> {new_dmin}")
                 self._dmin  = new_dmin
                 self._nmols = new_nmols
-                self._notify_updated_attributes("dmin")
         elif self.stype.is_waves:
             first_value = Defaults.Shape.NMOLS
         else:
@@ -1143,7 +803,6 @@ class ShapeOptions(ValidatedAttrs):
         logger.info(f"NOTE: Resetting Rmin  = {self.rmin_list} -> {new_rmin}")
         if abs(self.rmin - new_rmin) > TINY:
             self.rmin = new_rmin
-            self._notify_updated_attributes("rmin")
 
     @property
     def lring(self) -> int:
@@ -1198,7 +857,6 @@ class ShapeOptions(ValidatedAttrs):
         new_rmin = self.dmin * value / (2 * np.pi)
         if self.rmin != new_rmin:
             self.rmin = new_rmin
-            self._notify_updated_attributes("rmin")
 
     @property
     def layers(self) -> Layers:
@@ -1340,9 +998,8 @@ class ShapeOptions(ValidatedAttrs):
             return [self._rmin[0], 0.0, 0.1]
 
 
-class MoleculeOptions(ValidatedAttrs):
+class MoleculeOptions:
     def __init__(self, shape: ShapeOptions):
-        super().__init__()
         self._shape = shape
 
         self.mint: list[int] = []
@@ -1421,7 +1078,6 @@ class MoleculeOptions(ValidatedAttrs):
         logger.info(f"Species' normalised fractions = {self._norm_fracs}")
         logger.info(f"Species' cumulative fractions = {self._cumulative_fracs}")
 
-        self._notify_updated_attributes("msurf")
         logger.debug(
             f"Number of layers to generate mol_msurf = {self.msurf} "
             f"{len(self.fracs)} -> {self.fracs} ..."
@@ -1918,32 +1574,6 @@ class Options:
         self.base = BaseOptions() if base is None else base
         self.smiles = SmilesOptions() if smiles is None else smiles
 
-        val = Validator()
-        val.set_dependency("name", "stype", self.shape.stype, self.shape)
-        val.set_dependency("stype", "dmin", self.shape)
-        val.set_dependency("stype", "rmin", self.shape)
-        val.set_dependency("quantity", "layers", self.shape.layers, self.shape)
-        val.set_dependency("rmin_scaling", "layers", self.shape.layers, self.shape)
-        val.set_dependency("dmin_scaling", "layers", self.shape.layers, self.shape)
-        val.set_dependency("stype", "layers", self.shape)
-        val.set_dependency("stype", "fill", self.shape)
-        val.set_dependency("stype", "resnames", self.shape, self.molecule)
-        val.set_dependency("stype", "molids", self.shape, self.molecule)
-        val.set_dependency("layers", "fracs", self.shape, self.molecule)
-        val.set_dependency("layers", "dmin", self.shape)
-        val.set_dependency("layers", "rmin", self.shape)
-        val.set_dependency("fill", "rmin", self.shape)
-        val.set_dependency("dmin", "rmin", self.shape)
-        val.set_dependency("resnames", "molids", self.molecule)
-        self.validator = val
-
-    @property
-    def attributes_are_valid(self) -> bool:
-        return (
-            len(self.shape.invalid_attributes) == 0
-            and len(self.molecule.invalid_attributes) == 0
-        )
-
 
 class OptionsSerDes:
     """Serialize and deserialize Options objects"""
@@ -2102,7 +1732,7 @@ class OptionsSerDes:
         opts.molecule.resnames = molecule.get(
             keys.Molecule.RESNAMES, [Defaults.Molecule.RESNM]
         )
-        opts.molecule.ids = molecule.get(keys.Molecule.MOLIDS, [Defaults.Molecule.MOLID])
+        opts.molecule.molids = molecule.get(keys.Molecule.MOLIDS, [Defaults.Molecule.MOLID])
         opts.molecule.mint = molecule.get(keys.Molecule.MINT, Defaults.Molecule.MINT)
         opts.molecule.mext = molecule.get(keys.Molecule.MEXT, Defaults.Molecule.MEXT)
 
@@ -2117,12 +1747,14 @@ class OptionsSerDes:
         shape = options.get(keys.SHAPE, {})
         if shape.get(keys.Shape.STYPE):
             opts.shape.stype = ShapeType[shape.get(keys.Shape.STYPE).upper()]
+        # AK: set 'fill' before 'dmin'/'rmin' so that 'rmin' clamps against the
+        # AK: deserialized fill (there is no validation cascade to fix it later)
+        if shape.get(keys.Shape.FILL):
+            opts.shape.fill = Fill[shape.get(keys.Shape.FILL).upper()]
         opts.shape.dmin = shape.get(keys.Shape.DMIN, [Defaults.Shape.DMIN])
         opts.shape.rmin = shape.get(keys.Shape.RMIN, [Defaults.Shape.RMIN])
         opts.shape.turns = shape.get(keys.Shape.TURNS, Defaults.Shape.TURNS)
 
-        if shape.get(keys.Shape.FILL):
-            opts.shape.fill = Fill[shape.get(keys.Shape.FILL).upper()]
         if shape.get(keys.Shape.NMOLS) and opts.shape.fill == Fill.FIBO:
             # AB: Convert single int to list[int] for backward compatibility 
             # AB: with old YAML files where nmols was a single int value
@@ -2147,9 +1779,6 @@ class OptionsSerDes:
         # AB: when reading YAML input it's important to set layers before fracs!
         opts.molecule.fracs = molecule.get(keys.Molecule.FRACS, Defaults.Molecule.FRACS)
 
-        # if shape.get(keys.Shape.FILL):
-        #     opts.shape.fill = Fill[shape.get(keys.Shape.FILL).upper()]
-        
         angle = options.get(keys.ANGLE, {})
         opts.angle.alpha = angle.get(keys.Angle.ALPHA, Defaults.Angle.ALPHA)
         opts.angle.theta = angle.get(keys.Angle.THETA, Defaults.Angle.THETA)

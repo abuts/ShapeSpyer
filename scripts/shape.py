@@ -45,7 +45,7 @@ from shapes.basics.defaults import Fill, NL_INDENT
 from shapes.basics.globals import HUGE, TINY, Pi, TwoPi
 from shapes.basics.input import InputParser
 from shapes.basics.options import Options, OptionsSerDes
-from shapes.basics.utils import Generator, LogListener, LogConfiguration
+from shapes.basics.utils import Generator, LogConfiguration
 
 ### MAIN ###
 def main(argv: list[str] = sys.argv):
@@ -56,9 +56,6 @@ def main(argv: list[str] = sys.argv):
 
     options = Options()
     inpPars = InputParser()
-    listener = LogListener()
-    options.shape.add_listener(listener)
-    options.molecule.add_listener(listener)
 
     # AB: does not make sense to output this to terminal every time the script is called
     # logger.debug("Parsing input parameters (from CLI or YAML) ...")

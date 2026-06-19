@@ -109,7 +109,14 @@ class Layer(object):
         mols_out: list = None,
         frcs: list = None,
         inv_vec: list = [-1.0, -1.0, -1.0],
-    ):
+        # VL: Reserve a circular region in the membrane plane.
+        # VL: This will later be used to account for the projected
+        # VL: footprint of an oriented membrane protein, avoiding
+        # VL: post-generation lipid deletion and preserving the
+        # VL:requested lipid fractions and protein:lipid ratio.
+        exclusion_center_xy: tuple[float, float] | None = None,
+        exclusion_radius: float = 0.0,
+        ):
         """
         Takes a minimal set of distinct molecules as input and populates
         a planar Layer instance where molecules are placed so that their 
@@ -129,7 +136,15 @@ class Layer(object):
             List of output molecular sets, each corresponding to the input species (output)
         :param inv_vec:
             List of multiplyers for 3D coordinates in the second layer
-
+        :param exclusion_center_xy:
+            Optional (x, y) coordinates of the center of a circular
+            exclusion region in the membrane plane. Lipid placement
+            sites whose centers fall within the exclusion radius are
+            skipped during monolayer/bilayer construction.
+        :param exclusion_radius:
+            Radius (nm) of the circular exclusion region used to
+            reserve space for an inserted protein. A value <= 0
+            disables exclusion and generates a full membrane.
         :return: None (molecules are appended to ``mols_out`` in-place)
         """
 
@@ -274,7 +289,7 @@ class Layer(object):
 
         # create upper monolayer from single molecule input
         # this relies on full inversion:
-        self.create_monolayer(nside, dmin, 0.0, mols_inp, mols_out, frcs)
+        self.create_monolayer(nside, dmin, 0.0, mols_inp, mols_out, frcs, exclusion_center_xy=exclusion_center_xy, exclusion_radius=exclusion_radius,)
         # AB: this works in general:
         # self.create_monolayer(nside, dmin, -offset, mols_inp, mols_out, frcs)
 
@@ -304,7 +319,7 @@ class Layer(object):
 
         # create second layer
         # AB: this relies on full inversion:
-        self.create_monolayer(nside, dmin, 0.0, mols_inp, mols_out, frcs)
+        self.create_monolayer(nside, dmin, 0.0, mols_inp, mols_out, frcs, exclusion_center_xy=exclusion_center_xy, exclusion_radius=exclusion_radius,)
 
         # AB: this works in general:
         # self.create_monolayer(nside, dmin, -offset, mols_inp, mols_out, frcs)
@@ -314,93 +329,31 @@ class Layer(object):
 
     # end of make()
 
-    def create_monolayer(self, nside, dmin, offset, mols_inp, mols_out, frcs):
+    def create_monolayer(self, nside, dmin, offset, mols_inp, mols_out, frcs, exclusion_center_xy=None,
+    exclusion_radius=0.0,):
         natms = 0
-        total_mols = nside * nside
-        if len(mols_inp) > 1:
-            # If there is more than one molecule type, create a random list of indices 
-            # based on their proportion
-            if frcs is None or len(frcs) == 0:
-                frcs = [1.0 / len(mols_inp)] * len(mols_inp)
-                logger.info(f"using fractions (uniform): {frcs}")
-            else:
-                # ensure flat list
-                # if isinstance(frcs, list) and len(frcs) > 0 and isinstance(frcs[0], list):
-                #     frcs = frcs[0]
-                logger.info(f"using fractions (given): {frcs}")
+        # VL: create a list of all possible placement sites in the XY plane, 
+        # VL: excluding those that fall within the specified exclusion region (if any)
+        all_sites = []
+        for i in range(nside):
+            for j in range(nside):
+                x = (i + 1) * dmin + offset
+                y = (j + 1) * dmin + offset
 
-            # counts that sum exactly to total_mols
-            mol_counts = [round(f * total_mols) for f in frcs]
-            # print(f"Initial mol.counts: {mol_counts}")
-            if mol_counts != total_mols:
-                while sum(mol_counts) < total_mols:
-                    mol_counts[mol_counts.index(max(mol_counts))] += 1
-                # print(f"mol.counts upon plus: {mol_counts}")
-                while sum(mol_counts) > total_mols:
-                    mol_counts[mol_counts.index(max(mol_counts))] -= 1
-                # print(f"mol.counts upon minus: {mol_counts}")
+                if (
+                    exclusion_center_xy is not None
+                    and exclusion_radius > 0.0
+                ):
+                    dx = x - exclusion_center_xy[0]
+                    dy = y - exclusion_center_xy[1]
 
-            # Create and shuffle a *full-monolayer* index list (not per-row)
-            mol_choices = []
-            for idx, count in enumerate(mol_counts):
-                mol_choices.extend([idx] * count)
+                    if dx * dx + dy * dy < exclusion_radius * exclusion_radius:
+                        continue
 
-            # Per-leaflet shuffling
-            random.shuffle(mol_choices)
+                all_sites.append((i, j))
 
-            # Place molecules on a 2D grid using the shuffled flat indices
-            for flat_idx in range(total_mols):
-                m = mol_choices[flat_idx]
-                i = flat_idx // nside  # row
-                j = flat_idx % nside   # col
+        total_mols = len(all_sites)
 
-                shift = Vec3((i + 1) * dmin + offset, (j + 1) * dmin + offset, 0.0)
-                new_mol = Molecule(mindx=mols_out[m].nitems, aname=mols_inp[m][0].name, atype="output")
-
-                for atom in mols_inp[m][0]:
-                    vec0 = atom.getRvec()
-                    vec2 = vec0 + shift
-                    new_mol.addItem(Atom(aname=atom.name, atype=atom.type, aindx=natms, arvec=Vec3(*vec2)))
-                    natms += 1
-
-                mols_out[m].addItem(new_mol)
-
-        else:  # old routine for one single molecule
-            for m in range(len(mols_inp)):
-                matms = len(mols_inp[m][0])
-                for k in range(nside):
-                    mlast = mols_out[m].nitems
-                    mols_out[m].addItem(Molecule(mindx=mlast, aname=mols_inp[m][0].name, atype="output"))
-                    for i in range(matms):
-                        vec0 = mols_inp[m][0].items[i].getRvec()
-                        vec1 = Vec3((k + 1) * dmin + offset, offset, 0.0)
-                        vec2 = vec0 + vec1
-                        mols_out[m].items[mlast].addItem(
-                            Atom(aname=mols_inp[m][0].items[i].name,
-                                 atype=mols_inp[m][0].items[i].type,
-                                 aindx=natms,
-                                 arvec=Vec3(*vec2))
-                        )
-                        natms += 1
-                    for k1 in range(nside - 1):
-                        mlast = mols_out[m].nitems
-                        mols_out[m].addItem(Molecule(mindx=mlast, aname=mols_inp[m][0].name, atype="output"))
-                        for i in range(matms):
-                            vec0 = mols_inp[m][0].items[i].getRvec()
-                            vec1 = Vec3((k + 1) * dmin + offset, (k1 + 1) * dmin + offset, 0.0)
-                            vec2 = vec0 + vec1
-                            mols_out[m].items[mlast].addItem(
-                                Atom(aname=mols_inp[m][0].items[i].name,
-                                     atype=mols_inp[m][0].items[i].type,
-                                     aindx=natms,
-                                     arvec=Vec3(*vec2))
-                            )
-                            natms += 1
-    # end of create_monolayer()
-
-    def create_monolayer0(self, nside, dmin, offset, mols_inp, mols_out, frcs):
-        natms = 0
-        total_mols = nside * nside
         if frcs is None:
             frcs = [1 / len(mols_inp)] * len(mols_inp)
 
@@ -420,13 +373,10 @@ class Layer(object):
 
             # Generate monolayer with randomised molecule types based on fracs
             mol_index = 0
-            for mol_index in range(total_mols):
+            for mol_index, (i, j) in enumerate(all_sites):
                 m = mol_choices[mol_index]
 
-                # Compute grid position from flat index
-                i = mol_index // nside
-                j = mol_index % nside
-
+                # Compute grid position from allowed site list
                 shift = Vec3((i + 1) * dmin + offset, (j + 1) * dmin + offset, 0.0)
 
                 new_mol = Molecule(mindx=mols_out[m].nitems, aname=mols_inp[m][0].name, atype="output")

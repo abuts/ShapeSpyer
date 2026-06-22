@@ -71,6 +71,16 @@ class Layer(object):
         The *final* set (list) of molecules arranged in a bilayer configuration in XY plane (output)
     frcs : list[float]
         List of fractions for *different* molecules 
+    exclusion_center_xy : float
+        Optional centre of an exclusion region in the membrane plane.
+        Lipid placement sites inside the exclusion region are skipped
+        during membrane construction.
+    exclusion_radius: float
+    Radius (nm) of a circular exclusion region. This is intended
+    to represent the projected footprint of a membrane protein,
+    allowing membrane construction around the protein rather than
+    inserting the protein afterwards and deleting overlapping
+    lipids.
 
     """
 
@@ -347,6 +357,9 @@ class Layer(object):
                     dx = x - exclusion_center_xy[0]
                     dy = y - exclusion_center_xy[1]
 
+                    # Circular approximation of the projected protein footprint.
+                    # Any lattice site whose centre falls inside the exclusion
+                    # radius is considered unavailable for lipid placement.
                     if dx * dx + dy * dy < exclusion_radius * exclusion_radius:
                         continue
 
@@ -438,6 +451,86 @@ class Layer(object):
                             natms += 1
 
     # end of create_monolayer0()
+
+    def estimate_protein_exclusion_radius(
+        self,
+        protein_molset,
+        alpha=0.0,
+        theta=90.0,
+        orient_axis="principal",
+        safety_margin=0.0,
+    ):
+        """
+        Estimate the projected membrane footprint of an oriented protein.
+
+        The protein is copied and rotated using the same orientation
+        parameters employed during membrane-protein construction. The
+        maximum radial distance of any atom from the projected XY centre
+        is used to define a circular exclusion region.
+
+        This circular footprint is a first-order approximation intended
+        to reserve membrane area before lipid placement. Although it may
+        overestimate the excluded area for elongated proteins, it avoids
+        the need to remove overlapping lipids after membrane generation
+        and provides the foundation for future protein:lipid ratio
+        controlled membrane sizing.
+        """
+
+        if protein_molset is None or len(protein_molset) == 0:
+            raise ValueError("protein_molset is empty")
+
+        protein_in = protein_molset[0]
+
+        protein = Molecule(
+            mindx=protein_in.indx,
+            aname=protein_in.name,
+            atype=protein_in.type,
+        )
+
+        for atom in protein_in:
+            protein.addItem(
+                Atom(
+                    aname=atom.name,
+                    atype=atom.type,
+                    aindx=atom.indx,
+                    arvec=Vec3(
+                        atom.rvec[0],
+                        atom.rvec[1],
+                        atom.rvec[2],
+                    ),
+                )
+            )
+
+        if orient_axis == "principal":
+            protein.rotatePrincipalAxisTo(alpha=alpha, theta=theta)
+
+        elif orient_axis == "bone":
+            protein.rotateBoneTo(alpha=alpha, theta=theta)
+
+        elif orient_axis in (None, "none"):
+            pass
+
+        else:
+            raise ValueError(
+                f"Unknown orient_axis='{orient_axis}'. "
+                "Use 'principal', 'bone', or 'none'."
+            )
+
+        xs = [atom.rvec[0] for atom in protein]
+        ys = [atom.rvec[1] for atom in protein]
+
+        cx = 0.5 * (min(xs) + max(xs))
+        cy = 0.5 * (min(ys) + max(ys))
+
+        # Determine the smallest circle centred on the projected protein
+        # centre that encloses all protein atoms in the XY plane.
+        radius = 0.0
+        for atom in protein:
+            dx = atom.rvec[0] - cx
+            dy = atom.rvec[1] - cy
+            radius = max(radius, (dx * dx + dy * dy) ** 0.5)
+
+        return radius + safety_margin  
 
     def add_protein(
         self,

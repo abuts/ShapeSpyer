@@ -1369,6 +1369,38 @@ class Generator:
             layer_type="bilayer",
             frcs=self.opts.molecule.norm_fracs,
         )
+
+        exclusion_radius = 0.0
+
+        if protein_molsets:
+            # Estimate the projected footprint of the oriented protein(s).
+            # The resulting exclusion radius is passed to the membrane
+            # builder so that lipids are not placed in regions that will
+            # subsequently be occupied by protein.
+            exclusion_radius = max(
+                shape.estimate_protein_exclusion_radius(
+                    protein_molset=protein_molset,
+                    alpha=self.opts.angle.alpha,
+                    theta=self.opts.angle.theta,
+                    orient_axis="principal",
+                    safety_margin=0.0,
+                )
+                for protein_molset in protein_molsets
+            )
+            print()
+            print("PROTEIN FOOTPRINT TEST")
+            print("alpha =", self.opts.angle.alpha)
+            print("theta =", self.opts.angle.theta)
+            print("exclusion_radius =", exclusion_radius)
+            print()
+
+        exclusion_center_xy = None
+        if exclusion_radius > 0.0:
+            exclusion_center_xy = (
+                0.5 * (self.opts.membrane.nside + 1) * self.opts.shape.dmin,
+                0.5 * (self.opts.membrane.nside + 1) * self.opts.shape.dmin,
+            )
+        
         shape.make(
             zsep=self.opts.membrane.zsep,
             dmin=self.opts.shape.dmin,
@@ -1376,6 +1408,8 @@ class Generator:
             mols_inp=lipid_mols_in,
             mols_out=self.mols_out,
             frcs=self.opts.molecule.norm_fracs,
+            exclusion_center_xy=exclusion_center_xy,
+            exclusion_radius=exclusion_radius,
         )
 
         # Insert all proteins after membrane generation.
@@ -1422,6 +1456,34 @@ class Generator:
             layer_type="monolayer",
             frcs=self.opts.molecule.norm_fracs,
         )
+
+        exclusion_radius = 0.0
+
+        if protein_molsets:
+            exclusion_radius = max(
+                # Estimate the projected footprint of the oriented protein(s).
+                # The resulting exclusion radius is passed to the membrane
+                # builder so that lipids are not placed in regions that will
+                # subsequently be occupied by protein.
+                shape.estimate_protein_exclusion_radius(
+                    protein_molset=protein_molset,
+                    alpha=self.opts.angle.alpha,
+                    theta=self.opts.angle.theta,
+                    orient_axis="principal",
+                    safety_margin=0.0,
+                )
+                for protein_molset in protein_molsets
+            )
+
+        exclusion_center_xy = None
+        if exclusion_radius > 0.0:
+            exclusion_center_xy = (
+                0.5 * (self.opts.membrane.nside + 1) * self.opts.shape.dmin,
+                0.5 * (self.opts.membrane.nside + 1) * self.opts.shape.dmin,
+            )   
+            
+
+
         shape.make(
             zsep=self.opts.membrane.zsep,
             dmin=self.opts.shape.dmin,
@@ -1429,6 +1491,8 @@ class Generator:
             mols_inp=lipid_mols_in,
             mols_out=self.mols_out,
             frcs=self.opts.molecule.norm_fracs,
+            exclusion_center_xy=exclusion_center_xy,
+            exclusion_radius=exclusion_radius,
         )
 
        # Insert all proteins after membrane generation.

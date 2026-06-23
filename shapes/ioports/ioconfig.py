@@ -342,9 +342,9 @@ class CONFIGFile(ioFile):
 
         # AB: since CellParameters is passed as an attribute above
         # AB: one can convert CellParameters into a matrix (see its to_matrix method)
-        self._fio.write('{0:16.8f}{1:16.8f}{2:16.8f}\n'.format(dims[0], 0.0, 0.0))
-        self._fio.write('{0:16.8f}{1:16.8f}{2:16.8f}\n'.format(0.0, dims[1], 0.0))
-        self._fio.write('{0:16.8f}{1:16.8f}{2:16.8f}\n'.format(0.0, 0.0, dims[2]))
+        self._fio.write('{0:16.8f}{1:16.8f}{2:16.8f}\n'.format(round(dims[0], 8), 0.0, 0.0))
+        self._fio.write('{0:16.8f}{1:16.8f}{2:16.8f}\n'.format(0.0, round(dims[1], 8), 0.0))
+        self._fio.write('{0:16.8f}{1:16.8f}{2:16.8f}\n'.format(0.0, 0.0, round(dims[2], 8)))
 
         nlines = 5
 

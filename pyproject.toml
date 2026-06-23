@@ -15,7 +15,7 @@ authors = [
 description = "Python toolkit for generation and equilibration of complex soft matter systems"
 version = "0.2.7"
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.13"
 dependencies = [
     "docopt>=0.6.2",
     "matplotlib>=3.8",

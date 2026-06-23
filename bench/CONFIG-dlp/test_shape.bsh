@@ -242,20 +242,32 @@ if [ -f ./${REFDIR}/${CLIOUT} ]; then
   DIFF="$(diff -q ${CLIOUT} ${REFDIR}/${CLIOUT} | grep differ)"
 
   if [[ "$DIFF" != "" ]]; then
-    echo
-    echo "New and old configurations '${CLIOUT}' ${DIFF}! - CLI TEST FAILED"
-    echo
 
-    echo "--- diff new vs ref '${CLIOUT}' (< new | > ref) ---"
-    diff ${CLIOUT} ${REFDIR}/${CLIOUT} | head -n 20
-    echo "--- end of diff ---"
-    echo
+    awk 'NF >= 3 {for(i=NF-2;i<=NF;i++) if($i ~ /\.[0-9]+$/) sub(/[0-9]$/,"",$i)} 1' ${CLIOUT} > ${CLIOUT}.ctmp
+    awk 'NF >= 3 {for(i=NF-2;i<=NF;i++) if($i ~ /\.[0-9]+$/) sub(/[0-9]$/,"",$i)} 1' ${REFDIR}/${CLIOUT} > ${CLIOUT}.rtmp
+    RDIFF="$(diff -q ${CLIOUT}.ctmp ${CLIOUT}.rtmp | grep differ)"
 
-    [[ ! -d ./fails ]] && mkdir ./fails
+    if [[ "$RDIFF" != "" ]]; then
+      echo
+      echo "New and old configurations '${CLIOUT}' ${DIFF}! - CLI TEST FAILED"
+      echo
 
-    mv -fv *${BNAME}_${SUFFIX}* *diff ./fails
+      echo "--- diff new vs ref '${CLIOUT}' (< new | > ref) ---"
+      diff ${CLIOUT} ${REFDIR}/${CLIOUT} | head -n 20
+      echo "--- end of diff ---"
+      echo
 
-    exit 1
+      [[ ! -d ./fails ]] && mkdir ./fails
+
+      mv -fv *${BNAME}_${SUFFIX}* *diff ./fails
+
+      exit 1
+    else
+      echo
+      echo "New and old configurations '${CLIOUT}' differ in the last digit of some coordinates!"
+      echo
+    fi
+
   fi
 else
   echo
@@ -271,20 +283,31 @@ if [ -f ./${REFDIR}/${YAMLOUT} ]; then
   DIFF="$(diff -q ${YAMLOUT} ${REFDIR}/${YAMLOUT} | grep differ)"
 
   if [[ "$DIFF" != "" ]]; then
-    echo
-    echo "New and old configurations '${YAMLOUT}' ${DIFF}! - YAML TEST FAILED"
-    echo
 
-    echo "--- diff new vs ref '${YAMLOUT}' (< new | > ref) ---"
-    diff ${YAMLOUT} ${REFDIR}/${YAMLOUT} | head -n 20
-    echo "--- end of diff ---"
-    echo
+    awk 'NF >= 3 {for(i=NF-2;i<=NF;i++) if($i ~ /\.[0-9]+$/) sub(/[0-9]$/,"",$i)} 1' ${YAMLOUT} > ${YAMLOUT}.ctmp
+    awk 'NF >= 3 {for(i=NF-2;i<=NF;i++) if($i ~ /\.[0-9]+$/) sub(/[0-9]$/,"",$i)} 1' ${REFDIR}/${YAMLOUT} > ${YAMLOUT}.rtmp
+    RDIFF="$(diff -q ${YAMLOUT}.ctmp ${YAMLOUT}.rtmp | grep differ)"
 
-    [[ ! -d ./fails ]] && mkdir ./fails
+    if [[ "$RDIFF" != "" ]]; then
+      echo
+      echo "New and old configurations '${YAMLOUT}' ${DIFF}! - YAML TEST FAILED"
+      echo
 
-    mv -fv *${BNAME}_${SUFFIX}* *diff ./fails
+      echo "--- diff new vs ref '${YAMLOUT}' (< new | > ref) ---"
+      diff ${YAMLOUT} ${REFDIR}/${YAMLOUT} | head -n 20
+      echo "--- end of diff ---"
+      echo
 
-    exit 1
+      [[ ! -d ./fails ]] && mkdir ./fails
+
+      mv -fv *${BNAME}_${SUFFIX}* *diff ./fails
+
+      exit 1
+    else
+      echo
+      echo "New and old configurations '${YAMLOUT}' differ in the last digit of some coordinates!"
+      echo
+    fi
   fi
 else
     echo

@@ -23,14 +23,29 @@ for FOUT in "${FOUTS[@]}"; do
     if [ -f ${REF}/${BOUT} ]; then
       DIFF="$(diff -q ${REF}/${BOUT} ${FOUT})"
       if [ "$DIFF" != "" ]; then
-        echo
-        echo "TEST FAILED - Files must not differ: "
-        echo "${REF}/${BOUT}"
-        echo "${BOUT}"
-        echo
-        [[ ! -d ./fails ]] && mkdir ./fails
-        mv -fv *gro *pdb *dcd *log ./fails/
-        exit 1
+
+        awk 'NF >= 3 {for(i=NF-2;i<=NF;i++) if($i ~ /\.[0-9]+$/) sub(/[0-9]$/,"",$i)} 1' ${FOUT} > ${FOUT}.ctmp
+        awk 'NF >= 3 {for(i=NF-2;i<=NF;i++) if($i ~ /\.[0-9]+$/) sub(/[0-9]$/,"",$i)} 1' ${REF}/${BOUT} > ${FOUT}.rtmp
+        RDIFF="$(diff -q ${FOUT}.ctmp ${FOUT}.rtmp | grep differ)"
+
+        if [[ "$RDIFF" != "" ]]; then
+          echo
+          echo "TEST FAILED - Files must not differ: "
+          echo "${REF}/${BOUT}"
+          echo "${BOUT}"
+          echo
+          [[ ! -d ./fails ]] && mkdir ./fails
+          mv -fv *gro *pdb *dcd *log ./fails/
+          exit 1
+        else
+          [[ $i -lt 1 ]] && echo
+          echo "New and ref configurations '${FOUT}' differ in the last digit of some coordinates!"
+          echo
+          echo "TEST PASSED for output file '${FOUT}'"
+          let "i = $(($i+1))"
+        fi
+        [[ -f ${FOUT}.ctmp ]] && rm -v ${FOUT}.ctmp
+        [[ -f ${FOUT}.rtmp ]] && rm -v ${FOUT}.rtmp
       else
         [[ $i -lt 1 ]] && echo
         echo "TEST PASSED for output file '${FOUT}'"

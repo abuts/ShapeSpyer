@@ -81,8 +81,8 @@ ${OTIME}./test_shape.bsh SDS-single2.gro .dlp SDS rod "-l 15 -t 10 --fxz"
 
 # AB: commented out due to tiny variations in the last digit of some coordinates (GitLab 'bench' job)
 # AB: this is temporary - only to see if any other test would fail for the same reason.
-#
-# ${OTIME}./test_shape.bsh SDS-single2.gro .dlp SDS ves "-l 15 --fxz"
+
+${OTIME}./test_shape.bsh SDS-single2.gro .dlp SDS ves "-l 15 --fxz"
 
 #[[ $? -gt 0 ]] && exit 1
 

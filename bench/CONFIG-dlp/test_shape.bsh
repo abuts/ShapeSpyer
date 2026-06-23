@@ -246,8 +246,8 @@ if [ -f ./${REFDIR}/${CLIOUT} ]; then
     echo "New and old configurations '${CLIOUT}' ${DIFF}! - CLI TEST FAILED"
     echo
 
-    echo "--- diff new vs reference '${CLIOUT}' (< new | > ${REFDIR}/${CLIOUT}): ---"
-    diff ${CLIOUT} ${REFDIR}/${CLIOUT}
+    echo "--- diff new vs ref '${CLIOUT}' (< new | > ref) ---"
+    diff ${CLIOUT} ${REFDIR}/${CLIOUT} | head -n 20
     echo "--- end of diff ---"
     echo
 
@@ -275,8 +275,8 @@ if [ -f ./${REFDIR}/${YAMLOUT} ]; then
     echo "New and old configurations '${YAMLOUT}' ${DIFF}! - YAML TEST FAILED"
     echo
 
-    echo "--- diff new vs reference '${YAMLOUT}' (< new | > ${REFDIR}/${YAMLOUT}): ---"
-    diff ${YAMLOUT} ${REFDIR}/${YAMLOUT}
+    echo "--- diff new vs ref '${YAMLOUT}' (< new | > ref) ---"
+    diff ${YAMLOUT} ${REFDIR}/${YAMLOUT} | head -n 20
     echo "--- end of diff ---"
     echo
 

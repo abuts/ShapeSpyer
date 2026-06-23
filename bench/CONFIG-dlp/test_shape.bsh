@@ -249,11 +249,12 @@ if [ -f ./${REFDIR}/${CLIOUT} ]; then
 
     if [[ "$RDIFF" != "" ]]; then
       echo
-      echo "New and old configurations '${CLIOUT}' ${DIFF}! - CLI TEST FAILED"
+      echo "New and old configuration ${RDIFF}! - CLI TEST FAILED"
       echo
 
       echo "--- diff new vs ref '${CLIOUT}' (< new | > ref) ---"
-      diff ${CLIOUT} ${REFDIR}/${CLIOUT} | head -n 20
+      #diff ${CLIOUT} ${REFDIR}/${CLIOUT} | head -n 20
+      diff ${CLIOUT}.ctmp ${CLIOUT}.rtmp | head -n 20
       echo "--- end of diff ---"
       echo
 

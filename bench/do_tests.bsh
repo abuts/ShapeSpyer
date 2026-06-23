@@ -202,7 +202,8 @@ else
       ${OTIME}./tests.bsh ${BENCH} > tests.txt 2>&1
       if [ -d fails ]; then
         echo "In $d : some of new tests FAILED - check subdirectory 'fails'..."
-        ls
+        echo "In $d : contents of './fails' (failed outputs moved here):"
+        ls -la ./fails
         cd ../
        exit 1
       else
@@ -287,7 +288,8 @@ for d in $TDIRS; do
       if [ -d fails ]; then
         cat ./tests.txt
         echo "In $d : found subdir 'fails' - FAILED..."
-        ls
+        echo "In $d : contents of './fails' (failed outputs moved here):"
+        ls -la ./fails
         cd ../
         exit 1
       else

@@ -315,10 +315,11 @@ class smlFile(ioFile):
                     # mlast = len(mols[mspec-1])-1
                     mmols += 1
                 else:
-                    logger.info(
-                        f"Found a SMILES string for compound {smlnm}"
-                        f" with chemical formula {chemf} - not requested, skipping ... "
-                    )
+                    if verbose:
+                        logger.debug(
+                            f"Found a SMILES string for compound {smlnm}"
+                            f" with chemical formula {chemf} - not requested, skipping ... "
+                        )
                     #    logger.info(f"Found another SMILES string for compound {smlnm}"
                     #          f" with chemical formula {chemf} - only the first entry is taken (considered 'canonical'), skipping ... ")
                     continue
@@ -3530,6 +3531,532 @@ class Smiles(object):
 
     # end of genRingC5P()
 
+    def genBranch0(self, ioff: int = 0, ib: int = 0, ie: int = 0, rvecO: Vec3 = None, rvecP: Vec3 = None,
+                  branches = None, dbkinks = [], withHatoms = False, verbose = False, zflip = -1.0): #, rvecsP = None):  # do nothing by default!
+        #AB: this is the latest variant of the method, pre-generating each ring prior aligning it - more robust but still may fail!
+        rvecO0   = rvecO
+        rvecsP   = []
+        molrings = []
+        withKinks = (len(dbkinks) > 0)
+        ioffset = ioff
+        natoms  = len(self.molrvecs)
+        xsign = 1.0
+        zsign = -zflip  # 1.0
+        #zflip =-1.0
+        adist = 1.0
+        pring = -1
+        iring = -1
+        ibond = 0
+        prank = 0
+        pdatm = ''
+        isAlter = False
+
+        ipu = -1
+        iru = -1
+        mi = ib
+        while mi < ie:
+            mip = mi + 1
+            mio = mip + ioffset
+
+            me = self.topology[mi]  # self.topology[mip][1]["rings"][0]
+            element = me[0]
+            valency = int(abs(me[1]["valency"]))
+            hatoms  = me[1]["hatoms"]
+            mbonds  = me[1]["geometry"]
+            cbonds  = me[1]["cbonds"]
+            bonds   = me[1]["bonds"]
+            nbonds  = len(bonds)
+            rings   = me[1]["rings"]
+            mring   = 0
+            isAroma = me[1]["isaroma"]
+            isAlign = False
+
+            ic = 0
+
+            runits  = me[1]["runits"]
+            if len(runits) > 0:
+                ipu    = iru
+                iru    = runits[0]-1
+                crunit = self.runits[iru][1]
+                nrunit = len(crunit)
+                mreps  = self.runits[iru][-2]
+                nreps  = self.runits[iru][-1]+1
+                #isAlter = (mi in {5,7})
+                #isAlter = (nreps % 2 == 0 and mi in {6,7}) or (nreps % 2 != 0 and mi in {5,6})  # long spiral no clashes
+
+                #isAlter = (mi in {5,6,8,11,12,16})       # if starting with NCCCO{...}
+                #isAlter = (mi in {5,6,9,10,12}) # -2])   # nice spiral no clashes (10.0 nm)
+                #isAlter = (mi in {5,6,9,11,13}) # -2])   # good spiral only mild clashes (9.583 nm)
+                #isAlter = (mi in {5,6,8,10,12}) # -2])    # shorter spiral but some H-H clashes (9.035 nm)
+                isAlter = (mi in {5,6,8,10,11}) # -2])   # still shorter spiral but some H-H clashes (8.374 nm)
+                #isAlter = (mi in {5,6,9,10,11,12}) # -2]) # next to shortest spiral but severe O-H clashes (7.112 nm)
+                #isAlter = (mi in {5,6,8,9}) # -2])       # shortest spiral but lots of C-O / H-C clashes (4.839 nm)
+
+                #isAlter = (mi == crunit[0]) # or mi == crunit[1])
+                if mi == crunit[-1] and nreps < mreps:   # this is the last atom in a repeating unit
+                    mi = self.runits[iru][0]
+                    mip = crunit[0]
+                    ioffset += nrunit
+                    self.runits[iru][-1] += 1
+                    if mi == len(self.atoms)-1 and hatoms > 0:
+                        hatoms -= 1
+                        cbonds += 1
+                    for ibr in range(len(branches)):
+                        br = abs(branches[ibr][0])
+                        if br in crunit:
+                            branches[ibr][0] = br
+
+            natoms += 1
+            atype = element
+            aname = element + str(mio)
+
+            if len(rings) > 0:
+                isAlter = False
+                ic = 1
+                if iring != rings[-1]:
+                #if iring != rings[0]:
+                    pring = iring
+                    iring = rings[0]
+                    #iring = rings[-1]  #rings[0]
+                    mring = len(self.rings[iring][1])
+                    #if mi == 0 and len(rings) > 1:
+                    if len(rings) > 1:
+                        ic = 2
+                    orings = [mr[0] for mr in molrings]
+                    # TODO: ???
+                    #if iring < pring and iring in orings:  # getting back onto a previously open ring
+                    if iring in orings:  # getting back onto a previously open ring
+                        ip = molrings[pring][1]
+                        ir = molrings[iring][1]
+                        ia = self.rings[iring][1][ir]
+                        print(f"\n{self.__class__.__name__}.genBranch(): Looking at back-on-ring atom # {ia} "
+                              f"({ip} / {ir} on rings {pring} / {iring}) : isAroma = {self.topology[ia][1]['isaroma']}")
+                        crprv = molrings[iring][1]
+                        rvecPP = rvecP.copy()
+                        molrings[iring][1] -= 1
+                        rvecsP = self.ringVrvecsT(mi, iring, molrings) #, verbose)
+                        rvecP  = rvecsP[-1]
+                        print(f"\n{self.__class__.__name__}.genBranch(): resetting rvecP = {rvecPP} -> {rvecP} : "
+                              f"{crprv} - {(crprv-1)}")
+                        rvecO = rvecsP[-1] * adist + rvecO0 #self.molrvecs[-1]
+                    else:  # start a new ring
+                        if pring > -1:
+                            molrings[pring][1] += 1
+                        if isAroma:
+                            allAroma = True
+                            for ir in range(len(self.rings[iring][1])):
+                                ia = self.rings[iring][1][ir]
+                                allAroma = allAroma and self.topology[ia][1]['isaroma']
+                                print(f"\n{self.__class__.__name__}.genBranch(): Looking at atom # {ia} "
+                                      f"({ir} on ring {iring}) : isAroma = {self.topology[ia][1]['isaroma']} / {allAroma}")
+                            if not allAroma:
+                                print(f"\n{self.__class__.__name__}.genBranch(): Not all atoms in ring # {iring} "
+                                      f"{self.rings[iring]} are defined as 'aromatic' (not allowed) "
+                                      f"- FULL STOP!")
+                                sys.exit(-12)
+                            elif mring != 6:
+                                print(f"\n{self.__class__.__name__}.genBranch(): Atom # {mi} ({natoms}) defined as "
+                                      f"a member of a {mring}-membered aromatic ring (not allowed) "
+                                      f"- FULL STOP!")
+                                sys.exit(-12)
+                            zflip *= -1.0
+                            molrings.append([iring, 0, self.genRingC6A(iring)])  # generate planar C6 ring of 'aromatic' type
+                        elif mring == 6:
+                            #zsign = 1.0
+                            #zflip = 1.0
+                            #TODO:
+                            # if what condition?:  self.genRingC6B(iring)  # generate out-of-plane C6 ring of 'boat' type
+                            mpring = self.rings[pring][1]
+                            #if len(mpring) < 6 or self.topology[mpring[0]][1]['isaroma']:
+                            if self.topology[mpring[0]][1]['isaroma']:  # ???
+                                # the adjacent ring is planar
+                                molrings.append([iring, 0, self.genRingC6B(iring)])  # generate C6 ring of 'boat' type
+                                pass
+                            else:
+                                molrings.append([iring, 0, self.genRingC6C(iring)])  # generate C6 ring of 'chair' type
+                        elif mring == 5:
+                            molrings.append([iring, 0, self.genRingC5T(iring)])  # generate envalope C5 ring of 'aromatic' type
+                            #molrings.append([iring, 0, self.genRingC5P(iring)])  # generate planar C5 ring of 'aromatic' type
+                        # elif mring < 3 or mring > 6:
+                        #     print(f"\n{self.__class__.__name__}.genBranch(): Atom # {mi} ({natoms}) found to be "
+                        #           f"a member of a {mring}-membered ring (not allowed) "
+                        #           f"- FULL STOP!")
+                        #     sys.exit(-12)
+                        else:  # currently, only 6- or 5- membered rings are supported
+                            print(f"\n{self.__class__.__name__}.genBranch(): Atom # {mi} ({natoms}) found to be "
+                                  f"a member of a {mring}-membered ring (not supported) "
+                                  f"- FULL STOP!")
+                            sys.exit(-12)
+
+                        isAlign = True
+                        ibond = 0
+
+                rvecsT = self.ringVrvecsT(mi, iring, molrings, verbose)
+
+                rvecB = rvecsT[0].copy()  # the current 'core' bond looking backwards
+
+                isAlign = isAlign and ((rvecB + rvecP).norm() > TINY or rvecP != rvecsP[-1])
+
+                if mi > 0 and isAlign:  #and (rvecB + rvecR).norm() > TINY:
+
+                    avecB = rvecB.copy()  # the vector to be aligned (target) = the current backward 'core' bond
+                    avecP = rvecP*(-1.0)  # the alignment vector (director) = the previous forward 'core' bond
+
+                    setPlane = False
+                    if rvecP != rvecsP[-1]:
+                        setPlane = True
+                        avecP = rvecsP[-1]  # the alignment vector (director) = the previous forward 'core' bond
+                        rvecO = rvecO0      # rvecsP[-1] * adist + rvecO0  # self.molrvecs[-1]
+
+                    print(f"\n{self.__class__.__name__}.genBranch(): Need to align avecB = {avecB} <-> avecP = {avecP} (on a ring)")
+
+                    #rotM = vec_align_matrix(avecB, avecP, InvM1)  # rotation matrix to align avecB -> avecP
+                    rotM = avecB.getMatrixAligningTo(avecP)  # rotation matrix to align avecB -> avecP
+                    for ir in range(len(rvecsT)):
+                        vec1 = rvecsT[ir]
+                        vec2 = rotM.dot(vec1)
+                        rvecsT[ir] = Vec3(vec2[0], vec2[1], vec2[2])
+                        if verbose:  # check the norm of the rotated vector for consistency
+                            diff = norm(vec1) - norm(vec2)
+                            if diff * diff > TINY:
+                                print("\n{self.__class__.__name__}.genBranch(): Warning! vector diff upon rotation "
+                                      "(" + str(ir) + ") = " + str(diff) + "\n")
+
+                    if iring > pring:
+                        vorg = molrings[iring][2][0]
+                        for ia in range(len(molrings[iring][2])):
+                            vec1 = molrings[iring][2][ia] - vorg
+                            vec2 = rotM.dot(vec1)
+                            vec1 = Vec3(vec2[0], vec2[1], vec2[2]) + vorg
+                            molrings[iring][2][ia] = vec1
+
+                        mring = len(self.rings[iring][1])           # length of the current ring set
+                        nring = int(len(molrings[iring][2])/mring)  # number of atoms per ring member (group)
+                        cring = molrings[iring][1]                  # index of 'core' atom in focus on the current ring
+                        catom = cring*nring                         # index of 'core' atom vector in the ring vector set
+                        #molrings[iring][1] = cring + 1              # index of 'core' atom to get in focus next (or bond)
+
+                        print(f"\n# {self._mol} GRO coords for RING(1) on atom {cring} / {catom} : {molrings[iring][2][cring]}")
+                        print(f"{len(molrings[iring][2])}")
+                        resid = str(mring)
+                        resnm = 'RING'
+                        gbox = Vec3(5.0,5.0,5.0)
+                        nac = 0
+                        nah = 0
+                        for ia in range(len(molrings[iring][2])):
+                            if ia % nring == 0:
+                                nah = 0
+                                nac += 1
+                                atname = 'C' + str(nac)
+                            else:
+                                nah += 1
+                                atname = 'H' + str(nac) + str(nah)  # ringmol.items[ia].getName()
+                            rvec  = molrings[iring][2][ia]*0.1 + gbox*0.5 # ringmol.items[ia].getRvec()*0.1 + gbox*0.5
+                            line = '{:>5}{:<5}{:>5}{:>5}'.format(resid, resnm[:5], atname, ia+1) + \
+                                   ''.join('{:>8.3f}{:>8.3f}{:>8.3f}'.format(*rvec))
+                            print(line)
+                        print('{:>10.5f}{:>10.5f}{:>10.5f}'.format(*gbox) + "\n")
+
+                        if setPlane:
+                            rvecN1 = numpy.cross(rvecsP[-2],rvecsP[-1])
+                            rvecN2 = numpy.cross(rvecsT[-1],rvecsT[0])
+
+                            #rotM = vec_align_matrix(rvecN2, rvecN1, InvM1)  # rotation matrix to align avecB -> avecP
+                            rotM = rvecN2.getMatrixAligningTo(rvecN1)  # rotation matrix to align avecB -> avecP
+                            for ir in range(len(rvecsT)):
+                                vec1 = rvecsT[ir]
+                                vec2 = rotM.dot(vec1)
+                                rvecsT[ir] = Vec3(vec2[0], vec2[1], vec2[2])
+                                if verbose:  # check the norm of the rotated vector for consistency
+                                    diff = norm(vec1) - norm(vec2)
+                                    if diff * diff > TINY:
+                                        print("\n{self.__class__.__name__}.genBranch(): Warning! vector diff upon rotation "
+                                              "(" + str(ir) + ") = " + str(diff) + "\n")
+
+                            vorg = molrings[iring][2][0]
+                            for ia in range(len(molrings[iring][2])):
+                                vec1 = molrings[iring][2][ia] - vorg
+                                vec2 = rotM.dot(vec1)
+                                vec1 = Vec3(vec2[0], vec2[1], vec2[2]) + vorg
+                                molrings[iring][2][ia] = vec1
+
+                            rvecO = rvecsT[-1] * adist + rvecO #0
+
+                            print(f"\n# {self._mol} GRO coords for RING(2) on atom {cring} / {catom} : {molrings[iring][2][cring]}")
+                            print(f"{len(molrings[iring][2])}")
+                            resid = str(mring)
+                            resnm = 'RING'
+                            gbox = Vec3(5.0,5.0,5.0)
+                            nac = 0
+                            nah = 0
+                            for ia in range(len(molrings[iring][2])):
+                                if ia % nring == 0:
+                                    nah = 0
+                                    nac += 1
+                                    atname = 'C' + str(nac)
+                                else:
+                                    nah += 1
+                                    atname = 'H' + str(nac) + str(nah)  # ringmol.items[ia].getName()
+                                rvec  = molrings[iring][2][ia]*0.1 + gbox*0.5 # ringmol.items[ia].getRvec()*0.1 + gbox*0.5
+                                line = '{:>5}{:<5}{:>5}{:>5}'.format(resid, resnm[:5], atname, ia+1) + \
+                                       ''.join('{:>8.3f}{:>8.3f}{:>8.3f}'.format(*rvec))
+                                print(line)
+                            print('{:>10.5f}{:>10.5f}{:>10.5f}'.format(*gbox) + "\n")
+
+                            rvecsT = self.ringVrvecsT(mi, iring, molrings, verbose)
+
+                # -> if isAlign and abs(rvecP[0]-1.0) > TINY:
+
+                if iring > 0 and molrings[iring][1] == len(self.rings[iring][1]) and len(self.rings[iring][1]) == 5:
+                    rvecsT[1] = molrings[iring][2][0] - molrings[iring][2][1]
+                    rvecsT[1] /= rvecsT[1].norm()
+                elif atype in {'O'}:
+                    isAlter = True
+
+                ibond += 1
+                if mip < ie:
+                    atype, btype, brank, adist = self.getBondFeatures(mi, mip, verbose=True)
+                    if brank == 2:
+                        pdatm = element
+                    prank = brank
+
+                print(f"\n{self.__class__.__name__}.genBranch(): Setting coords for on-ring atom # {natoms} "
+                      f"[{mi}; {iring}, {molrings[iring][1]}] : name = {aname}, type = {atype}, ibond = {ibond} rvecO = {rvecO}")
+
+                self.molrvecs.append(rvecO)  # first, put in the current 'core' atom
+                self.molecule.addItem(Atom(aname, atype, aindx=natoms, arvec=rvecO))
+
+            #TODO:
+            # elif iring > -1:  # getting off a previously closed ring
+            else:  # treatment of off-ring atoms
+                ic = 0
+                mring = 0
+                iring = -1
+                ibond = 0
+
+                if ipu != iru:
+                    if ipu > -1:
+                        zflip = 1.0
+                else:
+                    zflip = -1.0
+
+                if mip < ie:
+                    #atype, btype, brank, adist = self.getBondFeatures(mi, mip, verbose=True)
+                    if mip < mi:
+                        #print(f"Looking at bond between atoms {mip} & {mi} (mi = {mi}) ...")
+                        #atype, btype, brank, adist = self.getBondFeatures(mip, mi, verbose=True)
+                        print(f"Looking at bond between atoms {mip-1} & {mip} (mi = {mi}) ...")
+                        atype, btype, brank, adist = self.getBondFeatures(mip-1, mip, verbose=True)
+                    else:
+                        print(f"Looking at bond between atoms {mi} & {mip} (mio = {mio}) ...")
+                        atype, btype, brank, adist = self.getBondFeatures(mi, mip, verbose=True)
+                    if withKinks:
+                        if prank == 2 and pdatm in dbkinks and element in dbkinks:  # make a 'kink' around a double bond
+                            zsign *= zflip
+                    if brank == 2:
+                        pdatm = element
+                    prank = brank
+
+                if mi > 0 and not isAlter:
+                    isAlter = (len(self.topology[mi-1][1]["branch"]) > 0)
+
+                print(f"\n{self.__class__.__name__}.genBranch(): Setting coords for off-ring atom # {natoms} "
+                      f"[mi] : name = {aname}, type = {atype}, ibond = {ibond} rvecO = {rvecO}")
+
+                self.molrvecs.append(rvecO)  # first, put in the current 'core' atom
+                self.molecule.addItem(Atom(aname, atype, aindx=natoms, arvec=rvecO))
+
+                if mbonds == 4:  # tetrahedral bonding
+                    rvecsT = self.getTetraT(zsign, xsign, zsign)
+                    #rvecsT = self.getTetraT(zsign)
+                    # xtetra = 1.0 / 3.0
+                    # ytetra = sqrt(2.0 * xtetra)
+                    # ztetra = sqrt(2.0) * xtetra * zsign
+                    # rvecs.append(Vec3(-xtetra, 0.0, ztetra * 2.0))  # the 'core' bond looking backwards
+                    # rvecs.append(Vec3(-xtetra, ytetra, -ztetra))
+                    # rvecs.append(Vec3(-xtetra, -ytetra, -ztetra))
+                    # rvecs.append(Vec3(1.0, 0.0, 0.0))  # the 'core' bond looking forwards
+                elif mbonds == 3:  # in-plane triplet bonding
+                    rvecsT = self.getTriplet(zsign, xsign)
+                    # Pi2o3 = Pi * 2.0 / 3.0  # 120 degrees
+                    # rvecs.append(Vec3(cos(Pi2o3), 0.0, zsign * sin(Pi2o3)))  # the default 'core' bond looking backwards
+                    # rvecs.append(Vec3(cos(Pi2o3), 0.0, -zsign * sin(Pi2o3)))
+                    # rvecs.append(Vec3(1.0, 0.0, 0.0))  # the default 'core' bond looking forwards
+                elif mbonds == 2:  # linear bonding - might be terminal with hydrogens
+                    rvecsT = [Vec3(-1.0, 0.0, 0.0), Vec3(1.0, 0.0, 0.0)]
+                    #if atype == 'O':  # -O- bonds are 'tetrahedral'
+                    if atype in {'O', 'S'}:  # -O- angle is 'tetrahedral'
+                        rvecsT = [Vec3(-1.0/3.0, 0.0, zsign*2.0*sqrt(2.0)/3.0), Vec3(1.0, 0.0, 0.0) ]
+                elif mbonds == 1:  # terminal bond without hydrogens
+                    rvecsT = [Vec3(-1.0, 0.0, 0.0)]
+                else:  # no bonds for this atom - ion?
+                    pass
+            # -> if len(rings) > 0: ... else:  # treatment of off-ring atoms
+
+            rvecB = rvecsT[0].copy()  # the current 'core' bond looking backwards
+            print(f"\n{self.__class__.__name__}.genBranch(): Initial  rvecsT = {rvecsT}")
+
+            if mi > 0:
+
+                #if (rvecP + rvecB).norm() > TINY:
+                #    print(f"\n{self.__class__.__name__}.genBranch(): rvecB = {rvecB} =?= -rvecP = {rvecP}")
+
+                ic = 1 #cbonds - nbonds #1
+                if iring < 0 : #and (rvecP + rvecB).norm() > TINY:
+                    #ic = 1  # cbonds - nbonds #1
+                    avecB = rvecB.copy()  # the vector to be aligned (target) = the current backward 'core' bond
+                    avecP = rvecP*(-1.0)  # the alignment vector (director) = the previous forward 'core' bond
+
+                    print(f"\n{self.__class__.__name__}.genBranch(): Need to align avecB = {avecB} <-> avecP = {avecP} (off a ring)")
+
+                    #rotM = vec_align_matrix(avecB, avecP, InvM1)  # rotation matrix to align avecB -> avecP
+                    rotM = avecB.getMatrixAligningTo(avecP)  # rotation matrix to align avecB -> avecP
+                    for ir in range(len(rvecsT)):
+                        vec1 = rvecsT[ir] # - vorg
+                        vec2 = rotM.dot(vec1)
+                        rvecsT[ir] = Vec3(vec2[0], vec2[1], vec2[2])
+                        if verbose:  # check the norm of the rotated vector for consistency
+                            diff = norm(vec1) - norm(vec2)
+                            if diff * diff > TINY:
+                                print("\n{self.__class__.__name__}.genBranch(): Warning! vector diff upon rotation "
+                                      "(" + str(ir) + ") = " + str(diff) + "\n")
+            # -> if mi > 0:
+
+            if isAlter:
+                isAlter = False
+                # if iru > -1: #and len(rvecsT) > 2:
+                #     rvec1 = rvecsT[1].copy()
+                #     rvecsT[1] = rvecsT[-1].copy()
+                #     rvecsT[-1] = rvec1.copy()
+                #el
+                if len(rvecsT) == 4:
+                    rvec1 = rvecsT[2].copy()
+                    rvecsT[2] = rvecsT[1].copy()
+                    rvecsT[1] = rvecsT[3].copy()
+                    rvecsT[3] = rvec1.copy()
+                elif len(rvecsT) == 3:
+                    rvec1 = rvecsT[1].copy()
+                    rvecsT[1] = rvecsT[2].copy()
+                    rvecsT[2] = rvec1.copy()
+            # -> if isAlter:
+
+            if len(self.molrvecs) > 1:
+                print(f"\n{self.__class__.__name__}.genBranch(): Final rvecsT = {rvecsT} <-> "
+                      f"{rvecP}")
+            else:
+                print(f"\n{self.__class__.__name__}.genBranch(): Final rvecsT = {rvecsT}")
+
+            rvecsP = rvecsT.copy()
+
+            ih = 0
+            for ir in range(mbonds - ic):
+                irc = ir + ic
+                if ir < hatoms:  # second, fill in the H-atoms (after the current 'core' atom)
+                    if withHatoms:
+                        ih += 1
+                        natoms += 1
+                        btype = 'H'
+                        bname = 'H' + str(mio) + str(ir + 1)
+                        bpair = atype + ", " + btype
+                        ipair = self.idBondPair(atype, btype)
+                        bview = list(Chemistry.ebonds.values())[ipair]["view"]
+                        bdist = list(Chemistry.ebonds.values())[ipair]["dist"]
+                        print(f"\n{self.__class__.__name__}.genBranch(): Found bonded atom pair '{bpair}' as "
+                              f"{bview} ... dist = {bdist}")
+                        print(f"\n{self.__class__.__name__}.genBranch(): Setting coords for atom # {natoms}, "
+                              f"name = {bname}, type = {btype}, rvec = {rvecsT[irc] * bdist + rvecO}")
+                        self.molrvecs.append(rvecsT[irc] * bdist + rvecO)
+                        self.molecule.addItem(Atom(bname, btype, aindx=natoms, arvec=self.molrvecs[-1]))
+                        if len(self.molrvecs) > 1:
+                            dist = (self.molrvecs[-1] - self.molrvecs[-1 - ih]).norm()
+                            print(
+                                f"\n{self.__class__.__name__}.genBranch(): Distance for atom pair "
+                                f"({len(self.molrvecs)}, {len(self.molrvecs)-ih}) '{bpair}' = {dist}")
+                elif ir >= hatoms:  # third, store the position of the next 'core' atom
+                    rvecO0 = rvecO.copy()
+                    rvecP0 = rvecP.copy()
+                    if irc+1 < len(rvecsT):
+                        print(f"\n*!*!*!* irc = {irc+1} =?= {len(rvecsT)} *!*!*!*\n")
+                        #rvecO = rvecsT[-1] * adist + rvecO
+                        #rvecP = rvecsT[-1].copy()
+                    #else :
+                    rvecO = rvecsT[irc] * adist + rvecO
+                    rvecP = rvecsT[irc].copy()
+
+                    if len(branches) > 0:
+                        #flist = [br[0]-1 for br in branches]
+                        flist = [br[0] for br in branches]
+                        #print(f"\n{self.__class__.__name__}.genBranch(): Current branches = {branches} - "
+                        #      f" {mi+1} in {flist} ?.. {mi+1 in flist}; {ir} < {mbonds - ic} ?..")
+                        indx = -1
+                        #if len(flist) > 0 and mi in flist:
+                        if len(flist) > 0 and mi+1 in flist:
+                            indx = flist.index(mi+1)
+                            ibeg = branches[indx][1][0]
+                            iend = branches[indx][1][-1]+1
+                            print(f"\n{self.__class__.__name__}.genBranch(): Getting onto branch # {indx} - "
+                                  f" between ({ibeg}, {iend-1}), then {iend} -> ")
+
+                            self.genBranch(ioffset, ibeg, iend, rvecO, rvecP, branches,
+                                           dbkinks, withHatoms, verbose, -zflip) #, rvecsP=rvecsPT)
+
+                            rvecO = rvecO0 #.copy()
+                            rvecP = rvecP0 #.copy()
+                            natoms = len(self.molrvecs)
+                            print(f"\n{self.__class__.__name__}.genBranch(): Got back from branch # {indx} - "
+                                  f"rooted on atom {mi} -> next {iend} (natoms = {natoms})")
+                            branches[indx][0] *= -1
+                            #branches[indx][0] = -1 #-mi
+                            #flist = [br[0]-1 for br in branches]
+                            flist = [br[0] for br in branches]
+                            print(f"\n{self.__class__.__name__}.genBranch(): Updated branches = {branches} ({indx}) -> "
+                                  f" {mi+1} in {flist} ?.. {mi+1 in flist}; {ir} < {mbonds - ic} ?..")
+                            #if len(flist) < 1 or mi not in flist:
+                            if len(flist) < 1 or mi+1 not in flist:
+                                mp = iend - mi
+                                if iring < 0 and mp > 2:
+                                    isAlter = True
+                                natoms = len(self.molrvecs)
+                                print(f"\n{self.__class__.__name__}.genBranch(): Got back from branch # {indx} - "
+                                      f" connecting atoms {mi} -> {mi + mp} (natoms = {natoms})")
+                                if iend < ie:
+                                    atype, btype, brank, adist = self.getBondFeatures(mi, iend, verbose=True)
+                                    if withKinks: # make a 'kink' around a double bond
+                                        pdatm = self.topology[iend][0]
+                                        if prank == 2 and pdatm in dbkinks and element in dbkinks:  # make a 'kink' around a double bond
+                                            zsign *= zflip
+                                    if brank == 2:
+                                        pdatm = element
+                                    prank = brank
+                                    mip = iend
+                        elif nbonds > 0 and irc >= nbonds + hatoms - ic:
+                            print(f"\n{self.__class__.__name__}.genBranch(): No valid branch found for atom # {mi} "
+                                  f"({natoms}), plus irc = {irc} > {nbonds+hatoms-ic} "
+                                  f"(hatoms = {hatoms} + nbonds = {nbonds} - ic = {ic}) "
+                                  f"- bond search done!..")
+                            break
+                    elif nbonds > 0 and irc >= nbonds + hatoms - ic:
+                        print(f"\n{self.__class__.__name__}.genBranch(): No branch is rooted on atom # {mi}, "
+                              f"({natoms}), plus irc = {irc} > {nbonds+hatoms-ic} "
+                              f"(hatoms = {hatoms} + nbonds = {nbonds} - ic = {ic}) "
+                              f"- bond search done!..")
+                        break
+
+                    #print(f"\n{self.__class__.__name__}.genBranch(): Getting bond # {indx} - "
+                    #           f" between ({ibeg}, {iend - 1}), then {iend} -> ")
+
+                # if mi > 0 and len(self.molrvecs) > 1:
+                #         dist = (rvecO - self.molrvecs[-ih-1]).norm()
+                #         print(f"\n{self.__class__.__name__}.genBranch(): Distance for atom pair "
+                #               f"'({atype}, {btype})' = {dist} for irc = {irc} < {mbonds - ic} ({mbonds} - {ic}) ")
+
+            #mi += 1
+            mi = mip
+            zsign *= zflip
+
+        return self.molrvecs
+    # end of genBranch()
+
     def genBranch(self,
         ioff: int = 0,
         ib: int = 0,
@@ -3587,8 +4114,11 @@ class Smiles(object):
         # class_method = f"{self.__class__.__name__}.genBranch()"
         class_method = f"{self.genBranch.__qualname__}()"
 
+        rvecO0   = rvecO
+        rvecsP   = []
         rvecO = Vec3() if rvecO is None else rvecO
         rvecP = Vec3() if rvecP is None else rvecP
+
         branches = [] if branches is None else branches
         dbkinks = [] if dbkinks is None else dbkinks
 
@@ -4116,10 +4646,10 @@ class Smiles(object):
                 elif (
                     ir >= hatoms
                 ):  # third, store the position of the next 'primary' atom
-                    rvecO0 = rvecO
-                    rvecP0 = rvecP
+                    rvecO0 = rvecO.copy()
+                    rvecP0 = rvecP.copy()
                     rvecO = rvecsT[irc] * adist + rvecO
-                    rvecP = rvecsT[irc]
+                    rvecP = rvecsT[irc].copy()
                     if len(branches) > 0:
                         # flist = [br[0]-1 for br in branches]
                         flist = [br[0] for br in branches]
@@ -4877,17 +5407,24 @@ class Smiles(object):
 
         blist = self.branches
         # self.genMolBranch(0, 0, len(self.topology), rvecOrg, rvecPrv, blist,
-        self.genBranch(
-            0,
-            0,
-            len(self.topology),
-            rvecOrg,
-            rvecPrv,
-            blist,
-            dbkinks,
-            withHatoms=addHatoms,
-            verbose=False,
+        #     dbkinks, withHatoms=addHatoms, verbose=verbose, zflip=-1.0
+        # )
+        self.genBranch(0, 0, len(self.topology), rvecOrg, rvecPrv, blist,
+           dbkinks, withHatoms=addHatoms, verbose=verbose, zflip=-1.0
         )
+        # self.genBranch(0, 0, len(self.topology), rvecOrg, rvecPrv, blist,
+        #                   [], withHatoms=True, verbose=False)
+
+        #     0,
+        #     0,
+        #     len(self.topology),
+        #     rvecOrg,
+        #     rvecPrv,
+        #     blist,
+        #     dbkinks,
+        #     withHatoms=addHatoms,
+        #     verbose=False,
+        # )
 
         logger.info(f"Obtained molecule '{self._mol}' coords ...")
 
@@ -5215,15 +5752,15 @@ class Smiles(object):
                         )
                 self.molecule.refresh()
 
-            self.molecule.setBoneBeg(123)
-            self.molecule.setBoneEnd(75)
-            self.molecule.alignBoneToVec(
-                    avec=Vec3(0.0, 0.0, 1.0),
-                    is_flatxz=is_flatxz,
-                    is_invert=False,
-                    be_verbose=verbose,
-                    )
-            self.molecule.refresh()
+            # self.molecule.setBoneBeg(123)
+            # self.molecule.setBoneEnd(75)
+            # self.molecule.alignBoneToVec(
+            #         avec=Vec3(0.0, 0.0, 1.0),
+            #         is_flatxz=is_flatxz,
+            #         # is_invert=False,
+            #         verbose=verbose,
+            #         )
+            # self.molecule.refresh()
 
         return self.molecule
 

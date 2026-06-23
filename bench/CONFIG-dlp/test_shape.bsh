@@ -213,7 +213,6 @@ if [ -f ./${CLIOUT} ] && [ -f ./${YAMLOUT} ]; then
     echo
     echo "Generated configurations (CLI* and YAML*) ${DIFF}! - TEST FAILED"
     echo
-    echo "Creating subdir './fails' : CLI and YAML configs were both generated but DIFFER from each other (${BNAME}_${SUFFIX})"
     [[ ! -d ./fails ]] && mkdir ./fails
     mv -fv *${BNAME}_${SUFFIX}* *diff ./fails
     exit 1
@@ -230,7 +229,6 @@ else
   echo
   echo "Some of the output files are missing! - TEST FAILED"
   echo
-  echo "Creating subdir './fails' : expected output config(s) for '${BNAME}_${SUFFIX}' are MISSING (CLI and/or YAML run produced no config)"
   [[ ! -d ./fails ]] && mkdir ./fails
   mv -fv *${BNAME}_${SUFFIX}* *diff ./fails
   exit 1
@@ -248,7 +246,11 @@ if [ -f ./${REFDIR}/${CLIOUT} ]; then
     echo "New and old configurations '${CLIOUT}' ${DIFF}! - CLI TEST FAILED"
     echo
 
-    echo "Creating subdir './fails' : new CLI config '${CLIOUT}' DIFFERS from reference './${REFDIR}/${CLIOUT}'"
+    echo "--- diff new vs reference '${CLIOUT}' (< new | > ${REFDIR}/${CLIOUT}): ---"
+    diff ${CLIOUT} ${REFDIR}/${CLIOUT}
+    echo "--- end of diff ---"
+    echo
+
     [[ ! -d ./fails ]] && mkdir ./fails
 
     mv -fv *${BNAME}_${SUFFIX}* *diff ./fails
@@ -273,7 +275,11 @@ if [ -f ./${REFDIR}/${YAMLOUT} ]; then
     echo "New and old configurations '${YAMLOUT}' ${DIFF}! - YAML TEST FAILED"
     echo
 
-    echo "Creating subdir './fails' : new YAML config '${YAMLOUT}' DIFFERS from reference './${REFDIR}/${YAMLOUT}'"
+    echo "--- diff new vs reference '${YAMLOUT}' (< new | > ${REFDIR}/${YAMLOUT}): ---"
+    diff ${YAMLOUT} ${REFDIR}/${YAMLOUT}
+    echo "--- end of diff ---"
+    echo
+
     [[ ! -d ./fails ]] && mkdir ./fails
 
     mv -fv *${BNAME}_${SUFFIX}* *diff ./fails

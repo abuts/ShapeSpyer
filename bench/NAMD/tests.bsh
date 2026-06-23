@@ -156,6 +156,22 @@ ${OTIME}./test_shape.bsh POPC-CHOL-PSM_singles.pdb ".gro" POPC,CHL1,PSM bilayer 
 # protein name and orientation from JSON file
 ${OTIME}./test_shape.bsh POPC-CHOL-PSM_singles.pdb ".pdb" POPC,CHL1,PSM bilayer "--zsep 3 --fracs [0.34,0.33,0.33] --prot inp/peptide.pdb --prot-json inp/protein_placement.json"
 
+echo "DOING CIRCLE"
+
+# protein footprint default: circle
+${OTIME}./test_shape.bsh POPC-CHOL-PSM_singles.pdb ".pdb" POPC,CHL1,PSM bilayer "--zsep 3 --fracs [0.34,0.33,0.33] --prot inp/peptide.pdb --alpha 0 --theta 0 --prot-zshift 0.0 --prot-footprint circle"
+
+ret=$?
+[[ $ret -ne 0 ]] && exit $ret
+
+print "DONE CIRCLE"
+
+# protein footprint box
+${OTIME}./test_shape.bsh POPC-CHOL-PSM_singles.pdb ".pdb" POPC,CHL1,PSM bilayer "--zsep 3 --fracs [0.34,0.33,0.33] --prot inp/peptide.pdb --alpha 0 --theta 0 --prot-zshift 0.0 --prot-footprint box"
+
+ret=$?
+[[ $ret -ne 0 ]] && exit $ret
+
 ########### TESTS ON BIOLOGICALLY RELEVANT MIXTURES ###################
 #
 # POPC-POPG 3:1 monolayer (pulmonary surfactant mimic, bacterial membrane mimic)

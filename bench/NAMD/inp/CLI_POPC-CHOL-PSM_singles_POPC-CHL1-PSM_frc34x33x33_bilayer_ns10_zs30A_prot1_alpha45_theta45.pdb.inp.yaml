@@ -20,8 +20,10 @@ input:
   path: inp
   protein_files:
   - inp/peptide.pdb
-  prot_json: inp/protein_placement.json
-  prot_zshift: 0.0
+  protein_footprint: circle
+  protein_lipid_ratio: 0.0
+  protein_placement_json: inp/protein_placement.json
+  protein_zshift: 0.0
 lattice:
   nlatt:
   - 0
@@ -44,7 +46,7 @@ molecule:
   - CHL1
   - PSM
 output:
-  base: YAML_POPC-CHOL-PSM_singles
+  base: CLI_POPC-CHOL-PSM_singles
   ext: .pdb
   file: null
   path: .

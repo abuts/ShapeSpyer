@@ -54,7 +54,7 @@ from shapes.basics.defaults import (
 from shapes.basics.help import beauty, help
 from shapes.basics.options import Options, OptionsSerDes, ShapeType
 from shapes.basics.utils import LogConfiguration
-from tests.shapes_unit_tests.basics.test_options import options
+#from tests.shapes_unit_tests.basics.test_options import options
 
 logger = logging.getLogger("__main__")
 

@@ -224,6 +224,7 @@ exclude = [
   "tests/shapes_unit_tests/test_assets_file.py",
   "tests/shapes_unit_tests/project/**",
   "tests/shapes_unit_tests/basics/**",
+  "bench/**",
 ]
 
 # Exceptions to the linting rules

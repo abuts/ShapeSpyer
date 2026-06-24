@@ -77,6 +77,8 @@ class TestInputParser:
                     "theta": 90.0,
                     "phi": 0.0,
                     "zshift": 0.0,
+                    "protein_lipid_ratio": 0.02,
+                    "footprint": "circle",
                 }
             ),
             encoding="utf-8",
@@ -101,6 +103,10 @@ class TestInputParser:
                 "30",
                 "--prot-zshift",
                 "2.0",
+                "--prot-lipid-ratio",
+                "0.01",
+                "--prot-footprint",
+                "box",
             ]
         )
 
@@ -109,3 +115,5 @@ class TestInputParser:
         assert opts.angle.theta == 45.0
         assert opts.angle.alpha == 30.0
         assert opts.input.protein_zshift == 2.0
+        assert opts.input.protein_lipid_ratio == 0.01
+        assert opts.input.protein_footprint == "box"    

@@ -1584,6 +1584,7 @@ class InputOptions:
         # add storage for json  
         self.protein_placement_json: str = ""
         self.protein_lipid_ratio: float = 0.0
+        self.protein_footprint: str = "circle"
 
     @property
     def full_path(self) -> str:
@@ -1980,6 +1981,8 @@ class OptionsSerDes:
                 keys.Input.PROTEIN_PLACEMENT_JSON: opts.input.protein_placement_json,
                 keys.Input.PROTEIN_LIPID_RATIO:
                     opts.input.protein_lipid_ratio,
+                keys.Input.PROTEIN_FOOTPRINT:
+                    opts.input.protein_footprint,
             },
             keys.OUTPUT: {
                 keys.Output.PATH: opts.output.path,
@@ -2111,6 +2114,11 @@ class OptionsSerDes:
             0.0,
             )
         )
+
+        opts.input.protein_footprint = input.get(
+            keys.Input.PROTEIN_FOOTPRINT,
+            "circle",
+        )   
 
         output = options.get(keys.OUTPUT, {})
         output_path = output.get(keys.Output.PATH, Defaults.Output.PATH)

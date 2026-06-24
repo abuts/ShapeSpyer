@@ -18,6 +18,7 @@ import logging
 import os
 import random
 import sys
+import math
 from collections.abc import Iterable
 from typing import Optional
 
@@ -184,6 +185,9 @@ class WriterHandler:
                         suffixes.append(f"pzs{pzs}A")
                     else:
                         suffixes.append(f"pzsM{abs(pzs)}A")
+
+                # --prot-footprint circle adds "_fpcircle", --prot-footprint box adds "_fpbox" 
+                suffixes.append(f"fp{self.opts.input.protein_footprint}")
 
             # non-default shape_opts.dmin
             if len(shape_opts.dmin_list) > 1:
@@ -1049,8 +1053,143 @@ class Generator:
                 f"M_atms = {sum(len(mols) for molset in self.mols_in for mols in molset)}"
             )
 
+    def _target_lipid_count_from_protein_lipid_ratio(
+        self,
+        nproteins: int,
+                    ) -> int | None:
+        """
+        Convert protein:lipid ratio metadata into a target total lipid count.
 
+        The ratio is defined as Nprotein / Nlipid_total. For bilayers,
+        Nlipid_total refers to both leaflets combined, as agreed for the
+        membrane-protein workflow.
 
+        Returns None if no valid protein:lipid ratio is provided.
+        """
+
+        protein_lipid_ratio = getattr(
+            self.opts.input,
+            "protein_lipid_ratio",
+            0.0,
+        )
+
+        if protein_lipid_ratio <= 0.0 or nproteins <= 0:
+            return None
+
+        return max(1, math.ceil(nproteins / protein_lipid_ratio))
+
+    def _count_available_layer_sites(
+        self,
+        nside: int,
+        exclusion_center_xy=None,
+        exclusion_shape: str = "circle",
+        exclusion_radius: float = 0.0,
+        exclusion_half_width: float = 0.0,
+        exclusion_half_height: float = 0.0,
+    ) -> int:
+        """
+        Count lipid lattice sites available in one leaflet/monolayer after
+        applying the protein footprint exclusion.
+        """
+
+        available = 0
+        dmin = self.opts.shape.dmin
+
+        for i in range(nside):
+            for j in range(nside):
+                x = (i + 1) * dmin
+                y = (j + 1) * dmin
+
+                excluded = False
+
+                if exclusion_center_xy is not None:
+                    dx = x - exclusion_center_xy[0]
+                    dy = y - exclusion_center_xy[1]
+
+                    if exclusion_shape == "circle":
+                        excluded = (
+                            exclusion_radius > 0.0
+                            and dx * dx + dy * dy
+                            < exclusion_radius * exclusion_radius
+                        )
+
+                    elif exclusion_shape == "box":
+                        excluded = (
+                            exclusion_half_width > 0.0
+                            and exclusion_half_height > 0.0
+                            and abs(dx) < exclusion_half_width
+                            and abs(dy) < exclusion_half_height
+                        )
+
+                    else:
+                        raise ValueError(
+                            f"Unknown exclusion_shape='{exclusion_shape}'. "
+                            "Use 'circle' or 'box'."
+                        )
+
+                if not excluded:
+                    available += 1
+
+        return available
+
+    def _set_nside_from_protein_lipid_ratio(
+        self,
+        nproteins: int,
+        layer_type: str,
+        exclusion_shape: str,
+        exclusion_radius: float,
+        exclusion_half_width: float,
+        exclusion_half_height: float,
+    ) -> None:
+        """
+        If a protein:lipid ratio is provided, choose nside so that the
+        number of available lipid placement sites after protein footprint
+        exclusion is sufficient for the target total lipid count.
+        """
+
+        target_lipids = self._target_lipid_count_from_protein_lipid_ratio(
+            nproteins
+        )
+
+        if target_lipids is None:
+            return
+
+        nleaflets = 2 if layer_type == "bilayer" else 1
+
+        nside = max(1, self.opts.membrane.nside)
+
+        while True:
+            exclusion_center_xy = (
+                0.5 * (nside + 1) * self.opts.shape.dmin,
+                0.5 * (nside + 1) * self.opts.shape.dmin,
+            )
+
+            available_per_leaflet = self._count_available_layer_sites(
+                nside=nside,
+                exclusion_center_xy=exclusion_center_xy,
+                exclusion_shape=exclusion_shape,
+                exclusion_radius=exclusion_radius,
+                exclusion_half_width=exclusion_half_width,
+                exclusion_half_height=exclusion_half_height,
+            )
+
+            available_total = nleaflets * available_per_leaflet
+
+            if available_total >= target_lipids:
+                break
+
+            nside += 1
+
+        logger.info(
+            "Set membrane nside from protein_lipid_ratio: "
+            f"Nprotein={nproteins}, "
+            f"protein_lipid_ratio={self.opts.input.protein_lipid_ratio}, "
+            f"target_lipids={target_lipids}, "
+            f"available_lipid_sites={available_total}, "
+            f"nside={nside}"
+        )
+
+        self.opts.membrane.nside = nside
 
     def _calc_mols_num(self):
         self.mols_distr = [len(mols) for mols in self.mols_out]
@@ -1370,32 +1509,50 @@ class Generator:
             frcs=self.opts.molecule.norm_fracs,
         )
 
+        exclusion_shape = getattr(self.opts.input, "protein_footprint", "circle")
         exclusion_radius = 0.0
+        exclusion_half_width = 0.0
+        exclusion_half_height = 0.0
 
         if protein_molsets:
             # Estimate the projected footprint of the oriented protein(s).
-            # The resulting exclusion radius is passed to the membrane
+            # The resulting exclusion geometry is passed to the membrane
             # builder so that lipids are not placed in regions that will
             # subsequently be occupied by protein.
-            exclusion_radius = max(
-                shape.estimate_protein_exclusion_radius(
+            footprints = [
+                shape.estimate_protein_footprint(
                     protein_molset=protein_molset,
                     alpha=self.opts.angle.alpha,
                     theta=self.opts.angle.theta,
                     orient_axis="principal",
                     safety_margin=0.0,
+                    footprint_shape=exclusion_shape,
                 )
                 for protein_molset in protein_molsets
+            ]
+            exclusion_radius = max(fp["radius"] for fp in footprints)
+            exclusion_half_width = max(fp["half_width"] for fp in footprints)
+            exclusion_half_height = max(fp["half_height"] for fp in footprints)
+
+            self._set_nside_from_protein_lipid_ratio(
+                nproteins=len(protein_molsets),
+                layer_type="bilayer",
+                exclusion_shape=exclusion_shape,
+                exclusion_radius=exclusion_radius,
+                exclusion_half_width=exclusion_half_width,
+                exclusion_half_height=exclusion_half_height,
             )
-            print()
-            print("PROTEIN FOOTPRINT TEST")
-            print("alpha =", self.opts.angle.alpha)
-            print("theta =", self.opts.angle.theta)
-            print("exclusion_radius =", exclusion_radius)
-            print()
+
+            shape.nside = self.opts.membrane.nside
+
+            if self.opts.output.must_add_suffixes:
+                self.writer_handler = WriterHandler(self.opts)
 
         exclusion_center_xy = None
-        if exclusion_radius > 0.0:
+        if (
+            exclusion_radius > 0.0
+            or (exclusion_half_width > 0.0 and exclusion_half_height > 0.0)
+        ):
             exclusion_center_xy = (
                 0.5 * (self.opts.membrane.nside + 1) * self.opts.shape.dmin,
                 0.5 * (self.opts.membrane.nside + 1) * self.opts.shape.dmin,
@@ -1410,6 +1567,9 @@ class Generator:
             frcs=self.opts.molecule.norm_fracs,
             exclusion_center_xy=exclusion_center_xy,
             exclusion_radius=exclusion_radius,
+            exclusion_shape=exclusion_shape,
+            exclusion_half_width=exclusion_half_width,
+            exclusion_half_height=exclusion_half_height,
         )
 
         # Insert all proteins after membrane generation.
@@ -1457,26 +1617,51 @@ class Generator:
             frcs=self.opts.molecule.norm_fracs,
         )
 
+        exclusion_shape = getattr(self.opts.input, "protein_footprint", "circle")
         exclusion_radius = 0.0
+        exclusion_half_width = 0.0
+        exclusion_half_height = 0.0
 
         if protein_molsets:
-            exclusion_radius = max(
-                # Estimate the projected footprint of the oriented protein(s).
-                # The resulting exclusion radius is passed to the membrane
-                # builder so that lipids are not placed in regions that will
-                # subsequently be occupied by protein.
-                shape.estimate_protein_exclusion_radius(
+            # Estimate the projected footprint of the oriented protein(s).
+            # The resulting exclusion geometry is passed to the membrane
+            # builder so that lipids are not placed in regions that will
+            # subsequently be occupied by protein.
+            footprints = [
+                shape.estimate_protein_footprint(
                     protein_molset=protein_molset,
                     alpha=self.opts.angle.alpha,
                     theta=self.opts.angle.theta,
                     orient_axis="principal",
                     safety_margin=0.0,
+                    footprint_shape=exclusion_shape,
                 )
                 for protein_molset in protein_molsets
+            ]
+            exclusion_radius = max(fp["radius"] for fp in footprints)
+            exclusion_half_width = max(fp["half_width"] for fp in footprints)
+            exclusion_half_height = max(fp["half_height"] for fp in footprints)
+
+            self._set_nside_from_protein_lipid_ratio(
+                nproteins=len(protein_molsets),
+                layer_type="monolayer",
+                exclusion_shape=exclusion_shape,
+                exclusion_radius=exclusion_radius,
+                exclusion_half_width=exclusion_half_width,
+                exclusion_half_height=exclusion_half_height,
             )
 
+            shape.nside = self.opts.membrane.nside
+
+            if self.opts.output.must_add_suffixes:
+                self.writer_handler = WriterHandler(self.opts)
+
+
         exclusion_center_xy = None
-        if exclusion_radius > 0.0:
+        if (
+            exclusion_radius > 0.0
+            or (exclusion_half_width > 0.0 and exclusion_half_height > 0.0)
+        ):
             exclusion_center_xy = (
                 0.5 * (self.opts.membrane.nside + 1) * self.opts.shape.dmin,
                 0.5 * (self.opts.membrane.nside + 1) * self.opts.shape.dmin,
@@ -1493,6 +1678,9 @@ class Generator:
             frcs=self.opts.molecule.norm_fracs,
             exclusion_center_xy=exclusion_center_xy,
             exclusion_radius=exclusion_radius,
+            exclusion_shape=exclusion_shape,
+            exclusion_half_width=exclusion_half_width,
+            exclusion_half_height=exclusion_half_height,
         )
 
        # Insert all proteins after membrane generation.

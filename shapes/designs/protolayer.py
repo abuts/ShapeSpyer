@@ -75,13 +75,24 @@ class Layer(object):
         Optional centre of an exclusion region in the membrane plane.
         Lipid placement sites inside the exclusion region are skipped
         during membrane construction.
-    exclusion_radius: float
-    Radius (nm) of a circular exclusion region. This is intended
-    to represent the projected footprint of a membrane protein,
-    allowing membrane construction around the protein rather than
-    inserting the protein afterwards and deleting overlapping
-    lipids.
-
+    exclusion_radius : float
+        Radius (nm) of a circular exclusion region. This is intended
+        to represent the projected footprint of a membrane protein,
+        allowing membrane construction around the protein rather than
+        inserting the protein afterwards and deleting overlapping
+        lipids.
+    exclusion_shape : str    
+        Shape used for the membrane exclusion region. Supported
+        values are "circle" and "box". The default is "circle",
+        which uses the projected radial footprint of the
+        oriented protein. The "box" option uses the axis-aligned
+        XY bounding box of the oriented protein footprint.
+    exclusion_half_width : float
+        Half-width (nm) of a rectangular exclusion region in the
+    membrane XY plane. Used when exclusion_shape == "box".
+    exclusion_half_height : float
+        Half-height (nm) of a rectangular exclusion region in the
+        membrane XY plane. Used when exclusion_shape == "box".
     """
 
     def __init__(
@@ -126,6 +137,9 @@ class Layer(object):
         # VL:requested lipid fractions and protein:lipid ratio.
         exclusion_center_xy: tuple[float, float] | None = None,
         exclusion_radius: float = 0.0,
+        exclusion_shape: str = "circle",
+        exclusion_half_width: float = 0.0,
+        exclusion_half_height: float = 0.0,
         ):
         """
         Takes a minimal set of distinct molecules as input and populates
@@ -155,6 +169,15 @@ class Layer(object):
             Radius (nm) of the circular exclusion region used to
             reserve space for an inserted protein. A value <= 0
             disables exclusion and generates a full membrane.
+        :param exclusion_shape:
+            Shape used for the membrane exclusion region. Supported
+            values are "circle" and "box". The default is "circle".
+        :param exclusion_half_width:
+            Half-width (nm) of a rectangular exclusion region in the
+            membrane XY plane. Used when exclusion_shape == "box".
+        :param exclusion_half_height:
+            Half-height (nm) of a rectangular exclusion region in the
+            membrane XY plane. Used when exclusion_shape == "box".
         :return: None (molecules are appended to ``mols_out`` in-place)
         """
 
@@ -299,7 +322,7 @@ class Layer(object):
 
         # create upper monolayer from single molecule input
         # this relies on full inversion:
-        self.create_monolayer(nside, dmin, 0.0, mols_inp, mols_out, frcs, exclusion_center_xy=exclusion_center_xy, exclusion_radius=exclusion_radius,)
+        self.create_monolayer(nside, dmin, 0.0, mols_inp, mols_out, frcs, exclusion_center_xy=exclusion_center_xy, exclusion_radius=exclusion_radius, exclusion_shape=exclusion_shape, exclusion_half_width=exclusion_half_width, exclusion_half_height=exclusion_half_height,)
         # AB: this works in general:
         # self.create_monolayer(nside, dmin, -offset, mols_inp, mols_out, frcs)
 
@@ -329,7 +352,7 @@ class Layer(object):
 
         # create second layer
         # AB: this relies on full inversion:
-        self.create_monolayer(nside, dmin, 0.0, mols_inp, mols_out, frcs, exclusion_center_xy=exclusion_center_xy, exclusion_radius=exclusion_radius,)
+        self.create_monolayer(nside, dmin, 0.0, mols_inp, mols_out, frcs, exclusion_center_xy=exclusion_center_xy, exclusion_radius=exclusion_radius, exclusion_shape=exclusion_shape, exclusion_half_width=exclusion_half_width, exclusion_half_height=exclusion_half_height,)
 
         # AB: this works in general:
         # self.create_monolayer(nside, dmin, -offset, mols_inp, mols_out, frcs)
@@ -340,7 +363,7 @@ class Layer(object):
     # end of make()
 
     def create_monolayer(self, nside, dmin, offset, mols_inp, mols_out, frcs, exclusion_center_xy=None,
-    exclusion_radius=0.0,):
+    exclusion_radius=0.0, exclusion_shape="circle", exclusion_half_width=0.0, exclusion_half_height=0.0,):
         natms = 0
         # VL: create a list of all possible placement sites in the XY plane, 
         # VL: excluding those that fall within the specified exclusion region (if any)
@@ -350,22 +373,41 @@ class Layer(object):
                 x = (i + 1) * dmin + offset
                 y = (j + 1) * dmin + offset
 
-                if (
-                    exclusion_center_xy is not None
-                    and exclusion_radius > 0.0
-                ):
+                if exclusion_center_xy is not None:
                     dx = x - exclusion_center_xy[0]
                     dy = y - exclusion_center_xy[1]
 
-                    # Circular approximation of the projected protein footprint.
-                    # Any lattice site whose centre falls inside the exclusion
-                    # radius is considered unavailable for lipid placement.
-                    if dx * dx + dy * dy < exclusion_radius * exclusion_radius:
-                        continue
+                    # Reserve membrane lattice sites according to the requested
+                    # footprint model. The circular model is the default,
+                    # matching the first-order cylindrical approximation.
+                    # The rectangular model remains available to reduce
+                    # over-exclusion for elongated proteins.
+                    if exclusion_shape == "box":
+                        if (
+                            exclusion_half_width > 0.0
+                            and exclusion_half_height > 0.0
+                            and abs(dx) < exclusion_half_width
+                            and abs(dy) < exclusion_half_height
+                        ):
+                            continue
+
+                    elif exclusion_shape == "circle":
+                        if (
+                            exclusion_radius > 0.0
+                            and dx * dx + dy * dy < exclusion_radius * exclusion_radius
+                        ):
+                            continue
+
+                    else:
+                        raise ValueError(
+                            f"Unknown exclusion_shape='{exclusion_shape}'. "
+                            "Use 'box' or 'circle'."
+                        )
 
                 all_sites.append((i, j))
 
-        total_mols = len(all_sites)
+        total_mols = len(all_sites) # fractions are applied to the actual available sites after footprint exclusion
+                                    # So the lipid fractions are respected among placed lipids.
 
         if frcs is None:
             frcs = [1 / len(mols_inp)] * len(mols_inp)
@@ -530,7 +572,99 @@ class Layer(object):
             dy = atom.rvec[1] - cy
             radius = max(radius, (dx * dx + dy * dy) ** 0.5)
 
-        return radius + safety_margin  
+        # TODO:
+        # Extend circular footprint approximation with a more efficient
+        # projected geometry for elongated membrane proteins. The 
+        # current implementation may overestimate excluded membrane area.
+
+        return radius + safety_margin 
+    
+    def estimate_protein_footprint(
+        self,
+        protein_molset,
+        alpha=0.0,
+        theta=90.0,
+        orient_axis="principal",
+        safety_margin=0.0,
+        footprint_shape="circle",
+    ):
+        """
+        Estimate the projected membrane footprint of an oriented protein.
+        The protein is copied and oriented using the same alpha/theta
+        convention used during protein insertion. Its projection onto
+        the membrane XY plane is then approximated either by an
+        axis-aligned bounding box or by a circular radius.
+
+        The circular footprint is the default and corresponds to the
+        first-order cylindrical approximation. The box footprint can
+        be used to reduce excessive lipid exclusion for elongated
+        proteins.
+        """
+
+        if protein_molset is None or len(protein_molset) == 0:
+            raise ValueError("protein_molset is empty")
+
+        protein_in = protein_molset[0]
+
+        protein = Molecule(
+            mindx=protein_in.indx,
+            aname=protein_in.name,
+            atype=protein_in.type,
+        )
+
+        for atom in protein_in:
+            protein.addItem(
+                Atom(
+                    aname=atom.name,
+                    atype=atom.type,
+                    aindx=atom.indx,
+                    arvec=Vec3(atom.rvec[0], atom.rvec[1], atom.rvec[2]),
+                    )
+                )
+            
+
+        if orient_axis == "principal":
+            protein.rotatePrincipalAxisTo(alpha=alpha, theta=theta)
+        elif orient_axis == "bone":
+            protein.rotateBoneTo(alpha=alpha, theta=theta)
+        elif orient_axis in (None, "none"):
+            pass
+        else:
+            raise ValueError(
+                f"Unknown orient_axis='{orient_axis}'. "
+                "Use 'principal', 'bone', or 'none'."
+            )
+
+        xs = [atom.rvec[0] for atom in protein]
+        ys = [atom.rvec[1] for atom in protein]
+
+        xmin = min(xs)
+        xmax = max(xs)
+        ymin = min(ys)
+        ymax = max(ys)
+
+        cx = 0.5 * (xmin + xmax)
+        cy = 0.5 * (ymin + ymax)
+
+        half_width = 0.5 * (xmax - xmin) + safety_margin
+        half_height = 0.5 * (ymax - ymin) + safety_margin
+
+        # Circular approximation retained for compact/cylindrical
+        # proteins and for comparison with the earlier implementation.
+        radius = 0.0
+        for atom in protein:
+            dx = atom.rvec[0] - cx
+            dy = atom.rvec[1] - cy
+            radius = max(radius, (dx * dx + dy * dy) ** 0.5)
+        radius += safety_margin
+
+        return {
+            "shape": footprint_shape,
+            "center_xy": (cx, cy),
+            "radius": radius,
+            "half_width": half_width,
+            "half_height": half_height,
+        } 
 
     def add_protein(
         self,

@@ -205,8 +205,11 @@ class help:
     PROT_ZSHIFT = "shift protein center along membrane normal relative to the membrane midplane {0.0* nm}"
     opt_prot_json = "    n/a     | --prot-json=<JSON> : "
     PROT_JSON = "JSON file containing protein structure, theta, phi, zshift and other experimental placement parameters"
-
-
+    opt_prot_footprint = "    n/a     | --prot-footprint=<FOOTPRINT> : "
+    PROT_FOOTPRINT = "supported values: circle, box {circle*}"
+    opt_prot_lipid_ratio = "    n/a     | --prot-lipid-ratio=<RATIO> : "
+    PROT_LIPID_RATIO = "target protein:lipid ratio defined as 'Nprotein/Nlipid_total'; used to determine membrane size automatically"
+ 
     def show(self, script = "shape"):
         tb = beauty()
         self.header()

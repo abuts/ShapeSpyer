@@ -54,6 +54,7 @@ from shapes.basics.defaults import (
 from shapes.basics.help import beauty, help
 from shapes.basics.options import Options, OptionsSerDes, ShapeType
 from shapes.basics.utils import LogConfiguration
+from tests.shapes_unit_tests.basics.test_options import options
 
 logger = logging.getLogger("__main__")
 
@@ -111,6 +112,8 @@ class InputParser(object):
         ("--prot",): {"help": help.PROT,},
         ("--prot-zshift",): {"help": help.PROT_ZSHIFT,},
         ("--prot-json",): {"help": help.PROT_JSON,},
+        ("--prot-lipid-ratio",): {"help": help.PROT_LIPID_RATIO,},
+        ("--prot-footprint",): {"help": help.PROT_FOOTPRINT,},
     }
     SHAPE_ARGS = [
         "--yaml", "--verbose", "--dio", "--box", "--inp", "--out", "--xout", "--molids", 
@@ -118,6 +121,7 @@ class InputParser(object):
         "--mint", "--mext", "--dmin", "--rmin", "--layers", "--frc", "--fracs", "--sbuff", 
         "--origin", "--offset", "--alpha", "--theta", "--nside", "--zsep", "--ldpd", 
         "--fxz", "--rev", "--nl", "--rcut", "--prot", "--prot-zshift", "--prot-json",
+        "--prot-lipid-ratio","--prot-footprint",
     ]  # fmt: skip
     SMILES_ARGS = [
         "--yaml", "--verbose", "--dio", "--inp", "--out", "--xout", "--molids", 
@@ -305,6 +309,8 @@ class InputParser(object):
                         placement["protein_lipid_ratio"]
                     )
 
+                if "footprint" in placement:
+                    options.input.protein_footprint = placement["footprint"]
 
                 logger.info(
                     f"Loaded protein placement from JSON: {args.prot_json}"
@@ -329,6 +335,26 @@ class InputParser(object):
                     f"Given protein_zshift = {args.prot_zshift} "
                     f"({options.input.protein_zshift})"
                 )
+            
+            if getattr(args, "prot_lipid_ratio", False):
+                options.input.protein_lipid_ratio = float(
+                    args.prot_lipid_ratio.strip()
+                )
+                logger.info(
+                    f"Given protein_lipid_ratio = {args.prot_lipid_ratio} "
+                    f"({options.input.protein_lipid_ratio})"
+                )
+                
+            if getattr(args, "prot_footprint", False):
+
+                value = args.prot_footprint.strip().lower()
+
+                if value not in ("circle", "box"):
+                    raise ValueError(
+                        f"Unknown footprint model '{value}'"
+                    )
+
+                options.input.protein_footprint = value
 
         if args.out:
             fout = args.out.strip()

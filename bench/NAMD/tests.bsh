@@ -164,10 +164,14 @@ ${OTIME}./test_shape.bsh POPC-CHOL-PSM_singles.pdb ".pdb" POPC,CHL1,PSM bilayer 
 ret=$?
 [[ $ret -ne 0 ]] && exit $ret
 
-print "DONE CIRCLE"
-
 # protein footprint box
 ${OTIME}./test_shape.bsh POPC-CHOL-PSM_singles.pdb ".pdb" POPC,CHL1,PSM bilayer "--zsep 3 --fracs [0.34,0.33,0.33] --prot inp/peptide.pdb --alpha 0 --theta 0 --prot-zshift 0.0 --prot-footprint box"
+
+ret=$?
+[[ $ret -ne 0 ]] && exit $ret
+
+# protein:lipid ratio sets membrane size automatically
+${OTIME}./test_shape.bsh POPC-CHOL-PSM_singles.pdb ".pdb" POPC,CHL1,PSM bilayer "--zsep 3 --fracs [0.34,0.33,0.33] --nside 2 --prot inp/peptide.pdb --alpha 0 --theta 90 --prot-zshift 0.0 --prot-lipid-ratio 0.01 --prot-footprint circle"
 
 ret=$?
 [[ $ret -ne 0 ]] && exit $ret

@@ -237,24 +237,28 @@ fi
 NEWTEST1="FALSE"
 NEWTEST2="FALSE"
 
+TOL=0.00000001
+EXT="${CLIOUT##*.}"
+
+[[ $EXT == "gro" ]] && TOL=0.001
+[[ $EXT == "pdb" ]] && TOL=0.001
+
 if [ -f ./${REFDIR}/${CLIOUT} ]; then
 
   DIFF="$(diff -q ${CLIOUT} ${REFDIR}/${CLIOUT} | grep differ)"
 
   if [[ "$DIFF" != "" ]]; then
 
-    awk 'NF >= 3 {for(i=NF-2;i<=NF;i++) if($i ~ /\.[0-9]+$/) sub(/[0-9]$/,"",$i)} 1' ${CLIOUT} > ${CLIOUT}.ctmp
-    awk 'NF >= 3 {for(i=NF-2;i<=NF;i++) if($i ~ /\.[0-9]+$/) sub(/[0-9]$/,"",$i)} 1' ${REFDIR}/${CLIOUT} > ${CLIOUT}.rtmp
-    RDIFF="$(diff -q ${CLIOUT}.ctmp ${CLIOUT}.rtmp | grep differ)"
+    RDIFF="$(../float_diff.py -q ${CLIOUT} ${REFDIR}/${CLIOUT} $TOL | grep differ)"
 
     if [[ "$RDIFF" != "" ]]; then
       echo
-      echo "New and old configuration ${RDIFF}! - CLI TEST FAILED"
+      echo "New and Ref ${RDIFF}! - CLI TEST FAILED"
       echo
 
       echo "--- diff new vs ref '${CLIOUT}' (< new | > ref) ---"
-      #diff ${CLIOUT} ${REFDIR}/${CLIOUT} | head -n 20
-      diff ${CLIOUT}.ctmp ${CLIOUT}.rtmp | head -n 20
+      ../float_diff.py ${CLIOUT} ${REFDIR}/${CLIOUT} $TOL | head -n 20
+      # diff ${CLIOUT} ${REFDIR}/${CLIOUT} | head -n 20
       echo "--- end of diff ---"
       echo
 
@@ -265,7 +269,7 @@ if [ -f ./${REFDIR}/${CLIOUT} ]; then
       exit 1
     else
       echo
-      echo "New and old configurations '${CLIOUT}' differ in the last digit of some coordinates!"
+      echo "New and Ref '${CLIOUT}' files differ in some coordinates (within tolerance of $TOL)"
       echo
     fi
 
@@ -285,17 +289,16 @@ if [ -f ./${REFDIR}/${YAMLOUT} ]; then
 
   if [[ "$DIFF" != "" ]]; then
 
-    awk 'NF >= 3 {for(i=NF-2;i<=NF;i++) if($i ~ /\.[0-9]+$/) sub(/[0-9]$/,"",$i)} 1' ${YAMLOUT} > ${YAMLOUT}.ctmp
-    awk 'NF >= 3 {for(i=NF-2;i<=NF;i++) if($i ~ /\.[0-9]+$/) sub(/[0-9]$/,"",$i)} 1' ${REFDIR}/${YAMLOUT} > ${YAMLOUT}.rtmp
-    RDIFF="$(diff -q ${YAMLOUT}.ctmp ${YAMLOUT}.rtmp | grep differ)"
+    RDIFF="$(../float_diff.py -q ${YAMLOUT} ${REFDIR}/${YAMLOUT} $TOL | grep differ)"
 
     if [[ "$RDIFF" != "" ]]; then
       echo
-      echo "New and old configurations '${YAMLOUT}' ${DIFF}! - YAML TEST FAILED"
+      echo "New and Ref '${YAMLOUT}' ${RDIFF}! - YAML TEST FAILED"
       echo
 
       echo "--- diff new vs ref '${YAMLOUT}' (< new | > ref) ---"
-      diff ${YAMLOUT} ${REFDIR}/${YAMLOUT} | head -n 20
+      ../float_diff.py ${YAMLOUT} ${REFDIR}/${YAMLOUT} $TOL | head -n 20
+      # diff ${YAMLOUT} ${REFDIR}/${YAMLOUT} | head -n 20
       echo "--- end of diff ---"
       echo
 
@@ -306,7 +309,7 @@ if [ -f ./${REFDIR}/${YAMLOUT} ]; then
       exit 1
     else
       echo
-      echo "New and old configurations '${YAMLOUT}' differ in the last digit of some coordinates!"
+      echo "New and Ref '${YAMLOUT}' files differ in some coordinates (within tolerance of $TOL)"
       echo
     fi
   fi

@@ -15,18 +15,27 @@ for FOUT in "${FOUTS[@]}"; do
   REF="ref"
   if [ -f ${FOUT} ] ; then
 
+    TOL=0.00000001
+
     #BOUT="${fullfile##*/}"
     BOUT=$(basename "${FOUT}")
     BEXT="${BOUT##*.}"
     [[ "$BEXT" == "dat" ]] && REF="ref/data"
 
+    [[ "$BEXT" == "gro" ]] && TOL=0.001
+    [[ "$BEXT" == "pdb" ]] && TOL=0.001
+
     if [ -f ${REF}/${BOUT} ]; then
       DIFF="$(diff -q ${REF}/${BOUT} ${FOUT})"
       if [ "$DIFF" != "" ]; then
 
-        awk 'NF >= 3 {for(i=NF-2;i<=NF;i++) if($i ~ /\.[0-9]+$/) sub(/[0-9]$/,"",$i)} 1' ${FOUT} > ${FOUT}.ctmp
-        awk 'NF >= 3 {for(i=NF-2;i<=NF;i++) if($i ~ /\.[0-9]+$/) sub(/[0-9]$/,"",$i)} 1' ${REF}/${BOUT} > ${FOUT}.rtmp
-        RDIFF="$(diff -q ${FOUT}.ctmp ${FOUT}.rtmp | grep differ)"
+        echo
+        echo "Examining '${FOUT}' -> '${BOUT}' <-?-> '${REF}/${BOUT}' ..."
+
+        # awk 'NF >= 3 {for(i=NF-2;i<=NF;i++) if($i ~ /\.[0-9]+$/) sub(/[0-9]$/,"",$i)} 1' ${FOUT} > ${FOUT}.ctmp
+        # awk 'NF >= 3 {for(i=NF-2;i<=NF;i++) if($i ~ /\.[0-9]+$/) sub(/[0-9]$/,"",$i)} 1' ${REF}/${BOUT} > ${FOUT}.rtmp
+        # RDIFF="$(diff -q ${FOUT}.ctmp ${FOUT}.rtmp | grep differ)"
+        RDIFF="$(../float_diff.py -q ${CLIOUT} ${REFDIR}/${CLIOUT} $TOL | grep differ)"
 
         if [[ "$RDIFF" != "" ]]; then
           echo
@@ -34,12 +43,19 @@ for FOUT in "${FOUTS[@]}"; do
           echo "${REF}/${BOUT}"
           echo "${BOUT}"
           echo
+
+          echo "--- diff new vs ref '${BOUT}' (< new | > ref) ---"
+          ../float_diff.py ${BOUT} ${REF}/${BOUT} $TOL | head -n 20
+          # diff ${CLIOUT} ${REFDIR}/${CLIOUT} | head -n 20
+          echo "--- end of diff ---"
+          echo
+
           [[ ! -d ./fails ]] && mkdir ./fails
           mv -fv *gro *pdb *dcd *log ./fails/
           exit 1
         else
           [[ $i -lt 1 ]] && echo
-          echo "New and ref configurations '${FOUT}' differ in the last digit of some coordinates!"
+          echo "New and ref configurations '${FOUT}' differ in some coordinates (within tolerance of $TOL)"
           echo
           echo "TEST PASSED for output file '${FOUT}'"
           let "i = $(($i+1))"

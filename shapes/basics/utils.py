@@ -1140,11 +1140,16 @@ class Generator:
         exclusion_radius: float,
         exclusion_half_width: float,
         exclusion_half_height: float,
-    ) -> None:
+    ) -> int | None:
         """
         If a protein:lipid ratio is provided, choose nside so that the
         number of available lipid placement sites after protein footprint
-        exclusion is sufficient for the target total lipid count.
+        exclusion is sufficient for the target total lipid count -> VL: updated to 
+        the following: 
+        Returns the target total lipid count so that membrane generation can
+        later place exactly this number of lipids, rather than filling every
+        available site in the enlarged membrane (not a sufficient number of sites 
+        but an exact count).
         """
 
         target_lipids = self._target_lipid_count_from_protein_lipid_ratio(
@@ -1152,7 +1157,7 @@ class Generator:
         )
 
         if target_lipids is None:
-            return
+            return None # if there is no P:L ratio provided, do not set nside from it
 
         nleaflets = 2 if layer_type == "bilayer" else 1
 
@@ -1190,6 +1195,7 @@ class Generator:
         )
 
         self.opts.membrane.nside = nside
+        return target_lipids
 
     def _calc_mols_num(self):
         self.mols_distr = [len(mols) for mols in self.mols_out]
@@ -1514,6 +1520,7 @@ class Generator:
         exclusion_half_width = 0.0
         exclusion_half_height = 0.0
 
+        target_total_mols = None
         if protein_molsets:
             # Estimate the projected footprint of the oriented protein(s).
             # The resulting exclusion geometry is passed to the membrane
@@ -1525,7 +1532,10 @@ class Generator:
                     alpha=self.opts.angle.alpha,
                     theta=self.opts.angle.theta,
                     orient_axis="principal",
-                    safety_margin=0.0,
+                    # Add 1/4 of a lattice spacing as a safety margin around the protein
+                    # footprint. This keeps a clear excluded region after exact P:L
+                    # placement selects only a subset of the available lipid sites.
+                    safety_margin=0.25 * self.opts.shape.dmin,
                     footprint_shape=exclusion_shape,
                 )
                 for protein_molset in protein_molsets
@@ -1534,7 +1544,12 @@ class Generator:
             exclusion_half_width = max(fp["half_width"] for fp in footprints)
             exclusion_half_height = max(fp["half_height"] for fp in footprints)
 
-            self._set_nside_from_protein_lipid_ratio(
+            # If a protein:lipid ratio was provided, choose a membrane grid
+            # large enough to contain the requested number of lipids after
+            # excluding the protein footprint. The returned target is passed
+            # to Layer.make() so that we place exactly the requested lipid
+            # count rather than filling all available grid sites.
+            target_total_mols = self._set_nside_from_protein_lipid_ratio(
                 nproteins=len(protein_molsets),
                 layer_type="bilayer",
                 exclusion_shape=exclusion_shape,
@@ -1565,6 +1580,9 @@ class Generator:
             mols_inp=lipid_mols_in,
             mols_out=self.mols_out,
             frcs=self.opts.molecule.norm_fracs,
+            target_total_mols=target_total_mols, # VL: target_total_mols is None unless protein_lipid_ratio is active.
+                                                 # VL: When set, Layer.make() uses it to limit lipid placement to the
+                                                 # VL: exact requested total.
             exclusion_center_xy=exclusion_center_xy,
             exclusion_radius=exclusion_radius,
             exclusion_shape=exclusion_shape,
@@ -1622,6 +1640,7 @@ class Generator:
         exclusion_half_width = 0.0
         exclusion_half_height = 0.0
 
+        target_total_mols = None
         if protein_molsets:
             # Estimate the projected footprint of the oriented protein(s).
             # The resulting exclusion geometry is passed to the membrane
@@ -1633,7 +1652,8 @@ class Generator:
                     alpha=self.opts.angle.alpha,
                     theta=self.opts.angle.theta,
                     orient_axis="principal",
-                    safety_margin=0.0,
+                    safety_margin=0.25 * self.opts.shape.dmin, # Add 1/4 of a lattice spacing as a safety 
+                                                        # margin around the protein footprint.
                     footprint_shape=exclusion_shape,
                 )
                 for protein_molset in protein_molsets
@@ -1642,7 +1662,12 @@ class Generator:
             exclusion_half_width = max(fp["half_width"] for fp in footprints)
             exclusion_half_height = max(fp["half_height"] for fp in footprints)
 
-            self._set_nside_from_protein_lipid_ratio(
+            # If a protein:lipid ratio was provided, choose a membrane grid
+            # large enough to contain the requested number of lipids after
+            # excluding the protein footprint. The returned target is passed
+            # to Layer.make() so that we place exactly the requested lipid
+            # count rather than filling all available grid sites.
+            target_total_mols =self._set_nside_from_protein_lipid_ratio(
                 nproteins=len(protein_molsets),
                 layer_type="monolayer",
                 exclusion_shape=exclusion_shape,
@@ -1676,6 +1701,9 @@ class Generator:
             mols_inp=lipid_mols_in,
             mols_out=self.mols_out,
             frcs=self.opts.molecule.norm_fracs,
+            target_total_mols=target_total_mols, # VL: target_total_mols is None unless protein_lipid_ratio is active.
+                                                 # VL: When set, Layer.make() uses it to limit lipid placement to the
+                                                 # VL: exact requested total.
             exclusion_center_xy=exclusion_center_xy,
             exclusion_radius=exclusion_radius,
             exclusion_shape=exclusion_shape,

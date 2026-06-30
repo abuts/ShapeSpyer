@@ -71,6 +71,11 @@ class Layer(object):
         The *final* set (list) of molecules arranged in a bilayer configuration in XY plane (output)
     frcs : list[float]
         List of fractions for *different* molecules 
+    target_total_mols: int
+        Optional total number of lipids to place. This is used when a
+        protein:lipid ratio is provided. The membrane grid may contain
+        more available sites than this, but only target_total_mols sites
+        are populated so the requested lipid count is respected.
     exclusion_center_xy : float
         Optional centre of an exclusion region in the membrane plane.
         Lipid placement sites inside the exclusion region are skipped
@@ -129,6 +134,7 @@ class Layer(object):
         mols_inp: list = None,
         mols_out: list = None,
         frcs: list = None,
+        target_total_mols=None,
         inv_vec: list = [-1.0, -1.0, -1.0],
         # VL: Reserve a circular region in the membrane plane.
         # VL: This will later be used to account for the projected
@@ -320,9 +326,23 @@ class Layer(object):
 
         logger.info(f"NOTE: Fractions in leaflet 1: {frcs}")
 
+        upper_target_mols = None
+        lower_target_mols = None
+
+        # For bilayers, protein_lipid_ratio is defined using the total lipid
+        # count across both leaflets. Split the requested total between the
+        # two leaflets while preserving the exact total. If the total is odd,
+        # the extra lipid is assigned to the lower leaflet.
+        if target_total_mols is not None:
+            if layer_type == "bilayer":
+                upper_target_mols = target_total_mols // 2
+                lower_target_mols = target_total_mols - upper_target_mols
+            else:
+             upper_target_mols = target_total_mols
+
         # create upper monolayer from single molecule input
         # this relies on full inversion:
-        self.create_monolayer(nside, dmin, 0.0, mols_inp, mols_out, frcs, exclusion_center_xy=exclusion_center_xy, exclusion_radius=exclusion_radius, exclusion_shape=exclusion_shape, exclusion_half_width=exclusion_half_width, exclusion_half_height=exclusion_half_height,)
+        self.create_monolayer(nside, dmin, 0.0, mols_inp, mols_out, frcs, target_mols=upper_target_mols, exclusion_center_xy=exclusion_center_xy, exclusion_radius=exclusion_radius, exclusion_shape=exclusion_shape, exclusion_half_width=exclusion_half_width, exclusion_half_height=exclusion_half_height,)
         # AB: this works in general:
         # self.create_monolayer(nside, dmin, -offset, mols_inp, mols_out, frcs)
 
@@ -352,7 +372,7 @@ class Layer(object):
 
         # create second layer
         # AB: this relies on full inversion:
-        self.create_monolayer(nside, dmin, 0.0, mols_inp, mols_out, frcs, exclusion_center_xy=exclusion_center_xy, exclusion_radius=exclusion_radius, exclusion_shape=exclusion_shape, exclusion_half_width=exclusion_half_width, exclusion_half_height=exclusion_half_height,)
+        self.create_monolayer(nside, dmin, 0.0, mols_inp, mols_out, frcs, target_mols=lower_target_mols, exclusion_center_xy=exclusion_center_xy, exclusion_radius=exclusion_radius, exclusion_shape=exclusion_shape, exclusion_half_width=exclusion_half_width, exclusion_half_height=exclusion_half_height,)
 
         # AB: this works in general:
         # self.create_monolayer(nside, dmin, -offset, mols_inp, mols_out, frcs)
@@ -362,8 +382,12 @@ class Layer(object):
 
     # end of make()
 
-    def create_monolayer(self, nside, dmin, offset, mols_inp, mols_out, frcs, exclusion_center_xy=None,
+    def create_monolayer(self, nside, dmin, offset, mols_inp, mols_out, frcs, target_mols=None, exclusion_center_xy=None,
     exclusion_radius=0.0, exclusion_shape="circle", exclusion_half_width=0.0, exclusion_half_height=0.0,):
+        """ target_mols:
+        Optional number of lipid molecules to place in this leaflet or
+        monolayer. If provided, the available lattice sites are reduced
+        to a compact centred subset before lipid species are assigned."""
         natms = 0
         # VL: create a list of all possible placement sites in the XY plane, 
         # VL: excluding those that fall within the specified exclusion region (if any)
@@ -405,6 +429,36 @@ class Layer(object):
                         )
 
                 all_sites.append((i, j))
+
+        # The nside calculation ensures that enough sites exist, but it may
+        # leave more sites than required because nside is discrete and square.
+        # When an exact lipid count is requested, select only target_mols
+        # available sites. We choose the sites closest to the membrane centre
+        # so the resulting patch remains compact and centred around the
+        # protein footprint.
+        if target_mols is not None:
+            if target_mols > len(all_sites):
+                raise ValueError(
+                    f"Requested {target_mols} lipids but only "
+            f"{len(all_sites)} placement sites are available."
+             )
+
+            # Keep a compact membrane patch centred on the membrane/grid centre.
+            # all_sites stores grid indices (i, j), not physical coordinates, so
+            # convert each site back to its XY coordinate before computing the
+            # distance. The protein footprint exclusion has already removed
+            # overlapping sites; this step only chooses which remaining sites are
+            # kept to satisfy the exact lipid count.
+            cx = 0.5 * (self.nside + 1) * dmin
+            cy = 0.5 * (self.nside + 1) * dmin
+
+            all_sites = sorted(
+                all_sites,
+                key=lambda site: (
+                    ((site[0] + 1) * dmin + offset - cx) ** 2
+                    + ((site[1] + 1) * dmin + offset - cy) ** 2
+                ),
+            )[:target_mols] # take the first target_mols sites after sorting by distance to the centre
 
         total_mols = len(all_sites) # fractions are applied to the actual available sites after footprint exclusion
                                     # So the lipid fractions are respected among placed lipids.

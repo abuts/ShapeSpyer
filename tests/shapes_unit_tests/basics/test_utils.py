@@ -13,8 +13,8 @@ def options() -> Options:
     opts.shape.stype = "ves"
     opts.molecule.mint = [0, 1]
     opts.molecule.mext = [3, 4]
-    opts.molecule.fracs = [[3.0, 4.0], [5.0, 6.0]]
     opts.shape.layers = 2
+    opts.molecule.fracs = [[3.0, 4.0], [5.0, 6.0]]
     opts.shape.dmin = 0.9876
     opts.shape.lring = 16
     opts.shape.turns = 12
@@ -38,20 +38,20 @@ class TestWriterHandler:
     def test_default_suffixes(self) -> None:
         def_options = Options()
         def_options.shape.stype = "ring"
-        tbase = def_options.output.base
+        test_base = def_options.output.base
         # AB: the convention for '_lr' and '_cr' suffixes changed!
-        #tsfx = "_ANY_ring_lr3"
-        tsfx = "_ANY_ring_lr3_cr2.5A"
-        text = def_options.output.ext
-        test_file = f"{tbase}{tsfx}{text}"
+        # test_sfx = "_ANY_ring_lr3"
+        test_sfx = "_ANY_ring_lr3_cr2.5A"
+        test_ext = def_options.output.ext
+        test_file = f"{test_base}{test_sfx}{test_ext}"
 
         wh = WriterHandler(def_options)
 
         assert wh.dfout == os.path.join(def_options.output.path, test_file)
 
     def test_suffix_order(self, options: Options, wh: WriterHandler) -> None:
-        tbase = options.output.base
-        tsfx = (
+        test_base = options.output.base
+        test_sfx = (
             "_SDS-DPD_mi0-1_mx3-4_frc42x57-45x54_ves_lr16_cr25.15A_dm9.88A_nt12_azml3_altd4_"
             "fxz_rev_az_com_offs-x31.4y1.235z120A_sb5A"
             # "fxz_rev_az_com_off3.14-0.123-12_sb5A"
@@ -59,8 +59,8 @@ class TestWriterHandler:
             # "_SDS-DPD_mi0-1_mx3-4_frc42x57-45x54_ves_lr16_nt12_azml3_altd4_"
             # "fxz_rev_az_com_off3.14-0.1235-12_dm9.9A_sb5A"
         )
-        text = options.output.ext
-        test_file = f"{tbase}{tsfx}{text}"
+        test_ext = options.output.ext
+        test_file = f"{test_base}{test_sfx}{test_ext}"
 
         assert wh.dfout == os.path.join(options.output.path, test_file)
 
@@ -82,6 +82,7 @@ class TestWriterHandler:
     ) -> None:
         npick = max([len(frcs) for frcs in frc])
         options.molecule.molids = [i for i in range(npick)]
+        options.shape.layers.quantity = len(frc)
         options.molecule.fracs = frc
 
         wh = WriterHandler(options)
@@ -89,15 +90,18 @@ class TestWriterHandler:
         assert frc_sfx in wh.dfout
 
     def test_additional_nmr_suffix(self, wh: WriterHandler) -> None:
-        tsfx = "_nmr123"
+        test_sfx = "_nmr123"
 
         wh.update_nmr_suffix(123)
 
-        assert tsfx in wh.dfout
+        assert test_sfx in wh.dfout
 
     def test_additional_rmin_suffix(self, options: Options) -> None:
         # crA suffix is only applied when Fill is not ring(0) or fibo
         options.shape.stype = "ring"
+        # AK: re-assert layers so the ring demotes the vesicle's 2 layers back to
+        # AK: 1 (done by the setter, as there is no validation cascade anymore)
+        options.shape.layers = options.shape.layers
         options.shape.fill = Fill.MESH
         wh = WriterHandler(options)
         sfx = "ring_cr61.3A"
@@ -120,6 +124,9 @@ class TestWriterHandler:
         # crA suffix is only applied when Fill is not ring(0) or fibo
         # crA suffix is modified only if it stands right after shape_type
         options.shape.stype = "ring"
+        # AK: re-assert layers so the ring demotes the vesicle's 2 layers back to
+        # AK: 1 (done by the setter, as there is no validation cascade anymore)
+        options.shape.layers = options.shape.layers
         options.shape.fill = Fill.MESH
         wh = WriterHandler(options)
         sfx = "ring_nmr123_cr61.3A"
@@ -134,7 +141,9 @@ class TestWriterHandler:
         # AB: 'fill' option is only available for purely spherical structures
         # AB: 'fill' is set to 'MESH' for 'waves' independent of user input
         options.shape.stype = "ves"
-        #options.shape.layers = 2
+        # AK: re-assert layers so the setter forces a vesicle back to 2 layers
+        # AK: (done by the cascade before; no cascade anymore)
+        options.shape.layers = options.shape.layers
         options.shape.fill = Fill.FIBO  # Fill.MESH
         wh = WriterHandler(options)
         sfx = "ves_nmf123_cr25.15A"
@@ -146,7 +155,9 @@ class TestWriterHandler:
         assert sfx in wh.dfout
 
         options.shape.stype = "ball"
-        #options.shape.layers = 1
+        # AK: re-assert layers; a ball keeps quantity 2 (the 2 layers carried
+        # AK: over from the vesicle), reproducing the old cascade reconciliation
+        options.shape.layers = options.shape.layers
         options.shape.fill = Fill.RINGS  # Fill.MESH
         wh = WriterHandler(options)
         sfx = "ball_nmx123_ml2_cr25.15A"

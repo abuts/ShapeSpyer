@@ -25,8 +25,8 @@ Components
 Ions
     A collection class for managing Ion objects.
 """
-
 import logging
+from collections.abc import Iterable
 from pathlib import Path
 from typing import Any, Self, TypeVar
 
@@ -61,9 +61,9 @@ class BaseAsset(BaseItem):
     Methods
     -------
     load(name: str)
-        Class method to load an asset by name from the library.
-    save()
-        Raises a NotImplementedError.
+        Class method to reconstruct an asset from the library record.
+    save(overwrite: bool = False)
+        Save the asset and its full serialized state to the local asset library.
     change_manager(manager: BaseFileManager)
         Changes the file manager for the asset and its nested assets.
     export(export_path)
@@ -136,25 +136,103 @@ class BaseAsset(BaseItem):
 
     @classmethod
     def load(cls, name: str) -> Self:
-        """Load an asset by its name and initialize an instance with the asset's
-        metadata.
+        """Reconstruct an asset instance from its library record.
+
+        Retrieves the record for *name* via ``AppFileManager.get_asset_record``.
+        If the record contains a ``ser_data`` field, the full serialized state is
+        available and the instance is rebuilt via ``from_dict``; otherwise the
+        record supplies at minimum ``name`` and ``paths`` and the instance is
+        constructed directly. No file copying is performed — the library paths
+        are made available through the asset's ``paths`` setter (``fork_from_custom``)
+        when the instance is assigned.
 
         Parameters
         ----------
         name : str
-            The name of the asset to load.
+            Name of the asset to load, as registered in the library.
 
         Returns
         -------
         Self
-            An instance of the class initialized with the loaded asset's metadata.
-        """
-        item_metadata = AppFileManager().load_asset_from_lib(cls.__name__, name)
-        return cls(**item_metadata)
+            A fully initialized instance of the calling class.
 
-    def save(self) -> None:
-        err_msg = "The object has to be serializable to implement .save"
-        raise NotImplementedError(err_msg)
+        Raises
+        ------
+        LookupError
+            If no asset with the given name exists in the library.
+        FileExistsError
+            If an asset with the same name is already staged in the working area.
+            Its files are already present, which means an object tied to that name
+            already exists; loading would make it ambiguous which one is meant.
+        """
+        item_metadata = AppFileManager().get_asset_record(cls.__name__, name)
+        try:
+            if "ser_data" in item_metadata:
+                return cls.from_dict(item_metadata["ser_data"])
+            return cls(**item_metadata)
+        except FileExistsError as err:
+            err_msg = (
+                f"Cannot load {cls.__name__} '{name}': an asset with this name is "
+                "already staged in the working area, so an object tied to it already "
+                "exists. Loading would create ambiguity between the existing and the "
+                "loaded asset."
+            )
+            raise FileExistsError(err_msg) from err
+
+    def save(self, *, overwrite: bool = False) -> None:
+        """Save the asset and its full serialized state to the local asset library.
+
+        First forks the asset's files (and those of any nested assets) into the
+        library via ``fork_with_nested_to_lib``, so that ``locate`` resolves to the
+        copies now living under ``LocalAssets/<type>/<name>/``. Then calls
+        ``AppFileManager.register_asset_in_lib`` to register the entry in the index
+        and write the full serialized state from ``self.to_dict()`` to
+        ``ser_data.yaml`` in the same directory, so that a subsequent ``load(name)``
+        can reconstruct the exact object state via ``from_dict``.
+
+        ``old_paths`` captures the asset's current paths before forking and restores
+        them afterwards, leaving the in-memory asset pointing at its original files.
+
+        Parameters
+        ----------
+        overwrite : bool, optional
+            If True, an existing library entry with the same name will be
+            replaced. Defaults to False.
+
+        Raises
+        ------
+        ValueError
+            If an entry with the same name already exists in the library and
+            *overwrite* is False, or if the asset has no associated file paths.
+        """
+        old_paths = self.paths
+        try:
+            self.fork_with_nested_to_lib(overwrite=overwrite)
+        except FileExistsError as err:
+            err_msg = f"Asset with the name {self.name} is already present. Use overwrite=True"
+            raise ValueError(err_msg) from err
+        AppFileManager().register_asset_in_lib(
+            asset_class_name=type(self).__name__,
+            asset_name=self.name,
+            ser_data=self.to_dict(),
+            overwrite=overwrite
+        )
+        self.paths = old_paths
+
+    def export(self, export_path: Path | str) -> None:
+        """Export the asset to a specified file path.
+
+        Parameters
+        ----------
+        export_path : str
+            The destination dir path where the asset will be exported to.
+
+        Raises
+        ------
+        Exception
+            If the export operation fails or the export path is invalid.
+        """
+        self._manager.export(self.__class__.__name__, self.name, export_path)
 
     def change_manager(self, manager: BaseFileManager) -> None:
         """Updates the file manager for the current asset and its attribute
@@ -179,6 +257,33 @@ class BaseAsset(BaseItem):
             if isinstance(value, (BaseAsset, BaseAssetCollection)):
                 value.change_manager(self._manager)
 
+    def fork_with_nested_to_lib(
+            self,
+            root_class_name: str | None = None,
+            root_name: str | None = None,
+            recursion_check: set[tuple[str, str]] | None = None,
+            *,
+            overwrite: bool = False,
+        ) -> None:
+        if recursion_check is None:
+            recursion_check = set()
+        class_name = self.__class__.__name__
+        self._manager.fork_nested_to_lib(
+            class_name, self.name, root_class_name, root_name, overwrite=overwrite
+        )
+        recursion_check_key = (class_name, self.name)
+        recursion_check.add(recursion_check_key)
+        if root_class_name is None and root_name is None:
+            root_class_name = class_name
+            root_name = self.name
+
+        for attr_name in self._attr_param_map:
+            attr_value = getattr(self, attr_name)
+            if type(attr_value) is type(self) and recursion_check_key not in recursion_check:
+                attr_value.fork_with_nested_to_lib(
+                    root_class_name, root_name, recursion_check, overwrite=overwrite
+                )
+
     @property
     def paths(self) -> tuple[Path, ...]:
         """Retrieve the file paths associated with the current class and instance
@@ -186,41 +291,27 @@ class BaseAsset(BaseItem):
 
         Returns
         -------
-        str
-            The located file path as determined by the manager, based on the class name
+        tuple[Path, ...]
+            The located file paths as determined by the manager, based on the class name
             and the instance name.
         """
         return self._manager.locate(self.__class__.__name__, self.name)
 
     @paths.setter
-    def paths(self, value: list[str | Path]) -> None:
+    def paths(self, value: Iterable[str | Path]) -> None:
         """Sets the paths for the current Asset.
 
         Parameters
         ----------
-        value : list of str or Path
-            A list of paths, where each path is either a string or a Path object.
+        value : Iterable of str or Path
+            An Iterable of paths, where each path is either a string or a Path object.
 
         Returns
         -------
         None
         """
-        self._manager.copy_from_custom(self.__class__.__name__, self.name, value)
-
-    def export(self, export_path: Path | str) -> None:
-        """Export the asset to a specified file path.
-
-        Parameters
-        ----------
-        export_path : str
-            The destination dir path where the asset will be exported to.
-
-        Raises
-        ------
-        Exception
-            If the export operation fails or the export path is invalid.
-        """
-        self._manager.export(self.__class__.__name__, self.name, export_path)
+        old_paths = list(map(Path, value))
+        self._manager.fork_from_custom(self.__class__.__name__, self.name, old_paths)
 
     @property
     def name(self) -> str:

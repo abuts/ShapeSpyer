@@ -78,16 +78,16 @@ fi
 ###########################
 
 # SDS bilayer generation
-${OTIME}./test_shape.bsh SO4C12_smiles_az.gro ".gro" SDS bilayer "--nside=10"
+${OTIME}../test_shape.bsh SO4C12_smiles_az.gro ".gro" SDS bilayer "--nside=10"
 
 # SDS monolayer generation
-${OTIME}./test_shape.bsh SO4C12_smiles_az.gro ".pdb" SDS monolayer "--nside=10"
+${OTIME}../test_shape.bsh SO4C12_smiles_az.gro ".pdb" SDS monolayer "--nside=10"
 
 # POPC bilayer generation with dmin and zsep
-${OTIME}./test_shape.bsh POPC_single.pdb ".gro" POPC bilayer "--nside=10 --dmin=0.6 --zsep=4.0"
+${OTIME}../test_shape.bsh POPC_single.pdb ".gro" POPC bilayer "--nside=10 --dmin=0.6 --zsep=4.0"
 
 # POPC bilayer generation
-${OTIME}./test_shape.bsh POPC_single.pdb ".pdb" POPC bilayer "--nside=10"
+${OTIME}../test_shape.bsh POPC_single.pdb ".pdb" POPC bilayer "--nside=10"
 
 # PSF generation test
 ${OTIME}./test_namd.bsh "namd-setup-psf --inp ${REFDIR}/YAML_POPC_single_POPC_bilayer_ns10_zs0A.pdb --out YAML_POPC_single_POPC_bilayer_ns10_zs0A.psf > namd-setup-psf.log" YAML_POPC_single_POPC_bilayer_ns10_zs0A.psf
@@ -113,7 +113,7 @@ ret=$?
 [[ $ret -ne 0 ]] && exit $ret
 
 # POPC monolayer structure generation
-${OTIME}./test_shape.bsh POPC_single.pdb ".pdb" POPC monolayer "--nside=10 --zsep 2"
+${OTIME}../test_shape.bsh POPC_single.pdb ".pdb" POPC monolayer "--nside=10 --zsep 2"
 
 # PSF generation test
 ${OTIME}./test_namd.bsh "namd-setup-psf --inp ${REFDIR}/YAML_POPC_single_POPC_monolayer_ns10_zs20A.pdb --out YAML_POPC_single_POPC_monolayer_ns10_zs20A.psf >> namd-setup-psf.log" YAML_POPC_single_POPC_monolayer_ns10_zs20A.psf
@@ -123,7 +123,7 @@ input_pdb="POPC-DMPC_singles.pdb"
 output_prefix="CLI_POPC-DMPC_singles"
 output_file="${output_prefix}_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.pdb"
 REFOUT="${REFDIR}/${output_file}"
-${OTIME}./test_shape.bsh ${input_pdb} ".pdb" POPC,DMPC monolayer "--nside 10 --zsep 2 --fracs [0.7,0.3]"
+${OTIME}../test_shape.bsh ${input_pdb} ".pdb" POPC,DMPC monolayer "--nside 10 --zsep 2 --fracs [0.7,0.3]"
 
 ret=$?
 [[ $ret -ne 0 ]] && exit $ret
@@ -133,45 +133,45 @@ ${OTIME}./test_namd.bsh "namd-setup-psf --inp ${REFDIR}/YAML_POPC-DMPC_singles_P
 
 # Membrane-protein bilayer with PDB protein input
 # IMPORTANT NOTE: After pulling this branch, run `uv sync` so the CLI includes the new --prot and --prot-zshift options.
-${OTIME}./test_shape.bsh POPC-CHOL-PSM_singles.pdb ".pdb" POPC,CHL1,PSM bilayer "--zsep 3 --fracs [0.34,0.33,0.33] --prot inp/peptide.pdb --alpha 0 --theta 90 --prot-zshift 0.0"
+${OTIME}../test_shape.bsh POPC-CHOL-PSM_singles.pdb ".pdb" POPC,CHL1,PSM bilayer "--zsep 3 --fracs [0.34,0.33,0.33] --prot inp/peptide.pdb --alpha 0 --theta 90 --prot-zshift 0.0"
 
 ret=$?
 [[ $ret -ne 0 ]] && exit $ret
 
 # change of zshift
-${OTIME}./test_shape.bsh POPC-CHOL-PSM_singles.pdb ".pdb" POPC,CHL1,PSM bilayer "--zsep 3 --fracs [0.34,0.33,0.33] --prot inp/peptide.pdb --alpha 0 --theta 90 --prot-zshift 2.0"
+${OTIME}../test_shape.bsh POPC-CHOL-PSM_singles.pdb ".pdb" POPC,CHL1,PSM bilayer "--zsep 3 --fracs [0.34,0.33,0.33] --prot inp/peptide.pdb --alpha 0 --theta 90 --prot-zshift 2.0"
 
 ret=$?
 [[ $ret -ne 0 ]] && exit $ret
 
 # two proteins
-${OTIME}./test_shape.bsh POPC-CHOL-PSM_singles.pdb ".pdb" POPC,CHL1,PSM bilayer "--zsep 3 --fracs [0.34,0.33,0.33] --prot inp/peptide.pdb,inp/peptide2.pdb --alpha 0 --theta 90 --prot-zshift 2.0"
+${OTIME}../test_shape.bsh POPC-CHOL-PSM_singles.pdb ".pdb" POPC,CHL1,PSM bilayer "--zsep 3 --fracs [0.34,0.33,0.33] --prot inp/peptide.pdb,inp/peptide2.pdb --alpha 0 --theta 90 --prot-zshift 2.0"
 
 ret=$?
 [[ $ret -ne 0 ]] && exit $ret
 
 # two proteins, gro files
-${OTIME}./test_shape.bsh POPC-CHOL-PSM_singles.pdb ".gro" POPC,CHL1,PSM bilayer "--zsep 3 --fracs [0.34,0.33,0.33] --prot inp/peptide.gro,inp/peptide2.gro --alpha 0 --theta 90 --prot-zshift 0.0"
+${OTIME}../test_shape.bsh POPC-CHOL-PSM_singles.pdb ".gro" POPC,CHL1,PSM bilayer "--zsep 3 --fracs [0.34,0.33,0.33] --prot inp/peptide.gro,inp/peptide2.gro --alpha 0 --theta 90 --prot-zshift 0.0"
 
 # protein name and orientation from JSON file
-${OTIME}./test_shape.bsh POPC-CHOL-PSM_singles.pdb ".pdb" POPC,CHL1,PSM bilayer "--zsep 3 --fracs [0.34,0.33,0.33] --prot inp/peptide.pdb --prot-json inp/protein_placement.json"
+${OTIME}../test_shape.bsh POPC-CHOL-PSM_singles.pdb ".pdb" POPC,CHL1,PSM bilayer "--zsep 3 --fracs [0.34,0.33,0.33] --prot inp/peptide.pdb --prot-json inp/protein_placement.json"
 
 echo "DOING CIRCLE"
 
 # protein footprint default: circle
-${OTIME}./test_shape.bsh POPC-CHOL-PSM_singles.pdb ".pdb" POPC,CHL1,PSM bilayer "--zsep 3 --fracs [0.34,0.33,0.33] --prot inp/peptide.pdb --alpha 0 --theta 0 --prot-zshift 0.0 --prot-footprint circle"
+${OTIME}../test_shape.bsh POPC-CHOL-PSM_singles.pdb ".pdb" POPC,CHL1,PSM bilayer "--zsep 3 --fracs [0.34,0.33,0.33] --prot inp/peptide.pdb --alpha 0 --theta 0 --prot-zshift 0.0 --prot-footprint circle"
 
 ret=$?
 [[ $ret -ne 0 ]] && exit $ret
 
 # protein footprint box
-${OTIME}./test_shape.bsh POPC-CHOL-PSM_singles.pdb ".pdb" POPC,CHL1,PSM bilayer "--zsep 3 --fracs [0.34,0.33,0.33] --prot inp/peptide.pdb --alpha 0 --theta 0 --prot-zshift 0.0 --prot-footprint box"
+${OTIME}../test_shape.bsh POPC-CHOL-PSM_singles.pdb ".pdb" POPC,CHL1,PSM bilayer "--zsep 3 --fracs [0.34,0.33,0.33] --prot inp/peptide.pdb --alpha 0 --theta 0 --prot-zshift 0.0 --prot-footprint box"
 
 ret=$?
 [[ $ret -ne 0 ]] && exit $ret
 
 # protein:lipid ratio sets membrane size automatically
-${OTIME}./test_shape.bsh POPC-CHOL-PSM_singles.pdb ".pdb" POPC,CHL1,PSM bilayer "--zsep 3 --fracs [0.34,0.33,0.33] --nside 2 --prot inp/peptide.pdb --alpha 0 --theta 90 --prot-zshift 0.0 --prot-lipid-ratio 0.01 --prot-footprint circle"
+${OTIME}../test_shape.bsh POPC-CHOL-PSM_singles.pdb ".pdb" POPC,CHL1,PSM bilayer "--zsep 3 --fracs [0.34,0.33,0.33] --nside 2 --prot inp/peptide.pdb --alpha 0 --theta 90 --prot-zshift 0.0 --prot-lipid-ratio 0.01 --prot-footprint circle"
 
 ret=$?
 [[ $ret -ne 0 ]] && exit $ret
@@ -180,19 +180,19 @@ ret=$?
 #
 # POPC-POPG 3:1 monolayer (pulmonary surfactant mimic, bacterial membrane mimic)
 #
-${OTIME}./test_shape.bsh POPC-POPG_singles.pdb ".pdb" [POPC,POPG] monolayer "--zsep 2 --fracs [0.75,0.25]"
+${OTIME}../test_shape.bsh POPC-POPG_singles.pdb ".pdb" [POPC,POPG] monolayer "--zsep 2 --fracs [0.75,0.25]"
 
 # POPC-POPG 3:1 bilayer (bacterial membrane mimic)
 #
-${OTIME}./test_shape.bsh POPE-POPG_singles.pdb ".pdb" POPE,POPG bilayer "--zsep 3 --fracs [0.75,0.25]"
+${OTIME}../test_shape.bsh POPE-POPG_singles.pdb ".pdb" POPE,POPG bilayer "--zsep 3 --fracs [0.75,0.25]"
 
 # POPC-Sphingomyelin-Cholesterol 1:1:1 (canonical raft mixture, mammalian)
 #
-${OTIME}./test_shape.bsh POPC-CHOL-PSM_singles.pdb ".pdb" POPC,CHL1,PSM bilayer "--zsep 3 --fracs [0.34,0.33,0.33]"
+${OTIME}../test_shape.bsh POPC-CHOL-PSM_singles.pdb ".pdb" POPC,CHL1,PSM bilayer "--zsep 3 --fracs [0.34,0.33,0.33]"
 
 # Asymmetric bilayer as mimic of plasma membrane: outer leaflet = POPC:Sphingomyelin:Cholesterol 1:1:1, inner leaflet = POPE:POPG:Cholesterol 4:1:1
 #
-${OTIME}./test_shape.bsh POPC-PSM-CHL1-POPE-POPG_singles.pdb ".pdb" POPC,PSM,CHL1,POPE,POPG bilayer "--zsep 3 --fracs [[0.34,0.33,0.33,0.0,0.0],[0.0,0.0,0.17,0.66,0.17]]"
+${OTIME}../test_shape.bsh POPC-PSM-CHL1-POPE-POPG_singles.pdb ".pdb" POPC,PSM,CHL1,POPE,POPG bilayer "--zsep 3 --fracs [[0.34,0.33,0.33,0.0,0.0],[0.0,0.0,0.17,0.66,0.17]]"
 
 exit 0
 #

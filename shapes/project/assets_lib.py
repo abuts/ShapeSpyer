@@ -350,6 +350,9 @@ class AssetsLib:
         if new_paths:
             new_local_asset["paths"] = new_paths
 
+        if "ser_data" in new_local_asset:
+            new_local_asset["ser_data"] = str(Path(new_local_asset["ser_data"]).resolve())
+
         ftype_items.append(new_local_asset)
         self.local_index[asset_type] = ftype_items
         self.local_index.save()

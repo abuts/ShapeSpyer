@@ -30,79 +30,28 @@ This document presents the workflows and connections in the shapes.basics module
                 self._new_option = value
         ```
 
-3. In case you want your new property setter to use the value of another
-attribute within the same class, you'll have to do the following:
-    - make sure the class is derived from `ValidatedAttrs`.
-    - add the new property with the validation in its setter, for example:
-        ```python
-        class MembraneOptions(ValidatedAttrs):
-            def __init__(self):
-                self.old_option = 42
-                self._new_option = 0
+3. If the setter reads another attribute (its `prime`), just read it directly -
+there is no registration step. For a prime on another class, hold a reference to
+that class and read through it:
+    ```python
+    class MembraneOptions:
+        def __init__(self, flag_opts):
+            self.flag_opts = flag_opts
+            self._new_option = 0
 
-            @property
-            def new_option(self):
-                return self._new_option
+        @property
+        def new_option(self):
+            return self._new_option
 
-            @new_option.setter
-            def new_option(self, value):
-                if self.old_option == 42:
-                    self._new_option = -value
-                else:
-                    self._new_option = value
-        ```
-        In this case, the `new_option` is considered to be a dependent property, 
-        while the `old_option` is a prime attribute.
+        @new_option.setter
+        def new_option(self, value):
+            self._new_option = -value if self.flag_opts.old_flag else value
+    ```
+    Then add the edge to the dependency graph below and make sure every caller
+    (`parseCLI`, `OptionsSerDes.deserialize`, `project`) assigns the prime before
+    the dependent.
 
-    - Register the dependency in the container `Options` class:
-        ```python
-        class Options
-            def __init__(self):
-                self.membrane = MembraneOptions()
-                val = Validator()
-                val.set_dependency("old_option", "new_option", self.membrane)
-        ```
-
-4. In case you want your new property setter to use the value of another 
-attribute of a different class:
-    - make sure that both classes are derived from `ValidatedAttrs`.
-    - add the new property with the validation in its setter:
-        ```python
-        class FlagOptions(ValidatedAttrs):
-            self.old_flag = False
-
-        class MembraneOptions(ValidatedAttrs):
-            def __init__(self, flag_opts):
-                self.flag_opts = flag_opts
-                self._new_option = 0
-
-            @property
-            def new_option(self):
-                return self._new_option
-
-            @new_option.setter
-            def new_option(self, value):
-                if self.flag_opts.old_option:
-                    self._new_option = -value
-                else:
-                    self._new_option = value
-        ```
-        In this case, the `new_option` is considered to be a dependent property, 
-        while the `old_option` is a prime attribute.
-
-    - make sure the dependent object is instantiated with a reference to the
-    prime object.
-    - Register the dependency in the container `Options` class:
-        ```python
-        class Options
-            def __init__(self):
-                self.flag = FlagOptions()
-                self.membrane = MembraneOptions(self.flag)
-                val = Validator()
-                val.set_dependency("old_option", "new_option", self.flag, self.membrane)
-        ```
-
-5. Add the new option to the InputParser class from shapes/basics/input.py.
+4. Add the new option to the InputParser class from shapes/basics/input.py.
 Don't forget to use the helper functions available in InputParser in case
 you want to parse lists.
     ```python
@@ -117,7 +66,7 @@ you want to parse lists.
                 options.membrane.new_option = int(args.new_option)
     ```
 
-6. Add the new option to the Serialize/Deserialize class in shapes/basics/options.py:
+5. Add the new option to the Serialize/Deserialize class in shapes/basics/options.py:
     ```python
     class OptionsSerDes:
         @staticmethod
@@ -151,27 +100,12 @@ class InputParser{
 parseCLI()
 }
 %% options.py class definitions
-class Listener{
-
-update()
-}
-class ValidatedAttrs{
-Dict[str, Exception] invalid_attributes
-
-add_validator()
-register_invalid_attributes()
-add_listener()
-}
 class Layers{
 int quantity
 float dmin_scaling
 float cavr_scaling
 }
 class ShapeType{}
-class Validator{
-set_dependency()
-validate_dependencies()
-}
 class ShapeOptions{
 ShapeType type
 float dmin
@@ -246,8 +180,6 @@ FlagOptions flag
 AngleOptions angle
 InputOptions input
 OutputOptions output
-Validator validator
-bool attributes_are_valid
 }
 
 %% utils.py class definitions
@@ -301,7 +233,6 @@ InputParser ..> Options : Creates or modifies
 
 %% options.py associations
 MoleculeOptions --> ShapeOptions
-Options --> Validator
 Options --> ShapeOptions
 Options --> MoleculeOptions
 Options --> LatticeOptions
@@ -312,8 +243,6 @@ Options --> InputOptions
 Options --> OutputOptions
 
 %% options.py dependencies
-Listener <..> ValidatedAttrs
-ValidatedAttrs <..> Validator
 ShapeOptions ..> ShapeType
 ShapeOptions ..> Layers
 
@@ -325,94 +254,30 @@ Generator --> WriterHandler
 Generator --> ReaderHandler
 Generator --> Options
 Generator --> StructurePlacer
-%% options.py inheritance/realization
-Layers --|> ValidatedAttrs
-ShapeType --|> ValidatedAttrs
-ShapeOptions --|> ValidatedAttrs
-MoleculeOptions --|> ValidatedAttrs
 
 ```
 
 ## Attribute Dependency flow
 
-Note: attributes are called properties if they have custom setters.
+A property (dependent) may read another attribute in its setter; each
+setter validates its own value and raises `ValueError` on bad input. 
+Consistency is established by assigning attributes in
+dependency order. When a caller changes a prime after
+the fact, it must re-assign the dependents (or assign the whole value, e.g.
+`shape.layers`) to re-run their setters.
 
-If one property (dependent) uses a value of another attribute (prime) in its setter, we want to trigger validations of the dependent property every time the prime attribute is updated.
-- You can register a dependency of one property on another attribute using a `Validator` instance. 
-- In order for the dependency to work, the prime class and the dependent class have to be derived from the `ValidatedAttrs` class.
-- When you set a dependency using a `Validator` instance, you provide the prime object's reference, the name of the prime attribute, the name of the dependent property and optionally the dependent object's reference.
-- If you don't provide the dependent object's reference, it is assumed that both attributes (prime and dependent) belong to the prime object. The `Validator` stores references.
-
-In the event the prime attribute's value is updated:
-
-- The prime object's (`ValidatedAttrs`) setter method is called, which calls a `Validator` instance to validate the dependent attributes.  
-- The `Validator` looks up if there are any dependencies registered for the provided prime attribute name and the prime object's class name.
-- For each dependent attribute, the `Validator` reads it's value and tries to set the dependency with the current value.
-- If the current dependent value is compatible with the prime value nothing happens - the validation is successful.
-- If the dependent value's setter raises an Exception, the `Validator` catches it and puts into the dependent object's (`ValidatedAttrs'`) _invalid_attributes dictionary. 
-- If any `Listener` instance was registered via the `ValidatedAttrs.add_listener()` method, their update methods are called with the name of the dependent property and the exception it raised.
-- The user can read `invalid_attributes` property of `ValidatedAttrs` to see if it has any dependent attributes in an invalid state.
-- Upon any update of a `ValidatedAttrs` attribute, it is removed from `invalid_attributes`.
-
-
-#### Connections between ValidatedAttrs and Validator
-```mermaid
-flowchart TD
-
-    idVal[Validator]
-
-    idPO[PrimeObject]
-    idPA[PrimeAttribute]
-    idPO-- Contains --> idPA
-    idDO[DependentObject]
-    idDA[DependentAttribute]
-    idDO-- Contains --> idDA
-
-    idValMap[__dependency_map]
-    idVal -- Contains --> idValMap
-    idVal -- References --> idDO
-
-    idValMap -- References by name --> idPO
-    idValMap -- References by name --> idDO
-    idValMap -- References by name --> idPA
-    idValMap -- References by name --> idDA
-
-    idVA[ValidatedAttrs]
-    idVA -- References --> idVal
-
-
-```
-
-#### Dependent attributes validaton call flow
+Edges below are `prime -> dependent`; set primes before dependents.
 
 ```mermaid
-flowchart TD
-    idGD["DependencyObject.DependentAttribute"]
-
-    idVAP("PrimeObject.__setattr__(PrimeAttribute)")
-    
-    idVV("Validator.validate_dependencies()")
-    idDS("DependentObject.__setattr__(DependentAttribute)")
-    idValMap["Validator.__dependency_map"]
-    
-    
-    idVAP -- calls --> idVV
-    idVV -- Looks up DependentAttribute -->  idValMap
-    idVV -- reads --> idGD
-    idVV -- calls with the current value --> idDS
-    
-    idIA[DependentObject._invalid_attributes]
-    idRIA("DependentObject.register_invalid_attributes()")
-    idL[DependentObject._validation_listeners]
-
-    idDS -- if exception is raised --> idRIA
-
-    idRIA -- updates --> idIA
-    idRIA -- calls update() of each Listener --> idL
-
-    idPA["PrimeObject.PrimeAttribute"]
-    idVAP -- sets --> idPA
-    idDS -- reads the new value --> idPA
-    
-
+flowchart LR
+    resnames --> molids
+    stype --> molids
+    stype --> fill
+    stype --> dmin
+    fill --> rmin
+    dmin --> rmin
+    rmin --> lring
+    rmin --> nmols
+    nmols --> layers
+    layers --> fracs
 ```

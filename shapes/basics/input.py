@@ -397,8 +397,15 @@ class InputParser(object):
         # if getattr(args, "shape", False):
         #     options.shape.stype = ShapeType[args.shape.rstrip().upper()]
 
+        # AK: options below are assigned in dependency order (a prime attribute
+        # AK: before the attributes that depend on it) as there is no validation
+        # AK: cascade anymore - cross-attribute consistency is enforced here.
         if getattr(args, "stype", False):
             options.shape.stype = ShapeType[args.stype.strip().upper()]
+
+        # AK: re-assert dmin (scalar) after stype so the 'waves' default reset is
+        # AK: applied even when '--dmin' is not given on the CLI
+        options.shape.dmin = options.shape.dmin
 
         if getattr(args, "fill", False):
             try:
@@ -412,14 +419,15 @@ class InputParser(object):
         if getattr(args, "turns", False):
             options.shape.turns = int(args.turns.strip())
 
-        if getattr(args, "molids", False):
-            options.molecule.molids = self.list_of_abs_ints(args.molids)
-
+        # AK: set names before ids - the molids setter validates against resnames
         if getattr(args, "rnames", False):
             options.molecule.resnames = self.list_of_strings(args.rnames)
 
         if getattr(args, "resnames", False):
             options.molecule.resnames = self.list_of_strings(args.resnames)
+
+        if getattr(args, "molids", False):
+            options.molecule.molids = self.list_of_abs_ints(args.molids)
 
         if getattr(args, "dmin", False):
             options.shape.dmin = self.list_of_floats(args.dmin)
@@ -433,15 +441,20 @@ class InputParser(object):
         if getattr(args, "rcut", False):
             options.shape.rmin = self.list_of_floats(args.rcut)
 
-        if getattr(args, "layers", False):
-            options.shape.layers = self.list_of_floats(args.layers)
-
         if getattr(args, "lring", False):
             options.shape.lring = int(args.lring.strip())
 
         if getattr(args, "nmols", False):
             options.shape.nmols = self.list_of_abs_ints(args.nmols)
             #options.shape.nmols = int(args.nmols.strip())
+
+        # AK: set layers after stype/dmin/rmin/nmols; re-assert unconditionally so
+        # AK: the stype-driven reconciliation (e.g. >=2 layers for a vesicle) runs
+        # AK: even when '--layers' is not given on the CLI
+        if getattr(args, "layers", False):
+            options.shape.layers = self.list_of_floats(args.layers)
+        else:
+            options.shape.layers = options.shape.layers
 
         if getattr(args, "nside", False):
             options.membrane.nside = abs(int(args.nside))

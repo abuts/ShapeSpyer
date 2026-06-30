@@ -34,7 +34,7 @@ from shapes.basics.defaults import (
 )
 from shapes.basics.functions import sfx_rval
 from shapes.basics.globals import HUGE, TINY
-from shapes.basics.options import InputOptions, Listener, Options
+from shapes.basics.options import InputOptions, Options
 from shapes.designs.protolattice import Lattice
 from shapes.designs.protolayer import Layer
 from shapes.designs.protoshape import Ball, Ring, Rod
@@ -50,22 +50,6 @@ from shapes.stage.protovector import Vec3
 
 logger = logging.getLogger("__main__")
 np.set_printoptions(legacy="1.21")
-
-
-class LogListener(Listener):
-    """Dumps update messages to logger"""
-
-    def update(self, o: object, name: str, error: Exception | None = None) -> None:
-        """Log a message if an attribute validation in
-        :class:`shapes.basics.options.ValidatedAttrs` updates or fails.
-        """
-        if error is None:
-            logger.debug(
-                f"Attribute {name} was auto-updated to {getattr(o, name)}"
-                " due to the changes in one of it's prime attributes"
-            )
-        else:
-            logger.error(f"While validating {name} an error has occured: {error}")
 
 
 class WriterHandler:
@@ -912,10 +896,6 @@ class StructurePlacer:
 
 class Generator:
     def __init__(self, options: Options):
-        if not options.attributes_are_valid:
-            raise ValueError(
-                "Cannot use options with invalid attributes to instantiate a Generator"
-            )
         self.writer_handler = WriterHandler(options)
         self.reader_handler = ReaderHandler()
         self.cell = CellParameters()

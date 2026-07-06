@@ -70,6 +70,9 @@ removed 'CONFIG_CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i FIELD_SDS_DPD -o CLI_FIELD_SDS_DPD -x .dlm -r SDS -s ves -l 15 --fxz --ldpd=0.564622 # > FIELD_SDS_DPD.log
 
+WARNING! options.py.layers::
+    NOTE: Resetting Layers -> [2, 1.0, 1.0] (due to shape type ves)
+
 Looking for pattern: 'CONFIG_CLI_FIELD_SDS_DPD_SDS*' =?= CONFIG_CLI_FIELD_SDS_DPD_SDS* ...
 CONFOUT = CONFIG_CLI_FIELD_SDS_DPD_SDS_ves_nmr581_lr15_cr11.94A_fxz
 SUFFIX = SDS_ves_nmr581_lr15_cr11.94A_fxz
@@ -133,6 +136,9 @@ removed 'CONFIG_CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i FIELD_SDS_DPD -o CLI_FIELD_SDS_DPD -x .dlm -r SDS -s ves -l 16 --fxz --rev --ldpd=0.564622 # > FIELD_SDS_DPD.log
 
+WARNING! options.py.layers::
+    NOTE: Resetting Layers -> [2, 1.0, 1.0] (due to shape type ves)
+
 Looking for pattern: 'CONFIG_CLI_FIELD_SDS_DPD_SDS*' =?= CONFIG_CLI_FIELD_SDS_DPD_SDS* ...
 CONFOUT = CONFIG_CLI_FIELD_SDS_DPD_SDS_ves_nmr638_lr16_cr12.73A_fxz_rev
 SUFFIX = SDS_ves_nmr638_lr16_cr12.73A_fxz_rev
@@ -180,6 +186,9 @@ removed 'CONFIG_YAML_FIELD_SDS_DPD_SDS_mi6_mx0_rod_nmr208_lr15_cr9.55A_dm4A_nt10
 removed 'CONFIG_CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i FIELD_POPC -o CLI_FIELD_POPC -x .dlm -r POPC -s bilayer --nside 10 --origin=cob --ldpd=0.711431 # > FIELD_POPC.log
+
+WARNING! options.py.layers::
+    NOTE: Resetting Layers -> [2, 1.0, 1.0] (due to shape type bilayer)
 
 Looking for pattern: 'CONFIG_CLI_FIELD_POPC_POPC*' =?= CONFIG_CLI_FIELD_POPC_POPC* ...
 CONFOUT = CONFIG_CLI_FIELD_POPC_POPC_bilayer_ns10_zs0A_cob
@@ -277,6 +286,9 @@ removed 'CONFIG_CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i FIELD_CTA_DTA -o CLI_FIELD_CTA_DTA -x .dlm -r DTA -s ves -l 16 --fxz --ldpd=0.564622 # > FIELD_CTA_DTA.log
 
+WARNING! options.py.layers::
+    NOTE: Resetting Layers -> [2, 1.0, 1.0] (due to shape type ves)
+
 Looking for pattern: 'CONFIG_CLI_FIELD_CTA_DTA_DTA*' =?= CONFIG_CLI_FIELD_CTA_DTA_DTA* ...
 CONFOUT = CONFIG_CLI_FIELD_CTA_DTA_DTA_ves_nmr588_lr16_cr12.73A_fxz
 SUFFIX = DTA_ves_nmr588_lr16_cr12.73A_fxz
@@ -298,6 +310,9 @@ removed 'CONFIG_CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i FIELD_CTA_DTA -o CLI_FIELD_CTA_DTA -x .dlm -r CTA -s ves -l 16 --fxz --ldpd=0.564622 # > FIELD_CTA_DTA.log
 
+WARNING! options.py.layers::
+    NOTE: Resetting Layers -> [2, 1.0, 1.0] (due to shape type ves)
+
 Looking for pattern: 'CONFIG_CLI_FIELD_CTA_DTA_CTA*' =?= CONFIG_CLI_FIELD_CTA_DTA_CTA* ...
 CONFOUT = CONFIG_CLI_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz
 SUFFIX = CTA_ves_nmr505_lr16_cr12.73A_fxz
@@ -318,6 +333,9 @@ removed 'CONFIG_YAML_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz.yaml'
 removed 'CONFIG_CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i FIELD_CTA_DTA -o CLI_FIELD_CTA_DTA -x .dlm -r CTA -s ves -l 16 --fxz --rev --ldpd=0.564622 # > FIELD_CTA_DTA.log
+
+WARNING! options.py.layers::
+    NOTE: Resetting Layers -> [2, 1.0, 1.0] (due to shape type ves)
 
 Looking for pattern: 'CONFIG_CLI_FIELD_CTA_DTA_CTA*' =?= CONFIG_CLI_FIELD_CTA_DTA_CTA* ...
 CONFOUT = CONFIG_CLI_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz_rev

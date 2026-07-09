@@ -557,20 +557,54 @@ class TestShapeOptions:
             options.shape.lring = illegal_lring
 
     @pytest.mark.parametrize(
-        #"layers,expected,ves,pin,bal,bil,mon",
-        "layers,expected,ves,pin,bal",
+        # "layers,expected,ves,pin,bal,bil,mon",
+        # "layers,expected,ves,pin,bal",
+        "layers,expected,ves,bal,bil,mon,lat",
         [
             # AB: the version that worked without bi-/mono-layer
             # AB: here 'bal' with --layers=2 should produce same output as 'ves'
-            (1, 2, False, True, False),
-            (1, 2, False, False, False),
-            (1, 2, False, True, True),
-            (1, 2, False, False, False),
-            (0, 2, False, False, False),
-            (0, 2, True, False, True),
-            (0, 2, True, False, False),
-            (0, 2, True, True, True),
-            (0, 2, True, True, False),
+            #
+            # AB: unspecific cases - layers default to 1
+            (0, 1, False, False, False, False, False),
+            (1, 1, False, False, False, False, False),
+            (2, 1, False, False, False, False, False),
+            (3, 1, False, False, False, False, False),
+            # AB: cases for lattice (layers do not affect anything)
+            (0, 0, False, False, False, False, True),
+            (1, 1, False, False, False, False, True),
+            (2, 2, False, False, False, False, True),
+            (3, 3, False, False, False, False, True),
+            # AB: cases for ball
+            (0, 1, False, True, False, False, False),
+            (1, 1, False, True, False, False, False),
+            (2, 2, False, True, False, False, False),
+            (3, 3, False, True, False, False, False),
+            # AB: cases for vesicle
+            (0, 2, True, False, False, False, False),
+            (1, 2, True, False, False, False, False),
+            (3, 3, True, False, False, False, False),
+            # AB: cases for bi-/mono-layer
+            (0, 2, False, False, True, False, False),
+            (0, 2, False, False, False, True, False),
+            (1, 2, False, False, True, False, False),
+            (1, 2, False, False, False, True, False),
+            # AB: the two cases below might be included in the future
+            # (3, 3, False, False, True, False, False),
+            # (3, 3, False, False, False, True, False),
+
+            # AB: old cases that were removed 
+            # AB: because they are not relevant anymore
+            # (1, 2, False, True, False),
+            # (1, 2, False, False, False),
+            # (1, 2, False, True, True),
+            # (1, 2, False, False, False),
+            # (0, 2, False, False, False),
+            # (0, 2, True, False, True),
+            # (0, 2, True, False, False),
+            # (0, 2, True, True, True),
+            # (0, 2, True, True, False),
+            #
+            # AB: Initial implementation
             # AB: pinned or not should not affect layers!
             # (2, 1, True, True, False),
             # (2, 1, False, True, False),
@@ -597,10 +631,11 @@ class TestShapeOptions:
         layers: int,
         expected: int,
         ves: bool,
-        pin: bool,
+        # pin: bool,
         bal: bool,
-        # bil: bool,
-        # mon: bool,
+        bil: bool,
+        mon: bool,
+        lat: bool,
     ):
         # 183 - 191
         # if inpPars.getShapeLayers()[0] > 1:
@@ -610,7 +645,11 @@ class TestShapeOptions:
         #     inpPars.setShapeLayers(2)
 
         options.shape.stype = mocker.MagicMock(
-            is_vesicle=ves, is_ball=bal,
+            is_vesicle=ves,
+            is_ball=bal,
+            is_bilayer=bil,
+            is_monolayer=mon,
+            is_lattice=lat,
         )
         options.shape.layers = layers
 
@@ -846,38 +885,46 @@ class TestOutputOptions:
 
 class TestMoleculeOptions:
     @pytest.mark.parametrize(
-        "layers,fracs,expected",
+        "layers,rnames, fracs,expected",
         [
-            (1, [[0.6, 0.4]], [[0.6, 0.4]]),
-            (1, [[0.2, 0.2, 0.2]], [[1./3., 1./3., 1./3.]]),
-            (2, [[0.42, 0.15, 0.43], [0.45, 0.55]], [[0.42, 0.15, 0.43], [0.45, 0.55]]),
-            # (1, [[60.0, 40.0]], [[60, 40]]),
-            # (1, [[20.0, 20.0, 20.0]], [[33, 33, 33]]),
-            # (2, [[42.0, 15.0, 43.0], [45.0, 55.0]], [[42, 15, 43], [45, 55]]),
+            (1, ['SDS','CTA'], [[0.6, 0.4]], [[0.6, 0.4]]),
+            (1, ['SDS','CTA','DTA'], [[0.2, 0.2, 0.2]], [[1./3., 1./3., 1./3.]]),
+            (
+                2, 
+                ['SDS','CTA','DTA'], 
+                [[0.42, 0.15, 0.43], [0.45, 0.55, 0.0]], 
+                [[0.42, 0.15, 0.43], [0.45, 0.55, 0.0]],
+            ),
+            # (1, ['SDS','CTA','DTA'], [[60.0, 40.0]], [[60, 40]]),
+            # (1, ['SDS','CTA','DTA'], [[20.0, 20.0, 20.0]], [[33, 33, 33]]),
+            # (2, ['SDS','CTA','DTA'], [[42.0, 15.0, 43.0], [45.0, 55.0]], [[42, 15, 43], [45, 55]]),
         ],
     )
     def test_norm_fracs(
         self,
         options: Options,
         layers: int,
+        rnames: list[str],
         fracs: list[list[float]],
         expected: list[list[int]],
     ) -> None:
         options.shape.stype = "ves"
-
         options.shape.layers.quantity = layers
+
+        options.molecule.resnames = rnames
         options.molecule.fracs = fracs
         assert options.molecule.norm_fracs == expected
 
     @pytest.mark.parametrize(
-        "layers,fracs,expected",
+        "layers,rnames,fracs,expected",
         [
-            (1, [[0.6, 0.4]], [[0.6, 1.0]]),
-            (1, [[0.2, 0.2, 0.2]], [[1 / 3, 2 / 3, 1.0]]),
+            (1, ['SDS','CTA'], [[0.6, 0.4]], [[0.6, 1.0]]),
+            (1, ['SDS','CTA','DTA'], [[0.2, 0.2, 0.2]], [[1 / 3, 2 / 3, 1.0]]),
             (
                 2,
-                [[0.42, 0.15, 0.43], [45.0, 55.0]],
-                [[0.42, 0.57, 1.0], [0.45, 1.0]],
+                ['SDS','CTA','DTA'],
+                [[0.42, 0.15, 0.43], [45.0, 55.0, 0.0]],
+                [[0.42, 0.57, 1.0], [0.45, 1.0, 1.0]],
             ),
             # (1, [[60.0, 40.0]], [[0.6, 1.0]]),
             # (1, [[20.0, 20.0, 20.0]], [[1 / 3, 2 / 3, 1.0]]),
@@ -892,12 +939,14 @@ class TestMoleculeOptions:
         self,
         options: Options,
         layers: int,
+        rnames: int,
         fracs: list[list[float]],
         expected: list[list[float]],
     ) -> None:
         options.shape.stype = "ves"
-
         options.shape.layers.quantity = layers
+
+        options.molecule.resnames = rnames
         options.molecule.fracs = fracs
         assert options.molecule.cumulative_fracs == expected
 

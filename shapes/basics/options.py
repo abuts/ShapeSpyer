@@ -900,6 +900,8 @@ class ShapeOptions:
         else:
             new_layers: Layers = value
 
+        self._layers = new_layers
+
         if self.stype.is_lattice:
             return
 

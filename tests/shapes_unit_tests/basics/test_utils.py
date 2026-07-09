@@ -65,24 +65,27 @@ class TestWriterHandler:
         assert wh.dfout == os.path.join(options.output.path, test_file)
 
     @pytest.mark.parametrize(
-        "frc, frc_sfx",
+        "rnames, frc, frc_sfx",
         [
-            ([[3.0, 4.0], [5.0, 6.0]], "frc42x57-45x54"),
-            ([[1.2], [1.0, 2.0, 1.0]], "frc100-25x50x25"),
-            ([[1.0, 3.0]], "frc25x75"),
-            ([[1.3]], "frc100"),
+            (['SDS', 'CTA'], [[1.0, 3.0]], "frc25x75"),
+            (['SDS', 'CTA'], [[3.0, 4.0], [5.0, 6.0]], "frc42x57-45x54"),
+            (['SDS', 'CTA', 'DTA'], [[1.2, 0., 0.], [1.0, 2.0, 1.0]], "frc100x0x0-25x50x25"),
+            (['SDS'], [[1.3]], "frc100"),
         ],
     )
 
     def test_frc_suffix(
         self,
         options: Options,
+        rnames: list[str],
         frc: list[list[float]],
         frc_sfx: str,
     ) -> None:
         npick = max([len(frcs) for frcs in frc])
         options.molecule.molids = [i for i in range(npick)]
         options.shape.layers.quantity = len(frc)
+        
+        options.molecule.resnames = rnames
         options.molecule.fracs = frc
 
         wh = WriterHandler(options)

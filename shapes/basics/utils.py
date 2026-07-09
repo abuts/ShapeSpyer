@@ -33,7 +33,7 @@ from shapes.basics.defaults import (
 )
 from shapes.basics.functions import sfx_rval
 from shapes.basics.globals import HUGE, TINY
-from shapes.basics.options import InputOptions, Listener, Options
+from shapes.basics.options import InputOptions, Options
 from shapes.designs.protolattice import Lattice
 from shapes.designs.protolayer import Layer
 from shapes.designs.protoshape import Ball, Ring, Rod
@@ -49,22 +49,6 @@ from shapes.stage.protovector import Vec3
 
 logger = logging.getLogger("__main__")
 np.set_printoptions(legacy="1.21")
-
-
-class LogListener(Listener):
-    """Dumps update messages to logger"""
-
-    def update(self, o: object, name: str, error: Exception | None = None) -> None:
-        """Log a message if an attribute validation in
-        :class:`shapes.basics.options.ValidatedAttrs` updates or fails.
-        """
-        if error is None:
-            logger.debug(
-                f"Attribute {name} was auto-updated to {getattr(o, name)}"
-                " due to the changes in one of it's prime attributes"
-            )
-        else:
-            logger.error(f"While validating {name} an error has occured: {error}")
 
 
 class WriterHandler:
@@ -123,11 +107,19 @@ class WriterHandler:
                 suffixes.append(f"mx{smext}")
 
             if m_opts.fracs:
+                fracs_fst = [] if len(m_opts.fracs) == 0 else m_opts.fracs[0]
                 fracs_pct = []
+                ucount = 0
                 # AB: for 'frc' suffix use fractions in percent
+                # AB: if all layers have the same fractions, use only the first layer's fractions
                 for layer_fracs in m_opts.norm_fracs:
                     layer_fracs_pct = list(map(lambda x: int(100.0 * x), layer_fracs))
                     fracs_pct.append(layer_fracs_pct)
+                    # print(f"fracs_add = {layer_fracs_pct}  (len={len(layer_fracs_pct)})")
+                    if layer_fracs != fracs_fst:
+                        ucount += 1
+                if ucount == 0 and fracs_fst:
+                    fracs_pct = [list(map(lambda x: int(100.0 * x), fracs_fst))]
                 frac_strs: list[str] = ["x".join(map(str, f)) for f in fracs_pct]
                 frac_str: str = "-".join(frac_strs)
                 suffixes.append(f"frc{frac_str}")
@@ -781,10 +773,6 @@ class StructurePlacer:
 
 class Generator:
     def __init__(self, options: Options):
-        if not options.attributes_are_valid:
-            raise ValueError(
-                "Cannot use options with invalid attributes to instantiate a Generator"
-            )
         self.writer_handler = WriterHandler(options)
         self.reader_handler = ReaderHandler()
         self.cell = CellParameters()

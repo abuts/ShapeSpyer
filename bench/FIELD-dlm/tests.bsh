@@ -59,51 +59,51 @@ else
   fi
 fi
 
-${OTIME}./test_shape.bsh FIELD_SDS_DPD .dlm SDS ring "-l 15 --fxz --ldpd=0.564622"
+${OTIME}../test_shape.bsh FIELD_SDS_DPD .dlm SDS ring "-l 15 --fxz --ldpd=0.564622"
 
 #[[ $? -gt 0 ]] && exit 1
 
-${OTIME}./test_shape.bsh FIELD_SDS_DPD .dlm SDS ball "-l 15 --fxz --ldpd=0.564622"
+${OTIME}../test_shape.bsh FIELD_SDS_DPD .dlm SDS ball "-l 15 --fxz --ldpd=0.564622"
 
 #[[ $? -gt 0 ]] && exit 1
 
-${OTIME}./test_shape.bsh FIELD_SDS_DPD .dlm SDS rod "-l 15 -t 10 --fxz --ldpd=0.564622"
+${OTIME}../test_shape.bsh FIELD_SDS_DPD .dlm SDS rod "-l 15 -t 10 --fxz --ldpd=0.564622"
 
 #[[ $? -gt 0 ]] && exit 1
 
-${OTIME}./test_shape.bsh FIELD_SDS_DPD .dlm SDS ves "-l 15 --fxz --ldpd=0.564622"
+${OTIME}../test_shape.bsh FIELD_SDS_DPD .dlm SDS ves "-l 15 --fxz --ldpd=0.564622"
 
 #[[ $? -gt 0 ]] && exit 1
 
-${OTIME}./test_shape.bsh FIELD_SDS_DPD .dlm SDS ring "-l 15 --dmin=0.4 --sbuff=1.2 --ldpd=0.564622"
+${OTIME}../test_shape.bsh FIELD_SDS_DPD .dlm SDS ring "-l 15 --dmin=0.4 --sbuff=1.2 --ldpd=0.564622"
 
 #[[ $? -gt 0 ]] && exit 1
 
-${OTIME}./test_shape.bsh FIELD_SDS_DPD .dlm SDS ball "-l 16 --fxz --ldpd=0.564622"
+${OTIME}../test_shape.bsh FIELD_SDS_DPD .dlm SDS ball "-l 16 --fxz --ldpd=0.564622"
 
 #[[ $? -gt 0 ]] && exit 1
 
-${OTIME}./test_shape.bsh FIELD_SDS_DPD .dlm SDS ves "-l 16 --fxz --rev --ldpd=0.564622"
+${OTIME}../test_shape.bsh FIELD_SDS_DPD .dlm SDS ves "-l 16 --fxz --rev --ldpd=0.564622"
 
 #[[ $? -gt 0 ]] && exit 1
 
-${OTIME}./test_shape.bsh FIELD_SDS_DPD .dlm SDS rod "-l 15 -t 10 --mint=6 --mext=0 --dmin=0.4 --sbuff=2.0 --ldpd=0.564622"
+${OTIME}../test_shape.bsh FIELD_SDS_DPD .dlm SDS rod "-l 15 -t 10 --mint=6 --mext=0 --dmin=0.4 --sbuff=2.0 --ldpd=0.564622"
 
 #[[ $? -gt 0 ]] && exit 1
 
-${OTIME}./test_shape.bsh FIELD_POPC .dlm POPC bilayer "--nside 10 --origin=cob --ldpd=0.711431"
+${OTIME}../test_shape.bsh FIELD_POPC .dlm POPC bilayer "--nside 10 --origin=cob --ldpd=0.711431"
 
-${OTIME}./test_shape.bsh FIELD_CTA_DTA .dlm DTA ring "-l 15 --ldpd=0.564622"
+${OTIME}../test_shape.bsh FIELD_CTA_DTA .dlm DTA ring "-l 15 --ldpd=0.564622"
 
-${OTIME}./test_shape.bsh FIELD_CTA_DTA .dlm DTA ball "-l 15 --rev --ldpd=0.564622"
+${OTIME}../test_shape.bsh FIELD_CTA_DTA .dlm DTA ball "-l 15 --rev --ldpd=0.564622"
 
-${OTIME}./test_shape.bsh FIELD_CTA_DTA .dlm DTA rod "-l 16 --fxz  --mint=0 --mext=6 --ldpd=0.564622"
+${OTIME}../test_shape.bsh FIELD_CTA_DTA .dlm DTA rod "-l 16 --fxz  --mint=0 --mext=6 --ldpd=0.564622"
 
-${OTIME}./test_shape.bsh FIELD_CTA_DTA .dlm DTA ves "-l 16 --fxz --ldpd=0.564622"
+${OTIME}../test_shape.bsh FIELD_CTA_DTA .dlm DTA ves "-l 16 --fxz --ldpd=0.564622"
 
-${OTIME}./test_shape.bsh FIELD_CTA_DTA .dlm CTA ves "-l 16 --fxz --ldpd=0.564622"
+${OTIME}../test_shape.bsh FIELD_CTA_DTA .dlm CTA ves "-l 16 --fxz --ldpd=0.564622"
 
-${OTIME}./test_shape.bsh FIELD_CTA_DTA .dlm CTA ves "-l 16 --fxz --rev --ldpd=0.564622"
+${OTIME}../test_shape.bsh FIELD_CTA_DTA .dlm CTA ves "-l 16 --fxz --rev --ldpd=0.564622"
 
 exit 0
 

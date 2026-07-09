@@ -149,6 +149,9 @@ class TestVesicleStructure:
     def test_default_to_options(self):
         def_options = Options()
         def_options.shape.stype = "VES"
+        # a default vesicle has a single lamella, i.e. 2 (mono-)layers; this is
+        # set explicitly as there is no validation cascade to derive it from stype
+        def_options.shape.layers = 2
         def_ves = VesicleStructure()
 
         def_ves._to_options()

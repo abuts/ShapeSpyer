@@ -108,11 +108,19 @@ class WriterHandler:
                 suffixes.append(f"mx{smext}")
 
             if m_opts.fracs:
+                fracs_fst = [] if len(m_opts.fracs) == 0 else m_opts.fracs[0]
                 fracs_pct = []
+                ucount = 0
                 # AB: for 'frc' suffix use fractions in percent
+                # AB: if all layers have the same fractions, use only the first layer's fractions
                 for layer_fracs in m_opts.norm_fracs:
                     layer_fracs_pct = list(map(lambda x: int(100.0 * x), layer_fracs))
                     fracs_pct.append(layer_fracs_pct)
+                    # print(f"fracs_add = {layer_fracs_pct}  (len={len(layer_fracs_pct)})")
+                    if layer_fracs != fracs_fst:
+                        ucount += 1
+                if ucount == 0 and fracs_fst:
+                    fracs_pct = [list(map(lambda x: int(100.0 * x), fracs_fst))]
                 frac_strs: list[str] = ["x".join(map(str, f)) for f in fracs_pct]
                 frac_str: str = "-".join(frac_strs)
                 suffixes.append(f"frc{frac_str}")

@@ -106,19 +106,17 @@ class Layers:
         """
         vals: list[float] = Defaults.Shape.LAYERS.copy()
         for idx, arg in enumerate(args):
-            # if arg < 0:
-            #     if idx > 0 and not (isclose(arg, -1.0)):
-            # AB: The above checks do not make sense and do not work!
             if idx > 0:
                 if float(arg) < 0.0 and abs(float(arg) + 1.0) > TINY:
                     err_msg = "Layers cannot have negative input"
                     raise ValueError(err_msg)
                 else:
-                    logger.info(f"NOTE: Setting Layers[{idx}] -> {float(arg)}")
+                    logger.info(f"NOTE: Initial Layers[{idx}] (scale) -> {float(arg)}")
                     vals[idx] = float(arg)
                     if idx == 2:
                         break
             else:
+                logger.info(f"NOTE: Initial Layers[{idx}] (count) -> {int(arg)}")
                 vals[idx] = int(arg)
 
         self.quantity: int = int(vals[0])
@@ -902,6 +900,27 @@ class ShapeOptions:
         else:
             new_layers: Layers = value
 
+        self._layers = new_layers
+
+        if self.stype.is_lattice:
+            return
+
+        lnmol = len(self._nmols)
+        ldmin = len(self._dmin)
+        lrmin = len(self._rmin)
+
+        llnum = max(lnmol, ldmin, lrmin, new_layers.quantity)
+
+        # AB: Number of layers is set to the maximum initially (derived from the input lists)
+        # AB: NOTE: number of entries in fractions list need to be checked separately!
+        if new_layers.quantity != llnum:
+            new_layers.quantity = llnum
+            logger.warning(
+                f"NOTE: Resetting Layers -> {new_layers.as_list} "
+                f"(due to Nmols, Dmin or Rmin given explicitly)"
+            )
+
+        # AB: Correcting the number of layers based on the shape type.
         if new_layers.quantity > 1 and not (
             self.stype.is_vesicle
             or self.stype.is_ball
@@ -909,43 +928,62 @@ class ShapeOptions:
             or self.stype.is_monolayer
         ):
             new_layers.quantity = 1
+            logger.warning(
+                f"NOTE: Resetting Layers -> {new_layers.as_list} "
+                f"(due to shape type {self.stype})"
+            )
         elif new_layers.quantity < 2 and (
             self.stype.is_vesicle or self.stype.is_bilayer or self.stype.is_monolayer
         ):
             new_layers.quantity = 2
+            logger.warning(
+                f"NOTE: Resetting Layers -> {new_layers.as_list} "
+                f"(due to shape type {self.stype})"
+            )
 
-        lnmol = len(self._nmols)
-        ldmin = len(self._dmin)
-        lrmin = len(self._rmin)
-        if lnmol == new_layers.quantity > 1:
-            new_layers.quantity = lnmol
-            new_layers.dmin_scaling = -1.0
-            logger.info(
-                f"NOTE: Resetting Layers -> {new_layers.as_list} "
-                f"(due to nmols = {self._nmols} given explicitly)"
+        # AB: Now check if all the numbers (derived from the input lists) are still consistent
+
+        llnum = new_layers.quantity
+
+        if llnum != lnmol > 1:
+            err_msg = (
+                f"Number of Nmols values {self._nmols} does not match layers = {new_layers.as_list}"
             )
-        elif ldmin == new_layers.quantity > 1:
-            new_layers.dmin_scaling = -1.0
-            logger.info(
-                f"NOTE: Resetting Layers -> {new_layers.as_list} "
-                f"(due to dmin = {self._dmin} given explicitly)"
-            )
-        if lrmin == new_layers.quantity > 1:
-            new_layers.rmin_scaling = -1.0
-            logger.info(
-                f"NOTE: Resetting Layers -> {new_layers.as_list} "
-                f"(due to rmin = {self._rmin} given explicitly)"
-            )
-        if new_layers.dmin_scaling < 0.0 and ldmin != new_layers.quantity:
+            raise ValueError(err_msg)
+        
+        if llnum != ldmin > 1:
             err_msg = (
                 f"Number of Dmin values {self._dmin} does not match layers = {new_layers.as_list}"
             )
             raise ValueError(err_msg)
-        if new_layers.rmin_scaling < 0.0 and lrmin != new_layers.quantity:
+
+        if llnum != lrmin > 1:
             err_msg = (
                 f"Number of Rmin values {self._rmin} does not match layers = {new_layers.as_list}"
             )
             raise ValueError(err_msg)
+
+        # AB: Finally, reset the scaling factors if necessary
+
+        if lnmol == new_layers.quantity > 1:
+            new_layers.dmin_scaling = -1.0
+            logger.warning(
+                f"NOTE: Resetting Layers -> {new_layers.as_list} "
+                f"(due to Nmols = {self._nmols} given explicitly)"
+            )
+        elif ldmin == new_layers.quantity > 1:
+            new_layers.dmin_scaling = -1.0
+            logger.warning(
+                f"NOTE: Resetting Layers -> {new_layers.as_list} "
+                f"(due to Dmin = {self._dmin} given explicitly)"
+            )
+        
+        if lrmin == new_layers.quantity > 1:
+            new_layers.rmin_scaling = -1.0
+            logger.warning(
+                f"NOTE: Resetting Layers -> {new_layers.as_list} "
+                f"(due to Rmin = {self._rmin} given explicitly)"
+            )
 
         self._layers = new_layers
 
@@ -1048,32 +1086,69 @@ class MoleculeOptions:
 
     @fracs.setter
     def fracs(self, value: list[list[float]]) -> None:
-        if len(value) > self._shape.layers.quantity:
-            err_msg = (
-                f"Number of fraction sets {len(value)} > {self._shape.layers.quantity} "
-                "number of (mono-)layers"
-            )
-            raise ValueError(err_msg)
-        logger.info(f"Species' fractions from input = {value}")
-        self._fracs = value
+        # print(f"Initial fracs -> {value} ({len(value)} sets) "
+        #       f"& # layers = {self._shape.layers.quantity} "
+        #       f"& # resnames = {len(self.resnames)}")
+        
+        # AB: check if the fractions list is not empty 
+        # AB: if the list is empty then molecules are placed cyclically, so it's acceptable
+        if len(value) > 0:
 
-        self._norm_fracs = []
-        self._cumulative_fracs = []
-        for layer in self.fracs:
-            # layer_norm_fracs: list[float] = list(map(lambda frac: frac / sum(layer), layer))
-            layer_norm_fracs: list[float] = [frac / sum(layer) for frac in layer]
-            # AB: 'normalised' implies summing up to 1.0 rather than 100%
-            # layer_norm_fracs_pct = list(map(lambda x: int(100 * x), layer_norm_fracs))
-            self._norm_fracs.append(layer_norm_fracs)
-            self._cumulative_fracs.append(list(np.cumsum(layer_norm_fracs)))
+            # AB: the number of fraction sets cannot be more than 1 for a monolayer
+            if self._shape.stype.is_monolayer: 
+                if len(value) > 1:
+                    err_msg = (
+                        f"Number of fraction sets {len(value)} > 1 for monolayer "
+                    )
+                    raise ValueError(err_msg)
+            else:
 
-        logger.info(f"Species' normalised fractions = {self._norm_fracs}")
-        logger.info(f"Species' cumulative fractions = {self._cumulative_fracs}")
+                # AB: make sure the input fractions list has the same number of sets as the number of layers
+                # AB: if only one set is provided, repeat it for all layers
+                if len(value) == 1 and self._shape.layers.quantity > 1:
+                    for i in range(1, self._shape.layers.quantity):
+                        value.append(value[0])
 
-        logger.debug(
-            f"Number of layers to generate mol_msurf = {self.msurf} "
-            f"{len(self.fracs)} -> {self.fracs} ..."
-        )
+                # AB: check if the number of fraction sets matches the number of layers
+                if len(value) != self._shape.layers.quantity > 1:
+                    err_msg = (
+                        f"Number of fraction sets {len(value)} =/= {self._shape.layers.quantity} "
+                        f"number of layers (leaflets): {value}"
+                    )
+                    raise ValueError(err_msg)
+
+                # AB: check if the number of fractions in each layer matches the total number of resnames
+                fails = []
+                for layer in value:
+                    if len(layer) != len(self.resnames):
+                        fails.append(len(layer))
+
+                if len(fails) > 0:
+                    err_msg = (
+                        f"Number of fractions {fails} =/= {len(self.resnames)} number of resnames "
+                        f"in {len(fails)} layer set(s)!"
+                    )
+                    raise ValueError(err_msg)
+        
+            logger.info(f"Species' fractions from input = {value}")
+            self._fracs = value
+
+            self._norm_fracs = []
+            self._cumulative_fracs = []
+            for layer in self.fracs:
+                layer_norm_fracs: list[float] = [frac / sum(layer) for frac in layer]
+                # AB: 'normalised' implies summing up to 1.0 rather than 100%
+                self._norm_fracs.append(layer_norm_fracs)
+                self._cumulative_fracs.append(list(np.cumsum(layer_norm_fracs)))
+
+            logger.info(f"Species' normalised fractions = {self._norm_fracs}")
+            logger.info(f"Species' cumulative fractions = {self._cumulative_fracs}")
+
+            # AB: do not report it here, as it is  reported in utils.Generator._gen_waves()
+            # logger.debug(
+            #     f"Number of layers to generate mol_msurf = {self.msurf} "
+            #     f"{len(self.fracs)} -> {self.fracs} ..."
+            # )
 
     @property
     def norm_fracs(self) -> list[list[float]]:
@@ -1088,7 +1163,6 @@ class MoleculeOptions:
         value = len(self.fracs)
         if value == 0:
             value = 1
-
         return value
 
 

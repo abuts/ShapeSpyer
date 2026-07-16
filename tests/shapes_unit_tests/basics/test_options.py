@@ -1,9 +1,9 @@
 import os
 from typing import Any
-
 import numpy as np
 import pytest
 from pytest_mock import MockerFixture
+from shapes.basics.utils import Generator
 
 from shapes.basics.defaults import (
     OUTPUT_EXTENSIONS,
@@ -736,6 +736,11 @@ def input_params_options() -> dict[str, Any]:
             "ext": ".gro",
             "file": "config_inp.gro",
             "path": ".",
+            "protein_files": [],
+            "protein_zshift": 0.0,
+            "protein_placement_json": "",
+            "protein_lipid_ratio": 0.0,
+            "protein_footprint": "circle",
         },
         "lattice": {
             "nlatt": [0, 0, 0],
@@ -789,6 +794,46 @@ class TestOptionsSerDes:
         assert vars(default_options.flags) == vars(des_output.flags)
         assert vars(default_options.input) == vars(des_output.input)
         assert default_options.output == des_output.output
+
+    def test_protein_lipid_ratio(self):
+        opts = Options()
+        opts.input.protein_lipid_ratio = 0.05
+        data = OptionsSerDes.serialize(opts)
+        opts2 = OptionsSerDes.deserialize(data)
+        assert opts2.input.protein_lipid_ratio == 0.05
+
+    def test_protein_footprint(self):
+        opts = Options()
+        opts.input.protein_footprint = "box"
+        data = OptionsSerDes.serialize(opts)
+        assert data["input"]["protein_footprint"] == "box"
+        opts2 = OptionsSerDes.deserialize(data)
+        assert opts2.input.protein_footprint == "box"
+    
+    def test_target_lipid_count_from_ratio(self):
+        opts = Options()
+        opts.input.protein_lipid_ratio = 0.01
+        gen = Generator(opts)
+        assert gen._target_lipid_count_from_protein_lipid_ratio(1) == 100
+        assert gen._target_lipid_count_from_protein_lipid_ratio(2) == 200        
+
+    def test_set_nside_from_protein_lipid_ratio_bilayer_no_exclusion(self):
+        opts = Options()
+        opts.input.protein_lipid_ratio = 0.01
+        opts.membrane.nside = 1
+        gen = Generator(opts)
+        gen._set_nside_from_protein_lipid_ratio(
+            nproteins=1,
+            layer_type="bilayer",
+            exclusion_shape="circle",
+            exclusion_radius=0.0,
+            exclusion_half_width=0.0,
+            exclusion_half_height=0.0,
+        )
+        assert gen.opts.membrane.nside == 8 # since we choose enough sites, not nearest, 
+                                            # bilayer 1:100 gives nside=8, not 7.
+                                            # nside=7 → 2 * 49 = 98 < 100
+                                            # nside=8 → 2 * 64 = 128 >= 100
 
 
 @pytest.fixture

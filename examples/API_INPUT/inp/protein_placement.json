@@ -1,0 +1,6 @@
+{
+  "structure": "inp/peptide.pdb",
+  "theta": 90.0,
+  "phi": 0.0,
+  "zshift": 0.0
+}

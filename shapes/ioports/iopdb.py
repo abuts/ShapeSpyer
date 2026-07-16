@@ -105,6 +105,21 @@ class pdbFile(ioFile):
         lenscale = inp_data["lscale"]
         solvbuff = inp_data["sbuff"] if "sbuff" in inp_data.keys() else 0.0
 
+        # the original PDB reader grouped molecules by residue name/residue id, 
+        # which is correct for lipids but wrong for proteins. 
+        # A protein with LEU, SER, etc. was split into many molecule types. 
+        # Protein mode groups the whole PDB as one molecule while keeping 
+        # amino-acid identity.
+        mol_mode = inp_data.get("mol_mode", "by_residue")
+        mol_name = inp_data.get("mol_name", None)
+        keep_resinfo = inp_data.get("keep_resinfo", True)
+
+        is_protein_mode = mol_mode == "protein"
+
+        if is_protein_mode and mol_name is None:
+            mol_name = "PROT"
+
+
         is_input_cell = cell.is_proper()
         if not is_input_cell:
             # logger.warning(f"\nIll-defined input cell {cell} -> proper: "
@@ -160,8 +175,14 @@ class pdbFile(ioFile):
         iscryst = False
         if self._lnum == 0:
             line = self._fio.readline().rstrip()
-            while line[:6] in {"HEADER", "TITLE ", "REMARK"}:
-                # if "REMARK" in line: # checking if the file starts with comments
+            """making reader more tolerant of HEADER,CRYST lines wrt spacing, formatting etc"""
+            # Skip blank lines, if any
+            while line == "":
+                self._lnum += 1
+                line = self._fio.readline().rstrip()
+
+            # Read optional PDB header/title/remark records
+            while line.startswith(("HEADER", "TITLE", "REMARK")):
                 self._remark += line[9:].lstrip() + " "
                 self._lnum += 1
                 nrems += 1
@@ -169,7 +190,7 @@ class pdbFile(ioFile):
                 rems.append(line[9:].lstrip())
                 line = self._fio.readline().rstrip()
                 isread = False
-            if line[:5] == "CRYST":
+            if line.startswith("CRYST"):
                 nrems += 1
                 self._lnum += 1
                 ldims = line[6:].split()
@@ -195,12 +216,12 @@ class pdbFile(ioFile):
                 cell.angs_from_vec(angs)
                 cell.validate()
 
-        if nrems == 0:
-            # logger.error(f"No HEADER found in PDB file '{self._fname}' "
-            #              f"- FULL STOP!!!")
-            raise Exception(f"No HEADER found in PDB file '{self._fname}' "
-                            f"- FULL STOP!!!")
-        elif not iscryst:
+
+
+
+
+
+        if not iscryst:
             logger.warning(f"No CRYST record found in PDB file '{self._fname}' "
                            f"- cell dimensions will be estimated based "
                            f"on bounding box!")
@@ -279,13 +300,24 @@ class pdbFile(ioFile):
                 # resnm = line[16:22].strip()
                 resnm = line[16:21].strip()
                 is_another = resnm != resnp  # another molecular species
+                # resname is not molecule name in protein 
+                if is_protein_mode:
+                    group_resnm = mol_name # ("PROT")
+                else:
+                    group_resnm = resnm
 
                 # logger.debug(f"Read-in resix = "+str(resix)+", resnm = "+resnm+"")
+                # if there is a protein, start a new molecule 
+                if is_protein_mode:
+                    start_new_molecule = (mmols == 0)
+                else:
+                    start_new_molecule = (is_another or resix != resip)
 
-                if is_another or resix != resip:
+                if start_new_molecule:
+
                     # another molecule / residue found in input
                     is_molin = (
-                        resnm in resnames
+                        group_resnm  in resnames # it's = resnm if not protein
                         or resname == "ALL"
                         or (resname == "ANY" and resix in resids)
                     )
@@ -298,11 +330,11 @@ class pdbFile(ioFile):
                             if nmols > 0:
                                 logger.debug(f"In total(1) {nmols} '{resin}' molecule(s)"
                                             f" of {natms} atom(s) found ... ")
-                            if len(molnm) > 0 and resnm in molnm:
+                            if len(molnm) > 0 and group_resnm in molnm:
                                 # AB: a previously encountered molecular species
                                 is_newspec = False
-                                resin = resnm
-                                mspec = molnm.index(resnm)
+                                resin = group_resnm
+                                mspec = molnm.index(group_resnm)
                                 nmols = mnmol[mspec]
                                 logger.debug(
                                     f"Extending MoleculeSet  '{resnm}' "
@@ -313,15 +345,15 @@ class pdbFile(ioFile):
                             else:
                             # AB: another molecular species encountered
                                 is_newspec = True
-                                resin = resnm
-                                molnm.append(resnm)
+                                resin = group_resnm
+                                molnm.append(group_resnm)
                                 if natms > 0:
                                     mnatm.append(natms)
                                     natms = 0
                                 mnmol.append(nmols)
                                 nmols = 0
                                 mspec += 1
-                                mols.append(MolSet(mspec, 0, sname=resnm, stype='input'))
+                                mols.append(MolSet(mspec, 0, sname=group_resnm, stype='input'))
                                 logger.debug(
                                     f"Adding new MoleculeSet '{resnm}' "
                                     f"to the input list, "
@@ -329,7 +361,7 @@ class pdbFile(ioFile):
                                     # f" =?= {mols[mspec].nitems + 1}"
                                 )
                         nmols += 1
-                        mols[mspec].addItem(Molecule(nmols-1, resnm, "input"))
+                        mols[mspec].addItem(Molecule(nmols-1, group_resnm, "input"))
                         mlast = len(mols[mspec].items) - 1
                         mmols += 1
 
@@ -356,12 +388,20 @@ class pdbFile(ioFile):
                     axyz.append(avec)
 
                     # MS: convert atom coordinates from angstroms to nm for assignment
-                    mols[mspec].items[mlast].addItem(
-                        Atom(aname, atype, aindx=natms, arvec=avec)
+                    atom = Atom(aname, atype, aindx=natms, arvec=avec)
+
+                    if keep_resinfo: # if there is a protein, keep the original atom/res data
+                        atom.resname = resnm
+                        atom.resid = resix
+                        atom.chainid = line[21].strip()
+                        atom.pdb_index = int(line[6:11].strip())
+
+                    mols[mspec].items[mlast].addItem(atom)
+
                             # arvec=lenscale * Vec3(
                             #     float(latm[0]), float(latm[1]), float(latm[2])
                             # ),)
-                    )
+                   # )
 
                     # AB: the outputs below were mostly for testing purposes
                     # if nmols <= nout:
@@ -466,6 +506,11 @@ class pdbFile(ioFile):
         #                 f"ortho: {cell.is_orthorhombic()}")
 
         # logger.debug(f"{inp_data}")
+        if is_protein_mode: # if we are dealing with a protein, build hierarchy with residues 
+            for mset in mols:
+                if mset.name == mol_name:
+                    for mol in mset.items:
+                        mol.build_residues() # calls the new build_residues() method from protomolecule
 
         if is_close:
             self.close()
@@ -606,14 +651,18 @@ class pdbFile(ioFile):
                     nlines += 1
                     natms += 1
                     # iprn = natms % 100000
-
+                    atom = mols[m][k][i]
                     avec = mols[m][k][i].rvec * lenscale
                     # round tiny negative coordinates up to zero and avoid printing -0.0
                     rvec = [0.0 if abs(rv) < TINY else round(rv, 3) for rv in avec]
+                    # for writing, writer doesn't write at "PROT" level but at original atom/res level
+                    out_resnm = getattr(atom, "resname", resnm)
+                    out_resid = getattr(atom, "resid", resid)
+
                     line = "ATOM  " + '{:>5}{:>5}'.format((natms % 100000),
                            mols[m][k][i].name) + \
-                           '{:>5} {:>4}'.format(resnm, (resid % 100000)) + \
-                           ''.join('{:>12.3f}{:>8.3f}{:>8.3f}'.format(*rvec))
+                        '{:>5} {:>4}'.format(out_resnm, (out_resid % 100000)) + \
+                        ''.join('{:>12.3f}{:>8.3f}{:>8.3f}'.format(*rvec))
                     #" " + '{:>5}{:>4}'.format(resnm, resid) + ''.join('{:>12.3f}{:>8.3f}{:>8.3f}'.format(*rvec))
                     self._fio.write(line + "\n")
 

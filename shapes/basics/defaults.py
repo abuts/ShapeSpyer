@@ -116,6 +116,11 @@ class SerDesKeys:
         EXT = "ext"
         BOX = "box"
         IS_BASE = "isbase"
+        PROTEIN_FILES = "protein_files"
+        PROTEIN_ZSHIFT = "protein_zshift"
+        PROTEIN_PLACEMENT_JSON = "protein_placement_json"
+        PROTEIN_LIPID_RATIO = "protein_lipid_ratio"
+        PROTEIN_FOOTPRINT = "protein_footprint"
 
     OUTPUT = "output"
 

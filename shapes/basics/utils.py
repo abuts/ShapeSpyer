@@ -18,6 +18,7 @@ import logging
 import os
 import random
 import sys
+import math
 from collections.abc import Iterable
 from typing import Optional
 
@@ -153,6 +154,32 @@ class WriterHandler:
             ):
                 sfx_zsep = str(f"{int(self.opts.membrane.zsep) * 10}A")
             suffixes.append("zs" + sfx_zsep)
+
+            # protein-related suffixes
+            if len(self.opts.input.protein_files) > 0:
+
+                suffixes.append(
+                    f"prot{len(self.opts.input.protein_files)}"
+                )
+
+                suffixes.append(
+                    f"alpha{int(round(self.opts.angle.alpha))}"
+                )
+
+                suffixes.append(
+                    f"theta{int(round(self.opts.angle.theta))}"
+                )
+
+                if abs(self.opts.input.protein_zshift) > TINY:
+                    pzs = int(round(self.opts.input.protein_zshift * 10.0))
+
+                    if pzs >= 0:
+                        suffixes.append(f"pzs{pzs}A")
+                    else:
+                        suffixes.append(f"pzsM{abs(pzs)}A")
+
+                # --prot-footprint circle adds "_fpcircle", --prot-footprint box adds "_fpbox" 
+                suffixes.append(f"fp{self.opts.input.protein_footprint}")
 
             # non-default shape_opts.dmin
             if len(shape_opts.dmin_list) > 1:
@@ -481,6 +508,63 @@ class ReaderHandler:
         # logger.debug(f"NOTE: The data read in:{NL_INDENT}{self.input_data}")
         logger.debug(f"Read-in PDB box:{self.input_data['simcell']}")
 
+    def _read_protein_pdb(
+        self,
+        dfinp: str,
+        mol_name: str,
+        lenscale: float = 0.1,
+    ) -> None:
+        """
+        Read a protein PDB as one molecule set named mol_name.
+
+        The amino-acid residue identity is preserved on atoms as:
+            atom.resname
+            atom.resid
+            atom.chainid
+
+        This is the equivalent of the API block for the multiple protein example. 
+        """
+
+        fpdb = iopdb.pdbFile(dfinp)
+
+        self.input_data["molsinp"] = self.mols_in
+        self.input_data["resnames"] = [mol_name]
+        self.input_data["resids"] = []
+        self.input_data["lscale"] = lenscale
+        self.input_data["mol_mode"] = "protein"
+        self.input_data["mol_name"] = mol_name
+        self.input_data["keep_resinfo"] = True
+
+        fpdb.readInMols(self.input_data)
+
+        logger.info(f"Read protein input '{dfinp}' as '{mol_name}'")
+
+    def _read_protein_gro(
+        self,
+        dfinp: str,
+        mol_name: str,
+        lenscale: float = 1.0,
+    ) -> None:
+        """
+        Read a protein GRO as one molecule set named mol_name.
+        GRO coordinates are already in nm, so lenscale defaults to 1.0.
+        """
+
+        fgro = iogro.groFile(dfinp)
+
+        self.input_data["molsinp"] = self.mols_in
+        self.input_data["resnames"] = [mol_name]
+        self.input_data["resids"] = []
+        self.input_data["lscale"] = lenscale
+        self.input_data["mol_mode"] = "protein"
+        self.input_data["mol_name"] = mol_name
+        self.input_data["keep_resinfo"] = True
+
+        fgro.readInMols(self.input_data)
+
+        logger.info(f"Read protein input '{dfinp}' as '{mol_name}'")
+
+
     def _read_config(
         self, dfinp: str, mol_names: tuple[str, ...], lenscale: float
     ) -> None:
@@ -562,7 +646,54 @@ class ReaderHandler:
         self.cell = self.input_data["simcell"]
         self.mols_in = self.input_data["molsinp"]
 
+        self.cell = self.input_data["simcell"]
+        self.mols_in = self.input_data["molsinp"]
+
+        # read additional protein PDB or GRO inputs, if provided.
+        protein_files = getattr(input_options, "protein_files", [])
+
+        for iprot, protein_file in enumerate(protein_files, start=1):
+
+            prot_name = f"PROT{iprot}"
+
+            if not os.path.isfile(protein_file):
+                raise FileNotFoundError(
+                    f"protein input file not found: '{protein_file}'"
+                )
+
+            ext = os.path.splitext(protein_file)[1].lower()
+
+            # Protein PDB input
+            if ext == ".pdb":
+
+                self._read_protein_pdb(
+                    dfinp=protein_file,
+                    mol_name=prot_name,
+                    lenscale=0.1,
+                )
+
+            # Protein GRO input
+            elif ext == ".gro":
+
+                self._read_protein_gro(
+                    dfinp=protein_file,
+                    mol_name=prot_name,
+                    lenscale=1.0,
+                )
+
+            else:
+                raise RuntimeError(
+                    f"Unsupported protein input format '{ext}' "
+                    f"for file '{protein_file}'"
+                )
+
+
+        self.cell = self.input_data["simcell"]
+        self.mols_in = self.input_data["molsinp"]
+
         return self.mols_in
+
+
 
 
 class StructurePlacer:
@@ -796,10 +927,13 @@ class Generator:
             "*** Topology guessing based on .gro file (experimental) - END ***\n"
         )
         ##### - Figuring out bonding connections within molecule(s) - DONE
-
     def order_species(self):
         ##### - Ordering species - START
         # AB: making sure the order of species is as specified in the input
+        # VL: some little changes to make sure that this function orders/validates lipids only, not proteins (appending proteins is done afterwards).
+        # VL: this is to avoid errors such as for example
+        # ERROR!! shape.py.main:: Numbers of read-in ['POPC', 'CHL1', 'PSM', 'PROT1', 'PROT2'] and expected distinct molecules ['POPC', 'CHL1', 'PSM'] differ: 5 =/= 3
+
         if len(self.opts.molecule.resnames) < 1:
             raise RuntimeError(
                 f"\n Number of requested molecules {self.opts.molecule.resnames} "
@@ -812,35 +946,51 @@ class Generator:
                 f" (should be > 0)"
             )
 
+        # Separate protein molecule sets from normal molecule/lipid sets.
+        # Protein names are automatically generated as PROT1, PROT2, ...
+        # They should not be counted against opts.molecule.resnames, which
+        # only describes the membrane/lipid composition.
+        protein_mols_in = []
+        nonprotein_mols_in = []
+
+        for molset in self.mols_in:
+            mol_name = molset[0].getName()
+
+            if mol_name.startswith("PROT"):
+                protein_mols_in.append(molset)
+            else:
+                nonprotein_mols_in.append(molset)
+
         slen = -1
         if self.opts.output.ext == SPDB:
             slen = 4
 
         mols_inp = []
         names_upd = []
-        names_inp = [mol.name for mol in self.mols_in]
-        for j in range(len(self.mols_in)):
+        names_inp = [mol.name for mol in nonprotein_mols_in]
+        for j in range(len(nonprotein_mols_in)):
             for i in range(len(self.opts.molecule.resnames)):
                 is_name_new = self.opts.molecule.resnames[i] not in names_inp
 
                 l = i
                 if is_name_new:
                     l = j
-                    names_upd.append(self.mols_in[j][0].getName())
+                    names_upd.append(nonprotein_mols_in[j][0].getName())
                 if slen == 4:
                     if (
                         is_name_new
                         or self.opts.molecule.resnames[i][:slen]
-                        == self.mols_in[j][0].getName()[:slen]
+                        == nonprotein_mols_in[j][0].getName()[:slen]
                     ):
-                        mols_inp.append(self.mols_in[l])
+                        mols_inp.append(nonprotein_mols_in[l])
                         mols_inp[-1].indx = j
                         break
                 elif (
                     is_name_new
-                    or self.opts.molecule.resnames[i] == self.mols_in[j][0].getName()
+                    or self.opts.molecule.resnames[i]
+                    == nonprotein_mols_in[j][0].getName()
                 ):
-                    mols_inp.append(self.mols_in[l])
+                    mols_inp.append(nonprotein_mols_in[l])
                     mols_inp[-1].indx = j
                     break
 
@@ -862,13 +1012,18 @@ class Generator:
                 self.mols_out.append(new_set)
                 logger.info(f"Added {new_set} to the output list of species")
 
-        if len(self.mols_in) != len(mols_inp):
-            names_inp = [mol.name for mol in self.mols_in]
+        if len(nonprotein_mols_in) != len(mols_inp):
+            names_inp = [mol.name for mol in nonprotein_mols_in]
             raise RuntimeError(
                 f"\n Numbers of read-in {names_inp} and expected distinct molecules "
-                f"{self.opts.molecule.resnames} differ: {len(self.mols_in)} "
+                f"{self.opts.molecule.resnames} differ: {len(nonprotein_mols_in)} "
                 f"=/= {len(mols_inp)}"
             )
+
+        # Append protein molecule sets after the ordered lipid/nonprotein species.
+        # This preserves them for later insertion by _gen_bilayer/_gen_monolayer,
+        # but prevents them from interfering with lipid ordering/fractions.
+        mols_inp.extend(protein_mols_in)
 
         logger.debug(f"Read-in {self.mols_in}")
 
@@ -885,6 +1040,150 @@ class Generator:
                 f"N_atms = {[len(molset[0]) for molset in self.mols_in]}, "
                 f"M_atms = {sum(len(mols) for molset in self.mols_in for mols in molset)}"
             )
+
+    def _target_lipid_count_from_protein_lipid_ratio(
+        self,
+        nproteins: int,
+                    ) -> int | None:
+        """
+        Convert protein:lipid ratio metadata into a target total lipid count.
+
+        The ratio is defined as Nprotein / Nlipid_total. For bilayers,
+        Nlipid_total refers to both leaflets combined, as agreed for the
+        membrane-protein workflow.
+
+        Returns None if no valid protein:lipid ratio is provided.
+        """
+
+        protein_lipid_ratio = getattr(
+            self.opts.input,
+            "protein_lipid_ratio",
+            0.0,
+        )
+
+        if protein_lipid_ratio <= 0.0 or nproteins <= 0:
+            return None
+
+        return max(1, math.ceil(nproteins / protein_lipid_ratio))
+
+    def _count_available_layer_sites(
+        self,
+        nside: int,
+        exclusion_center_xy=None,
+        exclusion_shape: str = "circle",
+        exclusion_radius: float = 0.0,
+        exclusion_half_width: float = 0.0,
+        exclusion_half_height: float = 0.0,
+    ) -> int:
+        """
+        Count lipid lattice sites available in one leaflet/monolayer after
+        applying the protein footprint exclusion.
+        """
+
+        available = 0
+        dmin = self.opts.shape.dmin
+
+        for i in range(nside):
+            for j in range(nside):
+                x = (i + 1) * dmin
+                y = (j + 1) * dmin
+
+                excluded = False
+
+                if exclusion_center_xy is not None:
+                    dx = x - exclusion_center_xy[0]
+                    dy = y - exclusion_center_xy[1]
+
+                    if exclusion_shape == "circle":
+                        excluded = (
+                            exclusion_radius > 0.0
+                            and dx * dx + dy * dy
+                            < exclusion_radius * exclusion_radius
+                        )
+
+                    elif exclusion_shape == "box":
+                        excluded = (
+                            exclusion_half_width > 0.0
+                            and exclusion_half_height > 0.0
+                            and abs(dx) < exclusion_half_width
+                            and abs(dy) < exclusion_half_height
+                        )
+
+                    else:
+                        raise ValueError(
+                            f"Unknown exclusion_shape='{exclusion_shape}'. "
+                            "Use 'circle' or 'box'."
+                        )
+
+                if not excluded:
+                    available += 1
+
+        return available
+
+    def _set_nside_from_protein_lipid_ratio(
+        self,
+        nproteins: int,
+        layer_type: str,
+        exclusion_shape: str,
+        exclusion_radius: float,
+        exclusion_half_width: float,
+        exclusion_half_height: float,
+    ) -> int | None:
+        """
+        If a protein:lipid ratio is provided, choose nside so that the
+        number of available lipid placement sites after protein footprint
+        exclusion is sufficient for the target total lipid count -> VL: updated to 
+        the following: 
+        Returns the target total lipid count so that membrane generation can
+        later place exactly this number of lipids, rather than filling every
+        available site in the enlarged membrane (not a sufficient number of sites 
+        but an exact count).
+        """
+
+        target_lipids = self._target_lipid_count_from_protein_lipid_ratio(
+            nproteins
+        )
+
+        if target_lipids is None:
+            return None # if there is no P:L ratio provided, do not set nside from it
+
+        nleaflets = 2 if layer_type == "bilayer" else 1
+
+        nside = max(1, self.opts.membrane.nside)
+
+        while True:
+            exclusion_center_xy = (
+                0.5 * (nside + 1) * self.opts.shape.dmin,
+                0.5 * (nside + 1) * self.opts.shape.dmin,
+            )
+
+            available_per_leaflet = self._count_available_layer_sites(
+                nside=nside,
+                exclusion_center_xy=exclusion_center_xy,
+                exclusion_shape=exclusion_shape,
+                exclusion_radius=exclusion_radius,
+                exclusion_half_width=exclusion_half_width,
+                exclusion_half_height=exclusion_half_height,
+            )
+
+            available_total = nleaflets * available_per_leaflet
+
+            if available_total >= target_lipids:
+                break
+
+            nside += 1
+
+        logger.info(
+            "Set membrane nside from protein_lipid_ratio: "
+            f"Nprotein={nproteins}, "
+            f"protein_lipid_ratio={self.opts.input.protein_lipid_ratio}, "
+            f"target_lipids={target_lipids}, "
+            f"available_lipid_sites={available_total}, "
+            f"nside={nside}"
+        )
+
+        self.opts.membrane.nside = nside
+        return target_lipids
 
     def _calc_mols_num(self):
         self.mols_distr = [len(mols) for mols in self.mols_out]
@@ -1168,34 +1467,254 @@ class Generator:
         self.writer_handler.update_nmr_suffix(self.mols_total)
 
     def _gen_bilayer(self) -> None:
+
+        # separate lipid and protein molecule sets
+        # lipids will be generated by Layer.make()
+        # proteins will be inserted afterwards one by one
+        protein_molsets = []
+        lipid_mols_in = []
+
+        for mset in self.mols_in:
+
+            mol_name = mset.items[0].name
+
+            # detect protein molecule sets
+            # Supports: PROT1, PROT2, PROT3...
+            if mol_name.startswith("PROT"):
+                protein_molsets.append(mset)
+
+            # everything else is treated as a lipid/template molecule.
+            else:
+                lipid_mols_in.append(mset)
+
+        # Then:
+        # Layer.make()      -> lipids only
+        # Layer.add_protein() -> protein once
+        # if PROT* is included in mols_in, the old logic 
+        # would treat it like a lipid template and potentially 
+        # replicate it. This way instead we keep bilayer generation lipid-only first 
+        # and then we add the protein separately.
+
         shape = Layer(
-            mols_inp=self.mols_in,
+            mols_inp=lipid_mols_in,
             mols_out=self.mols_out,
             nside=self.opts.membrane.nside,
-            layer_type="bilayer",
-            frcs=self.opts.molecule.norm_fracs,
-        )
-        shape.make(
-            zsep=self.opts.membrane.zsep,
-            dmin=self.opts.shape.dmin,
             layer_type="bilayer",
             frcs=self.opts.molecule.norm_fracs,
         )
 
+        exclusion_shape = getattr(self.opts.input, "protein_footprint", "circle")
+        exclusion_radius = 0.0
+        exclusion_half_width = 0.0
+        exclusion_half_height = 0.0
+
+        target_total_mols = None
+        if protein_molsets:
+            # Estimate the projected footprint of the oriented protein(s).
+            # The resulting exclusion geometry is passed to the membrane
+            # builder so that lipids are not placed in regions that will
+            # subsequently be occupied by protein.
+            footprints = [
+                shape.estimate_protein_footprint(
+                    protein_molset=protein_molset,
+                    alpha=self.opts.angle.alpha,
+                    theta=self.opts.angle.theta,
+                    orient_axis="principal",
+                    # Add 1/4 of a lattice spacing as a safety margin around the protein
+                    # footprint. This keeps a clear excluded region after exact P:L
+                    # placement selects only a subset of the available lipid sites.
+                    safety_margin=0.25 * self.opts.shape.dmin,
+                    footprint_shape=exclusion_shape,
+                )
+                for protein_molset in protein_molsets
+            ]
+            exclusion_radius = max(fp["radius"] for fp in footprints)
+            exclusion_half_width = max(fp["half_width"] for fp in footprints)
+            exclusion_half_height = max(fp["half_height"] for fp in footprints)
+
+            # If a protein:lipid ratio was provided, choose a membrane grid
+            # large enough to contain the requested number of lipids after
+            # excluding the protein footprint. The returned target is passed
+            # to Layer.make() so that we place exactly the requested lipid
+            # count rather than filling all available grid sites.
+            target_total_mols = self._set_nside_from_protein_lipid_ratio(
+                nproteins=len(protein_molsets),
+                layer_type="bilayer",
+                exclusion_shape=exclusion_shape,
+                exclusion_radius=exclusion_radius,
+                exclusion_half_width=exclusion_half_width,
+                exclusion_half_height=exclusion_half_height,
+            )
+
+            shape.nside = self.opts.membrane.nside
+
+            if self.opts.output.must_add_suffixes:
+                self.writer_handler = WriterHandler(self.opts)
+
+        exclusion_center_xy = None
+        if (
+            exclusion_radius > 0.0
+            or (exclusion_half_width > 0.0 and exclusion_half_height > 0.0)
+        ):
+            exclusion_center_xy = (
+                0.5 * (self.opts.membrane.nside + 1) * self.opts.shape.dmin,
+                0.5 * (self.opts.membrane.nside + 1) * self.opts.shape.dmin,
+            )
+        
+        shape.make(
+            zsep=self.opts.membrane.zsep,
+            dmin=self.opts.shape.dmin,
+            layer_type="bilayer",
+            mols_inp=lipid_mols_in,
+            mols_out=self.mols_out,
+            frcs=self.opts.molecule.norm_fracs,
+            target_total_mols=target_total_mols, # VL: target_total_mols is None unless protein_lipid_ratio is active.
+                                                 # VL: When set, Layer.make() uses it to limit lipid placement to the
+                                                 # VL: exact requested total.
+            exclusion_center_xy=exclusion_center_xy,
+            exclusion_radius=exclusion_radius,
+            exclusion_shape=exclusion_shape,
+            exclusion_half_width=exclusion_half_width,
+            exclusion_half_height=exclusion_half_height,
+        )
+
+        # Insert all proteins after membrane generation.
+        for protein_molset in protein_molsets:
+            prot_name = protein_molset.items[0].name
+            shape.add_protein(
+                protein_molset=protein_molset,
+                mols_out=self.mols_out,
+                center_xy=True,
+                zshift=self.opts.input.protein_zshift,
+                name=prot_name,
+                alpha=self.opts.angle.alpha,
+                theta=self.opts.angle.theta,
+                orient_axis="principal",
+            )
+
+    # same things for monolayer
     def _gen_monolayer(self) -> None:
+
+        # separate lipid and protein molecule sets
+        # lipids will be generated by Layer.make()
+        # proteins will be inserted afterwards one by one
+        protein_molsets = []
+        lipid_mols_in = []
+
+        for mset in self.mols_in:
+
+            mol_name = mset.items[0].name
+
+            # detect protein molecule sets
+            # Supports: PROT1, PROT2, PROT3...
+            if mol_name.startswith("PROT"):
+                protein_molsets.append(mset)
+
+            # everything else is treated as a lipid/template molecule.
+            else:
+                lipid_mols_in.append(mset)
+
+
         shape = Layer(
-            mols_inp=self.mols_in,
+            mols_inp=lipid_mols_in,
             mols_out=self.mols_out,
             nside=self.opts.membrane.nside,
             layer_type="monolayer",
             frcs=self.opts.molecule.norm_fracs,
         )
+
+        exclusion_shape = getattr(self.opts.input, "protein_footprint", "circle")
+        exclusion_radius = 0.0
+        exclusion_half_width = 0.0
+        exclusion_half_height = 0.0
+
+        target_total_mols = None
+        if protein_molsets:
+            # Estimate the projected footprint of the oriented protein(s).
+            # The resulting exclusion geometry is passed to the membrane
+            # builder so that lipids are not placed in regions that will
+            # subsequently be occupied by protein.
+            footprints = [
+                shape.estimate_protein_footprint(
+                    protein_molset=protein_molset,
+                    alpha=self.opts.angle.alpha,
+                    theta=self.opts.angle.theta,
+                    orient_axis="principal",
+                    safety_margin=0.25 * self.opts.shape.dmin, # Add 1/4 of a lattice spacing as a safety 
+                                                        # margin around the protein footprint.
+                    footprint_shape=exclusion_shape,
+                )
+                for protein_molset in protein_molsets
+            ]
+            exclusion_radius = max(fp["radius"] for fp in footprints)
+            exclusion_half_width = max(fp["half_width"] for fp in footprints)
+            exclusion_half_height = max(fp["half_height"] for fp in footprints)
+
+            # If a protein:lipid ratio was provided, choose a membrane grid
+            # large enough to contain the requested number of lipids after
+            # excluding the protein footprint. The returned target is passed
+            # to Layer.make() so that we place exactly the requested lipid
+            # count rather than filling all available grid sites.
+            target_total_mols =self._set_nside_from_protein_lipid_ratio(
+                nproteins=len(protein_molsets),
+                layer_type="monolayer",
+                exclusion_shape=exclusion_shape,
+                exclusion_radius=exclusion_radius,
+                exclusion_half_width=exclusion_half_width,
+                exclusion_half_height=exclusion_half_height,
+            )
+
+            shape.nside = self.opts.membrane.nside
+
+            if self.opts.output.must_add_suffixes:
+                self.writer_handler = WriterHandler(self.opts)
+
+
+        exclusion_center_xy = None
+        if (
+            exclusion_radius > 0.0
+            or (exclusion_half_width > 0.0 and exclusion_half_height > 0.0)
+        ):
+            exclusion_center_xy = (
+                0.5 * (self.opts.membrane.nside + 1) * self.opts.shape.dmin,
+                0.5 * (self.opts.membrane.nside + 1) * self.opts.shape.dmin,
+            )   
+            
+
+
         shape.make(
             zsep=self.opts.membrane.zsep,
             dmin=self.opts.shape.dmin,
             layer_type="monolayer",
+            mols_inp=lipid_mols_in,
+            mols_out=self.mols_out,
             frcs=self.opts.molecule.norm_fracs,
+            target_total_mols=target_total_mols, # VL: target_total_mols is None unless protein_lipid_ratio is active.
+                                                 # VL: When set, Layer.make() uses it to limit lipid placement to the
+                                                 # VL: exact requested total.
+            exclusion_center_xy=exclusion_center_xy,
+            exclusion_radius=exclusion_radius,
+            exclusion_shape=exclusion_shape,
+            exclusion_half_width=exclusion_half_width,
+            exclusion_half_height=exclusion_half_height,
         )
+
+       # Insert all proteins after membrane generation.
+        for protein_molset in protein_molsets:
+            prot_name = protein_molset.items[0].name
+            shape.add_protein(
+                protein_molset=protein_molset,
+                mols_out=self.mols_out,
+                center_xy=True,
+                zshift=self.opts.input.protein_zshift,
+                name=prot_name,
+                alpha=self.opts.angle.alpha,
+                theta=self.opts.angle.theta,
+                orient_axis="principal",
+            )
+
+
+
 
     def _gen_lattice(self) -> None:
         shape = Lattice(

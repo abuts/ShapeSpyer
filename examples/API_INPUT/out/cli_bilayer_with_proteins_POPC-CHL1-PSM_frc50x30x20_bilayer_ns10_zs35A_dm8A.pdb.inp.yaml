@@ -1,0 +1,63 @@
+angle:
+  alpha: 0.0
+  theta: 0.0
+base:
+  ldpd: 0.1
+  offset: []
+  origin: cog
+  sbuff: 1.0
+density:
+  names:
+  - NONE
+flags:
+  alignz: false
+  fxz: false
+  rev: false
+input:
+  base: inp/POPC-CHOL-PSM_singles
+  ext: .pdb
+  file: inp/POPC-CHOL-PSM_singles.pdb
+  path: .
+lattice:
+  nlatt:
+  - 0
+  - 0
+  - 0
+membrane:
+  nside: 10
+  zsep: 3.5
+molecule:
+  fracs:
+  - - 0.5
+    - 0.3
+    - 0.2
+  mext: []
+  mint: []
+  molids:
+  - 1
+  resnames:
+  - POPC
+  - CHL1
+  - PSM
+output:
+  base: out/cli_bilayer_with_proteins
+  ext: .pdb
+  file: null
+  path: .
+shape:
+  dmin:
+  - 0.8
+  fill: rings0
+  layers:
+  - 2
+  - 1.0
+  - 1.0
+  lring: 3
+  nmols:
+  - 0
+  rmin:
+  - 0.4
+  stype: bilayer
+  turns: 0
+smiles:
+  dbcis: []

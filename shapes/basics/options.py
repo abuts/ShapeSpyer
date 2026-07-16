@@ -1302,6 +1302,12 @@ class InputOptions:
             self._path: str = Defaults.Input.PATH
         self.is_cell = Defaults.Input.IS_CELL
         self.is_waves = Defaults.Input.IS_WAVES
+        self.protein_files: list[str] = []
+        self.protein_zshift: float = 0.0
+        # add storage for json  
+        self.protein_placement_json: str = ""
+        self.protein_lipid_ratio: float = 0.0
+        self.protein_footprint: str = "circle"
 
     @property
     def full_path(self) -> str:
@@ -1676,6 +1682,13 @@ class OptionsSerDes:
                 Keys.Input.FILE: opts.input.file,
                 Keys.Input.BASE: opts.input.base,
                 Keys.Input.EXT: opts.input.ext,
+                Keys.Input.PROTEIN_FILES: opts.input.protein_files,
+                Keys.Input.PROTEIN_ZSHIFT: opts.input.protein_zshift,
+                Keys.Input.PROTEIN_PLACEMENT_JSON: opts.input.protein_placement_json,
+                Keys.Input.PROTEIN_LIPID_RATIO:
+                    opts.input.protein_lipid_ratio,
+                Keys.Input.PROTEIN_FOOTPRINT:
+                    opts.input.protein_footprint,
             },
             Keys.OUTPUT: {
                 Keys.Output.PATH: opts.output.path,
@@ -1788,6 +1801,30 @@ class OptionsSerDes:
         input_ext = input_data.get(Keys.Input.EXT, Defaults.Input.EXT)
         if input_ext is not None:
             opts.input.ext = input_ext
+        protein_files = input_data.get(
+            Keys.Input.PROTEIN_FILES,
+            []
+        )
+        opts.input.protein_files = protein_files
+        protein_zshift = input_data.get(
+            Keys.Input.PROTEIN_ZSHIFT,
+            0.0
+        )
+        opts.input.protein_zshift = float(protein_zshift)
+        opts.input.protein_placement_json = input_data.get(
+        Keys.Input.PROTEIN_PLACEMENT_JSON,
+        ""
+        )
+        opts.input.protein_lipid_ratio = float(input_data.get(
+            Keys.Input.PROTEIN_LIPID_RATIO,
+            0.0,
+            )
+        )
+
+        opts.input.protein_footprint = input_data.get(
+            Keys.Input.PROTEIN_FOOTPRINT,
+            "circle",
+        )   
 
         output = options.get(Keys.OUTPUT, {})
         output_path = output.get(Keys.Output.PATH, Defaults.Output.PATH)

@@ -71,7 +71,33 @@ class Layer(object):
         The *final* set (list) of molecules arranged in a bilayer configuration in XY plane (output)
     frcs : list[float]
         List of fractions for *different* molecules 
-
+    target_total_mols: int
+        Optional total number of lipids to place. This is used when a
+        protein:lipid ratio is provided. The membrane grid may contain
+        more available sites than this, but only target_total_mols sites
+        are populated so the requested lipid count is respected.
+    exclusion_center_xy : float
+        Optional centre of an exclusion region in the membrane plane.
+        Lipid placement sites inside the exclusion region are skipped
+        during membrane construction.
+    exclusion_radius : float
+        Radius (nm) of a circular exclusion region. This is intended
+        to represent the projected footprint of a membrane protein,
+        allowing membrane construction around the protein rather than
+        inserting the protein afterwards and deleting overlapping
+        lipids.
+    exclusion_shape : str    
+        Shape used for the membrane exclusion region. Supported
+        values are "circle" and "box". The default is "circle",
+        which uses the projected radial footprint of the
+        oriented protein. The "box" option uses the axis-aligned
+        XY bounding box of the oriented protein footprint.
+    exclusion_half_width : float
+        Half-width (nm) of a rectangular exclusion region in the
+    membrane XY plane. Used when exclusion_shape == "box".
+    exclusion_half_height : float
+        Half-height (nm) of a rectangular exclusion region in the
+        membrane XY plane. Used when exclusion_shape == "box".
     """
 
     def __init__(
@@ -108,8 +134,19 @@ class Layer(object):
         mols_inp: list = None,
         mols_out: list = None,
         frcs: list = None,
+        target_total_mols=None,
         inv_vec: list = [-1.0, -1.0, -1.0],
-    ):
+        # VL: Reserve a circular region in the membrane plane.
+        # VL: This will later be used to account for the projected
+        # VL: footprint of an oriented membrane protein, avoiding
+        # VL: post-generation lipid deletion and preserving the
+        # VL:requested lipid fractions and protein:lipid ratio.
+        exclusion_center_xy: tuple[float, float] | None = None,
+        exclusion_radius: float = 0.0,
+        exclusion_shape: str = "circle",
+        exclusion_half_width: float = 0.0,
+        exclusion_half_height: float = 0.0,
+        ):
         """
         Takes a minimal set of distinct molecules as input and populates
         a planar Layer instance where molecules are placed so that their 
@@ -129,7 +166,24 @@ class Layer(object):
             List of output molecular sets, each corresponding to the input species (output)
         :param inv_vec:
             List of multiplyers for 3D coordinates in the second layer
-
+        :param exclusion_center_xy:
+            Optional (x, y) coordinates of the center of a circular
+            exclusion region in the membrane plane. Lipid placement
+            sites whose centers fall within the exclusion radius are
+            skipped during monolayer/bilayer construction.
+        :param exclusion_radius:
+            Radius (nm) of the circular exclusion region used to
+            reserve space for an inserted protein. A value <= 0
+            disables exclusion and generates a full membrane.
+        :param exclusion_shape:
+            Shape used for the membrane exclusion region. Supported
+            values are "circle" and "box". The default is "circle".
+        :param exclusion_half_width:
+            Half-width (nm) of a rectangular exclusion region in the
+            membrane XY plane. Used when exclusion_shape == "box".
+        :param exclusion_half_height:
+            Half-height (nm) of a rectangular exclusion region in the
+            membrane XY plane. Used when exclusion_shape == "box".
         :return: None (molecules are appended to ``mols_out`` in-place)
         """
 
@@ -272,9 +326,23 @@ class Layer(object):
 
         logger.info(f"NOTE: Fractions in leaflet 1: {frcs}")
 
+        upper_target_mols = None
+        lower_target_mols = None
+
+        # For bilayers, protein_lipid_ratio is defined using the total lipid
+        # count across both leaflets. Split the requested total between the
+        # two leaflets while preserving the exact total. If the total is odd,
+        # the extra lipid is assigned to the lower leaflet.
+        if target_total_mols is not None:
+            if layer_type == "bilayer":
+                upper_target_mols = target_total_mols // 2
+                lower_target_mols = target_total_mols - upper_target_mols
+            else:
+             upper_target_mols = target_total_mols
+
         # create upper monolayer from single molecule input
         # this relies on full inversion:
-        self.create_monolayer(nside, dmin, 0.0, mols_inp, mols_out, frcs)
+        self.create_monolayer(nside, dmin, 0.0, mols_inp, mols_out, frcs, target_mols=upper_target_mols, exclusion_center_xy=exclusion_center_xy, exclusion_radius=exclusion_radius, exclusion_shape=exclusion_shape, exclusion_half_width=exclusion_half_width, exclusion_half_height=exclusion_half_height,)
         # AB: this works in general:
         # self.create_monolayer(nside, dmin, -offset, mols_inp, mols_out, frcs)
 
@@ -304,7 +372,7 @@ class Layer(object):
 
         # create second layer
         # AB: this relies on full inversion:
-        self.create_monolayer(nside, dmin, 0.0, mols_inp, mols_out, frcs)
+        self.create_monolayer(nside, dmin, 0.0, mols_inp, mols_out, frcs, target_mols=lower_target_mols, exclusion_center_xy=exclusion_center_xy, exclusion_radius=exclusion_radius, exclusion_shape=exclusion_shape, exclusion_half_width=exclusion_half_width, exclusion_half_height=exclusion_half_height,)
 
         # AB: this works in general:
         # self.create_monolayer(nside, dmin, -offset, mols_inp, mols_out, frcs)
@@ -314,93 +382,87 @@ class Layer(object):
 
     # end of make()
 
-    def create_monolayer(self, nside, dmin, offset, mols_inp, mols_out, frcs):
+    def create_monolayer(self, nside, dmin, offset, mols_inp, mols_out, frcs, target_mols=None, exclusion_center_xy=None,
+    exclusion_radius=0.0, exclusion_shape="circle", exclusion_half_width=0.0, exclusion_half_height=0.0,):
+        """ target_mols:
+        Optional number of lipid molecules to place in this leaflet or
+        monolayer. If provided, the available lattice sites are reduced
+        to a compact centred subset before lipid species are assigned."""
         natms = 0
-        total_mols = nside * nside
-        if len(mols_inp) > 1:
-            # If there is more than one molecule type, create a random list of indices 
-            # based on their proportion
-            if frcs is None or len(frcs) == 0:
-                frcs = [1.0 / len(mols_inp)] * len(mols_inp)
-                logger.info(f"using fractions (uniform): {frcs}")
-            else:
-                # ensure flat list
-                # if isinstance(frcs, list) and len(frcs) > 0 and isinstance(frcs[0], list):
-                #     frcs = frcs[0]
-                logger.info(f"using fractions (given): {frcs}")
+        # VL: create a list of all possible placement sites in the XY plane, 
+        # VL: excluding those that fall within the specified exclusion region (if any)
+        all_sites = []
+        for i in range(nside):
+            for j in range(nside):
+                x = (i + 1) * dmin + offset
+                y = (j + 1) * dmin + offset
 
-            # counts that sum exactly to total_mols
-            mol_counts = [round(f * total_mols) for f in frcs]
-            # print(f"Initial mol.counts: {mol_counts}")
-            if mol_counts != total_mols:
-                while sum(mol_counts) < total_mols:
-                    mol_counts[mol_counts.index(max(mol_counts))] += 1
-                # print(f"mol.counts upon plus: {mol_counts}")
-                while sum(mol_counts) > total_mols:
-                    mol_counts[mol_counts.index(max(mol_counts))] -= 1
-                # print(f"mol.counts upon minus: {mol_counts}")
+                if exclusion_center_xy is not None:
+                    dx = x - exclusion_center_xy[0]
+                    dy = y - exclusion_center_xy[1]
 
-            # Create and shuffle a *full-monolayer* index list (not per-row)
-            mol_choices = []
-            for idx, count in enumerate(mol_counts):
-                mol_choices.extend([idx] * count)
+                    # Reserve membrane lattice sites according to the requested
+                    # footprint model. The circular model is the default,
+                    # matching the first-order cylindrical approximation.
+                    # The rectangular model remains available to reduce
+                    # over-exclusion for elongated proteins.
+                    if exclusion_shape == "box":
+                        if (
+                            exclusion_half_width > 0.0
+                            and exclusion_half_height > 0.0
+                            and abs(dx) < exclusion_half_width
+                            and abs(dy) < exclusion_half_height
+                        ):
+                            continue
 
-            # Per-leaflet shuffling
-            random.shuffle(mol_choices)
+                    elif exclusion_shape == "circle":
+                        if (
+                            exclusion_radius > 0.0
+                            and dx * dx + dy * dy < exclusion_radius * exclusion_radius
+                        ):
+                            continue
 
-            # Place molecules on a 2D grid using the shuffled flat indices
-            for flat_idx in range(total_mols):
-                m = mol_choices[flat_idx]
-                i = flat_idx // nside  # row
-                j = flat_idx % nside   # col
-
-                shift = Vec3((i + 1) * dmin + offset, (j + 1) * dmin + offset, 0.0)
-                new_mol = Molecule(mindx=mols_out[m].nitems, aname=mols_inp[m][0].name, atype="output")
-
-                for atom in mols_inp[m][0]:
-                    vec0 = atom.getRvec()
-                    vec2 = vec0 + shift
-                    new_mol.addItem(Atom(aname=atom.name, atype=atom.type, aindx=natms, arvec=Vec3(*vec2)))
-                    natms += 1
-
-                mols_out[m].addItem(new_mol)
-
-        else:  # old routine for one single molecule
-            for m in range(len(mols_inp)):
-                matms = len(mols_inp[m][0])
-                for k in range(nside):
-                    mlast = mols_out[m].nitems
-                    mols_out[m].addItem(Molecule(mindx=mlast, aname=mols_inp[m][0].name, atype="output"))
-                    for i in range(matms):
-                        vec0 = mols_inp[m][0].items[i].getRvec()
-                        vec1 = Vec3((k + 1) * dmin + offset, offset, 0.0)
-                        vec2 = vec0 + vec1
-                        mols_out[m].items[mlast].addItem(
-                            Atom(aname=mols_inp[m][0].items[i].name,
-                                 atype=mols_inp[m][0].items[i].type,
-                                 aindx=natms,
-                                 arvec=Vec3(*vec2))
+                    else:
+                        raise ValueError(
+                            f"Unknown exclusion_shape='{exclusion_shape}'. "
+                            "Use 'box' or 'circle'."
                         )
-                        natms += 1
-                    for k1 in range(nside - 1):
-                        mlast = mols_out[m].nitems
-                        mols_out[m].addItem(Molecule(mindx=mlast, aname=mols_inp[m][0].name, atype="output"))
-                        for i in range(matms):
-                            vec0 = mols_inp[m][0].items[i].getRvec()
-                            vec1 = Vec3((k + 1) * dmin + offset, (k1 + 1) * dmin + offset, 0.0)
-                            vec2 = vec0 + vec1
-                            mols_out[m].items[mlast].addItem(
-                                Atom(aname=mols_inp[m][0].items[i].name,
-                                     atype=mols_inp[m][0].items[i].type,
-                                     aindx=natms,
-                                     arvec=Vec3(*vec2))
-                            )
-                            natms += 1
-    # end of create_monolayer()
 
-    def create_monolayer0(self, nside, dmin, offset, mols_inp, mols_out, frcs):
-        natms = 0
-        total_mols = nside * nside
+                all_sites.append((i, j))
+
+        # The nside calculation ensures that enough sites exist, but it may
+        # leave more sites than required because nside is discrete and square.
+        # When an exact lipid count is requested, select only target_mols
+        # available sites. We choose the sites closest to the membrane centre
+        # so the resulting patch remains compact and centred around the
+        # protein footprint.
+        if target_mols is not None:
+            if target_mols > len(all_sites):
+                raise ValueError(
+                    f"Requested {target_mols} lipids but only "
+            f"{len(all_sites)} placement sites are available."
+             )
+
+            # Keep a compact membrane patch centred on the membrane/grid centre.
+            # all_sites stores grid indices (i, j), not physical coordinates, so
+            # convert each site back to its XY coordinate before computing the
+            # distance. The protein footprint exclusion has already removed
+            # overlapping sites; this step only chooses which remaining sites are
+            # kept to satisfy the exact lipid count.
+            cx = 0.5 * (self.nside + 1) * dmin
+            cy = 0.5 * (self.nside + 1) * dmin
+
+            all_sites = sorted(
+                all_sites,
+                key=lambda site: (
+                    ((site[0] + 1) * dmin + offset - cx) ** 2
+                    + ((site[1] + 1) * dmin + offset - cy) ** 2
+                ),
+            )[:target_mols] # take the first target_mols sites after sorting by distance to the centre
+
+        total_mols = len(all_sites) # fractions are applied to the actual available sites after footprint exclusion
+                                    # So the lipid fractions are respected among placed lipids.
+
         if frcs is None:
             frcs = [1 / len(mols_inp)] * len(mols_inp)
 
@@ -420,13 +482,10 @@ class Layer(object):
 
             # Generate monolayer with randomised molecule types based on fracs
             mol_index = 0
-            for mol_index in range(total_mols):
+            for mol_index, (i, j) in enumerate(all_sites):
                 m = mol_choices[mol_index]
 
-                # Compute grid position from flat index
-                i = mol_index // nside
-                j = mol_index % nside
-
+                # Compute grid position from allowed site list
                 shift = Vec3((i + 1) * dmin + offset, (j + 1) * dmin + offset, 0.0)
 
                 new_mol = Molecule(mindx=mols_out[m].nitems, aname=mols_inp[m][0].name, atype="output")
@@ -488,5 +547,368 @@ class Layer(object):
                             natms += 1
 
     # end of create_monolayer0()
+
+    def estimate_protein_exclusion_radius(
+        self,
+        protein_molset,
+        alpha=0.0,
+        theta=90.0,
+        orient_axis="principal",
+        safety_margin=0.0,
+    ):
+        """
+        Estimate the projected membrane footprint of an oriented protein.
+
+        The protein is copied and rotated using the same orientation
+        parameters employed during membrane-protein construction. The
+        maximum radial distance of any atom from the projected XY centre
+        is used to define a circular exclusion region.
+
+        This circular footprint is a first-order approximation intended
+        to reserve membrane area before lipid placement. Although it may
+        overestimate the excluded area for elongated proteins, it avoids
+        the need to remove overlapping lipids after membrane generation
+        and provides the foundation for future protein:lipid ratio
+        controlled membrane sizing.
+        """
+
+        if protein_molset is None or len(protein_molset) == 0:
+            raise ValueError("protein_molset is empty")
+
+        protein_in = protein_molset[0]
+
+        protein = Molecule(
+            mindx=protein_in.indx,
+            aname=protein_in.name,
+            atype=protein_in.type,
+        )
+
+        for atom in protein_in:
+            protein.addItem(
+                Atom(
+                    aname=atom.name,
+                    atype=atom.type,
+                    aindx=atom.indx,
+                    arvec=Vec3(
+                        atom.rvec[0],
+                        atom.rvec[1],
+                        atom.rvec[2],
+                    ),
+                )
+            )
+
+        if orient_axis == "principal":
+            protein.rotatePrincipalAxisTo(alpha=alpha, theta=theta)
+
+        elif orient_axis == "bone":
+            protein.rotateBoneTo(alpha=alpha, theta=theta)
+
+        elif orient_axis in (None, "none"):
+            pass
+
+        else:
+            raise ValueError(
+                f"Unknown orient_axis='{orient_axis}'. "
+                "Use 'principal', 'bone', or 'none'."
+            )
+
+        xs = [atom.rvec[0] for atom in protein]
+        ys = [atom.rvec[1] for atom in protein]
+
+        cx = 0.5 * (min(xs) + max(xs))
+        cy = 0.5 * (min(ys) + max(ys))
+
+        # Determine the smallest circle centred on the projected protein
+        # centre that encloses all protein atoms in the XY plane.
+        radius = 0.0
+        for atom in protein:
+            dx = atom.rvec[0] - cx
+            dy = atom.rvec[1] - cy
+            radius = max(radius, (dx * dx + dy * dy) ** 0.5)
+
+        # TODO:
+        # Extend circular footprint approximation with a more efficient
+        # projected geometry for elongated membrane proteins. The 
+        # current implementation may overestimate excluded membrane area.
+
+        return radius + safety_margin 
+    
+    def estimate_protein_footprint(
+        self,
+        protein_molset,
+        alpha=0.0,
+        theta=90.0,
+        orient_axis="principal",
+        safety_margin=0.0,
+        footprint_shape="circle",
+    ):
+        """
+        Estimate the projected membrane footprint of an oriented protein.
+        The protein is copied and oriented using the same alpha/theta
+        convention used during protein insertion. Its projection onto
+        the membrane XY plane is then approximated either by an
+        axis-aligned bounding box or by a circular radius.
+
+        The circular footprint is the default and corresponds to the
+        first-order cylindrical approximation. The box footprint can
+        be used to reduce excessive lipid exclusion for elongated
+        proteins.
+        """
+
+        if protein_molset is None or len(protein_molset) == 0:
+            raise ValueError("protein_molset is empty")
+
+        protein_in = protein_molset[0]
+
+        protein = Molecule(
+            mindx=protein_in.indx,
+            aname=protein_in.name,
+            atype=protein_in.type,
+        )
+
+        for atom in protein_in:
+            protein.addItem(
+                Atom(
+                    aname=atom.name,
+                    atype=atom.type,
+                    aindx=atom.indx,
+                    arvec=Vec3(atom.rvec[0], atom.rvec[1], atom.rvec[2]),
+                    )
+                )
+            
+
+        if orient_axis == "principal":
+            protein.rotatePrincipalAxisTo(alpha=alpha, theta=theta)
+        elif orient_axis == "bone":
+            protein.rotateBoneTo(alpha=alpha, theta=theta)
+        elif orient_axis in (None, "none"):
+            pass
+        else:
+            raise ValueError(
+                f"Unknown orient_axis='{orient_axis}'. "
+                "Use 'principal', 'bone', or 'none'."
+            )
+
+        xs = [atom.rvec[0] for atom in protein]
+        ys = [atom.rvec[1] for atom in protein]
+
+        xmin = min(xs)
+        xmax = max(xs)
+        ymin = min(ys)
+        ymax = max(ys)
+
+        cx = 0.5 * (xmin + xmax)
+        cy = 0.5 * (ymin + ymax)
+
+        half_width = 0.5 * (xmax - xmin) + safety_margin
+        half_height = 0.5 * (ymax - ymin) + safety_margin
+
+        # Circular approximation retained for compact/cylindrical
+        # proteins and for comparison with the earlier implementation.
+        radius = 0.0
+        for atom in protein:
+            dx = atom.rvec[0] - cx
+            dy = atom.rvec[1] - cy
+            radius = max(radius, (dx * dx + dy * dy) ** 0.5)
+        radius += safety_margin
+
+        return {
+            "shape": footprint_shape,
+            "center_xy": (cx, cy),
+            "radius": radius,
+            "half_width": half_width,
+            "half_height": half_height,
+        } 
+
+    def add_protein(
+        self,
+        protein_molset,
+        mols_out,
+        center_xy=True,
+        zshift=0.0,
+        name="PROT",
+        alpha=0.0,
+        theta=90.0,
+        orient_axis="principal",
+    ):
+        """
+        takes a protein MoleculeSet, inserts one protein molecule into 
+        generated mols_out, centers it in XY relative to the generated 
+        membrane, applies a user-controlled zshift, preserves atom/residue 
+        data, rebuilds protein residues after insertion. This way
+        proteins are not replicated like lipids during bilayer generation, 
+        and exactly one protein is inserted after the membrane is built.
+
+        Parameters
+        ----------
+        protein_molset
+            MoleculeSet containing the protein molecule.
+        mols_out
+            Existing output MoleculeSet list from Layer.make().
+        center_xy
+            If True, move protein XY center to the layer XY center.
+        zshift
+            Shift protein along z relative to the membrane midplane.
+            zshift = 0 places the protein center at the membrane center.
+        name
+            Output molecule-set name for the protein.
+        """
+
+        # make sure that protein input exists
+        if protein_molset is None or len(protein_molset) == 0:
+            raise ValueError("protein_molset is empty")
+
+        # get the first molecule from the protein MolSet
+        protein = protein_molset[0]
+
+        # work on a copy so the input protein template is not permanently modified
+        protein_in = protein_molset[0]
+
+        protein = Molecule(
+            mindx=protein_in.indx,
+            aname=protein_in.name,
+            atype=protein_in.type,
+        )
+
+        for atom in protein_in:
+            new_atom = Atom(
+                aname=atom.name,
+                atype=atom.type,
+                aindx=atom.indx,
+                arvec=Vec3(
+                    atom.rvec[0],
+                    atom.rvec[1],
+                    atom.rvec[2],
+                ),
+            )
+
+            if hasattr(atom, "resname"):
+                new_atom.resname = atom.resname
+            if hasattr(atom, "resid"):
+                new_atom.resid = atom.resid
+            if hasattr(atom, "chainid"):
+                new_atom.chainid = atom.chainid
+            if hasattr(atom, "pdb_index"):
+                new_atom.pdb_index = atom.pdb_index
+            if hasattr(atom, "gro_index"):
+                new_atom.gro_index = atom.gro_index
+
+            protein.addItem(new_atom)
+
+        if hasattr(protein, "build_residues"):
+            protein.build_residues()
+
+        # orientation choice
+        if orient_axis == "principal":
+            protein.rotatePrincipalAxisTo(alpha=alpha, theta=theta)
+
+        elif orient_axis == "bone":
+            protein.rotateBoneTo(alpha=alpha, theta=theta)
+
+        elif orient_axis in (None, "none"):
+            pass
+
+        else:
+            raise ValueError(
+                f"Unknown orient_axis='{orient_axis}'. "
+                "Use 'principal', 'bone', or 'none'."
+            )
+
+        # Determine current layer XY extent from output lipid molecules, to center the protein. Determine also the zs for protein shift along z.
+        xs = []
+        ys = []
+        zs = []
+        for mset in mols_out: # loop over lipid molecule sets: POPC, CHL1, PSM...
+            for mol in mset:  # loop over each molecule in that set
+                for atom in mol:  # loop over atoms in each molecule
+                    xs.append(atom.rvec[0])
+                    ys.append(atom.rvec[1])
+                    zs.append(atom.rvec[2])
+
+
+        # if there are no lipid coordinates, we can't place the protein
+        if len(xs) == 0:
+            raise ValueError("mols_out is empty; build the layer before adding protein")
+        # compute membrane center in XYZ using the bounding box
+        layer_cx = 0.5 * (min(xs) + max(xs))
+        layer_cy = 0.5 * (min(ys) + max(ys))
+        layer_cz = 0.5 * (min(zs) + max(zs))
+
+        # compute protein geometric center
+        px = [atom.rvec[0] for atom in protein]
+        py = [atom.rvec[1] for atom in protein]
+        pz = [atom.rvec[2] for atom in protein]
+
+        prot_cx = 0.5 * (min(px) + max(px))
+        prot_cy = 0.5 * (min(py) + max(py))
+
+        # compute translation needed to place protein at membrane center in XY.
+        # z is controlled only by the user-provided zshift.
+        dx = layer_cx - prot_cx if center_xy else 0.0
+        dy = layer_cy - prot_cy if center_xy else 0.0
+        dz = layer_cz + zshift
+
+        # find / create output MoleculeSet for protein
+        prot_out = None
+        # check whether an output MolSet called PROT already exists
+        for mset in mols_out:
+            if mset.name == name:
+                prot_out = mset
+                break
+        # if it doesn't exist, create a new output MolSet for the protein
+        if prot_out is None:
+            prot_out = MoleculeSet(len(mols_out), 0, sname=name, stype="output")
+            mols_out.append(prot_out)
+
+        # create a new output Molecule for the inserted protein.
+        # We do not directly reuse the input protein object, because we need
+        # translated coordinates.
+        new_mol = Molecule(
+            mindx=prot_out.nitems,
+            aname=name,
+            atype="output",
+        )
+
+        # compute the next atom index after all atoms already in mols_out
+        natms = sum(len(mol) for mset in mols_out for mol in mset)
+
+        # copy every protein atom into the new molecule with translated coordinates.
+        for atom in protein:
+            new_atom = Atom(
+                aname=atom.name,
+                atype=atom.type,
+                aindx=natms,
+                arvec=Vec3(
+                    atom.rvec[0] + dx,
+                    atom.rvec[1] + dy,
+                    atom.rvec[2] + dz,
+                ),
+            )
+
+            # preserve protein residue metadata
+            if hasattr(atom, "resname"):
+                new_atom.resname = atom.resname
+            if hasattr(atom, "resid"):
+                new_atom.resid = atom.resid
+            if hasattr(atom, "chainid"):
+                new_atom.chainid = atom.chainid
+            if hasattr(atom, "pdb_index"):
+                new_atom.pdb_index = atom.pdb_index
+
+            # add copied atom to the translated protein molecule
+            new_mol.addItem(new_atom)
+            # increment atom index
+            natms += 1
+
+        # rebuild residue hierarchy on the translated protein molecule.
+        # This recreates:
+        # PROT molecule -> LEU 1, SER 2, ...
+        if hasattr(new_mol, "build_residues"):
+            new_mol.build_residues()
+        # add the translated protein molecule to the output protein MolSet
+        prot_out.addItem(new_mol)
+        # return the output protein MolSet
+        return prot_out
+
 
 # end of class Layer(object)

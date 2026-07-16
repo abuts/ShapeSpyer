@@ -395,7 +395,6 @@ class BallStructure(DiscreteStructure):
 
         self._options.shape.fill = self.fill
 
-        self._options.shape.layers.quantity = len(self.layers)
         fracs = []
         dmins = []
         rmins = []
@@ -403,17 +402,24 @@ class BallStructure(DiscreteStructure):
             fracs.append(layer.fractions.as_list())
             dmins.append(layer.dmin)
             rmins.append(layer.rmin)
-        self._options.shape.layers.rmin_scaling = self.layers.rmin_scaling
-        self._options.shape.layers.dmin_scaling = self.layers.dmin_scaling
-        self._options.molecule.fracs = fracs
-        if rmins and None not in rmins:
-            self._options.shape.rmin = rmins
-        else:
-            self._options.shape.rmin = self.rmin
+        # AK: set dmin before rmin (rmin clamps against dmin), and both before
+        # AK: layers so the layers setter reconciles against the correct per-layer
+        # AK: counts (assign layers as a whole value, not by mutating its fields,
+        # AK: as there is no validation cascade anymore)
         if dmins and None not in dmins:
             self._options.shape.dmin = dmins
         else:
             self._options.shape.dmin = self.dmin
+        if rmins and None not in rmins:
+            self._options.shape.rmin = rmins
+        else:
+            self._options.shape.rmin = self.rmin
+        self._options.shape.layers = [
+            len(self.layers),
+            self.layers.dmin_scaling,
+            self.layers.rmin_scaling,
+        ]
+        self._options.molecule.fracs = fracs
 
         self._options.flags.fxz = self.fxz
         self._options.flags.rev = self.rev
@@ -505,7 +511,6 @@ class VesicleStructure(DiscreteStructure):
 
         self._options.shape.fill = self.fill
 
-        self._options.shape.layers.quantity = len(self.lamellae) * 2
         fracs = []
         dmins = []
         rmins = []
@@ -513,17 +518,24 @@ class VesicleStructure(DiscreteStructure):
             fracs.append(leaflet.fractions.as_list())
             dmins.append(leaflet.dmin)
             rmins.append(leaflet.rmin)
-        self._options.shape.layers.rmin_scaling = self.lamellae.rmin_scaling
-        self._options.shape.layers.dmin_scaling = self.lamellae.dmin_scaling
-        self._options.molecule.fracs = fracs
-        if rmins and None not in rmins:
-            self._options.shape.rmin = rmins
-        else:
-            self._options.shape.rmin = self.rmin
+        # AK: set dmin before rmin (rmin clamps against dmin), and both before
+        # AK: layers so the layers setter reconciles against the correct per-layer
+        # AK: counts (assign layers as a whole value, not by mutating its fields,
+        # AK: as there is no validation cascade anymore)
         if dmins and None not in dmins:
             self._options.shape.dmin = dmins
         else:
             self._options.shape.dmin = self.dmin
+        if rmins and None not in rmins:
+            self._options.shape.rmin = rmins
+        else:
+            self._options.shape.rmin = self.rmin
+        self._options.shape.layers = [
+            len(self.lamellae) * 2,
+            self.lamellae.dmin_scaling,
+            self.lamellae.rmin_scaling,
+        ]
+        self._options.molecule.fracs = fracs
 
         self._options.flags.fxz = self.fxz
         self._options.flags.rev = not self.rev

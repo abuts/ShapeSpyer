@@ -342,9 +342,9 @@ class CONFIGFile(ioFile):
 
         # AB: since CellParameters is passed as an attribute above
         # AB: one can convert CellParameters into a matrix (see its to_matrix method)
-        self._fio.write('{0:16.8f}{1:16.8f}{2:16.8f}\n'.format(dims[0], 0.0, 0.0))
-        self._fio.write('{0:16.8f}{1:16.8f}{2:16.8f}\n'.format(0.0, dims[1], 0.0))
-        self._fio.write('{0:16.8f}{1:16.8f}{2:16.8f}\n'.format(0.0, 0.0, dims[2]))
+        self._fio.write('{0:16.8f}{1:16.8f}{2:16.8f}\n'.format(round(dims[0], 8), 0.0, 0.0))
+        self._fio.write('{0:16.8f}{1:16.8f}{2:16.8f}\n'.format(0.0, round(dims[1], 8), 0.0))
+        self._fio.write('{0:16.8f}{1:16.8f}{2:16.8f}\n'.format(0.0, 0.0, round(dims[2], 8)))
 
         nlines = 5
 
@@ -384,8 +384,8 @@ class CONFIGFile(ioFile):
                     natms += 1
                     # rounds tiny negative coordinates up to zero: avoids printing -0.0
                     rvec = [
-                        0.0 if abs(elem) < TINY else elem
-                        for elem in mols[m][k][i].rvec
+                        0.0 if abs(rc) < TINY else round(rc, 8)
+                        for rc in mols[m][k][i].rvec
                     ] 
                     line = "{0:8s}        {1:d}\n".format(mols[m][k][i].name, natms)
                     self._fio.write(line)

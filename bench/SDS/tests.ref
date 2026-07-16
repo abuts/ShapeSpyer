@@ -154,6 +154,9 @@ removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i SDS-single2.gro -o CLI_SDS-single2 -x .gro -r SDS -s ves -l 15 --fxz # > SDS-single2.log
 
+WARNING! options.py.layers::
+    NOTE: Resetting Layers -> [2, 1.0, 1.0] (due to shape type ves)
+
 Looking for pattern: 'CLI_SDS-single2_SDS*.gro' =?= CLI_SDS-single2_SDS*.gro ...
 CONFOUT = CLI_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz.gro
 SUFFIX = SDS_ves_nmr532_lr15_cr11.94A_fxz.gro
@@ -174,6 +177,9 @@ removed 'YAML_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz.gro.yaml'
 removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i SDS-single2.gro -o CLI_SDS-single2 -x .gro -r SDS -s ves -l 15 --fxz --rev # > SDS-single2.log
+
+WARNING! options.py.layers::
+    NOTE: Resetting Layers -> [2, 1.0, 1.0] (due to shape type ves)
 
 Looking for pattern: 'CLI_SDS-single2_SDS*.gro' =?= CLI_SDS-single2_SDS*.gro ...
 CONFOUT = CLI_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz_rev.gro
@@ -196,6 +202,9 @@ removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i SDS-single2.gro -o CLI_SDS-single2 -x .gro -r SDS -s ves -l 15 --fxz --rev --fill rings # > SDS-single2.log
 
+WARNING! options.py.layers::
+    NOTE: Resetting Layers -> [2, 1.0, 1.0] (due to shape type ves)
+
 Looking for pattern: 'CLI_SDS-single2_SDS*.gro' =?= CLI_SDS-single2_SDS*.gro ...
 CONFOUT = CLI_SDS-single2_SDS_ves_nmx551_lr15_cr11.94A_fxz_rev.gro
 SUFFIX = SDS_ves_nmx551_lr15_cr11.94A_fxz_rev.gro
@@ -216,6 +225,9 @@ removed 'YAML_SDS-single2_SDS_ves_nmx551_lr15_cr11.94A_fxz_rev.gro.yaml'
 removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i SDS-single2.gro -o CLI_SDS-single2 -x .gro -r SDS -s ves --rmin 1.275 --fxz --fill fibo # > SDS-single2.log
+
+WARNING! options.py.layers::
+    NOTE: Resetting Layers -> [2, 1.0, 1.0] (due to shape type ves)
 
 Looking for pattern: 'CLI_SDS-single2_SDS*.gro' =?= CLI_SDS-single2_SDS*.gro ...
 CONFOUT = CLI_SDS-single2_SDS_ves_nmf456_cr12.75A_fxz.gro
@@ -511,6 +523,9 @@ removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -r SDS -s ves -l 16 --fxz --rev # > SO4C12_smiles_az.log
 
+WARNING! options.py.layers::
+    NOTE: Resetting Layers -> [2, 1.0, 1.0] (due to shape type ves)
+
 Looking for pattern: 'CLI_SO4C12_smiles_az_SDS*.gro' =?= CLI_SO4C12_smiles_az_SDS*.gro ...
 CONFOUT = CLI_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.gro
 SUFFIX = SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.gro
@@ -531,6 +546,9 @@ removed 'YAML_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.gro.yaml'
 removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -r SDS -s ves -l 16 --fxz --mint=0 --mext=38 # > SO4C12_smiles_az.log
+
+WARNING! options.py.layers::
+    NOTE: Resetting Layers -> [2, 1.0, 1.0] (due to shape type ves)
 
 Looking for pattern: 'CLI_SO4C12_smiles_az_SDS*.gro' =?= CLI_SO4C12_smiles_az_SDS*.gro ...
 CONFOUT = CLI_SO4C12_smiles_az_SDS_mi0_mx38_ves_nmr644_lr16_cr12.73A_fxz.gro
@@ -553,6 +571,9 @@ removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -r SDS -s ves -l 16 --fxz # > SO4C12_smiles_az.log
 
+WARNING! options.py.layers::
+    NOTE: Resetting Layers -> [2, 1.0, 1.0] (due to shape type ves)
+
 Looking for pattern: 'CLI_SO4C12_smiles_az_SDS*.gro' =?= CLI_SO4C12_smiles_az_SDS*.gro ...
 CONFOUT = CLI_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz.gro
 SUFFIX = SDS_ves_nmr644_lr16_cr12.73A_fxz.gro
@@ -573,6 +594,9 @@ removed 'YAML_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz.gro.yaml'
 removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -r SDS -s ves -l 16 --fxz --mint=38 --mext=0 # > SO4C12_smiles_az.log
+
+WARNING! options.py.layers::
+    NOTE: Resetting Layers -> [2, 1.0, 1.0] (due to shape type ves)
 
 Looking for pattern: 'CLI_SO4C12_smiles_az_SDS*.gro' =?= CLI_SO4C12_smiles_az_SDS*.gro ...
 CONFOUT = CLI_SO4C12_smiles_az_SDS_mi38_mx0_ves_nmr644_lr16_cr12.73A_fxz.gro
@@ -751,6 +775,9 @@ removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -r SDS -s ves --rmin 1.274 --fxz # > SO4C12_smiles_az.log
 
+WARNING! options.py.layers::
+    NOTE: Resetting Layers -> [2, 1.0, 1.0] (due to shape type ves)
+
 Looking for pattern: 'CLI_SO4C12_smiles_az_SDS*.gro' =?= CLI_SO4C12_smiles_az_SDS*.gro ...
 CONFOUT = CLI_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.74A_fxz.gro
 SUFFIX = SDS_ves_nmr644_lr16_cr12.74A_fxz.gro
@@ -772,12 +799,27 @@ removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -r SDS -s ves --rmin=[1.274,3.4033] --dmin=[0.5,0.6] --fxz --rev # > SO4C12_smiles_az.log
 
+WARNING! options.py.layers::
+    NOTE: Resetting Layers -> [2, 1.0, 1.0] (due to Nmols, Dmin or Rmin given explicitly)
+
+WARNING! options.py.layers::
+    NOTE: Resetting Layers -> [2, -1.0, 1.0] (due to Dmin = [0.5, 0.6] given explicitly)
+
+WARNING! options.py.layers::
+    NOTE: Resetting Layers -> [2, -1.0, -1.0] (due to Rmin = [1.274, 3.4033] given explicitly)
+
 Looking for pattern: 'CLI_SO4C12_smiles_az_SDS*.gro' =?= CLI_SO4C12_smiles_az_SDS*.gro ...
 CONFOUT = CLI_SO4C12_smiles_az_SDS_ves_nmr458_lr16_cr12.74-34.03A_dm5-6A_fxz_rev.gro
 SUFFIX = SDS_ves_nmr458_lr16_cr12.74-34.03A_dm5-6A_fxz_rev.gro
 'inp/SO4C12_smiles_az_SDS_ves_nmr458_lr16_cr12.74-34.03A_dm5-6A_fxz_rev.gro.inp.yaml' -> './SO4C12_smiles_az_SDS_ves_nmr458_lr16_cr12.74-34.03A_dm5-6A_fxz_rev.gro.inp.yaml'
 
 > shape -v -y SO4C12_smiles_az_SDS_ves_nmr458_lr16_cr12.74-34.03A_dm5-6A_fxz_rev.gro.inp.yaml # > YAML_SO4C12_smiles_az_SDS_ves_nmr458_lr16_cr12.74-34.03A_dm5-6A_fxz_rev.gro.log
+
+WARNING! options.py.layers::
+    NOTE: Resetting Layers -> [2, -1.0, 1.0] (due to Dmin = [0.5, 0.6] given explicitly)
+
+WARNING! options.py.layers::
+    NOTE: Resetting Layers -> [2, -1.0, -1.0] (due to Rmin = [1.274, 3.4033] given explicitly)
 renamed 'SO4C12_smiles_az_SDS_ves_nmr458_lr16_cr12.74-34.03A_dm5-6A_fxz_rev.gro.inp.yaml' -> 'YAML_SO4C12_smiles_az_SDS_ves_nmr458_lr16_cr12.74-34.03A_dm5-6A_fxz_rev.gro.inp.yaml'
 
 TEST PASSED
@@ -793,12 +835,27 @@ removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -r SDS -s ves --rmin=[1.274,3.4033] --dmin=[0.5,0.6] --fxz --rev --fill=fibo # > SO4C12_smiles_az.log
 
+WARNING! options.py.layers::
+    NOTE: Resetting Layers -> [2, 1.0, 1.0] (due to Nmols, Dmin or Rmin given explicitly)
+
+WARNING! options.py.layers::
+    NOTE: Resetting Layers -> [2, -1.0, 1.0] (due to Dmin = [0.5, 0.6] given explicitly)
+
+WARNING! options.py.layers::
+    NOTE: Resetting Layers -> [2, -1.0, -1.0] (due to Rmin = [1.274, 3.4033] given explicitly)
+
 Looking for pattern: 'CLI_SO4C12_smiles_az_SDS*.gro' =?= CLI_SO4C12_smiles_az_SDS*.gro ...
 CONFOUT = CLI_SO4C12_smiles_az_SDS_ves_nmf369_cr12.74-34.03A_dm5-6A_fxz_rev.gro
 SUFFIX = SDS_ves_nmf369_cr12.74-34.03A_dm5-6A_fxz_rev.gro
 'inp/SO4C12_smiles_az_SDS_ves_nmf369_cr12.74-34.03A_dm5-6A_fxz_rev.gro.inp.yaml' -> './SO4C12_smiles_az_SDS_ves_nmf369_cr12.74-34.03A_dm5-6A_fxz_rev.gro.inp.yaml'
 
 > shape -v -y SO4C12_smiles_az_SDS_ves_nmf369_cr12.74-34.03A_dm5-6A_fxz_rev.gro.inp.yaml # > YAML_SO4C12_smiles_az_SDS_ves_nmf369_cr12.74-34.03A_dm5-6A_fxz_rev.gro.log
+
+WARNING! options.py.layers::
+    NOTE: Resetting Layers -> [2, -1.0, 1.0] (due to Dmin = [0.5, 0.6] given explicitly)
+
+WARNING! options.py.layers::
+    NOTE: Resetting Layers -> [2, -1.0, -1.0] (due to Rmin = [1.274, 3.4033] given explicitly)
 renamed 'SO4C12_smiles_az_SDS_ves_nmf369_cr12.74-34.03A_dm5-6A_fxz_rev.gro.inp.yaml' -> 'YAML_SO4C12_smiles_az_SDS_ves_nmf369_cr12.74-34.03A_dm5-6A_fxz_rev.gro.inp.yaml'
 
 TEST PASSED
@@ -856,12 +913,18 @@ removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -r SDS -s ves --layers 3 --rmin 1.274 --dmin [0.5,0.55,0.6] --fxz # > SO4C12_smiles_az.log
 
+WARNING! options.py.layers::
+    NOTE: Resetting Layers -> [3, -1.0, 1.0] (due to Dmin = [0.5, 0.55, 0.6] given explicitly)
+
 Looking for pattern: 'CLI_SO4C12_smiles_az_SDS*.gro' =?= CLI_SO4C12_smiles_az_SDS*.gro ...
 CONFOUT = CLI_SO4C12_smiles_az_SDS_ves_nmr1608_ml3_cr12.74A_dm5-5.5-6A_fxz.gro
 SUFFIX = SDS_ves_nmr1608_ml3_cr12.74A_dm5-5.5-6A_fxz.gro
 'inp/SO4C12_smiles_az_SDS_ves_nmr1608_ml3_cr12.74A_dm5-5.5-6A_fxz.gro.inp.yaml' -> './SO4C12_smiles_az_SDS_ves_nmr1608_ml3_cr12.74A_dm5-5.5-6A_fxz.gro.inp.yaml'
 
 > shape -v -y SO4C12_smiles_az_SDS_ves_nmr1608_ml3_cr12.74A_dm5-5.5-6A_fxz.gro.inp.yaml # > YAML_SO4C12_smiles_az_SDS_ves_nmr1608_ml3_cr12.74A_dm5-5.5-6A_fxz.gro.log
+
+WARNING! options.py.layers::
+    NOTE: Resetting Layers -> [3, -1.0, 1.0] (due to Dmin = [0.5, 0.55, 0.6] given explicitly)
 renamed 'SO4C12_smiles_az_SDS_ves_nmr1608_ml3_cr12.74A_dm5-5.5-6A_fxz.gro.inp.yaml' -> 'YAML_SO4C12_smiles_az_SDS_ves_nmr1608_ml3_cr12.74A_dm5-5.5-6A_fxz.gro.inp.yaml'
 
 TEST PASSED
@@ -877,12 +940,18 @@ removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -r SDS -s ves --layers 3 --rmin [1.274,3.033,5.5326] --fxz --rev # > SO4C12_smiles_az.log
 
+WARNING! options.py.layers::
+    NOTE: Resetting Layers -> [3, 1.0, -1.0] (due to Rmin = [1.274, 3.033, 5.5326] given explicitly)
+
 Looking for pattern: 'CLI_SO4C12_smiles_az_SDS*.gro' =?= CLI_SO4C12_smiles_az_SDS*.gro ...
 CONFOUT = CLI_SO4C12_smiles_az_SDS_ves_nmr2021_ml3_cr12.74-30.33-55.33A_fxz_rev.gro
 SUFFIX = SDS_ves_nmr2021_ml3_cr12.74-30.33-55.33A_fxz_rev.gro
 'inp/SO4C12_smiles_az_SDS_ves_nmr2021_ml3_cr12.74-30.33-55.33A_fxz_rev.gro.inp.yaml' -> './SO4C12_smiles_az_SDS_ves_nmr2021_ml3_cr12.74-30.33-55.33A_fxz_rev.gro.inp.yaml'
 
 > shape -v -y SO4C12_smiles_az_SDS_ves_nmr2021_ml3_cr12.74-30.33-55.33A_fxz_rev.gro.inp.yaml # > YAML_SO4C12_smiles_az_SDS_ves_nmr2021_ml3_cr12.74-30.33-55.33A_fxz_rev.gro.log
+
+WARNING! options.py.layers::
+    NOTE: Resetting Layers -> [3, 1.0, -1.0] (due to Rmin = [1.274, 3.033, 5.5326] given explicitly)
 renamed 'SO4C12_smiles_az_SDS_ves_nmr2021_ml3_cr12.74-30.33-55.33A_fxz_rev.gro.inp.yaml' -> 'YAML_SO4C12_smiles_az_SDS_ves_nmr2021_ml3_cr12.74-30.33-55.33A_fxz_rev.gro.inp.yaml'
 
 TEST PASSED

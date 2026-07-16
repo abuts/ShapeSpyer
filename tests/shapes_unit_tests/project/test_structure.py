@@ -1,9 +1,34 @@
-from shapes.project.structure import RingStructure, BallStructure, VesicleStructure, RodStructure, MonolayerStructure, BilayerStructure, LatticeStructure
 from shapes.basics.options import Options
 from shapes.project.core import Component
+from shapes.project.structure import (
+    BallStructure,
+    BilayerStructure,
+    DiscreteStructure,
+    LatticeStructure,
+    MonolayerStructure,
+    RingStructure,
+    RodStructure,
+    Structure,
+    VesicleStructure,
+)
 
 
-class TestRing:
+class TestRingStructure:
+    def test_serialization_roundtrip(self):
+        obj = RingStructure()
+        ser = obj.to_dict()
+        restored = RingStructure.from_dict(ser)
+
+        # Non-BaseItem attrs only; components/fractions have their own roundtrip tests.
+        assert restored.name == obj.name
+        assert restored.paths == obj.paths
+        assert restored.alpha == obj.alpha
+        assert restored.theta == obj.theta
+        assert restored.dmin == obj.dmin
+        assert restored.rmin == obj.rmin
+        assert restored.fxz == obj.fxz
+        assert restored.rev == obj.rev
+
     def test_default_to_options(self):
         def_options = Options()
         def_options.shape.stype = "RING"
@@ -47,7 +72,21 @@ class TestRing:
         assert def_options.flags.fxz == def_ring._options.flags.fxz
         assert def_options.flags.rev == def_ring._options.flags.rev
 
-class TestBall:
+class TestBallStructure:
+    def test_serialization_roundtrip(self):
+        obj = BallStructure()
+        ser = obj.to_dict()
+        restored = BallStructure.from_dict(ser)
+
+        # Non-BaseItem attrs only; components/layers have their own roundtrip tests.
+        assert restored.name == obj.name
+        assert restored.paths == obj.paths
+        assert restored.dmin == obj.dmin
+        assert restored.rmin == obj.rmin
+        assert restored.fill == obj.fill
+        assert restored.fxz == obj.fxz
+        assert restored.rev == obj.rev
+
     def test_default_to_options(self):
         def_options = Options()
         def_options.shape.stype = "BALL"
@@ -92,10 +131,27 @@ class TestBall:
         assert options.flags.fxz == ball._options.flags.fxz
         assert options.flags.rev == ball._options.flags.rev
 
-class TestVesicle:
+class TestVesicleStructure:
+    def test_serialization_roundtrip(self):
+        obj = VesicleStructure()
+        ser = obj.to_dict()
+        restored = VesicleStructure.from_dict(ser)
+
+        # Non-BaseItem attrs only; components/lamellae have their own roundtrip tests.
+        assert restored.name == obj.name
+        assert restored.paths == obj.paths
+        assert restored.dmin == obj.dmin
+        assert restored.rmin == obj.rmin
+        assert restored.fill == obj.fill
+        assert restored.fxz == obj.fxz
+        assert restored.rev == obj.rev
+
     def test_default_to_options(self):
         def_options = Options()
         def_options.shape.stype = "VES"
+        # a default vesicle has a single lamella, i.e. 2 (mono-)layers; this is
+        # set explicitly as there is no validation cascade to derive it from stype
+        def_options.shape.layers = 2
         def_ves = VesicleStructure()
 
         def_ves._to_options()
@@ -141,7 +197,21 @@ class TestVesicle:
         # regarding any shape is opposite of rev flag specifically for Vesicle class
         assert options.flags.rev != ves._options.flags.rev
 
-class TestRod:
+class TestRodStructure:
+    def test_serialization_roundtrip(self):
+        obj = RodStructure()
+        ser = obj.to_dict()
+        restored = RodStructure.from_dict(ser)
+
+        # Non-BaseItem attrs only; components/fractions have their own roundtrip tests.
+        assert restored.name == obj.name
+        assert restored.paths == obj.paths
+        assert restored.dmin == obj.dmin
+        assert restored.rmin == obj.rmin
+        assert restored.turns == obj.turns
+        assert restored.fxz == obj.fxz
+        assert restored.rev == obj.rev
+
     def test_default_to_options(self):
         def_options = Options()
         def_options.shape.stype = "ROD"
@@ -181,7 +251,19 @@ class TestRod:
         assert options.flags.fxz == rod._options.flags.fxz
         assert options.flags.rev == rod._options.flags.rev
 
-class TestMonolayer:
+class TestMonolayerStructure:
+    def test_serialization_roundtrip(self):
+        obj = MonolayerStructure()
+        ser = obj.to_dict()
+        restored = MonolayerStructure.from_dict(ser)
+
+        # Non-BaseItem attrs only; components/fractions have their own roundtrip tests.
+        assert restored.name == obj.name
+        assert restored.paths == obj.paths
+        assert restored.dmin == obj.dmin
+        assert restored.nside == obj.nside
+        assert restored.zsep == obj.zsep
+
     def test_default_to_options(self):
         def_options = Options()
         def_options.shape.stype = "MONOLAYER"
@@ -218,7 +300,19 @@ class TestMonolayer:
         assert options.membrane.zsep == monolayer._options.membrane.zsep
 
 
-class TestBilayer:
+class TestBilayerStructure:
+    def test_serialization_roundtrip(self):
+        obj = BilayerStructure()
+        ser = obj.to_dict()
+        restored = BilayerStructure.from_dict(ser)
+
+        # Non-BaseItem attrs only; components/fractions have their own roundtrip tests.
+        assert restored.name == obj.name
+        assert restored.paths == obj.paths
+        assert restored.dmin == obj.dmin
+        assert restored.nside == obj.nside
+        assert restored.zsep == obj.zsep
+
     def test_default_to_options(self):
         def_options = Options()
         def_options.shape.stype = "BILAYER"
@@ -254,7 +348,23 @@ class TestBilayer:
         assert options.membrane.nside == bilayer._options.membrane.nside
         assert options.membrane.zsep == bilayer._options.membrane.zsep
 
-class TestLattice:
+class TestLatticeStructure:
+    def test_serialization_roundtrip(self):
+        obj = LatticeStructure()
+        ser = obj.to_dict()
+        restored = LatticeStructure.from_dict(ser)
+
+        # Non-BaseItem attrs only; substructure has its own roundtrip tests.
+        assert restored.name == obj.name
+        assert restored.paths == obj.paths
+        assert restored.lattice_type == obj.lattice_type
+        assert restored.alpha == obj.alpha
+        assert restored.theta == obj.theta
+        assert restored.nlatx == obj.nlatx
+        assert restored.nlaty == obj.nlaty
+        assert restored.nlatz == obj.nlatz
+        assert restored.sbuff == obj.sbuff
+
     def test_default_to_options(self):
         def_options = Options()
         def_options.shape.stype = "LCUB"
@@ -287,3 +397,25 @@ class TestLattice:
         assert options.angle.theta == lat._options.angle.theta
         assert options.lattice.nlatt == lat._options.lattice.nlatt
         assert options.base.sbuff == lat._options.base.sbuff
+
+
+class TestStructure:
+    def test_serialization_roundtrip(self):
+        obj = Structure()
+        ser = obj.to_dict()
+        restored = Structure.from_dict(ser)
+
+        # Non-BaseItem attrs only.
+        assert restored.name == obj.name
+        assert restored.paths == obj.paths
+
+
+class TestDiscreteStructure:
+    def test_serialization_roundtrip(self):
+        obj = DiscreteStructure()
+        ser = obj.to_dict()
+        restored = DiscreteStructure.from_dict(ser)
+
+        # Non-BaseItem attrs only; components has its own roundtrip tests.
+        assert restored.name == obj.name
+        assert restored.paths == obj.paths

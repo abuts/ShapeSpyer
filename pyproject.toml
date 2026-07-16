@@ -13,7 +13,7 @@ authors = [
   {name = "Ales Kutsepau", email = "ales.kutsepau@ess.eu"},
 ]
 description = "Python toolkit for generation and equilibration of complex soft matter systems"
-version = "0.2.6"
+version = "0.2.7"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
@@ -122,6 +122,10 @@ preview = true    # Enable new rules that are not yet stable, like DOC
 
 [tool.ruff.lint.pylint]
 max-args = 12
+max-locals = 24
+max-statements = 80
+max-branches = 18
+allow-magic-value-types = ["int", "str"]
 
 [tool.ruff.lint.pycodestyle]
 # PEP 8 line length guidance:
@@ -132,7 +136,7 @@ max-doc-length = 99
 
 [tool.ruff.lint.mccabe]
 # Flag errors (`C901`) whenever the complexity level exceeds 5.
-max-complexity = 12
+max-complexity = 18
 
 [tool.ruff.lint]
 select = [
@@ -177,7 +181,6 @@ select = [
   "LOG",   # https://docs.astral.sh/ruff/rules/#flake8-logging-log
   "PIE",   # https://docs.astral.sh/ruff/rules/#flake8-pie-pie
   "PT",    # https://docs.astral.sh/ruff/rules/#flake8-pytest-style-pt
-  "PTH",   # https://docs.astral.sh/ruff/rules/#flake8-use-pathlib-pth
   "PYI",   # https://docs.astral.sh/ruff/rules/#flake8-pyi-pyi
   "RET",   # https://docs.astral.sh/ruff/rules/#flake8-return-ret
   "RSE",   # https://docs.astral.sh/ruff/rules/#flake8-raise-rse
@@ -201,7 +204,14 @@ exclude = [
   "docs/**",
   "examples/**",
   "scripts/**",
-  "shapes/basics/**",
+  "shapes/basics/defaults.py",
+  "shapes/basics/functions.py",
+  "shapes/basics/globals.py",
+  "shapes/basics/help.py",
+  "shapes/basics/input.py",
+  "shapes/basics/mendeleyev.py",
+  "shapes/basics/options.py",
+  "shapes/basics/utils.py",
   "shapes/cgmap/**",
   "shapes/designs/**",
   "shapes/ioports/**",
@@ -214,8 +224,8 @@ exclude = [
   "tests/shapes_unit_tests/test_assets_file.py",
   "tests/shapes_unit_tests/project/**",
   "tests/shapes_unit_tests/basics/**",
+  "bench/**",
 ]
-
 
 # Exceptions to the linting rules
 
@@ -232,14 +242,22 @@ ignore = [
   "PLR0917", # https://docs.astral.sh/ruff/rules/too-many-positional-arguments
   "FBT001",  # https://docs.astral.sh/ruff/rules/boolean-type-hint-positional-argument
   # against python zen: Explicit is better than implicit.
-  "SIM118", # https://docs.astral.sh/ruff/rules/in-dict-keys
+  "SIM118",  # https://docs.astral.sh/ruff/rules/in-dict-keys
+  "UP015",   # https://docs.astral.sh/ruff/rules/redundant-open-modes
   # if-elif-...-else is easier to read if they check for similar properties/characteristics
   # even with return/continue statements in between
   "RET505", # https://docs.astral.sh/ruff/rules/superfluous-else-return
   "RET507", # https://docs.astral.sh/ruff/rules/superfluous-else-continue
+  "RET506", # https://docs.astral.sh/ruff/rules/superfluous-else-raise/
   # Ignore logging formatting, because we don't use predefined extra kwargs, but also
   # f-strings across all code is uniform, and it doesn't eat too much resources to format them
   "G",     # https://docs.astral.sh/ruff/rules/#flake8-logging-format-g
+  # Unnecessarily strong rule that forces users to create custom exceptions
+  "TRY003",  # https://docs.astral.sh/ruff/rules/#tryceratops-try
+  # os / pathlib is a preference
+  "PTH",   # https://docs.astral.sh/ruff/rules/#flake8-use-pathlib-pth
+  # reduces readability is complex / verbose comparisons
+  "SIM108", # https://docs.astral.sh/ruff/rules/if-else-block-instead-of-if-exp/
 ]
 
 # Ignore specific rules in certain files or directories
@@ -251,6 +269,7 @@ ignore = [
   "S101",    # https://docs.astral.sh/ruff/rules/assert/
   "PLR6301", # https://docs.astral.sh/ruff/rules/#refactor-plr
   "SLF001",  # https://docs.astral.sh/ruff/rules/private-member-access/
+  "PLR2004", # https://docs.astral.sh/ruff/rules/magic-value-comparison/
 ]
 "docs/**" = [
   "INP001", # https://docs.astral.sh/ruff/rules/implicit-namespace-package/

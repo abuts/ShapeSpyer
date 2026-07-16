@@ -27,4 +27,5 @@ from .assets import (
 )
 from .base_collection import BaseCollection as BaseCollection
 from .base_item import BaseItem as BaseItem
+from .base_item import SerializedObj as SerializedObj
 from .fractions import Fractions as Fractions

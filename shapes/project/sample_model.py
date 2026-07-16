@@ -144,7 +144,7 @@ class SampleModel(BaseAsset):
             raise ValueError(err_msg)
 
         for component in components:
-            if component.structure_file_path and component.topology_file_path:
+            if not (component.structure_file_path and component.topology_file_path):
                 err_msg = (
                     "Make sure that both topology and structure files are present. "
                     f"{component.paths} is not enough to assemble."

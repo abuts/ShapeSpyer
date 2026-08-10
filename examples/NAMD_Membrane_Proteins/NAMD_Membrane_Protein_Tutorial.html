@@ -8000,14 +8000,14 @@ End of help (nothing done)
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [4]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [5]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>uv<span class="w"> </span>run<span class="w"> </span>shape<span class="w"> </span><span class="err">\</span>
     <span class="o">-</span><span class="n">v</span> \
-    <span class="o">--</span><span class="n">dio</span><span class="o">=</span><span class="n">inp</span><span class="p">,</span><span class="o">.</span> \
+    <span class="o">--</span><span class="n">dio</span><span class="o">=</span><span class="n">inp</span><span class="p">,</span><span class="n">single_protein</span> \
     <span class="o">-</span><span class="n">i</span> <span class="n">POPC</span><span class="o">-</span><span class="n">CHOL</span><span class="o">-</span><span class="n">PSM_singles</span><span class="o">.</span><span class="n">pdb</span> \
-    <span class="o">-</span><span class="n">o</span> <span class="n">tutorial_single_protein</span> \
+    <span class="o">-</span><span class="n">o</span> <span class="n">single</span> \
     <span class="o">-</span><span class="n">x</span> <span class="o">.</span><span class="n">pdb</span> \
     <span class="o">-</span><span class="n">r</span> <span class="n">POPC</span><span class="p">,</span><span class="n">CHL1</span><span class="p">,</span><span class="n">PSM</span> \
     <span class="o">-</span><span class="n">s</span> <span class="n">bilayer</span> \
@@ -8058,11 +8058,11 @@ shown as a cartoon and membrane components as ball-and-stick representations.</p
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [5]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [6]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">single_protein</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span>
-    <span class="n">Path</span><span class="p">(</span><span class="s2">"."</span><span class="p">)</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="s2">"tutorial_single_protein*.pdb"</span><span class="p">)</span>
+    <span class="n">Path</span><span class="p">(</span><span class="s2">"single_protein"</span><span class="p">)</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="s2">"single*.pdb"</span><span class="p">)</span>
 <span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
 
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Generated structure:"</span><span class="p">,</span> <span class="n">single_protein</span><span class="p">)</span>
@@ -8078,7 +8078,7 @@ shown as a cartoon and membrane components as ball-and-stick representations.</p
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>Generated structure: tutorial_single_protein_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot1_alpha0_theta90_fpcircle.pdb
+<pre>Generated structure: single_protein/single_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot1_alpha0_theta90_fpcircle.pdb
 </pre>
 </div>
 </div>
@@ -8089,7 +8089,7 @@ shown as a cartoon and membrane components as ball-and-stick representations.</p
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [6]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [7]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="k">if</span> <span class="n">nv</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
@@ -8136,14 +8136,14 @@ direction relative to the bilayer midplane.</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [7]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [9]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>uv<span class="w"> </span>run<span class="w"> </span>shape<span class="w"> </span><span class="err">\</span>
     <span class="o">-</span><span class="n">v</span> \
-    <span class="o">--</span><span class="n">dio</span><span class="o">=</span><span class="n">inp</span><span class="p">,</span><span class="o">.</span> \
+    <span class="o">--</span><span class="n">dio</span><span class="o">=</span><span class="n">inp</span><span class="p">,</span><span class="n">shifted_protein</span> \
     <span class="o">-</span><span class="n">i</span> <span class="n">POPC</span><span class="o">-</span><span class="n">CHOL</span><span class="o">-</span><span class="n">PSM_singles</span><span class="o">.</span><span class="n">pdb</span> \
-    <span class="o">-</span><span class="n">o</span> <span class="n">tutorial_shifted_protein</span> \
+    <span class="o">-</span><span class="n">o</span> <span class="n">shifted</span> \
     <span class="o">-</span><span class="n">x</span> <span class="o">.</span><span class="n">pdb</span> \
     <span class="o">-</span><span class="n">r</span> <span class="n">POPC</span><span class="p">,</span><span class="n">CHL1</span><span class="p">,</span><span class="n">PSM</span> \
     <span class="o">-</span><span class="n">s</span> <span class="n">bilayer</span> \
@@ -8181,11 +8181,11 @@ WARNING! iopdb.py.readInMols::
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [8]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [10]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">shifted_protein</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span>
-    <span class="n">Path</span><span class="p">(</span><span class="s2">"."</span><span class="p">)</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="s2">"tutorial_shifted_protein*.pdb"</span><span class="p">)</span>
+    <span class="n">Path</span><span class="p">(</span><span class="s2">"shifted_protein"</span><span class="p">)</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="s2">"shifted*.pdb"</span><span class="p">)</span>
 <span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
 
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Generated structure:"</span><span class="p">,</span> <span class="n">shifted_protein</span><span class="p">)</span>
@@ -8212,7 +8212,7 @@ WARNING! iopdb.py.readInMols::
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>Generated structure: tutorial_shifted_protein_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot1_alpha0_theta90_pzs20A_fpcircle.pdb
+<pre>Generated structure: shifted_protein/shifted_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot1_alpha0_theta90_pzs20A_fpcircle.pdb
 </pre>
 </div>
 </div>
@@ -8241,14 +8241,14 @@ applied to the supplied protein inputs.</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [9]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [11]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>uv<span class="w"> </span>run<span class="w"> </span>shape<span class="w"> </span><span class="err">\</span>
     <span class="o">-</span><span class="n">v</span> \
-    <span class="o">--</span><span class="n">dio</span><span class="o">=</span><span class="n">inp</span><span class="p">,</span><span class="o">.</span> \
+    <span class="o">--</span><span class="n">dio</span><span class="o">=</span><span class="n">inp</span><span class="p">,</span><span class="n">two_proteins</span> \
     <span class="o">-</span><span class="n">i</span> <span class="n">POPC</span><span class="o">-</span><span class="n">CHOL</span><span class="o">-</span><span class="n">PSM_singles</span><span class="o">.</span><span class="n">pdb</span> \
-    <span class="o">-</span><span class="n">o</span> <span class="n">tutorial_two_proteins</span> \
+    <span class="o">-</span><span class="n">o</span> <span class="n">two_prot</span> \
     <span class="o">-</span><span class="n">x</span> <span class="o">.</span><span class="n">pdb</span> \
     <span class="o">-</span><span class="n">r</span> <span class="n">POPC</span><span class="p">,</span><span class="n">CHL1</span><span class="p">,</span><span class="n">PSM</span> \
     <span class="o">-</span><span class="n">s</span> <span class="n">bilayer</span> \
@@ -8292,11 +8292,11 @@ WARNING! utils.py.__init__::
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [10]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [12]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">two_proteins</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span>
-    <span class="n">Path</span><span class="p">(</span><span class="s2">"."</span><span class="p">)</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="s2">"tutorial_two_proteins*.pdb"</span><span class="p">)</span>
+    <span class="n">Path</span><span class="p">(</span><span class="s2">"two_proteins"</span><span class="p">)</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="s2">"two_prot*.pdb"</span><span class="p">)</span>
 <span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
 
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Generated structure:"</span><span class="p">,</span> <span class="n">two_proteins</span><span class="p">)</span>
@@ -8332,7 +8332,7 @@ WARNING! utils.py.__init__::
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>Generated structure: tutorial_two_proteins_POPC-CHL1-PSM_mi130-70-123-329-80_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_pzs5A_fpcircle.pdb
+<pre>Generated structure: two_proteins/two_prot_POPC-CHL1-PSM_mi130-70-123-329-80_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_pzs5A_fpcircle.pdb
 </pre>
 </div>
 </div>
@@ -8360,14 +8360,14 @@ WARNING! utils.py.__init__::
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [11]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [13]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>uv<span class="w"> </span>run<span class="w"> </span>shape<span class="w"> </span><span class="err">\</span>
     <span class="o">-</span><span class="n">v</span> \
-    <span class="o">--</span><span class="n">dio</span><span class="o">=</span><span class="n">inp</span><span class="p">,</span><span class="o">.</span> \
+    <span class="o">--</span><span class="n">dio</span><span class="o">=</span><span class="n">inp</span><span class="p">,</span><span class="n">two_proteins_gro</span> \
     <span class="o">-</span><span class="n">i</span> <span class="n">POPC</span><span class="o">-</span><span class="n">CHOL</span><span class="o">-</span><span class="n">PSM_singles</span><span class="o">.</span><span class="n">pdb</span> \
-    <span class="o">-</span><span class="n">o</span> <span class="n">tutorial_two_proteins_gro</span> \
+    <span class="o">-</span><span class="n">o</span> <span class="n">two_prot_gro</span> \
     <span class="o">-</span><span class="n">x</span> <span class="o">.</span><span class="n">gro</span> \
     <span class="o">-</span><span class="n">r</span> <span class="n">POPC</span><span class="p">,</span><span class="n">CHL1</span><span class="p">,</span><span class="n">PSM</span> \
     <span class="o">-</span><span class="n">s</span> <span class="n">bilayer</span> \
@@ -8408,11 +8408,11 @@ WARNING! utils.py.__init__::
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [12]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [14]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">two_proteins_gro</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span>
-    <span class="n">Path</span><span class="p">(</span><span class="s2">"."</span><span class="p">)</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="s2">"tutorial_two_proteins_gro*.gro"</span><span class="p">)</span>
+    <span class="n">Path</span><span class="p">(</span><span class="s2">"two_proteins_gro"</span><span class="p">)</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="s2">"two_prot_gro*.gro"</span><span class="p">)</span>
 <span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
 
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Generated structure:"</span><span class="p">,</span> <span class="n">two_proteins_gro</span><span class="p">)</span>
@@ -8436,7 +8436,7 @@ WARNING! utils.py.__init__::
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>Generated structure: tutorial_two_proteins_gro_POPC-CHL1-PSM_mi130-70-123-329-81_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_fpcircle.gro
+<pre>Generated structure: two_proteins_gro/two_prot_gro_POPC-CHL1-PSM_mi130-70-123-329-81_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_fpcircle.gro
 </pre>
 </div>
 </div>
@@ -8465,7 +8465,7 @@ experimental metadata. A representative file is:</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [13]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [15]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">placement_path</span> <span class="o">=</span> <span class="n">INPUT_DIR</span> <span class="o">/</span> <span class="s2">"protein_placement.json"</span>
@@ -8481,7 +8481,7 @@ experimental metadata. A representative file is:</p>
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[13]:</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[15]:</div>
 <div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
 <pre>{'structure': 'inp/peptide.pdb', 'theta': 45.0, 'phi': 45.0, 'zshift': 0.0}</pre>
 </div>
@@ -8514,14 +8514,14 @@ experimental metadata. A representative file is:</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [14]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [16]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>uv<span class="w"> </span>run<span class="w"> </span>shape<span class="w"> </span><span class="err">\</span>
     <span class="o">-</span><span class="n">v</span> \
-    <span class="o">--</span><span class="n">dio</span><span class="o">=</span><span class="n">inp</span><span class="p">,</span><span class="o">.</span> \
+    <span class="o">--</span><span class="n">dio</span><span class="o">=</span><span class="n">inp</span><span class="p">,</span><span class="n">json_placement</span> \
     <span class="o">-</span><span class="n">i</span> <span class="n">POPC</span><span class="o">-</span><span class="n">CHOL</span><span class="o">-</span><span class="n">PSM_singles</span><span class="o">.</span><span class="n">pdb</span> \
-    <span class="o">-</span><span class="n">o</span> <span class="n">tutorial_json_placement</span> \
+    <span class="o">-</span><span class="n">o</span> <span class="n">json</span> \
     <span class="o">-</span><span class="n">x</span> <span class="o">.</span><span class="n">pdb</span> \
     <span class="o">-</span><span class="n">r</span> <span class="n">POPC</span><span class="p">,</span><span class="n">CHL1</span><span class="p">,</span><span class="n">PSM</span> \
     <span class="o">-</span><span class="n">s</span> <span class="n">bilayer</span> \
@@ -8556,11 +8556,11 @@ WARNING! iopdb.py.readInMols::
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [15]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [17]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">json_placement</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span>
-    <span class="n">Path</span><span class="p">(</span><span class="s2">"."</span><span class="p">)</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="s2">"tutorial_json_placement*.pdb"</span><span class="p">)</span>
+    <span class="n">Path</span><span class="p">(</span><span class="s2">"json_placement"</span><span class="p">)</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="s2">"json*.pdb"</span><span class="p">)</span>
 <span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
 
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Generated structure:"</span><span class="p">,</span> <span class="n">json_placement</span><span class="p">)</span>
@@ -8584,7 +8584,7 @@ WARNING! iopdb.py.readInMols::
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>Generated structure: tutorial_json_placement_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot1_alpha45_theta45_fpcircle.pdb
+<pre>Generated structure: json_placement/json_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot1_alpha45_theta45_fpcircle.pdb
 </pre>
 </div>
 </div>
@@ -8613,14 +8613,14 @@ be changed without editing the metadata file.</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [16]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [18]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>uv<span class="w"> </span>run<span class="w"> </span>shape<span class="w"> </span><span class="err">\</span>
     <span class="o">-</span><span class="n">v</span> \
-    <span class="o">--</span><span class="n">dio</span><span class="o">=</span><span class="n">inp</span><span class="p">,</span><span class="o">.</span> \
+    <span class="o">--</span><span class="n">dio</span><span class="o">=</span><span class="n">inp</span><span class="p">,</span><span class="n">json_override</span> \
     <span class="o">-</span><span class="n">i</span> <span class="n">POPC</span><span class="o">-</span><span class="n">CHOL</span><span class="o">-</span><span class="n">PSM_singles</span><span class="o">.</span><span class="n">pdb</span> \
-    <span class="o">-</span><span class="n">o</span> <span class="n">tutorial_json_override</span> \
+    <span class="o">-</span><span class="n">o</span> <span class="n">override</span> \
     <span class="o">-</span><span class="n">x</span> <span class="o">.</span><span class="n">pdb</span> \
     <span class="o">-</span><span class="n">r</span> <span class="n">POPC</span><span class="p">,</span><span class="n">CHL1</span><span class="p">,</span><span class="n">PSM</span> \
     <span class="o">-</span><span class="n">s</span> <span class="n">bilayer</span> \
@@ -8661,11 +8661,11 @@ WARNING! iopdb.py.readInMols::
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [17]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [19]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">json_overridden</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span>
-    <span class="n">Path</span><span class="p">(</span><span class="s2">"."</span><span class="p">)</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="s2">"tutorial_json_override*.pdb"</span><span class="p">)</span>
+    <span class="n">Path</span><span class="p">(</span><span class="s2">"json_override"</span><span class="p">)</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="s2">"override*.pdb"</span><span class="p">)</span>
 <span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
 
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Generated structure:"</span><span class="p">,</span> <span class="n">json_overridden</span><span class="p">)</span>
@@ -8688,7 +8688,7 @@ WARNING! iopdb.py.readInMols::
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>Generated structure: tutorial_json_override_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot1_alpha30_theta45_pzs10A_fpbox.pdb
+<pre>Generated structure: json_override/override_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns12_zs30A_prot1_alpha30_theta45_pzs10A_fpbox.pdb
 </pre>
 </div>
 </div>
@@ -8745,14 +8745,14 @@ WARNING! iopdb.py.readInMols::
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [18]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [20]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>uv<span class="w"> </span>run<span class="w"> </span>shape<span class="w"> </span><span class="err">\</span>
     <span class="o">-</span><span class="n">v</span> \
-    <span class="o">--</span><span class="n">dio</span><span class="o">=</span><span class="n">inp</span><span class="p">,</span><span class="o">.</span> \
+    <span class="o">--</span><span class="n">dio</span><span class="o">=</span><span class="n">inp</span><span class="p">,</span><span class="n">circle_footprint</span> \
     <span class="o">-</span><span class="n">i</span> <span class="n">POPC</span><span class="o">-</span><span class="n">CHOL</span><span class="o">-</span><span class="n">PSM_singles</span><span class="o">.</span><span class="n">pdb</span> \
-    <span class="o">-</span><span class="n">o</span> <span class="n">tutorial_circle_footprint</span> \
+    <span class="o">-</span><span class="n">o</span> <span class="n">circle</span> \
     <span class="o">-</span><span class="n">x</span> <span class="o">.</span><span class="n">pdb</span> \
     <span class="o">-</span><span class="n">r</span> <span class="n">POPC</span><span class="p">,</span><span class="n">CHL1</span><span class="p">,</span><span class="n">PSM</span> \
     <span class="o">-</span><span class="n">s</span> <span class="n">bilayer</span> \
@@ -8791,14 +8791,14 @@ WARNING! iopdb.py.readInMols::
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [19]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [21]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>uv<span class="w"> </span>run<span class="w"> </span>shape<span class="w"> </span><span class="err">\</span>
     <span class="o">-</span><span class="n">v</span> \
-    <span class="o">--</span><span class="n">dio</span><span class="o">=</span><span class="n">inp</span><span class="p">,</span><span class="o">.</span> \
+    <span class="o">--</span><span class="n">dio</span><span class="o">=</span><span class="n">inp</span><span class="p">,</span><span class="n">box_footprint</span> \
     <span class="o">-</span><span class="n">i</span> <span class="n">POPC</span><span class="o">-</span><span class="n">CHOL</span><span class="o">-</span><span class="n">PSM_singles</span><span class="o">.</span><span class="n">pdb</span> \
-    <span class="o">-</span><span class="n">o</span> <span class="n">tutorial_box_footprint</span> \
+    <span class="o">-</span><span class="n">o</span> <span class="n">box</span> \
     <span class="o">-</span><span class="n">x</span> <span class="o">.</span><span class="n">pdb</span> \
     <span class="o">-</span><span class="n">r</span> <span class="n">POPC</span><span class="p">,</span><span class="n">CHL1</span><span class="p">,</span><span class="n">PSM</span> \
     <span class="o">-</span><span class="n">s</span> <span class="n">bilayer</span> \
@@ -8837,11 +8837,11 @@ WARNING! iopdb.py.readInMols::
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [20]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [23]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">box_footprint</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span>
-    <span class="n">Path</span><span class="p">(</span><span class="s2">"."</span><span class="p">)</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="s2">"tutorial_box_footprint*.pdb"</span><span class="p">)</span>
+    <span class="n">Path</span><span class="p">(</span><span class="s2">"box_footprint"</span><span class="p">)</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="s2">"box*.pdb"</span><span class="p">)</span>
 <span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
 
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Generated structure:"</span><span class="p">,</span> <span class="n">box_footprint</span><span class="p">)</span>
@@ -8864,7 +8864,7 @@ WARNING! iopdb.py.readInMols::
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>Generated structure: tutorial_box_footprint_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot1_alpha0_theta0_fpbox.pdb
+<pre>Generated structure: box_footprint/box_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot1_alpha0_theta0_fpbox.pdb
 </pre>
 </div>
 </div>
@@ -8881,11 +8881,11 @@ WARNING! iopdb.py.readInMols::
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [21]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [24]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">circle_footprint</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span>
-    <span class="n">Path</span><span class="p">(</span><span class="s2">"."</span><span class="p">)</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="s2">"tutorial_circle_footprint*.pdb"</span><span class="p">)</span>
+    <span class="n">Path</span><span class="p">(</span><span class="s2">"circle_footprint"</span><span class="p">)</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="s2">"circle*.pdb"</span><span class="p">)</span>
 <span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
 
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Generated structure:"</span><span class="p">,</span> <span class="n">circle_footprint</span><span class="p">)</span>
@@ -8908,7 +8908,7 @@ WARNING! iopdb.py.readInMols::
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>Generated structure: tutorial_circle_footprint_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot1_alpha0_theta0_fpcircle.pdb
+<pre>Generated structure: circle_footprint/circle_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot1_alpha0_theta0_fpcircle.pdb
 </pre>
 </div>
 </div>
@@ -8958,14 +8958,14 @@ leaflets.</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [22]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [25]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>uv<span class="w"> </span>run<span class="w"> </span>shape<span class="w"> </span><span class="err">\</span>
     <span class="o">-</span><span class="n">v</span> \
-    <span class="o">--</span><span class="n">dio</span><span class="o">=</span><span class="n">inp</span><span class="p">,</span><span class="o">.</span> \
+    <span class="o">--</span><span class="n">dio</span><span class="o">=</span><span class="n">inp</span><span class="p">,</span><span class="n">exact_pl_ratio</span> \
     <span class="o">-</span><span class="n">i</span> <span class="n">POPC</span><span class="o">-</span><span class="n">CHOL</span><span class="o">-</span><span class="n">PSM_singles</span><span class="o">.</span><span class="n">pdb</span> \
-    <span class="o">-</span><span class="n">o</span> <span class="n">tutorial_exact_pl_ratio</span> \
+    <span class="o">-</span><span class="n">o</span> <span class="n">exact_pl</span> \
     <span class="o">-</span><span class="n">x</span> <span class="o">.</span><span class="n">pdb</span> \
     <span class="o">-</span><span class="n">r</span> <span class="n">POPC</span><span class="p">,</span><span class="n">CHL1</span><span class="p">,</span><span class="n">PSM</span> \
     <span class="o">-</span><span class="n">s</span> <span class="n">bilayer</span> \
@@ -9006,11 +9006,11 @@ WARNING! iopdb.py.readInMols::
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [23]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [26]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">exact_ratio</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span>
-    <span class="n">Path</span><span class="p">(</span><span class="s2">"."</span><span class="p">)</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="s2">"tutorial_exact_pl_ratio*.pdb"</span><span class="p">)</span>
+    <span class="n">Path</span><span class="p">(</span><span class="s2">"exact_pl_ratio"</span><span class="p">)</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="s2">"exact_pl*.pdb"</span><span class="p">)</span>
 <span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
 
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Generated structure:"</span><span class="p">,</span> <span class="n">exact_ratio</span><span class="p">)</span>
@@ -9034,7 +9034,7 @@ WARNING! iopdb.py.readInMols::
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>Generated structure: tutorial_exact_pl_ratio_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns8_zs30A_prot1_alpha0_theta90_fpcircle.pdb
+<pre>Generated structure: exact_pl_ratio/exact_pl_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns8_zs30A_prot1_alpha0_theta90_fpcircle.pdb
 </pre>
 </div>
 </div>
@@ -9064,7 +9064,7 @@ separately from protein residues.</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [24]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [27]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">residues</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>

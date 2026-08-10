@@ -1,0 +1,82 @@
+angle:
+  alpha: 0.0
+  theta: 90.0
+base:
+  ldpd: 0.1
+  offset: []
+  origin: cog
+  sbuff: 1.0
+density:
+  names:
+  - NONE
+flags:
+  alignz: false
+  fxz: false
+  rev: false
+input:
+  base: POPC-CHOL-PSM_singles
+  ext: .pdb
+  file: POPC-CHOL-PSM_singles.pdb
+  path: inp
+  protein_files:
+  - inp/peptide.gro
+  - inp/peptide2.gro
+  protein_footprint: circle
+  protein_lipid_ratio: 0.0
+  protein_placement_json: ''
+  protein_zshift: 0.0
+lattice:
+  nlatt:
+  - 0
+  - 0
+  - 0
+membrane:
+  nside: 10
+  zsep: 3.0
+molecule:
+  fracs:
+  - &id001
+    - 0.34
+    - 0.33
+    - 0.33
+  - *id001
+  mext:
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  mint:
+  - 130
+  - 70
+  - 123
+  - 329
+  - 81
+  molids:
+  - 1
+  resnames:
+  - POPC
+  - CHL1
+  - PSM
+output:
+  base: two_prot_gro
+  ext: .gro
+  file: null
+  path: two_proteins_gro
+shape:
+  dmin:
+  - 0.5
+  fill: rings0
+  layers:
+  - 2
+  - 1.0
+  - 1.0
+  lring: 3
+  nmols:
+  - 0
+  rmin:
+  - 0.25
+  stype: bilayer
+  turns: 0
+smiles:
+  dbcis: []

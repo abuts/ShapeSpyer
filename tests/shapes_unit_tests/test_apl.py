@@ -1,8 +1,8 @@
+import json
 from types import SimpleNamespace
 
 import numpy as np
 import pytest
-import json
 
 import scripts.calculate_apl as apl_module
 from scripts.calculate_apl import (
@@ -161,6 +161,7 @@ def test_invalid_lipid_count(
             trajectory,
             lipid_count=lipid_count,
         )
+
 
 def test_split_asymmetric_leaflets() -> None:
     lipids = [

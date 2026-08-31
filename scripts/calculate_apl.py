@@ -6,13 +6,14 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+from collections import Counter
 from pathlib import Path
 
 import mdtraj as md
 import numpy as np
 
 from shapes.ioports.iotraj import DCDTrajectory
-from collections import Counter
+
 
 def count_lipids(
     reference_file: str | Path,
@@ -37,20 +38,74 @@ def count_lipids(
     return lipid_count
 
 
+def parse_lipid_aliases(
+    values: list[str] | None,
+) -> dict[str, str]:
+    """Parse SPECIES=RESNAME lipid aliases."""
+    aliases = {}
+
+    for value in values or []:
+        if "=" not in value:
+            raise ValueError(
+                "Lipid aliases must use the format "
+                "SPECIES=RESNAME, for example LPS=ECLI."
+            )
+
+        species, representative = value.split(
+            "=",
+            maxsplit=1,
+        )
+
+        species = species.strip().upper()
+        representative = representative.strip().upper()
+
+        if not species or not representative:
+            raise ValueError(
+                "Both species and representative residue "
+                "must be specified in a lipid alias."
+            )
+
+        if representative in aliases.values():
+            raise ValueError(
+                f"Representative residue {representative} "
+                "has been assigned more than once."
+            )
+
+        aliases[species] = representative
+
+    return aliases
+
+
 def identify_lipids(
     reference_file: str | Path,
     lipid_resnames: list[str],
+    lipid_aliases: dict[str, str] | None = None,
 ) -> list[dict]:
-    """Identify selected lipid residues and their reference z positions."""
+    """Identify lipid molecules using residues or representatives."""
     reference = md.load(str(reference_file))
-    requested = {name.upper() for name in lipid_resnames}
+
+    residue_to_species = {
+        name.upper(): name.upper()
+        for name in lipid_resnames
+    }
+
+    for species, representative in (
+        lipid_aliases or {}
+    ).items():
+        residue_to_species[
+            representative.upper()
+        ] = species.upper()
 
     lipids = []
 
     for residue in reference.topology.residues:
-        residue_name = residue.name.upper()
+        source_resname = residue.name.upper()
 
-        if residue_name not in requested:
+        species_name = residue_to_species.get(
+            source_resname
+        )
+
+        if species_name is None:
             continue
 
         atom_indices = [
@@ -75,17 +130,21 @@ def identify_lipids(
 
         lipids.append(
             {
-                "resname": residue_name,
+                "resname": species_name,
+                "source_resname": source_resname,
                 "residue_index": residue.index,
                 "z_A": z_A,
             }
         )
 
     if not lipids:
-        names = ", ".join(sorted(requested))
+        requested = ", ".join(
+            sorted(residue_to_species)
+        )
 
         raise ValueError(
-            f"No lipid residues named {names} were found in "
+            f"No selected lipid representatives "
+            f"({requested}) were found in "
             f"{reference_file}."
         )
 
@@ -262,6 +321,7 @@ def calculate_apl(
         "max_apl_A2": float(np.max(apl)),
     }
 
+
 def save_results(
     results_by_region: dict[str, dict],
     output_directory: str | Path,
@@ -355,9 +415,6 @@ def save_results(
     return csv_path, json_path
 
 
-
-
-
 def parse_args() -> argparse.Namespace:
     """Parse command-line options."""
     parser = argparse.ArgumentParser(
@@ -406,6 +463,17 @@ def parse_args() -> argparse.Namespace:
     )
 
     parser.add_argument(
+        "--lipid-alias",
+        action="append",
+        default=[],
+        metavar="SPECIES=RESNAME",
+        help=(
+            "Map a molecular species to one representative "
+            "residue, for example LPS=ECLI. May be repeated."
+        ),
+    )
+
+    parser.add_argument(
         "--start",
         type=int,
         default=0,
@@ -450,9 +518,14 @@ def parse_args() -> argparse.Namespace:
 
     return parser.parse_args()
 
+
 def main() -> None:
     """Run the APL calculator."""
     args = parse_args()
+
+    lipid_aliases = parse_lipid_aliases(
+        args.lipid_alias
+    )
 
     compositions = {}
     total_selected_lipid_count = None
@@ -477,9 +550,11 @@ def main() -> None:
             f"{args.lipid_count}"
         )
     else:
+
         lipids = identify_lipids(
             args.reference,
             args.lipid_resname,
+            lipid_aliases=lipid_aliases,
         )
 
         total_selected_lipid_count = len(lipids)
@@ -561,9 +636,8 @@ def main() -> None:
             )
 
     trajectory = DCDTrajectory(
-        args.dcd,
-        args.reference,
-        "r",
+        fpath=args.dcd,
+        mode="r",
     )
 
     try:
@@ -586,6 +660,7 @@ def main() -> None:
                 total_selected_lipid_count
             ),
             "lipid_resnames": lipid_resnames,
+            "lipid_aliases": lipid_aliases,
             "composition": compositions,
         }
 
@@ -605,8 +680,6 @@ def main() -> None:
 
     print(f"Time series: {csv_path}")
     print(f"Summary: {json_path}")
-
-
 
 
 if __name__ == "__main__":

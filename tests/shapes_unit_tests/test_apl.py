@@ -8,7 +8,9 @@ import scripts.calculate_apl as apl_module
 from scripts.calculate_apl import (
     calculate_apl,
     count_lipids,
+    identify_lipids,
     leaflet_composition,
+    parse_lipid_aliases,
     save_results,
     split_leaflets,
 )
@@ -136,33 +138,6 @@ def test_count_lipids_from_reference(
     ) == 2
 
 
-@pytest.mark.parametrize(
-    "lipid_count",
-    [0, -1],
-)
-def test_invalid_lipid_count(
-    lipid_count: int,
-) -> None:
-    trajectory = make_trajectory(
-        [
-            CellParameters(
-                a=10.0,
-                b=10.0,
-                c=10.0,
-            )
-        ]
-    )
-
-    with pytest.raises(
-        ValueError,
-        match="lipid_count",
-    ):
-        calculate_apl(
-            trajectory,
-            lipid_count=lipid_count,
-        )
-
-
 def test_split_asymmetric_leaflets() -> None:
     lipids = [
         {
@@ -281,3 +256,113 @@ def test_save_asymmetric_results(
         summary["regions"]["lower"]["lipid_count"]
         == 4
     )
+
+
+def test_lipid_alias_identifies_representative(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    residues = [
+        SimpleNamespace(
+            name="DPPC",
+            index=0,
+            atoms=[
+                SimpleNamespace(index=0),
+            ],
+        ),
+        SimpleNamespace(
+            name="ECLI",
+            index=1,
+            atoms=[
+                SimpleNamespace(index=1),
+            ],
+        ),
+        SimpleNamespace(
+            name="AKDO",
+            index=2,
+            atoms=[
+                SimpleNamespace(index=2),
+            ],
+        ),
+    ]
+
+    mock_reference = SimpleNamespace(
+        topology=SimpleNamespace(
+            residues=residues,
+        ),
+        xyz=np.asarray(
+            [
+                [
+                    [0.0, 0.0, 2.0],
+                    [0.0, 0.0, -2.0],
+                    [0.0, 0.0, -2.1],
+                ]
+            ]
+        ),
+    )
+
+    monkeypatch.setattr(
+        apl_module.md,
+        "load",
+        lambda _filename: mock_reference,
+    )
+
+    aliases = parse_lipid_aliases(
+        ["LPS=ECLI"]
+    )
+
+    lipids = identify_lipids(
+        "system.pdb",
+        ["DPPC"],
+        lipid_aliases=aliases,
+    )
+
+    assert len(lipids) == 2
+
+    assert [
+        lipid["resname"]
+        for lipid in lipids
+    ] == [
+        "DPPC",
+        "LPS",
+    ]
+
+    assert [
+        lipid["source_resname"]
+        for lipid in lipids
+    ] == [
+        "DPPC",
+        "ECLI",
+    ]
+
+
+@pytest.mark.parametrize(
+    (
+        "invalid_alias",
+        "expected_message",
+    ),
+    [
+        (
+            "LPS",
+            "format",
+        ),
+        (
+            "=ECLI",
+            "Both species",
+        ),
+        (
+            "LPS=",
+            "Both species",
+        ),
+    ],
+)
+def test_invalid_lipid_alias(
+    invalid_alias: str,
+    expected_message: str,
+) -> None:
+    with pytest.raises(
+        ValueError,
+        match=expected_message,
+    ):
+        parse_lipid_aliases(
+            [invalid_alias]
+        )

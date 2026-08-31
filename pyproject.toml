@@ -87,6 +87,7 @@ namd-setup-equil = "scripts.namd_setup_equil:main"
 namd-setup-psf = "scripts.namd_setup_psf:main"
 namd-solvate = "scripts.namd_solvate:main"
 shape = "scripts.shape:main"
+shapespyer-apl = "scripts.calculate_apl:main"
 smiles = "scripts.smiles:main"
 densities = "scripts.densities:main"
 

@@ -2,9 +2,16 @@ from types import SimpleNamespace
 
 import numpy as np
 import pytest
+import json
 
 import scripts.calculate_apl as apl_module
-from scripts.calculate_apl import calculate_apl, count_lipids
+from scripts.calculate_apl import (
+    calculate_apl,
+    count_lipids,
+    leaflet_composition,
+    save_results,
+    split_leaflets,
+)
 from shapes.ioports.ioframe import CellParameters
 from shapes.ioports.iotraj import DCDTrajectory
 
@@ -154,3 +161,122 @@ def test_invalid_lipid_count(
             trajectory,
             lipid_count=lipid_count,
         )
+
+def test_split_asymmetric_leaflets() -> None:
+    lipids = [
+        {
+            "resname": "DPPC",
+            "residue_index": 0,
+            "z_A": -20.0,
+        },
+        {
+            "resname": "DPPC",
+            "residue_index": 1,
+            "z_A": -19.0,
+        },
+        {
+            "resname": "LPS",
+            "residue_index": 2,
+            "z_A": -18.0,
+        },
+        {
+            "resname": "DPPC",
+            "residue_index": 3,
+            "z_A": 18.0,
+        },
+        {
+            "resname": "LPS",
+            "residue_index": 4,
+            "z_A": 20.0,
+        },
+    ]
+
+    leaflets = split_leaflets(lipids)
+
+    assert len(leaflets["lower"]) == 3
+    assert len(leaflets["upper"]) == 2
+
+    assert leaflet_composition(
+        leaflets["lower"]
+    ) == {
+        "DPPC": 2,
+        "LPS": 1,
+    }
+
+    assert leaflet_composition(
+        leaflets["upper"]
+    ) == {
+        "DPPC": 1,
+        "LPS": 1,
+    }
+
+
+def test_save_asymmetric_results(
+    tmp_path,
+) -> None:
+    cells = [
+        CellParameters(
+            a=10.0,
+            b=20.0,
+            c=30.0,
+            stime=0.0,
+        )
+    ]
+
+    trajectory = make_trajectory(cells)
+
+    upper_results = calculate_apl(
+        trajectory,
+        lipid_count=2,
+    )
+
+    lower_results = calculate_apl(
+        trajectory,
+        lipid_count=4,
+    )
+
+    csv_path, json_path = save_results(
+        {
+            "upper": upper_results,
+            "lower": lower_results,
+        },
+        output_directory=tmp_path,
+        metadata={
+            "geometry": "asymmetric-bilayer",
+            "composition": {
+                "upper": {
+                    "DPPC": 1,
+                    "LPS": 1,
+                },
+                "lower": {
+                    "DPPC": 3,
+                    "LPS": 1,
+                },
+            },
+        },
+    )
+
+    csv_lines = csv_path.read_text().splitlines()
+
+    assert csv_lines[0] == (
+        "frame,time,area_A2,"
+        "apl_upper_A2,apl_lower_A2"
+    )
+
+    assert csv_lines[1] == (
+        "0,0.0,200.0,100.0,50.0"
+    )
+
+    summary = json.loads(
+        json_path.read_text()
+    )
+
+    assert (
+        summary["regions"]["upper"]["lipid_count"]
+        == 2
+    )
+
+    assert (
+        summary["regions"]["lower"]["lipid_count"]
+        == 4
+    )

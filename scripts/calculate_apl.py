@@ -12,7 +12,7 @@ import mdtraj as md
 import numpy as np
 
 from shapes.ioports.iotraj import DCDTrajectory
-
+from collections import Counter
 
 def count_lipids(
     reference_file: str | Path,
@@ -35,6 +35,173 @@ def count_lipids(
         )
 
     return lipid_count
+
+
+def identify_lipids(
+    reference_file: str | Path,
+    lipid_resnames: list[str],
+) -> list[dict]:
+    """Identify selected lipid residues and their reference z positions."""
+    reference = md.load(str(reference_file))
+    requested = {name.upper() for name in lipid_resnames}
+
+    lipids = []
+
+    for residue in reference.topology.residues:
+        residue_name = residue.name.upper()
+
+        if residue_name not in requested:
+            continue
+
+        atom_indices = [
+            atom.index
+            for atom in residue.atoms
+        ]
+
+        if not atom_indices:
+            continue
+
+        # MDTraj coordinates are in nm; convert z to Angstrom.
+        z_A = float(
+            np.mean(
+                reference.xyz[
+                    0,
+                    atom_indices,
+                    2,
+                ]
+            )
+            * 10.0
+        )
+
+        lipids.append(
+            {
+                "resname": residue_name,
+                "residue_index": residue.index,
+                "z_A": z_A,
+            }
+        )
+
+    if not lipids:
+        names = ", ".join(sorted(requested))
+
+        raise ValueError(
+            f"No lipid residues named {names} were found in "
+            f"{reference_file}."
+        )
+
+    return lipids
+
+
+def split_leaflets(
+    lipids: list[dict],
+) -> dict[str, list[dict]]:
+    """Split lipid residues into lower and upper z clusters."""
+    if len(lipids) < 2:
+        raise ValueError(
+            "At least two lipid residues are required for "
+            "bilayer leaflet detection."
+        )
+
+    z_values = np.asarray(
+        [lipid["z_A"] for lipid in lipids],
+        dtype=float,
+    )
+
+    cluster_centres = np.asarray(
+        [
+            np.min(z_values),
+            np.max(z_values),
+        ],
+        dtype=float,
+    )
+
+    labels = np.zeros(
+        len(z_values),
+        dtype=int,
+    )
+
+    for _iteration in range(100):
+        distances = np.abs(
+            z_values[:, np.newaxis]
+            - cluster_centres[np.newaxis, :]
+        )
+
+        new_labels = np.argmin(
+            distances,
+            axis=1,
+        )
+
+        if np.all(new_labels == new_labels[0]):
+            raise ValueError(
+                "Could not separate the selected lipids "
+                "into two leaflets."
+            )
+
+        new_centres = np.asarray(
+            [
+                np.mean(
+                    z_values[new_labels == cluster]
+                )
+                for cluster in range(2)
+            ]
+        )
+
+        if np.allclose(
+            new_centres,
+            cluster_centres,
+        ):
+            labels = new_labels
+            break
+
+        labels = new_labels
+        cluster_centres = new_centres
+    else:
+        raise RuntimeError(
+            "Leaflet classification did not converge."
+        )
+
+    lower_cluster = int(
+        np.argmin(cluster_centres)
+    )
+
+    upper_cluster = int(
+        np.argmax(cluster_centres)
+    )
+
+    return {
+        "lower": [
+            lipid
+            for lipid, label in zip(
+                lipids,
+                labels,
+                strict=True,
+            )
+            if label == lower_cluster
+        ],
+        "upper": [
+            lipid
+            for lipid, label in zip(
+                lipids,
+                labels,
+                strict=True,
+            )
+            if label == upper_cluster
+        ],
+    }
+
+
+def leaflet_composition(
+    lipids: list[dict],
+) -> dict[str, int]:
+    """Count each lipid residue type in one leaflet."""
+    return dict(
+        sorted(
+            Counter(
+                lipid["resname"]
+                for lipid in lipids
+            ).items()
+        )
+    )
 
 
 def calculate_apl(
@@ -95,15 +262,14 @@ def calculate_apl(
         "max_apl_A2": float(np.max(apl)),
     }
 
-
 def save_results(
-    results: dict,
+    results_by_region: dict[str, dict],
     output_directory: str | Path,
-    lipid_count_source: str,
-    lipid_resnames: list[str] | None,
+    metadata: dict,
 ) -> tuple[Path, Path]:
-    """Save the APL time series and summary."""
+    """Save APL time series and summary metadata."""
     output_directory = Path(output_directory)
+
     output_directory.mkdir(
         parents=True,
         exist_ok=True,
@@ -112,31 +278,74 @@ def save_results(
     csv_path = output_directory / "apl_timeseries.csv"
     json_path = output_directory / "apl_summary.json"
 
+    first_results = next(
+        iter(results_by_region.values())
+    )
+
     with csv_path.open("w", newline="") as output:
         writer = csv.writer(output)
-        writer.writerow(
-            ["frame", "time", "area_A2", "apl_A2"]
-        )
 
-        writer.writerows(
-            zip(
-                results["frame"],
-                results["time"],
-                results["area_A2"],
-                results["apl_A2"],
-                strict=True,
+        if set(results_by_region) == {"system"}:
+            results = results_by_region["system"]
+
+            writer.writerow(
+                [
+                    "frame",
+                    "time",
+                    "area_A2",
+                    "apl_A2",
+                ]
             )
-        )
+
+            writer.writerows(
+                zip(
+                    results["frame"],
+                    results["time"],
+                    results["area_A2"],
+                    results["apl_A2"],
+                    strict=True,
+                )
+            )
+        else:
+            upper = results_by_region["upper"]
+            lower = results_by_region["lower"]
+
+            writer.writerow(
+                [
+                    "frame",
+                    "time",
+                    "area_A2",
+                    "apl_upper_A2",
+                    "apl_lower_A2",
+                ]
+            )
+
+            writer.writerows(
+                zip(
+                    first_results["frame"],
+                    first_results["time"],
+                    first_results["area_A2"],
+                    upper["apl_A2"],
+                    lower["apl_A2"],
+                    strict=True,
+                )
+            )
+
+    region_summaries = {}
+
+    for region_name, results in results_by_region.items():
+        region_summaries[region_name] = {
+            "lipid_count": results["lipid_count"],
+            "frame_count": results["frame_count"],
+            "mean_apl_A2": results["mean_apl_A2"],
+            "std_apl_A2": results["std_apl_A2"],
+            "min_apl_A2": results["min_apl_A2"],
+            "max_apl_A2": results["max_apl_A2"],
+        }
 
     summary = {
-        "lipid_count": results["lipid_count"],
-        "lipid_count_source": lipid_count_source,
-        "lipid_resnames": lipid_resnames,
-        "frame_count": results["frame_count"],
-        "mean_apl_A2": results["mean_apl_A2"],
-        "std_apl_A2": results["std_apl_A2"],
-        "min_apl_A2": results["min_apl_A2"],
-        "max_apl_A2": results["max_apl_A2"],
+        **metadata,
+        "regions": region_summaries,
     }
 
     with json_path.open("w") as output:
@@ -144,6 +353,9 @@ def save_results(
         output.write("\n")
 
     return csv_path, json_path
+
+
+
 
 
 def parse_args() -> argparse.Namespace:
@@ -221,26 +433,132 @@ def parse_args() -> argparse.Namespace:
         help="Output directory; default: APL.",
     )
 
-    return parser.parse_args()
+    parser.add_argument(
+        "--geometry",
+        choices=[
+            "monolayer",
+            "symmetric-bilayer",
+            "asymmetric-bilayer",
+        ],
+        default="monolayer",
+        help=(
+            "Membrane geometry. Mixed compositions are "
+            "detected and reported automatically. "
+            "Default: monolayer."
+        ),
+    )
 
+    return parser.parse_args()
 
 def main() -> None:
     """Run the APL calculator."""
     args = parse_args()
 
+    compositions = {}
+    total_selected_lipid_count = None
+
     if args.lipid_count is not None:
-        lipid_count = args.lipid_count
+        if args.geometry == "asymmetric-bilayer":
+            raise ValueError(
+                "Asymmetric bilayer analysis requires "
+                "--lipid-resname so upper and lower leaflet "
+                "counts can be determined separately."
+            )
+
+        region_counts = {
+            "system": args.lipid_count,
+        }
+
         lipid_count_source = "command_line"
         lipid_resnames = None
+
+        print(
+            f"Lipids used for APL: "
+            f"{args.lipid_count}"
+        )
     else:
-        lipid_count = count_lipids(
+        lipids = identify_lipids(
             args.reference,
             args.lipid_resname,
         )
+
+        total_selected_lipid_count = len(lipids)
         lipid_count_source = "reference_structure"
         lipid_resnames = args.lipid_resname
 
-    print(f"Lipids used for APL: {lipid_count}")
+        if args.geometry == "monolayer":
+            region_counts = {
+                "system": len(lipids),
+            }
+
+            compositions = {
+                "system": leaflet_composition(lipids),
+            }
+
+        else:
+            leaflets = split_leaflets(lipids)
+
+            upper_count = len(
+                leaflets["upper"]
+            )
+
+            lower_count = len(
+                leaflets["lower"]
+            )
+
+            upper_composition = leaflet_composition(
+                leaflets["upper"]
+            )
+
+            lower_composition = leaflet_composition(
+                leaflets["lower"]
+            )
+
+            if args.geometry == "symmetric-bilayer":
+                if upper_count != lower_count:
+                    raise ValueError(
+                        "The detected leaflets contain "
+                        f"{upper_count} and {lower_count} lipids. "
+                        "Use --geometry asymmetric-bilayer."
+                    )
+
+                if upper_composition != lower_composition:
+                    raise ValueError(
+                        "The detected leaflets have different "
+                        "compositions. Use --geometry "
+                        "asymmetric-bilayer."
+                    )
+
+                region_counts = {
+                    "system": upper_count,
+                }
+
+                compositions = {
+                    "upper": upper_composition,
+                    "lower": lower_composition,
+                }
+
+            else:
+                region_counts = {
+                    "upper": upper_count,
+                    "lower": lower_count,
+                }
+
+                compositions = {
+                    "upper": upper_composition,
+                    "lower": lower_composition,
+                }
+
+        print(
+            f"Selected lipids in structure: "
+            f"{total_selected_lipid_count}"
+        )
+
+        for region_name, lipid_count in region_counts.items():
+            print(
+                f"{region_name.capitalize()} lipids "
+                f"used for APL: {lipid_count}"
+            )
 
     trajectory = DCDTrajectory(
         args.dcd,
@@ -249,29 +567,46 @@ def main() -> None:
     )
 
     try:
-        results = calculate_apl(
-            trajectory,
-            lipid_count=lipid_count,
-            start=args.start,
-            stop=args.stop,
-            stride=args.stride,
-        )
+        results_by_region = {
+            region_name: calculate_apl(
+                trajectory,
+                lipid_count=lipid_count,
+                start=args.start,
+                stop=args.stop,
+                stride=args.stride,
+            )
+            for region_name, lipid_count
+            in region_counts.items()
+        }
+
+        metadata = {
+            "geometry": args.geometry,
+            "lipid_count_source": lipid_count_source,
+            "total_selected_lipid_count": (
+                total_selected_lipid_count
+            ),
+            "lipid_resnames": lipid_resnames,
+            "composition": compositions,
+        }
 
         csv_path, json_path = save_results(
-            results,
+            results_by_region,
             output_directory=args.output,
-            lipid_count_source=lipid_count_source,
-            lipid_resnames=lipid_resnames,
+            metadata=metadata,
         )
     finally:
         trajectory.close()
 
-    print(
-        f"Mean APL: "
-        f"{results['mean_apl_A2']:.5f} A^2"
-    )
+    for region_name, results in results_by_region.items():
+        print(
+            f"{region_name.capitalize()} mean APL: "
+            f"{results['mean_apl_A2']:.5f} A^2"
+        )
+
     print(f"Time series: {csv_path}")
     print(f"Summary: {json_path}")
+
+
 
 
 if __name__ == "__main__":

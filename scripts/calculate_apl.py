@@ -505,6 +505,7 @@ def parse_args() -> argparse.Namespace:
         "--geometry",
         choices=[
             "monolayer",
+            "paired-monolayers",
             "symmetric-bilayer",
             "asymmetric-bilayer",
         ],
@@ -531,10 +532,13 @@ def main() -> None:
     total_selected_lipid_count = None
 
     if args.lipid_count is not None:
-        if args.geometry == "asymmetric-bilayer":
+        if args.geometry in {
+            "paired-monolayers",
+            "asymmetric-bilayer",
+        }:
             raise ValueError(
-                "Asymmetric bilayer analysis requires "
-                "--lipid-resname so upper and lower leaflet "
+                f"{args.geometry} analysis requires "
+                "--lipid-resname so upper and lower layer "
                 "counts can be determined separately."
             )
 

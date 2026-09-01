@@ -1,4 +1,5 @@
 import json
+import sys
 from types import SimpleNamespace
 
 import numpy as np
@@ -10,6 +11,7 @@ from scripts.calculate_apl import (
     count_lipids,
     identify_lipids,
     leaflet_composition,
+    parse_args,
     parse_lipid_aliases,
     save_results,
     split_leaflets,
@@ -366,3 +368,28 @@ def test_invalid_lipid_alias(
         parse_lipid_aliases(
             [invalid_alias]
         )
+
+
+def test_parse_args_accepts_paired_monolayers(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        [
+            "shapespyer-apl",
+            "--dcd",
+            "trajectory.dcd",
+            "--reference",
+            "system.pdb",
+            "--lipid-resname",
+            "DSPC",
+            "--geometry",
+            "paired-monolayers",
+        ],
+    )
+
+    args = parse_args()
+
+    assert args.geometry == "paired-monolayers"
+    assert args.lipid_resname == ["DSPC"]

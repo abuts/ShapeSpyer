@@ -1,0 +1,39 @@
+{
+  "geometry": "asymmetric-bilayer",
+  "lipid_count_source": "reference_structure",
+  "total_selected_lipid_count": 198,
+  "lipid_resnames": [
+    "DPPC"
+  ],
+  "lipid_aliases": {
+    "LPS": "ECLI"
+  },
+  "composition": {
+    "upper": {
+      "DPPC": 6,
+      "LPS": 48
+    },
+    "lower": {
+      "DPPC": 142,
+      "LPS": 2
+    }
+  },
+  "regions": {
+    "upper": {
+      "lipid_count": 54,
+      "frame_count": 5,
+      "mean_apl_A2": 156.88516489807645,
+      "std_apl_A2": 0.2668041804378068,
+      "min_apl_A2": 156.50253854824783,
+      "max_apl_A2": 157.33613820545725
+    },
+    "lower": {
+      "lipid_count": 144,
+      "frame_count": 5,
+      "mean_apl_A2": 58.831936836778674,
+      "std_apl_A2": 0.10005156766417886,
+      "min_apl_A2": 58.68845195559293,
+      "max_apl_A2": 59.00105182704647
+    }
+  }
+}

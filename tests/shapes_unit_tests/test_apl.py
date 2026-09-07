@@ -114,6 +114,7 @@ def test_calculate_apl_with_frame_selection() -> None:
     assert results["mean_apl_A2"] == pytest.approx(70.0)
     assert results["frame_count"] == 2
 
+
 def test_calculate_component_apl() -> None:
     apl = np.asarray([60.0, 62.0, 64.0])
 
@@ -261,7 +262,6 @@ def test_save_asymmetric_results(
         )
     )
 
-
     csv_path, json_path = save_results(
         {
             "upper": upper_results,
@@ -336,7 +336,6 @@ def test_save_asymmetric_results(
         ["component_apl_A2"]["LPS"]["mean_A2"]
         == pytest.approx(12.5)
     )
-
 
 
 def test_lipid_alias_identifies_representative(
@@ -473,6 +472,7 @@ def test_parse_args_accepts_paired_monolayers(
     assert args.geometry == "paired-monolayers"
     assert args.lipid_resname == ["DSPC"]
 
+
 def test_pure_system_has_no_component_apl(
     tmp_path,
 ) -> None:
@@ -521,6 +521,7 @@ def test_pure_system_has_no_component_apl(
         "component_apl_A2"
         not in summary["regions"]["system"]
     )
+
 
 def test_main_adds_component_apl_for_mixed_monolayer(
     monkeypatch: pytest.MonkeyPatch,
@@ -592,7 +593,7 @@ def test_main_adds_component_apl_for_mixed_monolayer(
     monkeypatch.setattr(
         apl_module,
         "DCDTrajectory",
-        lambda *args, **kwargs: trajectory,
+        lambda *_args, **_kwargs: trajectory,
     )
 
     captured = {}
@@ -602,6 +603,8 @@ def test_main_adds_component_apl_for_mixed_monolayer(
         output_directory,
         metadata,
     ):
+        _ = output_directory
+
         captured["results"] = results_by_region
         captured["metadata"] = metadata
 

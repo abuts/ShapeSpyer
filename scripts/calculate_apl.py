@@ -263,6 +263,23 @@ def leaflet_composition(
     )
 
 
+def calculate_component_apl(
+    apl: np.ndarray,
+    composition: dict[str, int],
+) -> dict[str, np.ndarray]:
+    """Estimate component APL contributions from composition fractions."""
+    total_count = sum(composition.values())
+
+    if total_count <= 0:
+        raise ValueError(
+            "Composition must contain at least one lipid."
+        )
+
+    return {
+        species: apl * (count / total_count)
+        for species, count in composition.items()
+    }
+
 def calculate_apl(
     trajectory: DCDTrajectory,
     lipid_count: int,
@@ -348,12 +365,23 @@ def save_results(
         if set(results_by_region) == {"system"}:
             results = results_by_region["system"]
 
+            component_apl = results.get(
+                "component_apl_A2",
+                {},
+            )
+
+            component_names = sorted(component_apl)
+
             writer.writerow(
                 [
                     "frame",
                     "time",
                     "area_A2",
                     "apl_A2",
+                    *[
+                        f"apl_component_{species}_A2"
+                        for species in component_names
+                    ],
                 ]
             )
 
@@ -363,12 +391,28 @@ def save_results(
                     results["time"],
                     results["area_A2"],
                     results["apl_A2"],
+                    *[
+                        component_apl[species]
+                        for species in component_names
+                    ],
                     strict=True,
-                )
-            )
+                )   
+            )   
         else:
             upper = results_by_region["upper"]
             lower = results_by_region["lower"]
+
+            upper_components = upper.get(
+                "component_apl_A2",
+                {},
+            )
+            lower_components = lower.get(
+                "component_apl_A2",
+                {},
+            )
+
+            upper_names = sorted(upper_components)
+            lower_names = sorted(lower_components)
 
             writer.writerow(
                 [
@@ -377,6 +421,14 @@ def save_results(
                     "area_A2",
                     "apl_upper_A2",
                     "apl_lower_A2",
+                    *[
+                        f"apl_upper_component_{species}_A2"
+                        for species in upper_names
+                    ],
+                    *[
+                        f"apl_lower_component_{species}_A2"
+                        for species in lower_names
+                    ],
                 ]
             )
 
@@ -387,6 +439,14 @@ def save_results(
                     first_results["area_A2"],
                     upper["apl_A2"],
                     lower["apl_A2"],
+                    *[
+                        upper_components[species]
+                        for species in upper_names
+                    ],
+                    *[
+                        lower_components[species]
+                        for species in lower_names
+                    ],
                     strict=True,
                 )
             )
@@ -394,7 +454,7 @@ def save_results(
     region_summaries = {}
 
     for region_name, results in results_by_region.items():
-        region_summaries[region_name] = {
+        region_summary = {
             "lipid_count": results["lipid_count"],
             "frame_count": results["frame_count"],
             "mean_apl_A2": results["mean_apl_A2"],
@@ -402,6 +462,26 @@ def save_results(
             "min_apl_A2": results["min_apl_A2"],
             "max_apl_A2": results["max_apl_A2"],
         }
+
+        component_apl = results.get(
+            "component_apl_A2",
+            {},
+        )
+
+        if component_apl:
+            region_summary["component_apl_A2"] = {
+                species: {
+                    "mean_A2": float(np.mean(values)),
+                    "std_A2": float(np.std(values)),
+                    "min_A2": float(np.min(values)),
+                    "max_A2": float(np.max(values)),
+                }
+                for species, values in component_apl.items()
+            }
+
+        region_summaries[region_name] = region_summary
+
+
 
     summary = {
         **metadata,
@@ -645,17 +725,34 @@ def main() -> None:
     )
 
     try:
-        results_by_region = {
-            region_name: calculate_apl(
+        results_by_region = {}
+
+        for region_name, lipid_count in region_counts.items():
+            results = calculate_apl(
                 trajectory,
                 lipid_count=lipid_count,
                 start=args.start,
                 stop=args.stop,
                 stride=args.stride,
             )
-            for region_name, lipid_count
-            in region_counts.items()
-        }
+
+            if args.geometry == "symmetric-bilayer":
+                region_composition = compositions.get("upper")
+            else:
+                region_composition = compositions.get(region_name)
+
+            if (
+                region_composition is not None
+                and len(region_composition) > 1
+            ):
+                results["component_apl_A2"] = calculate_component_apl(
+                    results["apl_A2"],
+                    region_composition,
+                )
+
+            results_by_region[region_name] = results
+
+
 
         metadata = {
             "geometry": args.geometry,

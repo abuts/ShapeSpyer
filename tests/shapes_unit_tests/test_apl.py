@@ -8,6 +8,7 @@ import pytest
 import scripts.calculate_apl as apl_module
 from scripts.calculate_apl import (
     calculate_apl,
+    calculate_component_apl,
     count_lipids,
     identify_lipids,
     leaflet_composition,
@@ -113,6 +114,33 @@ def test_calculate_apl_with_frame_selection() -> None:
     assert results["mean_apl_A2"] == pytest.approx(70.0)
     assert results["frame_count"] == 2
 
+def test_calculate_component_apl() -> None:
+    apl = np.asarray([60.0, 62.0, 64.0])
+
+    component_apl = calculate_component_apl(
+        apl,
+        {
+            "DPPC": 3,
+            "LPS": 1,
+        },
+    )
+
+    np.testing.assert_allclose(
+        component_apl["DPPC"],
+        [45.0, 46.5, 48.0],
+    )
+
+    np.testing.assert_allclose(
+        component_apl["LPS"],
+        [15.0, 15.5, 16.0],
+    )
+
+    np.testing.assert_allclose(
+        component_apl["DPPC"]
+        + component_apl["LPS"],
+        apl,
+    )
+
 
 def test_count_lipids_from_reference(
     monkeypatch: pytest.MonkeyPatch,
@@ -213,6 +241,27 @@ def test_save_asymmetric_results(
         lipid_count=4,
     )
 
+    upper_results["component_apl_A2"] = (
+        calculate_component_apl(
+            upper_results["apl_A2"],
+            {
+                "DPPC": 1,
+                "LPS": 1,
+            },
+        )
+    )
+
+    lower_results["component_apl_A2"] = (
+        calculate_component_apl(
+            lower_results["apl_A2"],
+            {
+                "DPPC": 3,
+                "LPS": 1,
+            },
+        )
+    )
+
+
     csv_path, json_path = save_results(
         {
             "upper": upper_results,
@@ -238,11 +287,16 @@ def test_save_asymmetric_results(
 
     assert csv_lines[0] == (
         "frame,time,area_A2,"
-        "apl_upper_A2,apl_lower_A2"
+        "apl_upper_A2,apl_lower_A2,"
+        "apl_upper_component_DPPC_A2,"
+        "apl_upper_component_LPS_A2,"
+        "apl_lower_component_DPPC_A2,"
+        "apl_lower_component_LPS_A2"
     )
 
     assert csv_lines[1] == (
-        "0,0.0,200.0,100.0,50.0"
+        "0,0.0,200.0,100.0,50.0,"
+        "50.0,50.0,37.5,12.5"
     )
 
     summary = json.loads(
@@ -258,6 +312,31 @@ def test_save_asymmetric_results(
         summary["regions"]["lower"]["lipid_count"]
         == 4
     )
+
+    assert (
+        summary["regions"]["upper"]
+        ["component_apl_A2"]["DPPC"]["mean_A2"]
+        == pytest.approx(50.0)
+    )
+
+    assert (
+        summary["regions"]["upper"]
+        ["component_apl_A2"]["LPS"]["mean_A2"]
+        == pytest.approx(50.0)
+    )
+
+    assert (
+        summary["regions"]["lower"]
+        ["component_apl_A2"]["DPPC"]["mean_A2"]
+        == pytest.approx(37.5)
+    )
+
+    assert (
+        summary["regions"]["lower"]
+        ["component_apl_A2"]["LPS"]["mean_A2"]
+        == pytest.approx(12.5)
+    )
+
 
 
 def test_lipid_alias_identifies_representative(
@@ -393,3 +472,167 @@ def test_parse_args_accepts_paired_monolayers(
 
     assert args.geometry == "paired-monolayers"
     assert args.lipid_resname == ["DSPC"]
+
+def test_pure_system_has_no_component_apl(
+    tmp_path,
+) -> None:
+    cells = [
+        CellParameters(
+            a=10.0,
+            b=20.0,
+            c=30.0,
+            stime=0.0,
+        )
+    ]
+
+    trajectory = make_trajectory(cells)
+
+    results = calculate_apl(
+        trajectory,
+        lipid_count=2,
+    )
+
+    csv_path, json_path = save_results(
+        {
+            "system": results,
+        },
+        output_directory=tmp_path,
+        metadata={
+            "geometry": "monolayer",
+            "composition": {
+                "system": {
+                    "DSPC": 2,
+                },
+            },
+        },
+    )
+
+    csv_lines = csv_path.read_text().splitlines()
+
+    assert csv_lines[0] == (
+        "frame,time,area_A2,apl_A2"
+    )
+
+    summary = json.loads(
+        json_path.read_text()
+    )
+
+    assert (
+        "component_apl_A2"
+        not in summary["regions"]["system"]
+    )
+
+def test_main_adds_component_apl_for_mixed_monolayer(
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path,
+) -> None:
+    args = SimpleNamespace(
+        dcd="trajectory.dcd",
+        reference="system.pdb",
+        lipid_count=None,
+        lipid_resname=["DPPC", "LPS"],
+        lipid_alias=[],
+        start=0,
+        stop=None,
+        stride=1,
+        output=str(tmp_path),
+        geometry="monolayer",
+    )
+
+    monkeypatch.setattr(
+        apl_module,
+        "parse_args",
+        lambda: args,
+    )
+
+    lipids = [
+        {
+            "resname": "DPPC",
+            "source_resname": "DPPC",
+            "residue_index": 0,
+            "z_A": 0.0,
+        },
+        {
+            "resname": "DPPC",
+            "source_resname": "DPPC",
+            "residue_index": 1,
+            "z_A": 0.0,
+        },
+        {
+            "resname": "DPPC",
+            "source_resname": "DPPC",
+            "residue_index": 2,
+            "z_A": 0.0,
+        },
+        {
+            "resname": "LPS",
+            "source_resname": "LPS",
+            "residue_index": 3,
+            "z_A": 0.0,
+        },
+    ]
+
+    monkeypatch.setattr(
+        apl_module,
+        "identify_lipids",
+        lambda *_args, **_kwargs: lipids,
+    )
+
+    cells = [
+        CellParameters(
+            a=12.0,
+            b=20.0,
+            c=30.0,
+            stime=0.0,
+        )
+    ]
+
+    trajectory = make_trajectory(cells)
+
+    monkeypatch.setattr(
+        apl_module,
+        "DCDTrajectory",
+        lambda *args, **kwargs: trajectory,
+    )
+
+    captured = {}
+
+    def fake_save_results(
+        results_by_region,
+        output_directory,
+        metadata,
+    ):
+        captured["results"] = results_by_region
+        captured["metadata"] = metadata
+
+        return (
+            tmp_path / "apl_timeseries.csv",
+            tmp_path / "apl_summary.json",
+        )
+
+    monkeypatch.setattr(
+        apl_module,
+        "save_results",
+        fake_save_results,
+    )
+
+    apl_module.main()
+
+    system_results = captured["results"]["system"]
+
+    assert "component_apl_A2" in system_results
+
+    np.testing.assert_allclose(
+        system_results["apl_A2"],
+        [60.0],
+    )
+
+    np.testing.assert_allclose(
+        system_results["component_apl_A2"]["DPPC"],
+        [45.0],
+    )
+
+    np.testing.assert_allclose(
+        system_results["component_apl_A2"]["LPS"],
+        [15.0],
+    )

@@ -43,6 +43,8 @@ from shapes.stage.protomolecularsystem import MolecularSystem
 from shapes.ioports.iotraj import DCDTrajectory
 from shapes.ioports.iotop import Topology
 
+from shapes.basics.help import beauty #, help
+
 logger = logging.getLogger("__main__")
 
 DEFAULT_CH_BOND_CUTOFF_NM = 0.15
@@ -1418,17 +1420,24 @@ def main(argv: list[str] = sys.argv):
     sname = os.path.basename(argv[0])
 
     if len(argv) - 1 < 1:
+        # AB: print help page if no arguments are given
         argv.append('-h')
+
+    tb = beauty()
 
     parser = argparse.ArgumentParser(
         prog=sname,
-        usage=(
-            f"{sname} [-v] -i TRAJECTORY.dcd -r REFERENCE.gro|pdb "
-            "--rnames NAMES --tail-atoms SPEC [mode options]"
-        ),
+        # usage=(
+        #       f"{sname} [-v] -i TRAJECTORY.dcd -r REFERENCE.gro|pdb "
+        #       "--rnames NAMES --tail-atoms ATOMS_SPEC [mode options]"),
+        usage=tb.BOLD
+              + sname
+              + "[-v] -i TRAJECTORY.dcd -r REFERENCE.gro|pdb "
+              + "--rnames NAMES --tail-atoms ATOMS_SPEC [extra options]"
+              + tb.END,
         description="""Analyze lipid-tail orientational order in a planar bilayer or
 spherical vesicle. The presence or absence of --head-atoms selects one of two
-distinct calculations:
+distinct - mutually incompatible - routes of analysis:
 
   WHOLE TAIL ORDER EVOLUTION
     Supply --head-atoms. For every included trajectory frame, calculate one
@@ -1446,28 +1455,32 @@ Whole tail order evolution:
   per residue with --tail-atoms.
 
   --rnames     RES1,RES2
-  --head-atoms HEAD1,HEAD2
-  --tail-atoms RES1_TAIL1,RES1_TAIL2;RES2_TAIL1,RES2_TAIL2
+  --head-atoms RES1_HEAD_ATOM,RES2_HEAD_ATOM
+  --tail-atoms RES1_TAIL_ATOM1,RES1_TAIL_ATOM2;RES2_TAIL_ATOM1,RES2_TAIL_ATOM2
 
 Per-carbon S_CC and S_CH profiles:
   Omit --head-atoms. Each residue must define exactly two comma-separated tail
-  specifications; separate residues with ';'. Every atom name must be written in
-  full on both sides of ':' and '-'.
+  specifications; separate tail specs for different residues with ';'. 
+  Every atom name must be written in full on both sides of ':' and '-'.
 
-  ':' resolves an inclusive carbon path. Additional ':' anchors define
-      consecutive subranges sharing an atom:
+  ':' resolves an inclusive backbone path between two carbon atoms (a consecutive 
+      atom range). Additional ':' delimiters define consecutive subranges sharing 
+      an atom in between the colons (similar to an extra stop on a travel route), 
+      making it possible to 'navigate' through complex ring systems):
         C11:C15:C19
 
-  '-' joins independently resolved components through an asserted direct bond.
-      A component may be a range or a single carbon:
+  '-' joins independently resolved backbone sections through an asserted direct bond,
+      allowing to 'navigate' through bonds between non-consecutive backbone atoms.
+      A section may be a (sub)range or a single atom:
         C11:C14-C16:C19
         C1-C3:C8
         C10:C15-C20
         C5:C8-C10-C12:C14
 
-  Later replicas caused by overlapping subranges are removed. Internal carbons
-  bonded to three H atoms are omitted; a terminal CH3 carbon is retained. Use
-  -v/--verbose to report such omissions.
+  Later atom replicas caused by overlapping subranges are removed, i.e. only 
+  the first occurrence of each atom satisfying ATOMS_SPEC is kept. Within a (sub)range, 
+  internal carbons bonded to three H atoms (methyl groups) are omitted, whereas 
+  the last (terminal) CH3 carbon is retained. Use -v/--verbose to report such omissions.
 
 CONNECTIVITY AND HYDROGENS IN PER-CARBON MODE
 
@@ -1479,19 +1492,28 @@ CONNECTIVITY AND HYDROGENS IN PER-CARBON MODE
   obtained from explicit bonds. Supply one <residue>.itp file per residue, or one
   PSF containing all requested residues.
 
-  --dist_h [NM] replaces atom-order H assignment with a nearest-carbon cutoff;
-  omitting NM uses {DEFAULT_CH_BOND_CUTOFF_NM} nm. It cannot be combined with ITP
-  or PSF connectivity.
+  --dist_h [DIST] replaces the atom-order H assignment with the nearest-neigbour 
+  cutoff in nanometer (nm); omitting DIST uses {DEFAULT_CH_BOND_CUTOFF_NM} nm. 
+  NOTE: This option cannot be combined with connectivity determined from ITP/PSF topology.
 
 OUTPUT
 
-  Whole tail order evolution writes frame-wise mean and standard deviation files
+  WHOLE TAIL ORDER evolution writes frame-wise mean and standard deviation files
   for tail 1 and tail 2, separated by residue and inner/outer leaflet.
 
-  Per-carbon mode writes one trajectory-averaged S_CC or S_CH profile per
-  residue, tail, and leaflet. Profile columns are:
+  Profile data are arranged in vertical columns as follows:
+  ===========================================
+  frame   mean_order_tail#   std_order_tail#
+  ===========================================
+
+  PER-CARBON ORDER analysis writes one trajectory-averaged S_CC or S_CH profile 
+  per residue, tail, and leaflet. The ordered list of backbone (carbon) names 
+  included in the analysis is recorded in the file header and in the log file.
+
+  Profile data are arranged in vertical columns as follows:
+  ===========================================
     index  mean_order  std_order  n_samples
-  The ordered carbon names are recorded in the file header and in the log.
+  ===========================================
 
 EXAMPLES
 
@@ -1515,6 +1537,8 @@ EXAMPLES
 5. Per-carbon profiles with PSF connectivity:
    {sname} -i traj.dcd -r ref.pdb --rnames DOPC \\
      --tail-atoms 'C22:C218,C32:C318' -p system.psf
+     
+End of help (nothing done)
 """,
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )

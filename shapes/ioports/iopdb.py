@@ -39,7 +39,6 @@ __version__ = "0.2.0 (Beta)"
 # TODO: insightful, especially lengthy, comments must be prefixed by develoer's initials as follows:
 
 import logging
-import sys
 
 import numpy as np
 
@@ -75,27 +74,23 @@ class pdbFile(ioFile):
         super(pdbFile, self).__init__(*args, **keys)
 
         if self._ext != ".pdb":
-            logger.error(
-                f"Wrong extension '{self._ext}' for PDB file '{self._fname}"
-                "' - FULL STOP!!!"
-            )
-            sys.exit(1)
+            err_msg = f"Wrong extension '{self._ext}' for PDB file '{self._fname}'"
+            logger.error(err_msg)
+            raise ValueError(err_msg)
         self._lnum = 0
         self._lfrm = 0
         self._remark = ""
 
         if self._fmode not in ["r", "w", "a"]:
-            logger.error(
-                f"Oops! Unkown mode '{self._fmode}' "
-                f"for file '{self._fname}' - FULL STOP!!!"
-            )
-            sys.exit(1)
+            err_msg = f"Oops! Unkown mode '{self._fmode}' for file '{self._fname}'"
+            logger.error(err_msg)
+            raise ValueError(err_msg)
 
     # end of __init__()
 
     # def readInMols(self, rems: list = None, mols: list = None, dims: list | Vec3 = None,
     #                resnames=(), resids=(), lenscale=1.0, is_close=True):
-    def readInMols(self, inp_data: dict = None, is_close: bool = True) -> None:
+    def readInMols(self, inp_data: dict = None, is_close: bool = True) -> bool:
 
         rems = inp_data["header"]
         mols = inp_data["molsinp"]
@@ -154,15 +149,14 @@ class pdbFile(ioFile):
             self.open(fmode="r")
             logger.debug(f" Ready for reading PDB file '{self._fname}' ...")
         if not self.is_rmode():
-            logger.error(
-                f"Oops! Wrong mode '{self._fmode}' "
-                f"(file in rmode = {self._is_rmode}) for reading file "
-                f"'{self._fname}' - FULL STOP!!!"
-            )
-            sys.exit(1)
+            err_msg = (f"Oops! Wrong mode '{self._fmode}' (file in rmode = {self._is_rmode}) "
+                       f"for reading file '{self._fname}'")
+            logger.error(err_msg)
+            raise ValueError(err_msg)
         if self._fio is None:
-            logger.error("_fio attribute was not defined")
-            sys.exit(1)
+            err_msg = f"_fio attribute was not defined for file '{self._fname}'"
+            logger.error(err_msg)
+            raise RuntimeError(err_msg)
 
         logger.info(
             f"Reading PDB file '{self._fname}' "
@@ -427,11 +421,10 @@ class pdbFile(ioFile):
                     f"Read-in Mmols = {mmols}, Matms = {mnatm}, MolNames = {molnm}"
                 )
             else:
-                logger.error(f"Read-in Mmols = {mmols}, no molecule '{resname}' with "
-                             f"resid in {resids} found - FULL STOP!!!")
-                # print(f"Read-in Mmols = {mmols}, no molecule '{resname}' with "
-                #              f"resid in {resids} found - FULL STOP!!!")
-                sys.exit(2)
+                err_msg = (f"Read-in Mmols = {mmols}, no molecule '{resname}' with resid in "
+                           f"{resids} found in '{self._fname}'")
+                logger.error(err_msg)
+                raise ValueError(err_msg)
 
         matot = sum(mnatm)
 
@@ -555,14 +548,13 @@ class pdbFile(ioFile):
             self.open(fmode="w")
             logger.debug(f"Ready for writing PDB file '{self._fname}' ...")
         if not self._is_wmode:
-            logger.error(
-                f"Oops! Wrong mode '{self._fmode}' "
-                f"for writing file '{self._fname}' - FULL STOP!!!"
-            )
-            sys.exit(1)
+            err_msg = f"Oops! Wrong mode '{self._fmode}' for writing file '{self._fname}'"
+            logger.error(err_msg)
+            raise ValueError(err_msg)
         if self._fio is None:
-            logger.error("_fio attribute is not defined")
-            sys.exit(1)
+            err_msg = f"_fio attribute is not defined for file '{self._fname}'"
+            logger.error(err_msg)
+            raise RuntimeError(err_msg)
 
         logger.info(
             f"Writing PDB file '{self._fname}' "

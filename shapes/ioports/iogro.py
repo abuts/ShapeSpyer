@@ -35,7 +35,6 @@ __version__ = "0.2.0 (Beta)"
 # TODO: insightful, especially lengthy, comments must be prefixed by develoer's initials as follows:
 
 import logging
-import sys
 
 import numpy as np
 
@@ -70,24 +69,20 @@ class groFile(ioFile):
     def __init__(self, *args, **keys):
         super(groFile, self).__init__(*args, **keys)
         if self._ext != ".gro":
-            logger.error(
-                f"Wrong extension '{self._ext}' for GRO file '{self._fname}"
-                "' - FULL STOP!!!"
-            )
-            sys.exit(1)
+            err_msg = f"Wrong extension '{self._ext}' for GRO file '{self._fname}'"
+            logger.error(err_msg)
+            raise ValueError(err_msg)
         self._lnum = 0
         self._lfrm = 0
         self._remark = ""
         if self._fmode not in ["r", "w", "a"]:
-            logger.error(
-                f"Oops! Unknown mode '{self._fmode}' "
-                f"for file '{self._fname}' - FULL STOP!!!"
-            )
-            sys.exit(1)
+            err_msg = f"Oops! Unknown mode '{self._fmode}' for file '{self._fname}'"
+            logger.error(err_msg)
+            raise ValueError(err_msg)
     # end of __init__()
 
     @timing
-    def readInMolsTot(self, inp_data: dict = None, is_close: bool = True) -> None:
+    def readInMolsTot(self, inp_data: dict = None, is_close: bool = True) -> bool:
         # AB: read in all species from the entire .gro file
         # AB: where the entire .gro file is first read as a string into the memory
 
@@ -137,12 +132,10 @@ class groFile(ioFile):
             self.open(fmode="r")
             logger.debug(f"Ready for reading GRO file '{self._fname}' ...")
         if not self.is_rmode():
-            logger.error(
-                f"Oops! Wrong mode '{self._fmode}' "
-                f"(file in rmode = {self._is_rmode}) for reading file "
-                f"'{self._fname}' - FULL STOP!!!"
-            )
-            sys.exit(1)
+            err_msg = (f"Oops! Wrong mode '{self._fmode}' (file in rmode = {self._is_rmode}) "
+                       f"for reading file '{self._fname}'")
+            logger.error(err_msg)
+            raise ValueError(err_msg)
 
         logger.info(
             f"Reading GRO file '{self._fname}' "
@@ -316,11 +309,9 @@ class groFile(ioFile):
                     mnatm[mspec] += natms
             natms = sum(mnatm)
         else:
-            logger.error(
-                f"Read-in Mmols = {str(mmols)}, "
-                f"no molecule found - FULL STOP!!!"
-            )
-            sys.exit(2)
+            err_msg = f"Read-in Mmols = {str(mmols)}, no molecule found in '{self._fname}'"
+            logger.error(err_msg)
+            raise ValueError(err_msg)
 
         self._lnum += 1
         line = fstr[nend]
@@ -333,11 +324,10 @@ class groFile(ioFile):
         # arrange for abnormal EOF handling
         if self._lnum != nend + 1:
             ierr = 1
-            logger.error(
-                f"Oops! Unexpected EOF or format in '{self._fname}' "
-                f"(line {str(self._lnum+1)}) - FULL STOP!!!"
-            )
-            sys.exit(4)
+            err_msg = (f"Oops! Unexpected EOF or format in '{self._fname}' "
+                       f"(line {str(self._lnum+1)})")
+            logger.error(err_msg)
+            raise ValueError(err_msg)
 
         natms = len(
             [a for mset in mols for mol in mset.items for a in mol.items]
@@ -418,7 +408,7 @@ class groFile(ioFile):
 
 
     @timing
-    def readInMols(self, inp_data: dict = None, is_close: bool = True) -> None:
+    def readInMols(self, inp_data: dict = None, is_close: bool = True) -> bool:
         # AB: read in only the specified species (resnames) from the .gro file
         # AB: here the .gro file is read line by line
 
@@ -477,15 +467,14 @@ class groFile(ioFile):
             self.open(fmode="r")
             logger.debug(f"Ready for reading GRO file '{self._fname}' ...")
         if not self.is_rmode():
-            logger.error(
-                f"Oops! Wrong mode '{self._fmode}' "
-                f"(file in rmode = {self._is_rmode}) "
-                f"for reading file '{self._fname}' - FULL STOP!!!"
-            )
-            sys.exit(1)
+            err_msg = (f"Oops! Wrong mode '{self._fmode}' (file in rmode = {self._is_rmode}) "
+                       f"for reading file '{self._fname}'")
+            logger.error(err_msg)
+            raise ValueError(err_msg)
         if self._fio is None:
-            logger.error("_fio attribute was not defined")
-            sys.exit(1)
+            err_msg = f"_fio attribute was not defined for file '{self._fname}'"
+            logger.error(err_msg)
+            raise RuntimeError(err_msg)
 
         logger.info(
             f"Reading GRO file '{self._fname}' "
@@ -690,11 +679,10 @@ class groFile(ioFile):
                     f"Read-in Mmols = {str(mmols)}, Matms = {mnatm}, MolNames = {molnm}"
                 )
             else:
-                logger.error(
-                    f"Read-in Mmols = {str(mmols)}, no molecule '{resname}' with resid "
-                    f"in {resids} found - FULL STOP!!!"
-                )
-                sys.exit(2)
+                err_msg = (f"Read-in Mmols = {str(mmols)}, no molecule '{resname}' with resid "
+                           f"in {resids} found in '{self._fname}'")
+                logger.error(err_msg)
+                raise ValueError(err_msg)
 
             line = self._fio.readline().rstrip()
             ldims = line.split()
@@ -707,18 +695,16 @@ class groFile(ioFile):
             # arrange for abnormal EOF handling
             if self._lnum != nrems + matms + 1:
                 ierr = 1
-                logger.error(
-                    f"Oops! Unexpected EOF or format in '{self._fname}' "
-                    f"(line {self._lnum + 1}) - FULL STOP!!!"
-                )
-                sys.exit(4)
+                err_msg = (f"Oops! Unexpected EOF or format in '{self._fname}' "
+                           f"(line {self._lnum + 1})")
+                logger.error(err_msg)
+                raise ValueError(err_msg)
         else:
             ierr = 1
-            logger.error(
-                f"Oops! Unexpected EOF or empty line in '{self._fname}' "
-                f"(line {self._lnum + 1}) - FULL STOP!!!"
-            )
-            sys.exit(4)
+            err_msg = (f"Oops! Unexpected EOF or empty line in '{self._fname}' "
+                       f"(line {self._lnum + 1})")
+            logger.error(err_msg)
+            raise ValueError(err_msg)
 
         natms = len(
             [a for mset in mols for mol in mset.items for a in mol.items]
@@ -836,14 +822,13 @@ class groFile(ioFile):
             self.open(fmode="w")
             logger.debug(f"Ready for writing GRO file '{self._fname}' ...")
         if not self._is_wmode:
-            logger.error(
-                f"Oops! Wrong mode '{self._fmode}' "
-                f"for writing file '{self._fname}' - FULL STOP!!!"
-            )
-            sys.exit(1)
+            err_msg = f"Oops! Wrong mode '{self._fmode}' for writing file '{self._fname}'"
+            logger.error(err_msg)
+            raise ValueError(err_msg)
         if self._fio is None:
-            logger.error("_fio attribute was not defined")
-            sys.exit(1)
+            err_msg = f"_fio attribute was not defined for file '{self._fname}'"
+            logger.error(err_msg)
+            raise RuntimeError(err_msg)
 
         imols = len(
             mols

@@ -28,7 +28,7 @@ The module contains class Trajectory(ABC) and DCDTrajectory
 #                                                #
 ##################################################
 
-import os, sys
+import os
 import struct
 import numpy as np
 from abc import ABC, abstractmethod
@@ -73,10 +73,9 @@ def read_fortran_rec(finp: ioFile, sfmt: str, prefix: str ='<') -> tuple[tuple, 
 
     if int(endr) != int(recl) :
         ierr = -1
-        logger.warning(
-            f"Unexpected end of record or data size mismatch? {recl} {endr} '{sfmt}'"
-        )
-        sys.exit(0)
+        err_msg = f"Unexpected end of record or data size mismatch? {recl} {endr} '{sfmt}'"
+        logger.error(err_msg)
+        raise ValueError(err_msg)
 
     return (data, recl, ierr)
 # end of read_fortran_rec()

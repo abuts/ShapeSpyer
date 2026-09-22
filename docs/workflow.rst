@@ -262,6 +262,15 @@ NAMD workflow (by V. Losasso):
 
 - **namd-solvate**
 
+  Adds water and ions to a structure built by ``shape``. Water placement follows
+  ``--layer_type``: for a ``bilayer`` two slabs of thickness ``--zlayer`` are grown
+  outwards from the two faces of the membrane, whereas for a ``monolayer`` the two
+  leaflets face each other head-to-head with their tails in vacuum, so a single slab
+  fills the gap between the head-group (phosphorus) planes and ``--zlayer`` is unused.
+  Molecules are inserted at random into empty cells of a 2.5 A cell list. For a
+  monolayer that cell list is pre-loaded with the membrane atoms, so the solvent does
+  not land on the lipids it has to pass through.
+
 - **namd-setup-psf**
 
 - **namd-setup-equil**

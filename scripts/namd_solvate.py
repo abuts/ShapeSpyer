@@ -4,6 +4,17 @@ This script adds water and ions to the bilayer built by shape. The user can choo
 any ions, just neutralise the system or add a specific ionic strength in mM. The ion type can also
 be chosen.
 
+Water placement depends on --layer_type, because the two geometries built by shape put the
+solvent in different places:
+
+    bilayer    - min_z / max_z are taken over *all* atoms, i.e. the outer faces of the
+                 membrane. Two water slabs of thickness --zlayer are grown outwards, one
+                 above max_z and one below min_z.
+    monolayer  - min_z / max_z are taken over the phosphorus atoms only, i.e. the two
+                 head-group planes. shape builds the two leaflets head-to-head with their
+                 tails pointing outwards into vacuum, so there is a single water slab and
+                 it fills the gap *between* the planes. --zlayer is not used here.
+
 Usage:
     namd-solvate
     namd-solvate (-h | --help) 
@@ -69,6 +80,12 @@ from shapes.basics.functions import timing
 from shapes.basics.utils import LogConfiguration
 
 logger = logging.getLogger("__main__")
+
+# VL: safety net for the water insertion loops in main(). Both loops keep drawing random
+# positions until the requested number of molecules has been accepted, so a region that can
+# never accept that many molecules makes them spin forever. After this many consecutive
+# rejections the region is treated as full and solvation carries on with what fits.
+MAX_FAILED_INSERTS = 200000
 
 
 def parse_args():
@@ -362,38 +379,76 @@ def main(pdb_file=None, topology=None):
         lc[i] = []
     Lx = L / Ncell
     # rewrite membrane coordinates to output files
+    # VL: for a monolayer the membrane atoms are registered in the cell list as they go past,
+    # so that the insertion loop below cannot drop a water molecule on top of a lipid - the
+    # water slab runs straight through the head groups and without this the leaflets end up
+    # riddled with overlapping water. A bilayer is deliberately left alone: its water grows
+    # outwards from the two faces of the membrane, so the exclusion would only bite right at
+    # the surface, and skipping it keeps the solvated configuration bit-for-bit identical to
+    # the acceptance test references in bench/NAMD/ref (np.random is seeded in
+    # shapes/basics/globals.py, so this script is reproducible run to run).
+    exclude_membrane = layer_type == 'monolayer'
     with open (pdb_file, 'r') as f:
         for line in f:
             tmp_line = line.strip('\n')
+            if exclude_membrane and (line.startswith("ATOM") or line.startswith("HETATM")):
+                xyz = np.asarray([float(line[30:38]), float(line[38:46]), float(line[46:54])], np.double)
+                num = ((xyz + 0.5*L) // Lx).astype(int)
+                # NB: no wrapping here. For a monolayer the cell list only spans the water gap,
+                # while the tails stick out well beyond it, so "% Ncell" would alias them back
+                # into the grid and block nearly every cell. Atoms outside the grid cannot
+                # overlap the water anyway, so they are simply skipped.
+                if np.all(num >= 0) and np.all(num < Ncell):
+                    lc[gridnum2id(num, Ncell)].append(-1)  # -1 marks a membrane atom
             with open (temp_outfile, 'a') as g:
                 g.write(tmp_line + "  0.00  0.00      M   " + "\n" )
 
     # solvate top layer or monolayer
+    # VL: the z window the water is accepted in is layer type specific - see the note at the
+    # top of this file. It is loop invariant, so it is worked out once, here.
+    if layer_type == 'bilayer':
+        # water grows outwards from the upper face of the membrane
+        zmin_water, zmax_water = max_z, zmax_water_top
+    elif layer_type == 'monolayer':
+        # water fills the gap between the two head-group planes, consistent with
+        # volume = dimx * dimy * dimz for dimz = max_z - min_z above. NB: this used to read
+        # (max_z, max_z), an empty window that no trial position could ever satisfy, so the
+        # loop below never terminated for monolayers.
+        zmin_water, zmax_water = min_z, max_z
     molecule_added = 0
-    while molecule_added < nmol:
+    failed_inserts = 0
+    while molecule_added < nmol and failed_inserts < MAX_FAILED_INSERTS:
         xyz0 = np.random.random(3)  * L - 0.5*L
-        if layer_type == 'bilayer':
-            zmax = zmax_water_top
-        elif layer_type == 'monolayer':
-            zmax = max_z 
-        if (xyz0[2] > max_z) and (xyz0[2] < zmax) and (xyz0[0] > min_x) and (xyz0[0] < max_x) and (xyz0[1] < max_y) and( xyz0[1] > min_y):
+        failed_inserts = failed_inserts + 1
+        if (xyz0[2] > zmin_water) and (xyz0[2] < zmax_water) and (xyz0[0] > min_x) and (xyz0[0] < max_x) and (xyz0[1] < max_y) and( xyz0[1] > min_y):
             Ncell0 = ((xyz0 + 0.5 * L) // Lx % Ncell).astype(int)
             gridnum = gridnum2id(Ncell0, Ncell)
             if len(lc[gridnum])==0:
                 molecule_added = molecule_added + 1
+                failed_inserts = 0
                 append_water(molecule_added, L, Lx, Ncell, lc, xyz0, outfile, len_pdb)
+    if molecule_added < nmol:
+        logger.warning("Water slab is full: added %d of the %d requested molecules", molecule_added, nmol)
 
     # solvate bilayer's bottom layer
-    if layer_type == 'bilayer': 
-        molecule_added = nmol
-        while molecule_added < 2*nmol:
+    if layer_type == 'bilayer':
+        # VL: carry on numbering from the top slab rather than resetting to nmol, so that a
+        # partially filled top slab cannot hand out duplicate residue ids down here
+        nmol_bottom = molecule_added + nmol
+        failed_inserts = 0
+        while molecule_added < nmol_bottom and failed_inserts < MAX_FAILED_INSERTS:
             xyz0 = np.random.random(3)  * L - 0.5*L
+            failed_inserts = failed_inserts + 1
             if (xyz0[2] < min_z) and (xyz0[2] > zmin_water_bottom) and (xyz0[0] > min_x) and (xyz0[0] < max_x) and (xyz0[1] < max_y) and( xyz0[1] > min_y) :
                 Ncell0 = (xyz0 + 0.5*L) // Lx % Ncell
                 gridnum = gridnum2id(Ncell0, Ncell)
                 if len(lc[gridnum])==0:
                     molecule_added = molecule_added + 1
+                    failed_inserts = 0
                     append_water(molecule_added, L, Lx, Ncell, lc, xyz0, outfile, len_pdb)
+        if molecule_added < nmol_bottom:
+            logger.warning("Lower water slab is full: added %d of the %d requested molecules",
+                           molecule_added - (nmol_bottom - nmol), nmol)
 
     # add ions
     membrane_topology = topology

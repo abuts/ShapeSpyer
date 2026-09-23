@@ -466,8 +466,12 @@ def ana_traj(
                     grid[2] = z_bin
                     area = areas[iframe]
 
-                # if wname:
-                #     res_names.append("WCG")
+                if wname and cgtrj:
+                    if wname in res_names:
+                        res_names.remove(wname)
+                    #if cgtrj:
+                    #res_names.append("WCG")
+                    res_names.append(wpars["name"][1])
 
                 histograms.append(
                     molsys.Densities(

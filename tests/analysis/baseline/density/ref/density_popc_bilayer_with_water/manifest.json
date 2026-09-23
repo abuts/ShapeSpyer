@@ -1,0 +1,416 @@
+{
+  "analysis_kind": "density",
+  "artifacts": {
+    "ana-trajectory.log": {
+      "sha256": "129b740361694ae82266c89ffc57b5b0f6fdc56c97504f3ba19638e594a654cb",
+      "size": 29749
+    },
+    "input_cell_evol.dat": {
+      "sha256": "2881e1fb7bb2b907760d036f76375bb621ac05f5eccb149c1ca083318b9e91c3",
+      "size": 931
+    },
+    "input_frm0_org.pdb": {
+      "sha256": "ec58a361203bff7fc765f687c09c8d68616b768572bdfce7401f3f436f6555b6",
+      "size": 2315955
+    },
+    "input_frm9_org.pdb": {
+      "sha256": "47240165120794e2e3801ecb92bfa5d92c913092917934545fbb3bd9d3d69efe",
+      "size": 2315955
+    },
+    "input_zmden_ATOMS_avr.dat": {
+      "sha256": "9ee707066cb13a0e14accdb341b7df1bbe4b1bc9b0a8b275da6fbdbfef26a802",
+      "size": 1750
+    },
+    "input_zmden_ATOM_C_POPC_avr.dat": {
+      "sha256": "d28f50dd31fa324bb4af3008fd0c134e5869ba94ce953ca75195ab27280d7035",
+      "size": 1750
+    },
+    "input_zmden_ATOM_C_avr.dat": {
+      "sha256": "d28f50dd31fa324bb4af3008fd0c134e5869ba94ce953ca75195ab27280d7035",
+      "size": 1750
+    },
+    "input_zmden_ATOM_H_POPC_avr.dat": {
+      "sha256": "51470dabe741729795672cc5e20dbada15257f6718ce2e869b74dd9816cb7811",
+      "size": 1750
+    },
+    "input_zmden_ATOM_H_TIP3_avr.dat": {
+      "sha256": "f7939751d85c10078c6f7ff3e7488622bffeff7d5b90af62a3a5a15ca8772684",
+      "size": 1750
+    },
+    "input_zmden_ATOM_H_avr.dat": {
+      "sha256": "1eb02039efc83accc5734e61800e0ad1ff0377e7c7e48d9f65fce03347080d55",
+      "size": 1750
+    },
+    "input_zmden_ATOM_N_POPC_avr.dat": {
+      "sha256": "012a0fa723fd0b2959be7afb5828c3cef9dfa276992cf74d28c742e5fed68b9f",
+      "size": 1750
+    },
+    "input_zmden_ATOM_N_avr.dat": {
+      "sha256": "012a0fa723fd0b2959be7afb5828c3cef9dfa276992cf74d28c742e5fed68b9f",
+      "size": 1750
+    },
+    "input_zmden_ATOM_O_POPC_avr.dat": {
+      "sha256": "6937c4a7158445072fa947b8c2968e50906c6f79317ebd84a1ff75b10664ac2f",
+      "size": 1750
+    },
+    "input_zmden_ATOM_O_TIP3_avr.dat": {
+      "sha256": "5d4451db7ec8ce44a6ca02b7eefa094162c39769fc32c8eada3c1d6a17f2bef5",
+      "size": 1750
+    },
+    "input_zmden_ATOM_O_avr.dat": {
+      "sha256": "07c71d35cb5c3fff98367f52897123a0ef5d1305951e2960647ea167147f7270",
+      "size": 1750
+    },
+    "input_zmden_ATOM_P_POPC_avr.dat": {
+      "sha256": "39b3fd2e77c9fbfdf30c8f243ae3aa344d71c2a338e8525dcc36bd5fcfdcab08",
+      "size": 1750
+    },
+    "input_zmden_ATOM_P_avr.dat": {
+      "sha256": "39b3fd2e77c9fbfdf30c8f243ae3aa344d71c2a338e8525dcc36bd5fcfdcab08",
+      "size": 1750
+    },
+    "input_zmden_UAGRS_avr.dat": {
+      "sha256": "9915695ca8f50175077f43c3a498ff112f63d635592dfd0ebb437dd9a3aca38c",
+      "size": 1750
+    },
+    "input_zmden_UAGR_CH1_POPC_avr.dat": {
+      "sha256": "c111ae4974217cd890833d3eb74ad815ef5d67971f5da10b3e6ffcef7639f29c",
+      "size": 1750
+    },
+    "input_zmden_UAGR_CH1_avr.dat": {
+      "sha256": "c111ae4974217cd890833d3eb74ad815ef5d67971f5da10b3e6ffcef7639f29c",
+      "size": 1750
+    },
+    "input_zmden_UAGR_CH2_POPC_avr.dat": {
+      "sha256": "9ccee42aff401ce2b63a39578731c888540f4b1fc52aa97c39446a97c817ed4c",
+      "size": 1750
+    },
+    "input_zmden_UAGR_CH2_avr.dat": {
+      "sha256": "9ccee42aff401ce2b63a39578731c888540f4b1fc52aa97c39446a97c817ed4c",
+      "size": 1750
+    },
+    "input_zmden_UAGR_CH3_POPC_avr.dat": {
+      "sha256": "e4c460e7ef1bf1d493e4e2e62f7769b7b2649c4a79a6f67f428d4c43db1ca18d",
+      "size": 1750
+    },
+    "input_zmden_UAGR_CH3_avr.dat": {
+      "sha256": "e4c460e7ef1bf1d493e4e2e62f7769b7b2649c4a79a6f67f428d4c43db1ca18d",
+      "size": 1750
+    },
+    "input_zmden_UAGR_C_POPC_avr.dat": {
+      "sha256": "bc03ce192344ebea664cd0559efe8c868afaab56a5cf4548aac153be5eac0b8c",
+      "size": 1750
+    },
+    "input_zmden_UAGR_C_avr.dat": {
+      "sha256": "bc03ce192344ebea664cd0559efe8c868afaab56a5cf4548aac153be5eac0b8c",
+      "size": 1750
+    },
+    "input_zmden_UAGR_N_POPC_avr.dat": {
+      "sha256": "012a0fa723fd0b2959be7afb5828c3cef9dfa276992cf74d28c742e5fed68b9f",
+      "size": 1750
+    },
+    "input_zmden_UAGR_N_avr.dat": {
+      "sha256": "012a0fa723fd0b2959be7afb5828c3cef9dfa276992cf74d28c742e5fed68b9f",
+      "size": 1750
+    },
+    "input_zmden_UAGR_OH2_TIP3_avr.dat": {
+      "sha256": "89f1618f434e2b4800ac39aefaaffea3dd80206bd91410e9ef5f83441e7d4a59",
+      "size": 1750
+    },
+    "input_zmden_UAGR_OH2_avr.dat": {
+      "sha256": "89f1618f434e2b4800ac39aefaaffea3dd80206bd91410e9ef5f83441e7d4a59",
+      "size": 1750
+    },
+    "input_zmden_UAGR_O_POPC_avr.dat": {
+      "sha256": "6937c4a7158445072fa947b8c2968e50906c6f79317ebd84a1ff75b10664ac2f",
+      "size": 1750
+    },
+    "input_zmden_UAGR_O_avr.dat": {
+      "sha256": "6937c4a7158445072fa947b8c2968e50906c6f79317ebd84a1ff75b10664ac2f",
+      "size": 1750
+    },
+    "input_zmden_UAGR_P_POPC_avr.dat": {
+      "sha256": "39b3fd2e77c9fbfdf30c8f243ae3aa344d71c2a338e8525dcc36bd5fcfdcab08",
+      "size": 1750
+    },
+    "input_zmden_UAGR_P_avr.dat": {
+      "sha256": "39b3fd2e77c9fbfdf30c8f243ae3aa344d71c2a338e8525dcc36bd5fcfdcab08",
+      "size": 1750
+    },
+    "input_znden_ATOM_C_POPC_avr.dat": {
+      "sha256": "3d0ac0101dc9f99d75815c8916d29b35776b73f22f378f5614e8a3f9b1bae5d9",
+      "size": 1750
+    },
+    "input_znden_ATOM_C_avr.dat": {
+      "sha256": "3d0ac0101dc9f99d75815c8916d29b35776b73f22f378f5614e8a3f9b1bae5d9",
+      "size": 1750
+    },
+    "input_znden_ATOM_H_POPC_avr.dat": {
+      "sha256": "04c31bd04f292ddf251422ab52e5ef762ae85474a7ce4a34ce10d4d481f63c0b",
+      "size": 1752
+    },
+    "input_znden_ATOM_H_TIP3_avr.dat": {
+      "sha256": "2e8c8f794511b5839cb9afe5dcf9e4075f84dca03ca793c1b947815e5ce300e4",
+      "size": 1750
+    },
+    "input_znden_ATOM_H_avr.dat": {
+      "sha256": "25d20db26083b239439ad22dba09d1d21af4266e34c4e2099111274b46741d46",
+      "size": 1752
+    },
+    "input_znden_ATOM_N_POPC_avr.dat": {
+      "sha256": "cc91ce7a03fb5ec6644be680e95a4aa1813fd8fbf15a817fd8a7482cc597aabf",
+      "size": 1750
+    },
+    "input_znden_ATOM_N_avr.dat": {
+      "sha256": "cc91ce7a03fb5ec6644be680e95a4aa1813fd8fbf15a817fd8a7482cc597aabf",
+      "size": 1750
+    },
+    "input_znden_ATOM_O_POPC_avr.dat": {
+      "sha256": "f0934f040a8c5f4381843e950badf655030af5f58b27e1cb00353a5622bd07ae",
+      "size": 1750
+    },
+    "input_znden_ATOM_O_TIP3_avr.dat": {
+      "sha256": "c2412bf2821f73879df6d3dda5ef30d5a1ece8bbe4ac9b622bcf097fe55d79f6",
+      "size": 1750
+    },
+    "input_znden_ATOM_O_avr.dat": {
+      "sha256": "b06edd591cb11f056a4fe5b30f198e0bef105290216036a5c3d8d785b80954cc",
+      "size": 1750
+    },
+    "input_znden_ATOM_P_POPC_avr.dat": {
+      "sha256": "a27407b5d8f4516a24acc3f4df84cf9396a8cee199d5ce66e049518e62ae7c15",
+      "size": 1750
+    },
+    "input_znden_ATOM_P_avr.dat": {
+      "sha256": "a27407b5d8f4516a24acc3f4df84cf9396a8cee199d5ce66e049518e62ae7c15",
+      "size": 1750
+    },
+    "input_znden_MCOM_POPC_avr.dat": {
+      "sha256": "6cd8214ab2b169e5b0e6767c13270560713a20d4e3a259fa6cc68d1584859123",
+      "size": 1750
+    },
+    "input_znden_MCOM_TIP3_avr.dat": {
+      "sha256": "409ca18b3af0b7923523fd63210375a22046ee6fe40116508181c86368ab292c",
+      "size": 1750
+    },
+    "input_znden_UAGR_CH1_POPC_avr.dat": {
+      "sha256": "660c38961e0eeac8eef6e87a029c58298b4594d083b39da79da18bb5eac6678e",
+      "size": 1750
+    },
+    "input_znden_UAGR_CH1_avr.dat": {
+      "sha256": "660c38961e0eeac8eef6e87a029c58298b4594d083b39da79da18bb5eac6678e",
+      "size": 1750
+    },
+    "input_znden_UAGR_CH2_POPC_avr.dat": {
+      "sha256": "70e5ad370af980cedd87c1704a55788e41cf632f803be22909bfd4f6fcd154c3",
+      "size": 1750
+    },
+    "input_znden_UAGR_CH2_avr.dat": {
+      "sha256": "70e5ad370af980cedd87c1704a55788e41cf632f803be22909bfd4f6fcd154c3",
+      "size": 1750
+    },
+    "input_znden_UAGR_CH3_POPC_avr.dat": {
+      "sha256": "75c5d24627925d4eae08cd1dc8cb89934379a77ae198dedd65d8fc4770ecebaf",
+      "size": 1750
+    },
+    "input_znden_UAGR_CH3_avr.dat": {
+      "sha256": "75c5d24627925d4eae08cd1dc8cb89934379a77ae198dedd65d8fc4770ecebaf",
+      "size": 1750
+    },
+    "input_znden_UAGR_C_POPC_avr.dat": {
+      "sha256": "b45a03e7d6bab624bf2906c6ed061950aa950044947c36c10e56d9918ed5693a",
+      "size": 1750
+    },
+    "input_znden_UAGR_C_avr.dat": {
+      "sha256": "b45a03e7d6bab624bf2906c6ed061950aa950044947c36c10e56d9918ed5693a",
+      "size": 1750
+    },
+    "input_znden_UAGR_N_POPC_avr.dat": {
+      "sha256": "cc91ce7a03fb5ec6644be680e95a4aa1813fd8fbf15a817fd8a7482cc597aabf",
+      "size": 1750
+    },
+    "input_znden_UAGR_N_avr.dat": {
+      "sha256": "cc91ce7a03fb5ec6644be680e95a4aa1813fd8fbf15a817fd8a7482cc597aabf",
+      "size": 1750
+    },
+    "input_znden_UAGR_OH2_TIP3_avr.dat": {
+      "sha256": "409ca18b3af0b7923523fd63210375a22046ee6fe40116508181c86368ab292c",
+      "size": 1750
+    },
+    "input_znden_UAGR_OH2_avr.dat": {
+      "sha256": "409ca18b3af0b7923523fd63210375a22046ee6fe40116508181c86368ab292c",
+      "size": 1750
+    },
+    "input_znden_UAGR_O_POPC_avr.dat": {
+      "sha256": "f0934f040a8c5f4381843e950badf655030af5f58b27e1cb00353a5622bd07ae",
+      "size": 1750
+    },
+    "input_znden_UAGR_O_avr.dat": {
+      "sha256": "f0934f040a8c5f4381843e950badf655030af5f58b27e1cb00353a5622bd07ae",
+      "size": 1750
+    },
+    "input_znden_UAGR_P_POPC_avr.dat": {
+      "sha256": "a27407b5d8f4516a24acc3f4df84cf9396a8cee199d5ce66e049518e62ae7c15",
+      "size": 1750
+    },
+    "input_znden_UAGR_P_avr.dat": {
+      "sha256": "a27407b5d8f4516a24acc3f4df84cf9396a8cee199d5ce66e049518e62ae7c15",
+      "size": 1750
+    },
+    "input_znsld_ATOMS_avr.dat": {
+      "sha256": "a8053c3316a79bdee0cd912e3f72c3edd111447e282d8b63b4ff0bf556f535cb",
+      "size": 1750
+    },
+    "input_znsld_ATOM_C_POPC_avr.dat": {
+      "sha256": "aa881690beb7eb5cc8ed540b8b827255928a3ee84f5cce9091866ed2b64547f2",
+      "size": 1750
+    },
+    "input_znsld_ATOM_C_avr.dat": {
+      "sha256": "aa881690beb7eb5cc8ed540b8b827255928a3ee84f5cce9091866ed2b64547f2",
+      "size": 1750
+    },
+    "input_znsld_ATOM_H_POPC_avr.dat": {
+      "sha256": "a1015f3afac18d88b4ba25f1eafc7aabf3ce1eb55bb13583eb8f46283386df38",
+      "size": 1750
+    },
+    "input_znsld_ATOM_H_TIP3_avr.dat": {
+      "sha256": "2d406c535085616005333f3f345e5f551662fefbc245e0cda9544cfaf97754ff",
+      "size": 1750
+    },
+    "input_znsld_ATOM_H_avr.dat": {
+      "sha256": "b191612a1469ea3aa67b6af850279fb6a1aad02a3f1a1c74bd10032f5564c850",
+      "size": 1750
+    },
+    "input_znsld_ATOM_N_POPC_avr.dat": {
+      "sha256": "5f49f8f0cc34437e3ae94ac94d6602bd485536ae0b99c9a7ccc4a00bb8f8e3f9",
+      "size": 1750
+    },
+    "input_znsld_ATOM_N_avr.dat": {
+      "sha256": "5f49f8f0cc34437e3ae94ac94d6602bd485536ae0b99c9a7ccc4a00bb8f8e3f9",
+      "size": 1750
+    },
+    "input_znsld_ATOM_O_POPC_avr.dat": {
+      "sha256": "004c9f5b3ec11c7338d3445bbaa3a2c4809ca051be7c6b71f88074e5a6b25f19",
+      "size": 1750
+    },
+    "input_znsld_ATOM_O_TIP3_avr.dat": {
+      "sha256": "87ea09ab1648dbc5ed0390f88bd07a2019c50e9678cee8536f093cf973b72011",
+      "size": 1750
+    },
+    "input_znsld_ATOM_O_avr.dat": {
+      "sha256": "4d4dc655c337dd58481e4a6c1c0b3a6cac75d5a9d6395e358f308f48332ae6e5",
+      "size": 1750
+    },
+    "input_znsld_ATOM_P_POPC_avr.dat": {
+      "sha256": "0abf4f9b01eafabdfa72774b59eb0f97cb97a7703fbc94c4b162e0627245c390",
+      "size": 1750
+    },
+    "input_znsld_ATOM_P_avr.dat": {
+      "sha256": "0abf4f9b01eafabdfa72774b59eb0f97cb97a7703fbc94c4b162e0627245c390",
+      "size": 1750
+    },
+    "input_znsld_UAGRS_avr.dat": {
+      "sha256": "38876b35927920dec23681a64a664efd9a48d0c504cc8683873fab98661d9303",
+      "size": 1750
+    },
+    "input_znsld_UAGR_CH1_POPC_avr.dat": {
+      "sha256": "ceef142dd799295129db7afc215ad4b6c36a33917456c6ba522714b2ca57eae5",
+      "size": 1750
+    },
+    "input_znsld_UAGR_CH1_avr.dat": {
+      "sha256": "ceef142dd799295129db7afc215ad4b6c36a33917456c6ba522714b2ca57eae5",
+      "size": 1750
+    },
+    "input_znsld_UAGR_CH2_POPC_avr.dat": {
+      "sha256": "2b0966a1adc6a3ac3ef34233d2b8af0130f7b0c3fb656b4c09c9bba9e21e0afb",
+      "size": 1750
+    },
+    "input_znsld_UAGR_CH2_avr.dat": {
+      "sha256": "2b0966a1adc6a3ac3ef34233d2b8af0130f7b0c3fb656b4c09c9bba9e21e0afb",
+      "size": 1750
+    },
+    "input_znsld_UAGR_CH3_POPC_avr.dat": {
+      "sha256": "c287d46ab656dffeffe5a1ed6977629a75fe2f715bf4e72d4fb0d1a40a7f244c",
+      "size": 1750
+    },
+    "input_znsld_UAGR_CH3_avr.dat": {
+      "sha256": "c287d46ab656dffeffe5a1ed6977629a75fe2f715bf4e72d4fb0d1a40a7f244c",
+      "size": 1750
+    },
+    "input_znsld_UAGR_C_POPC_avr.dat": {
+      "sha256": "88eb11191e710beef07cceb04709d2a98c0f5afec1ce2f7942d83951151ec090",
+      "size": 1750
+    },
+    "input_znsld_UAGR_C_avr.dat": {
+      "sha256": "88eb11191e710beef07cceb04709d2a98c0f5afec1ce2f7942d83951151ec090",
+      "size": 1750
+    },
+    "input_znsld_UAGR_N_POPC_avr.dat": {
+      "sha256": "5f49f8f0cc34437e3ae94ac94d6602bd485536ae0b99c9a7ccc4a00bb8f8e3f9",
+      "size": 1750
+    },
+    "input_znsld_UAGR_N_avr.dat": {
+      "sha256": "5f49f8f0cc34437e3ae94ac94d6602bd485536ae0b99c9a7ccc4a00bb8f8e3f9",
+      "size": 1750
+    },
+    "input_znsld_UAGR_OH2_TIP3_avr.dat": {
+      "sha256": "2571e6f7c69ea328b50a451e2b02473030be8c2d43f791b9932b6e7993c29808",
+      "size": 1750
+    },
+    "input_znsld_UAGR_OH2_avr.dat": {
+      "sha256": "2571e6f7c69ea328b50a451e2b02473030be8c2d43f791b9932b6e7993c29808",
+      "size": 1750
+    },
+    "input_znsld_UAGR_O_POPC_avr.dat": {
+      "sha256": "004c9f5b3ec11c7338d3445bbaa3a2c4809ca051be7c6b71f88074e5a6b25f19",
+      "size": 1750
+    },
+    "input_znsld_UAGR_O_avr.dat": {
+      "sha256": "004c9f5b3ec11c7338d3445bbaa3a2c4809ca051be7c6b71f88074e5a6b25f19",
+      "size": 1750
+    },
+    "input_znsld_UAGR_P_POPC_avr.dat": {
+      "sha256": "0abf4f9b01eafabdfa72774b59eb0f97cb97a7703fbc94c4b162e0627245c390",
+      "size": 1750
+    },
+    "input_znsld_UAGR_P_avr.dat": {
+      "sha256": "0abf4f9b01eafabdfa72774b59eb0f97cb97a7703fbc94c4b162e0627245c390",
+      "size": 1750
+    },
+    "stderr.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "stdout.txt": {
+      "sha256": "305157ab6592b932478cadad6b8b6576cc648ef5979e28699fcc67042755c5af",
+      "size": 655
+    }
+  },
+  "case": "density_popc_bilayer_with_water",
+  "command": [
+    "/home/avb7119/PycharmProjects/shapespyer.worktrees/agents-molecular-dynamics-lipid-analysis/.venv/bin/python3",
+    "/home/avb7119/PycharmProjects/shapespyer.worktrees/agents-molecular-dynamics-lipid-analysis/scripts/ana_trajectory.py",
+    "-i",
+    "input.dcd",
+    "-r",
+    "/home/avb7119/PycharmProjects/shapespyer.worktrees/agents-molecular-dynamics-lipid-analysis/bench/NAMD/inp/POPC-NA-CL-TIP3_bilayer.pdb",
+    "--rnames",
+    "POPC",
+    "--wname",
+    "TIP3",
+    "-d",
+    "nden,nsld",
+    "-z",
+    "0.1"
+  ],
+  "git_head": "c3f930799608cc65240555a60e1979796384237a",
+  "input_files": {
+    "bench/NAMD/inp/POPC-NA-CL-TIP3_bilayer.pdb": "90134b7585d5585468755fb725fc79391d4425e57913bdbfed153c6ae33c8933",
+    "bench/NAMD/ref/runs/POPC-NA-CL-TIP3_bilayer_min.dcd": "981612c2ded87f2f1612a44e32f874b8c7c183a991a2dd9def1f5ad3771edd7f"
+  },
+  "returncode": 0,
+  "source_files": {
+    "scripts/ana_trajectory.py": "f80f593a4d6243cf6ec134d0d6922b446bcffc5132504f2e75fa26e2224bc039",
+    "shapes/stage/protomolecularsystem.py": "3b20b91c763304d1b59dc8d37f1cf5a8d8ce698999f593fae2a43ab6ba35c1da"
+  }
+}

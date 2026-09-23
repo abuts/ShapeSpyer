@@ -539,8 +539,8 @@ class CoarseGrainer(object):
 
     def set_cgmol_elems(self, cg_mol: Molecule) -> None:
         """
-        The method attempts to assign elements and their respective properties,
-        masses and CSL) to the set of atoms constituting a CG bead according to
+        The method attempts to assign elements and their respective properties
+        (masses and CSL) to the set of atoms constituting a CG bead according to
         the CG map contained in `self.mapper` (instance of `class MoleculeMapper`).
 
         Parameters

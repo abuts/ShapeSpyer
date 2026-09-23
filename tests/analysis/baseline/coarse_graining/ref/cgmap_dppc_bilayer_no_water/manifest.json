@@ -1,0 +1,76 @@
+{
+  "analysis_kind": "coarse_graining",
+  "artifacts": {
+    "ana-trajectory.log": {
+      "sha256": "aa8a6eb12a8658ff215ea1cf0c0641ec8716cdcf8fb49f9066dea74be113a242",
+      "size": 64942
+    },
+    "converted.dcd": {
+      "sha256": "8f07cad555023bc217e0e5e9335eb46cb8ceb806dcb172094296ef623aa68c17",
+      "size": 115796
+    },
+    "converted.pdb": {
+      "sha256": "bf8c336d7c749d7e98dd7ac60c5fe5e8e85132580f0a6abdd39c2063d57ae413",
+      "size": 132113
+    },
+    "input_dmax1.5-0.8_hcls_ext_DPPC_avr.dat": {
+      "sha256": "639677cf4e8b031a8d93c4c693e0091206e71ae20e9b736819a3e0c996fc5419",
+      "size": 728
+    },
+    "input_dmax1.5-0.8_hcls_int_DPPC_avr.dat": {
+      "sha256": "73e5d384454a873f8e0755d89315bc5b23416f6da80e11e8f744f2ce9609cb9c",
+      "size": 136
+    },
+    "input_dmax1.5-0.8_xcls_ext_DPPC_evol.dat": {
+      "sha256": "f1b2719ad07dba37596f66ff70ab1c1c9b171fbf626c035a08cb3ef2579fee33",
+      "size": 186
+    },
+    "input_dmax1.5-0.8_xcls_int_DPPC_evol.dat": {
+      "sha256": "68b2187ddf74d3eda4af5c63f0af58dcb697db422044e1c321e6440ff6101687",
+      "size": 186
+    },
+    "input_frm0_org.pdb": {
+      "sha256": "b5603aa08d87d9c64b575ca0551244f52067d65701019035e6887d9f00851a2d",
+      "size": 132125
+    },
+    "input_frm3_org.pdb": {
+      "sha256": "a29635b8c8dd940559b75f21c70b986133e7abbdf0407252b5756ba1c5dd419a",
+      "size": 132125
+    },
+    "stderr.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "stdout.txt": {
+      "sha256": "26cbd046ac0481d17f35dd887a801edc03baf2affda22bf32cf772e0fc91b3ca",
+      "size": 515
+    }
+  },
+  "case": "cgmap_dppc_bilayer_no_water",
+  "command": [
+    "/home/avb7119/PycharmProjects/shapespyer.worktrees/agents-molecular-dynamics-lipid-analysis/.venv/bin/python3",
+    "/home/avb7119/PycharmProjects/shapespyer.worktrees/agents-molecular-dynamics-lipid-analysis/scripts/ana_trajectory.py",
+    "-i",
+    "input.dcd",
+    "-r",
+    "/home/avb7119/PycharmProjects/shapespyer.worktrees/agents-molecular-dynamics-lipid-analysis/bench/CG/inp/DPPC-wTIP3.pdb",
+    "--rnames",
+    "DPPC",
+    "-c",
+    "-j",
+    "/home/avb7119/PycharmProjects/shapespyer.worktrees/agents-molecular-dynamics-lipid-analysis/bench/CG/inp/DPPC_martini_cgmap.json",
+    "--snames",
+    "DPPC",
+    "--dmax",
+    "1.5,0.8",
+    "-o",
+    "converted.dcd"
+  ],
+  "git_head": "c3f930799608cc65240555a60e1979796384237a",
+  "input_files": {
+    "bench/CG/inp/DPPC-wTIP3.pdb": "95cf89a13bf0fb57705a3af6d60e5dff58b33fa29492814a17da33eb17c015e4",
+    "bench/CG/inp/DPPC-wTIP3_3frames.dcd": "5febb488bcc12958e4fa0af5b77621d6122b3b42d76c14a4785bac520de99228",
+    "bench/CG/inp/DPPC_martini_cgmap.json": "bac1d85a454c7730b85ed3e1a7cacfe0d70ef0a1eddae3a616aa4ae840ddf6d8"
+  },
+  "returncode": 0
+}

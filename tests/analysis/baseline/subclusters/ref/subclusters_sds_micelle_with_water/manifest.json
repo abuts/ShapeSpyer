@@ -1,0 +1,64 @@
+{
+  "analysis_kind": "subclusters",
+  "artifacts": {
+    "ana-trajectory.log": {
+      "sha256": "eb4abb66adb78ceb57035b605d7290329152e74119263e8e5c24df925b828115",
+      "size": 15776
+    },
+    "input_dmax1.5-0.8_hcls_ext_SDS_avr.dat": {
+      "sha256": "3de5152126179b98baeeecd1531d28073bde8f838aca0e8ad71087a70697aa6d",
+      "size": 1412
+    },
+    "input_dmax1.5-0.8_hcls_int_SDS_avr.dat": {
+      "sha256": "4b7979297557550103969f2870c326e5addc76e4e7f989e54e19dc063c08410f",
+      "size": 34
+    },
+    "input_dmax1.5-0.8_xcls_ext_SDS_evol.dat": {
+      "sha256": "2077bcb02bddf5a4ea62634fe7376f9bb7ba2b00860e19389dfe010b9a351ce2",
+      "size": 119
+    },
+    "input_dmax1.5-0.8_xcls_int_SDS_evol.dat": {
+      "sha256": "cf23ff472bc86d59a9e2da7511c521fb721c5d2550a60422d395eb21fb6b13b6",
+      "size": 119
+    },
+    "input_frm0_org.gro": {
+      "sha256": "6dd15fbaaf25ddbb4a38cac015e0c0c296347d96f65fa62f7c92abf83ddfcfee",
+      "size": 1315656
+    },
+    "input_frm2_org.gro": {
+      "sha256": "8c7abe326f6c1ecc09f21b4640a2418e949d5781580600991711aa09b39ddfc1",
+      "size": 1315656
+    },
+    "stderr.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "stdout.txt": {
+      "sha256": "0c6808e8ebeb8cedce0408d404c4c969105593a78c3a2c72e64dc52f4edda83d",
+      "size": 515
+    }
+  },
+  "case": "subclusters_sds_micelle_with_water",
+  "command": [
+    "/home/avb7119/PycharmProjects/shapespyer.worktrees/agents-molecular-dynamics-lipid-analysis/.venv/bin/python3",
+    "/home/avb7119/PycharmProjects/shapespyer.worktrees/agents-molecular-dynamics-lipid-analysis/scripts/ana_trajectory.py",
+    "-i",
+    "input.dcd",
+    "-r",
+    "/home/avb7119/PycharmProjects/shapespyer.worktrees/agents-molecular-dynamics-lipid-analysis/bench/CG/inp/SDS80-NAT80-wTIP3.gro",
+    "--rnames",
+    "SDS",
+    "--wname",
+    "TIP3",
+    "--snames",
+    "SDS",
+    "--dmax",
+    "1.5,0.8"
+  ],
+  "git_head": "c3f930799608cc65240555a60e1979796384237a",
+  "input_files": {
+    "bench/CG/inp/SDS80-NAT80-wTIP3.gro": "6ec85667e2102bdb8ccc56f9a09d1a75242a1dfe457f5dc3e3bf67e423054c8a",
+    "bench/CG/inp/SDS80-NAT80-wTIP3_3frames.dcd": "c4ba7c41fa3f9176974d2dede0741fe83c0b6fbd663930fcf4c306142027cdb0"
+  },
+  "returncode": 0
+}

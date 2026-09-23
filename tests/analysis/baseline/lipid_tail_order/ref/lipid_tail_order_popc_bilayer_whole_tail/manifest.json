@@ -1,0 +1,81 @@
+{
+  "analysis_kind": "lipid_tail_order",
+  "artifacts": {
+    "ana-lipid-tail-order.log": {
+      "sha256": "c01e73deb29cfeb6f6cf6514215020376290de08531686f3e7e4a637eeddacb4",
+      "size": 21659
+    },
+    "order_POPC_inner_tail1_order.dat": {
+      "sha256": "057409bb102b12a90975596d3bf322ea3e91b071b896a9c360f0d4d83d51a830",
+      "size": 741
+    },
+    "order_POPC_inner_tail2_order.dat": {
+      "sha256": "a3261ea0abd3e914625f8029d32eb21fb7cf6b84faa25f9146c1afac232281dd",
+      "size": 741
+    },
+    "order_POPC_outer_tail1_order.dat": {
+      "sha256": "28cfb89d00da693e8324f25ff40cc0cda36ebc55ba112e9787297d622d7813e6",
+      "size": 741
+    },
+    "order_POPC_outer_tail2_order.dat": {
+      "sha256": "44931a85364ec2106608a35c0970e97d59568335436055ae5ef699b535e220e2",
+      "size": 741
+    },
+    "order_frm0_centered.pdb": {
+      "sha256": "0f36090502bf5bb49433c4c4661482fc54266bef9e7b9a8b094dd3cd9b5b996b",
+      "size": 1474108
+    },
+    "order_frm9_centered.pdb": {
+      "sha256": "6e927cdf90e2307817937ad064a95853776161d3b9bcce6e431345437e8d7ba4",
+      "size": 1474108
+    },
+    "order_inner_tail1_order.dat": {
+      "sha256": "820ff25ff1ddfe508f642ba1f0e6b3e997052c081fe782cd544d661a0401e46a",
+      "size": 740
+    },
+    "order_inner_tail2_order.dat": {
+      "sha256": "4ca479839739b9cec9940a3c64c5c8ed0fbf1f379576902c4ec99fcb6d5a042c",
+      "size": 740
+    },
+    "order_outer_tail1_order.dat": {
+      "sha256": "9a6d2e9b4df1d9714c0568a7f05edd4e9a3cd2671bb3cf538f883cea6f442023",
+      "size": 740
+    },
+    "order_outer_tail2_order.dat": {
+      "sha256": "00ae2bb4c0254811a0e7b56d1d545f47dcda4a3d5ad5eccc55a728a2420b1197",
+      "size": 740
+    },
+    "stderr.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "stdout.txt": {
+      "sha256": "305157ab6592b932478cadad6b8b6576cc648ef5979e28699fcc67042755c5af",
+      "size": 655
+    }
+  },
+  "case": "lipid_tail_order_popc_bilayer_whole_tail",
+  "command": [
+    "/home/avb7119/PycharmProjects/shapespyer.worktrees/agents-molecular-dynamics-lipid-analysis/.venv/bin/python3",
+    "/home/avb7119/PycharmProjects/shapespyer.worktrees/agents-molecular-dynamics-lipid-analysis/scripts/ana_lipid_tails.py",
+    "-i",
+    "input.dcd",
+    "-r",
+    "/home/avb7119/PycharmProjects/shapespyer.worktrees/agents-molecular-dynamics-lipid-analysis/bench/NAMD/inp/POPC-NA-CL-TIP3_bilayer.pdb",
+    "--rnames",
+    "POPC",
+    "--head-atoms",
+    "P",
+    "--tail-atoms",
+    "C218,C316",
+    "--bilayer",
+    "-o",
+    "order"
+  ],
+  "git_head": "c3f930799608cc65240555a60e1979796384237a",
+  "input_files": {
+    "bench/NAMD/inp/POPC-NA-CL-TIP3_bilayer.pdb": "90134b7585d5585468755fb725fc79391d4425e57913bdbfed153c6ae33c8933",
+    "bench/NAMD/ref/runs/POPC-NA-CL-TIP3_bilayer_min.dcd": "981612c2ded87f2f1612a44e32f874b8c7c183a991a2dd9def1f5ad3771edd7f"
+  },
+  "returncode": 0
+}

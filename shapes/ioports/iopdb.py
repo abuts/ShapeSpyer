@@ -166,7 +166,8 @@ class pdbFile(ioFile):
         line = ""
         nrems = 0
         isread  = True
-        iscryst = False
+        isheader = False
+        iscryst  = False
         if self._lnum == 0:
             line = self._fio.readline().rstrip()
             """making reader more tolerant of HEADER,CRYST lines wrt spacing, formatting etc"""
@@ -184,6 +185,7 @@ class pdbFile(ioFile):
                 rems.append(line[9:].lstrip())
                 line = self._fio.readline().rstrip()
                 isread = False
+                isheader = True
             if line.startswith("CRYST"):
                 nrems += 1
                 self._lnum += 1
@@ -210,14 +212,14 @@ class pdbFile(ioFile):
                 cell.angs_from_vec(angs)
                 cell.validate()
 
-
-
-
-
+        if not isheader:
+            logger.warning(f"No HEADER/TITLE/REMARK record(s) found in PDB file '{self._fname}'\n"
+                           "  - The structure is not properly annotated and cannot be "
+                           "included in reproducible workflows!")
 
         if not iscryst:
-            logger.warning(f"No CRYST record found in PDB file '{self._fname}' "
-                           f"- cell dimensions will be estimated based "
+            logger.warning(f"No CRYST record found in PDB file '{self._fname}'\n"
+                           f"  - Cell dimensions will be estimated based "
                            f"on bounding box!")
 
         # AB: Replicating logger messages with prints below (commented out)

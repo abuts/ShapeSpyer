@@ -30,6 +30,22 @@ stages:
  - release
  - backmerge
 
+# Only develop may be merged into main.
+mr-source-check:
+  stage: .pre
+  image: alpine:latest
+  variables:
+    GIT_STRATEGY: none      # no clone/checkout: the repo is ~1.6 GB
+  cache: []                 # don't pull the uv cache from `default`
+  script:
+    - 'echo "MR !$CI_MERGE_REQUEST_IID: $CI_MERGE_REQUEST_SOURCE_BRANCH_NAME -> $CI_MERGE_REQUEST_TARGET_BRANCH_NAME"'
+    - echo "Merge requests into $CI_DEFAULT_BRANCH must come from 'develop'."
+    - exit 1
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+        && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == $CI_DEFAULT_BRANCH
+        && $CI_MERGE_REQUEST_SOURCE_BRANCH_NAME != "develop"
+
 shapes:
   stage: heartbeat
   script:

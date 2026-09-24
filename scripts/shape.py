@@ -151,6 +151,7 @@ def main(argv: list[str] = sys.argv):
 
     except Exception as e:
         logger.exception(e)
+        logger.error("FULL STOP!!!")
         sys.exit(2)
 
     try:

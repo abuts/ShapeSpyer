@@ -17,7 +17,6 @@ for FOUT in "${FOUTS[@]}"; do
 
     TOL=0.00000001
 
-    #BOUT="${fullfile##*/}"
     BOUT=$(basename "${FOUT}")
     BEXT="${BOUT##*.}"
     [[ "$BEXT" == "dat" ]] && REF="ref/data"
@@ -30,28 +29,35 @@ for FOUT in "${FOUTS[@]}"; do
       if [ "$DIFF" != "" ]; then
 
         echo
-        echo "Examining '${FOUT}' -> '${BOUT}' <-?-> '${REF}/${BOUT}' ..."
+        echo "Examining '${FOUT}' <-?-> '${REF}/${BOUT}' ..."
+        echo
 
-        # awk 'NF >= 3 {for(i=NF-2;i<=NF;i++) if($i ~ /\.[0-9]+$/) sub(/[0-9]$/,"",$i)} 1' ${FOUT} > ${FOUT}.ctmp
-        # awk 'NF >= 3 {for(i=NF-2;i<=NF;i++) if($i ~ /\.[0-9]+$/) sub(/[0-9]$/,"",$i)} 1' ${REF}/${BOUT} > ${FOUT}.rtmp
-        # RDIFF="$(diff -q ${FOUT}.ctmp ${FOUT}.rtmp | grep differ)"
-        RDIFF="$(../float_diff.py -q ${CLIOUT} ${REFDIR}/${CLIOUT} $TOL | grep differ)"
+        #echo
+        #echo "../float_diff.py -q ${FOUT} ${REF}/${BOUT} $TOL"
+        #echo
+
+        RDIFF="$(../float_diff.py -q ${FOUT} ${REF}/${BOUT} $TOL | grep differ)"
+
+        #echo
+        #echo "RDIFF: ${RDIFF}"
+        #echo "${RDIFF}"
+        #echo
 
         if [[ "$RDIFF" != "" ]]; then
           echo
           echo "TEST FAILED - Files must not differ: "
           echo "${REF}/${BOUT}"
-          echo "${BOUT}"
+          echo "${FOUT}"
           echo
 
           echo "--- diff new vs ref '${BOUT}' (< new | > ref) ---"
-          ../float_diff.py ${BOUT} ${REF}/${BOUT} $TOL | head -n 20
-          # diff ${CLIOUT} ${REFDIR}/${CLIOUT} | head -n 20
+          ../float_diff.py ${FOUT} ${REF}/${BOUT} $TOL | head -n 20
           echo "--- end of diff ---"
           echo
 
           [[ ! -d ./fails ]] && mkdir ./fails
           mv -fv *gro *pdb *dcd *log ./fails/
+          [[ -f ${FOUT} ]] && cd fails && ln -sf ../${FOUT} ./${BOUT} && cd ..
           exit 1
         else
           [[ $i -lt 1 ]] && echo
@@ -74,7 +80,6 @@ for FOUT in "${FOUTS[@]}"; do
       echo
       [[ ! -d ${REF} ]] && mkdir ${REF}
       [[ -f "${LOG}" ]] && mv -v ${LOG} ${REF}/
-      #[[ "${BOUT}" == "$FOUT" ]] && 
       mv -v ${FOUT} ${REF}/
     fi
     [[ -f ${BOUT} ]] && rm -v ${BOUT}

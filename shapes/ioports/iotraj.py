@@ -28,7 +28,7 @@ The module contains class Trajectory(ABC) and DCDTrajectory
 #                                                #
 ##################################################
 
-import os, sys
+import os
 import struct
 import numpy as np
 from abc import ABC, abstractmethod
@@ -73,10 +73,9 @@ def read_fortran_rec(finp: ioFile, sfmt: str, prefix: str ='<') -> tuple[tuple, 
 
     if int(endr) != int(recl) :
         ierr = -1
-        logger.warning(
-            f"Unexpected end of record or data size mismatch? {recl} {endr} '{sfmt}'"
-        )
-        sys.exit(0)
+        err_msg = f"Unexpected end of record or data size mismatch? {recl} {endr} '{sfmt}'"
+        logger.error(err_msg)
+        raise ValueError(err_msg)
 
     return (data, recl, ierr)
 # end of read_fortran_rec()
@@ -1554,6 +1553,63 @@ class DCDTrajectory(Trajectory):
             "min": float(np.min(volumes)),
             "max": float(np.max(volumes)),
             "vol": volumes,
+        }
+
+
+    @timing
+    def get_cell_evolution(self) -> dict[str, np.ndarray]:
+        """Return unit-cell dimensions, XY areas, and volumes for all frames.
+
+        The interfacial XY area is calculated as a * b * sin(gamma).
+        For an orthorhombic NAMD cell this is equivalent to a * b.
+        """
+        if not self._frames:
+            raise ValueError("Trajectory contains no frames.")
+
+        if not self.is_cell_var:
+            raise ValueError(
+                "Cell parameters are not available in the trajectory."
+            )
+
+        times = []
+        cell_as = []
+        cell_bs = []
+        cell_cs = []
+        cell_gammas = []
+        cell_areas = []
+        cell_volumes = []
+
+        for frame in self._frames:
+            cell = frame.cell_params
+
+            if not cell.is_proper():
+                raise ValueError(
+                    "Trajectory contains invalid cell parameters."
+                )
+
+            times.append(cell.stime)
+            cell_as.append(cell.a)
+            cell_bs.append(cell.b)
+            cell_cs.append(cell.c)
+            cell_gammas.append(cell.gamma)
+
+            area_xy = (
+                cell.a
+                * cell.b
+                * np.sin(np.radians(cell.gamma))
+            )
+
+            cell_areas.append(area_xy)
+            cell_volumes.append(cell.volume())
+
+        return {
+            "time": np.asarray(times, dtype=float),
+            "cell_a": np.asarray(cell_as, dtype=float),
+            "cell_b": np.asarray(cell_bs, dtype=float),
+            "cell_c": np.asarray(cell_cs, dtype=float),
+            "cell_gamma": np.asarray(cell_gammas, dtype=float),
+            "cell_ab": np.asarray(cell_areas, dtype=float),
+            "cell_volume": np.asarray(cell_volumes, dtype=float),
         }
 
     def save_cell_evolution(self, fname: str | Path = '') -> None:

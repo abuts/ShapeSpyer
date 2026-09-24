@@ -1,0 +1,230 @@
+
+INFO: input.py.parseCLI::
+    Verbose mode is OFF
+
+INFO: options.py.file::
+    User-provided input file name 'inp/POPC-CHOL-PSM_singles.pdb'
+
+INFO: options.py.ext::
+    User-provided output file extension '.gro' (given separately or by default)
+
+INFO: options.py.rmin::
+    Input cavity radius 0.25 < 0.5 dmin = 0.8 nm for RINGS / RINGS0 Fill - reset to 0.5*dmin!
+
+INFO: options.py.fracs::
+    Species' fractions from input = [[0.5, 0.3, 0.2]]
+
+INFO: options.py.fracs::
+    Species' normalised fractions = [[0.5, 0.3, 0.2]]
+
+INFO: options.py.fracs::
+    Species' cumulative fractions = [[0.5, 0.8, 1.0]]
+
+INFO: input.py.parseCLI::
+    Species' fractions = [[0.5, 0.3, 0.2]]
+
+INFO: shape.py.main::
+    Check globals & defaults:
+    Pi = 3.141592653589793, 2*pi = 6.283185307179586, TINY = 1e-12, HUGE = 1e+100
+    BUFF = 1.0, DMIN = 0.8, RMIN = 0.4
+
+INFO: shape.py.main::
+    Requested molecule names and ids: ['POPC', 'CHL1', 'PSM'] -> POPC & [1] -> 1
+
+INFO: shape.py.main::
+    Requested shape 'bone' indices: [] ... []
+
+INFO: shape.py.main::
+    Using Nmol = 3
+
+INFO: shape.py.main::
+    Using Nlay = 2
+
+INFO: shape.py.main::
+    Dmin scale = 1.0
+
+INFO: shape.py.main::
+    Rcav scale = 1.0
+
+INFO: shape.py.main::
+    Using Nlay = 2
+
+INFO: shape.py.main::
+    Using Dmin = 0.8 for min separation between heavy atoms
+
+INFO: shape.py.main::
+    Using Rmin = 0.4 for target internal radius (if applicable)
+
+INFO: shape.py.main::
+    Using Rbuf = 1.0 for solvation buffer
+
+INFO: shape.py.main::
+    Doing: input 'inp/POPC-CHOL-PSM_singles.pdb' => output 'None'
+
+INFO: utils.py.__init__::
+    Initial user-provided output name = None
+
+INFO: utils.py.__init__::
+    Flags: options.must_add_suffixes / shape_sfx / mol_suffixes = True / True / True
+
+INFO: utils.py._construct_shape_suffixes::
+    Suffixes to add to base file name = ['bilayer', 'ns10', 'zs35A', 'dm8A']
+
+
+INFO: utils.py._construct_mol_suffixes::
+    res-names suffix = 'POPC-CHL1-PSM'  based on unique names '['POPC', 'CHL1', 'PSM']' ...
+
+INFO: utils.py.__init__::
+    input-based output file name = './out/cli_bilayer_with_gro_proteins_POPC-CHL1-PSM_frc50x30x20_bilayer_ns10_zs35A_dm8A.gro'
+
+INFO: utils.py.__init__::
+    Created [] - empty (output) list of species
+
+INFO: iopdb.py.readInMols::
+    Reading PDB file './inp/POPC-CHOL-PSM_singles.pdb' from line # 0 (file is_open = True)...
+
+WARNING! iopdb.py.readInMols::
+    No CRYST record found in PDB file './inp/POPC-CHOL-PSM_singles.pdb' - cell dimensions will be estimated based on bounding box!
+
+INFO: iopdb.py.readInMols::
+    File './inp/POPC-CHOL-PSM_singles.pdb' successfully read: lines = 337, natms = 335 -> 335 / 335, frame = 1
+
+INFO: iogro.py.readInMols::
+    Reading GRO file 'inp/peptide.gro' from line # 0 (file is_open = True)...
+
+INFO: iogro.py.readInMols::
+    File 'inp/peptide.gro' successfully read: lines = 332, natms = 330 -> 665 / 665, frame = 1
+
+INFO: utils.py._read_protein_gro::
+    Read protein input 'inp/peptide.gro' as 'PROT1'
+
+INFO: iogro.py.readInMols::
+    Reading GRO file 'inp/peptide2.gro' from line # 0 (file is_open = True)...
+
+INFO: iogro.py.readInMols::
+    File 'inp/peptide2.gro' successfully read: lines = 84, natms = 82 -> 747 / 747, frame = 1
+
+INFO: utils.py._read_protein_gro::
+    Read protein input 'inp/peptide2.gro' as 'PROT2'
+
+INFO: utils.py.generate_shape::
+    Added MoleculeSet => { index: 0, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: None;
+ rcog: None } to the output list of species
+
+INFO: utils.py.generate_shape::
+    Added MoleculeSet => { index: 1, name: 'CHL1', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: None;
+ rcog: None } to the output list of species
+
+INFO: utils.py.generate_shape::
+    Added MoleculeSet => { index: 2, name: 'PSM', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: None;
+ rcog: None } to the output list of species
+
+INFO: utils.py.order_species::
+    Read-in M_mols = 5, Mol_Names = ['POPC', 'CHL1', 'PSM', 'PROT1', 'PROT2'], N_mols = [1, 1, 1, 1, 1], N_atms = [134, 74, 127, 330, 82], M_atms = 747
+
+INFO: protolayer.py.make::
+    The given list of fractions: [[0.5, 0.3, 0.2]]
+
+INFO: protolayer.py.make::
+    NOTE: Fractions in leaflet 1: [0.5, 0.3, 0.2]
+
+INFO: protolayer.py.create_monolayer::
+    using fractions (given): [0.5, 0.3, 0.2]
+
+INFO: protolayer.py.make::
+    Molecules in leaflet 1: [50, 30, 20]
+
+INFO: protolayer.py.make::
+    Fractions in leaflet 2: [0.5, 0.3, 0.2]
+
+INFO: protolayer.py.create_monolayer::
+    using fractions (given): [0.5, 0.3, 0.2]
+
+INFO: protolayer.py.make::
+    Molecules in leaflet 2: [50, 30, 20]
+
+INFO: utils.py._calc_mols_num::
+    Total number of molecules = 202
+
+INFO: utils.py._calc_mols_num::
+    Molecule distribution = [100, 60, 40, 1, 1]
+
+WARNING! utils.py.__init__::
+    MolSys failed to reset mass (a.u.) of all 23332 atoms -> 23332.0 (isMassElems = False)
+
+INFO: protomoleculeset.py.updateRvecs::
+    Skipping 'undo PBC' for molecules in set 'POPC': box = None & isMolSetPBC = False & isMolPBC = False
+
+INFO: protomoleculeset.py.updateRvecs::
+    Skipping 'undo PBC' for molecules in set 'CHL1': box = None & isMolSetPBC = False & isMolPBC = False
+
+INFO: protomoleculeset.py.updateRvecs::
+    Skipping 'undo PBC' for molecules in set 'PSM': box = None & isMolSetPBC = False & isMolPBC = False
+
+INFO: protomoleculeset.py.updateRvecs::
+    Skipping 'undo PBC' for molecules in set 'PROT1': box = None & isMolSetPBC = False & isMolPBC = False
+
+INFO: protomoleculeset.py.updateRvecs::
+    Skipping 'undo PBC' for molecules in set 'PROT2': box = None & isMolSetPBC = False & isMolPBC = False
+
+INFO: utils.py.place::
+    MolSys initial Rcom = Vec3[4.47284131, 4.44903264, 0.15846944]
+
+INFO: utils.py.place::
+    MolSys initial Rcog = Vec3[4.39498109, 4.36052884, 2.87879271]
+
+INFO: utils.py._move_structure::
+    MolSys cbox before solvbuffer = [9.11698405 8.71103078 9.92976651]
+
+INFO: utils.py._move_structure::
+    MolSys cbox after solvbuffer = [ 8.          8.         10.92976651]
+
+INFO: protomoleculeset.py.updateRvecs::
+    Undoing PBC for molecules in set 'POPC': box = [ 8.          8.         10.92976651] & isMolSetPBC = False & isMolPBC = True
+
+INFO: protomoleculeset.py.updateRvecs::
+    Undoing PBC for molecules in set 'CHL1': box = [ 8.          8.         10.92976651] & isMolSetPBC = False & isMolPBC = True
+
+INFO: protomoleculeset.py.updateRvecs::
+    Undoing PBC for molecules in set 'PSM': box = [ 8.          8.         10.92976651] & isMolSetPBC = False & isMolPBC = True
+
+INFO: protomoleculeset.py.updateRvecs::
+    Undoing PBC for molecules in set 'PROT1': box = [ 8.          8.         10.92976651] & isMolSetPBC = False & isMolPBC = True
+
+INFO: protomoleculeset.py.updateRvecs::
+    Undoing PBC for molecules in set 'PROT2': box = [ 8.          8.         10.92976651] & isMolSetPBC = False & isMolPBC = True
+
+INFO: utils.py._move_structure::
+    MolSys *PBC* Rcom = Vec3[-0.11671202, -0.10513639, -0.07925746]
+
+INFO: utils.py._move_structure::
+    MolSys *PBC* Rcog = Vec3[-1.41568557, -1.39947116, -1.49311389]
+
+INFO: utils.py._move_structure::
+    MolSys rcob = [4.4, 4.4, 3.006116745673073]
+    MolSys hbox = [4.         4.         5.46488325]
+    MolSys orig = [4.         4.         5.46488325] + [0.0, 0.0, 0.0]
+
+INFO: utils.py._move_structure::
+    MolSys placing structure COG Vec3[4.39498109, 4.36052884, 2.87879271] at [4.         4.         5.46488325] ...
+
+INFO: protomoleculeset.py.updateRvecs::
+    Undoing PBC for molecules in set 'POPC': box = [ 8.          8.         10.92976651] & isMolSetPBC = False & isMolPBC = True
+
+INFO: protomoleculeset.py.updateRvecs::
+    Undoing PBC for molecules in set 'CHL1': box = [ 8.          8.         10.92976651] & isMolSetPBC = False & isMolPBC = True
+
+INFO: protomoleculeset.py.updateRvecs::
+    Undoing PBC for molecules in set 'PSM': box = [ 8.          8.         10.92976651] & isMolSetPBC = False & isMolPBC = True
+
+INFO: protomoleculeset.py.updateRvecs::
+    Undoing PBC for molecules in set 'PROT1': box = [ 8.          8.         10.92976651] & isMolSetPBC = False & isMolPBC = True
+
+INFO: protomoleculeset.py.updateRvecs::
+    Undoing PBC for molecules in set 'PROT2': box = [ 8.          8.         10.92976651] & isMolSetPBC = False & isMolPBC = True
+
+INFO: iogro.py.writeOutMols::
+    Writing GRO file './out/cli_bilayer_with_gro_proteins_POPC-CHL1-PSM_frc50x30x20_bilayer_ns10_zs35A_dm8A.gro' from line # 0 with 23332 atoms in total ...

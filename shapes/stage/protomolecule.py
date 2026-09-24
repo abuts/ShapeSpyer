@@ -37,7 +37,7 @@ import sys
 
 from math import cos, sin, sqrt
 from numpy import array, dot, sum
-from numpy.linalg import norm
+from numpy.linalg import norm, eigh
 
 from shapes.basics.defaults import NL_INDENT
 from shapes.basics.globals import TINY, Pi
@@ -98,6 +98,8 @@ class Molecule(AtomSet):
                 kwargs.pop('isMolPBC')
 
         super(Molecule, self).__init__(*args, **kwargs)
+        # Residue hierarchy
+        self.residues = []
         # AB: molecule index (in a Molecule set)
         self.indx = mindx
         self.bone_int = self.bone_end
@@ -120,6 +122,14 @@ class Molecule(AtomSet):
         self.topBonds = None
         self.topAngls = None
         self.topDihds = None
+
+    def __repr__(self):
+        return (
+            "{self.__class__.__name__} => {{ index: {self.indx}, name: '{self.name}', type: '{self.type}', "
+            "mass: {self.mass}, charge: {self.chrg}, nitems: {self.nitems};\n rvec: {self.rvec};\n rcog: {self.rcog} }}".format(
+                self=self
+            )
+        )
 
     def __del__(self):
         super(Molecule, self).__del__()  # unresolved for class 'Object'
@@ -867,13 +877,171 @@ class Molecule(AtomSet):
 
     #end of rotateBoneTo()
 
-    def __repr__(self):
-        return (
-            "{self.__class__.__name__} => {{ index: {self.indx}, name: '{self.name}', type: '{self.type}', "
-            "mass: {self.mass}, charge: {self.chrg}, nitems: {self.nitems};\n rvec: {self.rvec};\n rcog: {self.rcog} }}".format(
-                self=self
+    def getPrincipalAxis(self):
+        """
+        Return the main geometric axis of the molecule using PCA.
+        """
+
+        if len(self.items) < 2:
+            raise ValueError(
+                f"Cannot calculate principal axis for molecule '{self.name}' "
+                f"with {len(self.items)} atoms"
             )
+
+
+
+        coords = array([
+            [
+                atom.rvec[0],
+                atom.rvec[1],
+                atom.rvec[2],
+            ]
+            for atom in self.items
+        ], dtype=float)
+
+        if coords.shape[0] < 2 or coords.shape[1] != 3:
+            raise ValueError(
+                f"Invalid coordinate array for PCA: shape = {coords.shape}"
+            )
+
+        center = coords.mean(axis=0)
+        coords0 = coords - center
+
+        cov = dot(coords0.T, coords0) / float(coords0.shape[0])
+
+        evals, evecs = eigh(cov)
+
+        if len(evals) == 0:
+            raise ValueError(
+                f"PCA failed for molecule '{self.name}': no eigenvalues found"
+            )
+
+        axis = evecs[:, evals.argmax()]
+
+        return Vec3(*axis)
+
+    def rotatePrincipalAxisTo(
+        self,
+        alpha=0.0,
+        theta=0.0,
+        verbose=False,
+    ):
+        """
+        Rotate the molecule so its principal PCA axis points toward alpha/theta.
+        The molecule is centered at the origin before rotation.
+        """
+
+        # Center molecule at origin first
+        coords = array([
+            [atom.rvec[0], atom.rvec[1], atom.rvec[2]]
+            for atom in self.items
+        ], dtype=float)
+
+        center = coords.mean(axis=0)
+
+        for atom in self.items:
+            atom.rvec[0] -= center[0]
+            atom.rvec[1] -= center[1]
+            atom.rvec[2] -= center[2]
+
+        # Compute principal axis after centering
+        axis = self.getPrincipalAxis()
+
+        a = alpha * Pi / 180.0
+        t = theta * Pi / 180.0
+
+        target = Vec3(
+            cos(a) * cos(t),
+            sin(a) * cos(t),
+            sin(t),
         )
+
+        rotM = axis.getMatrixAligningTo(target)
+
+        # Rotate around origin
+        for atom in self.items:
+            vec0 = atom.rvec
+            vec1 = dot(rotM, array([vec0[0], vec0[1], vec0[2]]))
+
+            atom.rvec[0] = vec1[0]
+            atom.rvec[1] = vec1[1]
+            atom.rvec[2] = vec1[2]
+
+    def build_residues(self):
+        # AB: This method does not belong here!
+        # AB: It builds a Residue object from the atoms in a molecule, i.e. from a Molecule object.
+        # AB: So it needs to be moved to protoresidue and included as a method of the Residue class,
+        # AB: pehaps as a class (initialising) method, or as a static method of the Residue class.
+
+        """
+        Build residue objects from the atoms contained in this molecule.
+        The molecule is assumed to already contain atoms with residue data:
+            atom.resname
+            atom.resid
+            atom.chainid
+        This function groups atoms into Residue objects using:
+            (chainid, resid, resname)
+        as the grouping key.
+        Result:
+            self.residues becomes a list like:
+                    Residue(LEU 1),
+                    Residue(SER 2),
+        Basically the process is:
+        flat atom list
+               |
+        group atoms by:
+           chainid + resid + resname
+               |
+        create Residue objects
+               |
+        store residues inside Molecule
+        """
+
+        # import Residue container class
+        from shapes.stage.protoresidue import Residue
+
+        # reset residue list for this molecule
+        residue_map = {}
+        residue_order = []
+
+        # dictionary used to track already created residues
+        # Key:     (chainid, resid, resname)
+        # Value:   Residue object
+        # This allows fast lookup while iterating over atoms
+
+        # loop over all atoms in the molecule
+        for atom in self.items:
+
+            # extract residue metadata from the atom
+            # a default is used so that the code does not crash if the atom
+            # doesn't contain one of these attributes 
+            resname = getattr(atom, "resname", "UNK")
+            resid = getattr(atom, "resid", -1)
+            chainid = getattr(atom, "chainid", "")
+
+            # define unique residue identity
+            # example: ("A", 5, "LEU")
+            # using chainId avoids mixing residues from different chains
+ 
+            key = (chainid, resid, resname)
+            # if this residue has not been created yet:
+            if key not in residue_map:
+                # create a new Residue object 
+                residue = Residue(
+                    resid=resid,
+                    resname=resname,
+                    chainid=chainid
+                )
+                # store the object in the dictionary 
+                residue_map[key] = residue
+                residue_order.append(key)
+            # add current atom to the corresponding residue  
+            residue_map[key].addItem(atom)
+
+        # append to the residue list by preserving their order 
+        self.residues = [
+            residue_map[k] for k in residue_order
+        ]
 
     def guessBondsFromDistances(self, crdScale: float = 1.0):
         """
@@ -2684,6 +2852,7 @@ class Molecule(AtomSet):
     # [ dihedrals ]
     # ; ai	aj	ak	al	funct	phi0	cp	mult
     # ; ...
+
 
     def writeITP(self, fname: str = "") -> None:
         """

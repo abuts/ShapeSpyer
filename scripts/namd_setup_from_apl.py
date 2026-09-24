@@ -36,7 +36,9 @@ Options:
     --steps_equil <steps2>       Equilibration steps [default: 1000000]
     --steps_prod <steps3>        Production steps [default: 10000000]
     --toppar <toppar>            CHARMM 'toppar' directory to link into each setup
+                                 [default: the bench/NAMD/toppar set shipped with Shapespyer]
     --namd_templates <dir>       Directory with min/equil/prod_template.conf to link in
+                                 [default: the bench/NAMD/inp set shipped with Shapespyer]
     --force                      Overwrite existing setup directories
 """
 
@@ -85,6 +87,18 @@ DMIN_DECIMALS = 6
 
 # VL: NAMD configuration templates expected by namd-setup-equil
 NAMD_TEMPLATES = ("min_template.conf", "equil_template.conf", "prod_template.conf")
+
+# VL: force field and NAMD templates used when --toppar / --namd_templates are not
+# given. Every step of the chain after 'shape' needs them: namd-setup-psf reads
+# toppar/top_all36_{lipid,water_ions,cgenff}.rtf, namd-solvate reads
+# toppar/singlewat.pdb, and the templates point at toppar/par_all36_lipid.prm and
+# friends - the bench set holds exactly those files. They are resolved from this
+# file so that a source checkout works out of the box; note that 'bench' is not
+# part of the installed wheel, so an installed-only Shapespyer still needs the
+# options to be given explicitly.
+REPO_ROOT = Path(__file__).resolve().parents[1]
+DEFAULT_TOPPAR = REPO_ROOT / "bench" / "NAMD" / "toppar"
+DEFAULT_NAMD_TEMPLATES = REPO_ROOT / "bench" / "NAMD" / "inp"
 
 
 def parse_args() -> argparse.Namespace:
@@ -135,9 +149,11 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--steps_prod", dest="steps_prod", default="10000000",
                         help="Production steps [default: 10000000]")
     parser.add_argument("--toppar", dest="toppar", default="",
-                        help="CHARMM 'toppar' directory to link into each setup")
+                        help="CHARMM 'toppar' directory to link into each setup "
+                             f"[default: {DEFAULT_TOPPAR}]")
     parser.add_argument("--namd_templates", dest="namd_templates", default="",
-                        help="Directory with min/equil/prod_template.conf to link in")
+                        help="Directory with min/equil/prod_template.conf to link in "
+                             f"[default: {DEFAULT_NAMD_TEMPLATES}]")
     parser.add_argument("--force", dest="force", action="store_true",
                         help="Overwrite existing setup directories")
 
@@ -402,17 +418,12 @@ def run_script_lines(
     topology = config_base + ".psf"
     solvated = config_base + "_solvated"
 
-    notes = []
-    if not args.toppar:
-        notes.append(
-            "# NOTE: namd-setup-psf expects a 'toppar' directory here - "
-            "rerun with --toppar to link one."
-        )
-    if not args.namd_templates:
-        notes.append(
-            "# NOTE: namd-setup-equil expects min/equil/prod_template.conf here - "
-            "rerun with --namd_templates to link them."
-        )
+    # VL: the auxiliary data is linked by the script rather than at generation time,
+    # so that a setup can be re-pointed at a different CHARMM distribution without
+    # being regenerated:  TOPPAR=/path/to/toppar ./run_setup.sh
+    # Anything already linked in by --toppar / --namd_templates is left alone.
+    toppar_src = args.toppar or DEFAULT_TOPPAR
+    templates_src = args.namd_templates or DEFAULT_NAMD_TEMPLATES
 
     header = [
         "#!/bin/bash",
@@ -432,6 +443,32 @@ def run_script_lines(
         "",
         "set -e",
         'cd "$(dirname "$0")"',
+        "",
+        "# 0. force field and NAMD configuration templates",
+        f'TOPPAR="${{TOPPAR:-{toppar_src}}}"',
+        f'NAMD_TEMPLATE_DIR="${{NAMD_TEMPLATE_DIR:-{templates_src}}}"',
+        "",
+        'if [ ! -d "$TOPPAR" ]; then',
+        (
+            '    echo "ERROR: toppar directory \'$TOPPAR\' not found -"'
+            ' "set TOPPAR=<dir> or regenerate with --toppar" >&2'
+        ),
+        "    exit 1",
+        "fi",
+        '[ -e toppar ] || ln -s "$TOPPAR" toppar',
+        "",
+        f'for conf in {" ".join(NAMD_TEMPLATES)}; do',
+        '    if [ ! -e "$conf" ]; then',
+        '        if [ -f "$NAMD_TEMPLATE_DIR/$conf" ]; then',
+        '            ln -s "$NAMD_TEMPLATE_DIR/$conf" "$conf"',
+        "        else",
+        (
+            '            echo "WARNING: NAMD template \'$conf\' not found in'
+            ' \'$NAMD_TEMPLATE_DIR\'" >&2'
+        ),
+        "        fi",
+        "    fi",
+        "done",
         "",
         "# 1. build the paired monolayers at the requested area per lipid",
         shape_cmd,
@@ -462,7 +499,7 @@ def run_script_lines(
         "",
     ]
 
-    return header + notes + body
+    return header + body
 # end of run_script_lines()
 
 

@@ -4,8 +4,8 @@ from pathlib import Path
 
 import pytest
 
-import scripts.ana_lipid_tail_orders as lipid_orders
-from scripts.ana_lipid_tail_orders import (
+import scripts.ana_lipid_tails as lipid_orders
+from scripts.ana_lipid_tails import (
     _atoms_in_carbon_range,
     _carbon_path_names,
     calculate_tail_order_profiles,
@@ -416,7 +416,8 @@ def test_multiple_itp_files_are_mapped_by_species_filename(tmp_path):
 
 def test_psf_reader_extracts_species_connectivity():
     psf_path = (
-        Path(__file__).parents[1] / "bench" / "NAMD" / "inp" / "POPC_single.psf"
+#        Path(__file__).parents[2] / "bench" / "NAMD" / "inp" / "POPC_single.psf"
+        Path(__file__).parents[0] / "inp" / "POPC_single.psf"
     )
 
     connectivity = load_psf_connectivities(str(psf_path), ["POPC"])["POPC"]
@@ -491,7 +492,7 @@ def test_head_atoms_select_whole_tail_or_profile_cli_mode(
     monkeypatch.setattr(lipid_orders, "ana_lipid_order", capture_call)
     lipid_orders.main(
         [
-            "ana_lipid_tail_orders.py",
+            "ana_lipid_tails.py",
             "-i",
             "trajectory.dcd",
             "-r",
@@ -514,7 +515,7 @@ def test_cli_help_separates_modes_and_ends_with_examples(
     monkeypatch.chdir(tmp_path)
 
     with pytest.raises(SystemExit) as error:
-        lipid_orders.main(["ana_lipid_tail_orders.py", "--help"])
+        lipid_orders.main(["ana_lipid_tails.py", "--help"])
 
     assert error.value.code == 0
     help_text = capsys.readouterr().out

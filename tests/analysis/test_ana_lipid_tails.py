@@ -6,8 +6,6 @@ import pytest
 
 import scripts.ana_lipid_tails as lipid_orders
 from scripts.ana_lipid_tails import (
-    _atoms_in_carbon_range,
-    _carbon_path_names,
     calculate_tail_order_profiles,
     load_itp_connectivities,
     load_psf_connectivities,
@@ -17,10 +15,13 @@ from scripts.ana_lipid_tails import (
     write_tail_profile_files,
 )
 from shapes.stage.protoatom import Atom
-from shapes.stage.protomolecule import Molecule
 from shapes.stage.protomolecularsystem import MolecularSystem
+from shapes.stage.protomolecule import Molecule
 from shapes.stage.protomoleculeset import MoleculeSet
 from shapes.stage.protovector import Vec3
+
+_atoms_in_carbon_range = lipid_orders._atoms_in_carbon_range
+_carbon_path_names = lipid_orders._carbon_path_names
 
 
 def _profile_molecule():
@@ -102,7 +103,7 @@ def test_parse_tail_ranges_supports_explicit_bonded_subrange_bridges():
 
 @pytest.mark.parametrize(
     ("tail_spec", "expected_tail"),
-    (
+    [
         (
             "C1-C3:C8",
             (("C1", "C1"), ("C3", "C8")),
@@ -115,7 +116,7 @@ def test_parse_tail_ranges_supports_explicit_bonded_subrange_bridges():
             "C5:C8-C10-C12:C14",
             (("C5", "C8"), ("C10", "C10"), ("C12", "C14")),
         ),
-    ),
+    ],
 )
 def test_parse_tail_ranges_supports_hyphen_bonded_singletons(
     tail_spec, expected_tail
@@ -126,13 +127,13 @@ def test_parse_tail_ranges_supports_hyphen_bonded_singletons(
 
 
 @pytest.mark.parametrize(
-    "value, message",
-    (
+    ("value", "message"),
+    [
         ("C12:C16,C22:C26;C11:C18,C21:C28", "expected 1 residue"),
         ("C12:C16", "exactly two tails"),
         ("C12,C22:C26", "at least two non-empty"),
         ("C12:C12,C22:C26", "identical consecutive anchors"),
-    ),
+    ],
 )
 def test_parse_tail_ranges_rejects_invalid_grammar(value, message):
     with pytest.raises(ValueError, match=message):
@@ -384,7 +385,7 @@ def test_itp_bonds_resolve_reordered_tail_carbons_and_exact_hydrogens(tmp_path):
     assert [atom.name for atom in trailing_singleton_atoms] == [
         "C11", "C12", "C13"
     ]
-    with pytest.raises(ValueError, match="C12-C21.*is not a bond"):
+    with pytest.raises(ValueError, match=r"C12-C21.*is not a bond"):
         _atoms_in_carbon_range(
             molecule,
             (("C11", "C12"), ("C21", "C23")),

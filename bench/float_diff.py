@@ -189,6 +189,8 @@ if __name__ == "__main__":
     file1 = args[0]
     file2 = args[1]
 
+    # print(f"\nComparing files:\n  {file1}\n  {file2}\n")
+
     eps = float(args[2]) if len(args) > 2 else 0.001
 
     compare_files(file1, file2, epsilon=eps, delimiter=None, quiet=quiet_mode)

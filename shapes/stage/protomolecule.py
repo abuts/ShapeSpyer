@@ -2781,74 +2781,36 @@ class Molecule(AtomSet):
     def build_residues(self):
 
         """
-        Build residue objects from the atoms contained in this molecule.
-        The molecule is assumed to already contain atoms with residue data:
-            atom.resname
-            atom.resid
-            atom.chainid
-        This function groups atoms into Residue objects using:
-            (chainid, resid, resname)
-        as the grouping key.
+        Populate self.residues from the atoms contained in this molecule.
+
+        The grouping itself belongs to the Residue class and lives in
+        shapes.stage.protoresidue; this method only hands over the atom list
+        and stores the result, so that a Molecule knows its residues without
+        knowing how a Residue is assembled.
+
+        Nothing here is specific to proteins. Atoms are grouped on
+        (chainid, resid, resname), so a (poly)peptide splits into one
+        Residue per amino acid, while a single-residue species such as a
+        lipid or a solvent molecule yields a list of length one. A molecule
+        whose atoms carry no residue data at all collapses into a single
+        default residue rather than raising.
+
         Result:
             self.residues becomes a list like:
                     Residue(LEU 1),
                     Residue(SER 2),
-        Basically the process is:
-        flat atom list
-               |
-        group atoms by:
-           chainid + resid + resname
-               |
-        create Residue objects
-               |
-        store residues inside Molecule
+
+        Returns
+        -------
+        None
         """
 
         # import Residue container class
         from shapes.stage.protoresidue import Residue
 
-        # reset residue list for this molecule
-        residue_map = {}
-        residue_order = []
-
-        # dictionary used to track already created residues
-        # Key:     (chainid, resid, resname)
-        # Value:   Residue object
-        # This allows fast lookup while iterating over atoms
-
-        # loop over all atoms in the molecule
-        for atom in self.items:
-
-            # extract residue metadata from the atom
-            # a default is used so that the code does not crash if the atom
-            # doesn't contain one of these attributes 
-            resname = getattr(atom, "resname", "UNK")
-            resid = getattr(atom, "resid", -1)
-            chainid = getattr(atom, "chainid", "")
-
-            # define unique residue identity
-            # example: ("A", 5, "LEU")
-            # using chainId avoids mixing residues from different chains
- 
-            key = (chainid, resid, resname)
-            # if this residue has not been created yet:
-            if key not in residue_map:
-                # create a new Residue object 
-                residue = Residue(
-                    resid=resid,
-                    resname=resname,
-                    chainid=chainid
-                )
-                # store the object in the dictionary 
-                residue_map[key] = residue
-                residue_order.append(key)
-            # add current atom to the corresponding residue  
-            residue_map[key].addItem(atom)
-
-        # append to the residue list by preserving their order 
-        self.residues = [
-            residue_map[k] for k in residue_order
-        ]
+        # rebuilt from scratch on every call, so repeated calls (e.g. after
+        # a molecule has been copied or translated) do not accumulate
+        self.residues = Residue.group_atoms(self.items)
 
 
     def writeITP(self, fname: str = "") -> None:

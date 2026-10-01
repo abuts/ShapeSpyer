@@ -150,6 +150,7 @@ def test_setups_are_generated_per_pressure(tmp_path, monkeypatch):
     assert setup["dmin_nm"] == pytest.approx(0.698465, abs=1.0e-6)
     assert setup["actual_apl_A2"] == pytest.approx(48.7853184830118, abs=1.0e-3)
     assert setup["lipids_per_monolayer"] == 100
+    assert setup["constant_area"] == "yes"
 
     setup_dir = outdir / setup["directory"]
     assert (setup_dir / "inp" / template.name).is_file()
@@ -163,6 +164,7 @@ def test_setups_are_generated_per_pressure(tmp_path, monkeypatch):
     assert "namd-setup-psf" in run_script
     assert "namd-solvate" in run_script
     assert "namd-setup-equil" in run_script
+    assert "--constant_area yes" in run_script
 
     assert (outdir / "run_all.sh").is_file()
 

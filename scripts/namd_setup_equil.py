@@ -71,6 +71,16 @@ def parse_args():
                         help="Equilibration steps [default: 1000000]")
     parser.add_argument("--steps_prod", dest="steps_prod", default="10000000",
                         help="Production steps [default: 10000000]")
+    parser.add_argument(
+        "--constant_area",
+        dest="constant_area",
+        choices=("yes", "no"),
+        default=None,
+        help=(
+            "Override useConstantArea in generated NAMD files. "
+            "By default, preserve the value in each template."
+        ),
+    )
     ns = parser.parse_args()
     return {
         "--out_min": ns.out_min,
@@ -81,7 +91,15 @@ def parse_args():
         "--steps_min": ns.steps_min,
         "--steps_equil": ns.steps_equil,
         "--steps_prod": ns.steps_prod,
+        "--constant_area": ns.constant_area,
     }
+
+
+def update_constant_area(line, constant_area):
+    """Override a NAMD useConstantArea directive when requested."""
+    if constant_area is not None and line.startswith("useConstantArea"):
+        return f"useConstantArea       {constant_area}\n"
+    return line
 
 
 def find_file(filename, start_dir='.'):
@@ -156,6 +174,7 @@ def main():
     steps1 = args["--steps_min"]
     steps2 = args["--steps_equil"]
     steps3 = args["--steps_prod"]
+    constant_area = args["--constant_area"]
 
     # Generalisation to make the script look into subdirectories in test routines
     template_min = 'min_template.conf'
@@ -173,6 +192,7 @@ def main():
 
     # writing minimisation file
     for line in fileinput.input(outfile1, inplace=True):
+        line = update_constant_area(line, constant_area)
         if line.startswith('structure'):
             structure = struct + ".psf"
             print(line.split()[0], 11*" ", structure)
@@ -206,6 +226,7 @@ def main():
 
     # writing equilibration file
     for line in fileinput.input(outfile2, inplace=True):
+        line = update_constant_area(line, constant_area)
         if line.startswith('structure'):
             structure = struct + ".psf"
             print(line.split()[0], 11*" ", structure)
@@ -242,6 +263,7 @@ def main():
 
     # writing production file
     for line in fileinput.input(outfile3, inplace=True):
+        line = update_constant_area(line, constant_area)
         if line.startswith('structure'):
             structure = struct + ".psf"
             print(line.split()[0], 11*" ", structure)

@@ -35,6 +35,7 @@ Options:
     --steps_min <steps1>         Minimisation steps [default: 10000]
     --steps_equil <steps2>       Equilibration steps [default: 1000000]
     --steps_prod <steps3>        Production steps [default: 10000000]
+    --constant_area <yes|no>     NAMD useConstantArea setting [default: yes]
     --toppar <toppar>            CHARMM 'toppar' directory to link into each setup
                                  [default: the bench/NAMD/toppar set shipped with Shapespyer]
     --namd_templates <dir>       Directory with min/equil/prod_template.conf to link in
@@ -148,6 +149,13 @@ def parse_args() -> argparse.Namespace:
                         help="Equilibration steps [default: 1000000]")
     parser.add_argument("--steps_prod", dest="steps_prod", default="10000000",
                         help="Production steps [default: 10000000]")
+    parser.add_argument(
+        "--constant_area",
+        dest="constant_area",
+        choices=("yes", "no"),
+        default="yes",
+        help="NAMD useConstantArea setting [default: yes]",
+    )
     parser.add_argument("--toppar", dest="toppar", default="",
                         help="CHARMM 'toppar' directory to link into each setup "
                              f"[default: {DEFAULT_TOPPAR}]")
@@ -493,6 +501,7 @@ def run_script_lines(
         f"    --steps_min {args.steps_min} \\",
         f"    --steps_equil {args.steps_equil} \\",
         f"    --steps_prod {args.steps_prod} \\",
+        f"    --constant_area {args.constant_area} \\",
         f"    --out_min {solvated}_min.conf \\",
         f"    --out_equil {solvated}_equil.conf \\",
         f"    --out_prod {solvated}_prod.conf",
@@ -617,6 +626,7 @@ def build_setup(
         "nside": args.nside,
         "lipids_per_monolayer": args.nside ** 2,
         "strategy": record.get("strategy"),
+        "constant_area": args.constant_area,
         "bracket_low_A2": record.get("bracket_low_A2"),
         "bracket_high_A2": record.get("bracket_high_A2"),
         "shape_command": " ".join(argv),

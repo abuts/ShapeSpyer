@@ -465,7 +465,11 @@ def main(pdb_file=None, topology=None):
             anions_to_add_first = charge
             replace_water_with_ions(0, anions_to_add_first, temp_outfile, outfile, neutralise=True, cation=cation, anion=anion)
             replace_water_with_ions(n_cations, n_anions, temp_outfile, outfile, neutralise=False, cation=cation, anion=anion)
-    os.remove(temp_outfile) 
+
+    if saltconc == 0:
+        os.replace(temp_outfile, outfile)
+    elif os.path.exists(temp_outfile):
+        os.remove(temp_outfile) 
 # end of main()
 
 if __name__ == '__main__':

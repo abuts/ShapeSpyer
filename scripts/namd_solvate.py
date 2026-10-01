@@ -203,6 +203,56 @@ def calculate_n_ions(saltconc, volume):
     n_anions = n_cations
     return n_cations, n_anions
 
+
+def calculate_total_ion_counts(saltconc, volume, membrane_charge):
+    """Return salt ions plus the counterions required for neutrality."""
+    if saltconc < 0:
+        raise ValueError("Salt concentration must not be negative.")
+
+    n_cations, n_anions = calculate_n_ions(saltconc, volume)
+
+    if membrane_charge < 0:
+        n_cations += -membrane_charge
+    elif membrane_charge > 0:
+        n_anions += membrane_charge
+
+    return n_cations, n_anions
+
+
+def finalize_solvation(
+    temp_outfile,
+    outfile,
+    saltconc,
+    volume,
+    membrane_charge,
+    cation,
+    anion,
+):
+    """Add all required ions once, or retain the solvated structure unchanged."""
+    n_cations, n_anions = calculate_total_ion_counts(
+        saltconc,
+        volume,
+        membrane_charge,
+    )
+
+    if n_cations or n_anions:
+        replace_water_with_ions(
+            n_cations,
+            n_anions,
+            temp_outfile,
+            outfile,
+            neutralise=False,
+            cation=cation,
+            anion=anion,
+        )
+    else:
+        os.replace(temp_outfile, outfile)
+
+    if os.path.exists(temp_outfile):
+        os.remove(temp_outfile)
+
+    return n_cations, n_anions
+
 @timing
 def replace_water_with_ions(n_cations, n_anions, input, output_filename, neutralise=False, cation='NA', anion='CL'):
     # Replace water molecules with the required ions, assigning them the water oxygen coordinates
@@ -241,10 +291,12 @@ def replace_water_with_ions(n_cations, n_anions, input, output_filename, neutral
     if n_cations != 0:
        cation_coordinates = [lines[molecule[0]][30:54] for molecule in selected_water_molecules[:n_cations]]
     if n_anions != 0:
-       if neutralise == False:
-          anion_coordinates = [lines[molecule[1]][30:54] for molecule in selected_water_molecules[n_anions:]]
-       else:
-          anion_coordinates = [lines[molecule[1]][30:54] for molecule in selected_water_molecules[:n_anions]]
+       anion_coordinates = [
+           lines[molecule[0]][30:54]
+           for molecule in selected_water_molecules[
+               n_cations:n_cations + n_anions
+           ]
+       ]
 
     # If there are already ions, read last residue number to continue numbering from there
     cations_list = list(dict_ion_string.keys())[:-1] # exclude CL from list
@@ -453,25 +505,16 @@ def main(pdb_file=None, topology=None):
     # add ions
     membrane_topology = topology
     charge = get_charge(membrane_topology)
-    if saltconc > 0:
-        n_cations, n_anions = calculate_n_ions(saltconc, volume)
-        if charge == 0:
-            replace_water_with_ions(n_cations, n_anions, temp_outfile, outfile, neutralise=False, cation=cation, anion=anion)
-        elif charge < 0:
-            cations_to_add_first = -charge
-            replace_water_with_ions(cations_to_add_first, 0, temp_outfile, outfile, neutralise=True, cation=cation, anion=anion)
-            replace_water_with_ions(n_cations, n_anions, temp_outfile, outfile, neutralise=False, cation=cation, anion=anion)
-        elif charge > 0:
-            anions_to_add_first = charge
-            replace_water_with_ions(0, anions_to_add_first, temp_outfile, outfile, neutralise=True, cation=cation, anion=anion)
-            replace_water_with_ions(n_cations, n_anions, temp_outfile, outfile, neutralise=False, cation=cation, anion=anion)
-
-    if saltconc == 0:
-        os.replace(temp_outfile, outfile)
-    elif os.path.exists(temp_outfile):
-        os.remove(temp_outfile) 
+    finalize_solvation(
+        temp_outfile,
+        outfile,
+        saltconc,
+        volume,
+        charge,
+        cation,
+        anion,
+    )
 # end of main()
 
 if __name__ == '__main__':
     main()
-

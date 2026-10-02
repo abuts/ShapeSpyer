@@ -1,0 +1,18 @@
+# S_CC lipid tail order profile for inner ECLI tail 2
+# Values are pooled averages over all analyzed lipids in all included trajectory frames
+# frames_included 5
+# S = (3 cos(theta)^2 - 1) / 2
+# theta is defined by the C_(i-1)--C_(i+1) director and the membrane normal
+# Atom names: C52 C53 C54 C55 C56 C57 C58 C59 C510 C511
+#
+# index mean_order std_order n_samples
+      2   0.061846  0.499613        77
+      3   0.069386  0.419569        77
+      4   0.238629  0.401330        77
+      5   0.434466  0.440118        77
+      6   0.016003  0.476857        77
+      7   0.162873  0.500507        77
+      8   0.186926  0.482268        77
+      9   0.154463  0.503351        77
+     10   0.189005  0.493034        77
+     11   0.128282  0.483617        77

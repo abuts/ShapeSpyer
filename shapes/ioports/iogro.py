@@ -98,6 +98,26 @@ class groFile(ioFile):
         lenscale = inp_data["lscale"]
         solvbuff = inp_data["sbuff"] if "sbuff" in inp_data.keys() else 0.0
 
+        # VL: The original PDB reader grouped molecules by residue name/residue id, 
+        # VL: which is correct for lipids but wrong for proteins. 
+        # VL: A protein with LEU, SER, etc. was split into many molecule types. 
+        # VL: Protein mode groups the whole PDB as one molecule while keeping 
+        # VL: amino-acid identity.
+        # VL: add protein_mode variables
+        mol_mode = inp_data.get("mol_mode", "by_residue")
+        mol_name = inp_data.get("mol_name", None)
+        # AB: The default must be False for compatibility with non-protein use cases
+        keep_resinfo = inp_data.get("keep_resinfo", False)
+
+        # AB: the protein mode has not been tested in this method, 
+        # AB: but it is implemented in the same way as in iopdb.py 
+        # AB: and below in ReadInMols(), so it is supposed to work
+
+        is_protein_mode = mol_mode == "protein"
+
+        if is_protein_mode and mol_name is None:
+            mol_name = "PROT"
+
         is_input_cell = cell.is_proper()
         if not is_input_cell:
             # logger.warning(f"\nIll-defined input cell {cell} -> proper: "
@@ -269,10 +289,13 @@ class groFile(ioFile):
             avec = lenscale*Vec3(float(latm[0]), float(latm[1]), float(latm[2]))
             axyz.append(avec)
 
-           
-         #  mols[mspec].items[mlast].addItem(Atom(aname, atype, aindx=natms,
-         #                                  arvec=avec))
-         # VL: preserve residue info when creating Atom
+            #  mols[mspec].items[mlast].addItem(Atom(aname, atype, aindx=natms,
+            #                                   arvec=avec))
+            #                                   arvec=lenscale*Vec3(float(latm[0]),
+            #                                                       float(latm[1]),
+            #                                                       float(latm[2]))))
+
+            # VL: preserve amino-acid residue info when creating Atom
             atom = Atom(aname, atype, aindx=natms, arvec=avec)
 
             if keep_resinfo:
@@ -283,9 +306,6 @@ class groFile(ioFile):
 
             mols[mspec].items[mlast].addItem(atom)        
   
-                                            # arvec=lenscale*Vec3(float(latm[0]),
-                                            # float(latm[1]),
-                                            # float(latm[2]))))
             # bmin[0] = min(bmin[0], avec[0])
             # bmin[1] = min(bmin[1], avec[1])
             # bmin[2] = min(bmin[2], avec[2])
@@ -320,6 +340,9 @@ class groFile(ioFile):
         dims[1] = float(ldims[1]) * lenscale
         dims[2] = float(ldims[2]) * lenscale
         cell.dims_from_vec(dims)
+        # AB: we do not validate the cell here, 
+        # AB: because it may be incomplete and will be validated later
+        # cell.validate()
 
         # arrange for abnormal EOF handling
         if self._lnum != nend + 1:
@@ -423,10 +446,17 @@ class groFile(ioFile):
         resids = inp_data["resids"]
         lenscale = inp_data["lscale"]
         solvbuff = inp_data["sbuff"] if "sbuff" in inp_data.keys() else 0.0
-        # add protein_mode variables by mirroring iopdb
+
+        # VL: The original PDB reader grouped molecules by residue name/residue id, 
+        # VL: which is correct for lipids but wrong for proteins. 
+        # VL: A protein with LEU, SER, etc. was split into many molecule types. 
+        # VL: Protein mode groups the whole PDB as one molecule while keeping 
+        # VL: amino-acid identity.
+        # VL: add protein_mode variables
         mol_mode = inp_data.get("mol_mode", "by_residue")
         mol_name = inp_data.get("mol_name", None)
-        keep_resinfo = inp_data.get("keep_resinfo", True)
+        # AB: The default must be False for compatibility with non-protein use cases
+        keep_resinfo = inp_data.get("keep_resinfo", False)
 
         is_protein_mode = mol_mode == "protein"
 
@@ -637,11 +667,13 @@ class groFile(ioFile):
                     avec = lenscale*Vec3(float(latm[0]), float(latm[1]), float(latm[2]))
                     axyz.append(avec)
 
-                  #  mols[mspec].items[mlast].addItem(Atom(aname, atype, aindx=natms,
-                   #                                       arvec=avec))
-                                                        #   arvec=lenscale*Vec3(float(latm[0]),
-                                                        #                       float(latm[1]),
-                                                        #                       float(latm[2]))))
+                    #  mols[mspec].items[mlast].addItem(Atom(aname, atype, aindx=natms,
+                    #                                   arvec=avec))
+                    #                                   arvec=lenscale*Vec3(float(latm[0]),
+                    #                                                       float(latm[1]),
+                    #                                                       float(latm[2]))))
+
+                    # VL: preserve amino-acid residue info when creating Atom
                     atom = Atom(aname, atype, aindx=natms, arvec=avec)
 
                     if keep_resinfo:
@@ -690,7 +722,9 @@ class groFile(ioFile):
             dims[1] = float(ldims[1])*lenscale
             dims[2] = float(ldims[2])*lenscale
             cell.dims_from_vec(dims)
-            cell.validate()
+            # AB: we do not validate the cell here, 
+            # AB: because it may be incomplete and will be validated later
+            # cell.validate()
 
             # arrange for abnormal EOF handling
             if self._lnum != nrems + matms + 1:

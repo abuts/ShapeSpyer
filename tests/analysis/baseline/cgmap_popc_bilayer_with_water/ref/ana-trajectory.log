@@ -1,0 +1,1227 @@
+
+INFO: ana_trajectory.py.main::
+    Verbose mode is OFF (INFO level)
+
+INFO: ana_trajectory.py.main::
+    Specified residue names: POPC
+
+INFO: ana_trajectory.py.main::
+    Extra options for CG water:
+    {'name': ['TIP3', 'WCG', 'WM4'], 'nmap': 4, 'nmax': 8, 'dmax': 0.36}
+
+INFO: ana_trajectory.py.main::
+    No density types specified: (None,) - skipping density calculation ...
+
+INFO: ana_trajectory.py.ana_traj::
+    Residues ['SDS', 'POPC', 'TIP3'] to be read from ${REPO_ROOT}/bench/NAMD/inp/POPC-NA-CL-TIP3_bilayer.pdb for density analysis ...
+
+INFO: ana_trajectory.py.ana_traj::
+    Residues ['SDS', 'POPC'] to be centred at Vec3[0.0, 0.0, 0.0] as the overall 'system' ...
+
+INFO: ana_trajectory.py.ana_traj::
+    Residues ['POPC'] to be included in sub-cluster analysis ...
+
+INFO: ana_trajectory.py.ana_traj::
+    Will perform cluster analysis for solutes in '['POPC']' with dmax = 0.8 nm ...
+
+INFO: iotraj.py._read_ref_config::
+    Preparing to read species ['SDS', 'POPC', 'TIP3'] from file ${REPO_ROOT}/bench/NAMD/inp/POPC-NA-CL-TIP3_bilayer.pdb ...
+
+INFO: iopdb.py.readInMols::
+    Reading PDB file '${REPO_ROOT}/bench/NAMD/inp/POPC-NA-CL-TIP3_bilayer.pdb' from line # 0 (file is_open = True)...
+
+INFO: iopdb.py.readInMols::
+    PDB CRYST (dims): 'Vec3[62.35, 61.394, 70.395]'
+
+INFO: iopdb.py.readInMols::
+    File '${REPO_ROOT}/bench/NAMD/inp/POPC-NA-CL-TIP3_bilayer.pdb' successfully read: lines = 42122, natms = 42120 -> 42106 / 42106, frame = 1
+
+INFO: iotraj.py._read_ref_config::
+    Read in vbox = Vec3[62.35, 61.394, 70.395] based on 
+
+CellParameters(a = 62.35, b = 61.394, c = 70.395; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = True) ...
+
+INFO: iotraj.py._read_ref_config::
+    Read in species ['SDS', 'POPC', 'TIP3'] : molsinp = 
+[MoleculeSet => { index: 0, name: 'POPC', type: 'input', mass: 0.0, charge: 0.0, nitems: 200;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] }, MoleculeSet => { index: 1, name: 'TIP3', type: 'input', mass: 0.0, charge: 0.0, nitems: 5102;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] }] ...
+
+INFO: iotraj.py._read_ref_config::
+    Elapsed time in setMassElems(): 0.0346980094909668
+
+INFO: iotraj.py._read_ref_config::
+    Elapsed time upon refreshing system: 0.30638933181762695
+
+INFO: iotraj.py._read_ref_config::
+    Read-in cell_params = 
+CellParameters(a = 62.35, b = 61.394, c = 70.395; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = True)
+
+INFO: iotraj.py._read_ref_config::
+    Successfully loaded reference config from ${REPO_ROOT}/bench/NAMD/inp/POPC-NA-CL-TIP3_bilayer.pdb
+
+INFO: iotraj.py._initialize::
+    DCD header was read, now reading the file...
+
+INFO: iotraj.py._read_frames::
+    Read-in cell_params = 
+CellParameters(a = 62.1, b = 62.7, c = 100.7; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = False)
+
+INFO: iotraj.py._read_frames::
+    Read-in cell_params = 
+CellParameters(a = 62.1, b = 62.7, c = 100.7; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.02045; populated = False)
+
+INFO: iotraj.py._read_frames::
+    Read-in cell_params = 
+CellParameters(a = 62.1, b = 62.7, c = 100.7; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.04091; populated = False)
+
+INFO: iotraj.py._read_frames::
+    Read-in cell_params = 
+CellParameters(a = 62.1, b = 62.7, c = 100.7; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.06136; populated = False)
+
+INFO: ana_trajectory.py.ana_traj::
+    Will treat the system as planar bilayer ...
+
+INFO: ana_trajectory.py.ana_traj::
+    Processing frame 0 for 3 residues ['SDS', 'POPC', 'TIP3'] ...
+
+INFO: coarse_grainer.py.create_cg_system::
+    All bead masses in POPC were set based on elements...
+
+INFO: coarse_grainer.py.create_cg_system::
+    All bead CSL in POPC were set based on elements...
+
+INFO: coarse_grainer.py.water_cg_molset::
+    water_beads_coords(): Searching for neighbours in molset WCG: wdmax = 3.5999999999999996, nbmax = 8 ...
+
+INFO: protomoleculeset.py.imagesVec3::
+    Number of images per particle: {0, 1, 3, 7} -> 2146 in total
+
+INFO: protomoleculeset.py.findNeighboursKDT::
+    min = 1 (17), max = 7 (1885), avr = 5.634457075656606; dmax = 3.5999999999999996, nmax = 8
+
+INFO: coarse_grainer.py.water_cg_molset::
+    Neighbours' stats for wmolset:
+    min = 2 (17), max = 8 (1885), avr = 6.634457075656606; dmax = 3.5999999999999996
+
+INFO: coarse_grainer.py.water_cg_molset::
+    Added 2146 PBC-halo vectors to 5102 original ones
+
+INFO: coarse_grainer.py.water_cg_molset::
+    Found 2993 molecule groups overall (2109 excluded) in 0.01625 seconds
+
+INFO: coarse_grainer.py.water_cg_molset::
+    Found 349 unique non-overlapping molecule groups in 0.00257 seconds
+
+INFO: coarse_grainer.py.water_cg_molset::
+    Found 1363 unique compact molecule groups with min/max scores = 3.3715704290154074 / 4.3768838632802325 in 0.27730 seconds
+
+INFO: coarse_grainer.py.water_cg_molset::
+    Group 1274 with the max score: [118, 1931, 254, 260, 2413, 331, 801, 1591] -> 4.1021990970295334
+
+INFO: ana_trajectory.py.ana_traj::
+    Elapsed time before moving solutes 'POPC' =?= ['SDS', 'POPC'] of length 200 to the origin = Vec3[0.0, 0.0, 0.0]: 2.02019 seconds
+
+INFO: protomoleculeset.py.updateRvecs::
+    Undoing PBC for molecules in set 'POPC': box = Vec3[6.21, 6.27, 10.07] & isMolSetPBC = False & isMolPBC = True
+
+INFO: ana_trajectory.py.ana_traj::
+    Solutes Rcom(0) = Vec3[-0.08217376, 2.17e-06, 0.00027812], Rcog = Vec3[-0.04008218, -5.265e-05, 0.00031713]
+
+INFO: protomoleculeset.py.updateRvecs::
+    Skipping 'undo PBC' for molecules in set 'POPC': box = None & isMolSetPBC = False & isMolPBC = False
+
+INFO: ana_trajectory.py.ana_traj::
+    Solutes Rcom(1) = Vec3[-0.0, 0.0, -0.0], Rcog = Vec3[0.04209159, -5.482e-05, 3.901e-05]
+
+INFO: ana_trajectory.py.ana_traj::
+    Elapsed time moving solutes to the origin = Vec3[0.0, 0.0, 0.0]: 0.02751 seconds
+
+INFO: iopdb.py.writeOutMols::
+    output cell: 
+CellParameters(a = 6.21, b = 6.27, c = 10.07; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = False)
+
+INFO: iopdb.py.writeOutMols::
+    output dims: [6.210000000000001, 6.2700000000000005, 10.07, 90.0, 90.0, 90.0]
+
+INFO: iopdb.py.writeOutMols::
+    Writing PDB file 'input_frm0_org.pdb' from line # 0 ...
+
+INFO: iopdb.py.writeOutMols::
+    File 'input_frm0_org.pdb' successfully written: lines = 3677 : n_mols = 1475 & n_atms = 3675 / 3675
+
+INFO: ana_trajectory.py.ana_traj::
+    Elapsed time preparing for density calculations: 2.10888 seconds
+
+INFO: ana_trajectory.py.ana_traj::
+    Cluster analysis for 'CLS-INT_POPC' ... 
+
+INFO: protomoleculeset.py.updateRvecs::
+    Applying PBC to molecules in set 'CLS-INT_POPC': box = Vec3[6.21, 6.27, 10.07] & isMolSetPBC = True & isMolPBC = False
+
+INFO: protomoleculeset.py.imagesVec3::
+    Number of images per particle: {0, 1, 3} -> 31 in total
+
+INFO: protomoleculeset.py.findNeighboursKDT::
+    min = 3 (4), max = 8 (63), avr = 6.8; dmax = 0.8, nmax = 15
+
+INFO: protomoleculeset.py.findClusters::
+    Found 1 clusters of sizes:
+    counts = [(100, 1)] ->
+    [100] => 100 =?= 100 molecules in total
+
+INFO: protomoleculeset.py.findClusters::
+    Largest cluster # 0 of size 100 : molecules: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 19, 18, 17, 16, 15, 14, 13, 12, 11, 10, 20, 21, 31, 30, 40, 50, 60, 61, 51, 41, 42, 32, 22, 23, 24, 25, 26, 27, 37, 47, 57, 67, 77, 76, 75, 74, 73, 72, 62, 52, 53, 63, 64, 54, 44, 34, 33, 43, 35, 45, 55, 65, 66, 56, 46, 36, 71, 70, 80, 81, 82, 83, 84, 85, 86, 87, 97, 96, 95, 94, 93, 92, 91, 90, 98, 99, 89, 88, 78, 79, 69, 59, 49, 39, 38, 48, 58, 68, 28, 29]
+
+INFO: ana_trajectory.py.ana_traj::
+    Clust-int Rcom(1) = Vec3[-0.06288247, -0.24903905, -1.82463138], Rcog = Vec3[-0.02074914, -0.25984337, -1.68718827]
+
+INFO: ana_trajectory.py.ana_traj::
+    Elapsed time for cluster analysis of 'CLS-INT_POPC' : 0.01380 seconds
+
+INFO: ana_trajectory.py.ana_traj::
+    Cluster analysis for 'CLS-EXT_POPC' ... 
+
+INFO: protomoleculeset.py.updateRvecs::
+    Applying PBC to molecules in set 'CLS-EXT_POPC': box = Vec3[6.21, 6.27, 10.07] & isMolSetPBC = True & isMolPBC = False
+
+INFO: protomoleculeset.py.imagesVec3::
+    Number of images per particle: {0, 1, 3} -> 29 in total
+
+INFO: protomoleculeset.py.findNeighboursKDT::
+    min = 3 (4), max = 8 (63), avr = 6.8; dmax = 0.8, nmax = 15
+
+INFO: protomoleculeset.py.findClusters::
+    Found 1 clusters of sizes:
+    counts = [(100, 1)] ->
+    [100] => 100 =?= 100 molecules in total
+
+INFO: protomoleculeset.py.findClusters::
+    Largest cluster # 0 of size 100 : molecules: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 19, 18, 17, 16, 15, 14, 13, 12, 11, 10, 20, 21, 31, 30, 40, 50, 60, 70, 71, 61, 51, 41, 42, 32, 22, 23, 24, 25, 26, 36, 46, 56, 66, 65, 55, 45, 35, 34, 44, 54, 64, 63, 53, 43, 33, 52, 62, 72, 73, 74, 75, 76, 77, 67, 57, 47, 37, 27, 28, 29, 39, 49, 48, 58, 59, 69, 68, 78, 79, 89, 88, 87, 86, 85, 84, 83, 82, 92, 93, 94, 95, 96, 97, 98, 99, 91, 90, 80, 81, 38]
+
+INFO: ana_trajectory.py.ana_traj::
+    Clust-ext Rcom(1) = Vec3[0.06288247, 0.24903905, 1.82463138], Rcog = Vec3[0.10493231, 0.25973373, 1.68726629]
+
+INFO: ana_trajectory.py.ana_traj::
+    Elapsed time for cluster analysis of 'CLS-EXT_POPC' : 0.01098 seconds
+
+INFO: iopdb.py.writeOutMols::
+    output cell: 
+CellParameters(a = 62.1, b = 62.7, c = 100.7; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = True)
+
+INFO: iopdb.py.writeOutMols::
+    output dims: [62.1, 62.7, 100.7, 90.0, 90.0, 90.0]
+
+INFO: iopdb.py.writeOutMols::
+    Writing PDB file 'converted.pdb' from line # 0 ...
+
+INFO: iopdb.py.writeOutMols::
+    File 'converted.pdb' successfully written: lines = 3677 : n_mols = 1475 & n_atms = 3675 / 3675
+
+INFO: ana_trajectory.py.ana_traj::
+    Processing frame 1 for 3 residues ['SDS', 'POPC', 'TIP3'] ...
+
+INFO: coarse_grainer.py.create_cg_system::
+    All bead masses in POPC were set based on elements...
+
+INFO: coarse_grainer.py.create_cg_system::
+    All bead CSL in POPC were set based on elements...
+
+INFO: coarse_grainer.py.water_cg_molset::
+    water_beads_coords(): Searching for neighbours in molset WCG: wdmax = 3.5999999999999996, nbmax = 8 ...
+
+INFO: protomoleculeset.py.imagesVec3::
+    Number of images per particle: {0, 1, 3, 7} -> 2210 in total
+
+INFO: protomoleculeset.py.findNeighboursKDT::
+    min = 0 (1), max = 7 (1988), avr = 5.663857310858487; dmax = 3.5999999999999996, nmax = 8
+
+INFO: coarse_grainer.py.water_cg_molset::
+    Neighbours' stats for wmolset:
+    min = 1 (1), max = 8 (1988), avr = 6.663857310858487; dmax = 3.5999999999999996
+
+INFO: coarse_grainer.py.water_cg_molset::
+    Added 2210 PBC-halo vectors to 5102 original ones
+
+INFO: coarse_grainer.py.water_cg_molset::
+    Found 3080 molecule groups overall (2022 excluded) in 0.00792 seconds
+
+INFO: coarse_grainer.py.water_cg_molset::
+    Found 345 unique non-overlapping molecule groups in 0.00119 seconds
+
+INFO: coarse_grainer.py.water_cg_molset::
+    Found 1374 unique compact molecule groups with min/max scores = 3.5731110982304597 / 4.343857245583257 in 0.28159 seconds
+
+INFO: coarse_grainer.py.water_cg_molset::
+    Group 1274 with the max score: [181, 734, 2248, 1505, 2068, 2257, 1685, 762] -> 4.124474571793276
+
+INFO: ana_trajectory.py.ana_traj::
+    Elapsed time before moving solutes 'POPC' =?= ['SDS', 'POPC'] of length 200 to the origin = Vec3[0.0, 0.0, 0.0]: 2.07394 seconds
+
+INFO: protomoleculeset.py.updateRvecs::
+    Undoing PBC for molecules in set 'POPC': box = Vec3[6.21, 6.27, 10.07] & isMolSetPBC = False & isMolPBC = True
+
+INFO: ana_trajectory.py.ana_traj::
+    Solutes Rcom(0) = Vec3[-0.07696305, -7.962e-05, 0.00088885], Rcog = Vec3[-0.04340886, -6.204e-05, 0.00082247]
+
+INFO: protomoleculeset.py.updateRvecs::
+    Skipping 'undo PBC' for molecules in set 'POPC': box = None & isMolSetPBC = False & isMolPBC = False
+
+INFO: ana_trajectory.py.ana_traj::
+    Solutes Rcom(1) = Vec3[0.0, -0.0, 0.0], Rcog = Vec3[0.03355419, 1.757e-05, -6.638e-05]
+
+INFO: ana_trajectory.py.ana_traj::
+    Elapsed time moving solutes to the origin = Vec3[0.0, 0.0, 0.0]: 0.02703 seconds
+
+INFO: ana_trajectory.py.ana_traj::
+    Elapsed time preparing for density calculations: 2.10107 seconds
+
+INFO: ana_trajectory.py.ana_traj::
+    Cluster analysis for 'CLS-INT_POPC' ... 
+
+INFO: protomoleculeset.py.updateRvecs::
+    Applying PBC to molecules in set 'CLS-INT_POPC': box = Vec3[6.21, 6.27, 10.07] & isMolSetPBC = True & isMolPBC = False
+
+INFO: protomoleculeset.py.imagesVec3::
+    Number of images per particle: {0, 1, 3} -> 32 in total
+
+INFO: protomoleculeset.py.findNeighboursKDT::
+    min = 3 (11), max = 7 (2), avr = 4.5; dmax = 0.8, nmax = 15
+
+INFO: protomoleculeset.py.findClusters::
+    Found 1 clusters of sizes:
+    counts = [(100, 1)] ->
+    [100] => 100 =?= 100 molecules in total
+
+INFO: protomoleculeset.py.findClusters::
+    Largest cluster # 0 of size 100 : molecules: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 19, 18, 17, 16, 15, 14, 13, 12, 22, 23, 33, 32, 42, 52, 62, 63, 53, 43, 44, 54, 64, 65, 55, 45, 35, 34, 24, 25, 26, 27, 37, 47, 57, 67, 77, 76, 66, 56, 46, 36, 75, 74, 73, 72, 82, 83, 84, 85, 86, 87, 97, 96, 95, 94, 93, 92, 91, 90, 80, 81, 71, 61, 60, 50, 40, 41, 51, 31, 30, 20, 21, 11, 10, 70, 98, 99, 89, 88, 78, 79, 69, 68, 58, 59, 49, 48, 38, 39, 29, 28]
+
+INFO: ana_trajectory.py.ana_traj::
+    Clust-int Rcom(1) = Vec3[-0.0630773, -0.24952676, -1.81664329], Rcog = Vec3[-0.02951515, -0.25790428, -1.68386516]
+
+INFO: ana_trajectory.py.ana_traj::
+    Elapsed time for cluster analysis of 'CLS-INT_POPC' : 0.01150 seconds
+
+INFO: ana_trajectory.py.ana_traj::
+    Cluster analysis for 'CLS-EXT_POPC' ... 
+
+INFO: protomoleculeset.py.updateRvecs::
+    Applying PBC to molecules in set 'CLS-EXT_POPC': box = Vec3[6.21, 6.27, 10.07] & isMolSetPBC = True & isMolPBC = False
+
+INFO: protomoleculeset.py.imagesVec3::
+    Number of images per particle: {0, 1, 3} -> 35 in total
+
+INFO: protomoleculeset.py.findNeighboursKDT::
+    min = 3 (11), max = 7 (4), avr = 4.72; dmax = 0.8, nmax = 15
+
+INFO: protomoleculeset.py.findClusters::
+    Found 1 clusters of sizes:
+    counts = [(100, 1)] ->
+    [100] => 100 =?= 100 molecules in total
+
+INFO: protomoleculeset.py.findClusters::
+    Largest cluster # 0 of size 100 : molecules: [0, 1, 2, 3, 4, 5, 6, 7, 17, 18, 19, 9, 8, 29, 28, 38, 39, 49, 48, 58, 59, 69, 68, 78, 79, 89, 88, 98, 99, 97, 96, 95, 94, 93, 92, 82, 83, 84, 85, 86, 87, 77, 67, 66, 56, 55, 45, 46, 36, 26, 25, 35, 34, 44, 43, 53, 63, 64, 74, 75, 76, 65, 54, 73, 72, 62, 52, 42, 32, 33, 23, 22, 12, 13, 14, 15, 16, 24, 11, 10, 20, 30, 40, 50, 51, 41, 31, 21, 61, 60, 70, 71, 81, 80, 90, 91, 27, 37, 47, 57]
+
+INFO: ana_trajectory.py.ana_traj::
+    Clust-ext Rcom(1) = Vec3[0.0630773, 0.24952676, 1.81664329], Rcog = Vec3[0.09662353, 0.25793943, 1.6837324]
+
+INFO: ana_trajectory.py.ana_traj::
+    Elapsed time for cluster analysis of 'CLS-EXT_POPC' : 0.01069 seconds
+
+INFO: ana_trajectory.py.ana_traj::
+    Processing frame 2 for 3 residues ['SDS', 'POPC', 'TIP3'] ...
+
+INFO: coarse_grainer.py.create_cg_system::
+    All bead masses in POPC were set based on elements...
+
+INFO: coarse_grainer.py.create_cg_system::
+    All bead CSL in POPC were set based on elements...
+
+INFO: coarse_grainer.py.water_cg_molset::
+    water_beads_coords(): Searching for neighbours in molset WCG: wdmax = 3.5999999999999996, nbmax = 8 ...
+
+INFO: protomoleculeset.py.imagesVec3::
+    Number of images per particle: {0, 1, 3, 7} -> 2221 in total
+
+INFO: protomoleculeset.py.findNeighboursKDT::
+    min = 0 (2), max = 7 (2002), avr = 5.65405723245786; dmax = 3.5999999999999996, nmax = 8
+
+INFO: coarse_grainer.py.water_cg_molset::
+    Neighbours' stats for wmolset:
+    min = 1 (2), max = 8 (2002), avr = 6.65405723245786; dmax = 3.5999999999999996
+
+INFO: coarse_grainer.py.water_cg_molset::
+    Added 2221 PBC-halo vectors to 5102 original ones
+
+INFO: coarse_grainer.py.water_cg_molset::
+    Found 3073 molecule groups overall (2029 excluded) in 0.00857 seconds
+
+INFO: coarse_grainer.py.water_cg_molset::
+    Found 338 unique non-overlapping molecule groups in 0.00140 seconds
+
+INFO: coarse_grainer.py.water_cg_molset::
+    Found 1360 unique compact molecule groups with min/max scores = 3.5661728137037465 / 4.374775298800424 in 0.31474 seconds
+
+INFO: coarse_grainer.py.water_cg_molset::
+    Group 1274 with the max score: [3107, 4455, 4352, 3747, 3379, 4638, 2865, 4335] -> 4.165839061827728
+
+INFO: ana_trajectory.py.ana_traj::
+    Elapsed time before moving solutes 'POPC' =?= ['SDS', 'POPC'] of length 200 to the origin = Vec3[0.0, 0.0, 0.0]: 2.11765 seconds
+
+INFO: protomoleculeset.py.updateRvecs::
+    Undoing PBC for molecules in set 'POPC': box = Vec3[6.21, 6.27, 10.07] & isMolSetPBC = False & isMolPBC = True
+
+INFO: ana_trajectory.py.ana_traj::
+    Solutes Rcom(0) = Vec3[-0.08636267, 0.00064116, 0.00099261], Rcog = Vec3[-0.06167066, 0.00074591, 0.00108753]
+
+INFO: protomoleculeset.py.updateRvecs::
+    Skipping 'undo PBC' for molecules in set 'POPC': box = None & isMolSetPBC = False & isMolPBC = False
+
+INFO: ana_trajectory.py.ana_traj::
+    Solutes Rcom(1) = Vec3[0.0, 0.0, 0.0], Rcog = Vec3[0.024692, 0.00010474, 9.493e-05]
+
+INFO: ana_trajectory.py.ana_traj::
+    Elapsed time moving solutes to the origin = Vec3[0.0, 0.0, 0.0]: 0.02575 seconds
+
+INFO: ana_trajectory.py.ana_traj::
+    Elapsed time preparing for density calculations: 2.14348 seconds
+
+INFO: ana_trajectory.py.ana_traj::
+    Cluster analysis for 'CLS-INT_POPC' ... 
+
+INFO: protomoleculeset.py.updateRvecs::
+    Applying PBC to molecules in set 'CLS-INT_POPC': box = Vec3[6.21, 6.27, 10.07] & isMolSetPBC = True & isMolPBC = False
+
+INFO: protomoleculeset.py.imagesVec3::
+    Number of images per particle: {0, 1, 3} -> 50 in total
+
+INFO: protomoleculeset.py.findNeighboursKDT::
+    min = 2 (1), max = 6 (3), avr = 4.16; dmax = 0.8, nmax = 15
+
+INFO: protomoleculeset.py.findClusters::
+    Found 1 clusters of sizes:
+    counts = [(100, 1)] ->
+    [100] => 100 =?= 100 molecules in total
+
+INFO: protomoleculeset.py.findClusters::
+    Largest cluster # 0 of size 100 : molecules: [0, 1, 2, 3, 13, 14, 4, 5, 6, 16, 15, 25, 24, 23, 33, 32, 42, 43, 44, 54, 53, 52, 62, 61, 60, 50, 51, 41, 40, 30, 31, 21, 20, 10, 11, 12, 22, 70, 80, 81, 82, 72, 73, 63, 64, 74, 75, 85, 84, 94, 95, 96, 86, 87, 97, 98, 99, 88, 89, 79, 78, 68, 69, 59, 58, 48, 49, 39, 38, 28, 29, 19, 18, 8, 9, 7, 17, 27, 26, 36, 46, 47, 57, 56, 66, 67, 77, 76, 65, 55, 45, 35, 34, 37, 93, 83, 92, 91, 90, 71]
+
+INFO: ana_trajectory.py.ana_traj::
+    Clust-int Rcom(1) = Vec3[-0.06367566, -0.24936528, -1.81213931], Rcog = Vec3[-0.03907744, -0.25563587, -1.68349002]
+
+INFO: ana_trajectory.py.ana_traj::
+    Elapsed time for cluster analysis of 'CLS-INT_POPC' : 0.01059 seconds
+
+INFO: ana_trajectory.py.ana_traj::
+    Cluster analysis for 'CLS-EXT_POPC' ... 
+
+INFO: protomoleculeset.py.updateRvecs::
+    Applying PBC to molecules in set 'CLS-EXT_POPC': box = Vec3[6.21, 6.27, 10.07] & isMolSetPBC = True & isMolPBC = False
+
+INFO: protomoleculeset.py.imagesVec3::
+    Number of images per particle: {0, 1, 3} -> 48 in total
+
+INFO: protomoleculeset.py.findNeighboursKDT::
+    min = 2 (1), max = 6 (4), avr = 4.22; dmax = 0.8, nmax = 15
+
+INFO: protomoleculeset.py.findClusters::
+    Found 1 clusters of sizes:
+    counts = [(100, 1)] ->
+    [100] => 100 =?= 100 molecules in total
+
+INFO: protomoleculeset.py.findClusters::
+    Largest cluster # 0 of size 100 : molecules: [0, 1, 11, 10, 20, 30, 40, 41, 51, 50, 60, 61, 71, 70, 80, 81, 90, 91, 92, 82, 83, 93, 94, 84, 85, 95, 96, 86, 76, 75, 74, 73, 72, 62, 52, 42, 32, 33, 23, 13, 3, 4, 14, 15, 16, 26, 25, 24, 34, 44, 45, 55, 56, 66, 67, 77, 87, 97, 98, 99, 89, 88, 78, 79, 69, 68, 58, 59, 49, 48, 38, 39, 29, 28, 18, 19, 9, 8, 7, 6, 5, 17, 27, 37, 36, 35, 46, 47, 57, 65, 64, 63, 53, 43, 54, 2, 12, 22, 21, 31]
+
+INFO: ana_trajectory.py.ana_traj::
+    Clust-ext Rcom(1) = Vec3[0.06367566, 0.24936528, 1.81213931], Rcog = Vec3[0.08846145, 0.25584536, 1.68367988]
+
+INFO: ana_trajectory.py.ana_traj::
+    Elapsed time for cluster analysis of 'CLS-EXT_POPC' : 0.01134 seconds
+
+INFO: ana_trajectory.py.ana_traj::
+    Processing frame 3 for 3 residues ['SDS', 'POPC', 'TIP3'] ...
+
+INFO: coarse_grainer.py.create_cg_system::
+    All bead masses in POPC were set based on elements...
+
+INFO: coarse_grainer.py.create_cg_system::
+    All bead CSL in POPC were set based on elements...
+
+INFO: coarse_grainer.py.water_cg_molset::
+    water_beads_coords(): Searching for neighbours in molset WCG: wdmax = 3.5999999999999996, nbmax = 8 ...
+
+INFO: protomoleculeset.py.imagesVec3::
+    Number of images per particle: {0, 1, 3, 7} -> 2228 in total
+
+INFO: protomoleculeset.py.findNeighboursKDT::
+    min = 0 (1), max = 7 (2078), avr = 5.693453547628381; dmax = 3.5999999999999996, nmax = 8
+
+INFO: coarse_grainer.py.water_cg_molset::
+    Neighbours' stats for wmolset:
+    min = 1 (1), max = 8 (2078), avr = 6.693453547628381; dmax = 3.5999999999999996
+
+INFO: coarse_grainer.py.water_cg_molset::
+    Added 2228 PBC-halo vectors to 5102 original ones
+
+INFO: coarse_grainer.py.water_cg_molset::
+    Found 3156 molecule groups overall (1946 excluded) in 0.00920 seconds
+
+INFO: coarse_grainer.py.water_cg_molset::
+    Found 346 unique non-overlapping molecule groups in 0.00155 seconds
+
+INFO: coarse_grainer.py.water_cg_molset::
+    Found 1358 unique compact molecule groups with min/max scores = 3.4921114257216184 / 4.3437504062234 in 0.31326 seconds
+
+INFO: coarse_grainer.py.water_cg_molset::
+    Group 1274 with the max score: [3795, 3186, 4269, 4152, 4674, 4121, 3371] -> 4.147240313639555
+
+INFO: ana_trajectory.py.ana_traj::
+    Elapsed time before moving solutes 'POPC' =?= ['SDS', 'POPC'] of length 200 to the origin = Vec3[0.0, 0.0, 0.0]: 2.02931 seconds
+
+INFO: protomoleculeset.py.updateRvecs::
+    Undoing PBC for molecules in set 'POPC': box = Vec3[6.21, 6.27, 10.07] & isMolSetPBC = False & isMolPBC = True
+
+INFO: ana_trajectory.py.ana_traj::
+    Solutes Rcom(0) = Vec3[-0.11126012, 0.00097666, 0.00204877], Rcog = Vec3[-0.09157735, 0.00126923, 0.00218741]
+
+INFO: protomoleculeset.py.updateRvecs::
+    Skipping 'undo PBC' for molecules in set 'POPC': box = None & isMolSetPBC = False & isMolPBC = False
+
+INFO: ana_trajectory.py.ana_traj::
+    Solutes Rcom(1) = Vec3[-0.0, 0.0, -0.0], Rcog = Vec3[0.01968277, 0.00029257, 0.00013864]
+
+INFO: ana_trajectory.py.ana_traj::
+    Elapsed time moving solutes to the origin = Vec3[0.0, 0.0, 0.0]: 0.02855 seconds
+
+INFO: ana_trajectory.py.ana_traj::
+    Elapsed time preparing for density calculations: 2.05794 seconds
+
+INFO: ana_trajectory.py.ana_traj::
+    Cluster analysis for 'CLS-INT_POPC' ... 
+
+INFO: protomoleculeset.py.updateRvecs::
+    Applying PBC to molecules in set 'CLS-INT_POPC': box = Vec3[6.21, 6.27, 10.07] & isMolSetPBC = True & isMolPBC = False
+
+INFO: protomoleculeset.py.imagesVec3::
+    Number of images per particle: {0, 1, 3} -> 53 in total
+
+INFO: protomoleculeset.py.findNeighboursKDT::
+    min = 2 (1), max = 6 (4), avr = 4.22; dmax = 0.8, nmax = 15
+
+INFO: protomoleculeset.py.findClusters::
+    Found 1 clusters of sizes:
+    counts = [(100, 1)] ->
+    [100] => 100 =?= 100 molecules in total
+
+INFO: protomoleculeset.py.findClusters::
+    Largest cluster # 0 of size 100 : molecules: [0, 1, 2, 3, 13, 14, 4, 5, 6, 16, 15, 25, 35, 34, 24, 23, 33, 32, 42, 41, 40, 30, 31, 21, 20, 10, 11, 12, 22, 50, 51, 52, 62, 61, 60, 70, 80, 81, 82, 72, 73, 63, 64, 74, 75, 85, 95, 94, 84, 83, 93, 92, 91, 90, 96, 86, 87, 97, 98, 99, 88, 89, 79, 78, 68, 69, 59, 58, 48, 49, 39, 38, 28, 29, 19, 18, 8, 9, 7, 17, 27, 26, 36, 46, 47, 57, 67, 77, 76, 66, 56, 55, 45, 44, 54, 53, 43, 65, 37, 71]
+
+INFO: ana_trajectory.py.ana_traj::
+    Clust-int Rcom(1) = Vec3[-0.06410534, -0.24723062, -1.80807669], Rcog = Vec3[-0.04497159, -0.25195835, -1.68005624]
+
+INFO: ana_trajectory.py.ana_traj::
+    Elapsed time for cluster analysis of 'CLS-INT_POPC' : 0.01185 seconds
+
+INFO: ana_trajectory.py.ana_traj::
+    Cluster analysis for 'CLS-EXT_POPC' ... 
+
+INFO: protomoleculeset.py.updateRvecs::
+    Applying PBC to molecules in set 'CLS-EXT_POPC': box = Vec3[6.21, 6.27, 10.07] & isMolSetPBC = True & isMolPBC = False
+
+INFO: protomoleculeset.py.imagesVec3::
+    Number of images per particle: {0, 1, 3} -> 52 in total
+
+INFO: protomoleculeset.py.findNeighboursKDT::
+    min = 2 (1), max = 6 (3), avr = 4.24; dmax = 0.8, nmax = 15
+
+INFO: protomoleculeset.py.findClusters::
+    Found 1 clusters of sizes:
+    counts = [(100, 1)] ->
+    [100] => 100 =?= 100 molecules in total
+
+INFO: protomoleculeset.py.findClusters::
+    Largest cluster # 0 of size 100 : molecules: [0, 1, 11, 10, 20, 21, 31, 30, 40, 41, 51, 50, 60, 61, 71, 70, 80, 81, 90, 91, 92, 82, 83, 73, 74, 64, 65, 55, 45, 46, 47, 57, 56, 66, 67, 77, 87, 97, 96, 95, 85, 84, 94, 93, 86, 76, 75, 5, 6, 16, 26, 27, 37, 36, 35, 25, 24, 14, 4, 3, 13, 23, 33, 34, 44, 54, 53, 43, 42, 32, 22, 12, 2, 52, 62, 63, 72, 15, 38, 39, 29, 28, 18, 19, 9, 8, 7, 17, 98, 99, 89, 88, 78, 79, 69, 68, 58, 59, 49, 48]
+
+INFO: ana_trajectory.py.ana_traj::
+    Clust-ext Rcom(1) = Vec3[2.61020534, 0.24723062, 1.80807669], Rcog = Vec3[2.63043713, 0.2525435, 1.68033353]
+
+INFO: ana_trajectory.py.ana_traj::
+    Elapsed time for cluster analysis of 'CLS-EXT_POPC' : 0.01055 seconds
+
+INFO: ana_trajectory.py.ana_traj::
+    Processing frame 4 for 3 residues ['SDS', 'POPC', 'TIP3'] ...
+
+INFO: coarse_grainer.py.create_cg_system::
+    All bead masses in POPC were set based on elements...
+
+INFO: coarse_grainer.py.create_cg_system::
+    All bead CSL in POPC were set based on elements...
+
+INFO: coarse_grainer.py.water_cg_molset::
+    water_beads_coords(): Searching for neighbours in molset WCG: wdmax = 3.5999999999999996, nbmax = 8 ...
+
+INFO: protomoleculeset.py.imagesVec3::
+    Number of images per particle: {0, 1, 3, 7} -> 2238 in total
+
+INFO: protomoleculeset.py.findNeighboursKDT::
+    min = 0 (3), max = 7 (2093), avr = 5.712073696589573; dmax = 3.5999999999999996, nmax = 8
+
+INFO: coarse_grainer.py.water_cg_molset::
+    Neighbours' stats for wmolset:
+    min = 1 (3), max = 8 (2093), avr = 6.712073696589573; dmax = 3.5999999999999996
+
+INFO: coarse_grainer.py.water_cg_molset::
+    Added 2238 PBC-halo vectors to 5102 original ones
+
+INFO: coarse_grainer.py.water_cg_molset::
+    Found 3200 molecule groups overall (1902 excluded) in 0.00993 seconds
+
+INFO: coarse_grainer.py.water_cg_molset::
+    Found 349 unique non-overlapping molecule groups in 0.00131 seconds
+
+INFO: coarse_grainer.py.water_cg_molset::
+    Found 1361 unique compact molecule groups with min/max scores = 3.5655500793147716 / 4.336757996895035 in 0.30034 seconds
+
+INFO: coarse_grainer.py.water_cg_molset::
+    Group 1274 with the max score: [1876, 2127, 240, 2271, 1331, 2389, 1387] -> 4.145447636092399
+
+INFO: ana_trajectory.py.ana_traj::
+    Elapsed time before moving solutes 'POPC' =?= ['SDS', 'POPC'] of length 200 to the origin = Vec3[0.0, 0.0, 0.0]: 2.16707 seconds
+
+INFO: protomoleculeset.py.updateRvecs::
+    Undoing PBC for molecules in set 'POPC': box = Vec3[6.21, 6.27, 10.07] & isMolSetPBC = False & isMolPBC = True
+
+INFO: ana_trajectory.py.ana_traj::
+    Solutes Rcom(0) = Vec3[-0.13711394, 0.00134518, 0.00204982], Rcog = Vec3[-0.1209516, 0.00192332, 0.002236]
+
+INFO: protomoleculeset.py.updateRvecs::
+    Skipping 'undo PBC' for molecules in set 'POPC': box = None & isMolSetPBC = False & isMolPBC = False
+
+INFO: ana_trajectory.py.ana_traj::
+    Solutes Rcom(1) = Vec3[-0.0, -0.0, -0.0], Rcog = Vec3[0.01616234, 0.00057814, 0.00018618]
+
+INFO: ana_trajectory.py.ana_traj::
+    Elapsed time moving solutes to the origin = Vec3[0.0, 0.0, 0.0]: 0.02539 seconds
+
+INFO: ana_trajectory.py.ana_traj::
+    Elapsed time preparing for density calculations: 2.19254 seconds
+
+INFO: ana_trajectory.py.ana_traj::
+    Cluster analysis for 'CLS-INT_POPC' ... 
+
+INFO: protomoleculeset.py.updateRvecs::
+    Applying PBC to molecules in set 'CLS-INT_POPC': box = Vec3[6.21, 6.27, 10.07] & isMolSetPBC = True & isMolPBC = False
+
+INFO: protomoleculeset.py.imagesVec3::
+    Number of images per particle: {0, 1, 3} -> 53 in total
+
+INFO: protomoleculeset.py.findNeighboursKDT::
+    min = 2 (1), max = 6 (3), avr = 4.16; dmax = 0.8, nmax = 15
+
+INFO: protomoleculeset.py.findClusters::
+    Found 1 clusters of sizes:
+    counts = [(100, 1)] ->
+    [100] => 100 =?= 100 molecules in total
+
+INFO: protomoleculeset.py.findClusters::
+    Largest cluster # 0 of size 100 : molecules: [0, 1, 2, 3, 13, 23, 33, 32, 22, 12, 11, 10, 21, 20, 30, 31, 41, 40, 50, 60, 61, 62, 52, 53, 54, 44, 43, 42, 34, 35, 25, 15, 14, 4, 5, 6, 16, 17, 27, 26, 36, 46, 47, 57, 67, 77, 76, 75, 85, 95, 94, 84, 83, 93, 92, 91, 90, 80, 70, 71, 72, 82, 81, 73, 63, 64, 65, 55, 45, 56, 66, 74, 96, 86, 87, 97, 98, 99, 88, 89, 79, 78, 68, 69, 59, 58, 48, 49, 39, 29, 28, 38, 37, 18, 19, 9, 8, 7, 24, 51]
+
+INFO: ana_trajectory.py.ana_traj::
+    Clust-int Rcom(1) = Vec3[-0.06461824, -0.2450799, -1.80431912], Rcog = Vec3[-0.04914561, -0.24856615, -1.67657292]
+
+INFO: ana_trajectory.py.ana_traj::
+    Elapsed time for cluster analysis of 'CLS-INT_POPC' : 0.01067 seconds
+
+INFO: ana_trajectory.py.ana_traj::
+    Cluster analysis for 'CLS-EXT_POPC' ... 
+
+INFO: protomoleculeset.py.updateRvecs::
+    Applying PBC to molecules in set 'CLS-EXT_POPC': box = Vec3[6.21, 6.27, 10.07] & isMolSetPBC = True & isMolPBC = False
+
+INFO: protomoleculeset.py.imagesVec3::
+    Number of images per particle: {0, 1, 3} -> 52 in total
+
+INFO: protomoleculeset.py.findNeighboursKDT::
+    min = 2 (1), max = 6 (2), avr = 4.2; dmax = 0.8, nmax = 15
+
+INFO: protomoleculeset.py.findClusters::
+    Found 1 clusters of sizes:
+    counts = [(100, 1)] ->
+    [100] => 100 =?= 100 molecules in total
+
+INFO: protomoleculeset.py.findClusters::
+    Largest cluster # 0 of size 100 : molecules: [0, 1, 2, 12, 22, 21, 20, 30, 31, 32, 42, 52, 62, 61, 60, 50, 40, 41, 51, 70, 71, 72, 73, 83, 82, 92, 93, 94, 84, 85, 95, 96, 86, 87, 77, 67, 66, 56, 55, 45, 46, 47, 57, 58, 59, 69, 79, 89, 88, 98, 99, 97, 78, 68, 49, 48, 38, 39, 29, 28, 18, 19, 9, 8, 7, 6, 16, 26, 27, 37, 36, 35, 25, 24, 14, 4, 3, 13, 23, 33, 34, 44, 54, 53, 43, 63, 64, 65, 75, 76, 74, 5, 15, 17, 91, 90, 81, 80, 10, 11]
+
+INFO: ana_trajectory.py.ana_traj::
+    Clust-ext Rcom(1) = Vec3[0.06461824, 0.2450799, 1.80431912], Rcog = Vec3[0.08147029, 0.24972244, 1.67694527]
+
+INFO: ana_trajectory.py.ana_traj::
+    Elapsed time for cluster analysis of 'CLS-EXT_POPC' : 0.01091 seconds
+
+INFO: ana_trajectory.py.ana_traj::
+    Processing frame 5 for 3 residues ['SDS', 'POPC', 'TIP3'] ...
+
+INFO: coarse_grainer.py.create_cg_system::
+    All bead masses in POPC were set based on elements...
+
+INFO: coarse_grainer.py.create_cg_system::
+    All bead CSL in POPC were set based on elements...
+
+INFO: coarse_grainer.py.water_cg_molset::
+    water_beads_coords(): Searching for neighbours in molset WCG: wdmax = 3.5999999999999996, nbmax = 8 ...
+
+INFO: protomoleculeset.py.imagesVec3::
+    Number of images per particle: {0, 1, 3, 7} -> 2228 in total
+
+INFO: protomoleculeset.py.findNeighboursKDT::
+    min = 0 (4), max = 7 (2140), avr = 5.730889847118777; dmax = 3.5999999999999996, nmax = 8
+
+INFO: coarse_grainer.py.water_cg_molset::
+    Neighbours' stats for wmolset:
+    min = 1 (4), max = 8 (2140), avr = 6.730889847118777; dmax = 3.5999999999999996
+
+INFO: coarse_grainer.py.water_cg_molset::
+    Added 2228 PBC-halo vectors to 5102 original ones
+
+INFO: coarse_grainer.py.water_cg_molset::
+    Found 3230 molecule groups overall (1872 excluded) in 0.00846 seconds
+
+INFO: coarse_grainer.py.water_cg_molset::
+    Found 345 unique non-overlapping molecule groups in 0.00147 seconds
+
+INFO: coarse_grainer.py.water_cg_molset::
+    Found 1345 unique compact molecule groups with min/max scores = 3.524677195451736 / 4.368503397445205 in 0.31797 seconds
+
+INFO: coarse_grainer.py.water_cg_molset::
+    Group 1274 with the max score: [4664, 4845, 3790, 4822, 2594, 4181, 1445, 2007] -> 4.145878998119194
+
+INFO: ana_trajectory.py.ana_traj::
+    Elapsed time before moving solutes 'POPC' =?= ['SDS', 'POPC'] of length 200 to the origin = Vec3[0.0, 0.0, 0.0]: 2.13551 seconds
+
+INFO: protomoleculeset.py.updateRvecs::
+    Undoing PBC for molecules in set 'POPC': box = Vec3[6.21, 6.27, 10.07] & isMolSetPBC = False & isMolPBC = True
+
+INFO: ana_trajectory.py.ana_traj::
+    Solutes Rcom(0) = Vec3[-0.16208748, 0.00163316, 0.00217053], Rcog = Vec3[-0.14813451, 0.00220094, 0.00242053]
+
+INFO: protomoleculeset.py.updateRvecs::
+    Skipping 'undo PBC' for molecules in set 'POPC': box = None & isMolSetPBC = False & isMolPBC = False
+
+INFO: ana_trajectory.py.ana_traj::
+    Solutes Rcom(1) = Vec3[-0.0, -0.0, 0.0], Rcog = Vec3[0.01395297, 0.00056777, 0.00025]
+
+INFO: ana_trajectory.py.ana_traj::
+    Elapsed time moving solutes to the origin = Vec3[0.0, 0.0, 0.0]: 0.02599 seconds
+
+INFO: ana_trajectory.py.ana_traj::
+    Elapsed time preparing for density calculations: 2.16158 seconds
+
+INFO: ana_trajectory.py.ana_traj::
+    Cluster analysis for 'CLS-INT_POPC' ... 
+
+INFO: protomoleculeset.py.updateRvecs::
+    Applying PBC to molecules in set 'CLS-INT_POPC': box = Vec3[6.21, 6.27, 10.07] & isMolSetPBC = True & isMolPBC = False
+
+INFO: protomoleculeset.py.imagesVec3::
+    Number of images per particle: {0, 1, 3} -> 50 in total
+
+INFO: protomoleculeset.py.findNeighboursKDT::
+    min = 2 (1), max = 6 (4), avr = 4.2; dmax = 0.8, nmax = 15
+
+INFO: protomoleculeset.py.findClusters::
+    Found 1 clusters of sizes:
+    counts = [(100, 1)] ->
+    [100] => 100 =?= 100 molecules in total
+
+INFO: protomoleculeset.py.findClusters::
+    Largest cluster # 0 of size 100 : molecules: [0, 1, 2, 3, 13, 23, 33, 32, 22, 12, 11, 10, 21, 20, 30, 31, 41, 40, 50, 60, 61, 62, 52, 53, 54, 44, 34, 35, 25, 15, 14, 4, 5, 6, 16, 26, 36, 46, 47, 57, 67, 77, 76, 75, 85, 95, 94, 84, 83, 93, 92, 91, 90, 80, 70, 71, 72, 82, 81, 73, 63, 64, 65, 55, 45, 56, 66, 74, 96, 97, 87, 86, 88, 89, 99, 98, 8, 9, 19, 18, 17, 7, 27, 37, 38, 39, 29, 28, 49, 48, 58, 68, 69, 59, 79, 78, 24, 43, 42, 51]
+
+INFO: ana_trajectory.py.ana_traj::
+    Clust-int Rcom(1) = Vec3[1.17639712, -0.24276244, -1.80090692], Rcog = Vec3[1.18986462, -0.24545809, -1.67326761]
+
+INFO: ana_trajectory.py.ana_traj::
+    Elapsed time for cluster analysis of 'CLS-INT_POPC' : 0.01044 seconds
+
+INFO: ana_trajectory.py.ana_traj::
+    Cluster analysis for 'CLS-EXT_POPC' ... 
+
+INFO: protomoleculeset.py.updateRvecs::
+    Applying PBC to molecules in set 'CLS-EXT_POPC': box = Vec3[6.21, 6.27, 10.07] & isMolSetPBC = True & isMolPBC = False
+
+INFO: protomoleculeset.py.imagesVec3::
+    Number of images per particle: {0, 1, 3} -> 52 in total
+
+INFO: protomoleculeset.py.findNeighboursKDT::
+    min = 2 (1), max = 6 (1), avr = 4.22; dmax = 0.8, nmax = 15
+
+INFO: protomoleculeset.py.findClusters::
+    Found 1 clusters of sizes:
+    counts = [(100, 1)] ->
+    [100] => 100 =?= 100 molecules in total
+
+INFO: protomoleculeset.py.findClusters::
+    Largest cluster # 0 of size 100 : molecules: [0, 1, 2, 12, 22, 21, 31, 30, 40, 41, 51, 50, 60, 61, 71, 70, 80, 81, 90, 91, 92, 82, 83, 73, 72, 62, 52, 42, 32, 33, 34, 44, 45, 55, 56, 66, 67, 77, 87, 97, 98, 99, 89, 88, 78, 79, 69, 68, 58, 59, 49, 48, 38, 39, 29, 28, 18, 19, 9, 8, 7, 17, 16, 26, 27, 37, 36, 35, 25, 24, 14, 4, 3, 13, 23, 5, 6, 15, 95, 96, 86, 85, 84, 94, 93, 74, 64, 65, 75, 76, 54, 53, 43, 63, 46, 47, 57, 20, 10, 11]
+
+INFO: ana_trajectory.py.ana_traj::
+    Clust-ext Rcom(1) = Vec3[-0.74169712, 0.24276244, 1.80090692], Rcog = Vec3[-0.72725868, 0.24659364, 1.67376761]
+
+INFO: ana_trajectory.py.ana_traj::
+    Elapsed time for cluster analysis of 'CLS-EXT_POPC' : 0.01144 seconds
+
+INFO: ana_trajectory.py.ana_traj::
+    Processing frame 6 for 3 residues ['SDS', 'POPC', 'TIP3'] ...
+
+INFO: coarse_grainer.py.create_cg_system::
+    All bead masses in POPC were set based on elements...
+
+INFO: coarse_grainer.py.create_cg_system::
+    All bead CSL in POPC were set based on elements...
+
+INFO: coarse_grainer.py.water_cg_molset::
+    water_beads_coords(): Searching for neighbours in molset WCG: wdmax = 3.5999999999999996, nbmax = 8 ...
+
+INFO: protomoleculeset.py.imagesVec3::
+    Number of images per particle: {0, 1, 3, 7} -> 2229 in total
+
+INFO: protomoleculeset.py.findNeighboursKDT::
+    min = 0 (2), max = 7 (2210), avr = 5.75343002744022; dmax = 3.5999999999999996, nmax = 8
+
+INFO: coarse_grainer.py.water_cg_molset::
+    Neighbours' stats for wmolset:
+    min = 1 (2), max = 8 (2210), avr = 6.75343002744022; dmax = 3.5999999999999996
+
+INFO: coarse_grainer.py.water_cg_molset::
+    Added 2229 PBC-halo vectors to 5102 original ones
+
+INFO: coarse_grainer.py.water_cg_molset::
+    Found 3274 molecule groups overall (1828 excluded) in 0.00993 seconds
+
+INFO: coarse_grainer.py.water_cg_molset::
+    Found 354 unique non-overlapping molecule groups in 0.00172 seconds
+
+INFO: coarse_grainer.py.water_cg_molset::
+    Found 1370 unique compact molecule groups with min/max scores = 3.544358040881367 / 4.287520541981574 in 0.32377 seconds
+
+INFO: coarse_grainer.py.water_cg_molset::
+    Group 1274 with the max score: [4253, 3831, 4973, 3258, 3441, 4103, 4700] -> 4.133754608274174
+
+INFO: ana_trajectory.py.ana_traj::
+    Elapsed time before moving solutes 'POPC' =?= ['SDS', 'POPC'] of length 200 to the origin = Vec3[0.0, 0.0, 0.0]: 2.13398 seconds
+
+INFO: protomoleculeset.py.updateRvecs::
+    Undoing PBC for molecules in set 'POPC': box = Vec3[6.21, 6.27, 10.07] & isMolSetPBC = False & isMolPBC = True
+
+INFO: ana_trajectory.py.ana_traj::
+    Solutes Rcom(0) = Vec3[-0.15179073, 0.00195652, 0.00233772], Rcog = Vec3[-0.13937413, 0.00257783, 0.00264496]
+
+INFO: protomoleculeset.py.updateRvecs::
+    Skipping 'undo PBC' for molecules in set 'POPC': box = None & isMolSetPBC = False & isMolPBC = False
+
+INFO: ana_trajectory.py.ana_traj::
+    Solutes Rcom(1) = Vec3[0.0, -0.0, 0.0], Rcog = Vec3[0.0124166, 0.00062131, 0.00030724]
+
+INFO: ana_trajectory.py.ana_traj::
+    Elapsed time moving solutes to the origin = Vec3[0.0, 0.0, 0.0]: 0.02683 seconds
+
+INFO: ana_trajectory.py.ana_traj::
+    Elapsed time preparing for density calculations: 2.16090 seconds
+
+INFO: ana_trajectory.py.ana_traj::
+    Cluster analysis for 'CLS-INT_POPC' ... 
+
+INFO: protomoleculeset.py.updateRvecs::
+    Applying PBC to molecules in set 'CLS-INT_POPC': box = Vec3[6.21, 6.27, 10.07] & isMolSetPBC = True & isMolPBC = False
+
+INFO: protomoleculeset.py.imagesVec3::
+    Number of images per particle: {0, 1, 3} -> 53 in total
+
+INFO: protomoleculeset.py.findNeighboursKDT::
+    min = 2 (1), max = 6 (5), avr = 4.22; dmax = 0.8, nmax = 15
+
+INFO: protomoleculeset.py.findClusters::
+    Found 1 clusters of sizes:
+    counts = [(100, 1)] ->
+    [100] => 100 =?= 100 molecules in total
+
+INFO: protomoleculeset.py.findClusters::
+    Largest cluster # 0 of size 100 : molecules: [0, 1, 2, 3, 13, 23, 33, 32, 22, 21, 20, 30, 31, 41, 40, 50, 60, 61, 62, 52, 53, 43, 44, 54, 55, 45, 35, 34, 24, 14, 4, 5, 6, 16, 26, 36, 46, 47, 57, 56, 66, 67, 77, 76, 75, 85, 95, 94, 84, 83, 93, 92, 91, 90, 80, 70, 71, 72, 82, 81, 73, 63, 64, 74, 65, 96, 97, 87, 86, 88, 89, 99, 98, 8, 9, 19, 18, 17, 7, 27, 37, 38, 39, 29, 28, 49, 48, 58, 68, 69, 59, 79, 78, 25, 15, 42, 51, 10, 11, 12]
+
+INFO: ana_trajectory.py.ana_traj::
+    Clust-int Rcom(1) = Vec3[1.14496893, -0.24022375, -1.79787056], Rcog = Vec3[1.15707645, -0.24271395, -1.67027997]
+
+INFO: ana_trajectory.py.ana_traj::
+    Elapsed time for cluster analysis of 'CLS-INT_POPC' : 0.01132 seconds
+
+INFO: ana_trajectory.py.ana_traj::
+    Cluster analysis for 'CLS-EXT_POPC' ... 
+
+INFO: protomoleculeset.py.updateRvecs::
+    Applying PBC to molecules in set 'CLS-EXT_POPC': box = Vec3[6.21, 6.27, 10.07] & isMolSetPBC = True & isMolPBC = False
+
+INFO: protomoleculeset.py.imagesVec3::
+    Number of images per particle: {0, 1, 3} -> 52 in total
+
+INFO: protomoleculeset.py.findNeighboursKDT::
+    min = 3 (11), max = 6 (1), avr = 4.28; dmax = 0.8, nmax = 15
+
+INFO: protomoleculeset.py.findClusters::
+    Found 1 clusters of sizes:
+    counts = [(100, 1)] ->
+    [100] => 100 =?= 100 molecules in total
+
+INFO: protomoleculeset.py.findClusters::
+    Largest cluster # 0 of size 100 : molecules: [0, 1, 2, 12, 22, 21, 31, 30, 40, 41, 51, 50, 60, 61, 62, 52, 42, 32, 33, 34, 44, 45, 55, 56, 66, 67, 77, 87, 97, 98, 99, 89, 88, 78, 79, 69, 68, 58, 59, 49, 48, 38, 39, 29, 28, 18, 19, 9, 8, 7, 17, 16, 26, 27, 37, 36, 46, 47, 57, 35, 25, 24, 14, 4, 3, 13, 23, 5, 6, 15, 95, 96, 86, 85, 84, 94, 93, 92, 82, 83, 73, 72, 71, 70, 80, 81, 90, 91, 74, 64, 63, 53, 43, 54, 65, 75, 76, 20, 10, 11]
+
+INFO: ana_trajectory.py.ana_traj::
+    Clust-ext Rcom(1) = Vec3[-1.39336893, 0.24022375, 1.79787056], Rcog = Vec3[-1.38064325, 0.24395658, 1.67089445]
+
+INFO: ana_trajectory.py.ana_traj::
+    Elapsed time for cluster analysis of 'CLS-EXT_POPC' : 0.01170 seconds
+
+INFO: ana_trajectory.py.ana_traj::
+    Processing frame 7 for 3 residues ['SDS', 'POPC', 'TIP3'] ...
+
+INFO: coarse_grainer.py.create_cg_system::
+    All bead masses in POPC were set based on elements...
+
+INFO: coarse_grainer.py.create_cg_system::
+    All bead CSL in POPC were set based on elements...
+
+INFO: coarse_grainer.py.water_cg_molset::
+    water_beads_coords(): Searching for neighbours in molset WCG: wdmax = 3.5999999999999996, nbmax = 8 ...
+
+INFO: protomoleculeset.py.imagesVec3::
+    Number of images per particle: {0, 1, 3, 7} -> 2218 in total
+
+INFO: protomoleculeset.py.findNeighboursKDT::
+    min = 0 (2), max = 7 (2230), avr = 5.771266170129361; dmax = 3.5999999999999996, nmax = 8
+
+INFO: coarse_grainer.py.water_cg_molset::
+    Neighbours' stats for wmolset:
+    min = 1 (2), max = 8 (2230), avr = 6.771266170129361; dmax = 3.5999999999999996
+
+INFO: coarse_grainer.py.water_cg_molset::
+    Added 2218 PBC-halo vectors to 5102 original ones
+
+INFO: coarse_grainer.py.water_cg_molset::
+    Found 3317 molecule groups overall (1785 excluded) in 0.00854 seconds
+
+INFO: coarse_grainer.py.water_cg_molset::
+    Found 350 unique non-overlapping molecule groups in 0.00122 seconds
+
+INFO: coarse_grainer.py.water_cg_molset::
+    Found 1355 unique compact molecule groups with min/max scores = 3.555577955351932 / 4.345872656419441 in 0.30916 seconds
+
+INFO: coarse_grainer.py.water_cg_molset::
+    Group 1274 with the max score: [4118, 4321, 38, 4715, 2589, 1061, 4776, 2396] -> 4.138504621813733
+
+INFO: ana_trajectory.py.ana_traj::
+    Elapsed time before moving solutes 'POPC' =?= ['SDS', 'POPC'] of length 200 to the origin = Vec3[0.0, 0.0, 0.0]: 2.05577 seconds
+
+INFO: protomoleculeset.py.updateRvecs::
+    Undoing PBC for molecules in set 'POPC': box = Vec3[6.21, 6.27, 10.07] & isMolSetPBC = False & isMolPBC = True
+
+INFO: ana_trajectory.py.ana_traj::
+    Solutes Rcom(0) = Vec3[-0.17311029, 0.00249071, 0.00303381], Rcog = Vec3[-0.16188506, 0.00310451, 0.00328111]
+
+INFO: protomoleculeset.py.updateRvecs::
+    Skipping 'undo PBC' for molecules in set 'POPC': box = None & isMolSetPBC = False & isMolPBC = False
+
+INFO: ana_trajectory.py.ana_traj::
+    Solutes Rcom(1) = Vec3[-0.0, -0.0, -0.0], Rcog = Vec3[0.01122523, 0.0006138, 0.0002473]
+
+INFO: ana_trajectory.py.ana_traj::
+    Elapsed time moving solutes to the origin = Vec3[0.0, 0.0, 0.0]: 0.02662 seconds
+
+INFO: ana_trajectory.py.ana_traj::
+    Elapsed time preparing for density calculations: 2.08247 seconds
+
+INFO: ana_trajectory.py.ana_traj::
+    Cluster analysis for 'CLS-INT_POPC' ... 
+
+INFO: protomoleculeset.py.updateRvecs::
+    Applying PBC to molecules in set 'CLS-INT_POPC': box = Vec3[6.21, 6.27, 10.07] & isMolSetPBC = True & isMolPBC = False
+
+INFO: protomoleculeset.py.imagesVec3::
+    Number of images per particle: {0, 1, 3} -> 55 in total
+
+INFO: protomoleculeset.py.findNeighboursKDT::
+    min = 2 (1), max = 6 (4), avr = 4.24; dmax = 0.8, nmax = 15
+
+INFO: protomoleculeset.py.findClusters::
+    Found 1 clusters of sizes:
+    counts = [(100, 1)] ->
+    [100] => 100 =?= 100 molecules in total
+
+INFO: protomoleculeset.py.findClusters::
+    Largest cluster # 0 of size 100 : molecules: [0, 1, 2, 3, 13, 23, 33, 32, 22, 21, 31, 30, 40, 41, 42, 43, 53, 52, 62, 61, 60, 50, 51, 70, 80, 81, 91, 90, 92, 93, 83, 73, 72, 82, 71, 74, 75, 85, 95, 94, 84, 96, 97, 87, 86, 76, 77, 67, 66, 56, 57, 47, 46, 36, 26, 27, 17, 7, 8, 9, 19, 18, 29, 39, 38, 28, 37, 49, 48, 58, 68, 69, 59, 79, 78, 88, 89, 99, 98, 6, 5, 4, 14, 15, 25, 35, 34, 44, 54, 55, 45, 65, 64, 63, 24, 16, 20, 10, 11, 12]
+
+INFO: ana_trajectory.py.ana_traj::
+    Clust-int Rcom(1) = Vec3[-0.0967999, -0.23807447, -1.79473311], Rcog = Vec3[-0.08584196, -0.24023261, -1.66723062]
+
+INFO: ana_trajectory.py.ana_traj::
+    Elapsed time for cluster analysis of 'CLS-INT_POPC' : 0.01080 seconds
+
+INFO: ana_trajectory.py.ana_traj::
+    Cluster analysis for 'CLS-EXT_POPC' ... 
+
+INFO: protomoleculeset.py.updateRvecs::
+    Applying PBC to molecules in set 'CLS-EXT_POPC': box = Vec3[6.21, 6.27, 10.07] & isMolSetPBC = True & isMolPBC = False
+
+INFO: protomoleculeset.py.imagesVec3::
+    Number of images per particle: {0, 1, 3} -> 51 in total
+
+INFO: protomoleculeset.py.findNeighboursKDT::
+    min = 3 (9), max = 6 (2), avr = 4.32; dmax = 0.8, nmax = 15
+
+INFO: protomoleculeset.py.findClusters::
+    Found 1 clusters of sizes:
+    counts = [(100, 1)] ->
+    [100] => 100 =?= 100 molecules in total
+
+INFO: protomoleculeset.py.findClusters::
+    Largest cluster # 0 of size 100 : molecules: [0, 1, 2, 12, 22, 21, 31, 30, 40, 41, 51, 50, 60, 61, 62, 52, 42, 32, 33, 34, 44, 45, 55, 56, 66, 67, 77, 87, 97, 98, 99, 89, 88, 78, 79, 69, 68, 58, 59, 49, 48, 38, 39, 29, 28, 18, 19, 9, 8, 7, 17, 16, 26, 27, 37, 36, 46, 47, 57, 35, 25, 24, 14, 4, 3, 13, 23, 93, 94, 84, 74, 64, 65, 75, 76, 86, 96, 95, 85, 5, 6, 15, 54, 53, 43, 63, 73, 83, 82, 92, 91, 90, 81, 80, 70, 71, 72, 20, 10, 11]
+
+INFO: ana_trajectory.py.ana_traj::
+    Clust-ext Rcom(1) = Vec3[-1.4557001, 0.23807447, 1.79473311], Rcog = Vec3[-1.44420758, 0.2414602, 1.66772521]
+
+INFO: ana_trajectory.py.ana_traj::
+    Elapsed time for cluster analysis of 'CLS-EXT_POPC' : 0.01148 seconds
+
+INFO: ana_trajectory.py.ana_traj::
+    Processing frame 8 for 3 residues ['SDS', 'POPC', 'TIP3'] ...
+
+INFO: coarse_grainer.py.create_cg_system::
+    All bead masses in POPC were set based on elements...
+
+INFO: coarse_grainer.py.create_cg_system::
+    All bead CSL in POPC were set based on elements...
+
+INFO: coarse_grainer.py.water_cg_molset::
+    water_beads_coords(): Searching for neighbours in molset WCG: wdmax = 3.5999999999999996, nbmax = 8 ...
+
+INFO: protomoleculeset.py.imagesVec3::
+    Number of images per particle: {0, 1, 3, 7} -> 2199 in total
+
+INFO: protomoleculeset.py.findNeighboursKDT::
+    min = 0 (2), max = 7 (2268), avr = 5.793414347314778; dmax = 3.5999999999999996, nmax = 8
+
+INFO: coarse_grainer.py.water_cg_molset::
+    Neighbours' stats for wmolset:
+    min = 1 (2), max = 8 (2268), avr = 6.793414347314778; dmax = 3.5999999999999996
+
+INFO: coarse_grainer.py.water_cg_molset::
+    Added 2199 PBC-halo vectors to 5102 original ones
+
+INFO: coarse_grainer.py.water_cg_molset::
+    Found 3341 molecule groups overall (1761 excluded) in 0.00927 seconds
+
+INFO: coarse_grainer.py.water_cg_molset::
+    Found 345 unique non-overlapping molecule groups in 0.00140 seconds
+
+INFO: coarse_grainer.py.water_cg_molset::
+    Found 1359 unique compact molecule groups with min/max scores = 3.5968820960399235 / 4.297820790227743 in 0.30883 seconds
+
+INFO: coarse_grainer.py.water_cg_molset::
+    Group 1274 with the max score: [817, 526, 1988, 1906, 119, 497, 25, 849] -> 4.135328048263473
+
+INFO: ana_trajectory.py.ana_traj::
+    Elapsed time before moving solutes 'POPC' =?= ['SDS', 'POPC'] of length 200 to the origin = Vec3[0.0, 0.0, 0.0]: 2.13961 seconds
+
+INFO: protomoleculeset.py.updateRvecs::
+    Undoing PBC for molecules in set 'POPC': box = Vec3[6.21, 6.27, 10.07] & isMolSetPBC = False & isMolPBC = True
+
+INFO: ana_trajectory.py.ana_traj::
+    Solutes Rcom(0) = Vec3[-0.19422598, 0.00268755, 0.00376139], Rcog = Vec3[-0.18412588, 0.0031627, 0.00394273]
+
+INFO: protomoleculeset.py.updateRvecs::
+    Skipping 'undo PBC' for molecules in set 'POPC': box = None & isMolSetPBC = False & isMolPBC = False
+
+INFO: ana_trajectory.py.ana_traj::
+    Solutes Rcom(1) = Vec3[0.0, -0.0, -0.0], Rcog = Vec3[0.0101001, 0.00047515, 0.00018134]
+
+INFO: ana_trajectory.py.ana_traj::
+    Elapsed time moving solutes to the origin = Vec3[0.0, 0.0, 0.0]: 0.03261 seconds
+
+INFO: ana_trajectory.py.ana_traj::
+    Elapsed time preparing for density calculations: 2.17231 seconds
+
+INFO: ana_trajectory.py.ana_traj::
+    Cluster analysis for 'CLS-INT_POPC' ... 
+
+INFO: protomoleculeset.py.updateRvecs::
+    Applying PBC to molecules in set 'CLS-INT_POPC': box = Vec3[6.21, 6.27, 10.07] & isMolSetPBC = True & isMolPBC = False
+
+INFO: protomoleculeset.py.imagesVec3::
+    Number of images per particle: {0, 1, 3} -> 55 in total
+
+INFO: protomoleculeset.py.findNeighboursKDT::
+    min = 2 (1), max = 6 (6), avr = 4.34; dmax = 0.8, nmax = 15
+
+INFO: protomoleculeset.py.findClusters::
+    Found 1 clusters of sizes:
+    counts = [(100, 1)] ->
+    [100] => 100 =?= 100 molecules in total
+
+INFO: protomoleculeset.py.findClusters::
+    Largest cluster # 0 of size 100 : molecules: [0, 1, 2, 3, 4, 14, 15, 25, 35, 34, 44, 54, 53, 52, 62, 61, 60, 50, 51, 40, 41, 31, 30, 20, 21, 22, 32, 33, 23, 13, 12, 11, 10, 24, 43, 42, 70, 80, 81, 91, 90, 92, 93, 83, 73, 72, 82, 71, 74, 75, 85, 95, 94, 84, 96, 97, 87, 86, 76, 77, 67, 66, 56, 57, 47, 46, 36, 26, 27, 17, 7, 8, 9, 19, 18, 29, 39, 38, 28, 37, 49, 48, 58, 68, 69, 59, 79, 78, 88, 89, 99, 98, 6, 5, 16, 45, 55, 65, 64, 63]
+
+INFO: ana_trajectory.py.ana_traj::
+    Clust-int Rcom(1) = Vec3[-0.09588019, -0.23527554, -1.79081497], Rcog = Vec3[-0.08626621, -0.23732238, -1.66336666]
+
+INFO: ana_trajectory.py.ana_traj::
+    Elapsed time for cluster analysis of 'CLS-INT_POPC' : 0.01139 seconds
+
+INFO: ana_trajectory.py.ana_traj::
+    Cluster analysis for 'CLS-EXT_POPC' ... 
+
+INFO: protomoleculeset.py.updateRvecs::
+    Applying PBC to molecules in set 'CLS-EXT_POPC': box = Vec3[6.21, 6.27, 10.07] & isMolSetPBC = True & isMolPBC = False
+
+INFO: protomoleculeset.py.imagesVec3::
+    Number of images per particle: {0, 1, 3} -> 51 in total
+
+INFO: protomoleculeset.py.findNeighboursKDT::
+    min = 3 (10), max = 6 (2), avr = 4.32; dmax = 0.8, nmax = 15
+
+INFO: protomoleculeset.py.findClusters::
+    Found 1 clusters of sizes:
+    counts = [(100, 1)] ->
+    [100] => 100 =?= 100 molecules in total
+
+INFO: protomoleculeset.py.findClusters::
+    Largest cluster # 0 of size 100 : molecules: [0, 1, 2, 12, 22, 21, 31, 30, 40, 41, 51, 50, 60, 61, 62, 52, 42, 32, 33, 34, 44, 45, 55, 56, 66, 67, 77, 87, 97, 98, 99, 89, 88, 78, 68, 69, 59, 58, 57, 47, 46, 36, 37, 27, 17, 16, 26, 25, 24, 14, 4, 3, 13, 23, 5, 6, 7, 8, 9, 19, 18, 28, 29, 39, 38, 48, 49, 15, 95, 96, 86, 85, 84, 94, 93, 83, 73, 74, 64, 65, 75, 76, 54, 53, 43, 63, 72, 71, 70, 80, 81, 90, 91, 92, 82, 35, 79, 20, 10, 11]
+
+INFO: ana_trajectory.py.ana_traj::
+    Clust-ext Rcom(1) = Vec3[-1.45661981, 0.23527554, 1.79081497], Rcog = Vec3[-1.4460336, 0.23827269, 1.66372933]
+
+INFO: ana_trajectory.py.ana_traj::
+    Elapsed time for cluster analysis of 'CLS-EXT_POPC' : 0.01147 seconds
+
+INFO: ana_trajectory.py.ana_traj::
+    Processing frame 9 for 3 residues ['SDS', 'POPC', 'TIP3'] ...
+
+INFO: coarse_grainer.py.create_cg_system::
+    All bead masses in POPC were set based on elements...
+
+INFO: coarse_grainer.py.create_cg_system::
+    All bead CSL in POPC were set based on elements...
+
+INFO: coarse_grainer.py.water_cg_molset::
+    water_beads_coords(): Searching for neighbours in molset WCG: wdmax = 3.5999999999999996, nbmax = 8 ...
+
+INFO: protomoleculeset.py.imagesVec3::
+    Number of images per particle: {0, 1, 3, 7} -> 2193 in total
+
+INFO: protomoleculeset.py.findNeighboursKDT::
+    min = 0 (2), max = 7 (2307), avr = 5.817130537044297; dmax = 3.5999999999999996, nmax = 8
+
+INFO: coarse_grainer.py.water_cg_molset::
+    Neighbours' stats for wmolset:
+    min = 1 (2), max = 8 (2307), avr = 6.817130537044297; dmax = 3.5999999999999996
+
+INFO: coarse_grainer.py.water_cg_molset::
+    Added 2193 PBC-halo vectors to 5102 original ones
+
+INFO: coarse_grainer.py.water_cg_molset::
+    Found 3361 molecule groups overall (1741 excluded) in 0.00939 seconds
+
+INFO: coarse_grainer.py.water_cg_molset::
+    Found 350 unique non-overlapping molecule groups in 0.00141 seconds
+
+INFO: coarse_grainer.py.water_cg_molset::
+    Found 1364 unique compact molecule groups with min/max scores = 3.5676935519428343 / 4.325994422890153 in 0.31630 seconds
+
+INFO: coarse_grainer.py.water_cg_molset::
+    Group 1274 with the max score: [4576, 3126, 3626, 4481, 3839, 5009, 2615] -> 4.1280340228844805
+
+INFO: ana_trajectory.py.ana_traj::
+    Elapsed time before moving solutes 'POPC' =?= ['SDS', 'POPC'] of length 200 to the origin = Vec3[0.0, 0.0, 0.0]: 2.14337 seconds
+
+INFO: protomoleculeset.py.updateRvecs::
+    Undoing PBC for molecules in set 'POPC': box = Vec3[6.21, 6.27, 10.07] & isMolSetPBC = False & isMolPBC = True
+
+INFO: ana_trajectory.py.ana_traj::
+    Solutes Rcom(0) = Vec3[-0.18311314, 0.00272583, 0.0041022], Rcog = Vec3[-0.17400923, 0.00309629, 0.00438225]
+
+INFO: protomoleculeset.py.updateRvecs::
+    Skipping 'undo PBC' for molecules in set 'POPC': box = None & isMolSetPBC = False & isMolPBC = False
+
+INFO: ana_trajectory.py.ana_traj::
+    Solutes Rcom(1) = Vec3[-0.0, -0.0, 0.0], Rcog = Vec3[0.00910391, 0.00037046, 0.00028005]
+
+INFO: ana_trajectory.py.ana_traj::
+    Elapsed time moving solutes to the origin = Vec3[0.0, 0.0, 0.0]: 0.03170 seconds
+
+INFO: iopdb.py.writeOutMols::
+    output cell: 
+CellParameters(a = 6.21, b = 6.27, c = 10.07; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = False)
+
+INFO: iopdb.py.writeOutMols::
+    output dims: [6.210000000000001, 6.2700000000000005, 10.07, 90.0, 90.0, 90.0]
+
+INFO: iopdb.py.writeOutMols::
+    Writing PDB file 'input_frm9_org.pdb' from line # 0 ...
+
+INFO: iopdb.py.writeOutMols::
+    File 'input_frm9_org.pdb' successfully written: lines = 3677 : n_mols = 1475 & n_atms = 3675 / 3675
+
+INFO: ana_trajectory.py.ana_traj::
+    Elapsed time preparing for density calculations: 2.23956 seconds
+
+INFO: ana_trajectory.py.ana_traj::
+    Cluster analysis for 'CLS-INT_POPC' ... 
+
+INFO: protomoleculeset.py.updateRvecs::
+    Applying PBC to molecules in set 'CLS-INT_POPC': box = Vec3[6.21, 6.27, 10.07] & isMolSetPBC = True & isMolPBC = False
+
+INFO: protomoleculeset.py.imagesVec3::
+    Number of images per particle: {0, 1, 3} -> 56 in total
+
+INFO: protomoleculeset.py.findNeighboursKDT::
+    min = 2 (1), max = 6 (6), avr = 4.34; dmax = 0.8, nmax = 15
+
+INFO: protomoleculeset.py.findClusters::
+    Found 1 clusters of sizes:
+    counts = [(100, 1)] ->
+    [100] => 100 =?= 100 molecules in total
+
+INFO: protomoleculeset.py.findClusters::
+    Largest cluster # 0 of size 100 : molecules: [0, 1, 2, 3, 4, 14, 15, 25, 35, 34, 44, 54, 53, 52, 62, 72, 82, 92, 91, 90, 80, 70, 71, 61, 60, 50, 51, 40, 41, 31, 30, 20, 21, 22, 32, 33, 23, 13, 12, 11, 10, 24, 43, 42, 81, 93, 83, 73, 74, 75, 85, 95, 94, 84, 96, 97, 87, 86, 76, 77, 67, 66, 56, 57, 47, 46, 36, 26, 27, 17, 7, 8, 9, 19, 18, 29, 39, 38, 28, 37, 49, 48, 58, 68, 69, 59, 79, 78, 89, 88, 99, 98, 6, 5, 16, 45, 55, 65, 64, 63]
+
+INFO: ana_trajectory.py.ana_traj::
+    Clust-int Rcom(1) = Vec3[-0.12654684, -0.23232579, -1.78737729], Rcog = Vec3[-0.11800696, -0.23456721, -1.65988788]
+
+INFO: ana_trajectory.py.ana_traj::
+    Elapsed time for cluster analysis of 'CLS-INT_POPC' : 0.01104 seconds
+
+INFO: ana_trajectory.py.ana_traj::
+    Cluster analysis for 'CLS-EXT_POPC' ... 
+
+INFO: protomoleculeset.py.updateRvecs::
+    Applying PBC to molecules in set 'CLS-EXT_POPC': box = Vec3[6.21, 6.27, 10.07] & isMolSetPBC = True & isMolPBC = False
+
+INFO: protomoleculeset.py.imagesVec3::
+    Number of images per particle: {0, 1, 3} -> 51 in total
+
+INFO: protomoleculeset.py.findNeighboursKDT::
+    min = 3 (10), max = 6 (3), avr = 4.32; dmax = 0.8, nmax = 15
+
+INFO: protomoleculeset.py.findClusters::
+    Found 1 clusters of sizes:
+    counts = [(100, 1)] ->
+    [100] => 100 =?= 100 molecules in total
+
+INFO: protomoleculeset.py.findClusters::
+    Largest cluster # 0 of size 100 : molecules: [0, 1, 2, 12, 22, 21, 31, 30, 40, 41, 51, 50, 60, 61, 62, 52, 42, 32, 33, 34, 44, 45, 55, 56, 66, 67, 77, 87, 97, 98, 99, 89, 88, 78, 68, 69, 59, 58, 57, 47, 46, 36, 37, 27, 17, 16, 26, 25, 24, 14, 4, 3, 13, 23, 5, 6, 7, 8, 9, 19, 18, 28, 29, 39, 38, 48, 49, 15, 95, 96, 86, 85, 84, 74, 64, 65, 75, 76, 54, 53, 43, 63, 73, 83, 82, 92, 93, 94, 91, 90, 81, 80, 70, 71, 72, 35, 79, 20, 10, 11]
+
+INFO: ana_trajectory.py.ana_traj::
+    Clust-ext Rcom(1) = Vec3[-1.48805316, 0.23232579, 1.78737729], Rcog = Vec3[-1.47838522, 0.23530813, 1.66044799]
+
+INFO: ana_trajectory.py.ana_traj::
+    Elapsed time for cluster analysis of 'CLS-EXT_POPC' : 0.01151 seconds
+
+INFO: iotraj.py.write::
+    Writing 10 frames with 3675 atoms each

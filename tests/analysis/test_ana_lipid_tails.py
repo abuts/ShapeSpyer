@@ -1,6 +1,7 @@
 """Focused tests for per-carbon lipid tail order profiles."""
 
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
@@ -417,8 +418,7 @@ def test_multiple_itp_files_are_mapped_by_species_filename(tmp_path):
 
 def test_psf_reader_extracts_species_connectivity():
     psf_path = (
-#        Path(__file__).parents[2] / "bench" / "NAMD" / "inp" / "POPC_single.psf"
-        Path(__file__).parents[0] / "inp" / "POPC_single.psf"
+        Path(__file__).parents[0] / "baseline" / "inputs" / "POPC_single.psf"
     )
 
     connectivity = load_psf_connectivities(str(psf_path), ["POPC"])["POPC"]
@@ -426,6 +426,62 @@ def test_psf_reader_extracts_species_connectivity():
     assert _carbon_path_names(connectivity, ("C22", "C218"))[0:3] == [
         "C22", "C23", "C24"
     ]
+
+
+def test_psf_reader_uses_first_instance_of_each_requested_species(
+    tmp_path, monkeypatch
+):
+    def atom(name, species, residue_index, segment="MEMB"):
+        return SimpleNamespace(
+            name=name,
+            segment=segment,
+            residue={"name": species, "indx": residue_index},
+        )
+
+    atoms = [
+        atom("A1", "LIPA", 10),
+        atom("A2", "LIPA", 10),
+        atom("A3", "LIPA", 10),
+        atom("X1", "OTHER", 11),
+        atom("B1", "LIPB", 20),
+        atom("B2", "LIPB", 20),
+        # Later instances deliberately have different atom names and sizes.
+        atom("LATE_A1", "LIPA", 12),
+        atom("LATE_A2", "LIPA", 12),
+        atom("LATE_B1", "LIPB", 21),
+        atom("LATE_B2", "LIPB", 21),
+        atom("LATE_B3", "LIPB", 21),
+    ]
+    bonds = [
+        SimpleNamespace(indx=(0, 1)),
+        SimpleNamespace(indx=(1, 2)),
+        SimpleNamespace(indx=(4, 5)),
+        SimpleNamespace(indx=(6, 7)),
+        SimpleNamespace(indx=(8, 9)),
+        SimpleNamespace(indx=(9, 10)),
+        # An inter-instance bond must not leak into either molecular template.
+        SimpleNamespace(indx=(2, 6)),
+    ]
+    topology = SimpleNamespace(atoms=atoms, bonds=bonds)
+    monkeypatch.setattr(
+        lipid_orders, "Topology", SimpleNamespace(from_file=lambda _: topology)
+    )
+    psf_path = tmp_path / "full_system.psf"
+    psf_path.touch()
+
+    connectivities = load_psf_connectivities(
+        str(psf_path), ["LIPB", "LIPA"]
+    )
+
+    assert tuple(connectivities) == ("LIPB", "LIPA")
+    assert connectivities["LIPA"]["atom_names"] == ("A1", "A2", "A3")
+    assert connectivities["LIPB"]["atom_names"] == ("B1", "B2")
+    assert connectivities["LIPA"]["adjacency"] == {
+        0: {1},
+        1: {0, 2},
+        2: {1},
+    }
+    assert connectivities["LIPB"]["adjacency"] == {0: {1}, 1: {0}}
 
 
 def test_profile_output_is_one_trajectory_average_per_carbon(tmp_path):
@@ -469,7 +525,7 @@ def test_profile_output_is_one_trajectory_average_per_carbon(tmp_path):
             ["--tail-atoms", "C11:C13,C21:C23", "--dist_h"],
             {},
             {"LIP": ((("C11", "C13"),), (("C21", "C23"),))},
-            0.15,
+            0.12,
         ),
         (
             ["--tail-atoms", "C11:C13,C21:C23", "--dist_h", "0.12"],
@@ -524,6 +580,9 @@ def test_cli_help_separates_modes_and_ends_with_examples(
     assert "PER-CARBON S_CC AND S_CH PROFILES" in help_text
     assert "TAIL SPECIFICATION" in help_text
     assert "CONNECTIVITY AND HYDROGENS IN PER-CARBON MODE" in help_text
+    assert "Carbon-only restriction" in help_text
+    assert "C1-C2-O-C3 is rejected" in help_text
+    assert "non-carbon heavy atoms between endpoints are skipped" in help_text
     assert "C5:C8-C10-C12:C14" in help_text
     assert "OUTPUT" in help_text
     assert "EXAMPLES" in help_text

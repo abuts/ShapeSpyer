@@ -1,0 +1,25 @@
+# S_CH lipid tail order profile for outer DPPC tail 1
+# Values are pooled averages over all analyzed lipids in all included trajectory frames
+# frames_included 5
+# Carbon paths are reconstructed from explicit topology bonds
+# S = (3 cos(theta)^2 - 1) / 2
+# theta is defined by a C_i--H director and the membrane normal; hydrogens on C_i are averaged first
+# C-H association uses explicit topology bonds
+# Atom names: C22 C23 C24 C25 C26 C27 C28 C29 C210 C211 C212 C213 C214 C215 C216
+#
+# index mean_order std_order n_samples
+      1  -0.044934  0.335485       287
+      2   0.009972  0.357263       287
+      3  -0.018666  0.354163       287
+      4   0.013595  0.407342       287
+      5  -0.050471  0.337503       287
+      6  -0.007523  0.311612       287
+      7  -0.010347  0.385995       287
+      8  -0.001792  0.385772       287
+      9  -0.013454  0.367220       287
+     10  -0.037338  0.342448       287
+     11  -0.102796  0.310640       287
+     12  -0.018852  0.365449       287
+     13  -0.050344  0.319903       287
+     14  -0.012120  0.319170       287
+     15  -0.048632  0.296610       287

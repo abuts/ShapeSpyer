@@ -1,0 +1,13 @@
+# Lipid tail order parameter for outer DPPC tails # 2
+# Order parameter S = (3/2)cos²θ - 1/2
+# where θ is the angle between tail vector and normal to bilayer
+#
+# frames   mean_order_tail2   std_order_tail2
+#      5          0.220205          0.013065
+#
+# frame   mean_order_tail2   std_order_tail2
+      0          0.235727          0.424771
+      1          0.202095          0.437301
+      2          0.225076          0.444971
+      3          0.207702          0.454953
+      4          0.230425          0.454991

@@ -17,13 +17,13 @@ Read in vbox = Vec3[84.429, 69.09, 82.607] based on{'header': [], 'simcell':
 CellParameters(a = 84.429, b = 69.09, c = 82.607; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = True), 'molsinp': [MoleculeSet => { index: 0, name: 'DPPC', type: 'input', mass: 0.0, charge: 0.0, nitems: 200;
  rvec: Vec3[0.0, 0.0, 0.0];
  rcog: Vec3[0.0, 0.0, 0.0] }], 'resnames': ['DPPC'], 'resids': (0,), 'lscale': 1.0} ...
-function refresh() took: 0.03267 seconds
+function refresh() took: 0.02910 seconds
 Refreshing Molsys with Mol.COM.PBC ...
-function refresh() took: 0.16317 seconds
+function refresh() took: 0.11748 seconds
 All bead masses in DPPC were set based on elements...
 All bead CSL in DPPC were set based on elements...
-function refresh() took: 0.00524 seconds
-function create_cg_system() took: 0.49819 seconds
+function refresh() took: 0.00361 seconds
+function create_cg_system() took: 0.48983 seconds
 output cell: 
 CellParameters(a = 84.429, b = 69.09, c = 82.607; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = True)
 output dims: [84.429, 69.09, 82.607, 90.0, 90.0, 90.0]

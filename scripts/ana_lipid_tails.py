@@ -47,7 +47,7 @@ from shapes.basics.help import beauty #, help
 
 logger = logging.getLogger("__main__")
 
-DEFAULT_CH_BOND_CUTOFF_NM = 0.15
+DEFAULT_CH_BOND_CUTOFF_NM = 0.12
 
 
 def find_largest_cluster(molsys: MolecularSystem,
@@ -402,26 +402,33 @@ def load_itp_connectivities(fpaths: list[str], res_names: list[str]) -> dict:
 
 
 def load_psf_connectivities(fpath: str, res_names: list[str]) -> dict:
-    """Read one PSF and extract a bonded template for each requested species."""
+    """Extract the first molecular instance of each requested PSF species."""
     path = Path(fpath)
     if path.suffix.lower() != ".psf":
         raise ValueError(f"PSF topology file must end with '.psf': '{fpath}'")
     topology = Topology.from_file(path)
+    requested = set(res_names)
+    first_instance_keys = {}
+    first_instance_indices = {species_name: [] for species_name in res_names}
+
+    # PSF atom order determines which molecular instance is the first one.  Retain
+    # atoms only while their (segment, residue index, residue name) identity matches
+    # that first instance; later copies of the same species are deliberately ignored.
+    for global_index, atom in enumerate(topology.atoms):
+        residue = atom.residue or {}
+        species_name = residue.get("name")
+        if species_name not in requested:
+            continue
+        instance_key = (atom.segment, residue.get("indx"), species_name)
+        first_instance_keys.setdefault(species_name, instance_key)
+        if instance_key == first_instance_keys[species_name]:
+            first_instance_indices[species_name].append(global_index)
+
     connectivities = {}
-
     for species_name in res_names:
-        residue_groups = {}
-        for global_index, atom in enumerate(topology.atoms):
-            residue = atom.residue or {}
-            if residue.get("name") != species_name:
-                continue
-            key = (atom.segment, residue.get("indx"), species_name)
-            residue_groups.setdefault(key, []).append(global_index)
-        if not residue_groups:
+        global_indices = first_instance_indices[species_name]
+        if not global_indices:
             raise ValueError(f"PSF contains no residue named '{species_name}'")
-
-        # Atom order is preserved by insertion-ordered dictionaries and lists.
-        global_indices = next(iter(residue_groups.values()))
         global_to_local = {
             global_index: local_index
             for local_index, global_index in enumerate(global_indices)
@@ -1484,6 +1491,15 @@ Per-carbon S_CC and S_CH profiles:
 
 CONNECTIVITY AND HYDROGENS IN PER-CARBON MODE
 
+  Carbon-only restriction: every range endpoint must be a carbon atom. With ITP
+  or PSF connectivity, every ':' subrange must also have a carbon-only bonded
+  path; a backbone interruption such as C1-C2-O-C3 is rejected. Without topology,
+  non-carbon heavy atoms between endpoints are skipped and the remaining carbons
+  are treated as consecutive. This may not represent the chemical backbone, and
+  following-H assignment may incorrectly associate a heteroatom-bound hydrogen
+  with the preceding carbon. Do not use a topology-free range spanning such an
+  interruption unless this approximation is explicitly intended.
+
   Without -t/--itp or -p/--psf, ':' paths and H assignments use reference-file
   atom order. H-named atoms following a carbon up to the next carbon are assigned
   to that carbon. Hyphen bonds are accepted as asserted by the input.
@@ -1592,7 +1608,8 @@ End of help (nothing done)
         "-p", "--psf", metavar="FILE",
         help=(
             "One NAMD/CHARMM PSF file containing atoms and bonds for all requested "
-            "residue species."
+            "residue species. If a species occurs more than once, its first molecular "
+            "instance in PSF atom order is used as the connectivity template."
         ),
     )
     profile_group.add_argument(

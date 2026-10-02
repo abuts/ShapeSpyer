@@ -100,14 +100,16 @@ class pdbFile(ioFile):
         lenscale = inp_data["lscale"]
         solvbuff = inp_data["sbuff"] if "sbuff" in inp_data.keys() else 0.0
 
-        # the original PDB reader grouped molecules by residue name/residue id, 
-        # which is correct for lipids but wrong for proteins. 
-        # A protein with LEU, SER, etc. was split into many molecule types. 
-        # Protein mode groups the whole PDB as one molecule while keeping 
-        # amino-acid identity.
+        # VL: The original PDB reader grouped molecules by residue name/residue id, 
+        # VL: which is correct for lipids but wrong for proteins. 
+        # VL: A protein with LEU, SER, etc. was split into many molecule types. 
+        # VL: Protein mode groups the whole PDB as one molecule while keeping 
+        # VL: amino-acid identity.
+        # VL: add protein_mode variables
         mol_mode = inp_data.get("mol_mode", "by_residue")
         mol_name = inp_data.get("mol_name", None)
-        keep_resinfo = inp_data.get("keep_resinfo", True)
+        # AB: The default must be False for compatibility with non-protein use cases
+        keep_resinfo = inp_data.get("keep_resinfo", False)
 
         is_protein_mode = mol_mode == "protein"
 
@@ -380,10 +382,10 @@ class pdbFile(ioFile):
                     # logger.debug(f"Read-in resix = "+str(resix)+", resnm = "+resnm+", atnm = "+atms[i]+ \
                     #      ", coords = "+'({:>8.3f},{:>8.3f},{:>8.3f})'.format(*axyz[i]))
 
+                    # MS: convert atom coordinates from angstroms to nm for assignment
                     avec = lenscale*Vec3(float(latm[0]), float(latm[1]), float(latm[2]))
                     axyz.append(avec)
 
-                    # MS: convert atom coordinates from angstroms to nm for assignment
                     atom = Atom(aname, atype, aindx=natms, arvec=avec)
 
                     if keep_resinfo: # if there is a protein, keep the original atom/res data

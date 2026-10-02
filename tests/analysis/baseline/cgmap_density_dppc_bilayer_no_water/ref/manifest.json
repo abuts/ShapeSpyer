@@ -1,0 +1,371 @@
+{
+  "analysis_kind": "coarse_graining",
+  "artifacts": {
+    "ana-trajectory.log": {
+      "sha256": "16d5105b3da2d72be1d670a080b3afb1dc9a99f75f7f8f8489e603fd8ed769b4",
+      "size": 17067
+    },
+    "converted.dcd": {
+      "sha256": "8f07cad555023bc217e0e5e9335eb46cb8ceb806dcb172094296ef623aa68c17",
+      "size": 115796
+    },
+    "converted.pdb": {
+      "sha256": "bf8c336d7c749d7e98dd7ac60c5fe5e8e85132580f0a6abdd39c2063d57ae413",
+      "size": 132113
+    },
+    "input_cell_evol.dat": {
+      "sha256": "46643790b6f73b207c5fccada0606c5cb0a41c8c36237b9db8c9da9fafa9f026",
+      "size": 529
+    },
+    "input_frm0_org.pdb": {
+      "sha256": "15897cbaf773a80c5154ffd5a543364e45854763a72d8e2f741269f6e1099282",
+      "size": 132125
+    },
+    "input_frm3_org.pdb": {
+      "sha256": "3a002bb2ba86a50de7be882e17d68289b4bfddb47b7ce0c906eb2c9c0bf2a170",
+      "size": 132125
+    },
+    "input_zmden_ATOMS_avr.dat": {
+      "sha256": "b9d693a1ef0735282149a4d98f294d2337317662764764e6afd0fa682227815d",
+      "size": 1435
+    },
+    "input_zmden_ATOM_C1A_DPPC_avr.dat": {
+      "sha256": "76631baf86b011819bdac9c2734e81c6f4d02f7e2c9e0781a58dd6bf80d59b5e",
+      "size": 1435
+    },
+    "input_zmden_ATOM_C1A_avr.dat": {
+      "sha256": "76631baf86b011819bdac9c2734e81c6f4d02f7e2c9e0781a58dd6bf80d59b5e",
+      "size": 1435
+    },
+    "input_zmden_ATOM_C1B_DPPC_avr.dat": {
+      "sha256": "c4fed615983b9833087a509ca59275e19d2ded50aaf8ff646f7514ff3f519277",
+      "size": 1435
+    },
+    "input_zmden_ATOM_C1B_avr.dat": {
+      "sha256": "c4fed615983b9833087a509ca59275e19d2ded50aaf8ff646f7514ff3f519277",
+      "size": 1435
+    },
+    "input_zmden_ATOM_C2A_DPPC_avr.dat": {
+      "sha256": "56450612d1e52ee9c1ac85255dc0193df5f6042e280421c0aafa8c8e39e02317",
+      "size": 1435
+    },
+    "input_zmden_ATOM_C2A_avr.dat": {
+      "sha256": "56450612d1e52ee9c1ac85255dc0193df5f6042e280421c0aafa8c8e39e02317",
+      "size": 1435
+    },
+    "input_zmden_ATOM_C2B_DPPC_avr.dat": {
+      "sha256": "6b825c06c6e235d42611cca8fff3a9bab66901ef13ddf8db89fdcec5ab8bd35c",
+      "size": 1435
+    },
+    "input_zmden_ATOM_C2B_avr.dat": {
+      "sha256": "6b825c06c6e235d42611cca8fff3a9bab66901ef13ddf8db89fdcec5ab8bd35c",
+      "size": 1435
+    },
+    "input_zmden_ATOM_C3A_DPPC_avr.dat": {
+      "sha256": "79d9d228665610f60e3036bd5578b7fffc560d959599116271b9badd28183be9",
+      "size": 1435
+    },
+    "input_zmden_ATOM_C3A_avr.dat": {
+      "sha256": "79d9d228665610f60e3036bd5578b7fffc560d959599116271b9badd28183be9",
+      "size": 1435
+    },
+    "input_zmden_ATOM_C3B_DPPC_avr.dat": {
+      "sha256": "556431d184b92f372414d4d2f77925dfadb2ceaffe60960f559dbda6658bccf8",
+      "size": 1435
+    },
+    "input_zmden_ATOM_C3B_avr.dat": {
+      "sha256": "556431d184b92f372414d4d2f77925dfadb2ceaffe60960f559dbda6658bccf8",
+      "size": 1435
+    },
+    "input_zmden_ATOM_C4A_DPPC_avr.dat": {
+      "sha256": "e8929b92fe8ce43d5524294e8d3a22c2549717cdacb87cb2e70493fea35d2419",
+      "size": 1435
+    },
+    "input_zmden_ATOM_C4A_avr.dat": {
+      "sha256": "e8929b92fe8ce43d5524294e8d3a22c2549717cdacb87cb2e70493fea35d2419",
+      "size": 1435
+    },
+    "input_zmden_ATOM_C4B_DPPC_avr.dat": {
+      "sha256": "dbc8270a28795b5fd05cbbd546dcad5c135ff97b2010070505f671c07eac30b8",
+      "size": 1435
+    },
+    "input_zmden_ATOM_C4B_avr.dat": {
+      "sha256": "dbc8270a28795b5fd05cbbd546dcad5c135ff97b2010070505f671c07eac30b8",
+      "size": 1435
+    },
+    "input_zmden_ATOM_GL1_DPPC_avr.dat": {
+      "sha256": "88fa82e131668f2873466ede101f6e556d02db01742d0d0477cd4707dcd39281",
+      "size": 1435
+    },
+    "input_zmden_ATOM_GL1_avr.dat": {
+      "sha256": "88fa82e131668f2873466ede101f6e556d02db01742d0d0477cd4707dcd39281",
+      "size": 1435
+    },
+    "input_zmden_ATOM_GL2_DPPC_avr.dat": {
+      "sha256": "5125a0b51b24a586ba93ecc309dda2b47e0e1cd58bc1b3c6e41fd9bb99f64f96",
+      "size": 1435
+    },
+    "input_zmden_ATOM_GL2_avr.dat": {
+      "sha256": "5125a0b51b24a586ba93ecc309dda2b47e0e1cd58bc1b3c6e41fd9bb99f64f96",
+      "size": 1435
+    },
+    "input_zmden_ATOM_NC3_DPPC_avr.dat": {
+      "sha256": "d844f83be83ba56897e6c27ffcff404ddca0a79cd98a2e53dd3ef8d1f513dd9e",
+      "size": 1435
+    },
+    "input_zmden_ATOM_NC3_avr.dat": {
+      "sha256": "d844f83be83ba56897e6c27ffcff404ddca0a79cd98a2e53dd3ef8d1f513dd9e",
+      "size": 1435
+    },
+    "input_zmden_ATOM_PO4_DPPC_avr.dat": {
+      "sha256": "9a1d4908566d2e3fd6df314fc59ec2e90753c944e5c004944e8fa71bc6a72f20",
+      "size": 1435
+    },
+    "input_zmden_ATOM_PO4_avr.dat": {
+      "sha256": "9a1d4908566d2e3fd6df314fc59ec2e90753c944e5c004944e8fa71bc6a72f20",
+      "size": 1435
+    },
+    "input_znden_ATOM_C1A_DPPC_avr.dat": {
+      "sha256": "5505704a9c7ce45e21d56c6d7bfb02ee98c9b9ad560dbb23f654e0e96d4a2281",
+      "size": 1435
+    },
+    "input_znden_ATOM_C1A_avr.dat": {
+      "sha256": "5505704a9c7ce45e21d56c6d7bfb02ee98c9b9ad560dbb23f654e0e96d4a2281",
+      "size": 1435
+    },
+    "input_znden_ATOM_C1B_DPPC_avr.dat": {
+      "sha256": "ed1c8ec33e781e94035e79981883adff256201ff98abd5bf6e6f10a5fb7306c1",
+      "size": 1435
+    },
+    "input_znden_ATOM_C1B_avr.dat": {
+      "sha256": "ed1c8ec33e781e94035e79981883adff256201ff98abd5bf6e6f10a5fb7306c1",
+      "size": 1435
+    },
+    "input_znden_ATOM_C2A_DPPC_avr.dat": {
+      "sha256": "6a24b8b370848f5cfa4421ff4305930a05ae361a0759726f075172ad2d580e99",
+      "size": 1435
+    },
+    "input_znden_ATOM_C2A_avr.dat": {
+      "sha256": "6a24b8b370848f5cfa4421ff4305930a05ae361a0759726f075172ad2d580e99",
+      "size": 1435
+    },
+    "input_znden_ATOM_C2B_DPPC_avr.dat": {
+      "sha256": "59a9593aa664e91456e88e049ab036164aaa4bb516abbec8345174a57e6fb50e",
+      "size": 1435
+    },
+    "input_znden_ATOM_C2B_avr.dat": {
+      "sha256": "59a9593aa664e91456e88e049ab036164aaa4bb516abbec8345174a57e6fb50e",
+      "size": 1435
+    },
+    "input_znden_ATOM_C3A_DPPC_avr.dat": {
+      "sha256": "e2134c84ff5f39b64c9959c449df6f2434e68306e1b324fa801f4c54b26cabe9",
+      "size": 1435
+    },
+    "input_znden_ATOM_C3A_avr.dat": {
+      "sha256": "e2134c84ff5f39b64c9959c449df6f2434e68306e1b324fa801f4c54b26cabe9",
+      "size": 1435
+    },
+    "input_znden_ATOM_C3B_DPPC_avr.dat": {
+      "sha256": "216e84962c3effefa351154263decffdeed36aa6acee43abc10f4a2546581c90",
+      "size": 1435
+    },
+    "input_znden_ATOM_C3B_avr.dat": {
+      "sha256": "216e84962c3effefa351154263decffdeed36aa6acee43abc10f4a2546581c90",
+      "size": 1435
+    },
+    "input_znden_ATOM_C4A_DPPC_avr.dat": {
+      "sha256": "e0438d1153a905d2dc0fd2a637ecc7267f4daaba557f8ab06b007ae614c9824f",
+      "size": 1435
+    },
+    "input_znden_ATOM_C4A_avr.dat": {
+      "sha256": "e0438d1153a905d2dc0fd2a637ecc7267f4daaba557f8ab06b007ae614c9824f",
+      "size": 1435
+    },
+    "input_znden_ATOM_C4B_DPPC_avr.dat": {
+      "sha256": "9f891028018e9bb073bf1aa9c107110c9c86b1992713fc55196e175907b11f65",
+      "size": 1435
+    },
+    "input_znden_ATOM_C4B_avr.dat": {
+      "sha256": "9f891028018e9bb073bf1aa9c107110c9c86b1992713fc55196e175907b11f65",
+      "size": 1435
+    },
+    "input_znden_ATOM_GL1_DPPC_avr.dat": {
+      "sha256": "dcf6d905815c4422fd4dee9c0ad5c5a3c731b4f73784b1593c1766b1c723fef0",
+      "size": 1435
+    },
+    "input_znden_ATOM_GL1_avr.dat": {
+      "sha256": "dcf6d905815c4422fd4dee9c0ad5c5a3c731b4f73784b1593c1766b1c723fef0",
+      "size": 1435
+    },
+    "input_znden_ATOM_GL2_DPPC_avr.dat": {
+      "sha256": "bf39945711c3086b643824a0a170fd0b099e6b1009b5d65e5e0c7ecf724319dc",
+      "size": 1435
+    },
+    "input_znden_ATOM_GL2_avr.dat": {
+      "sha256": "bf39945711c3086b643824a0a170fd0b099e6b1009b5d65e5e0c7ecf724319dc",
+      "size": 1435
+    },
+    "input_znden_ATOM_NC3_DPPC_avr.dat": {
+      "sha256": "2921e40a9abd0a27bb09a0e0714b3f2e62a2fc7aacbcf465d859c92327085fa2",
+      "size": 1435
+    },
+    "input_znden_ATOM_NC3_avr.dat": {
+      "sha256": "2921e40a9abd0a27bb09a0e0714b3f2e62a2fc7aacbcf465d859c92327085fa2",
+      "size": 1435
+    },
+    "input_znden_ATOM_PO4_DPPC_avr.dat": {
+      "sha256": "dd35c705fa0f86114fa705945f0e857641617ec51687d3cf21ce661a07461211",
+      "size": 1435
+    },
+    "input_znden_ATOM_PO4_avr.dat": {
+      "sha256": "dd35c705fa0f86114fa705945f0e857641617ec51687d3cf21ce661a07461211",
+      "size": 1435
+    },
+    "input_znsld_ATOMS_avr.dat": {
+      "sha256": "145bf2232eae71f2682fff8b9230513b52ad79fefced0f82b0cb699281ab89ff",
+      "size": 1435
+    },
+    "input_znsld_ATOM_C1A_DPPC_avr.dat": {
+      "sha256": "3eb3c75c4d377199238257172e8e299023ae681d437e5b8e0c039a6b56a767b9",
+      "size": 1435
+    },
+    "input_znsld_ATOM_C1A_avr.dat": {
+      "sha256": "3eb3c75c4d377199238257172e8e299023ae681d437e5b8e0c039a6b56a767b9",
+      "size": 1435
+    },
+    "input_znsld_ATOM_C1B_DPPC_avr.dat": {
+      "sha256": "40ac16e0be784c35218065f0b73793ed27eca13d30bb85500b366e539c9d9d32",
+      "size": 1435
+    },
+    "input_znsld_ATOM_C1B_avr.dat": {
+      "sha256": "40ac16e0be784c35218065f0b73793ed27eca13d30bb85500b366e539c9d9d32",
+      "size": 1435
+    },
+    "input_znsld_ATOM_C2A_DPPC_avr.dat": {
+      "sha256": "2e27ea2a0b8275bf90a8b9b2c48906c9d4d1f5ed2b580b8761394bc9bd4f7df7",
+      "size": 1435
+    },
+    "input_znsld_ATOM_C2A_avr.dat": {
+      "sha256": "2e27ea2a0b8275bf90a8b9b2c48906c9d4d1f5ed2b580b8761394bc9bd4f7df7",
+      "size": 1435
+    },
+    "input_znsld_ATOM_C2B_DPPC_avr.dat": {
+      "sha256": "2a2f90826b3a03b808dce7c00968c610b8f330d6a4cad91421c98f0ec48356cb",
+      "size": 1435
+    },
+    "input_znsld_ATOM_C2B_avr.dat": {
+      "sha256": "2a2f90826b3a03b808dce7c00968c610b8f330d6a4cad91421c98f0ec48356cb",
+      "size": 1435
+    },
+    "input_znsld_ATOM_C3A_DPPC_avr.dat": {
+      "sha256": "b442c9fdaf66c7a07480725ea92439ac803806a25ef2c67e630e8e6c54f02a4e",
+      "size": 1435
+    },
+    "input_znsld_ATOM_C3A_avr.dat": {
+      "sha256": "b442c9fdaf66c7a07480725ea92439ac803806a25ef2c67e630e8e6c54f02a4e",
+      "size": 1435
+    },
+    "input_znsld_ATOM_C3B_DPPC_avr.dat": {
+      "sha256": "a5e525845d65b52747c71d6e4e3a5608da90d430b3fa5d03e1a78e8a8ae8bb10",
+      "size": 1435
+    },
+    "input_znsld_ATOM_C3B_avr.dat": {
+      "sha256": "a5e525845d65b52747c71d6e4e3a5608da90d430b3fa5d03e1a78e8a8ae8bb10",
+      "size": 1435
+    },
+    "input_znsld_ATOM_C4A_DPPC_avr.dat": {
+      "sha256": "41b232ba13d8433cb362c6a6e8a7bc94e8e2cb833c310fc9c983c4ea51c76bfb",
+      "size": 1435
+    },
+    "input_znsld_ATOM_C4A_avr.dat": {
+      "sha256": "41b232ba13d8433cb362c6a6e8a7bc94e8e2cb833c310fc9c983c4ea51c76bfb",
+      "size": 1435
+    },
+    "input_znsld_ATOM_C4B_DPPC_avr.dat": {
+      "sha256": "c042f717fd53160d0c145994afc48feaf26ebe955fc5a39bf7ec6c0acae6a032",
+      "size": 1435
+    },
+    "input_znsld_ATOM_C4B_avr.dat": {
+      "sha256": "c042f717fd53160d0c145994afc48feaf26ebe955fc5a39bf7ec6c0acae6a032",
+      "size": 1435
+    },
+    "input_znsld_ATOM_GL1_DPPC_avr.dat": {
+      "sha256": "5b875d86b66f99053ccfefbb5af865c17e422b8e0111710631319466bee47a8b",
+      "size": 1435
+    },
+    "input_znsld_ATOM_GL1_avr.dat": {
+      "sha256": "5b875d86b66f99053ccfefbb5af865c17e422b8e0111710631319466bee47a8b",
+      "size": 1435
+    },
+    "input_znsld_ATOM_GL2_DPPC_avr.dat": {
+      "sha256": "40acd1a46321134d3d294efef89e5e8dff6cb9463d4b47fecc2b058140226151",
+      "size": 1435
+    },
+    "input_znsld_ATOM_GL2_avr.dat": {
+      "sha256": "40acd1a46321134d3d294efef89e5e8dff6cb9463d4b47fecc2b058140226151",
+      "size": 1435
+    },
+    "input_znsld_ATOM_NC3_DPPC_avr.dat": {
+      "sha256": "c8cc6d0b8434a265d8ae0c6ff420c6a7f61806cc9991d32ade956e534c018a1c",
+      "size": 1435
+    },
+    "input_znsld_ATOM_NC3_avr.dat": {
+      "sha256": "c8cc6d0b8434a265d8ae0c6ff420c6a7f61806cc9991d32ade956e534c018a1c",
+      "size": 1435
+    },
+    "input_znsld_ATOM_PO4_DPPC_avr.dat": {
+      "sha256": "8357bf90837ec3603b5b262752c4673aeb2e665a74320c9f63a812241edafdab",
+      "size": 1435
+    },
+    "input_znsld_ATOM_PO4_avr.dat": {
+      "sha256": "8357bf90837ec3603b5b262752c4673aeb2e665a74320c9f63a812241edafdab",
+      "size": 1435
+    },
+    "stderr.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "stdout.txt": {
+      "sha256": "26cbd046ac0481d17f35dd887a801edc03baf2affda22bf32cf772e0fc91b3ca",
+      "size": 515
+    }
+  },
+  "case": "cgmap_density_dppc_bilayer_no_water",
+  "command": [
+    "python",
+    "../../../../scripts/ana_trajectory.py",
+    "-i",
+    "input.dcd",
+    "-r",
+    "../inputs/DPPC-wTIP3.pdb",
+    "--rnames",
+    "DPPC",
+    "-c",
+    "-j",
+    "../inputs/DPPC_martini_cgmap.json",
+    "-d",
+    "nden,nsld",
+    "-z",
+    "0.1",
+    "-o",
+    "converted.dcd"
+  ],
+  "git_head": "c3f930799608cc65240555a60e1979796384237a",
+  "input_files": {
+    "../inputs/DPPC-wTIP3.pdb": "95cf89a13bf0fb57705a3af6d60e5dff58b33fa29492814a17da33eb17c015e4",
+    "../inputs/DPPC-wTIP3_3frames.dcd": "5febb488bcc12958e4fa0af5b77621d6122b3b42d76c14a4785bac520de99228",
+    "../inputs/DPPC_martini_cgmap.json": "07467e7e06f0c2f1c370facbf3001fea551c9a157d06e6b79e4debf2b8a30b90"
+  },
+  "reference_directory": "ref",
+  "returncode": 0,
+  "source_files": {
+    "../../../../scripts/ana_trajectory.py": "7d325302aa4f0121b244f2e592ebe35c67dc8813002fa4a8ed2e7957e5578f77",
+    "../../../../shapes/stage/protomolecularsystem.py": "30da6f9bfb1cb5022b4ebc77fbf7eb402bbb6788d10eb3e35acb029f22ae21c2"
+  },
+  "trajectory_staging": {
+    "method": "temporary hard link",
+    "path": "input.dcd",
+    "source": "../inputs/DPPC-wTIP3_3frames.dcd"
+  },
+  "working_directory": "."
+}

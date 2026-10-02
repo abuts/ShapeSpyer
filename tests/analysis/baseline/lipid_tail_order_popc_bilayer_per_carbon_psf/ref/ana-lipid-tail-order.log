@@ -1,0 +1,429 @@
+
+INFO: ana_lipid_tails.py.main::
+    Verbose mode is OFF (INFO level)
+
+INFO: ana_lipid_tails.py.main::
+    Specified residue names: ['POPC']
+
+INFO: ana_lipid_tails.py.main::
+    Head atom mapping: {}
+
+INFO: ana_lipid_tails.py.main::
+    Using explicit atom connectivity from topology input
+
+INFO: ana_lipid_tails.py.main::
+    Starting analysis...
+
+INFO: ana_lipid_tails.py.ana_lipid_order::
+    Input trajectory: input.dcd
+
+INFO: ana_lipid_tails.py.ana_lipid_order::
+    Reference structure: ${REPO_ROOT}/bench/NAMD/inp/POPC-NA-CL-TIP3_bilayer.pdb
+
+INFO: ana_lipid_tails.py.ana_lipid_order::
+    Output prefix: order
+
+INFO: ana_lipid_tails.py.ana_lipid_order::
+    Residues: ['POPC']
+
+INFO: ana_lipid_tails.py.ana_lipid_order::
+    Calculation mode: per-carbon S_CC and S_CH profiles
+
+INFO: ana_lipid_tails.py.ana_lipid_order::
+    Head atoms mapping: {}
+
+INFO: ana_lipid_tails.py.ana_lipid_order::
+    Tail connectivity and C-H association: explicit topology bonds
+
+INFO: ana_lipid_tails.py.ana_lipid_order::
+    Analysis mode: PLANAR BILAYER
+
+INFO: iotraj.py._read_ref_config::
+    Preparing to read species ['POPC'] from file ${REPO_ROOT}/bench/NAMD/inp/POPC-NA-CL-TIP3_bilayer.pdb ...
+
+INFO: iopdb.py.readInMols::
+    Reading PDB file '${REPO_ROOT}/bench/NAMD/inp/POPC-NA-CL-TIP3_bilayer.pdb' from line # 0 (file is_open = True)...
+
+INFO: iopdb.py.readInMols::
+    PDB CRYST (dims): 'Vec3[62.35, 61.394, 70.395]'
+
+INFO: iopdb.py.readInMols::
+    File '${REPO_ROOT}/bench/NAMD/inp/POPC-NA-CL-TIP3_bilayer.pdb' successfully read: lines = 42122, natms = 42120 -> 26800 / 26800, frame = 1
+
+INFO: iotraj.py._read_ref_config::
+    Read in vbox = Vec3[62.35, 61.394, 70.395] based on 
+
+CellParameters(a = 62.35, b = 61.394, c = 70.395; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = True) ...
+
+INFO: iotraj.py._read_ref_config::
+    Read in species ['POPC'] : molsinp = 
+[MoleculeSet => { index: 0, name: 'POPC', type: 'input', mass: 0.0, charge: 0.0, nitems: 200;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] }] ...
+
+INFO: iotraj.py._read_ref_config::
+    Elapsed time in setMassElems(): 0.022083044052124023
+
+INFO: iotraj.py._read_ref_config::
+    Elapsed time upon refreshing system: 0.12507343292236328
+
+INFO: iotraj.py._read_ref_config::
+    Read-in cell_params = 
+CellParameters(a = 62.35, b = 61.394, c = 70.395; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = True)
+
+INFO: iotraj.py._read_ref_config::
+    Successfully loaded reference config from ${REPO_ROOT}/bench/NAMD/inp/POPC-NA-CL-TIP3_bilayer.pdb
+
+INFO: iotraj.py._initialize::
+    DCD header was read, now reading the file...
+
+INFO: iotraj.py._read_frames::
+    Read-in cell_params = 
+CellParameters(a = 62.1, b = 62.7, c = 100.7; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = False)
+
+INFO: iotraj.py._read_frames::
+    Read-in cell_params = 
+CellParameters(a = 62.1, b = 62.7, c = 100.7; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.02045; populated = False)
+
+INFO: iotraj.py._read_frames::
+    Read-in cell_params = 
+CellParameters(a = 62.1, b = 62.7, c = 100.7; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.04091; populated = False)
+
+INFO: iotraj.py._read_frames::
+    Read-in cell_params = 
+CellParameters(a = 62.1, b = 62.7, c = 100.7; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.06136; populated = False)
+
+INFO: ana_lipid_tails.py.log_tail_ranges_and_names::
+    POPC tail atom ranges: C22:C218, C32:C316
+
+INFO: ana_lipid_tails.py.log_tail_ranges_and_names::
+    POPC tail 1 atom names: C22,C23,C24,C25,C26,C27,C28,C29,C210,C211,C212,C213,C214,C215,C216,C217,C218
+
+INFO: ana_lipid_tails.py.log_tail_ranges_and_names::
+    POPC tail 2 atom names: C32,C33,C34,C35,C36,C37,C38,C39,C310,C311,C312,C313,C314,C315,C316
+
+INFO: ana_lipid_tails.py.ana_lipid_order::
+    Processing frame 0 ...
+
+INFO: ana_lipid_tails.py.find_largest_cluster::
+    Analyzing 200 molecules for largest cluster ...
+
+INFO: protomoleculeset.py.updateRvecs::
+    Undoing PBC for molecules in set 'Solutes': box = Vec3[6.21, 6.27, 10.07] & isMolSetPBC = False & isMolPBC = True
+
+WARNING! ana_lipid_tails.py.find_largest_cluster::
+    No clusters found in molecule set Solutes (or cluster analysis skipped)
+
+INFO: ana_lipid_tails.py.find_largest_cluster::
+    Found largest cluster with 200 molecules
+
+INFO: protomoleculeset.py.updateRvecs::
+    Skipping 'undo PBC' for molecules in set 'Solutes': box = None & isMolSetPBC = False & isMolPBC = False
+
+INFO: ana_lipid_tails.py.ana_lipid_order::
+    Bilayer center of mass at: Vec3[-0.06392794, 2.08e-06, 0.0002978]
+
+INFO: ana_lipid_tails.py.ana_lipid_order::
+    System translated by Vec3[0.06392794, -2.08e-06, -0.0002978]
+
+INFO: iopdb.py.writeOutMols::
+    output cell: 
+CellParameters(a = 6.21, b = 6.27, c = 10.07; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = False)
+
+INFO: iopdb.py.writeOutMols::
+    output dims: [6.210000000000001, 6.2700000000000005, 10.07, 90.0, 90.0, 90.0]
+
+INFO: iopdb.py.writeOutMols::
+    Writing PDB file 'order_frm0_centered.pdb' from line # 0 ...
+
+INFO: iopdb.py.writeOutMols::
+    File 'order_frm0_centered.pdb' successfully written: lines = 26802 : n_mols = 200 & n_atms = 26800 / 26800
+
+INFO: ana_lipid_tails.py.ana_lipid_order::
+    Frame 0 processed in 1.15807 seconds
+
+INFO: ana_lipid_tails.py.ana_lipid_order::
+    Processing frame 1 ...
+
+INFO: ana_lipid_tails.py.find_largest_cluster::
+    Analyzing 200 molecules for largest cluster ...
+
+INFO: protomoleculeset.py.updateRvecs::
+    Undoing PBC for molecules in set 'Solutes': box = Vec3[6.21, 6.27, 10.07] & isMolSetPBC = False & isMolPBC = True
+
+WARNING! ana_lipid_tails.py.find_largest_cluster::
+    No clusters found in molecule set Solutes (or cluster analysis skipped)
+
+INFO: ana_lipid_tails.py.find_largest_cluster::
+    Found largest cluster with 200 molecules
+
+INFO: protomoleculeset.py.updateRvecs::
+    Skipping 'undo PBC' for molecules in set 'Solutes': box = None & isMolSetPBC = False & isMolPBC = False
+
+INFO: ana_lipid_tails.py.ana_lipid_order::
+    Bilayer center of mass at: Vec3[-0.0603306, -7.313e-05, 0.00088078]
+
+INFO: ana_lipid_tails.py.ana_lipid_order::
+    System translated by Vec3[0.0603306, 7.313e-05, -0.00088078]
+
+INFO: ana_lipid_tails.py.ana_lipid_order::
+    Frame 1 processed in 0.76493 seconds
+
+INFO: ana_lipid_tails.py.ana_lipid_order::
+    Processing frame 2 ...
+
+INFO: ana_lipid_tails.py.find_largest_cluster::
+    Analyzing 200 molecules for largest cluster ...
+
+INFO: protomoleculeset.py.updateRvecs::
+    Undoing PBC for molecules in set 'Solutes': box = Vec3[6.21, 6.27, 10.07] & isMolSetPBC = False & isMolPBC = True
+
+WARNING! ana_lipid_tails.py.find_largest_cluster::
+    No clusters found in molecule set Solutes (or cluster analysis skipped)
+
+INFO: ana_lipid_tails.py.find_largest_cluster::
+    Found largest cluster with 200 molecules
+
+INFO: protomoleculeset.py.updateRvecs::
+    Skipping 'undo PBC' for molecules in set 'Solutes': box = None & isMolSetPBC = False & isMolPBC = False
+
+INFO: ana_lipid_tails.py.ana_lipid_order::
+    Bilayer center of mass at: Vec3[-0.07213471, 0.00063773, 0.00113017]
+
+INFO: ana_lipid_tails.py.ana_lipid_order::
+    System translated by Vec3[0.07213471, -0.00063773, -0.00113017]
+
+INFO: ana_lipid_tails.py.ana_lipid_order::
+    Frame 2 processed in 0.81020 seconds
+
+INFO: ana_lipid_tails.py.ana_lipid_order::
+    Processing frame 3 ...
+
+INFO: ana_lipid_tails.py.find_largest_cluster::
+    Analyzing 200 molecules for largest cluster ...
+
+INFO: protomoleculeset.py.updateRvecs::
+    Undoing PBC for molecules in set 'Solutes': box = Vec3[6.21, 6.27, 10.07] & isMolSetPBC = False & isMolPBC = True
+
+WARNING! ana_lipid_tails.py.find_largest_cluster::
+    No clusters found in molecule set Solutes (or cluster analysis skipped)
+
+INFO: ana_lipid_tails.py.find_largest_cluster::
+    Found largest cluster with 200 molecules
+
+INFO: protomoleculeset.py.updateRvecs::
+    Skipping 'undo PBC' for molecules in set 'Solutes': box = None & isMolSetPBC = False & isMolPBC = False
+
+INFO: ana_lipid_tails.py.ana_lipid_order::
+    Bilayer center of mass at: Vec3[-0.09842808, 0.00098696, 0.00226596]
+
+INFO: ana_lipid_tails.py.ana_lipid_order::
+    System translated by Vec3[0.09842808, -0.00098696, -0.00226596]
+
+INFO: ana_lipid_tails.py.ana_lipid_order::
+    Frame 3 processed in 0.79337 seconds
+
+INFO: ana_lipid_tails.py.ana_lipid_order::
+    Processing frame 4 ...
+
+INFO: ana_lipid_tails.py.find_largest_cluster::
+    Analyzing 200 molecules for largest cluster ...
+
+INFO: protomoleculeset.py.updateRvecs::
+    Undoing PBC for molecules in set 'Solutes': box = Vec3[6.21, 6.27, 10.07] & isMolSetPBC = False & isMolPBC = True
+
+WARNING! ana_lipid_tails.py.find_largest_cluster::
+    No clusters found in molecule set Solutes (or cluster analysis skipped)
+
+INFO: ana_lipid_tails.py.find_largest_cluster::
+    Found largest cluster with 200 molecules
+
+INFO: protomoleculeset.py.updateRvecs::
+    Skipping 'undo PBC' for molecules in set 'Solutes': box = None & isMolSetPBC = False & isMolPBC = False
+
+INFO: ana_lipid_tails.py.ana_lipid_order::
+    Bilayer center of mass at: Vec3[-0.12531333, 0.00139173, 0.00229925]
+
+INFO: ana_lipid_tails.py.ana_lipid_order::
+    System translated by Vec3[0.12531333, -0.00139173, -0.00229925]
+
+INFO: ana_lipid_tails.py.ana_lipid_order::
+    Frame 4 processed in 0.78419 seconds
+
+INFO: ana_lipid_tails.py.ana_lipid_order::
+    Processing frame 5 ...
+
+INFO: ana_lipid_tails.py.find_largest_cluster::
+    Analyzing 200 molecules for largest cluster ...
+
+INFO: protomoleculeset.py.updateRvecs::
+    Undoing PBC for molecules in set 'Solutes': box = Vec3[6.21, 6.27, 10.07] & isMolSetPBC = False & isMolPBC = True
+
+WARNING! ana_lipid_tails.py.find_largest_cluster::
+    No clusters found in molecule set Solutes (or cluster analysis skipped)
+
+INFO: ana_lipid_tails.py.find_largest_cluster::
+    Found largest cluster with 200 molecules
+
+INFO: protomoleculeset.py.updateRvecs::
+    Skipping 'undo PBC' for molecules in set 'Solutes': box = None & isMolSetPBC = False & isMolPBC = False
+
+INFO: ana_lipid_tails.py.ana_lipid_order::
+    Bilayer center of mass at: Vec3[-0.15088078, 0.00171628, 0.00237576]
+
+INFO: ana_lipid_tails.py.ana_lipid_order::
+    System translated by Vec3[0.15088078, -0.00171628, -0.00237576]
+
+INFO: ana_lipid_tails.py.ana_lipid_order::
+    Frame 5 processed in 0.75249 seconds
+
+INFO: ana_lipid_tails.py.ana_lipid_order::
+    Processing frame 6 ...
+
+INFO: ana_lipid_tails.py.find_largest_cluster::
+    Analyzing 200 molecules for largest cluster ...
+
+INFO: protomoleculeset.py.updateRvecs::
+    Undoing PBC for molecules in set 'Solutes': box = Vec3[6.21, 6.27, 10.07] & isMolSetPBC = False & isMolPBC = True
+
+WARNING! ana_lipid_tails.py.find_largest_cluster::
+    No clusters found in molecule set Solutes (or cluster analysis skipped)
+
+INFO: ana_lipid_tails.py.find_largest_cluster::
+    Found largest cluster with 200 molecules
+
+INFO: protomoleculeset.py.updateRvecs::
+    Skipping 'undo PBC' for molecules in set 'Solutes': box = None & isMolSetPBC = False & isMolPBC = False
+
+INFO: ana_lipid_tails.py.ana_lipid_order::
+    Bilayer center of mass at: Vec3[-0.14104315, 0.002061, 0.00249911]
+
+INFO: ana_lipid_tails.py.ana_lipid_order::
+    System translated by Vec3[0.14104315, -0.002061, -0.00249911]
+
+INFO: ana_lipid_tails.py.ana_lipid_order::
+    Frame 6 processed in 0.76765 seconds
+
+INFO: ana_lipid_tails.py.ana_lipid_order::
+    Processing frame 7 ...
+
+INFO: ana_lipid_tails.py.find_largest_cluster::
+    Analyzing 200 molecules for largest cluster ...
+
+INFO: protomoleculeset.py.updateRvecs::
+    Undoing PBC for molecules in set 'Solutes': box = Vec3[6.21, 6.27, 10.07] & isMolSetPBC = False & isMolPBC = True
+
+WARNING! ana_lipid_tails.py.find_largest_cluster::
+    No clusters found in molecule set Solutes (or cluster analysis skipped)
+
+INFO: ana_lipid_tails.py.find_largest_cluster::
+    Found largest cluster with 200 molecules
+
+INFO: protomoleculeset.py.updateRvecs::
+    Skipping 'undo PBC' for molecules in set 'Solutes': box = None & isMolSetPBC = False & isMolPBC = False
+
+INFO: ana_lipid_tails.py.ana_lipid_order::
+    Bilayer center of mass at: Vec3[-0.16279187, 0.00258149, 0.00315169]
+
+INFO: ana_lipid_tails.py.ana_lipid_order::
+    System translated by Vec3[0.16279187, -0.00258149, -0.00315169]
+
+INFO: ana_lipid_tails.py.ana_lipid_order::
+    Frame 7 processed in 0.77287 seconds
+
+INFO: ana_lipid_tails.py.ana_lipid_order::
+    Processing frame 8 ...
+
+INFO: ana_lipid_tails.py.find_largest_cluster::
+    Analyzing 200 molecules for largest cluster ...
+
+INFO: protomoleculeset.py.updateRvecs::
+    Undoing PBC for molecules in set 'Solutes': box = Vec3[6.21, 6.27, 10.07] & isMolSetPBC = False & isMolPBC = True
+
+WARNING! ana_lipid_tails.py.find_largest_cluster::
+    No clusters found in molecule set Solutes (or cluster analysis skipped)
+
+INFO: ana_lipid_tails.py.find_largest_cluster::
+    Found largest cluster with 200 molecules
+
+INFO: protomoleculeset.py.updateRvecs::
+    Skipping 'undo PBC' for molecules in set 'Solutes': box = None & isMolSetPBC = False & isMolPBC = False
+
+INFO: ana_lipid_tails.py.ana_lipid_order::
+    Bilayer center of mass at: Vec3[-0.18432344, 0.00276002, 0.00389519]
+
+INFO: ana_lipid_tails.py.ana_lipid_order::
+    System translated by Vec3[0.18432344, -0.00276002, -0.00389519]
+
+INFO: ana_lipid_tails.py.ana_lipid_order::
+    Frame 8 processed in 0.77828 seconds
+
+INFO: ana_lipid_tails.py.ana_lipid_order::
+    Processing frame 9 ...
+
+INFO: ana_lipid_tails.py.find_largest_cluster::
+    Analyzing 200 molecules for largest cluster ...
+
+INFO: protomoleculeset.py.updateRvecs::
+    Undoing PBC for molecules in set 'Solutes': box = Vec3[6.21, 6.27, 10.07] & isMolSetPBC = False & isMolPBC = True
+
+WARNING! ana_lipid_tails.py.find_largest_cluster::
+    No clusters found in molecule set Solutes (or cluster analysis skipped)
+
+INFO: ana_lipid_tails.py.find_largest_cluster::
+    Found largest cluster with 200 molecules
+
+INFO: protomoleculeset.py.updateRvecs::
+    Skipping 'undo PBC' for molecules in set 'Solutes': box = None & isMolSetPBC = False & isMolPBC = False
+
+INFO: ana_lipid_tails.py.ana_lipid_order::
+    Bilayer center of mass at: Vec3[-0.17368443, 0.00279126, 0.0042248]
+
+INFO: ana_lipid_tails.py.ana_lipid_order::
+    System translated by Vec3[0.17368443, -0.00279126, -0.0042248]
+
+INFO: iopdb.py.writeOutMols::
+    output cell: 
+CellParameters(a = 6.21, b = 6.27, c = 10.07; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = False)
+
+INFO: iopdb.py.writeOutMols::
+    output dims: [6.210000000000001, 6.2700000000000005, 10.07, 90.0, 90.0, 90.0]
+
+INFO: iopdb.py.writeOutMols::
+    Writing PDB file 'order_frm9_centered.pdb' from line # 0 ...
+
+INFO: iopdb.py.writeOutMols::
+    File 'order_frm9_centered.pdb' successfully written: lines = 26802 : n_mols = 200 & n_atms = 26800 / 26800
+
+INFO: ana_lipid_tails.py.ana_lipid_order::
+    Frame 9 processed in 1.12152 seconds
+
+INFO: ana_lipid_tails.py.write_tail_profile_files::
+    Saved order_POPC_outer_tail1_scc_order.dat
+
+INFO: ana_lipid_tails.py.write_tail_profile_files::
+    Saved order_POPC_outer_tail1_sch_order.dat
+
+INFO: ana_lipid_tails.py.write_tail_profile_files::
+    Saved order_POPC_outer_tail2_scc_order.dat
+
+INFO: ana_lipid_tails.py.write_tail_profile_files::
+    Saved order_POPC_outer_tail2_sch_order.dat
+
+INFO: ana_lipid_tails.py.write_tail_profile_files::
+    Saved order_POPC_inner_tail1_scc_order.dat
+
+INFO: ana_lipid_tails.py.write_tail_profile_files::
+    Saved order_POPC_inner_tail1_sch_order.dat
+
+INFO: ana_lipid_tails.py.write_tail_profile_files::
+    Saved order_POPC_inner_tail2_scc_order.dat
+
+INFO: ana_lipid_tails.py.write_tail_profile_files::
+    Saved order_POPC_inner_tail2_sch_order.dat
+
+INFO: ana_lipid_tails.py.ana_lipid_order::
+    Analysis complete: processed 10 frames
+
+INFO: ana_lipid_tails.py.main::
+    Analysis finished!

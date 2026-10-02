@@ -1,0 +1,75 @@
+{
+  "analysis_kind": "subclusters",
+  "artifacts": {
+    "ana-trajectory.log": {
+      "sha256": "944c64c312c93cc8bf5bee72180c66321341c86ad8db4f92efe4010413bf79c8",
+      "size": 20345
+    },
+    "input_dmax1.5-0.8_hcls_ext_DPPC_avr.dat": {
+      "sha256": "eb27a72b0b9343ac8a9fc6dfcd3f061027021af0a450c4ccaaa835bed10a0a71",
+      "size": 1556
+    },
+    "input_dmax1.5-0.8_hcls_int_DPPC_avr.dat": {
+      "sha256": "390119777285b8d3220088f70e2d963380662ca1103240038074da7c8dc31a95",
+      "size": 1790
+    },
+    "input_dmax1.5-0.8_xcls_ext_DPPC_evol.dat": {
+      "sha256": "9ac2753061d67336f763b430c9b9156763f416a7f48ad9c59948ce461eaa5c8f",
+      "size": 186
+    },
+    "input_dmax1.5-0.8_xcls_int_DPPC_evol.dat": {
+      "sha256": "b8cbd66a27645ff5d9d3f5c232a127390d58051afbccdbb6fdbe4e565bbde4dc",
+      "size": 142
+    },
+    "input_frm0_org.pdb": {
+      "sha256": "816b0a13657fa390c702c30897c3a4c779457e8d86b90129f97ce99bb6941c59",
+      "size": 1430125
+    },
+    "input_frm3_org.pdb": {
+      "sha256": "70a5440b1cd924fbfff219ac2d2a48aee37e8cc4ef81ef682b61d05171a7368c",
+      "size": 1430125
+    },
+    "stderr.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "stdout.txt": {
+      "sha256": "26cbd046ac0481d17f35dd887a801edc03baf2affda22bf32cf772e0fc91b3ca",
+      "size": 515
+    }
+  },
+  "case": "subclusters_dppc_bilayer_no_water",
+  "command": [
+    "python",
+    "../../../../scripts/ana_trajectory.py",
+    "-i",
+    "input.dcd",
+    "-r",
+    "../inputs/DPPC-wTIP3.pdb",
+    "--rnames",
+    "DPPC",
+    "--snames",
+    "DPPC",
+    "--dmax",
+    "1.5,0.8",
+    "-z",
+    "0.1"
+  ],
+  "git_head": "c3f930799608cc65240555a60e1979796384237a",
+  "input_files": {
+    "../inputs/DPPC-wTIP3.pdb": "95cf89a13bf0fb57705a3af6d60e5dff58b33fa29492814a17da33eb17c015e4",
+    "../inputs/DPPC-wTIP3_3frames.dcd": "5febb488bcc12958e4fa0af5b77621d6122b3b42d76c14a4785bac520de99228"
+  },
+  "reference_directory": "ref",
+  "returncode": 0,
+  "source_files": {
+    "../../../../scripts/ana_trajectory.py": "f80f593a4d6243cf6ec134d0d6922b446bcffc5132504f2e75fa26e2224bc039",
+    "../../../../shapes/stage/protomolecularsystem.py": "3b20b91c763304d1b59dc8d37f1cf5a8d8ce698999f593fae2a43ab6ba35c1da"
+  },
+  "trajectory_staging": {
+    "method": "temporary hard link",
+    "path": "input.dcd",
+    "source": "../inputs/DPPC-wTIP3_3frames.dcd"
+  },
+  "working_directory": "."
+}

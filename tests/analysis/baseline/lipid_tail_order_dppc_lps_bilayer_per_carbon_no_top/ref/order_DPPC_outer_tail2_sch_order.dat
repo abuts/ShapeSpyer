@@ -1,0 +1,24 @@
+# S_CH lipid tail order profile for outer DPPC tail 2
+# Values are pooled averages over all analyzed lipids in all included trajectory frames
+# frames_included 5
+# S = (3 cos(theta)^2 - 1) / 2
+# theta is defined by a C_i--H director and the membrane normal; hydrogens on C_i are averaged first
+# C-H association uses following H atoms in input atom order; no distance cutoff
+# Atom names: C32 C33 C34 C35 C36 C37 C38 C39 C310 C311 C312 C313 C314 C315 C316
+#
+# index mean_order std_order n_samples
+      2  -0.032555  0.378890       285
+      3  -0.093215  0.313577       285
+      4  -0.011685  0.319364       285
+      5  -0.004530  0.346193       285
+      6  -0.034065  0.335636       285
+      7  -0.042348  0.373702       285
+      8  -0.041074  0.318968       285
+      9  -0.043877  0.333992       285
+     10  -0.037831  0.351729       285
+     11  -0.083345  0.308261       285
+     12  -0.051214  0.331821       285
+     13  -0.072255  0.336792       285
+     14  -0.038652  0.363293       285
+     15  -0.001432  0.318144       285
+     16  -0.011551  0.339218       285

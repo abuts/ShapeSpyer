@@ -1,0 +1,13 @@
+# Lipid tail order parameter for inner ALL tails # 2
+# Order parameter S = (3/2)cos²θ - 1/2
+# where θ is the angle between tail vector and normal to bilayer
+#
+# frames   mean_order_tail2   std_order_tail2
+#      5          0.516457          0.016334
+#
+# frame   mean_order_tail2   std_order_tail2
+      0          0.499373          0.480572
+      1          0.519416          0.486042
+      2          0.496051          0.493602
+      3          0.536944          0.464545
+      4          0.530500          0.497740

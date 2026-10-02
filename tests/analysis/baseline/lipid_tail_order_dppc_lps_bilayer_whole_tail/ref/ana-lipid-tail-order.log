@@ -1,0 +1,399 @@
+
+INFO: ana_lipid_tails.py.main::
+    Verbose mode is OFF (INFO level)
+
+INFO: ana_lipid_tails.py.main::
+    Specified residue names: ['DPPC', 'ECLI']
+
+INFO: ana_lipid_tails.py.main::
+    Head atom mapping: {'DPPC': 'P', 'ECLI': 'OA6'}
+
+INFO: ana_lipid_tails.py.main::
+    Starting analysis...
+
+INFO: ana_lipid_tails.py.ana_lipid_order::
+    Input trajectory: input.dcd
+
+INFO: ana_lipid_tails.py.ana_lipid_order::
+    Reference structure: ../inputs/DPPC_LPS_bilayer.pdb
+
+INFO: ana_lipid_tails.py.ana_lipid_order::
+    Output prefix: order
+
+INFO: ana_lipid_tails.py.ana_lipid_order::
+    Residues: ['DPPC', 'ECLI']
+
+INFO: ana_lipid_tails.py.ana_lipid_order::
+    Calculation mode: whole tail order evolution
+
+INFO: ana_lipid_tails.py.ana_lipid_order::
+    Head atoms mapping: {'DPPC': 'P', 'ECLI': 'OA6'}
+
+INFO: ana_lipid_tails.py.ana_lipid_order::
+    Tail atom mapping: {'DPPC': ('C216', 'C316'), 'ECLI': ('C312', 'C512')}
+
+INFO: ana_lipid_tails.py.ana_lipid_order::
+    Analysis mode: PLANAR BILAYER
+
+INFO: iotraj.py._read_ref_config::
+    Preparing to read species ['DPPC', 'ECLI'] from file ../inputs/DPPC_LPS_bilayer.pdb ...
+
+INFO: iopdb.py.readInMols::
+    Reading PDB file '../inputs/DPPC_LPS_bilayer.pdb' from line # 0 (file is_open = True)...
+
+INFO: iopdb.py.readInMols::
+    PDB CRYST (dims): 'Vec3[159.583, 161.059, 137.81]'
+
+WARNING! iopdb.py.readInMols::
+    No HEADER/TITLE/REMARK record(s) found in PDB file '../inputs/DPPC_LPS_bilayer.pdb'
+  - The structure is not properly annotated and cannot be included in reproducible workflows!
+
+INFO: iopdb.py.readInMols::
+    File '../inputs/DPPC_LPS_bilayer.pdb' successfully read: lines = 111072, natms = 111071 -> 32540 / 32540, frame = 1
+
+INFO: iotraj.py._read_ref_config::
+    Read in vbox = Vec3[159.583, 161.059, 137.81] based on 
+
+CellParameters(a = 159.583, b = 161.059, c = 137.81; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = True) ...
+
+INFO: iotraj.py._read_ref_config::
+    Read in species ['DPPC', 'ECLI'] : molsinp = 
+[MoleculeSet => { index: 0, name: 'ECLI', type: 'input', mass: 0.0, charge: 0.0, nitems: 50;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] }, MoleculeSet => { index: 1, name: 'DPPC', type: 'input', mass: 0.0, charge: 0.0, nitems: 148;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] }] ...
+
+INFO: iotraj.py._read_ref_config::
+    Elapsed time in setMassElems(): 0.023704051971435547
+
+INFO: iotraj.py._read_ref_config::
+    Elapsed time upon refreshing system: 0.15546703338623047
+
+INFO: iotraj.py._read_ref_config::
+    Read-in cell_params = 
+CellParameters(a = 159.583, b = 161.059, c = 137.81; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = True)
+
+INFO: iotraj.py._read_ref_config::
+    Successfully loaded reference config from ../inputs/DPPC_LPS_bilayer.pdb
+
+INFO: iotraj.py._initialize::
+    DCD header was read, now reading the file...
+
+INFO: iotraj.py._read_frames::
+    Read-in cell_params = 
+CellParameters(a = 91.633, b = 92.466, c = 123.507; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = False)
+
+INFO: iotraj.py._read_frames::
+    Read-in cell_params = 
+CellParameters(a = 91.758, b = 92.593, c = 122.863; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 1.0; populated = False)
+
+INFO: iotraj.py._read_frames::
+    Read-in cell_params = 
+CellParameters(a = 91.623, b = 92.455, c = 123.531; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 2.0; populated = False)
+
+INFO: iotraj.py._read_frames::
+    Read-in cell_params = 
+CellParameters(a = 91.605, b = 92.438, c = 123.394; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 3.0; populated = False)
+
+INFO: ana_lipid_tails.py.ana_lipid_order::
+    Processing frame 0 ...
+
+INFO: ana_lipid_tails.py.find_largest_cluster::
+    Analyzing 198 molecules for largest cluster ...
+
+INFO: protomoleculeset.py.updateRvecs::
+    Undoing PBC for molecules in set 'Solutes': box = Vec3[9.16328506, 9.24658813, 12.35074158] & isMolSetPBC = False & isMolPBC = True
+
+WARNING! ana_lipid_tails.py.find_largest_cluster::
+    No clusters found in molecule set Solutes (or cluster analysis skipped)
+
+INFO: ana_lipid_tails.py.find_largest_cluster::
+    Found largest cluster with 198 molecules
+
+INFO: protomoleculeset.py.updateRvecs::
+    Skipping 'undo PBC' for molecules in set 'Solutes': box = None & isMolSetPBC = False & isMolPBC = False
+
+INFO: ana_lipid_tails.py.ana_lipid_order::
+    Bilayer center of mass at: Vec3[0.01768105, 0.40298521, 1.34049637]
+
+INFO: ana_lipid_tails.py.ana_lipid_order::
+    System translated by Vec3[-0.01768105, -0.40298521, -1.34049637]
+
+INFO: iopdb.py.writeOutMols::
+    output cell: 
+CellParameters(a = 9.163, b = 9.247, c = 12.351; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = False)
+
+INFO: iopdb.py.writeOutMols::
+    output dims: [9.163285064697266, 9.246588134765625, 12.350741577148439, 90.0, 90.0, 90.0]
+
+INFO: iopdb.py.writeOutMols::
+    Writing PDB file 'order_frm0_centered.pdb' from line # 0 ...
+
+INFO: iopdb.py.writeOutMols::
+    File 'order_frm0_centered.pdb' successfully written: lines = 32542 : n_mols = 198 & n_atms = 32540 / 32540
+
+INFO: ana_lipid_tails.py.ana_lipid_order::
+    Frame 0 outer (all): 91 lipids, tail1 order = 0.2070 ± 0.4418, tail2 order = 0.2220 ± 0.4184
+
+INFO: ana_lipid_tails.py.ana_lipid_order::
+    Frame 0 outer (DPPC): 57 lipids, tail1 order = 0.2172 ± 0.4477, tail2 order = 0.2357 ± 0.4248
+
+INFO: ana_lipid_tails.py.ana_lipid_order::
+    Frame 0 outer (ECLI): 34 lipids, tail1 order = 0.1898 ± 0.4313, tail2 order = 0.1990 ± 0.4063
+
+INFO: ana_lipid_tails.py.ana_lipid_order::
+    Frame 0 inner (all): 107 lipids, tail1 order = 0.4865 ± 0.5094, tail2 order = 0.4994 ± 0.4806
+
+INFO: ana_lipid_tails.py.ana_lipid_order::
+    Frame 0 inner (DPPC): 91 lipids, tail1 order = 0.4485 ± 0.5387, tail2 order = 0.4872 ± 0.4918
+
+INFO: ana_lipid_tails.py.ana_lipid_order::
+    Frame 0 inner (ECLI): 16 lipids, tail1 order = 0.7030 ± 0.1717, tail2 order = 0.5688 ± 0.4040
+
+INFO: ana_lipid_tails.py.ana_lipid_order::
+    Frame 0 processed in 1.20780 seconds
+
+INFO: ana_lipid_tails.py.ana_lipid_order::
+    Processing frame 1 ...
+
+INFO: ana_lipid_tails.py.find_largest_cluster::
+    Analyzing 198 molecules for largest cluster ...
+
+INFO: protomoleculeset.py.updateRvecs::
+    Undoing PBC for molecules in set 'Solutes': box = Vec3[9.17584305, 9.2592598, 12.28625488] & isMolSetPBC = False & isMolPBC = True
+
+WARNING! ana_lipid_tails.py.find_largest_cluster::
+    No clusters found in molecule set Solutes (or cluster analysis skipped)
+
+INFO: ana_lipid_tails.py.find_largest_cluster::
+    Found largest cluster with 198 molecules
+
+INFO: protomoleculeset.py.updateRvecs::
+    Skipping 'undo PBC' for molecules in set 'Solutes': box = None & isMolSetPBC = False & isMolPBC = False
+
+INFO: ana_lipid_tails.py.ana_lipid_order::
+    Bilayer center of mass at: Vec3[0.09220237, 0.408696, 1.32479413]
+
+INFO: ana_lipid_tails.py.ana_lipid_order::
+    System translated by Vec3[-0.09220237, -0.408696, -1.32479413]
+
+INFO: ana_lipid_tails.py.ana_lipid_order::
+    Frame 1 outer (all): 92 lipids, tail1 order = 0.1825 ± 0.4427, tail2 order = 0.2105 ± 0.4295
+
+INFO: ana_lipid_tails.py.ana_lipid_order::
+    Frame 1 outer (DPPC): 59 lipids, tail1 order = 0.1849 ± 0.4533, tail2 order = 0.2021 ± 0.4373
+
+INFO: ana_lipid_tails.py.ana_lipid_order::
+    Frame 1 outer (ECLI): 33 lipids, tail1 order = 0.1783 ± 0.4231, tail2 order = 0.2256 ± 0.4147
+
+INFO: ana_lipid_tails.py.ana_lipid_order::
+    Frame 1 inner (all): 106 lipids, tail1 order = 0.5071 ± 0.4875, tail2 order = 0.5194 ± 0.4860
+
+INFO: ana_lipid_tails.py.ana_lipid_order::
+    Frame 1 inner (DPPC): 89 lipids, tail1 order = 0.4705 ± 0.5159, tail2 order = 0.5228 ± 0.4901
+
+INFO: ana_lipid_tails.py.ana_lipid_order::
+    Frame 1 inner (ECLI): 17 lipids, tail1 order = 0.6986 ± 0.2110, tail2 order = 0.5018 ± 0.4638
+
+INFO: ana_lipid_tails.py.ana_lipid_order::
+    Frame 1 processed in 0.74398 seconds
+
+INFO: ana_lipid_tails.py.ana_lipid_order::
+    Processing frame 2 ...
+
+INFO: ana_lipid_tails.py.find_largest_cluster::
+    Analyzing 198 molecules for largest cluster ...
+
+INFO: protomoleculeset.py.updateRvecs::
+    Undoing PBC for molecules in set 'Solutes': box = Vec3[9.16225052, 9.24554367, 12.3531395] & isMolSetPBC = False & isMolPBC = True
+
+WARNING! ana_lipid_tails.py.find_largest_cluster::
+    No clusters found in molecule set Solutes (or cluster analysis skipped)
+
+INFO: ana_lipid_tails.py.find_largest_cluster::
+    Found largest cluster with 198 molecules
+
+INFO: protomoleculeset.py.updateRvecs::
+    Skipping 'undo PBC' for molecules in set 'Solutes': box = None & isMolSetPBC = False & isMolPBC = False
+
+INFO: ana_lipid_tails.py.ana_lipid_order::
+    Bilayer center of mass at: Vec3[0.13417046, 0.43295811, 1.33584981]
+
+INFO: ana_lipid_tails.py.ana_lipid_order::
+    System translated by Vec3[-0.13417046, -0.43295811, -1.33584981]
+
+INFO: ana_lipid_tails.py.ana_lipid_order::
+    Frame 2 outer (all): 94 lipids, tail1 order = 0.2222 ± 0.4248, tail2 order = 0.2176 ± 0.4352
+
+INFO: ana_lipid_tails.py.ana_lipid_order::
+    Frame 2 outer (DPPC): 60 lipids, tail1 order = 0.2331 ± 0.4374, tail2 order = 0.2251 ± 0.4450
+
+INFO: ana_lipid_tails.py.ana_lipid_order::
+    Frame 2 outer (ECLI): 34 lipids, tail1 order = 0.2030 ± 0.4008, tail2 order = 0.2043 ± 0.4170
+
+INFO: ana_lipid_tails.py.ana_lipid_order::
+    Frame 2 inner (all): 104 lipids, tail1 order = 0.4901 ± 0.5067, tail2 order = 0.4961 ± 0.4936
+
+INFO: ana_lipid_tails.py.ana_lipid_order::
+    Frame 2 inner (DPPC): 88 lipids, tail1 order = 0.4557 ± 0.5338, tail2 order = 0.4937 ± 0.5069
+
+INFO: ana_lipid_tails.py.ana_lipid_order::
+    Frame 2 inner (ECLI): 16 lipids, tail1 order = 0.6794 ± 0.2433, tail2 order = 0.5091 ± 0.4125
+
+INFO: ana_lipid_tails.py.ana_lipid_order::
+    Frame 2 processed in 0.74254 seconds
+
+INFO: ana_lipid_tails.py.ana_lipid_order::
+    Processing frame 3 ...
+
+INFO: ana_lipid_tails.py.find_largest_cluster::
+    Analyzing 198 molecules for largest cluster ...
+
+INFO: protomoleculeset.py.updateRvecs::
+    Undoing PBC for molecules in set 'Solutes': box = Vec3[9.16051788, 9.24379501, 12.33944244] & isMolSetPBC = False & isMolPBC = True
+
+WARNING! ana_lipid_tails.py.find_largest_cluster::
+    No clusters found in molecule set Solutes (or cluster analysis skipped)
+
+INFO: ana_lipid_tails.py.find_largest_cluster::
+    Found largest cluster with 198 molecules
+
+INFO: protomoleculeset.py.updateRvecs::
+    Skipping 'undo PBC' for molecules in set 'Solutes': box = None & isMolSetPBC = False & isMolPBC = False
+
+INFO: ana_lipid_tails.py.ana_lipid_order::
+    Bilayer center of mass at: Vec3[0.16439836, 0.49051541, 1.33729876]
+
+INFO: ana_lipid_tails.py.ana_lipid_order::
+    System translated by Vec3[-0.16439836, -0.49051541, -1.33729876]
+
+INFO: ana_lipid_tails.py.ana_lipid_order::
+    Frame 3 outer (all): 92 lipids, tail1 order = 0.1889 ± 0.4276, tail2 order = 0.1996 ± 0.4449
+
+INFO: ana_lipid_tails.py.ana_lipid_order::
+    Frame 3 outer (DPPC): 58 lipids, tail1 order = 0.2140 ± 0.4490, tail2 order = 0.2077 ± 0.4550
+
+INFO: ana_lipid_tails.py.ana_lipid_order::
+    Frame 3 outer (ECLI): 34 lipids, tail1 order = 0.1459 ± 0.3848, tail2 order = 0.1859 ± 0.4269
+
+INFO: ana_lipid_tails.py.ana_lipid_order::
+    Frame 3 inner (all): 106 lipids, tail1 order = 0.4810 ± 0.4893, tail2 order = 0.5369 ± 0.4645
+
+INFO: ana_lipid_tails.py.ana_lipid_order::
+    Frame 3 inner (DPPC): 90 lipids, tail1 order = 0.4353 ± 0.5101, tail2 order = 0.5229 ± 0.4871
+
+INFO: ana_lipid_tails.py.ana_lipid_order::
+    Frame 3 inner (ECLI): 16 lipids, tail1 order = 0.7382 ± 0.2118, tail2 order = 0.6157 ± 0.2965
+
+INFO: ana_lipid_tails.py.ana_lipid_order::
+    Frame 3 processed in 0.74405 seconds
+
+INFO: ana_lipid_tails.py.ana_lipid_order::
+    Processing frame 4 ...
+
+INFO: ana_lipid_tails.py.find_largest_cluster::
+    Analyzing 198 molecules for largest cluster ...
+
+INFO: protomoleculeset.py.updateRvecs::
+    Undoing PBC for molecules in set 'Solutes': box = Vec3[9.15150299, 9.23469849, 12.3927536] & isMolSetPBC = False & isMolPBC = True
+
+WARNING! ana_lipid_tails.py.find_largest_cluster::
+    No clusters found in molecule set Solutes (or cluster analysis skipped)
+
+INFO: ana_lipid_tails.py.find_largest_cluster::
+    Found largest cluster with 198 molecules
+
+INFO: protomoleculeset.py.updateRvecs::
+    Skipping 'undo PBC' for molecules in set 'Solutes': box = None & isMolSetPBC = False & isMolPBC = False
+
+INFO: ana_lipid_tails.py.ana_lipid_order::
+    Bilayer center of mass at: Vec3[0.13061748, 0.43395924, 1.30686345]
+
+INFO: ana_lipid_tails.py.ana_lipid_order::
+    System translated by Vec3[-0.13061748, -0.43395924, -1.30686345]
+
+INFO: iopdb.py.writeOutMols::
+    output cell: 
+CellParameters(a = 9.152, b = 9.235, c = 12.393; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = False)
+
+INFO: iopdb.py.writeOutMols::
+    output dims: [9.151502990722657, 9.234698486328126, 12.392753601074219, 90.0, 90.0, 90.0]
+
+INFO: iopdb.py.writeOutMols::
+    Writing PDB file 'order_frm4_centered.pdb' from line # 0 ...
+
+INFO: iopdb.py.writeOutMols::
+    File 'order_frm4_centered.pdb' successfully written: lines = 32542 : n_mols = 198 & n_atms = 32540 / 32540
+
+INFO: ana_lipid_tails.py.ana_lipid_order::
+    Frame 4 outer (all): 96 lipids, tail1 order = 0.1791 ± 0.4210, tail2 order = 0.1960 ± 0.4491
+
+INFO: ana_lipid_tails.py.ana_lipid_order::
+    Frame 4 outer (DPPC): 62 lipids, tail1 order = 0.1992 ± 0.4485, tail2 order = 0.2304 ± 0.4550
+
+INFO: ana_lipid_tails.py.ana_lipid_order::
+    Frame 4 outer (ECLI): 34 lipids, tail1 order = 0.1425 ± 0.3628, tail2 order = 0.1333 ± 0.4312
+
+INFO: ana_lipid_tails.py.ana_lipid_order::
+    Frame 4 inner (all): 102 lipids, tail1 order = 0.4934 ± 0.4969, tail2 order = 0.5305 ± 0.4977
+
+INFO: ana_lipid_tails.py.ana_lipid_order::
+    Frame 4 inner (DPPC): 86 lipids, tail1 order = 0.4462 ± 0.5164, tail2 order = 0.5122 ± 0.5177
+
+INFO: ana_lipid_tails.py.ana_lipid_order::
+    Frame 4 inner (ECLI): 16 lipids, tail1 order = 0.7472 ± 0.2538, tail2 order = 0.6291 ± 0.3570
+
+INFO: ana_lipid_tails.py.ana_lipid_order::
+    Frame 4 processed in 1.24229 seconds
+
+INFO: ana_lipid_tails.py.ana_lipid_order::
+    Writing aggregate statistics (all residues)...
+
+INFO: ana_lipid_tails.py.write_output_files::
+    Saved order_outer_tail1_order.dat
+
+INFO: ana_lipid_tails.py.write_output_files::
+    Saved order_outer_tail2_order.dat
+
+INFO: ana_lipid_tails.py.write_output_files::
+    Saved order_inner_tail1_order.dat
+
+INFO: ana_lipid_tails.py.write_output_files::
+    Saved order_inner_tail2_order.dat
+
+INFO: ana_lipid_tails.py.ana_lipid_order::
+    Writing statistics for residue DPPC...
+
+INFO: ana_lipid_tails.py.write_output_files::
+    Saved order_DPPC_outer_tail1_order.dat
+
+INFO: ana_lipid_tails.py.write_output_files::
+    Saved order_DPPC_outer_tail2_order.dat
+
+INFO: ana_lipid_tails.py.write_output_files::
+    Saved order_DPPC_inner_tail1_order.dat
+
+INFO: ana_lipid_tails.py.write_output_files::
+    Saved order_DPPC_inner_tail2_order.dat
+
+INFO: ana_lipid_tails.py.ana_lipid_order::
+    Writing statistics for residue ECLI...
+
+INFO: ana_lipid_tails.py.write_output_files::
+    Saved order_ECLI_outer_tail1_order.dat
+
+INFO: ana_lipid_tails.py.write_output_files::
+    Saved order_ECLI_outer_tail2_order.dat
+
+INFO: ana_lipid_tails.py.write_output_files::
+    Saved order_ECLI_inner_tail1_order.dat
+
+INFO: ana_lipid_tails.py.write_output_files::
+    Saved order_ECLI_inner_tail2_order.dat
+
+INFO: ana_lipid_tails.py.ana_lipid_order::
+    Analysis complete: processed 5 frames
+
+INFO: ana_lipid_tails.py.main::
+    Analysis finished!

@@ -1,0 +1,22 @@
+# S_CC lipid tail order profile for inner DPPC tail 2
+# Values are pooled averages over all analyzed lipids in all included trajectory frames
+# frames_included 5
+# Carbon paths are reconstructed from explicit topology bonds
+# S = (3 cos(theta)^2 - 1) / 2
+# theta is defined by the C_(i-1)--C_(i+1) director and the membrane normal
+# Atom names: C33 C34 C35 C36 C37 C38 C39 C310 C311 C312 C313 C314 C315
+#
+# index mean_order std_order n_samples
+      2   0.301365  0.479383       453
+      3   0.391096  0.451720       453
+      4   0.357272  0.480075       453
+      5   0.413808  0.475033       453
+      6   0.342421  0.481919       453
+      7   0.411876  0.471711       453
+      8   0.317736  0.496466       453
+      9   0.317458  0.502415       453
+     10   0.338549  0.493763       453
+     11   0.338560  0.476676       453
+     12   0.328075  0.466162       453
+     13   0.297438  0.465455       453
+     14   0.251727  0.485819       453

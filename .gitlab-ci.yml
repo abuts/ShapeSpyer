@@ -118,7 +118,7 @@ bench:
     - echo "Acceptance tests (bench) ..."
     - cd bench
     - echo "Now in '$(pwd)' ..."
-    - ./do_tests.bsh -d 'NAMD:SDS:CTA:PDB:CONFIG-dlp:FIELD-dlm:CG'
+    - ./do_tests.bsh -d 'CG:NAMD:SDS:CTA:PDB:CONFIG-dlp:FIELD-dlm'
     - cd ../
   artifacts:
     when: on_failure # always  # <-- Forces upload on both success and failure

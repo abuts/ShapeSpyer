@@ -121,6 +121,7 @@ bench:
     - ./do_tests.bsh -d 'NAMD:SDS:CTA:PDB:CONFIG-dlp:FIELD-dlm:CG'
     - cd ../
   artifacts:
+    when: on_failure # always  # <-- Forces upload on both success and failure
     paths:
       - "bench/*/*txt"
       - "bench/*/fail*"

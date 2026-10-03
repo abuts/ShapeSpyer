@@ -23,8 +23,8 @@ default:
 
 stages:
  - heartbeat
- - test
  - bench
+ - test
  - versioning
  - build
  - release

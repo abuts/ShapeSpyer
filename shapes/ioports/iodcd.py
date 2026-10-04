@@ -126,14 +126,14 @@ class DCDFile(ioFile):
             DCDFile._warning_shown = True
 
         if self._ext != ".dcd":
-            err_msg = f"Wrong extension '{self._ext}' for DCD file '{self._fname}'"
-            logger.error(err_msg)
-            raise ValueError(err_msg)
+            logger.error(f"Wrong extension '{self._ext}' for DCD file '{self._fname}' - "
+                         "FULL STOP!!!")
+            sys.exit(1)
 
         if self._fmode not in ["r", "w", "a"]:
-            err_msg = f"Oops! Unknown mode '{self._fmode}' for file '{self._fname}'"
-            logger.error(err_msg)
-            raise ValueError(err_msg)
+            logger.error(f"Oops! Unknown mode '{self._fmode}' "
+                         f"for file '{self._fname}' - FULL STOP!!!")
+            sys.exit(1)
 
         self.read_trajectory()
     # end of __init__()
@@ -308,10 +308,11 @@ class DCDFile(ioFile):
             logger.info(f"Ready for reading DCD file '{self._fname}' ...")
 
         if not self.is_rmode():
-            err_msg = (f"Oops! Wrong mode '{self._fmode}' (file in rmode = {self._is_rmode}) "
-                       f"for reading file '{self._fname}'")
-            logger.error(err_msg)
-            raise ValueError(err_msg)
+            logger.error(
+                f"Oops! Wrong mode '{self._fmode}' (file in rmode = {self._is_rmode}) "
+                f"for reading file '{self._fname}' - FULL STOP!!!"
+            )
+            sys.exit(1)
 
         logger.info(
             f"Reading DCD file '{self._fname}' "

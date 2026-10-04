@@ -80,12 +80,12 @@ class FIELDFile(ioFile):
         self._lfrm = 0
         self._remark = ''
         if self._fmode not in ['r','w','a']:
-            err_msg = f"Oops! Unknown mode '{self._fmode}' for file '{self._fname}'"
-            logger.error(err_msg)
-            raise ValueError(err_msg)
+            logger.error(f"Oops! Unknown mode '{self._fmode}' "
+                         f"for file '{self._fname}' - FULL STOP!!!")
+            sys.exit(1)
 
     # def readInMols(self, rems=None, mols=None, dims=None, resnames=(), lenscale=0.1):
-    def readInMols(self, inp_data: dict = None, is_close: bool = True) -> bool:
+    def readInMols(self, inp_data: dict = None, is_close: bool = True) -> None:
 
         # note lenscale is scaling factor to convert distances to nm
         # (set to 0.1 by default for DL_POLY to convert from angstroms,
@@ -124,10 +124,10 @@ class FIELDFile(ioFile):
             self.open(fmode='r')
             logger.info(f"Ready for reading FIELD file '{self._fname}' ...")
         if not self.is_rmode():
-            err_msg = (f"Oops! Wrong mode '{self._fmode}' (file in rmode = {self._is_rmode}) "
-                       f"for reading file '{self._fname}'")
-            logger.error(err_msg)
-            raise ValueError(err_msg)
+            logger.error(
+                f"Oops! Wrong mode '{self._fmode}' (file in rmode = {self._is_rmode}) "
+                f"for reading file '{self._fname}' - FULL STOP!!!")
+            sys.exit(1)
 
         logger.info(
             f"Reading FIELD file '{self._fname}' "
@@ -184,10 +184,9 @@ class FIELDFile(ioFile):
             logger.info("FIELD file formatted for DL_MESO - using molecular coordinates "
                         "supplied")
         else:
-            err_msg = (f"FIELD file formatted for DL_POLY, would need CONFIG file for "
-                       f"molecular coordinates: '{self._fname}'")
-            logger.error(err_msg)
-            raise ValueError(err_msg)
+            logger.error("FIELD file formatted for DL_POLY, would need CONFIG file for "
+                         "molecular coordinates - FULL STOP!!!")
+            sys.exit(1)
 
         # first find particle/bead definitions to identify available
         # species and get hold of masses and charges for assignment in molecules
@@ -261,10 +260,10 @@ class FIELDFile(ioFile):
                             # check particle name corresponds with available species
                             # and find mass and charge for particle (to assign with position)
                             if aname not in speciesnames:
-                                err_msg = (f"Read-in molecule {resnm}, unknown particle type "
-                                           f"'{aname}' found in '{self._fname}'")
-                                logger.error(err_msg)
-                                raise ValueError(err_msg)
+                                logger.error(f"Read-in molecule {resnm}, unknown "
+                                             f"particle type '{aname}' found "
+                                             "- FULL STOP!!!")
+                                sys.exit(2)
                             else:
                                 ind = speciesnames.index(aname)
                                 mass = species[ind][1]
@@ -314,10 +313,9 @@ class FIELDFile(ioFile):
 
         if resname != 'ALL' and mspec<mres:
                 ierr = 1
-                err_msg = (f"Oops! Could not find all '{mres}' molecule types in FIELD file "
-                           f"'{self._fname}'")
-                logger.error(err_msg)
-                raise ValueError(err_msg)
+                logger.error(f"Oops! Could not find all '{mres}' "
+                             "molecule types in FIELD file - FULL STOP!!!")
+                sys.exit(4)
 
         # put in largest available dims size for molecules
 

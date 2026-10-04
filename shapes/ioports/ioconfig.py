@@ -38,8 +38,7 @@ __version__ = "0.2.0 (Beta)"
 # TODO: comments must be meaningful and start with '# ' (hash symbol followed by a space)
 # TODO: insightful, especially lengthy, comments must be prefixed by develoer's initials as follows:
 import logging
-
-import numpy as np
+import sys
 
 from shapes.basics.globals import TINY
 from shapes.ioports.iofiles import ioFile
@@ -70,14 +69,16 @@ class CONFIGFile(ioFile):
         self._lfrm = 0
         self._remark = ""
         if self._fmode not in ["r", "w", "a"]:
-            err_msg = f"Oops! Unknown mode '{self._fmode}' for file '{self._fname}'"
-            logger.error(err_msg)
-            raise ValueError(err_msg)
+            logger.error(
+                f"Oops! Unknown mode '{self._fmode}' "
+                f"for file '{self._fname}' - FULL STOP!!!"
+            )
+            sys.exit(1)
 
     # end of __init__()
 
     # def readInMols(self, rems=None, mols=None, dims=None, mol_name=(), lenscale=0.1):
-    def readInMols(self, inp_data: dict = None, is_close: bool = True) -> bool:
+    def readInMols(self, inp_data: dict = None, is_close: bool = True) -> None:
 
         # note lenscale is scaling factor to convert distances to nm
         # (set to 0.1 by default for DL_POLY to convert from angstroms,
@@ -117,14 +118,15 @@ class CONFIGFile(ioFile):
             self.open(fmode="r")
             logger.debug(f"Ready for reading CONFIG file '{self._fname}' ...")
         if not self.is_rmode():
-            err_msg = (f"Oops! Wrong mode '{self._fmode}' (file in rmode = {self._is_rmode}) "
-                       f"for reading file '{self._fname}'")
-            logger.error(err_msg)
-            raise ValueError(err_msg)
+            logger.error(
+                f"Oops! Wrong mode '{self._fmode}' "
+                f"(file in rmode = {self._is_rmode}) for reading file "
+                f"'{self._fname}' - FULL STOP!!!"
+            )
+            sys.exit(1)
         if self._fio is None:
-            err_msg = f"_fio attribute was not defined for file '{self._fname}'"
-            logger.error(err_msg)
-            raise RuntimeError(err_msg)
+            logger.error("_fio attribute was not defined")
+            sys.exit(1)
 
         logger.info(
             f"Reading CONFIG file '{self._fname}' "
@@ -160,16 +162,16 @@ class CONFIGFile(ioFile):
             if len(words) > 2:
                 natms = int(words[2])
             else:
-                err_msg = (f"no number of atoms/particles found in '{self._fname}' "
-                           f"(line {self._lnum})")
-                logger.error(err_msg)
-                raise ValueError(err_msg)
+                logger.error(
+                    "no number of atoms/particles found - FULL STOP!!!"
+                )
+                sys.exit(2)
 
         else:
-            err_msg = (f"no information level or boundary conditions found in '{self._fname}' "
-                       f"(line {self._lnum})")
-            logger.error(err_msg)
-            raise ValueError(err_msg)
+            logger.error(
+                "no information level or boundary conditions found - FULL STOP!!!"
+            )
+            sys.exit(2)
 
         # if boundary condition != 0, next three lines
         # give dims dimensions as vectors - assume
@@ -279,8 +281,6 @@ class CONFIGFile(ioFile):
                 f"lines = {str(self._lnum)} & natms = {str(natms)}"
             )
 
-        if is_close:
-            self.close()
         return ierr == 0
 
     # def writeOutMols(self, rems, dims, mols):
@@ -302,13 +302,14 @@ class CONFIGFile(ioFile):
             self.open(fmode="w")
             logger.debug(f"Ready for writing CONFIG file '{self._fname}' ...")
         if not self._is_wmode:
-            err_msg = f"Oops! Wrong mode '{self._fmode}' for writing file '{self._fname}'"
-            logger.error(err_msg)
-            raise ValueError(err_msg)
+            logger.error(
+                f"Oops! Wrong mode '{self._fmode}' "
+                f"for writing file '{self._fname}' - FULL STOP!!!"
+            )
+            sys.exit(1)
         if self._fio is None:
-            err_msg = f"_fio attribute was not defined for file '{self._fname}'"
-            logger.error(err_msg)
-            raise RuntimeError(err_msg)
+            logger.error("_fio attribute was not defined")
+            sys.exit(1)
 
         logger.info(f"Writing CONFIG file '{self._fname}' ...")
 

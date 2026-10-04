@@ -129,15 +129,18 @@ class HISTORYFile(ioFile):
         # Either check extension or name includes 'HISTORY'
 
         if "HISTORY" not in self._fname and (self._ext != ".dlp" and self._ext != ".dlm"):
-            err_msg = (f"Wrong extension '{self._ext}' or file name for HISTORY file "
-                       f"'{self._fname}'")
-            logger.error(err_msg)
-            raise ValueError(err_msg)
+            logger.warning(
+                f"Wrong extension '{self._ext}' or file name for HISTORY file"
+                f" '{self._fname}' - FULL STOP!!!"
+            )
+            sys.exit(1)
 
         if self._fmode not in ["r", "w", "a"]:
-            err_msg = f"Oops! Unknown mode '{self._fmode}' for file '{self._fname}'"
-            logger.error(err_msg)
-            raise ValueError(err_msg)
+            logger.warning(
+                f"Oops! Unknown mode '{self._fmode}' for file '{self._fname}' - "
+                "FULL STOP!!!"
+            )
+            sys.exit(1)
 
         self.read_trajectory()
     # end of __init__()
@@ -326,10 +329,11 @@ class HISTORYFile(ioFile):
             )
 
         if not self.is_rmode():
-            err_msg = (f"Oops! Wrong mode '{self._fmode}' (file in rmode = {self._is_rmode}) "
-                       f"for reading file '{self._fname}'")
-            logger.error(err_msg)
-            raise ValueError(err_msg)
+            logger.warning(
+                f"Oops! Wrong mode '{self._fmode}' (file in rmode = "
+                f"{self._is_rmode}) for reading file '{self._fname}' - FULL STOP!!!"
+            )
+            sys.exit(1)
 
         logger.info(
             f"Reading HISTORY file '{self._fname}' "
@@ -365,9 +369,11 @@ class HISTORYFile(ioFile):
 
             endcheck = struct.unpack(intread, self.input_file.read(4))[0]
             if (endcheck != HISTORYConstants.EXPECTED_ENDIAN_VALUE):
-                err_msg = f"Oops! Unrecognised endianness for reading file '{self._fname}'"
-                logger.error(err_msg)
-                raise ValueError(err_msg)
+                logger.warning(
+                    f"Oops! Unrecognised endianness "
+                    f"for reading file '{self._fname}' - FULL STOP!!!"
+                )
+                sys.exit(1)
 
             bytes_float = struct.unpack(intread, self.input_file.read(4))[0]
             if self._is_single_prec == None:
@@ -377,7 +383,7 @@ class HISTORYFile(ioFile):
             if (self._file_size > os.path.getsize(self._fname)):
                 logger.warning(
                     f"Oops! Actual size of file '{self._fname}' less than "
-                    "specified value and likely incomplete or corrupted"
+                    "specified value and likely incomplete or corrupted - FULL STOP!!!"
                 )
             elif (self._file_size < os.path.getsize(self._fname)):
                 logger.warning(
@@ -477,9 +483,11 @@ class HISTORYFile(ioFile):
             data = list(map(int, line.split()))
 
             if len(data) != 5:
-                err_msg = f"Oops! Cannot read correct information from file '{self._fname}'"
-                logger.error(err_msg)
-                raise ValueError(err_msg)
+                logger.error(
+                    f"Oops! Cannot read correct "
+                    f"information from file '{self._fname}' - FULL STOP!!!"
+                )
+                sys.exit(1)
 
             self._trajectory_key = data[0]
             self._boundary_key = data[1]

@@ -238,7 +238,6 @@ class TopIndices(TopProperty):
     fprm: tuple [float, ...] | None = None # function parameters
     name: str = ""  # hyphen-delimited atom names
     type: str = ""  # hyphen-delimited atom types
-    comment: str = ""  # inline comment, excluding the leading semicolon
 
     def __setattr__(self, prop: str, val: any) -> None:
         if prop == "indx":
@@ -559,7 +558,7 @@ class Topology(ioFile, ABC):
     def dihedrals(self, vangles: list[TopIndices] | list[dict]) -> None:
         """Set dihedrals list."""
         if self.is_valid_indx_list(vangles, 4):
-            self.parameters.dihedrals = vangles
+            self.parameters.angles = vangles
 
     @property
     #def impropers(self) -> list[dict]:
@@ -571,7 +570,7 @@ class Topology(ioFile, ABC):
     def impropers(self, vangles: list[TopIndices] | list[dict]) -> None:
         """Set impropers list."""
         if self.is_valid_indx_list(vangles, 4):
-            self.parameters.impropers = vangles
+            self.parameters.angles = vangles
 
     def is_valid_indx_list(self,
                            props: list[TopIndices] | list[dict],
@@ -579,8 +578,7 @@ class Topology(ioFile, ABC):
         is_valid = ( isinstance(props, list) and len(props) > 0 )
         if is_valid:
             for vprop in props:
-                if (isinstance(vprop, dict) and
-                    is_valid_dict_for_cls(TopIndices, vprop, optional=["comment"])):
+                if isinstance(vprop, dict) and is_valid_dict_for_cls(TopIndices, vprop):
                     vprop = TopIndices(**vprop)
                 if not self.is_valid_indx_set(vprop, nidx):
                     is_valid = False
@@ -706,13 +704,6 @@ class ITPTopology(Topology):
     """
     PROPERDIHS = (1,3,5,8,9,10,11)
     IMPROPDIHS = (2,4)
-    READ_SECTIONS = frozenset({
-        "moleculetype",
-        "atoms",
-        "bonds",
-        "angles",
-        "dihedrals",
-    })
 
     def __init__(self, fpath: str | Path | None = None, mode: str = "r"):
         """
@@ -779,23 +770,10 @@ class ITPTopology(Topology):
                 if not line or line.startswith(";"):
                     continue
 
-                # A preprocessor directive interrupts the currently open
-                # section.  Do not resume it after (for example) #endif;
-                # wait for another recognized section header instead.
-                if line.startswith("#"):
-                    current_section = ""
-                    continue
-
                 # Check for section headers
                 if line.startswith("["):
-                    section_name = line.strip("[]").strip()
-                    current_section = (
-                        section_name if section_name in self.READ_SECTIONS else ""
-                    )
+                    current_section = line.strip("[]").strip()
                     if current_section == "dihedrals": count_dihsec +=1
-                    continue
-
-                if not current_section:
                     continue
 
                 # Parse different sections
@@ -817,8 +795,7 @@ class ITPTopology(Topology):
                 elif current_section == "angles":
                     try:
                         self._parse_indices(line,
-                                            self.parameters.angles, 3,
-                                            max_fields=8)
+                                            self.parameters.angles, 3)
                     except ValueError as ve:
                         logger.warning(f"ValueError processing section "
                               f"{current_section}: {ve}")
@@ -826,8 +803,7 @@ class ITPTopology(Topology):
                 elif current_section == "dihedrals":
                     try:
                         self._parse_indices(line,
-                                            self.parameters.dihedrals, 4,
-                                            max_fields=8)
+                                            self.parameters.dihedrals, 4)
                     except ValueError as ve:
                         logger.warning(f"ValueError processing section "
                               f"{current_section} {count_dihsec}: {ve}")
@@ -864,12 +840,8 @@ class ITPTopology(Topology):
                     dihedrals.append(dih)
             if len(dihedrals) > 0:
                 self.dihedrals = dihedrals
-            else:
-                self.parameters.dihedrals = []
             if len(impropers) > 0:
                 self.impropers = impropers
-            else:
-                self.parameters.impropers = []
     # end of ITPTopology.read()
 
     def _parse_moleculetype(self, line: str) -> None:
@@ -955,8 +927,7 @@ class ITPTopology(Topology):
     def _parse_indices(self,
                        line: str = "",
                        container: list[TopIndices] = None,
-                       nids: int = 0,
-                       max_fields: int = None,
+                       nids: int = 0
                        ) -> None:
         """
         Parse sets of indices from either of ITP sections:
@@ -972,9 +943,6 @@ class ITPTopology(Topology):
         nids : int
             Expected number of indices on the input line to fill in
             `indx` field in `TopIndices` objects
-        max_fields : int, optional
-            Maximum number of numerical fields before an inline comment.  If
-            omitted, retain the historical limit based on ``nids``.
 
         Raises
         ------
@@ -986,26 +954,24 @@ class ITPTopology(Topology):
         Format: ai aj [ak [al] ] func mean force_const1 [force_const2]
         """
 
-        data, separator, inline_comment = line.partition(";")
-        parts = data.split()
-        comment = inline_comment.strip() if separator else ""
+        parts = line.split()
         MIN_FIELDS = nids + 1
         if MIN_FIELDS > len(parts):
             raise OSError(f"Too few entries on the input line '{line}' "
                           f"({len(parts)} < {nids+1}\n")
-        if max_fields is None:
-            max_fields = nids + 3
-            if nids > 3:
-                max_fields += 1
-        if len(parts) > max_fields:
-            raise OSError(f"Too many entries on the input line '{line}' "
-                          f"({len(parts)} > {max_fields} )\n")
+        MAX_FIELDS = nids + 3
+        if nids > 3:
+            MAX_FIELDS += 1
+        if len(parts) > MAX_FIELDS and parts[MAX_FIELDS][0] != ";":
+                raise OSError(f"Too many entries on the input line '{line}' "
+                              f"({len(parts)} > {MAX_FIELDS} )\n")
 
         # Convert 1-based index to 0-based
         indices = [int(idx) - 1 for idx in parts[:MIN_FIELDS-1]]
         fparams = [int(parts[nids])]
         if len(parts) > MIN_FIELDS:
             for p in parts[MIN_FIELDS:]:
+                if p[0] == ";" : break
                 fparams.append(float(p))
 
         names = [self.parameters.atoms[idx].name for idx in indices]
@@ -1018,8 +984,7 @@ class ITPTopology(Topology):
                     func = fparams[0],
                     fprm = tuple(fparams[1:]),
                     name = "-".join(names),
-                    type = "-".join(types),
-                    comment = comment,
+                    type = "-".join(types)
                 )
             )
             # print(f"Added: {container[-1]} (nids = {nids})")
@@ -1168,14 +1133,11 @@ class ITPTopology(Topology):
         self._fio.write("\n")
     # end of ITPTopology._write_atoms()
 
-    def _fparams_str(self, func: int = -1, fparams: tuple = None,
-                     comment: str = "") -> str:
+    def _fparams_str(self, func: int = -1, fparams: tuple = None) -> str:
         fline = f"{func:>3} "
         if fparams and isinstance(fparams, tuple):
             for p in fparams:
-                fline += f" {p:>10.4f}"
-        if comment:
-            fline += f" ; {comment}"
+                fline += "".join('{:>10.4f}'.format(p))
         fline += "\n"
         return fline
 
@@ -1199,7 +1161,7 @@ class ITPTopology(Topology):
                 indx_line = ""
                 for idx in item["indx"]:
                     indx_line += f"{idx + 1:>{COL_WIDTH}d} "
-                indx_line += self._fparams_str(item.func, item.fprm, item.comment)
+                indx_line += self._fparams_str(item.func, item.fprm)
             else:
                 raise IndexError(f"Invalid index range: {len(item['indx'])} =/= {nids}")
 
@@ -1226,7 +1188,7 @@ class ITPTopology(Topology):
                     raise ValueError(f"Invalid bond: {bond.name}\n")
 
                 bond_line = (f"{idx1+1:>{COL_WIDTH}d} {idx2+1:>{COL_WIDTH}d} "
-                             + self._fparams_str(bond.func, bond.fprm, bond.comment))
+                             + self._fparams_str(bond.func, bond.fprm))
 
                 self._fio.write(bond_line)
             else:
@@ -1248,7 +1210,7 @@ class ITPTopology(Topology):
             idx1, idx2, idx3 =  angle.indx
 
             angle_line = (f"{idx1+1:>{COL_WIDTH}d} {idx2+1:>{COL_WIDTH}d} {idx3+1:>{COL_WIDTH}d} "
-                          + self._fparams_str(angle.func, angle.fprm, angle.comment))
+                          + self._fparams_str(angle.func, angle.fprm))
 
             self._fio.write(angle_line)
         self._fio.write("\n")
@@ -1271,8 +1233,7 @@ class ITPTopology(Topology):
 
             angle_line = (f"{idx1+1:>{COL_WIDTH}d} {idx2+1:>{COL_WIDTH}d} "
                           f"{idx3+1:>{COL_WIDTH}d} {idx4+1:>{COL_WIDTH}d} "
-                          + self._fparams_str(dihedral.func, dihedral.fprm,
-                                              dihedral.comment))
+                          + self._fparams_str(dihedral.func, dihedral.fprm))
 
             self._fio.write(angle_line)
         self._fio.write("\n")
@@ -1300,8 +1261,7 @@ class ITPTopology(Topology):
 
             angle_line = (f"{idx1+1:>{COL_WIDTH}d} {idx2+1:>{COL_WIDTH}d} "
                           f"{idx3+1:>{COL_WIDTH}d} {idx4+1:>{COL_WIDTH}d} "
-                           + self._fparams_str(improper.func, improper.fprm,
-                                               improper.comment))
+                          + self._fparams_str(improper.func, improper.fprm))
 
             self._fio.write(angle_line)
         self._fio.write("\n")

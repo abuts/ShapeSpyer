@@ -35,6 +35,7 @@ __version__ = "0.2.0 (Beta)"
 # TODO: insightful, especially lengthy, comments must be prefixed by develoer's initials as follows:
 
 import os
+import sys
 #import time
 
 # AB: what is good about using Path rather than os.path?
@@ -76,9 +77,11 @@ class ioFile(object):
 
     def open(self, fmode: str = "r"):
         if fmode not in ["r", "w", "a", "rb", "wb", "ab"]:
-            err_msg = f"Oops! Unknown mode '{fmode}' while trying to open file '{self._fname}'"
-            logger.error(err_msg)
-            raise ValueError(err_msg)
+            logger.error(
+                f"Oops! Unknown mode '{fmode}' "
+                f"while trying to open file '{self._fname}' - FULL STOP!!!"
+            )
+            sys.exit(1)
         if self._is_open:
             logger.warning(
                 f"Reopening I/O file '{self._fname}' in '{fmode}' mode ..."
@@ -89,37 +92,45 @@ class ioFile(object):
                 self._fio = open(self._fname, fmode)
             else:
                 self._fio = open(self._fname, fmode, encoding="utf-8")
-        except OSError as err:
-            err_msg = f"Oops! Could not open file '{self._fname}' in mode '{fmode}'"
-            logger.error(err_msg)
-            raise OSError(err_msg) from err
-        except Exception as err:
-            logger.exception(err)
-            err_msg = f"Oops! Unknown error while opening file '{self._fname}' in mode '{fmode}'"
-            logger.error(err_msg)
-            raise RuntimeError(err_msg) from err
+        except (IOError, EOFError):
+            logger.error(
+                f"Oops! Could not open file '{self._fname}'"
+                f" in mode '{fmode}' - FULL STOP!!!"
+            )
+            sys.exit(2)
+        except Exception as e:
+            logger.exception(e)
+            logger.error(
+                f"Oops! Unknown error while opening file '{self._fname}' "
+                f"in mode '{fmode}' - FULL STOP!!!"
+            )
+            sys.exit(3)
         self._is_open = True
         self._fmode = fmode
-        if self._fmode[0] == "r":
+        if self._fmode == "r":
             self._is_rmode = True
-        elif self._fmode[0] == "w":
+        elif self._fmode == "w":
             self._is_wmode = True
-        elif self._fmode[0] == "a":
+        elif self._fmode == "a":
             self._is_amode = True
         else:
-            err_msg = f"Oops! Unknown mode '{self._fmode}' for file '{self._fname}' upon opening"
-            logger.error(err_msg)
-            raise ValueError(err_msg)
+            logger.error(
+                f"Oops! Unknown mode '{self._fmode}' "
+                f"for file '{self._fname}' upon opening - FULL STOP!!!"
+            )
+            sys.exit(1)
 
     # end of open()
 
     def read(self, *args, **keys):
-        if self._fio and self.is_rmode():
+        if self._fio and self._is_rmode():
             return self._fio.read(*args, **keys).split("\n")
         else:
-            err_msg = f"Oops! File '{self._fname}' is not open for reading"
-            logger.error(err_msg)
-            raise ValueError(err_msg)
+            logger.error(
+                f"Oops! File '{self._fname}' is not open for reading - FULL STOP!!!"
+            )
+            sys.exit(1)
+        return ""
 
     def is_open(self):
         return self._is_open

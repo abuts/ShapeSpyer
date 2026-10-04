@@ -35,6 +35,7 @@ __version__ = "0.2.0 (Beta)"
 # TODO: insightful, especially lengthy, comments must be prefixed by develoer's initials as follows:
 
 import logging
+import sys
 
 import numpy as np
 
@@ -69,20 +70,24 @@ class groFile(ioFile):
     def __init__(self, *args, **keys):
         super(groFile, self).__init__(*args, **keys)
         if self._ext != ".gro":
-            err_msg = f"Wrong extension '{self._ext}' for GRO file '{self._fname}'"
-            logger.error(err_msg)
-            raise ValueError(err_msg)
+            logger.error(
+                f"Wrong extension '{self._ext}' for GRO file '{self._fname}"
+                "' - FULL STOP!!!"
+            )
+            sys.exit(1)
         self._lnum = 0
         self._lfrm = 0
         self._remark = ""
         if self._fmode not in ["r", "w", "a"]:
-            err_msg = f"Oops! Unknown mode '{self._fmode}' for file '{self._fname}'"
-            logger.error(err_msg)
-            raise ValueError(err_msg)
+            logger.error(
+                f"Oops! Unknown mode '{self._fmode}' "
+                f"for file '{self._fname}' - FULL STOP!!!"
+            )
+            sys.exit(1)
     # end of __init__()
 
     @timing
-    def readInMolsTot(self, inp_data: dict = None, is_close: bool = True) -> bool:
+    def readInMolsTot(self, inp_data: dict = None, is_close: bool = True) -> None:
         # AB: read in all species from the entire .gro file
         # AB: where the entire .gro file is first read as a string into the memory
 
@@ -97,26 +102,6 @@ class groFile(ioFile):
         resids = inp_data["resids"]
         lenscale = inp_data["lscale"]
         solvbuff = inp_data["sbuff"] if "sbuff" in inp_data.keys() else 0.0
-
-        # VL: The original PDB reader grouped molecules by residue name/residue id, 
-        # VL: which is correct for lipids but wrong for proteins. 
-        # VL: A protein with LEU, SER, etc. was split into many molecule types. 
-        # VL: Protein mode groups the whole PDB as one molecule while keeping 
-        # VL: amino-acid identity.
-        # VL: add protein_mode variables
-        mol_mode = inp_data.get("mol_mode", "by_residue")
-        mol_name = inp_data.get("mol_name", None)
-        # AB: The default must be False for compatibility with non-protein use cases
-        keep_resinfo = inp_data.get("keep_resinfo", False)
-
-        # AB: the protein mode has not been tested in this method, 
-        # AB: but it is implemented in the same way as in iopdb.py 
-        # AB: and below in ReadInMols(), so it is supposed to work
-
-        is_protein_mode = mol_mode == "protein"
-
-        if is_protein_mode and mol_name is None:
-            mol_name = "PROT"
 
         is_input_cell = cell.is_proper()
         if not is_input_cell:
@@ -152,10 +137,12 @@ class groFile(ioFile):
             self.open(fmode="r")
             logger.debug(f"Ready for reading GRO file '{self._fname}' ...")
         if not self.is_rmode():
-            err_msg = (f"Oops! Wrong mode '{self._fmode}' (file in rmode = {self._is_rmode}) "
-                       f"for reading file '{self._fname}'")
-            logger.error(err_msg)
-            raise ValueError(err_msg)
+            logger.error(
+                f"Oops! Wrong mode '{self._fmode}' "
+                f"(file in rmode = {self._is_rmode}) for reading file "
+                f"'{self._fname}' - FULL STOP!!!"
+            )
+            sys.exit(1)
 
         logger.info(
             f"Reading GRO file '{self._fname}' "
@@ -289,13 +276,10 @@ class groFile(ioFile):
             avec = lenscale*Vec3(float(latm[0]), float(latm[1]), float(latm[2]))
             axyz.append(avec)
 
-            #  mols[mspec].items[mlast].addItem(Atom(aname, atype, aindx=natms,
-            #                                   arvec=avec))
-            #                                   arvec=lenscale*Vec3(float(latm[0]),
-            #                                                       float(latm[1]),
-            #                                                       float(latm[2]))))
-
-            # VL: preserve amino-acid residue info when creating Atom
+           
+         #  mols[mspec].items[mlast].addItem(Atom(aname, atype, aindx=natms,
+         #                                  arvec=avec))
+         # VL: preserve residue info when creating Atom
             atom = Atom(aname, atype, aindx=natms, arvec=avec)
 
             if keep_resinfo:
@@ -306,6 +290,9 @@ class groFile(ioFile):
 
             mols[mspec].items[mlast].addItem(atom)        
   
+                                            # arvec=lenscale*Vec3(float(latm[0]),
+                                            # float(latm[1]),
+                                            # float(latm[2]))))
             # bmin[0] = min(bmin[0], avec[0])
             # bmin[1] = min(bmin[1], avec[1])
             # bmin[2] = min(bmin[2], avec[2])
@@ -329,9 +316,11 @@ class groFile(ioFile):
                     mnatm[mspec] += natms
             natms = sum(mnatm)
         else:
-            err_msg = f"Read-in Mmols = {str(mmols)}, no molecule found in '{self._fname}'"
-            logger.error(err_msg)
-            raise ValueError(err_msg)
+            logger.error(
+                f"Read-in Mmols = {str(mmols)}, "
+                f"no molecule found - FULL STOP!!!"
+            )
+            sys.exit(2)
 
         self._lnum += 1
         line = fstr[nend]
@@ -340,17 +329,15 @@ class groFile(ioFile):
         dims[1] = float(ldims[1]) * lenscale
         dims[2] = float(ldims[2]) * lenscale
         cell.dims_from_vec(dims)
-        # AB: we do not validate the cell here, 
-        # AB: because it may be incomplete and will be validated later
-        # cell.validate()
 
         # arrange for abnormal EOF handling
         if self._lnum != nend + 1:
             ierr = 1
-            err_msg = (f"Oops! Unexpected EOF or format in '{self._fname}' "
-                       f"(line {str(self._lnum+1)})")
-            logger.error(err_msg)
-            raise ValueError(err_msg)
+            logger.error(
+                f"Oops! Unexpected EOF or format in '{self._fname}' "
+                f"(line {str(self._lnum+1)}) - FULL STOP!!!"
+            )
+            sys.exit(4)
 
         natms = len(
             [a for mset in mols for mol in mset.items for a in mol.items]
@@ -431,7 +418,7 @@ class groFile(ioFile):
 
 
     @timing
-    def readInMols(self, inp_data: dict = None, is_close: bool = True) -> bool:
+    def readInMols(self, inp_data: dict = None, is_close: bool = True) -> None:
         # AB: read in only the specified species (resnames) from the .gro file
         # AB: here the .gro file is read line by line
 
@@ -446,17 +433,10 @@ class groFile(ioFile):
         resids = inp_data["resids"]
         lenscale = inp_data["lscale"]
         solvbuff = inp_data["sbuff"] if "sbuff" in inp_data.keys() else 0.0
-
-        # VL: The original PDB reader grouped molecules by residue name/residue id, 
-        # VL: which is correct for lipids but wrong for proteins. 
-        # VL: A protein with LEU, SER, etc. was split into many molecule types. 
-        # VL: Protein mode groups the whole PDB as one molecule while keeping 
-        # VL: amino-acid identity.
-        # VL: add protein_mode variables
+        # add protein_mode variables by mirroring iopdb
         mol_mode = inp_data.get("mol_mode", "by_residue")
         mol_name = inp_data.get("mol_name", None)
-        # AB: The default must be False for compatibility with non-protein use cases
-        keep_resinfo = inp_data.get("keep_resinfo", False)
+        keep_resinfo = inp_data.get("keep_resinfo", True)
 
         is_protein_mode = mol_mode == "protein"
 
@@ -497,14 +477,15 @@ class groFile(ioFile):
             self.open(fmode="r")
             logger.debug(f"Ready for reading GRO file '{self._fname}' ...")
         if not self.is_rmode():
-            err_msg = (f"Oops! Wrong mode '{self._fmode}' (file in rmode = {self._is_rmode}) "
-                       f"for reading file '{self._fname}'")
-            logger.error(err_msg)
-            raise ValueError(err_msg)
+            logger.error(
+                f"Oops! Wrong mode '{self._fmode}' "
+                f"(file in rmode = {self._is_rmode}) "
+                f"for reading file '{self._fname}' - FULL STOP!!!"
+            )
+            sys.exit(1)
         if self._fio is None:
-            err_msg = f"_fio attribute was not defined for file '{self._fname}'"
-            logger.error(err_msg)
-            raise RuntimeError(err_msg)
+            logger.error("_fio attribute was not defined")
+            sys.exit(1)
 
         logger.info(
             f"Reading GRO file '{self._fname}' "
@@ -667,13 +648,11 @@ class groFile(ioFile):
                     avec = lenscale*Vec3(float(latm[0]), float(latm[1]), float(latm[2]))
                     axyz.append(avec)
 
-                    #  mols[mspec].items[mlast].addItem(Atom(aname, atype, aindx=natms,
-                    #                                   arvec=avec))
-                    #                                   arvec=lenscale*Vec3(float(latm[0]),
-                    #                                                       float(latm[1]),
-                    #                                                       float(latm[2]))))
-
-                    # VL: preserve amino-acid residue info when creating Atom
+                  #  mols[mspec].items[mlast].addItem(Atom(aname, atype, aindx=natms,
+                   #                                       arvec=avec))
+                                                        #   arvec=lenscale*Vec3(float(latm[0]),
+                                                        #                       float(latm[1]),
+                                                        #                       float(latm[2]))))
                     atom = Atom(aname, atype, aindx=natms, arvec=avec)
 
                     if keep_resinfo:
@@ -711,10 +690,11 @@ class groFile(ioFile):
                     f"Read-in Mmols = {str(mmols)}, Matms = {mnatm}, MolNames = {molnm}"
                 )
             else:
-                err_msg = (f"Read-in Mmols = {str(mmols)}, no molecule '{resname}' with resid "
-                           f"in {resids} found in '{self._fname}'")
-                logger.error(err_msg)
-                raise ValueError(err_msg)
+                logger.error(
+                    f"Read-in Mmols = {str(mmols)}, no molecule '{resname}' with resid "
+                    f"in {resids} found - FULL STOP!!!"
+                )
+                sys.exit(2)
 
             line = self._fio.readline().rstrip()
             ldims = line.split()
@@ -722,23 +702,23 @@ class groFile(ioFile):
             dims[1] = float(ldims[1])*lenscale
             dims[2] = float(ldims[2])*lenscale
             cell.dims_from_vec(dims)
-            # AB: we do not validate the cell here, 
-            # AB: because it may be incomplete and will be validated later
-            # cell.validate()
+            cell.validate()
 
             # arrange for abnormal EOF handling
             if self._lnum != nrems + matms + 1:
                 ierr = 1
-                err_msg = (f"Oops! Unexpected EOF or format in '{self._fname}' "
-                           f"(line {self._lnum + 1})")
-                logger.error(err_msg)
-                raise ValueError(err_msg)
+                logger.error(
+                    f"Oops! Unexpected EOF or format in '{self._fname}' "
+                    f"(line {self._lnum + 1}) - FULL STOP!!!"
+                )
+                sys.exit(4)
         else:
             ierr = 1
-            err_msg = (f"Oops! Unexpected EOF or empty line in '{self._fname}' "
-                       f"(line {self._lnum + 1})")
-            logger.error(err_msg)
-            raise ValueError(err_msg)
+            logger.error(
+                f"Oops! Unexpected EOF or empty line in '{self._fname}' "
+                f"(line {self._lnum + 1}) - FULL STOP!!!"
+            )
+            sys.exit(4)
 
         natms = len(
             [a for mset in mols for mol in mset.items for a in mol.items]
@@ -856,13 +836,14 @@ class groFile(ioFile):
             self.open(fmode="w")
             logger.debug(f"Ready for writing GRO file '{self._fname}' ...")
         if not self._is_wmode:
-            err_msg = f"Oops! Wrong mode '{self._fmode}' for writing file '{self._fname}'"
-            logger.error(err_msg)
-            raise ValueError(err_msg)
+            logger.error(
+                f"Oops! Wrong mode '{self._fmode}' "
+                f"for writing file '{self._fname}' - FULL STOP!!!"
+            )
+            sys.exit(1)
         if self._fio is None:
-            err_msg = f"_fio attribute was not defined for file '{self._fname}'"
-            logger.error(err_msg)
-            raise RuntimeError(err_msg)
+            logger.error("_fio attribute was not defined")
+            sys.exit(1)
 
         imols = len(
             mols

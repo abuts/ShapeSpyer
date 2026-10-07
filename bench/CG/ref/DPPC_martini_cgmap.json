@@ -579,7 +579,8 @@
           1250.0
         ],
         "name": "NC3-PO4",
-        "type": "Q0-Qa"
+        "type": "Q0-Qa",
+        "comment": ""
       },
       {
         "indx": [
@@ -592,7 +593,8 @@
           1250.0
         ],
         "name": "PO4-GL1",
-        "type": "Qa-Na"
+        "type": "Qa-Na",
+        "comment": ""
       },
       {
         "indx": [
@@ -605,7 +607,8 @@
           1250.0
         ],
         "name": "GL1-GL2",
-        "type": "Na-Na"
+        "type": "Na-Na",
+        "comment": ""
       },
       {
         "indx": [
@@ -618,7 +621,8 @@
           1250.0
         ],
         "name": "GL1-C1A",
-        "type": "Na-C1"
+        "type": "Na-C1",
+        "comment": ""
       },
       {
         "indx": [
@@ -631,7 +635,8 @@
           1250.0
         ],
         "name": "C1A-C2A",
-        "type": "C1-C1"
+        "type": "C1-C1",
+        "comment": ""
       },
       {
         "indx": [
@@ -644,7 +649,8 @@
           1250.0
         ],
         "name": "C2A-C3A",
-        "type": "C1-C1"
+        "type": "C1-C1",
+        "comment": ""
       },
       {
         "indx": [
@@ -657,7 +663,8 @@
           1250.0
         ],
         "name": "C3A-C4A",
-        "type": "C1-C1"
+        "type": "C1-C1",
+        "comment": ""
       },
       {
         "indx": [
@@ -670,7 +677,8 @@
           1250.0
         ],
         "name": "GL2-C1B",
-        "type": "Na-C1"
+        "type": "Na-C1",
+        "comment": ""
       },
       {
         "indx": [
@@ -683,7 +691,8 @@
           1250.0
         ],
         "name": "C1B-C2B",
-        "type": "C1-C1"
+        "type": "C1-C1",
+        "comment": ""
       },
       {
         "indx": [
@@ -696,7 +705,8 @@
           1250.0
         ],
         "name": "C2B-C3B",
-        "type": "C1-C1"
+        "type": "C1-C1",
+        "comment": ""
       },
       {
         "indx": [
@@ -709,7 +719,8 @@
           1250.0
         ],
         "name": "C3B-C4B",
-        "type": "C1-C1"
+        "type": "C1-C1",
+        "comment": ""
       }
     ],
     "angles": [
@@ -725,7 +736,8 @@
           25.0
         ],
         "name": "PO4-GL1-GL2",
-        "type": "Qa-Na-Na"
+        "type": "Qa-Na-Na",
+        "comment": ""
       },
       {
         "indx": [
@@ -739,7 +751,8 @@
           25.0
         ],
         "name": "PO4-GL1-C1A",
-        "type": "Qa-Na-C1"
+        "type": "Qa-Na-C1",
+        "comment": ""
       },
       {
         "indx": [
@@ -753,7 +766,8 @@
           25.0
         ],
         "name": "GL1-C1A-C2A",
-        "type": "Na-C1-C1"
+        "type": "Na-C1-C1",
+        "comment": ""
       },
       {
         "indx": [
@@ -767,7 +781,8 @@
           25.0
         ],
         "name": "C1A-C2A-C3A",
-        "type": "C1-C1-C1"
+        "type": "C1-C1-C1",
+        "comment": ""
       },
       {
         "indx": [
@@ -781,7 +796,8 @@
           25.0
         ],
         "name": "C2A-C3A-C4A",
-        "type": "C1-C1-C1"
+        "type": "C1-C1-C1",
+        "comment": ""
       },
       {
         "indx": [
@@ -795,7 +811,8 @@
           25.0
         ],
         "name": "GL2-C1B-C2B",
-        "type": "Na-C1-C1"
+        "type": "Na-C1-C1",
+        "comment": ""
       },
       {
         "indx": [
@@ -809,7 +826,8 @@
           25.0
         ],
         "name": "C1B-C2B-C3B",
-        "type": "C1-C1-C1"
+        "type": "C1-C1-C1",
+        "comment": ""
       },
       {
         "indx": [
@@ -823,7 +841,8 @@
           25.0
         ],
         "name": "C2B-C3B-C4B",
-        "type": "C1-C1-C1"
+        "type": "C1-C1-C1",
+        "comment": ""
       }
     ]
   }

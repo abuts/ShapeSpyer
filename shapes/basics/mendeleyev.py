@@ -117,7 +117,7 @@ class Chemistry(object):
                    )
 
     ebonds = dict(  # lower-case symbols in between element names: 's'=single,'d'=double,'t'=triple etc
-                      # ref: https://www.chegg.com/homework-help/questions-and-answers/table-92-average-bond-energies-kj-mol-bond-lengths-pm-bond-energy-length-bond-energy-lengt-q80336462
+                    # ref: https://www.chegg.com/homework-help/questions-and-answers/table-92-average-bond-energies-kj-mol-bond-lengths-pm-bond-energy-length-bond-energy-lengt-q80336462
                     HsH   = dict( view = 'H-H',   atoms = ('H', 'H'),   rank = 1.0, dist = 0.75 ),  # H-bonds
                     HsO   = dict( view = 'H-O',   atoms = ('H', 'O'),   rank = 1.0, dist = 0.96 ),  # in water H2O
                     HsC   = dict( view = 'H-C',   atoms = ('H', 'C'),   rank = 1.0, dist = 1.09 ),
@@ -221,8 +221,8 @@ class Chemistry(object):
     etypes = list(etable.keys())
 
     # coherent scattering length
-    ecsl = dict(D=6.674, H=-3.741, C=6.648, N=9.360, O=5.805, P=5.130, S=2.847,
-                WCG=-6.708)
+    ecsl = dict(D=6.674, H=-3.741, C=6.648, N=9.360, O=5.805, P=5.130, S=2.847) #,
+                # WCG=-6.708, WCGB=-6.708, WM4=-6.708, WMP=-6.708, WMP4=-6.708)
     # scattering length densities
     esld = dict(D=2.823, H=-1.582, C=7.000, N=3.252, O=2.491, P=1.815, S=1.107)
 

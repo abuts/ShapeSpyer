@@ -1,0 +1,18 @@
+# S_CC lipid tail order profile for outer ECLI tail 2
+# Values are pooled averages over all analyzed lipids in all included trajectory frames
+# frames_included 5
+# Carbon paths are reconstructed from explicit topology bonds
+# S = (3 cos(theta)^2 - 1) / 2
+# theta is defined by the C_(i-1)--C_(i+1) director and the membrane normal
+# Atom names: C53 C54 C55 C56 C57 C58 C59 C510 C511
+#
+# index mean_order std_order n_samples
+      2   0.185520  0.465268       240
+      3   0.118378  0.453318       240
+      4   0.269182  0.447733       240
+      5   0.337707  0.440428       240
+      6   0.380709  0.436698       240
+      7   0.395347  0.433975       240
+      8   0.368237  0.449590       240
+      9   0.329349  0.478175       240
+     10   0.262726  0.506845       240

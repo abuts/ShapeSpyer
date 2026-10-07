@@ -1,0 +1,21 @@
+# S_CC lipid tail order profile for inner DPPC tail 1
+# Values are pooled averages over all analyzed lipids in all included trajectory frames
+# frames_included 5
+# S = (3 cos(theta)^2 - 1) / 2
+# theta is defined by the C_(i-1)--C_(i+1) director and the membrane normal
+# Atom names: C23 C24 C25 C26 C27 C28 C29 C210 C211 C212 C213 C214 C215
+#
+# index mean_order std_order n_samples
+      2   0.474343  0.414733       710
+      3   0.485060  0.417497       710
+      4   0.517298  0.416778       710
+      5   0.540752  0.408481       710
+      6   0.551957  0.410927       710
+      7   0.542311  0.420458       710
+      8   0.529836  0.429263       710
+      9   0.494102  0.448224       710
+     10   0.486072  0.450876       710
+     11   0.471923  0.457605       710
+     12   0.456054  0.460729       710
+     13   0.400059  0.476912       710
+     14   0.343494  0.493357       710

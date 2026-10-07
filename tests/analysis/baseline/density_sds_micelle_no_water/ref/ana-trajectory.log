@@ -1,0 +1,315 @@
+
+INFO: ana_trajectory.py.main::
+    Verbose mode is OFF (INFO level)
+
+INFO: ana_trajectory.py.main::
+    Specified residue names: SDS
+
+INFO: ana_trajectory.py.main::
+    Specified density types: ['nden', 'nsld']
+
+INFO: ana_trajectory.py.main::
+    Will use R-grid: [0.0, 8.0, 0.2] (nm)
+
+INFO: ana_trajectory.py.ana_traj::
+    Residues ['SDS'] to be read from ../inputs/SDS80-NAT80-wTIP3.gro for density analysis ...
+
+INFO: ana_trajectory.py.ana_traj::
+    Residues ['SDS'] to be centred at Vec3[0.0, 0.0, 0.0] as the overall 'system' ...
+
+INFO: ana_trajectory.py.ana_traj::
+    No sub-cluster analysis to be performed ...
+
+INFO: ana_trajectory.py.ana_traj::
+    Will calculate R-densities: ['nden', 'nsld'] ...
+
+INFO: iotraj.py._read_ref_config::
+    Preparing to read species ['SDS'] from file ../inputs/SDS80-NAT80-wTIP3.gro ...
+
+INFO: iogro.py.readInMols::
+    Reading GRO file '../inputs/SDS80-NAT80-wTIP3.gro' from line # 0 (file is_open = True)...
+
+INFO: iogro.py.readInMols::
+    File '../inputs/SDS80-NAT80-wTIP3.gro' successfully read: lines = 29317, natms = 29315 -> 3360 / 29315, frame = 1
+
+INFO: iotraj.py._read_ref_config::
+    Read in vbox = Vec3[6.63111, 6.63111, 6.63111] based on 
+
+CellParameters(a = 6.631, b = 6.631, c = 6.631; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = True) ...
+
+INFO: iotraj.py._read_ref_config::
+    Read in species ['SDS'] : molsinp = 
+[MoleculeSet => { index: 0, name: 'SDS', type: 'input', mass: 0.0, charge: 0.0, nitems: 80;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] }] ...
+
+INFO: iotraj.py._read_ref_config::
+    Elapsed time in setMassElems(): 0.0023789405822753906
+
+INFO: iotraj.py._read_ref_config::
+    Elapsed time upon refreshing system: 0.022182703018188477
+
+INFO: iotraj.py._read_ref_config::
+    Read-in cell_params = 
+CellParameters(a = 6.631, b = 6.631, c = 6.631; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = True)
+
+INFO: iotraj.py._read_ref_config::
+    Successfully loaded reference config from ../inputs/SDS80-NAT80-wTIP3.gro
+
+INFO: iotraj.py._initialize::
+    DCD header was read, now reading the file...
+
+INFO: iotraj.py._read_frames::
+    Read-in cell_params = 
+CellParameters(a = 66.311, b = 66.311, c = 66.311; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = False)
+
+INFO: iotraj.py._read_frames::
+    Read-in cell_params = 
+CellParameters(a = 66.311, b = 66.311, c = 66.311; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 1.0; populated = False)
+
+INFO: iotraj.py._read_frames::
+    Read-in cell_params = 
+CellParameters(a = 66.282, b = 66.282, c = 66.282; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 2.0; populated = False)
+
+INFO: ana_trajectory.py.ana_traj::
+    Processing frame 0 for 1 residues ['SDS'] ...
+
+INFO: ana_trajectory.py.ana_traj::
+    Elapsed time before moving solutes 'SDS' =?= ['SDS'] of length 80 to the origin = Vec3[0.0, 0.0, 0.0]: 0.05549 seconds
+
+INFO: protomoleculeset.py.updateRvecs::
+    Applying PBC to molecules in set 'SDS': box = Vec3[6.63111038, 6.63111038, 6.63111038] & isMolSetPBC = True & isMolPBC = False
+
+INFO: protomoleculeset.py.imagesVec3::
+    Number of images per particle: {0, 1} -> 6 in total
+
+INFO: protomoleculeset.py.findNeighboursKDT::
+    min = 10 (2), max = 14 (51), avr = 13.2625; dmax = 1.5, nmax = 15
+
+INFO: protomoleculeset.py.findClusters::
+    Found 1 clusters of sizes:
+    counts = [(80, 1)] ->
+    [80] => 80 =?= 80 molecules in total
+
+INFO: protomoleculeset.py.findClusters::
+    Largest cluster # 0 of size 80 : molecules: [0, 7, 19, 21, 8, 22, 23, 9, 11, 10, 20, 36, 51, 52, 64, 65, 53, 54, 67, 79, 76, 39, 56, 55, 68, 41, 40, 69, 42, 44, 43, 57, 70, 77, 71, 74, 78, 58, 60, 31, 46, 59, 45, 30, 14, 1, 17, 29, 47, 32, 18, 33, 50, 34, 49, 35, 62, 48, 61, 73, 72, 63, 75, 66, 2, 6, 16, 15, 28, 27, 13, 26, 24, 25, 12, 3, 4, 5, 38, 37]
+
+INFO: ana_trajectory.py.ana_traj::
+    Solutes Rcom(0) = Vec3[-0.00528036, -0.05725866, -0.03542347], Rcog = Vec3[-0.01680311, -0.06016829, -0.04873764]
+
+INFO: protomoleculeset.py.updateRvecs::
+    Skipping 'undo PBC' for molecules in set 'SDS': box = None & isMolSetPBC = False & isMolPBC = False
+
+INFO: ana_trajectory.py.ana_traj::
+    Solutes Rcom(1) = Vec3[0.0, -0.0, 0.0], Rcog = Vec3[-0.01152274, -0.00290962, -0.01331416]
+
+INFO: ana_trajectory.py.ana_traj::
+    Elapsed time moving solutes to the origin = Vec3[0.0, 0.0, 0.0]: 0.03082 seconds
+
+INFO: iogro.py.writeOutMols::
+    Writing GRO file 'input_frm0_org.gro' from line # 0 with 3360 atoms in total ...
+
+INFO: ana_trajectory.py.ana_traj::
+    Elapsed time preparing for density calculations: 0.13762 seconds
+
+INFO: protomolecularsystem.py.Densities::
+    Will use element masses: 
+    {'S': 32.065, 'O': 15.999, 'C': 12.011, 'H': 1.0078} ...
+
+INFO: protomolecularsystem.py.Densities::
+    Will use ElemCSL: 
+    {'S': 2.847, 'O': 5.805, 'C': 6.648, 'H': -3.741} ...
+
+INFO: protomolecularsystem.py.Densities::
+    Will calculate density profiles for ALL atoms and heavy atom groups ...
+
+INFO: protomolecularsystem.py.Densities::
+    Will output N-density(ies) ...
+
+INFO: protomolecularsystem.py.Densities::
+    Will output SLD(s) ...
+
+INFO: protomolecularsystem.py.Densities::
+    Will calculate densities for atoms: []
+
+INFO: protomolecularsystem.py.Densities::
+    Will calculate densities for solutes: ['SDS'] ...
+
+INFO: protomolecularsystem.py.Densities::
+    Will collect histograms for solutes ['SDS'] in range [0.1 ... 7.9] with dbin = 0.2 -> 40 bins, centered @ Vec3[0.0, 0.0, 0.0] ...
+
+INFO: protomolecularsystem.py.Densities::
+    Elapsed time after atom search: 0.0065572261810302734
+
+INFO: protomolecularsystem.py.Densities::
+    Collecting histograms for 3360 atoms on species ['SDS']
+
+INFO: protomolecularsystem.py.Densities::
+    Elapsed time after atom binning: 0.03549027442932129
+
+INFO: protomolecularsystem.py.Densities::
+    Overall number of groups = 2160.0
+
+INFO: protomolecularsystem.py.Densities::
+    Overall number of atoms in (sub-)system empty = 6720.0
+
+INFO: ana_trajectory.py.ana_traj::
+    Processing frame 1 for 1 residues ['SDS'] ...
+
+INFO: ana_trajectory.py.ana_traj::
+    Elapsed time before moving solutes 'SDS' =?= ['SDS'] of length 80 to the origin = Vec3[0.0, 0.0, 0.0]: 0.03991 seconds
+
+INFO: protomoleculeset.py.updateRvecs::
+    Applying PBC to molecules in set 'SDS': box = Vec3[6.63111038, 6.63111038, 6.63111038] & isMolSetPBC = True & isMolPBC = False
+
+INFO: protomoleculeset.py.imagesVec3::
+    Number of images per particle: {0, 1} -> 6 in total
+
+INFO: protomoleculeset.py.findNeighboursKDT::
+    min = 10 (2), max = 14 (51), avr = 13.2625; dmax = 1.5, nmax = 15
+
+INFO: protomoleculeset.py.findClusters::
+    Found 1 clusters of sizes:
+    counts = [(80, 1)] ->
+    [80] => 80 =?= 80 molecules in total
+
+INFO: protomoleculeset.py.findClusters::
+    Largest cluster # 0 of size 80 : molecules: [0, 7, 19, 21, 8, 22, 23, 9, 11, 10, 20, 36, 51, 52, 64, 65, 53, 54, 67, 79, 76, 39, 56, 55, 68, 41, 40, 69, 42, 44, 43, 57, 70, 77, 71, 74, 78, 58, 60, 31, 46, 59, 45, 30, 14, 1, 17, 29, 47, 32, 18, 33, 50, 34, 49, 35, 62, 48, 61, 73, 72, 63, 75, 66, 2, 6, 16, 15, 28, 27, 13, 26, 24, 25, 12, 3, 4, 5, 38, 37]
+
+INFO: ana_trajectory.py.ana_traj::
+    Solutes Rcom(0) = Vec3[-0.0052802, -0.05725851, -0.03542331], Rcog = Vec3[-0.01680295, -0.06016813, -0.04873747]
+
+INFO: protomoleculeset.py.updateRvecs::
+    Skipping 'undo PBC' for molecules in set 'SDS': box = None & isMolSetPBC = False & isMolPBC = False
+
+INFO: ana_trajectory.py.ana_traj::
+    Solutes Rcom(1) = Vec3[-0.0, -0.0, -0.0], Rcog = Vec3[-0.01152275, -0.00290962, -0.01331417]
+
+INFO: ana_trajectory.py.ana_traj::
+    Elapsed time moving solutes to the origin = Vec3[0.0, 0.0, 0.0]: 0.03662 seconds
+
+INFO: ana_trajectory.py.ana_traj::
+    Elapsed time preparing for density calculations: 0.07662 seconds
+
+INFO: protomolecularsystem.py.Densities::
+    Will use element masses: 
+    {'S': 32.065, 'O': 15.999, 'C': 12.011, 'H': 1.0078} ...
+
+INFO: protomolecularsystem.py.Densities::
+    Will use ElemCSL: 
+    {'S': 2.847, 'O': 5.805, 'C': 6.648, 'H': -3.741} ...
+
+INFO: protomolecularsystem.py.Densities::
+    Will calculate density profiles for ALL atoms and heavy atom groups ...
+
+INFO: protomolecularsystem.py.Densities::
+    Will output N-density(ies) ...
+
+INFO: protomolecularsystem.py.Densities::
+    Will output SLD(s) ...
+
+INFO: protomolecularsystem.py.Densities::
+    Will calculate densities for atoms: []
+
+INFO: protomolecularsystem.py.Densities::
+    Will calculate densities for solutes: ['SDS'] ...
+
+INFO: protomolecularsystem.py.Densities::
+    Will collect histograms for solutes ['SDS'] in range [0.1 ... 7.9] with dbin = 0.2 -> 40 bins, centered @ Vec3[0.0, 0.0, 0.0] ...
+
+INFO: protomolecularsystem.py.Densities::
+    Elapsed time after atom search: 0.007127523422241211
+
+INFO: protomolecularsystem.py.Densities::
+    Collecting histograms for 3360 atoms on species ['SDS']
+
+INFO: protomolecularsystem.py.Densities::
+    Elapsed time after atom binning: 0.037050485610961914
+
+INFO: protomolecularsystem.py.Densities::
+    Overall number of groups = 2160.0
+
+INFO: protomolecularsystem.py.Densities::
+    Overall number of atoms in (sub-)system empty = 6720.0
+
+INFO: ana_trajectory.py.ana_traj::
+    Processing frame 2 for 1 residues ['SDS'] ...
+
+INFO: ana_trajectory.py.ana_traj::
+    Elapsed time before moving solutes 'SDS' =?= ['SDS'] of length 80 to the origin = Vec3[0.0, 0.0, 0.0]: 0.04167 seconds
+
+INFO: protomoleculeset.py.updateRvecs::
+    Applying PBC to molecules in set 'SDS': box = Vec3[6.62823181, 6.62823181, 6.62823181] & isMolSetPBC = True & isMolPBC = False
+
+INFO: protomoleculeset.py.imagesVec3::
+    Number of images per particle: {0, 1} -> 4 in total
+
+INFO: protomoleculeset.py.findNeighboursKDT::
+    min = 9 (1), max = 14 (52), avr = 13.2875; dmax = 1.5, nmax = 15
+
+INFO: protomoleculeset.py.findClusters::
+    Found 1 clusters of sizes:
+    counts = [(80, 1)] ->
+    [80] => 80 =?= 80 molecules in total
+
+INFO: protomoleculeset.py.findClusters::
+    Largest cluster # 0 of size 80 : molecules: [0, 7, 19, 21, 8, 22, 2, 6, 1, 17, 14, 16, 15, 28, 27, 13, 26, 12, 3, 4, 5, 23, 9, 11, 38, 37, 36, 51, 52, 64, 62, 50, 49, 34, 33, 48, 61, 31, 46, 29, 47, 32, 18, 35, 20, 10, 55, 56, 39, 41, 40, 69, 77, 70, 45, 30, 59, 74, 78, 58, 60, 73, 66, 63, 75, 67, 76, 79, 71, 72, 54, 53, 65, 68, 25, 24, 43, 57, 44, 42]
+
+INFO: ana_trajectory.py.ana_traj::
+    Solutes Rcom(0) = Vec3[0.03418985, -0.07135013, 0.00021323], Rcog = Vec3[0.02681729, -0.08323301, -0.00997885]
+
+INFO: protomoleculeset.py.updateRvecs::
+    Skipping 'undo PBC' for molecules in set 'SDS': box = None & isMolSetPBC = False & isMolPBC = False
+
+INFO: ana_trajectory.py.ana_traj::
+    Solutes Rcom(1) = Vec3[0.0, 0.0, 0.0], Rcog = Vec3[-0.00737256, -0.01188288, -0.01019208]
+
+INFO: ana_trajectory.py.ana_traj::
+    Elapsed time moving solutes to the origin = Vec3[0.0, 0.0, 0.0]: 0.03383 seconds
+
+INFO: iogro.py.writeOutMols::
+    Writing GRO file 'input_frm2_org.gro' from line # 0 with 3360 atoms in total ...
+
+INFO: ana_trajectory.py.ana_traj::
+    Elapsed time preparing for density calculations: 0.13312 seconds
+
+INFO: protomolecularsystem.py.Densities::
+    Will use element masses: 
+    {'S': 32.065, 'O': 15.999, 'C': 12.011, 'H': 1.0078} ...
+
+INFO: protomolecularsystem.py.Densities::
+    Will use ElemCSL: 
+    {'S': 2.847, 'O': 5.805, 'C': 6.648, 'H': -3.741} ...
+
+INFO: protomolecularsystem.py.Densities::
+    Will calculate density profiles for ALL atoms and heavy atom groups ...
+
+INFO: protomolecularsystem.py.Densities::
+    Will output N-density(ies) ...
+
+INFO: protomolecularsystem.py.Densities::
+    Will output SLD(s) ...
+
+INFO: protomolecularsystem.py.Densities::
+    Will calculate densities for atoms: []
+
+INFO: protomolecularsystem.py.Densities::
+    Will calculate densities for solutes: ['SDS'] ...
+
+INFO: protomolecularsystem.py.Densities::
+    Will collect histograms for solutes ['SDS'] in range [0.1 ... 7.9] with dbin = 0.2 -> 40 bins, centered @ Vec3[0.0, 0.0, 0.0] ...
+
+INFO: protomolecularsystem.py.Densities::
+    Elapsed time after atom search: 0.006796836853027344
+
+INFO: protomolecularsystem.py.Densities::
+    Collecting histograms for 3360 atoms on species ['SDS']
+
+INFO: protomolecularsystem.py.Densities::
+    Elapsed time after atom binning: 0.03955268859863281
+
+INFO: protomolecularsystem.py.Densities::
+    Overall number of groups = 2160.0
+
+INFO: protomolecularsystem.py.Densities::
+    Overall number of atoms in (sub-)system empty = 6720.0

@@ -1,6 +1,7 @@
 variables:
   PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
-  UV_VERSION: "0.11.18"
+  UV_VERSION: "0.12"
+  # UV_VERSION: "0.11.18"
   PYTHON_VERSION: "3.13"
   # GitLab CI creates a separate mountpoint for the build directory,
   # so we need to copy instead of using hard links.
@@ -23,8 +24,8 @@ default:
 
 stages:
  - heartbeat
- - test
  - bench
+ - test
  - versioning
  - build
  - release
@@ -118,11 +119,14 @@ bench:
     - echo "Acceptance tests (bench) ..."
     - cd bench
     - echo "Now in '$(pwd)' ..."
-    - ./do_tests.bsh -d 'NAMD:SDS:CTA:PDB:CONFIG-dlp:FIELD-dlm:CG'
+    - ./do_tests.bsh -d 'CG:NAMD:SDS:CTA:PDB:CONFIG-dlp:FIELD-dlm'
     - cd ../
   artifacts:
+    when: on_failure # always  # <-- Forces upload on both success and failure
     paths:
       - "bench/*/*txt"
+      - "bench/*/fail*"
+      - "bench/*/ref/*log"
     expire_in: 1 hour
   rules:
     - if: $CI_MERGE_REQUEST_TITLE =~ /^(\[Draft\]|\(Draft\)|Draft:)/

@@ -80,6 +80,7 @@ class pdbFile(ioFile):
         self._lnum = 0
         self._lfrm = 0
         self._remark = ""
+        self._atom_map = []
 
         if self._fmode not in ["r", "w", "a"]:
             err_msg = f"Oops! Unkown mode '{self._fmode}' for file '{self._fname}'"
@@ -87,6 +88,10 @@ class pdbFile(ioFile):
             raise ValueError(err_msg)
 
     # end of __init__()
+
+    def getAtomMap(self) -> list[int]:
+        """Return full-frame atom indices mapped onto the retained molecules."""
+        return self._atom_map
 
     # def readInMols(self, rems: list = None, mols: list = None, dims: list | Vec3 = None,
     #                resnames=(), resids=(), lenscale=1.0, is_close=True):
@@ -100,14 +105,16 @@ class pdbFile(ioFile):
         lenscale = inp_data["lscale"]
         solvbuff = inp_data["sbuff"] if "sbuff" in inp_data.keys() else 0.0
 
-        # the original PDB reader grouped molecules by residue name/residue id, 
-        # which is correct for lipids but wrong for proteins. 
-        # A protein with LEU, SER, etc. was split into many molecule types. 
-        # Protein mode groups the whole PDB as one molecule while keeping 
-        # amino-acid identity.
+        # VL: The original PDB reader grouped molecules by residue name/residue id, 
+        # VL: which is correct for lipids but wrong for proteins. 
+        # VL: A protein with LEU, SER, etc. was split into many molecule types. 
+        # VL: Protein mode groups the whole PDB as one molecule while keeping 
+        # VL: amino-acid identity.
+        # VL: add protein_mode variables
         mol_mode = inp_data.get("mol_mode", "by_residue")
         mol_name = inp_data.get("mol_name", None)
-        keep_resinfo = inp_data.get("keep_resinfo", True)
+        # AB: The default must be False for compatibility with non-protein use cases
+        keep_resinfo = inp_data.get("keep_resinfo", False)
 
         is_protein_mode = mol_mode == "protein"
 
@@ -247,6 +254,8 @@ class pdbFile(ioFile):
         mnatm = []  # helper list of atom numbers per molecule
         molnm = []  # helper list of molecule names
         mnmol = []  # helper list of molecular species to be read in
+        # AB: Groupping source indices like the resulting MoleculeSets.
+        amap = [[] for _ in mols]
         if len(mols) > 0:
             mnmol = [mset.nitems for mset in mols]
             molnm = [mset.items[0].name for mset in mols]
@@ -323,6 +332,11 @@ class pdbFile(ioFile):
                         if is_another:
                         # AB: a species with a name different from the previous one
 
+                            logger.debug(
+                                f"Another molecule '{resnm}' with resid {resix} "
+                                f"@ {self._lnum - nrems - 1} atom ..."
+                            )
+
                             if nmols > 0:
                                 logger.debug(f"In total(1) {nmols} '{resin}' molecule(s)"
                                             f" of {natms} atom(s) found ... ")
@@ -350,6 +364,7 @@ class pdbFile(ioFile):
                                 nmols = 0
                                 mspec += 1
                                 mols.append(MolSet(mspec, 0, sname=group_resnm, stype='input'))
+                                amap.append([])
                                 logger.debug(
                                     f"Adding new MoleculeSet '{resnm}' "
                                     f"to the input list, "
@@ -360,6 +375,11 @@ class pdbFile(ioFile):
                         mols[mspec].addItem(Molecule(nmols-1, group_resnm, "input"))
                         mlast = len(mols[mspec].items) - 1
                         mmols += 1
+                    # else:
+                    #     logger.debug(
+                    #         f"Skipping molecule '{resnm}' with resid {resix} "
+                    #         f"not in {resnames} or {resids} ..."
+                    #     )
 
                 if is_molin:
                     natms += 1
@@ -380,10 +400,10 @@ class pdbFile(ioFile):
                     # logger.debug(f"Read-in resix = "+str(resix)+", resnm = "+resnm+", atnm = "+atms[i]+ \
                     #      ", coords = "+'({:>8.3f},{:>8.3f},{:>8.3f})'.format(*axyz[i]))
 
+                    # MS: convert atom coordinates from angstroms to nm for assignment
                     avec = lenscale*Vec3(float(latm[0]), float(latm[1]), float(latm[2]))
                     axyz.append(avec)
 
-                    # MS: convert atom coordinates from angstroms to nm for assignment
                     atom = Atom(aname, atype, aindx=natms, arvec=avec)
 
                     if keep_resinfo: # if there is a protein, keep the original atom/res data
@@ -393,6 +413,7 @@ class pdbFile(ioFile):
                         atom.pdb_index = int(line[6:11].strip())
 
                     mols[mspec].items[mlast].addItem(atom)
+                    amap[mspec].append(matms - 1)
 
                             # arvec=lenscale * Vec3(
                             #     float(latm[0]), float(latm[1]), float(latm[2])
@@ -506,6 +527,9 @@ class pdbFile(ioFile):
                 if mset.name == mol_name:
                     for mol in mset.items:
                         mol.build_residues() # calls the new build_residues() method from protomolecule
+
+        # AB: Flatten only after reading, preserving MoleculeSet order.
+        self._atom_map = [idx for ids in amap for idx in ids]
 
         if is_close:
             self.close()

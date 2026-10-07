@@ -48,7 +48,7 @@ Usage:
 
     convert-aa2cg --inp <inp_conf> --out <out_conf> --map <map_file> [--itp <itp_file>]
 
-    convert-aa2cg --inp <inp_conf> --out <out_conf> --map <map_file> [--itp <itp_file>] --wname <water_resnmae>
+    convert-aa2cg --inp <inp_conf> --out <out_conf> --map <map_file> [--itp <itp_file>] --wname <water_resname>
 
     convert-aa2cg --inp <inp_conf> --out <out_conf> --json <json_file>
 
@@ -56,7 +56,7 @@ Usage:
 
     convert-aa2cg --ref <ref_conf> --inp <inp_traj> --out <out_traj> --json <json_file>
 
-    convert-aa2cg --ref <ref_conf> --inp <inp_traj> --out <out_traj> --json <json_file> --wname <water_resnmae>
+    convert-aa2cg --ref <ref_conf> --inp <inp_traj> --out <out_traj> --json <json_file> --wname <water_resname>
 
 Options:
 -------
@@ -76,7 +76,7 @@ Options:
 
     -w --wname <resname>       Water residue name (invokes MARTINI 4:1 mapping for water)
 
-    -m --wnmap <wnmap>           Number of water molecules per CG bead
+    -m --wnmap <wnmap>         Number of water molecules per CG bead
 
     -n --wnmax <nmax>          Upper cap for water neighbour search
 

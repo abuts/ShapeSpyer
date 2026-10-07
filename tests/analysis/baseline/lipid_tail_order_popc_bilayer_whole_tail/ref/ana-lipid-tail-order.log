@@ -15,7 +15,7 @@ INFO: ana_lipid_tails.py.ana_lipid_order::
     Input trajectory: input.dcd
 
 INFO: ana_lipid_tails.py.ana_lipid_order::
-    Reference structure: ${REPO_ROOT}/bench/NAMD/inp/POPC-NA-CL-TIP3_bilayer.pdb
+    Reference structure: ../inputs/POPC-NA-CL-TIP3_bilayer.pdb
 
 INFO: ana_lipid_tails.py.ana_lipid_order::
     Output prefix: order
@@ -36,16 +36,16 @@ INFO: ana_lipid_tails.py.ana_lipid_order::
     Analysis mode: PLANAR BILAYER
 
 INFO: iotraj.py._read_ref_config::
-    Preparing to read species ['POPC'] from file ${REPO_ROOT}/bench/NAMD/inp/POPC-NA-CL-TIP3_bilayer.pdb ...
+    Preparing to read species ['POPC'] from file ../inputs/POPC-NA-CL-TIP3_bilayer.pdb ...
 
 INFO: iopdb.py.readInMols::
-    Reading PDB file '${REPO_ROOT}/bench/NAMD/inp/POPC-NA-CL-TIP3_bilayer.pdb' from line # 0 (file is_open = True)...
+    Reading PDB file '../inputs/POPC-NA-CL-TIP3_bilayer.pdb' from line # 0 (file is_open = True)...
 
 INFO: iopdb.py.readInMols::
     PDB CRYST (dims): 'Vec3[62.35, 61.394, 70.395]'
 
 INFO: iopdb.py.readInMols::
-    File '${REPO_ROOT}/bench/NAMD/inp/POPC-NA-CL-TIP3_bilayer.pdb' successfully read: lines = 42122, natms = 42120 -> 26800 / 26800, frame = 1
+    File '../inputs/POPC-NA-CL-TIP3_bilayer.pdb' successfully read: lines = 42122, natms = 42120 -> 26800 / 26800, frame = 1
 
 INFO: iotraj.py._read_ref_config::
     Read in vbox = Vec3[62.35, 61.394, 70.395] based on 
@@ -59,17 +59,17 @@ INFO: iotraj.py._read_ref_config::
  rcog: Vec3[0.0, 0.0, 0.0] }] ...
 
 INFO: iotraj.py._read_ref_config::
-    Elapsed time in setMassElems(): 0.020421504974365234
+    Elapsed time in setMassElems(): 0.021899938583374023
 
 INFO: iotraj.py._read_ref_config::
-    Elapsed time upon refreshing system: 0.12969303131103516
+    Elapsed time upon refreshing system: 0.1458604335784912
 
 INFO: iotraj.py._read_ref_config::
     Read-in cell_params = 
 CellParameters(a = 62.35, b = 61.394, c = 70.395; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = True)
 
 INFO: iotraj.py._read_ref_config::
-    Successfully loaded reference config from ${REPO_ROOT}/bench/NAMD/inp/POPC-NA-CL-TIP3_bilayer.pdb
+    Successfully loaded reference config from ../inputs/POPC-NA-CL-TIP3_bilayer.pdb
 
 INFO: iotraj.py._initialize::
     DCD header was read, now reading the file...
@@ -140,7 +140,7 @@ INFO: ana_lipid_tails.py.ana_lipid_order::
     Frame 0 inner (POPC): 100 lipids, tail1 order = 0.5383 ± 0.0347, tail2 order = 0.9693 ± 0.0116
 
 INFO: ana_lipid_tails.py.ana_lipid_order::
-    Frame 0 processed in 0.91631 seconds
+    Frame 0 processed in 1.07529 seconds
 
 INFO: ana_lipid_tails.py.ana_lipid_order::
     Processing frame 1 ...
@@ -179,7 +179,7 @@ INFO: ana_lipid_tails.py.ana_lipid_order::
     Frame 1 inner (POPC): 100 lipids, tail1 order = 0.5749 ± 0.0624, tail2 order = 0.9595 ± 0.0281
 
 INFO: ana_lipid_tails.py.ana_lipid_order::
-    Frame 1 processed in 0.54622 seconds
+    Frame 1 processed in 0.55110 seconds
 
 INFO: ana_lipid_tails.py.ana_lipid_order::
     Processing frame 2 ...
@@ -218,7 +218,7 @@ INFO: ana_lipid_tails.py.ana_lipid_order::
     Frame 2 inner (POPC): 100 lipids, tail1 order = 0.6345 ± 0.0823, tail2 order = 0.9564 ± 0.0287
 
 INFO: ana_lipid_tails.py.ana_lipid_order::
-    Frame 2 processed in 0.55120 seconds
+    Frame 2 processed in 0.55330 seconds
 
 INFO: ana_lipid_tails.py.ana_lipid_order::
     Processing frame 3 ...
@@ -257,7 +257,7 @@ INFO: ana_lipid_tails.py.ana_lipid_order::
     Frame 3 inner (POPC): 100 lipids, tail1 order = 0.6759 ± 0.0830, tail2 order = 0.9515 ± 0.0289
 
 INFO: ana_lipid_tails.py.ana_lipid_order::
-    Frame 3 processed in 0.55506 seconds
+    Frame 3 processed in 0.60284 seconds
 
 INFO: ana_lipid_tails.py.ana_lipid_order::
     Processing frame 4 ...
@@ -296,7 +296,7 @@ INFO: ana_lipid_tails.py.ana_lipid_order::
     Frame 4 inner (POPC): 100 lipids, tail1 order = 0.7010 ± 0.0899, tail2 order = 0.9437 ± 0.0342
 
 INFO: ana_lipid_tails.py.ana_lipid_order::
-    Frame 4 processed in 0.55571 seconds
+    Frame 4 processed in 0.57841 seconds
 
 INFO: ana_lipid_tails.py.ana_lipid_order::
     Processing frame 5 ...
@@ -335,7 +335,7 @@ INFO: ana_lipid_tails.py.ana_lipid_order::
     Frame 5 inner (POPC): 100 lipids, tail1 order = 0.7128 ± 0.0955, tail2 order = 0.9367 ± 0.0412
 
 INFO: ana_lipid_tails.py.ana_lipid_order::
-    Frame 5 processed in 0.55352 seconds
+    Frame 5 processed in 0.61523 seconds
 
 INFO: ana_lipid_tails.py.ana_lipid_order::
     Processing frame 6 ...
@@ -374,7 +374,7 @@ INFO: ana_lipid_tails.py.ana_lipid_order::
     Frame 6 inner (POPC): 100 lipids, tail1 order = 0.7175 ± 0.1009, tail2 order = 0.9318 ± 0.0467
 
 INFO: ana_lipid_tails.py.ana_lipid_order::
-    Frame 6 processed in 0.55454 seconds
+    Frame 6 processed in 0.57993 seconds
 
 INFO: ana_lipid_tails.py.ana_lipid_order::
     Processing frame 7 ...
@@ -413,7 +413,7 @@ INFO: ana_lipid_tails.py.ana_lipid_order::
     Frame 7 inner (POPC): 100 lipids, tail1 order = 0.7246 ± 0.1051, tail2 order = 0.9243 ± 0.0547
 
 INFO: ana_lipid_tails.py.ana_lipid_order::
-    Frame 7 processed in 0.55154 seconds
+    Frame 7 processed in 0.58311 seconds
 
 INFO: ana_lipid_tails.py.ana_lipid_order::
     Processing frame 8 ...
@@ -452,7 +452,7 @@ INFO: ana_lipid_tails.py.ana_lipid_order::
     Frame 8 inner (POPC): 100 lipids, tail1 order = 0.7319 ± 0.1070, tail2 order = 0.9188 ± 0.0624
 
 INFO: ana_lipid_tails.py.ana_lipid_order::
-    Frame 8 processed in 0.54323 seconds
+    Frame 8 processed in 0.57145 seconds
 
 INFO: ana_lipid_tails.py.ana_lipid_order::
     Processing frame 9 ...
@@ -504,7 +504,7 @@ INFO: ana_lipid_tails.py.ana_lipid_order::
     Frame 9 inner (POPC): 100 lipids, tail1 order = 0.7362 ± 0.1103, tail2 order = 0.9161 ± 0.0656
 
 INFO: ana_lipid_tails.py.ana_lipid_order::
-    Frame 9 processed in 0.94215 seconds
+    Frame 9 processed in 1.00661 seconds
 
 INFO: ana_lipid_tails.py.ana_lipid_order::
     Writing aggregate statistics (all residues)...

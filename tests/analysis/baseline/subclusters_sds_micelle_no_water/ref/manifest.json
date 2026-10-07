@@ -2,8 +2,8 @@
   "analysis_kind": "subclusters",
   "artifacts": {
     "ana-trajectory.log": {
-      "sha256": "d281533b1cd63dba1cf6d741fb2530b628bf8fe8629b46cebe3b9e5aa2370b2f",
-      "size": 15182
+      "sha256": "7ac041d420707c5d2a0915d562c5869afed970452aef7989f7c9e3d72424989d",
+      "size": 15101
     },
     "input_dmax1.5-0.8_hcls_ext_SDS_avr.dat": {
       "sha256": "3de5152126179b98baeeecd1531d28073bde8f838aca0e8ad71087a70697aa6d",
@@ -53,14 +53,17 @@
     "--dmax",
     "1.5,0.8"
   ],
-  "git_head": "c3f930799608cc65240555a60e1979796384237a",
+  "git_head": "79a6cfb0834319513ed3481036818c043b8bd79c",
   "input_files": {
     "../inputs/SDS80-NAT80-wTIP3.gro": "6ec85667e2102bdb8ccc56f9a09d1a75242a1dfe457f5dc3e3bf67e423054c8a",
     "../inputs/SDS80-NAT80-wTIP3_3frames.dcd": "c4ba7c41fa3f9176974d2dede0741fe83c0b6fbd663930fcf4c306142027cdb0"
   },
   "reference_directory": "ref",
   "returncode": 0,
-  "source_files": {},
+  "source_files": {
+    "../../../../scripts/ana_trajectory.py": "f80f593a4d6243cf6ec134d0d6922b446bcffc5132504f2e75fa26e2224bc039",
+    "../../../../shapes/stage/protomolecularsystem.py": "3b20b91c763304d1b59dc8d37f1cf5a8d8ce698999f593fae2a43ab6ba35c1da"
+  },
   "trajectory_staging": {
     "method": "temporary hard link",
     "path": "input.dcd",

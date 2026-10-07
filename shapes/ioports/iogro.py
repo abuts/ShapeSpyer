@@ -75,11 +75,16 @@ class groFile(ioFile):
         self._lnum = 0
         self._lfrm = 0
         self._remark = ""
+        self._atom_map = []
         if self._fmode not in ["r", "w", "a"]:
             err_msg = f"Oops! Unknown mode '{self._fmode}' for file '{self._fname}'"
             logger.error(err_msg)
             raise ValueError(err_msg)
     # end of __init__()
+
+    def getAtomMap(self) -> list[int]:
+        """Return full-frame atom indices mapped onto the retained molecules."""
+        return self._atom_map
 
     @timing
     def readInMolsTot(self, inp_data: dict = None, is_close: bool = True) -> bool:
@@ -365,7 +370,7 @@ class groFile(ioFile):
         bmax, imax = get_maxs(axyz)
         bbox = np.array(bmax) - np.array(bmin) + np.array([solvbuff]*3)
 
-        if not cell.is_proper():
+        if not cell.is_populated():
             if not cell.angs_ok():
                 cell.angs_from_vec(Vec3(90.0,90.0,90.0))
                 logger.debug(f"Cell angs reset to {cell.angs_vec()} -> proper: "
@@ -545,6 +550,8 @@ class groFile(ioFile):
         mnatm = []  # helper list of atom numbers per molecule
         molnm = []  # helper list of molecule names
         mnmol = []  # helper list of molecular species to be read in
+        # AB: Groupping source indices like the resulting MoleculeSets.
+        amap = [[] for _ in mols]
         if len(mols) > 0:
             mnmol = [mset.nitems for mset in mols]
             molnm = [mset.items[0].name for mset in mols]
@@ -568,7 +575,7 @@ class groFile(ioFile):
             is_molin = False
             is_newspec = True
             mlast = 0
-            for _ in range(matms):
+            for src_idx in range(matms):
                 # do not lstrip here - relying on field widths in GRO files!
                 line = self._fio.readline().rstrip()
                 if not line:  # or len(line.split())!=4 :
@@ -580,7 +587,6 @@ class groFile(ioFile):
                 resnp = resnm
                 resnm = line[5:10].strip()
                 is_another = resnm != resnp
-
 
                 # if is_another or resix != resip:
                 # VL: add group_resnm and start_new_molecule like in iopdb
@@ -637,6 +643,7 @@ class groFile(ioFile):
                                 nmols = 0
                                 mspec += 1
                                 mols.append(MolSet(mspec, 0, sname=group_resnm, stype='input'))
+                                amap.append([])
                                 logger.debug(
                                     f"Adding new MoleculeSet '{resnm}' "
                                     f"to the input list, "
@@ -647,6 +654,11 @@ class groFile(ioFile):
                         mols[mspec].addItem(Molecule(nmols-1, group_resnm, "input"))
                         mlast = len(mols[mspec].items) - 1
                         mmols += 1
+                    # else:
+                        # logger.debug(
+                        #     f"Skipping molecule '{resnm}' with resid {resix} "
+                        #     f"not in {resnames} or {resids} ..."
+                        # )
 
                 if is_molin:
                     natms += 1
@@ -683,6 +695,7 @@ class groFile(ioFile):
                         atom.gro_index = int(line[15:20].strip())
 
                     mols[mspec].items[mlast].addItem(atom)
+                    amap[mspec].append(src_idx)
 
                     # bmin[0] = min(bmin[0], avec[0])
                     # bmin[1] = min(bmin[1], avec[1])
@@ -772,7 +785,7 @@ class groFile(ioFile):
         bmax, imax = get_maxs(axyz)
         bbox = np.array(bmax) - np.array(bmin) + np.array([solvbuff]*3)
 
-        if not cell.is_proper():
+        if not cell.is_populated():
             if not cell.angs_ok():
                 cell.angs_from_vec(Vec3(90.0,90.0,90.0))
                 logger.debug(f"Cell angs reset to {cell.angs_vec()} -> proper: "
@@ -818,7 +831,8 @@ class groFile(ioFile):
                     for mol in mset.items:
                         mol.build_residues()
 
-
+        # AB: Flatten only after reading, preserving MoleculeSet order.
+        self._atom_map = [idx for ids in amap for idx in ids]
 
         if is_close:
             self.close()

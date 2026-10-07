@@ -2,63 +2,63 @@
   "analysis_kind": "lipid_tail_order",
   "artifacts": {
     "ana-lipid-tail-order.log": {
-      "sha256": "9cbc185d7b30bc5f049bf3bef72f8faf69aad8ef61ddb94b0b4e9ca760af8e9d",
-      "size": 15647
+      "sha256": "c1e14ec9dad6403986d23ffdae9a575f56b2aaec1573f5ca00ae6b1af7b41023",
+      "size": 15640
     },
     "order_DPPC_inner_tail1_order.dat": {
-      "sha256": "014cbe73aa018914dddfe81f2b4fb8282392b44d94bad15121dfd553bb25464b",
+      "sha256": "40cfa2c04f022967ab7ea8dee26da51cda2b7c33e6752943318620277aeb9f1d",
       "size": 521
     },
     "order_DPPC_inner_tail2_order.dat": {
-      "sha256": "50120d035df7924985eac5f169ddc87f9c1d660c037bc847707c81613ced26aa",
+      "sha256": "120485bad85bf52209b44e18de49fd87b836bc86122b4c9b691dc9bffde38c65",
       "size": 521
     },
     "order_DPPC_outer_tail1_order.dat": {
-      "sha256": "f0d115132c62f39531c03ce1a5af9c8f70944d17b12958a13fb9f20c1959909b",
+      "sha256": "bbf0e44e0a1e5fd5eb9d1223f272a2e6203353ca6aefa72764b7c96a589cd587",
       "size": 521
     },
     "order_DPPC_outer_tail2_order.dat": {
-      "sha256": "f1ef9eef3b3ea8d524ad1a49e0717792551c62f4c77071f48dc4957c7354953f",
+      "sha256": "38863b60ef4a1726470099d5bd6b1fb1cf2547e4fdd46de07ea8226c8f7c71ae",
       "size": 521
     },
     "order_ECLI_inner_tail1_order.dat": {
-      "sha256": "c108861f7320cd1eb5893abbdd3ca3f45ca40246981713b622f35b9bc4f42a3e",
+      "sha256": "b513d576be9d1f33d8230b662546c6a29c5fa06d95af5eb7f6e0081dea32db9d",
       "size": 521
     },
     "order_ECLI_inner_tail2_order.dat": {
-      "sha256": "e9d71e929633770dd42028a2b346d493277d37fd74894812857136b0e7d434fd",
+      "sha256": "394cdb6f4cd5d8ee1491d2edcb66e80ba394b80c83f17b591393170b24e5b509",
       "size": 521
     },
     "order_ECLI_outer_tail1_order.dat": {
-      "sha256": "7676a3ad0d75432a2977c6a9b524564e161cd8d2b781f5511ce01c96b1747607",
+      "sha256": "172de4ea5e9957ca9c8a5a5b79841960b116f1d184d67dc50a4243d8a622bd31",
       "size": 521
     },
     "order_ECLI_outer_tail2_order.dat": {
-      "sha256": "814ab87c7dd555c61fab50e7fb924faf94544d440737d46954c4e7bc37f4dc0f",
+      "sha256": "142ac71d899059a389dd5b6836e5ab17fba2b06f7707a01867d64f0b70093e2d",
       "size": 521
     },
     "order_frm0_centered.pdb": {
-      "sha256": "676fdc515cfebeea9d2cab79296359747f140eddd9c43fa3063695eed65530b2",
+      "sha256": "c7c399a5dd4a7de30c13921ff8f5166544215add3c42341ad85ee402fc16c440",
       "size": 1789808
     },
     "order_frm4_centered.pdb": {
-      "sha256": "4785a2aab09b1acea3b84bfa6677b8bcc2e9e56a1a3d1520b8db812d71d5b605",
+      "sha256": "a920400251ae87c5be4439a740c28a417ef49e954b42763805aa7fb1879f7156",
       "size": 1789808
     },
     "order_inner_tail1_order.dat": {
-      "sha256": "b2e20722ea1b5945cb30241c87d17e608473b105317f633ae83213c367fca860",
+      "sha256": "fa89ff5be6d9bd712ec71ff84b7071e31a9fe52d7aedc724e1f4c8894ca40b14",
       "size": 520
     },
     "order_inner_tail2_order.dat": {
-      "sha256": "640702b42eec72a191436e097bd4baec0546ff2d56b7dbdce55855245bbf7162",
+      "sha256": "da4541bf5d83f1a718abaafad57a0f70734fa1b6faf47156dd959043812c2db3",
       "size": 520
     },
     "order_outer_tail1_order.dat": {
-      "sha256": "bf0a16c2f5e48b45c5c3107b7e05b5c219d3d71fc1f34d187bc68bc925f62ce8",
+      "sha256": "485fcd1d31602110be28d79a656d362b2a60cb8f211b072451af41b8753aa48f",
       "size": 520
     },
     "order_outer_tail2_order.dat": {
-      "sha256": "bfe58c27b1a96e388c55e4a12b9fbedbb7df877fc39cfb75b1087df24d819e30",
+      "sha256": "0f003bfaafa2606b5a37b49f644a3d665e326d9d2b886706a9c90b9168d83a72",
       "size": 520
     },
     "stderr.txt": {
@@ -88,7 +88,7 @@
     "-o",
     "order"
   ],
-  "git_head": "036cde252d9a0312e219d432b5f95d983ecfc772",
+  "git_head": "79a6cfb0834319513ed3481036818c043b8bd79c",
   "input_files": {
     "../inputs/DPPC_LPS_apl_sample_5frames.dcd": "775310994ddcdc9d78e3a2e64576045132ea2d5d20a1482840fa1252026c4b35",
     "../inputs/DPPC_LPS_bilayer.pdb": "8c0045e74388feb6efcaecd80297fe021bfb75ed6bf7a086995b57a75d771088"
@@ -96,7 +96,7 @@
   "reference_directory": "ref",
   "returncode": 0,
   "source_files": {
-    "../../../../scripts/ana_lipid_tails.py": "c8f14cfc782c7f99e51f7629b31bce3ec9ba4f704a23cef5e10cc63e1cac8e8f",
+    "../../../../scripts/ana_lipid_tails.py": "3b0e93217e796cae7e7d65d6416d1aa31d51746dd3de65a9fff04d2493a70efd",
     "../../../../shapes/stage/protomolecularsystem.py": "3b20b91c763304d1b59dc8d37f1cf5a8d8ce698999f593fae2a43ab6ba35c1da"
   },
   "trajectory_staging": {

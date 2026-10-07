@@ -13,7 +13,7 @@ INFO: ana_trajectory.py.main::
     No density types specified: (None,) - skipping density calculation ...
 
 INFO: ana_trajectory.py.ana_traj::
-    Residues ['DPPC', 'TIP3'] to be read from ${REPO_ROOT}/bench/CG/inp/DPPC-wTIP3.pdb for density analysis ...
+    Residues ['DPPC', 'TIP3'] to be read from ../inputs/DPPC-wTIP3.pdb for density analysis ...
 
 INFO: ana_trajectory.py.ana_traj::
     Residues ['DPPC'] to be centred at Vec3[0.0, 0.0, 0.0] as the overall 'system' ...
@@ -25,16 +25,20 @@ INFO: ana_trajectory.py.ana_traj::
     Will perform cluster analysis for solutes in '['DPPC']' with dmax = 0.8 nm ...
 
 INFO: iotraj.py._read_ref_config::
-    Preparing to read species ['DPPC', 'TIP3'] from file ${REPO_ROOT}/bench/CG/inp/DPPC-wTIP3.pdb ...
+    Preparing to read species ['DPPC', 'TIP3'] from file ../inputs/DPPC-wTIP3.pdb ...
 
 INFO: iopdb.py.readInMols::
-    Reading PDB file '${REPO_ROOT}/bench/CG/inp/DPPC-wTIP3.pdb' from line # 0 (file is_open = True)...
+    Reading PDB file '../inputs/DPPC-wTIP3.pdb' from line # 0 (file is_open = True)...
 
 INFO: iopdb.py.readInMols::
     PDB CRYST (dims): 'Vec3[84.429, 69.09, 82.607]'
 
+WARNING! iopdb.py.readInMols::
+    No HEADER/TITLE/REMARK record(s) found in PDB file '../inputs/DPPC-wTIP3.pdb'
+  - The structure is not properly annotated and cannot be included in reproducible workflows!
+
 INFO: iopdb.py.readInMols::
-    File '${REPO_ROOT}/bench/CG/inp/DPPC-wTIP3.pdb' successfully read: lines = 49932, natms = 49931 -> 49931 / 49931, frame = 1
+    File '../inputs/DPPC-wTIP3.pdb' successfully read: lines = 49932, natms = 49931 -> 49931 / 49931, frame = 1
 
 INFO: iotraj.py._read_ref_config::
     Read in vbox = Vec3[84.429, 69.09, 82.607] based on 
@@ -50,17 +54,17 @@ INFO: iotraj.py._read_ref_config::
  rcog: Vec3[0.0, 0.0, 0.0] }] ...
 
 INFO: iotraj.py._read_ref_config::
-    Elapsed time in setMassElems(): 0.044972896575927734
+    Elapsed time in setMassElems(): 0.04525160789489746
 
 INFO: iotraj.py._read_ref_config::
-    Elapsed time upon refreshing system: 0.3834819793701172
+    Elapsed time upon refreshing system: 0.39475250244140625
 
 INFO: iotraj.py._read_ref_config::
     Read-in cell_params = 
 CellParameters(a = 84.429, b = 69.09, c = 82.607; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = True)
 
 INFO: iotraj.py._read_ref_config::
-    Successfully loaded reference config from ${REPO_ROOT}/bench/CG/inp/DPPC-wTIP3.pdb
+    Successfully loaded reference config from ../inputs/DPPC-wTIP3.pdb
 
 INFO: iotraj.py._initialize::
     DCD header was read, now reading the file...
@@ -107,19 +111,19 @@ INFO: coarse_grainer.py.water_cg_molset::
     Added 4420 PBC-halo vectors to 7977 original ones
 
 INFO: coarse_grainer.py.water_cg_molset::
-    Found 7949 molecule groups overall (28 excluded) in 0.01336 seconds
+    Found 7949 molecule groups overall (28 excluded) in 0.01322 seconds
 
 INFO: coarse_grainer.py.water_cg_molset::
-    Found 1351 unique non-overlapping molecule groups in 0.00288 seconds
+    Found 1351 unique non-overlapping molecule groups in 0.00276 seconds
 
 INFO: coarse_grainer.py.water_cg_molset::
-    Found 2626 unique compact molecule groups with min/max scores = 2.874696726060808 / 5.202539762989351 in 0.18985 seconds
+    Found 2626 unique compact molecule groups with min/max scores = 2.874696726060808 / 5.202539762989351 in 0.24709 seconds
 
 INFO: coarse_grainer.py.water_cg_molset::
     Group 1993 with the max score: [7470, 5069, 7656, 3335] -> 3.6302363993528517
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time before moving solutes 'DPPC' =?= ['DPPC'] of length 200 to the origin = Vec3[0.0, 0.0, 0.0]: 2.49309 seconds
+    Elapsed time before moving solutes 'DPPC' =?= ['DPPC'] of length 200 to the origin = Vec3[0.0, 0.0, 0.0]: 2.59129 seconds
 
 INFO: protomoleculeset.py.updateRvecs::
     Applying PBC to molecules in set 'DPPC': box = Vec3[8.44294815, 6.90903549, 8.26065826] & isMolSetPBC = True & isMolPBC = False
@@ -151,7 +155,7 @@ INFO: ana_trajectory.py.ana_traj::
     Solutes Rcom(1) = Vec3[-0.0, -0.0, -0.0], Rcog = Vec3[0.00392411, -0.00998713, -0.00021261]
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time moving solutes to the origin = Vec3[0.0, 0.0, 0.0]: 0.03644 seconds
+    Elapsed time moving solutes to the origin = Vec3[0.0, 0.0, 0.0]: 0.04025 seconds
 
 INFO: iopdb.py.writeOutMols::
     output cell: 
@@ -167,7 +171,7 @@ INFO: iopdb.py.writeOutMols::
     File 'input_frm0_org.pdb' successfully written: lines = 4396 : n_mols = 2194 & n_atms = 4394 / 4394
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time preparing for density calculations: 2.60005 seconds
+    Elapsed time preparing for density calculations: 2.70900 seconds
 
 INFO: ana_trajectory.py.ana_traj::
     Cluster analysis for 'CLS-INT_DPPC' ... 
@@ -256,7 +260,7 @@ INFO: ana_trajectory.py.ana_traj::
     Clust-int Rcom(1) = Vec3[0.62938367, 0.06575227, -0.2376878], Rcog = Vec3[0.64143062, 0.05310693, -0.21610972]
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time for cluster analysis of 'CLS-INT_DPPC' : 0.00681 seconds
+    Elapsed time for cluster analysis of 'CLS-INT_DPPC' : 0.00629 seconds
 
 INFO: ana_trajectory.py.ana_traj::
     Cluster analysis for 'CLS-EXT_DPPC' ... 
@@ -327,7 +331,7 @@ INFO: ana_trajectory.py.ana_traj::
     Clust-ext Rcom(1) = Vec3[-0.40185237, -0.43879257, 0.05395367], Rcog = Vec3[-0.3997721, -0.4481763, 0.04879471]
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time for cluster analysis of 'CLS-EXT_DPPC' : 0.01999 seconds
+    Elapsed time for cluster analysis of 'CLS-EXT_DPPC' : 0.02065 seconds
 
 INFO: iopdb.py.writeOutMols::
     output cell: 
@@ -368,19 +372,19 @@ INFO: coarse_grainer.py.water_cg_molset::
     Added 4344 PBC-halo vectors to 7977 original ones
 
 INFO: coarse_grainer.py.water_cg_molset::
-    Found 7949 molecule groups overall (28 excluded) in 0.06896 seconds
+    Found 7949 molecule groups overall (28 excluded) in 0.01247 seconds
 
 INFO: coarse_grainer.py.water_cg_molset::
-    Found 1337 unique non-overlapping molecule groups in 0.00284 seconds
+    Found 1337 unique non-overlapping molecule groups in 0.00418 seconds
 
 INFO: coarse_grainer.py.water_cg_molset::
-    Found 2643 unique compact molecule groups with min/max scores = 2.881325891803794 / 5.272100285772144 in 0.18631 seconds
+    Found 2643 unique compact molecule groups with min/max scores = 2.881325891803794 / 5.272100285772144 in 0.20727 seconds
 
 INFO: coarse_grainer.py.water_cg_molset::
     Group 1993 with the max score: [4198, 4698, 7025, 5205] -> 3.6286025068768315
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time before moving solutes 'DPPC' =?= ['DPPC'] of length 200 to the origin = Vec3[0.0, 0.0, 0.0]: 2.54532 seconds
+    Elapsed time before moving solutes 'DPPC' =?= ['DPPC'] of length 200 to the origin = Vec3[0.0, 0.0, 0.0]: 2.60166 seconds
 
 INFO: protomoleculeset.py.updateRvecs::
     Applying PBC to molecules in set 'DPPC': box = Vec3[8.44294815, 6.90903549, 8.21669922] & isMolSetPBC = True & isMolPBC = False
@@ -418,10 +422,10 @@ INFO: ana_trajectory.py.ana_traj::
     Solutes Rcom(1) = Vec3[-0.0, -0.0, -0.0], Rcog = Vec3[-0.00079883, -0.00451141, -0.00081285]
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time moving solutes to the origin = Vec3[0.0, 0.0, 0.0]: 0.03945 seconds
+    Elapsed time moving solutes to the origin = Vec3[0.0, 0.0, 0.0]: 0.04007 seconds
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time preparing for density calculations: 2.58485 seconds
+    Elapsed time preparing for density calculations: 2.64182 seconds
 
 INFO: ana_trajectory.py.ana_traj::
     Cluster analysis for 'CLS-INT_DPPC' ... 
@@ -504,7 +508,7 @@ INFO: ana_trajectory.py.ana_traj::
     Clust-int Rcom(1) = Vec3[0.3881586, -0.07988941, -0.3603333], Rcog = Vec3[0.39764249, -0.07969752, -0.31801365]
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time for cluster analysis of 'CLS-INT_DPPC' : 0.00542 seconds
+    Elapsed time for cluster analysis of 'CLS-INT_DPPC' : 0.00614 seconds
 
 INFO: ana_trajectory.py.ana_traj::
     Cluster analysis for 'CLS-EXT_DPPC' ... 
@@ -596,7 +600,7 @@ INFO: ana_trajectory.py.ana_traj::
     Clust-ext Rcom(1) = Vec3[0.22759889, -0.56053593, 0.06863492], Rcog = Vec3[0.22484145, -0.5659432, 0.05960635]
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time for cluster analysis of 'CLS-EXT_DPPC' : 0.02137 seconds
+    Elapsed time for cluster analysis of 'CLS-EXT_DPPC' : 0.02229 seconds
 
 INFO: ana_trajectory.py.ana_traj::
     Processing frame 2 for 2 residues ['DPPC', 'TIP3'] ...
@@ -624,19 +628,19 @@ INFO: coarse_grainer.py.water_cg_molset::
     Added 4322 PBC-halo vectors to 7977 original ones
 
 INFO: coarse_grainer.py.water_cg_molset::
-    Found 7950 molecule groups overall (27 excluded) in 0.01521 seconds
+    Found 7950 molecule groups overall (27 excluded) in 0.01570 seconds
 
 INFO: coarse_grainer.py.water_cg_molset::
-    Found 1346 unique non-overlapping molecule groups in 0.00293 seconds
+    Found 1346 unique non-overlapping molecule groups in 0.00329 seconds
 
 INFO: coarse_grainer.py.water_cg_molset::
-    Found 2599 unique compact molecule groups with min/max scores = 2.7848858977585684 / 5.503603195625048 in 0.19715 seconds
+    Found 2599 unique compact molecule groups with min/max scores = 2.7848858977585684 / 5.503603195625048 in 0.22033 seconds
 
 INFO: coarse_grainer.py.water_cg_molset::
     Group 1993 with the max score: [1163, 6086, 6379, 1488] -> 3.6259287870330983
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time before moving solutes 'DPPC' =?= ['DPPC'] of length 200 to the origin = Vec3[0.0, 0.0, 0.0]: 2.59015 seconds
+    Elapsed time before moving solutes 'DPPC' =?= ['DPPC'] of length 200 to the origin = Vec3[0.0, 0.0, 0.0]: 3.19546 seconds
 
 INFO: protomoleculeset.py.updateRvecs::
     Applying PBC to molecules in set 'DPPC': box = Vec3[8.44294815, 6.90903549, 8.24358292] & isMolSetPBC = True & isMolPBC = False
@@ -665,10 +669,10 @@ INFO: ana_trajectory.py.ana_traj::
     Solutes Rcom(1) = Vec3[0.0, -0.0, -0.0], Rcog = Vec3[-0.01097132, 0.00680816, -3.014e-05]
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time moving solutes to the origin = Vec3[0.0, 0.0, 0.0]: 0.03789 seconds
+    Elapsed time moving solutes to the origin = Vec3[0.0, 0.0, 0.0]: 0.04841 seconds
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time preparing for density calculations: 2.62814 seconds
+    Elapsed time preparing for density calculations: 3.24398 seconds
 
 INFO: ana_trajectory.py.ana_traj::
     Cluster analysis for 'CLS-INT_DPPC' ... 
@@ -775,7 +779,7 @@ INFO: ana_trajectory.py.ana_traj::
     Clust-int Rcom(1) = Vec3[0.29421896, -0.17633046, -0.00533043], Rcog = Vec3[0.2898392, -0.16938624, -0.00223457]
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time for cluster analysis of 'CLS-INT_DPPC' : 0.01006 seconds
+    Elapsed time for cluster analysis of 'CLS-INT_DPPC' : 0.01436 seconds
 
 INFO: ana_trajectory.py.ana_traj::
     Cluster analysis for 'CLS-EXT_DPPC' ... 
@@ -861,7 +865,7 @@ INFO: ana_trajectory.py.ana_traj::
     Clust-ext Rcom(1) = Vec3[-0.60854802, 1.40802704, 0.00228447], Rcog = Vec3[-0.62234429, 1.41477688, 0.00091461]
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time for cluster analysis of 'CLS-EXT_DPPC' : 0.01876 seconds
+    Elapsed time for cluster analysis of 'CLS-EXT_DPPC' : 0.02360 seconds
 
 INFO: ana_trajectory.py.ana_traj::
     Processing frame 3 for 2 residues ['DPPC', 'TIP3'] ...
@@ -889,19 +893,19 @@ INFO: coarse_grainer.py.water_cg_molset::
     Added 4295 PBC-halo vectors to 7977 original ones
 
 INFO: coarse_grainer.py.water_cg_molset::
-    Found 7937 molecule groups overall (40 excluded) in 0.01353 seconds
+    Found 7937 molecule groups overall (40 excluded) in 0.01450 seconds
 
 INFO: coarse_grainer.py.water_cg_molset::
-    Found 1342 unique non-overlapping molecule groups in 0.00318 seconds
+    Found 1342 unique non-overlapping molecule groups in 0.00373 seconds
 
 INFO: coarse_grainer.py.water_cg_molset::
-    Found 2616 unique compact molecule groups with min/max scores = 2.8570505398887724 / 5.40843782561281 in 0.19718 seconds
+    Found 2616 unique compact molecule groups with min/max scores = 2.8570505398887724 / 5.40843782561281 in 0.22712 seconds
 
 INFO: coarse_grainer.py.water_cg_molset::
     Group 1993 with the max score: [1569, 3885, 3437, 6563] -> 3.6369888430880724
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time before moving solutes 'DPPC' =?= ['DPPC'] of length 200 to the origin = Vec3[0.0, 0.0, 0.0]: 2.60972 seconds
+    Elapsed time before moving solutes 'DPPC' =?= ['DPPC'] of length 200 to the origin = Vec3[0.0, 0.0, 0.0]: 2.73744 seconds
 
 INFO: protomoleculeset.py.updateRvecs::
     Applying PBC to molecules in set 'DPPC': box = Vec3[8.44294815, 6.90903549, 8.24484024] & isMolSetPBC = True & isMolPBC = False
@@ -939,7 +943,7 @@ INFO: ana_trajectory.py.ana_traj::
     Solutes Rcom(1) = Vec3[-0.0, 0.0, 0.0], Rcog = Vec3[-0.0060115, 0.00688792, -0.00029748]
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time moving solutes to the origin = Vec3[0.0, 0.0, 0.0]: 0.04088 seconds
+    Elapsed time moving solutes to the origin = Vec3[0.0, 0.0, 0.0]: 0.04397 seconds
 
 INFO: iopdb.py.writeOutMols::
     output cell: 
@@ -955,7 +959,7 @@ INFO: iopdb.py.writeOutMols::
     File 'input_frm3_org.pdb' successfully written: lines = 4396 : n_mols = 2194 & n_atms = 4394 / 4394
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time preparing for density calculations: 2.71662 seconds
+    Elapsed time preparing for density calculations: 2.86360 seconds
 
 INFO: ana_trajectory.py.ana_traj::
     Cluster analysis for 'CLS-INT_DPPC' ... 
@@ -1047,7 +1051,7 @@ INFO: ana_trajectory.py.ana_traj::
     Clust-int Rcom(1) = Vec3[-0.02735297, 0.04901376, -0.18658614], Rcog = Vec3[-0.03629234, 0.057898, -0.1661584]
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time for cluster analysis of 'CLS-INT_DPPC' : 0.00794 seconds
+    Elapsed time for cluster analysis of 'CLS-INT_DPPC' : 0.00969 seconds
 
 INFO: ana_trajectory.py.ana_traj::
     Cluster analysis for 'CLS-EXT_DPPC' ... 
@@ -1139,7 +1143,7 @@ INFO: ana_trajectory.py.ana_traj::
     Clust-ext Rcom(1) = Vec3[1.25597222, -0.10951525, 0.06386505], Rcog = Vec3[1.25096288, -0.10331063, 0.05647371]
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time for cluster analysis of 'CLS-EXT_DPPC' : 0.01840 seconds
+    Elapsed time for cluster analysis of 'CLS-EXT_DPPC' : 0.02423 seconds
 
 INFO: iotraj.py.write::
     Writing 4 frames with 4394 atoms each

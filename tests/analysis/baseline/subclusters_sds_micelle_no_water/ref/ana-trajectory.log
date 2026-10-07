@@ -9,7 +9,7 @@ INFO: ana_trajectory.py.main::
     No density types specified: (None,) - skipping density calculation ...
 
 INFO: ana_trajectory.py.ana_traj::
-    Residues ['SDS'] to be read from ${REPO_ROOT}/bench/CG/inp/SDS80-NAT80-wTIP3.gro for density analysis ...
+    Residues ['SDS'] to be read from ../inputs/SDS80-NAT80-wTIP3.gro for density analysis ...
 
 INFO: ana_trajectory.py.ana_traj::
     Residues ['SDS'] to be centred at Vec3[0.0, 0.0, 0.0] as the overall 'system' ...
@@ -21,13 +21,13 @@ INFO: ana_trajectory.py.ana_traj::
     Will perform cluster analysis for solutes in '['SDS']' with dmax = 0.8 nm ...
 
 INFO: iotraj.py._read_ref_config::
-    Preparing to read species ['SDS'] from file ${REPO_ROOT}/bench/CG/inp/SDS80-NAT80-wTIP3.gro ...
+    Preparing to read species ['SDS'] from file ../inputs/SDS80-NAT80-wTIP3.gro ...
 
 INFO: iogro.py.readInMols::
-    Reading GRO file '${REPO_ROOT}/bench/CG/inp/SDS80-NAT80-wTIP3.gro' from line # 0 (file is_open = True)...
+    Reading GRO file '../inputs/SDS80-NAT80-wTIP3.gro' from line # 0 (file is_open = True)...
 
 INFO: iogro.py.readInMols::
-    File '${REPO_ROOT}/bench/CG/inp/SDS80-NAT80-wTIP3.gro' successfully read: lines = 29317, natms = 29315 -> 3360 / 29315, frame = 1
+    File '../inputs/SDS80-NAT80-wTIP3.gro' successfully read: lines = 29317, natms = 29315 -> 3360 / 29315, frame = 1
 
 INFO: iotraj.py._read_ref_config::
     Read in vbox = Vec3[6.63111, 6.63111, 6.63111] based on 
@@ -41,17 +41,17 @@ INFO: iotraj.py._read_ref_config::
  rcog: Vec3[0.0, 0.0, 0.0] }] ...
 
 INFO: iotraj.py._read_ref_config::
-    Elapsed time in setMassElems(): 0.0028281211853027344
+    Elapsed time in setMassElems(): 0.002391338348388672
 
 INFO: iotraj.py._read_ref_config::
-    Elapsed time upon refreshing system: 0.024896621704101562
+    Elapsed time upon refreshing system: 0.024472951889038086
 
 INFO: iotraj.py._read_ref_config::
     Read-in cell_params = 
 CellParameters(a = 6.631, b = 6.631, c = 6.631; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = True)
 
 INFO: iotraj.py._read_ref_config::
-    Successfully loaded reference config from ${REPO_ROOT}/bench/CG/inp/SDS80-NAT80-wTIP3.gro
+    Successfully loaded reference config from ../inputs/SDS80-NAT80-wTIP3.gro
 
 INFO: iotraj.py._initialize::
     DCD header was read, now reading the file...
@@ -72,7 +72,7 @@ INFO: ana_trajectory.py.ana_traj::
     Processing frame 0 for 1 residues ['SDS'] ...
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time before moving solutes 'SDS' =?= ['SDS'] of length 80 to the origin = Vec3[0.0, 0.0, 0.0]: 0.06005 seconds
+    Elapsed time before moving solutes 'SDS' =?= ['SDS'] of length 80 to the origin = Vec3[0.0, 0.0, 0.0]: 0.06727 seconds
 
 INFO: protomoleculeset.py.updateRvecs::
     Applying PBC to molecules in set 'SDS': box = Vec3[6.63111038, 6.63111038, 6.63111038] & isMolSetPBC = True & isMolPBC = False
@@ -101,13 +101,13 @@ INFO: ana_trajectory.py.ana_traj::
     Solutes Rcom(1) = Vec3[0.0, -0.0, 0.0], Rcog = Vec3[-0.01152274, -0.00290962, -0.01331416]
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time moving solutes to the origin = Vec3[0.0, 0.0, 0.0]: 0.03266 seconds
+    Elapsed time moving solutes to the origin = Vec3[0.0, 0.0, 0.0]: 0.03658 seconds
 
 INFO: iogro.py.writeOutMols::
     Writing GRO file 'input_frm0_org.gro' from line # 0 with 3360 atoms in total ...
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time preparing for density calculations: 0.14482 seconds
+    Elapsed time preparing for density calculations: 0.15586 seconds
 
 INFO: ana_trajectory.py.ana_traj::
     Cluster analysis for 'CLS-INT_SDS' ... 
@@ -133,7 +133,7 @@ INFO: ana_trajectory.py.ana_traj::
     Clust-int Rcom(1) = Vec3[-1.64589374, -0.30569522, -0.04295526], Rcog = Vec3[-1.63306054, -0.28691557, -0.24146507]
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time for cluster analysis of 'CLS-INT_SDS' : 0.00124 seconds
+    Elapsed time for cluster analysis of 'CLS-INT_SDS' : 0.00109 seconds
 
 INFO: ana_trajectory.py.ana_traj::
     Cluster analysis for 'CLS-EXT_SDS' ... 
@@ -159,13 +159,13 @@ INFO: ana_trajectory.py.ana_traj::
     Clust-ext Rcom(1) = Vec3[0.0208341, 0.00386956, 0.00054374], Rcog = Vec3[0.00900305, 0.00068539, -0.01042618]
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time for cluster analysis of 'CLS-EXT_SDS' : 0.02327 seconds
+    Elapsed time for cluster analysis of 'CLS-EXT_SDS' : 0.02152 seconds
 
 INFO: ana_trajectory.py.ana_traj::
     Processing frame 1 for 1 residues ['SDS'] ...
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time before moving solutes 'SDS' =?= ['SDS'] of length 80 to the origin = Vec3[0.0, 0.0, 0.0]: 0.06166 seconds
+    Elapsed time before moving solutes 'SDS' =?= ['SDS'] of length 80 to the origin = Vec3[0.0, 0.0, 0.0]: 0.03952 seconds
 
 INFO: protomoleculeset.py.updateRvecs::
     Applying PBC to molecules in set 'SDS': box = Vec3[6.63111038, 6.63111038, 6.63111038] & isMolSetPBC = True & isMolPBC = False
@@ -194,10 +194,10 @@ INFO: ana_trajectory.py.ana_traj::
     Solutes Rcom(1) = Vec3[-0.0, -0.0, -0.0], Rcog = Vec3[-0.01152275, -0.00290962, -0.01331417]
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time moving solutes to the origin = Vec3[0.0, 0.0, 0.0]: 0.03327 seconds
+    Elapsed time moving solutes to the origin = Vec3[0.0, 0.0, 0.0]: 0.03271 seconds
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time preparing for density calculations: 0.09501 seconds
+    Elapsed time preparing for density calculations: 0.07231 seconds
 
 INFO: ana_trajectory.py.ana_traj::
     Cluster analysis for 'CLS-INT_SDS' ... 
@@ -223,7 +223,7 @@ INFO: ana_trajectory.py.ana_traj::
     Clust-int Rcom(1) = Vec3[-1.64589384, -0.30569519, -0.04295526], Rcog = Vec3[-1.63306062, -0.28691558, -0.24146506]
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time for cluster analysis of 'CLS-INT_SDS' : 0.00103 seconds
+    Elapsed time for cluster analysis of 'CLS-INT_SDS' : 0.00098 seconds
 
 INFO: ana_trajectory.py.ana_traj::
     Cluster analysis for 'CLS-EXT_SDS' ... 
@@ -249,13 +249,13 @@ INFO: ana_trajectory.py.ana_traj::
     Clust-ext Rcom(1) = Vec3[0.0208341, 0.00386956, 0.00054374], Rcog = Vec3[0.00900304, 0.00068539, -0.01042618]
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time for cluster analysis of 'CLS-EXT_SDS' : 0.02295 seconds
+    Elapsed time for cluster analysis of 'CLS-EXT_SDS' : 0.02168 seconds
 
 INFO: ana_trajectory.py.ana_traj::
     Processing frame 2 for 1 residues ['SDS'] ...
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time before moving solutes 'SDS' =?= ['SDS'] of length 80 to the origin = Vec3[0.0, 0.0, 0.0]: 0.05783 seconds
+    Elapsed time before moving solutes 'SDS' =?= ['SDS'] of length 80 to the origin = Vec3[0.0, 0.0, 0.0]: 0.03822 seconds
 
 INFO: protomoleculeset.py.updateRvecs::
     Applying PBC to molecules in set 'SDS': box = Vec3[6.62823181, 6.62823181, 6.62823181] & isMolSetPBC = True & isMolPBC = False
@@ -284,13 +284,13 @@ INFO: ana_trajectory.py.ana_traj::
     Solutes Rcom(1) = Vec3[0.0, 0.0, 0.0], Rcog = Vec3[-0.00737256, -0.01188288, -0.01019208]
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time moving solutes to the origin = Vec3[0.0, 0.0, 0.0]: 0.03168 seconds
+    Elapsed time moving solutes to the origin = Vec3[0.0, 0.0, 0.0]: 0.03353 seconds
 
 INFO: iogro.py.writeOutMols::
     Writing GRO file 'input_frm2_org.gro' from line # 0 with 3360 atoms in total ...
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time preparing for density calculations: 0.13784 seconds
+    Elapsed time preparing for density calculations: 0.12429 seconds
 
 INFO: ana_trajectory.py.ana_traj::
     Cluster analysis for 'CLS-INT_SDS' ... 
@@ -316,7 +316,7 @@ INFO: ana_trajectory.py.ana_traj::
     Clust-int Rcom(1) = Vec3[-1.64727353, -0.29965997, 0.17173245], Rcog = Vec3[-1.65699614, -0.34305135, -0.06156709]
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time for cluster analysis of 'CLS-INT_SDS' : 0.00101 seconds
+    Elapsed time for cluster analysis of 'CLS-INT_SDS' : 0.00116 seconds
 
 INFO: ana_trajectory.py.ana_traj::
     Cluster analysis for 'CLS-EXT_SDS' ... 
@@ -342,4 +342,4 @@ INFO: ana_trajectory.py.ana_traj::
     Clust-ext Rcom(1) = Vec3[0.02085156, 0.00379316, -0.00217383], Rcog = Vec3[0.01350875, -0.00769087, -0.00954176]
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time for cluster analysis of 'CLS-EXT_SDS' : 0.02104 seconds
+    Elapsed time for cluster analysis of 'CLS-EXT_SDS' : 0.02277 seconds

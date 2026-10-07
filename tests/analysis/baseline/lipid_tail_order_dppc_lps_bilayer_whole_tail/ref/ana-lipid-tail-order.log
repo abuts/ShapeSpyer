@@ -65,10 +65,10 @@ INFO: iotraj.py._read_ref_config::
  rcog: Vec3[0.0, 0.0, 0.0] }] ...
 
 INFO: iotraj.py._read_ref_config::
-    Elapsed time in setMassElems(): 0.023704051971435547
+    Elapsed time in setMassElems(): 0.023261308670043945
 
 INFO: iotraj.py._read_ref_config::
-    Elapsed time upon refreshing system: 0.15546703338623047
+    Elapsed time upon refreshing system: 0.14986705780029297
 
 INFO: iotraj.py._read_ref_config::
     Read-in cell_params = 
@@ -115,10 +115,10 @@ INFO: protomoleculeset.py.updateRvecs::
     Skipping 'undo PBC' for molecules in set 'Solutes': box = None & isMolSetPBC = False & isMolPBC = False
 
 INFO: ana_lipid_tails.py.ana_lipid_order::
-    Bilayer center of mass at: Vec3[0.01768105, 0.40298521, 1.34049637]
+    Bilayer center of mass at: Vec3[-0.07349426, 0.11831123, -0.0320148]
 
 INFO: ana_lipid_tails.py.ana_lipid_order::
-    System translated by Vec3[-0.01768105, -0.40298521, -1.34049637]
+    System translated by Vec3[0.07349426, -0.11831123, 0.0320148]
 
 INFO: iopdb.py.writeOutMols::
     output cell: 
@@ -134,25 +134,25 @@ INFO: iopdb.py.writeOutMols::
     File 'order_frm0_centered.pdb' successfully written: lines = 32542 : n_mols = 198 & n_atms = 32540 / 32540
 
 INFO: ana_lipid_tails.py.ana_lipid_order::
-    Frame 0 outer (all): 91 lipids, tail1 order = 0.2070 ± 0.4418, tail2 order = 0.2220 ± 0.4184
+    Frame 0 outer (all): 54 lipids, tail1 order = 0.6825 ± 0.3265, tail2 order = 0.6155 ± 0.3042
 
 INFO: ana_lipid_tails.py.ana_lipid_order::
-    Frame 0 outer (DPPC): 57 lipids, tail1 order = 0.2172 ± 0.4477, tail2 order = 0.2357 ± 0.4248
+    Frame 0 outer (DPPC): 6 lipids, tail1 order = 0.6948 ± 0.2671, tail2 order = 0.6184 ± 0.3330
 
 INFO: ana_lipid_tails.py.ana_lipid_order::
-    Frame 0 outer (ECLI): 34 lipids, tail1 order = 0.1898 ± 0.4313, tail2 order = 0.1990 ± 0.4063
+    Frame 0 outer (ECLI): 48 lipids, tail1 order = 0.6810 ± 0.3331, tail2 order = 0.6151 ± 0.3003
 
 INFO: ana_lipid_tails.py.ana_lipid_order::
-    Frame 0 inner (all): 107 lipids, tail1 order = 0.4865 ± 0.5094, tail2 order = 0.4994 ± 0.4806
+    Frame 0 inner (all): 144 lipids, tail1 order = 0.7567 ± 0.2478, tail2 order = 0.7217 ± 0.2805
 
 INFO: ana_lipid_tails.py.ana_lipid_order::
-    Frame 0 inner (DPPC): 91 lipids, tail1 order = 0.4485 ± 0.5387, tail2 order = 0.4872 ± 0.4918
+    Frame 0 inner (DPPC): 142 lipids, tail1 order = 0.7561 ± 0.2486, tail2 order = 0.7216 ± 0.2821
 
 INFO: ana_lipid_tails.py.ana_lipid_order::
-    Frame 0 inner (ECLI): 16 lipids, tail1 order = 0.7030 ± 0.1717, tail2 order = 0.5688 ± 0.4040
+    Frame 0 inner (ECLI): 2 lipids, tail1 order = 0.8030 ± 0.1753, tail2 order = 0.7326 ± 0.1196
 
 INFO: ana_lipid_tails.py.ana_lipid_order::
-    Frame 0 processed in 1.20780 seconds
+    Frame 0 processed in 1.19262 seconds
 
 INFO: ana_lipid_tails.py.ana_lipid_order::
     Processing frame 1 ...
@@ -173,31 +173,31 @@ INFO: protomoleculeset.py.updateRvecs::
     Skipping 'undo PBC' for molecules in set 'Solutes': box = None & isMolSetPBC = False & isMolPBC = False
 
 INFO: ana_lipid_tails.py.ana_lipid_order::
-    Bilayer center of mass at: Vec3[0.09220237, 0.408696, 1.32479413]
+    Bilayer center of mass at: Vec3[0.10792423, 0.00040706, -0.03249004]
 
 INFO: ana_lipid_tails.py.ana_lipid_order::
-    System translated by Vec3[-0.09220237, -0.408696, -1.32479413]
+    System translated by Vec3[-0.10792423, -0.00040706, 0.03249004]
 
 INFO: ana_lipid_tails.py.ana_lipid_order::
-    Frame 1 outer (all): 92 lipids, tail1 order = 0.1825 ± 0.4427, tail2 order = 0.2105 ± 0.4295
+    Frame 1 outer (all): 54 lipids, tail1 order = 0.6219 ± 0.3308, tail2 order = 0.5847 ± 0.3240
 
 INFO: ana_lipid_tails.py.ana_lipid_order::
-    Frame 1 outer (DPPC): 59 lipids, tail1 order = 0.1849 ± 0.4533, tail2 order = 0.2021 ± 0.4373
+    Frame 1 outer (DPPC): 6 lipids, tail1 order = 0.5843 ± 0.4565, tail2 order = 0.6110 ± 0.3511
 
 INFO: ana_lipid_tails.py.ana_lipid_order::
-    Frame 1 outer (ECLI): 33 lipids, tail1 order = 0.1783 ± 0.4231, tail2 order = 0.2256 ± 0.4147
+    Frame 1 outer (ECLI): 48 lipids, tail1 order = 0.6266 ± 0.3113, tail2 order = 0.5814 ± 0.3203
 
 INFO: ana_lipid_tails.py.ana_lipid_order::
-    Frame 1 inner (all): 106 lipids, tail1 order = 0.5071 ± 0.4875, tail2 order = 0.5194 ± 0.4860
+    Frame 1 inner (all): 144 lipids, tail1 order = 0.7727 ± 0.2247, tail2 order = 0.6829 ± 0.3315
 
 INFO: ana_lipid_tails.py.ana_lipid_order::
-    Frame 1 inner (DPPC): 89 lipids, tail1 order = 0.4705 ± 0.5159, tail2 order = 0.5228 ± 0.4901
+    Frame 1 inner (DPPC): 142 lipids, tail1 order = 0.7728 ± 0.2252, tail2 order = 0.6886 ± 0.3299
 
 INFO: ana_lipid_tails.py.ana_lipid_order::
-    Frame 1 inner (ECLI): 17 lipids, tail1 order = 0.6986 ± 0.2110, tail2 order = 0.5018 ± 0.4638
+    Frame 1 inner (ECLI): 2 lipids, tail1 order = 0.7657 ± 0.1793, tail2 order = 0.2830 ± 0.1493
 
 INFO: ana_lipid_tails.py.ana_lipid_order::
-    Frame 1 processed in 0.74398 seconds
+    Frame 1 processed in 0.63119 seconds
 
 INFO: ana_lipid_tails.py.ana_lipid_order::
     Processing frame 2 ...
@@ -218,31 +218,31 @@ INFO: protomoleculeset.py.updateRvecs::
     Skipping 'undo PBC' for molecules in set 'Solutes': box = None & isMolSetPBC = False & isMolPBC = False
 
 INFO: ana_lipid_tails.py.ana_lipid_order::
-    Bilayer center of mass at: Vec3[0.13417046, 0.43295811, 1.33584981]
+    Bilayer center of mass at: Vec3[0.062716, 0.07574471, -0.02774654]
 
 INFO: ana_lipid_tails.py.ana_lipid_order::
-    System translated by Vec3[-0.13417046, -0.43295811, -1.33584981]
+    System translated by Vec3[-0.062716, -0.07574471, 0.02774654]
 
 INFO: ana_lipid_tails.py.ana_lipid_order::
-    Frame 2 outer (all): 94 lipids, tail1 order = 0.2222 ± 0.4248, tail2 order = 0.2176 ± 0.4352
+    Frame 2 outer (all): 54 lipids, tail1 order = 0.6030 ± 0.3013, tail2 order = 0.6126 ± 0.3270
 
 INFO: ana_lipid_tails.py.ana_lipid_order::
-    Frame 2 outer (DPPC): 60 lipids, tail1 order = 0.2331 ± 0.4374, tail2 order = 0.2251 ± 0.4450
+    Frame 2 outer (DPPC): 6 lipids, tail1 order = 0.6435 ± 0.1761, tail2 order = 0.7108 ± 0.2823
 
 INFO: ana_lipid_tails.py.ana_lipid_order::
-    Frame 2 outer (ECLI): 34 lipids, tail1 order = 0.2030 ± 0.4008, tail2 order = 0.2043 ± 0.4170
+    Frame 2 outer (ECLI): 48 lipids, tail1 order = 0.5979 ± 0.3131, tail2 order = 0.6003 ± 0.3301
 
 INFO: ana_lipid_tails.py.ana_lipid_order::
-    Frame 2 inner (all): 104 lipids, tail1 order = 0.4901 ± 0.5067, tail2 order = 0.4961 ± 0.4936
+    Frame 2 inner (all): 144 lipids, tail1 order = 0.7935 ± 0.2303, tail2 order = 0.7199 ± 0.2865
 
 INFO: ana_lipid_tails.py.ana_lipid_order::
-    Frame 2 inner (DPPC): 88 lipids, tail1 order = 0.4557 ± 0.5338, tail2 order = 0.4937 ± 0.5069
+    Frame 2 inner (DPPC): 142 lipids, tail1 order = 0.7963 ± 0.2284, tail2 order = 0.7213 ± 0.2880
 
 INFO: ana_lipid_tails.py.ana_lipid_order::
-    Frame 2 inner (ECLI): 16 lipids, tail1 order = 0.6794 ± 0.2433, tail2 order = 0.5091 ± 0.4125
+    Frame 2 inner (ECLI): 2 lipids, tail1 order = 0.5964 ± 0.2779, tail2 order = 0.6209 ± 0.0991
 
 INFO: ana_lipid_tails.py.ana_lipid_order::
-    Frame 2 processed in 0.74254 seconds
+    Frame 2 processed in 0.65782 seconds
 
 INFO: ana_lipid_tails.py.ana_lipid_order::
     Processing frame 3 ...
@@ -263,31 +263,31 @@ INFO: protomoleculeset.py.updateRvecs::
     Skipping 'undo PBC' for molecules in set 'Solutes': box = None & isMolSetPBC = False & isMolPBC = False
 
 INFO: ana_lipid_tails.py.ana_lipid_order::
-    Bilayer center of mass at: Vec3[0.16439836, 0.49051541, 1.33729876]
+    Bilayer center of mass at: Vec3[-0.07462842, 0.03299915, -0.03253034]
 
 INFO: ana_lipid_tails.py.ana_lipid_order::
-    System translated by Vec3[-0.16439836, -0.49051541, -1.33729876]
+    System translated by Vec3[0.07462842, -0.03299915, 0.03253034]
 
 INFO: ana_lipid_tails.py.ana_lipid_order::
-    Frame 3 outer (all): 92 lipids, tail1 order = 0.1889 ± 0.4276, tail2 order = 0.1996 ± 0.4449
+    Frame 3 outer (all): 54 lipids, tail1 order = 0.6026 ± 0.3046, tail2 order = 0.6823 ± 0.2841
 
 INFO: ana_lipid_tails.py.ana_lipid_order::
-    Frame 3 outer (DPPC): 58 lipids, tail1 order = 0.2140 ± 0.4490, tail2 order = 0.2077 ± 0.4550
+    Frame 3 outer (DPPC): 6 lipids, tail1 order = 0.6355 ± 0.2270, tail2 order = 0.8304 ± 0.1650
 
 INFO: ana_lipid_tails.py.ana_lipid_order::
-    Frame 3 outer (ECLI): 34 lipids, tail1 order = 0.1459 ± 0.3848, tail2 order = 0.1859 ± 0.4269
+    Frame 3 outer (ECLI): 48 lipids, tail1 order = 0.5985 ± 0.3127, tail2 order = 0.6638 ± 0.2904
 
 INFO: ana_lipid_tails.py.ana_lipid_order::
-    Frame 3 inner (all): 106 lipids, tail1 order = 0.4810 ± 0.4893, tail2 order = 0.5369 ± 0.4645
+    Frame 3 inner (all): 144 lipids, tail1 order = 0.7221 ± 0.2833, tail2 order = 0.7543 ± 0.2679
 
 INFO: ana_lipid_tails.py.ana_lipid_order::
-    Frame 3 inner (DPPC): 90 lipids, tail1 order = 0.4353 ± 0.5101, tail2 order = 0.5229 ± 0.4871
+    Frame 3 inner (DPPC): 142 lipids, tail1 order = 0.7255 ± 0.2838, tail2 order = 0.7593 ± 0.2662
 
 INFO: ana_lipid_tails.py.ana_lipid_order::
-    Frame 3 inner (ECLI): 16 lipids, tail1 order = 0.7382 ± 0.2118, tail2 order = 0.6157 ± 0.2965
+    Frame 3 inner (ECLI): 2 lipids, tail1 order = 0.4815 ± 0.0140, tail2 order = 0.4014 ± 0.0927
 
 INFO: ana_lipid_tails.py.ana_lipid_order::
-    Frame 3 processed in 0.74405 seconds
+    Frame 3 processed in 0.65624 seconds
 
 INFO: ana_lipid_tails.py.ana_lipid_order::
     Processing frame 4 ...
@@ -308,10 +308,10 @@ INFO: protomoleculeset.py.updateRvecs::
     Skipping 'undo PBC' for molecules in set 'Solutes': box = None & isMolSetPBC = False & isMolPBC = False
 
 INFO: ana_lipid_tails.py.ana_lipid_order::
-    Bilayer center of mass at: Vec3[0.13061748, 0.43395924, 1.30686345]
+    Bilayer center of mass at: Vec3[-0.20101216, 0.08043223, -0.03259596]
 
 INFO: ana_lipid_tails.py.ana_lipid_order::
-    System translated by Vec3[-0.13061748, -0.43395924, -1.30686345]
+    System translated by Vec3[0.20101216, -0.08043223, 0.03259596]
 
 INFO: iopdb.py.writeOutMols::
     output cell: 
@@ -327,25 +327,25 @@ INFO: iopdb.py.writeOutMols::
     File 'order_frm4_centered.pdb' successfully written: lines = 32542 : n_mols = 198 & n_atms = 32540 / 32540
 
 INFO: ana_lipid_tails.py.ana_lipid_order::
-    Frame 4 outer (all): 96 lipids, tail1 order = 0.1791 ± 0.4210, tail2 order = 0.1960 ± 0.4491
+    Frame 4 outer (all): 54 lipids, tail1 order = 0.5385 ± 0.3221, tail2 order = 0.6065 ± 0.2821
 
 INFO: ana_lipid_tails.py.ana_lipid_order::
-    Frame 4 outer (DPPC): 62 lipids, tail1 order = 0.1992 ± 0.4485, tail2 order = 0.2304 ± 0.4550
+    Frame 4 outer (DPPC): 6 lipids, tail1 order = 0.6711 ± 0.2460, tail2 order = 0.5833 ± 0.2622
 
 INFO: ana_lipid_tails.py.ana_lipid_order::
-    Frame 4 outer (ECLI): 34 lipids, tail1 order = 0.1425 ± 0.3628, tail2 order = 0.1333 ± 0.4312
+    Frame 4 outer (ECLI): 48 lipids, tail1 order = 0.5219 ± 0.3266, tail2 order = 0.6094 ± 0.2844
 
 INFO: ana_lipid_tails.py.ana_lipid_order::
-    Frame 4 inner (all): 102 lipids, tail1 order = 0.4934 ± 0.4969, tail2 order = 0.5305 ± 0.4977
+    Frame 4 inner (all): 144 lipids, tail1 order = 0.7324 ± 0.2486, tail2 order = 0.7112 ± 0.2521
 
 INFO: ana_lipid_tails.py.ana_lipid_order::
-    Frame 4 inner (DPPC): 86 lipids, tail1 order = 0.4462 ± 0.5164, tail2 order = 0.5122 ± 0.5177
+    Frame 4 inner (DPPC): 142 lipids, tail1 order = 0.7355 ± 0.2482, tail2 order = 0.7111 ± 0.2532
 
 INFO: ana_lipid_tails.py.ana_lipid_order::
-    Frame 4 inner (ECLI): 16 lipids, tail1 order = 0.7472 ± 0.2538, tail2 order = 0.6291 ± 0.3570
+    Frame 4 inner (ECLI): 2 lipids, tail1 order = 0.5058 ± 0.1552, tail2 order = 0.7188 ± 0.1470
 
 INFO: ana_lipid_tails.py.ana_lipid_order::
-    Frame 4 processed in 1.24229 seconds
+    Frame 4 processed in 1.11566 seconds
 
 INFO: ana_lipid_tails.py.ana_lipid_order::
     Writing aggregate statistics (all residues)...

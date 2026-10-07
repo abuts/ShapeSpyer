@@ -16,7 +16,7 @@ INFO: ana_trajectory.py.main::
     Will use Z-grid: ['-zmid', '+zmid', '0.1'] (nm)
 
 INFO: ana_trajectory.py.ana_traj::
-    Residues ['DPPC', 'TIP3'] to be read from ${REPO_ROOT}/bench/CG/inp/DPPC-wTIP3.pdb for density analysis ...
+    Residues ['DPPC', 'TIP3'] to be read from ../inputs/DPPC-wTIP3.pdb for density analysis ...
 
 INFO: ana_trajectory.py.ana_traj::
     Residues ['DPPC'] to be centred at Vec3[0.0, 0.0, 0.0] as the overall 'system' ...
@@ -28,16 +28,20 @@ INFO: ana_trajectory.py.ana_traj::
     Will calculate Z-densities: ['nden', 'nsld'] ...
 
 INFO: iotraj.py._read_ref_config::
-    Preparing to read species ['DPPC', 'TIP3'] from file ${REPO_ROOT}/bench/CG/inp/DPPC-wTIP3.pdb ...
+    Preparing to read species ['DPPC', 'TIP3'] from file ../inputs/DPPC-wTIP3.pdb ...
 
 INFO: iopdb.py.readInMols::
-    Reading PDB file '${REPO_ROOT}/bench/CG/inp/DPPC-wTIP3.pdb' from line # 0 (file is_open = True)...
+    Reading PDB file '../inputs/DPPC-wTIP3.pdb' from line # 0 (file is_open = True)...
 
 INFO: iopdb.py.readInMols::
     PDB CRYST (dims): 'Vec3[84.429, 69.09, 82.607]'
 
+WARNING! iopdb.py.readInMols::
+    No HEADER/TITLE/REMARK record(s) found in PDB file '../inputs/DPPC-wTIP3.pdb'
+  - The structure is not properly annotated and cannot be included in reproducible workflows!
+
 INFO: iopdb.py.readInMols::
-    File '${REPO_ROOT}/bench/CG/inp/DPPC-wTIP3.pdb' successfully read: lines = 49932, natms = 49931 -> 49931 / 49931, frame = 1
+    File '../inputs/DPPC-wTIP3.pdb' successfully read: lines = 49932, natms = 49931 -> 49931 / 49931, frame = 1
 
 INFO: iotraj.py._read_ref_config::
     Read in vbox = Vec3[84.429, 69.09, 82.607] based on 
@@ -53,17 +57,17 @@ INFO: iotraj.py._read_ref_config::
  rcog: Vec3[0.0, 0.0, 0.0] }] ...
 
 INFO: iotraj.py._read_ref_config::
-    Elapsed time in setMassElems(): 0.03970217704772949
+    Elapsed time in setMassElems(): 0.04082012176513672
 
 INFO: iotraj.py._read_ref_config::
-    Elapsed time upon refreshing system: 0.38083744049072266
+    Elapsed time upon refreshing system: 0.41658663749694824
 
 INFO: iotraj.py._read_ref_config::
     Read-in cell_params = 
 CellParameters(a = 84.429, b = 69.09, c = 82.607; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = True)
 
 INFO: iotraj.py._read_ref_config::
-    Successfully loaded reference config from ${REPO_ROOT}/bench/CG/inp/DPPC-wTIP3.pdb
+    Successfully loaded reference config from ../inputs/DPPC-wTIP3.pdb
 
 INFO: iotraj.py._initialize::
     DCD header was read, now reading the file...
@@ -113,19 +117,19 @@ INFO: coarse_grainer.py.water_cg_molset::
     Added 3224 PBC-halo vectors to 7977 original ones
 
 INFO: coarse_grainer.py.water_cg_molset::
-    Found 3852 molecule groups overall (4125 excluded) in 0.01657 seconds
+    Found 3852 molecule groups overall (4125 excluded) in 0.01458 seconds
 
 INFO: coarse_grainer.py.water_cg_molset::
-    Found 488 unique non-overlapping molecule groups in 0.00159 seconds
+    Found 488 unique non-overlapping molecule groups in 0.00164 seconds
 
 INFO: coarse_grainer.py.water_cg_molset::
-    Found 2026 unique compact molecule groups with min/max scores = 3.585977600906363 / 4.540158654782785 in 0.35569 seconds
+    Found 2026 unique compact molecule groups with min/max scores = 3.585977600906363 / 4.540158654782785 in 0.41219 seconds
 
 INFO: coarse_grainer.py.water_cg_molset::
     Group 1993 with the max score: [2639, 4104, 5500, 4849, 2224, 1656, 7379] -> 4.3165166558814905
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time before moving solutes 'DPPC' =?= ['DPPC'] of length 200 to the origin = Vec3[0.0, 0.0, 0.0]: 2.68546 seconds
+    Elapsed time before moving solutes 'DPPC' =?= ['DPPC'] of length 200 to the origin = Vec3[0.0, 0.0, 0.0]: 2.64476 seconds
 
 INFO: protomoleculeset.py.updateRvecs::
     Undoing PBC for molecules in set 'DPPC': box = Vec3[8.44294815, 6.90903549, 8.26065826] & isMolSetPBC = False & isMolPBC = True
@@ -140,7 +144,7 @@ INFO: ana_trajectory.py.ana_traj::
     Solutes Rcom(1) = Vec3[0.0, -0.0, -0.0], Rcog = Vec3[0.00392411, -0.00998713, -0.00021261]
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time moving solutes to the origin = Vec3[0.0, 0.0, 0.0]: 0.02837 seconds
+    Elapsed time moving solutes to the origin = Vec3[0.0, 0.0, 0.0]: 0.04203 seconds
 
 INFO: iopdb.py.writeOutMols::
     output cell: 
@@ -156,7 +160,7 @@ INFO: iopdb.py.writeOutMols::
     File 'input_frm0_org.pdb' successfully written: lines = 4396 : n_mols = 2194 & n_atms = 4394 / 4394
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time preparing for density calculations: 2.78188 seconds
+    Elapsed time preparing for density calculations: 2.78614 seconds
 
 INFO: protomolecularsystem.py.Densities::
     Will use element masses: 
@@ -185,13 +189,13 @@ INFO: protomolecularsystem.py.Densities::
     Will collect histograms for solutes ['DPPC', 'WCG'] in range [-4.050000000000001 ... 4.05] with dbin = 0.1 -> 82 bins, centered @ Vec3[0.0, 0.0, 0.0] ...
 
 INFO: protomolecularsystem.py.Densities::
-    Elapsed time after atom search: 0.009588956832885742
+    Elapsed time after atom search: 0.011526823043823242
 
 INFO: protomolecularsystem.py.Densities::
     Collecting histograms for 4394 atoms on species ['DPPC', 'WCG']
 
 INFO: protomolecularsystem.py.Densities::
-    Elapsed time after atom binning: 0.009859085083007812
+    Elapsed time after atom binning: 0.010685920715332031
 
 INFO: protomolecularsystem.py.Densities::
     Overall number of atoms in (sub-)system CG_System = 8752.0
@@ -210,7 +214,7 @@ INFO: iopdb.py.writeOutMols::
     File 'converted.pdb' successfully written: lines = 4396 : n_mols = 2194 & n_atms = 4394 / 4394
 
 INFO: ana_trajectory.py.ana_traj::
-    Processing frame 1 for 2 residues ['DPPC', 'WCG'] ...
+    Processing frame 1 for 2 residues ['DPPC', 'TIP3'] ...
 
 INFO: coarse_grainer.py.create_cg_system::
     All bead masses in DPPC were set based on elements...
@@ -222,32 +226,32 @@ INFO: coarse_grainer.py.water_cg_molset::
     water_beads_coords(): Searching for neighbours in molset WCG: wdmax = 3.5999999999999996, nbmax = 8 ...
 
 INFO: protomoleculeset.py.imagesVec3::
-    Number of images per particle: {0, 1, 3, 7} -> 3329 in total
+    Number of images per particle: {0, 1, 3, 7} -> 3221 in total
 
 INFO: protomoleculeset.py.findNeighboursKDT::
-    min = 0 (16), max = 7 (2126), avr = 5.332330450043876; dmax = 3.5999999999999996, nmax = 8
+    min = 0 (16), max = 7 (2043), avr = 5.313902469600101; dmax = 3.5999999999999996, nmax = 8
 
 INFO: coarse_grainer.py.water_cg_molset::
     Neighbours' stats for wmolset:
-    min = 1 (16), max = 8 (2126), avr = 6.332330450043876; dmax = 3.5999999999999996
+    min = 1 (16), max = 8 (2043), avr = 6.313902469600101; dmax = 3.5999999999999996
 
 INFO: coarse_grainer.py.water_cg_molset::
-    Added 3329 PBC-halo vectors to 7977 original ones
+    Added 3221 PBC-halo vectors to 7977 original ones
 
 INFO: coarse_grainer.py.water_cg_molset::
-    Found 4009 molecule groups overall (3968 excluded) in 0.01422 seconds
+    Found 3989 molecule groups overall (3988 excluded) in 0.01396 seconds
 
 INFO: coarse_grainer.py.water_cg_molset::
-    Found 492 unique non-overlapping molecule groups in 0.00169 seconds
+    Found 498 unique non-overlapping molecule groups in 0.00160 seconds
 
 INFO: coarse_grainer.py.water_cg_molset::
-    Found 2051 unique compact molecule groups with min/max scores = 3.564432758372366 / 4.540158654782785 in 0.36062 seconds
+    Found 2049 unique compact molecule groups with min/max scores = 3.5954981817295186 / 4.5555542191186715 in 0.36958 seconds
 
 INFO: coarse_grainer.py.water_cg_molset::
-    Group 1993 with the max score: [1230, 1685, 2147, 3976, 6920, 6113, 6059] -> 4.273668165602132
+    Group 1993 with the max score: [5714, 3006, 1482, 7060, 783, 1824, 1104] -> 4.290110527816774
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time before moving solutes 'DPPC' =?= ['DPPC'] of length 200 to the origin = Vec3[0.0, 0.0, 0.0]: 2.42199 seconds
+    Elapsed time before moving solutes 'DPPC' =?= ['DPPC'] of length 200 to the origin = Vec3[0.0, 0.0, 0.0]: 2.62498 seconds
 
 INFO: protomoleculeset.py.updateRvecs::
     Undoing PBC for molecules in set 'DPPC': box = Vec3[8.44294815, 6.90903549, 8.21669922] & isMolSetPBC = False & isMolPBC = True
@@ -262,10 +266,10 @@ INFO: ana_trajectory.py.ana_traj::
     Solutes Rcom(1) = Vec3[0.0, 0.0, -0.0], Rcog = Vec3[-0.00079883, -0.00451141, -0.00081285]
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time moving solutes to the origin = Vec3[0.0, 0.0, 0.0]: 0.02914 seconds
+    Elapsed time moving solutes to the origin = Vec3[0.0, 0.0, 0.0]: 0.02984 seconds
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time preparing for density calculations: 2.45122 seconds
+    Elapsed time preparing for density calculations: 2.65491 seconds
 
 INFO: protomolecularsystem.py.Densities::
     Will use element masses: 
@@ -288,25 +292,25 @@ INFO: protomolecularsystem.py.Densities::
     Will calculate densities for atoms: []
 
 INFO: protomolecularsystem.py.Densities::
-    Will calculate densities for solutes: ['DPPC', 'WCG', 'WCG'] ...
+    Will calculate densities for solutes: ['DPPC', 'WCG'] ...
 
 INFO: protomolecularsystem.py.Densities::
-    Will collect histograms for solutes ['DPPC', 'WCG', 'WCG'] in range [-4.050000000000001 ... 4.05] with dbin = 0.1 -> 82 bins, centered @ Vec3[0.0, 0.0, 0.0] ...
+    Will collect histograms for solutes ['DPPC', 'WCG'] in range [-4.050000000000001 ... 4.05] with dbin = 0.1 -> 82 bins, centered @ Vec3[0.0, 0.0, 0.0] ...
 
 INFO: protomolecularsystem.py.Densities::
-    Elapsed time after atom search: 0.008456230163574219
+    Elapsed time after atom search: 0.009451627731323242
 
 INFO: protomolecularsystem.py.Densities::
-    Collecting histograms for 4394 atoms on species ['DPPC', 'WCG', 'WCG']
+    Collecting histograms for 4394 atoms on species ['DPPC', 'WCG']
 
 INFO: protomolecularsystem.py.Densities::
-    Elapsed time after atom binning: 0.011067390441894531
+    Elapsed time after atom binning: 0.010682106018066406
 
 INFO: protomolecularsystem.py.Densities::
-    Overall number of atoms in (sub-)system CG_System = 8750.0
+    Overall number of atoms in (sub-)system CG_System = 8776.0
 
 INFO: ana_trajectory.py.ana_traj::
-    Processing frame 2 for 3 residues ['DPPC', 'WCG', 'WCG'] ...
+    Processing frame 2 for 2 residues ['DPPC', 'TIP3'] ...
 
 INFO: coarse_grainer.py.create_cg_system::
     All bead masses in DPPC were set based on elements...
@@ -318,32 +322,32 @@ INFO: coarse_grainer.py.water_cg_molset::
     water_beads_coords(): Searching for neighbours in molset WCG: wdmax = 3.5999999999999996, nbmax = 8 ...
 
 INFO: protomoleculeset.py.imagesVec3::
-    Number of images per particle: {0, 1, 3, 7} -> 3261 in total
+    Number of images per particle: {0, 1, 3, 7} -> 3209 in total
 
 INFO: protomoleculeset.py.findNeighboursKDT::
-    min = 0 (16), max = 7 (2019), avr = 5.300238184781246; dmax = 3.5999999999999996, nmax = 8
+    min = 0 (18), max = 7 (2059), avr = 5.343863607872634; dmax = 3.5999999999999996, nmax = 8
 
 INFO: coarse_grainer.py.water_cg_molset::
     Neighbours' stats for wmolset:
-    min = 1 (16), max = 8 (2019), avr = 6.300238184781246; dmax = 3.5999999999999996
+    min = 1 (18), max = 8 (2059), avr = 6.343863607872634; dmax = 3.5999999999999996
 
 INFO: coarse_grainer.py.water_cg_molset::
-    Added 3261 PBC-halo vectors to 7977 original ones
+    Added 3209 PBC-halo vectors to 7977 original ones
 
 INFO: coarse_grainer.py.water_cg_molset::
-    Found 3919 molecule groups overall (4058 excluded) in 0.01492 seconds
+    Found 4101 molecule groups overall (3876 excluded) in 0.01482 seconds
 
 INFO: coarse_grainer.py.water_cg_molset::
-    Found 489 unique non-overlapping molecule groups in 0.00245 seconds
+    Found 497 unique non-overlapping molecule groups in 0.00173 seconds
 
 INFO: coarse_grainer.py.water_cg_molset::
-    Found 2048 unique compact molecule groups with min/max scores = 3.585977600906363 / 4.540158654782785 in 0.35512 seconds
+    Found 2048 unique compact molecule groups with min/max scores = 3.6244136478328115 / 4.436183919890795 in 0.36704 seconds
 
 INFO: coarse_grainer.py.water_cg_molset::
-    Group 1993 with the max score: [3512, 6993, 5657, 5500, 2677, 7190, 2224] -> 4.283349774097697
+    Group 1993 with the max score: [4844, 7829, 713, 3681, 3885, 4941, 5727, 6798] -> 4.278484790950597
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time before moving solutes 'DPPC' =?= ['DPPC'] of length 200 to the origin = Vec3[0.0, 0.0, 0.0]: 2.34828 seconds
+    Elapsed time before moving solutes 'DPPC' =?= ['DPPC'] of length 200 to the origin = Vec3[0.0, 0.0, 0.0]: 2.72541 seconds
 
 INFO: protomoleculeset.py.updateRvecs::
     Undoing PBC for molecules in set 'DPPC': box = Vec3[8.44294815, 6.90903549, 8.24358292] & isMolSetPBC = False & isMolPBC = True
@@ -358,10 +362,10 @@ INFO: ana_trajectory.py.ana_traj::
     Solutes Rcom(1) = Vec3[0.0, 0.0, -0.0], Rcog = Vec3[-0.01097132, 0.00680816, -3.014e-05]
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time moving solutes to the origin = Vec3[0.0, 0.0, 0.0]: 0.03387 seconds
+    Elapsed time moving solutes to the origin = Vec3[0.0, 0.0, 0.0]: 0.03020 seconds
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time preparing for density calculations: 2.38225 seconds
+    Elapsed time preparing for density calculations: 2.75570 seconds
 
 INFO: protomolecularsystem.py.Densities::
     Will use element masses: 
@@ -384,25 +388,25 @@ INFO: protomolecularsystem.py.Densities::
     Will calculate densities for atoms: []
 
 INFO: protomolecularsystem.py.Densities::
-    Will calculate densities for solutes: ['DPPC', 'WCG', 'WCG', 'WCG'] ...
+    Will calculate densities for solutes: ['DPPC', 'WCG'] ...
 
 INFO: protomolecularsystem.py.Densities::
-    Will collect histograms for solutes ['DPPC', 'WCG', 'WCG', 'WCG'] in range [-4.050000000000001 ... 4.05] with dbin = 0.1 -> 82 bins, centered @ Vec3[0.0, 0.0, 0.0] ...
+    Will collect histograms for solutes ['DPPC', 'WCG'] in range [-4.050000000000001 ... 4.05] with dbin = 0.1 -> 82 bins, centered @ Vec3[0.0, 0.0, 0.0] ...
 
 INFO: protomolecularsystem.py.Densities::
-    Elapsed time after atom search: 0.09820795059204102
+    Elapsed time after atom search: 0.011323213577270508
 
 INFO: protomolecularsystem.py.Densities::
-    Collecting histograms for 4394 atoms on species ['DPPC', 'WCG', 'WCG', 'WCG']
+    Collecting histograms for 4394 atoms on species ['DPPC', 'WCG']
 
 INFO: protomolecularsystem.py.Densities::
-    Elapsed time after atom binning: 0.011715888977050781
+    Elapsed time after atom binning: 0.009805679321289062
 
 INFO: protomolecularsystem.py.Densities::
-    Overall number of atoms in (sub-)system CG_System = 8746.0
+    Overall number of atoms in (sub-)system CG_System = 8764.0
 
 INFO: ana_trajectory.py.ana_traj::
-    Processing frame 3 for 4 residues ['DPPC', 'WCG', 'WCG', 'WCG'] ...
+    Processing frame 3 for 2 residues ['DPPC', 'TIP3'] ...
 
 INFO: coarse_grainer.py.create_cg_system::
     All bead masses in DPPC were set based on elements...
@@ -414,32 +418,32 @@ INFO: coarse_grainer.py.water_cg_molset::
     water_beads_coords(): Searching for neighbours in molset WCG: wdmax = 3.5999999999999996, nbmax = 8 ...
 
 INFO: protomoleculeset.py.imagesVec3::
-    Number of images per particle: {0, 1, 3, 7} -> 3258 in total
+    Number of images per particle: {0, 1, 3, 7} -> 3212 in total
 
 INFO: protomoleculeset.py.findNeighboursKDT::
-    min = 0 (16), max = 7 (2014), avr = 5.298859220258242; dmax = 3.5999999999999996, nmax = 8
+    min = 0 (11), max = 7 (1985), avr = 5.295599849567506; dmax = 3.5999999999999996, nmax = 8
 
 INFO: coarse_grainer.py.water_cg_molset::
     Neighbours' stats for wmolset:
-    min = 1 (16), max = 8 (2014), avr = 6.298859220258242; dmax = 3.5999999999999996
+    min = 1 (11), max = 8 (1985), avr = 6.295599849567506; dmax = 3.5999999999999996
 
 INFO: coarse_grainer.py.water_cg_molset::
-    Added 3258 PBC-halo vectors to 7977 original ones
+    Added 3212 PBC-halo vectors to 7977 original ones
 
 INFO: coarse_grainer.py.water_cg_molset::
-    Found 3915 molecule groups overall (4062 excluded) in 0.01435 seconds
+    Found 3962 molecule groups overall (4015 excluded) in 0.01470 seconds
 
 INFO: coarse_grainer.py.water_cg_molset::
-    Found 491 unique non-overlapping molecule groups in 0.00181 seconds
+    Found 501 unique non-overlapping molecule groups in 0.00192 seconds
 
 INFO: coarse_grainer.py.water_cg_molset::
-    Found 2051 unique compact molecule groups with min/max scores = 3.585977600906363 / 4.540158654782785 in 0.35659 seconds
+    Found 2047 unique compact molecule groups with min/max scores = 3.6496723056807046 / 4.56089706770099 in 0.38530 seconds
 
 INFO: coarse_grainer.py.water_cg_molset::
-    Group 1993 with the max score: [702, 2709, 6212, 2020, 4568, 6902, 6026, 1262] -> 4.277367637597235
+    Group 1993 with the max score: [7363, 1012, 368, 6978, 380, 3300, 5048] -> 4.293361514347759
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time before moving solutes 'DPPC' =?= ['DPPC'] of length 200 to the origin = Vec3[0.0, 0.0, 0.0]: 2.50336 seconds
+    Elapsed time before moving solutes 'DPPC' =?= ['DPPC'] of length 200 to the origin = Vec3[0.0, 0.0, 0.0]: 2.76201 seconds
 
 INFO: protomoleculeset.py.updateRvecs::
     Undoing PBC for molecules in set 'DPPC': box = Vec3[8.44294815, 6.90903549, 8.24484024] & isMolSetPBC = False & isMolPBC = True
@@ -454,7 +458,7 @@ INFO: ana_trajectory.py.ana_traj::
     Solutes Rcom(1) = Vec3[-0.0, 0.0, 0.0], Rcog = Vec3[-0.0060115, 0.00688792, -0.00029748]
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time moving solutes to the origin = Vec3[0.0, 0.0, 0.0]: 0.02797 seconds
+    Elapsed time moving solutes to the origin = Vec3[0.0, 0.0, 0.0]: 0.03108 seconds
 
 INFO: iopdb.py.writeOutMols::
     output cell: 
@@ -470,7 +474,7 @@ INFO: iopdb.py.writeOutMols::
     File 'input_frm3_org.pdb' successfully written: lines = 4396 : n_mols = 2194 & n_atms = 4394 / 4394
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time preparing for density calculations: 2.60144 seconds
+    Elapsed time preparing for density calculations: 2.86853 seconds
 
 INFO: protomolecularsystem.py.Densities::
     Will use element masses: 
@@ -493,22 +497,22 @@ INFO: protomolecularsystem.py.Densities::
     Will calculate densities for atoms: []
 
 INFO: protomolecularsystem.py.Densities::
-    Will calculate densities for solutes: ['DPPC', 'WCG', 'WCG', 'WCG', 'WCG'] ...
+    Will calculate densities for solutes: ['DPPC', 'WCG'] ...
 
 INFO: protomolecularsystem.py.Densities::
-    Will collect histograms for solutes ['DPPC', 'WCG', 'WCG', 'WCG', 'WCG'] in range [-4.050000000000001 ... 4.05] with dbin = 0.1 -> 82 bins, centered @ Vec3[0.0, 0.0, 0.0] ...
+    Will collect histograms for solutes ['DPPC', 'WCG'] in range [-4.050000000000001 ... 4.05] with dbin = 0.1 -> 82 bins, centered @ Vec3[0.0, 0.0, 0.0] ...
 
 INFO: protomolecularsystem.py.Densities::
-    Elapsed time after atom search: 0.009528160095214844
+    Elapsed time after atom search: 0.008457660675048828
 
 INFO: protomolecularsystem.py.Densities::
-    Collecting histograms for 4394 atoms on species ['DPPC', 'WCG', 'WCG', 'WCG', 'WCG']
+    Collecting histograms for 4394 atoms on species ['DPPC', 'WCG']
 
 INFO: protomolecularsystem.py.Densities::
-    Elapsed time after atom binning: 0.009985923767089844
+    Elapsed time after atom binning: 0.01068115234375
 
 INFO: protomolecularsystem.py.Densities::
-    Overall number of atoms in (sub-)system CG_System = 8766.0
+    Overall number of atoms in (sub-)system CG_System = 8762.0
 
 INFO: iotraj.py.write::
     Writing 4 frames with 4394 atoms each

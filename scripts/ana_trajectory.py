@@ -466,18 +466,18 @@ def ana_traj(
                     grid[2] = z_bin
                     area = areas[iframe]
 
+                rnames = res_names.copy()
                 if wname and cgtrj:
-                    if wname in res_names:
-                        res_names.remove(wname)
-                    #if cgtrj:
-                    #res_names.append("WCG")
-                    res_names.append(wpars["name"][1])
+                    if wname in rnames and len(wpars["name"]) > 1:
+                        rnames.remove(wname)
+                        if wpars["name"][1] not in rnames:
+                            rnames.append(wpars["name"][1])
 
                 histograms.append(
                     molsys.Densities(
                         rorg = origin,
                         grid = grid,
-                        clist = res_names,
+                        clist = rnames,
                         dlist = den_names,
                         is_cg = (cgobj is not None),
                         xy_area = area
@@ -784,7 +784,9 @@ def main(argv: list[str]=sys.argv):
     )
     parser.add_argument(
         "-w", "--wname", default="",
-        help="Water residue name {*}"
+        help = "Water residue name(s) {*}. "
+             + "Provide up to three names for coarse-graining water: "
+             + "atomistic, CG residue, CG bead (e.g. 'TIP3,WCG,WM4')."
     )
     parser.add_argument(
         "-p", "--wnmap", default=4,
@@ -892,9 +894,7 @@ def main(argv: list[str]=sys.argv):
     wname = ""
     wpars = None
     if args.wname:
-        wname = InputParser.list_of_strings(args.wname)
-        #wname = list_of_strings(args.wname)
-        #wname = str(args.wname)
+        wname = InputParser.list_of_strings(args.wname)[:3]
         if args.cg and args.wnmap:
             if int(args.wnmap) > 6 or int(args.wnmap) < 2:
                 raise Exception("\nERROR: wnmap must be in the interval [2,6]")
@@ -903,8 +903,10 @@ def main(argv: list[str]=sys.argv):
             #if float(args.wdmax) > 6.0:
             if float(args.wdmax) > 0.6:
                 raise Exception("\nERROR: wdmax cannot be set > 0.6 nm (6.0 A)")
-            # wpars = {"name": str(args.wname),
-            wpars = {"name": wname,  # InputParser.list_of_strings(args.wname),
+            if len(wname) < 2:
+                raise Exception("\nERROR: You must provide at least two "
+                                " water residue names for coarse-graining!")
+            wpars = {"name": wname,
                      "nmap": int(args.wnmap),
                      "nmax": int(args.wnmax),
                      "dmax": float(args.wdmax),

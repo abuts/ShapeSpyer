@@ -9,7 +9,7 @@ INFO: ana_trajectory.py.main::
     No density types specified: (None,) - skipping density calculation ...
 
 INFO: ana_trajectory.py.ana_traj::
-    Residues ['POPC'] to be read from ${REPO_ROOT}/bench/NAMD/inp/POPC-NA-CL-TIP3_bilayer.pdb for density analysis ...
+    Residues ['POPC'] to be read from ../inputs/POPC-NA-CL-TIP3_bilayer.pdb for density analysis ...
 
 INFO: ana_trajectory.py.ana_traj::
     Residues ['POPC'] to be centred at Vec3[0.0, 0.0, 0.0] as the overall 'system' ...
@@ -21,16 +21,16 @@ INFO: ana_trajectory.py.ana_traj::
     Will perform cluster analysis for solutes in '['POPC']' with dmax = 0.8 nm ...
 
 INFO: iotraj.py._read_ref_config::
-    Preparing to read species ['POPC'] from file ${REPO_ROOT}/bench/NAMD/inp/POPC-NA-CL-TIP3_bilayer.pdb ...
+    Preparing to read species ['POPC'] from file ../inputs/POPC-NA-CL-TIP3_bilayer.pdb ...
 
 INFO: iopdb.py.readInMols::
-    Reading PDB file '${REPO_ROOT}/bench/NAMD/inp/POPC-NA-CL-TIP3_bilayer.pdb' from line # 0 (file is_open = True)...
+    Reading PDB file '../inputs/POPC-NA-CL-TIP3_bilayer.pdb' from line # 0 (file is_open = True)...
 
 INFO: iopdb.py.readInMols::
     PDB CRYST (dims): 'Vec3[62.35, 61.394, 70.395]'
 
 INFO: iopdb.py.readInMols::
-    File '${REPO_ROOT}/bench/NAMD/inp/POPC-NA-CL-TIP3_bilayer.pdb' successfully read: lines = 42122, natms = 42120 -> 26800 / 26800, frame = 1
+    File '../inputs/POPC-NA-CL-TIP3_bilayer.pdb' successfully read: lines = 42122, natms = 42120 -> 26800 / 26800, frame = 1
 
 INFO: iotraj.py._read_ref_config::
     Read in vbox = Vec3[62.35, 61.394, 70.395] based on 
@@ -44,17 +44,17 @@ INFO: iotraj.py._read_ref_config::
  rcog: Vec3[0.0, 0.0, 0.0] }] ...
 
 INFO: iotraj.py._read_ref_config::
-    Elapsed time in setMassElems(): 0.02321338653564453
+    Elapsed time in setMassElems(): 0.02017068862915039
 
 INFO: iotraj.py._read_ref_config::
-    Elapsed time upon refreshing system: 0.13223004341125488
+    Elapsed time upon refreshing system: 0.1305551528930664
 
 INFO: iotraj.py._read_ref_config::
     Read-in cell_params = 
 CellParameters(a = 62.35, b = 61.394, c = 70.395; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = True)
 
 INFO: iotraj.py._read_ref_config::
-    Successfully loaded reference config from ${REPO_ROOT}/bench/NAMD/inp/POPC-NA-CL-TIP3_bilayer.pdb
+    Successfully loaded reference config from ../inputs/POPC-NA-CL-TIP3_bilayer.pdb
 
 INFO: iotraj.py._initialize::
     DCD header was read, now reading the file...
@@ -82,7 +82,7 @@ INFO: ana_trajectory.py.ana_traj::
     Processing frame 0 for 1 residues ['POPC'] ...
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time before moving solutes 'POPC' =?= ['POPC'] of length 200 to the origin = Vec3[0.0, 0.0, 0.0]: 0.31135 seconds
+    Elapsed time before moving solutes 'POPC' =?= ['POPC'] of length 200 to the origin = Vec3[0.0, 0.0, 0.0]: 0.32943 seconds
 
 INFO: protomoleculeset.py.updateRvecs::
     Undoing PBC for molecules in set 'POPC': box = Vec3[6.21, 6.27, 10.07] & isMolSetPBC = False & isMolPBC = True
@@ -97,7 +97,7 @@ INFO: ana_trajectory.py.ana_traj::
     Solutes Rcom(1) = Vec3[0.0, 0.0, 0.0], Rcog = Vec3[0.06340309, -4.185e-05, 4.47e-05]
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time moving solutes to the origin = Vec3[0.0, 0.0, 0.0]: 0.22647 seconds
+    Elapsed time moving solutes to the origin = Vec3[0.0, 0.0, 0.0]: 0.21781 seconds
 
 INFO: iopdb.py.writeOutMols::
     output cell: 
@@ -113,7 +113,7 @@ INFO: iopdb.py.writeOutMols::
     File 'input_frm0_org.pdb' successfully written: lines = 26802 : n_mols = 200 & n_atms = 26800 / 26800
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time preparing for density calculations: 0.93345 seconds
+    Elapsed time preparing for density calculations: 0.94477 seconds
 
 INFO: ana_trajectory.py.ana_traj::
     Cluster analysis for 'CLS-INT_POPC' ... 
@@ -139,7 +139,7 @@ INFO: ana_trajectory.py.ana_traj::
     Clust-int Rcom(1) = Vec3[-0.0628959, -0.26556781, -1.80628851], Rcog = Vec3[0.00049283, -0.28355466, -1.65393373]
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time for cluster analysis of 'CLS-INT_POPC' : 0.07424 seconds
+    Elapsed time for cluster analysis of 'CLS-INT_POPC' : 0.07711 seconds
 
 INFO: ana_trajectory.py.ana_traj::
     Cluster analysis for 'CLS-EXT_POPC' ... 
@@ -165,13 +165,13 @@ INFO: ana_trajectory.py.ana_traj::
     Clust-ext Rcom(1) = Vec3[0.0628959, 0.26556781, 1.80628851], Rcog = Vec3[0.12631336, 0.28347095, 1.65402313]
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time for cluster analysis of 'CLS-EXT_POPC' : 0.07994 seconds
+    Elapsed time for cluster analysis of 'CLS-EXT_POPC' : 0.07729 seconds
 
 INFO: ana_trajectory.py.ana_traj::
     Processing frame 1 for 1 residues ['POPC'] ...
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time before moving solutes 'POPC' =?= ['POPC'] of length 200 to the origin = Vec3[0.0, 0.0, 0.0]: 0.32130 seconds
+    Elapsed time before moving solutes 'POPC' =?= ['POPC'] of length 200 to the origin = Vec3[0.0, 0.0, 0.0]: 0.29705 seconds
 
 INFO: protomoleculeset.py.updateRvecs::
     Undoing PBC for molecules in set 'POPC': box = Vec3[6.21, 6.27, 10.07] & isMolSetPBC = False & isMolPBC = True
@@ -186,10 +186,10 @@ INFO: ana_trajectory.py.ana_traj::
     Solutes Rcom(1) = Vec3[0.0, 0.0, 0.0], Rcog = Vec3[0.05499313, 0.00016404, -0.00027392]
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time moving solutes to the origin = Vec3[0.0, 0.0, 0.0]: 0.23142 seconds
+    Elapsed time moving solutes to the origin = Vec3[0.0, 0.0, 0.0]: 0.22053 seconds
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time preparing for density calculations: 0.55281 seconds
+    Elapsed time preparing for density calculations: 0.51767 seconds
 
 INFO: ana_trajectory.py.ana_traj::
     Cluster analysis for 'CLS-INT_POPC' ... 
@@ -215,7 +215,7 @@ INFO: ana_trajectory.py.ana_traj::
     Clust-int Rcom(1) = Vec3[-0.06310709, -0.26744065, -1.79822409], Rcog = Vec3[-0.00821634, -0.28168139, -1.64906985]
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time for cluster analysis of 'CLS-INT_POPC' : 0.08484 seconds
+    Elapsed time for cluster analysis of 'CLS-INT_POPC' : 0.07780 seconds
 
 INFO: ana_trajectory.py.ana_traj::
     Cluster analysis for 'CLS-EXT_POPC' ... 
@@ -241,13 +241,13 @@ INFO: ana_trajectory.py.ana_traj::
     Clust-ext Rcom(1) = Vec3[0.06310709, 0.26744065, 1.79822409], Rcog = Vec3[0.11820261, 0.28200946, 1.64852201]
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time for cluster analysis of 'CLS-EXT_POPC' : 0.08073 seconds
+    Elapsed time for cluster analysis of 'CLS-EXT_POPC' : 0.07802 seconds
 
 INFO: ana_trajectory.py.ana_traj::
     Processing frame 2 for 1 residues ['POPC'] ...
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time before moving solutes 'POPC' =?= ['POPC'] of length 200 to the origin = Vec3[0.0, 0.0, 0.0]: 0.35993 seconds
+    Elapsed time before moving solutes 'POPC' =?= ['POPC'] of length 200 to the origin = Vec3[0.0, 0.0, 0.0]: 0.29670 seconds
 
 INFO: protomoleculeset.py.updateRvecs::
     Undoing PBC for molecules in set 'POPC': box = Vec3[6.21, 6.27, 10.07] & isMolSetPBC = False & isMolPBC = True
@@ -262,10 +262,10 @@ INFO: ana_trajectory.py.ana_traj::
     Solutes Rcom(1) = Vec3[0.0, -0.0, 0.0], Rcog = Vec3[0.04401256, 0.00044321, -8.714e-05]
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time moving solutes to the origin = Vec3[0.0, 0.0, 0.0]: 0.23155 seconds
+    Elapsed time moving solutes to the origin = Vec3[0.0, 0.0, 0.0]: 0.22110 seconds
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time preparing for density calculations: 0.59158 seconds
+    Elapsed time preparing for density calculations: 0.51789 seconds
 
 INFO: ana_trajectory.py.ana_traj::
     Cluster analysis for 'CLS-INT_POPC' ... 
@@ -291,7 +291,7 @@ INFO: ana_trajectory.py.ana_traj::
     Clust-int Rcom(1) = Vec3[-0.0636773, -0.26790204, -1.79289259], Rcog = Vec3[-0.0198915, -0.27867922, -1.64618354]
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time for cluster analysis of 'CLS-INT_POPC' : 0.08124 seconds
+    Elapsed time for cluster analysis of 'CLS-INT_POPC' : 0.07852 seconds
 
 INFO: ana_trajectory.py.ana_traj::
     Cluster analysis for 'CLS-EXT_POPC' ... 
@@ -317,13 +317,13 @@ INFO: ana_trajectory.py.ana_traj::
     Clust-ext Rcom(1) = Vec3[0.0636773, 0.26790204, 1.79289259], Rcog = Vec3[0.10791661, 0.27956565, 1.64600927]
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time for cluster analysis of 'CLS-EXT_POPC' : 0.07374 seconds
+    Elapsed time for cluster analysis of 'CLS-EXT_POPC' : 0.07893 seconds
 
 INFO: ana_trajectory.py.ana_traj::
     Processing frame 3 for 1 residues ['POPC'] ...
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time before moving solutes 'POPC' =?= ['POPC'] of length 200 to the origin = Vec3[0.0, 0.0, 0.0]: 0.31246 seconds
+    Elapsed time before moving solutes 'POPC' =?= ['POPC'] of length 200 to the origin = Vec3[0.0, 0.0, 0.0]: 0.29591 seconds
 
 INFO: protomoleculeset.py.updateRvecs::
     Undoing PBC for molecules in set 'POPC': box = Vec3[6.21, 6.27, 10.07] & isMolSetPBC = False & isMolPBC = True
@@ -338,10 +338,10 @@ INFO: ana_trajectory.py.ana_traj::
     Solutes Rcom(1) = Vec3[0.0, -0.0, -0.0], Rcog = Vec3[0.03840624, 0.00069165, 1.668e-05]
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time moving solutes to the origin = Vec3[0.0, 0.0, 0.0]: 0.21983 seconds
+    Elapsed time moving solutes to the origin = Vec3[0.0, 0.0, 0.0]: 0.22824 seconds
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time preparing for density calculations: 0.53237 seconds
+    Elapsed time preparing for density calculations: 0.52425 seconds
 
 INFO: ana_trajectory.py.ana_traj::
     Cluster analysis for 'CLS-INT_POPC' ... 
@@ -367,7 +367,7 @@ INFO: ana_trajectory.py.ana_traj::
     Clust-int Rcom(1) = Vec3[-0.0641084, -0.26582898, -1.78831832], Rcog = Vec3[-0.02646747, -0.27462876, -1.64208683]
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time for cluster analysis of 'CLS-INT_POPC' : 0.07721 seconds
+    Elapsed time for cluster analysis of 'CLS-INT_POPC' : 0.07753 seconds
 
 INFO: ana_trajectory.py.ana_traj::
     Cluster analysis for 'CLS-EXT_POPC' ... 
@@ -393,13 +393,13 @@ INFO: ana_trajectory.py.ana_traj::
     Clust-ext Rcom(1) = Vec3[2.4860084, 0.26582898, 1.78831832], Rcog = Vec3[2.52517995, 0.27601206, 1.64212019]
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time for cluster analysis of 'CLS-EXT_POPC' : 0.07820 seconds
+    Elapsed time for cluster analysis of 'CLS-EXT_POPC' : 0.07758 seconds
 
 INFO: ana_trajectory.py.ana_traj::
     Processing frame 4 for 1 residues ['POPC'] ...
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time before moving solutes 'POPC' =?= ['POPC'] of length 200 to the origin = Vec3[0.0, 0.0, 0.0]: 0.32182 seconds
+    Elapsed time before moving solutes 'POPC' =?= ['POPC'] of length 200 to the origin = Vec3[0.0, 0.0, 0.0]: 0.31900 seconds
 
 INFO: protomoleculeset.py.updateRvecs::
     Undoing PBC for molecules in set 'POPC': box = Vec3[6.21, 6.27, 10.07] & isMolSetPBC = False & isMolPBC = True
@@ -414,10 +414,10 @@ INFO: ana_trajectory.py.ana_traj::
     Solutes Rcom(1) = Vec3[0.0, 0.0, -0.0], Rcog = Vec3[0.0347787, 0.00101577, 9.615e-05]
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time moving solutes to the origin = Vec3[0.0, 0.0, 0.0]: 0.21047 seconds
+    Elapsed time moving solutes to the origin = Vec3[0.0, 0.0, 0.0]: 0.23077 seconds
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time preparing for density calculations: 0.53238 seconds
+    Elapsed time preparing for density calculations: 0.54987 seconds
 
 INFO: ana_trajectory.py.ana_traj::
     Cluster analysis for 'CLS-INT_POPC' ... 
@@ -443,7 +443,7 @@ INFO: ana_trajectory.py.ana_traj::
     Clust-int Rcom(1) = Vec3[-0.06466978, -0.26357187, -1.78418744], Rcog = Vec3[-0.0308269, -0.27066924, -1.63790652]
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time for cluster analysis of 'CLS-INT_POPC' : 0.07690 seconds
+    Elapsed time for cluster analysis of 'CLS-INT_POPC' : 0.08371 seconds
 
 INFO: ana_trajectory.py.ana_traj::
     Cluster analysis for 'CLS-EXT_POPC' ... 
@@ -469,13 +469,13 @@ INFO: ana_trajectory.py.ana_traj::
     Clust-ext Rcom(1) = Vec3[2.36236978, 0.26357187, 1.78418744], Rcog = Vec3[2.39808429, 0.27270077, 1.63809883]
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time for cluster analysis of 'CLS-EXT_POPC' : 0.07663 seconds
+    Elapsed time for cluster analysis of 'CLS-EXT_POPC' : 0.08436 seconds
 
 INFO: ana_trajectory.py.ana_traj::
     Processing frame 5 for 1 residues ['POPC'] ...
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time before moving solutes 'POPC' =?= ['POPC'] of length 200 to the origin = Vec3[0.0, 0.0, 0.0]: 0.32092 seconds
+    Elapsed time before moving solutes 'POPC' =?= ['POPC'] of length 200 to the origin = Vec3[0.0, 0.0, 0.0]: 0.29794 seconds
 
 INFO: protomoleculeset.py.updateRvecs::
     Undoing PBC for molecules in set 'POPC': box = Vec3[6.21, 6.27, 10.07] & isMolSetPBC = False & isMolPBC = True
@@ -490,10 +490,10 @@ INFO: ana_trajectory.py.ana_traj::
     Solutes Rcom(1) = Vec3[0.0, -0.0, 0.0], Rcog = Vec3[0.03275161, 0.00107505, 0.000218]
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time moving solutes to the origin = Vec3[0.0, 0.0, 0.0]: 0.21795 seconds
+    Elapsed time moving solutes to the origin = Vec3[0.0, 0.0, 0.0]: 0.27069 seconds
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time preparing for density calculations: 0.53895 seconds
+    Elapsed time preparing for density calculations: 0.56872 seconds
 
 INFO: ana_trajectory.py.ana_traj::
     Cluster analysis for 'CLS-INT_POPC' ... 
@@ -519,7 +519,7 @@ INFO: ana_trajectory.py.ana_traj::
     Clust-int Rcom(1) = Vec3[1.17646944, -0.26115155, -1.78065666], Rcog = Vec3[1.20876167, -0.26696575, -1.63426084]
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time for cluster analysis of 'CLS-INT_POPC' : 0.08900 seconds
+    Elapsed time for cluster analysis of 'CLS-INT_POPC' : 0.08304 seconds
 
 INFO: ana_trajectory.py.ana_traj::
     Cluster analysis for 'CLS-EXT_POPC' ... 
@@ -545,13 +545,13 @@ INFO: ana_trajectory.py.ana_traj::
     Clust-ext Rcom(1) = Vec3[-0.36916944, 0.26115155, 1.78065666], Rcog = Vec3[-0.33595846, 0.26911585, 1.63469684]
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time for cluster analysis of 'CLS-EXT_POPC' : 0.08239 seconds
+    Elapsed time for cluster analysis of 'CLS-EXT_POPC' : 0.08010 seconds
 
 INFO: ana_trajectory.py.ana_traj::
     Processing frame 6 for 1 residues ['POPC'] ...
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time before moving solutes 'POPC' =?= ['POPC'] of length 200 to the origin = Vec3[0.0, 0.0, 0.0]: 0.34157 seconds
+    Elapsed time before moving solutes 'POPC' =?= ['POPC'] of length 200 to the origin = Vec3[0.0, 0.0, 0.0]: 0.34475 seconds
 
 INFO: protomoleculeset.py.updateRvecs::
     Undoing PBC for molecules in set 'POPC': box = Vec3[6.21, 6.27, 10.07] & isMolSetPBC = False & isMolPBC = True
@@ -566,10 +566,10 @@ INFO: ana_trajectory.py.ana_traj::
     Solutes Rcom(1) = Vec3[0.0, 0.0, 0.0], Rcog = Vec3[0.03136036, 0.00124058, 0.00027656]
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time moving solutes to the origin = Vec3[0.0, 0.0, 0.0]: 0.22634 seconds
+    Elapsed time moving solutes to the origin = Vec3[0.0, 0.0, 0.0]: 0.22711 seconds
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time preparing for density calculations: 0.56799 seconds
+    Elapsed time preparing for density calculations: 0.57201 seconds
 
 INFO: ana_trajectory.py.ana_traj::
     Cluster analysis for 'CLS-INT_POPC' ... 
@@ -595,7 +595,7 @@ INFO: ana_trajectory.py.ana_traj::
     Clust-int Rcom(1) = Vec3[1.14513166, -0.25860846, -1.7775625], Rcog = Vec3[1.17638184, -0.26403031, -1.63122074]
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time for cluster analysis of 'CLS-INT_POPC' : 0.07481 seconds
+    Elapsed time for cluster analysis of 'CLS-INT_POPC' : 0.08261 seconds
 
 INFO: ana_trajectory.py.ana_traj::
     Cluster analysis for 'CLS-EXT_POPC' ... 
@@ -621,13 +621,13 @@ INFO: ana_trajectory.py.ana_traj::
     Clust-ext Rcom(1) = Vec3[-2.69763166, 0.25860846, 1.7775625], Rcog = Vec3[-2.66616111, 0.26651146, 1.63177386]
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time for cluster analysis of 'CLS-EXT_POPC' : 0.08126 seconds
+    Elapsed time for cluster analysis of 'CLS-EXT_POPC' : 0.08595 seconds
 
 INFO: ana_trajectory.py.ana_traj::
     Processing frame 7 for 1 residues ['POPC'] ...
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time before moving solutes 'POPC' =?= ['POPC'] of length 200 to the origin = Vec3[0.0, 0.0, 0.0]: 0.34122 seconds
+    Elapsed time before moving solutes 'POPC' =?= ['POPC'] of length 200 to the origin = Vec3[0.0, 0.0, 0.0]: 0.31791 seconds
 
 INFO: protomoleculeset.py.updateRvecs::
     Undoing PBC for molecules in set 'POPC': box = Vec3[6.21, 6.27, 10.07] & isMolSetPBC = False & isMolPBC = True
@@ -642,10 +642,10 @@ INFO: ana_trajectory.py.ana_traj::
     Solutes Rcom(1) = Vec3[0.0, -0.0, -0.0], Rcog = Vec3[0.0302094, 0.00138942, 0.00019072]
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time moving solutes to the origin = Vec3[0.0, 0.0, 0.0]: 0.21705 seconds
+    Elapsed time moving solutes to the origin = Vec3[0.0, 0.0, 0.0]: 0.23729 seconds
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time preparing for density calculations: 0.55835 seconds
+    Elapsed time preparing for density calculations: 0.55529 seconds
 
 INFO: ana_trajectory.py.ana_traj::
     Cluster analysis for 'CLS-INT_POPC' ... 
@@ -671,7 +671,7 @@ INFO: ana_trajectory.py.ana_traj::
     Clust-int Rcom(1) = Vec3[-0.34504398, -0.25640522, -1.77433548], Rcog = Vec3[-0.31469575, -0.26122634, -1.62803771]
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time for cluster analysis of 'CLS-INT_POPC' : 0.07423 seconds
+    Elapsed time for cluster analysis of 'CLS-INT_POPC' : 0.08506 seconds
 
 INFO: ana_trajectory.py.ana_traj::
     Cluster analysis for 'CLS-EXT_POPC' ... 
@@ -697,13 +697,13 @@ INFO: ana_trajectory.py.ana_traj::
     Clust-ext Rcom(1) = Vec3[-1.45585602, 0.25640522, 1.77433548], Rcog = Vec3[-1.42578546, 0.26400518, 1.62841914]
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time for cluster analysis of 'CLS-EXT_POPC' : 0.07577 seconds
+    Elapsed time for cluster analysis of 'CLS-EXT_POPC' : 0.08518 seconds
 
 INFO: ana_trajectory.py.ana_traj::
     Processing frame 8 for 1 residues ['POPC'] ...
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time before moving solutes 'POPC' =?= ['POPC'] of length 200 to the origin = Vec3[0.0, 0.0, 0.0]: 0.33269 seconds
+    Elapsed time before moving solutes 'POPC' =?= ['POPC'] of length 200 to the origin = Vec3[0.0, 0.0, 0.0]: 0.32693 seconds
 
 INFO: protomoleculeset.py.updateRvecs::
     Undoing PBC for molecules in set 'POPC': box = Vec3[6.21, 6.27, 10.07] & isMolSetPBC = False & isMolPBC = True
@@ -718,10 +718,10 @@ INFO: ana_trajectory.py.ana_traj::
     Solutes Rcom(1) = Vec3[0.0, -0.0, 0.0], Rcog = Vec3[0.02894449, 0.00139332, 0.00012945]
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time moving solutes to the origin = Vec3[0.0, 0.0, 0.0]: 0.22487 seconds
+    Elapsed time moving solutes to the origin = Vec3[0.0, 0.0, 0.0]: 0.22785 seconds
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time preparing for density calculations: 0.55763 seconds
+    Elapsed time preparing for density calculations: 0.55489 seconds
 
 INFO: ana_trajectory.py.ana_traj::
     Cluster analysis for 'CLS-INT_POPC' ... 
@@ -747,7 +747,7 @@ INFO: ana_trajectory.py.ana_traj::
     Clust-int Rcom(1) = Vec3[-0.0957709, -0.25354024, -1.77035979], Rcog = Vec3[-0.06702344, -0.25805863, -1.62397514]
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time for cluster analysis of 'CLS-INT_POPC' : 0.08004 seconds
+    Elapsed time for cluster analysis of 'CLS-INT_POPC' : 0.08723 seconds
 
 INFO: ana_trajectory.py.ana_traj::
     Cluster analysis for 'CLS-EXT_POPC' ... 
@@ -773,13 +773,13 @@ INFO: ana_trajectory.py.ana_traj::
     Clust-ext Rcom(1) = Vec3[-1.4567291, 0.25354024, 1.77035979], Rcog = Vec3[-1.42758758, 0.26084526, 1.62423404]
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time for cluster analysis of 'CLS-EXT_POPC' : 0.08185 seconds
+    Elapsed time for cluster analysis of 'CLS-EXT_POPC' : 0.12472 seconds
 
 INFO: ana_trajectory.py.ana_traj::
     Processing frame 9 for 1 residues ['POPC'] ...
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time before moving solutes 'POPC' =?= ['POPC'] of length 200 to the origin = Vec3[0.0, 0.0, 0.0]: 0.36691 seconds
+    Elapsed time before moving solutes 'POPC' =?= ['POPC'] of length 200 to the origin = Vec3[0.0, 0.0, 0.0]: 0.34958 seconds
 
 INFO: protomoleculeset.py.updateRvecs::
     Undoing PBC for molecules in set 'POPC': box = Vec3[6.21, 6.27, 10.07] & isMolSetPBC = False & isMolPBC = True
@@ -794,7 +794,7 @@ INFO: ana_trajectory.py.ana_traj::
     Solutes Rcom(1) = Vec3[0.0, 0.0, 0.0], Rcog = Vec3[0.02781113, 0.0014503, 0.00022265]
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time moving solutes to the origin = Vec3[0.0, 0.0, 0.0]: 0.24172 seconds
+    Elapsed time moving solutes to the origin = Vec3[0.0, 0.0, 0.0]: 0.25322 seconds
 
 INFO: iopdb.py.writeOutMols::
     output cell: 
@@ -810,7 +810,7 @@ INFO: iopdb.py.writeOutMols::
     File 'input_frm9_org.pdb' successfully written: lines = 26802 : n_mols = 200 & n_atms = 26800 / 26800
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time preparing for density calculations: 0.98919 seconds
+    Elapsed time preparing for density calculations: 0.99485 seconds
 
 INFO: ana_trajectory.py.ana_traj::
     Cluster analysis for 'CLS-INT_POPC' ... 
@@ -836,7 +836,7 @@ INFO: ana_trajectory.py.ana_traj::
     Clust-int Rcom(1) = Vec3[-0.1264414, -0.25055837, -1.76690005], Rcog = Vec3[-0.09886732, -0.25509026, -1.62045561]
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time for cluster analysis of 'CLS-INT_POPC' : 0.08141 seconds
+    Elapsed time for cluster analysis of 'CLS-INT_POPC' : 0.08009 seconds
 
 INFO: ana_trajectory.py.ana_traj::
     Cluster analysis for 'CLS-EXT_POPC' ... 
@@ -862,4 +862,4 @@ INFO: ana_trajectory.py.ana_traj::
     Clust-ext Rcom(1) = Vec3[0.0022414, 0.25055837, 1.76690005], Rcog = Vec3[0.03028958, 0.25799087, 1.62090092]
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time for cluster analysis of 'CLS-EXT_POPC' : 0.08274 seconds
+    Elapsed time for cluster analysis of 'CLS-EXT_POPC' : 0.08335 seconds

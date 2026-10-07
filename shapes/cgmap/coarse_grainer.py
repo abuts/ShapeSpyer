@@ -202,6 +202,13 @@ class CoarseGrainer(object):
                 #                      ).update_molsys(is_MolPBC=True,
                 #                                      tryMassElems=True)
 
+                res_nmols = [len(molset) for molset in molsys.items]
+                res_natms = [len(molset)*len(molset.items[0]) for molset in molsys.items]
+                tot_natms = sum(res_natms)
+                #tot_natms = sum([len(mol) for molset in molsys.items for mol in molset])
+                logger.info(f"\nTotal number of atoms kept for analysis: {tot_natms} = "
+                            f"[{res_natms} for {res_nmols} molecules of {res_names}]\n")
+
                 box_out = [cell_params.a, cell_params.b, cell_params.c]
                 cg_molsys = self.create_cg_system(
                     molsets=molsys.items,
@@ -281,7 +288,6 @@ class CoarseGrainer(object):
 
         remarks = []
         molsets = []
-        readbox = []
         res_names = list(self.mapper.get_all_residues())
 
         wname = ""
@@ -297,7 +303,7 @@ class CoarseGrainer(object):
 
         read_data = {
             "header": remarks,
-            "simcell": CellParameters(),  # self.cell,
+            "simcell": CellParameters(),
             "molsinp": molsets,
             "resnames": res_names,
             "resids": (0,),
@@ -305,45 +311,29 @@ class CoarseGrainer(object):
         }
         success = reader.readInMols(read_data) if reader else False
 
-        # success = reader.readInMols(
-        #     remarks, molsets, readbox,
-        #     resnames=res_names, # list(self.mapper.get_all_residues()),
-        #     resids=(0,),
-        #     lenscale=lscale_inp,
-        # ) if reader else False
-
         if not success:
             raise RuntimeError(f"Failed to read structure file: {fpath_inp}")
-
-        # readbox = list(read_data["simcell"].dims())
-        # readbox.extend(list(read_data["simcell"].angles()))
 
         vbox = read_data["simcell"].dims_vec()
         logger.info(f"Read in vbox = {vbox} based on"
               f"{read_data} ...")
 
-        # vbox = Vec3(*readbox[:3])
         molsys = MolecularSystem(molsets=molsets)
         logger.info(f"Refreshing Molsys with Mol.COM.PBC ...")
         molsys.refresh(box=vbox, isMolPBC=True)
         if ref_is_gro:
-            box_half = vbox * 0.5  # Vec3(*box[:3]) * 0.5
+            box_half = vbox * 0.5
             molsys.moveBy(-box_half)
 
         cg_molsys = self.create_cg_system(
             molsets=molsys.items,
-            box=vbox,  # Vec3(*box[:3]),
+            box=vbox,
             wpars=water_pars,
         )
 
         if fpath_out:
             out_is_gro = fpath_out.lower().endswith(".gro")
             lscale_out = 0.1 if out_is_gro else 1.0
-            # if ref_is_gro:
-            #     lscale_out = 0.1 if out_is_gro else 1.0
-            # else:
-            #     lscale_out = 0.1 if out_is_gro else 1.0
-            # self._write_output(cg_molsys, readbox, fpath_out, lscale_out)
             self._write_output(cg_molsys, read_data["simcell"], fpath_out, lscale_out)
 
         return cg_molsys
@@ -701,11 +691,12 @@ class CoarseGrainer(object):
 
             # AB: set elements and CSL for the bead
             if canSetElemCSL and cg_atom.setElems(bead["atoms"]):
+                # if cg_atom.name.startswith("N"):
                 # logger.debug(f"\nsetMassElems {bead_name} : "
-                #       f"\n{bead['atoms']}"
-                #       f"\n{cg_atom.getElems()}"
-                #       f"\n{bead['weights']} ->\n"
-                #       f"{cg_atom.getMass()} (au) : isMassElems = {canSetElemCSL}...")
+                #     f"\n{bead['atoms']}"
+                #     f"\n{cg_atom.getElems()}"
+                #     f"\n{bead['weights']} ->\n"
+                #     f"{cg_atom.getMass()} (au) : isMassElems = {canSetElemCSL}...")
 
                 cg_atom.setElemCSL(bead["weights"])
 

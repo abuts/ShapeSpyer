@@ -18,7 +18,7 @@ INFO: ana_lipid_tails.py.ana_lipid_order::
     Input trajectory: input.dcd
 
 INFO: ana_lipid_tails.py.ana_lipid_order::
-    Reference structure: ${REPO_ROOT}/bench/NAMD/inp/POPC-NA-CL-TIP3_bilayer.pdb
+    Reference structure: ../inputs/POPC-NA-CL-TIP3_bilayer.pdb
 
 INFO: ana_lipid_tails.py.ana_lipid_order::
     Output prefix: order
@@ -39,16 +39,16 @@ INFO: ana_lipid_tails.py.ana_lipid_order::
     Analysis mode: PLANAR BILAYER
 
 INFO: iotraj.py._read_ref_config::
-    Preparing to read species ['POPC'] from file ${REPO_ROOT}/bench/NAMD/inp/POPC-NA-CL-TIP3_bilayer.pdb ...
+    Preparing to read species ['POPC'] from file ../inputs/POPC-NA-CL-TIP3_bilayer.pdb ...
 
 INFO: iopdb.py.readInMols::
-    Reading PDB file '${REPO_ROOT}/bench/NAMD/inp/POPC-NA-CL-TIP3_bilayer.pdb' from line # 0 (file is_open = True)...
+    Reading PDB file '../inputs/POPC-NA-CL-TIP3_bilayer.pdb' from line # 0 (file is_open = True)...
 
 INFO: iopdb.py.readInMols::
     PDB CRYST (dims): 'Vec3[62.35, 61.394, 70.395]'
 
 INFO: iopdb.py.readInMols::
-    File '${REPO_ROOT}/bench/NAMD/inp/POPC-NA-CL-TIP3_bilayer.pdb' successfully read: lines = 42122, natms = 42120 -> 26800 / 26800, frame = 1
+    File '../inputs/POPC-NA-CL-TIP3_bilayer.pdb' successfully read: lines = 42122, natms = 42120 -> 26800 / 26800, frame = 1
 
 INFO: iotraj.py._read_ref_config::
     Read in vbox = Vec3[62.35, 61.394, 70.395] based on 
@@ -62,17 +62,17 @@ INFO: iotraj.py._read_ref_config::
  rcog: Vec3[0.0, 0.0, 0.0] }] ...
 
 INFO: iotraj.py._read_ref_config::
-    Elapsed time in setMassElems(): 0.023752927780151367
+    Elapsed time in setMassElems(): 0.021886110305786133
 
 INFO: iotraj.py._read_ref_config::
-    Elapsed time upon refreshing system: 0.1289045810699463
+    Elapsed time upon refreshing system: 0.12979483604431152
 
 INFO: iotraj.py._read_ref_config::
     Read-in cell_params = 
 CellParameters(a = 62.35, b = 61.394, c = 70.395; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = True)
 
 INFO: iotraj.py._read_ref_config::
-    Successfully loaded reference config from ${REPO_ROOT}/bench/NAMD/inp/POPC-NA-CL-TIP3_bilayer.pdb
+    Successfully loaded reference config from ../inputs/POPC-NA-CL-TIP3_bilayer.pdb
 
 INFO: iotraj.py._initialize::
     DCD header was read, now reading the file...
@@ -140,7 +140,7 @@ INFO: iopdb.py.writeOutMols::
     File 'order_frm0_centered.pdb' successfully written: lines = 26802 : n_mols = 200 & n_atms = 26800 / 26800
 
 INFO: ana_lipid_tails.py.ana_lipid_order::
-    Frame 0 processed in 1.17606 seconds
+    Frame 0 processed in 1.13345 seconds
 
 INFO: ana_lipid_tails.py.ana_lipid_order::
     Processing frame 1 ...
@@ -167,7 +167,7 @@ INFO: ana_lipid_tails.py.ana_lipid_order::
     System translated by Vec3[0.0603306, 7.313e-05, -0.00088078]
 
 INFO: ana_lipid_tails.py.ana_lipid_order::
-    Frame 1 processed in 0.76175 seconds
+    Frame 1 processed in 0.72092 seconds
 
 INFO: ana_lipid_tails.py.ana_lipid_order::
     Processing frame 2 ...
@@ -194,7 +194,7 @@ INFO: ana_lipid_tails.py.ana_lipid_order::
     System translated by Vec3[0.07213471, -0.00063773, -0.00113017]
 
 INFO: ana_lipid_tails.py.ana_lipid_order::
-    Frame 2 processed in 0.76689 seconds
+    Frame 2 processed in 0.74032 seconds
 
 INFO: ana_lipid_tails.py.ana_lipid_order::
     Processing frame 3 ...
@@ -221,7 +221,7 @@ INFO: ana_lipid_tails.py.ana_lipid_order::
     System translated by Vec3[0.09842808, -0.00098696, -0.00226596]
 
 INFO: ana_lipid_tails.py.ana_lipid_order::
-    Frame 3 processed in 0.78529 seconds
+    Frame 3 processed in 0.76459 seconds
 
 INFO: ana_lipid_tails.py.ana_lipid_order::
     Processing frame 4 ...
@@ -248,7 +248,7 @@ INFO: ana_lipid_tails.py.ana_lipid_order::
     System translated by Vec3[0.12531333, -0.00139173, -0.00229925]
 
 INFO: ana_lipid_tails.py.ana_lipid_order::
-    Frame 4 processed in 0.78003 seconds
+    Frame 4 processed in 0.74435 seconds
 
 INFO: ana_lipid_tails.py.ana_lipid_order::
     Processing frame 5 ...
@@ -275,7 +275,7 @@ INFO: ana_lipid_tails.py.ana_lipid_order::
     System translated by Vec3[0.15088078, -0.00171628, -0.00237576]
 
 INFO: ana_lipid_tails.py.ana_lipid_order::
-    Frame 5 processed in 0.76835 seconds
+    Frame 5 processed in 0.72573 seconds
 
 INFO: ana_lipid_tails.py.ana_lipid_order::
     Processing frame 6 ...
@@ -302,7 +302,7 @@ INFO: ana_lipid_tails.py.ana_lipid_order::
     System translated by Vec3[0.14104315, -0.002061, -0.00249911]
 
 INFO: ana_lipid_tails.py.ana_lipid_order::
-    Frame 6 processed in 0.77127 seconds
+    Frame 6 processed in 0.72243 seconds
 
 INFO: ana_lipid_tails.py.ana_lipid_order::
     Processing frame 7 ...
@@ -329,7 +329,7 @@ INFO: ana_lipid_tails.py.ana_lipid_order::
     System translated by Vec3[0.16279187, -0.00258149, -0.00315169]
 
 INFO: ana_lipid_tails.py.ana_lipid_order::
-    Frame 7 processed in 0.76227 seconds
+    Frame 7 processed in 0.74367 seconds
 
 INFO: ana_lipid_tails.py.ana_lipid_order::
     Processing frame 8 ...
@@ -356,7 +356,7 @@ INFO: ana_lipid_tails.py.ana_lipid_order::
     System translated by Vec3[0.18432344, -0.00276002, -0.00389519]
 
 INFO: ana_lipid_tails.py.ana_lipid_order::
-    Frame 8 processed in 0.74202 seconds
+    Frame 8 processed in 0.81507 seconds
 
 INFO: ana_lipid_tails.py.ana_lipid_order::
     Processing frame 9 ...
@@ -396,7 +396,7 @@ INFO: iopdb.py.writeOutMols::
     File 'order_frm9_centered.pdb' successfully written: lines = 26802 : n_mols = 200 & n_atms = 26800 / 26800
 
 INFO: ana_lipid_tails.py.ana_lipid_order::
-    Frame 9 processed in 1.18060 seconds
+    Frame 9 processed in 1.13498 seconds
 
 INFO: ana_lipid_tails.py.write_tail_profile_files::
     Saved order_POPC_outer_tail1_scc_order.dat

@@ -39,7 +39,6 @@ __version__ = "0.2.0 (Beta)"
 # TODO: insightful, especially lengthy, comments must be prefixed by develoer's initials as follows:
 
 import logging
-import sys
 
 import numpy as np
 
@@ -75,27 +74,28 @@ class pdbFile(ioFile):
         super(pdbFile, self).__init__(*args, **keys)
 
         if self._ext != ".pdb":
-            logger.error(
-                f"Wrong extension '{self._ext}' for PDB file '{self._fname}"
-                "' - FULL STOP!!!"
-            )
-            sys.exit(1)
+            err_msg = f"Wrong extension '{self._ext}' for PDB file '{self._fname}'"
+            logger.error(err_msg)
+            raise ValueError(err_msg)
         self._lnum = 0
         self._lfrm = 0
         self._remark = ""
+        self._atom_map = []
 
         if self._fmode not in ["r", "w", "a"]:
-            logger.error(
-                f"Oops! Unkown mode '{self._fmode}' "
-                f"for file '{self._fname}' - FULL STOP!!!"
-            )
-            sys.exit(1)
+            err_msg = f"Oops! Unkown mode '{self._fmode}' for file '{self._fname}'"
+            logger.error(err_msg)
+            raise ValueError(err_msg)
 
     # end of __init__()
 
+    def getAtomMap(self) -> list[int]:
+        """Return full-frame atom indices mapped onto the retained molecules."""
+        return self._atom_map
+
     # def readInMols(self, rems: list = None, mols: list = None, dims: list | Vec3 = None,
     #                resnames=(), resids=(), lenscale=1.0, is_close=True):
-    def readInMols(self, inp_data: dict = None, is_close: bool = True) -> None:
+    def readInMols(self, inp_data: dict = None, is_close: bool = True) -> bool:
 
         rems = inp_data["header"]
         mols = inp_data["molsinp"]
@@ -105,14 +105,16 @@ class pdbFile(ioFile):
         lenscale = inp_data["lscale"]
         solvbuff = inp_data["sbuff"] if "sbuff" in inp_data.keys() else 0.0
 
-        # the original PDB reader grouped molecules by residue name/residue id, 
-        # which is correct for lipids but wrong for proteins. 
-        # A protein with LEU, SER, etc. was split into many molecule types. 
-        # Protein mode groups the whole PDB as one molecule while keeping 
-        # amino-acid identity.
+        # VL: The original PDB reader grouped molecules by residue name/residue id, 
+        # VL: which is correct for lipids but wrong for proteins. 
+        # VL: A protein with LEU, SER, etc. was split into many molecule types. 
+        # VL: Protein mode groups the whole PDB as one molecule while keeping 
+        # VL: amino-acid identity.
+        # VL: add protein_mode variables
         mol_mode = inp_data.get("mol_mode", "by_residue")
         mol_name = inp_data.get("mol_name", None)
-        keep_resinfo = inp_data.get("keep_resinfo", True)
+        # AB: The default must be False for compatibility with non-protein use cases
+        keep_resinfo = inp_data.get("keep_resinfo", False)
 
         is_protein_mode = mol_mode == "protein"
 
@@ -154,15 +156,14 @@ class pdbFile(ioFile):
             self.open(fmode="r")
             logger.debug(f" Ready for reading PDB file '{self._fname}' ...")
         if not self.is_rmode():
-            logger.error(
-                f"Oops! Wrong mode '{self._fmode}' "
-                f"(file in rmode = {self._is_rmode}) for reading file "
-                f"'{self._fname}' - FULL STOP!!!"
-            )
-            sys.exit(1)
+            err_msg = (f"Oops! Wrong mode '{self._fmode}' (file in rmode = {self._is_rmode}) "
+                       f"for reading file '{self._fname}'")
+            logger.error(err_msg)
+            raise ValueError(err_msg)
         if self._fio is None:
-            logger.error("_fio attribute was not defined")
-            sys.exit(1)
+            err_msg = f"_fio attribute was not defined for file '{self._fname}'"
+            logger.error(err_msg)
+            raise RuntimeError(err_msg)
 
         logger.info(
             f"Reading PDB file '{self._fname}' "
@@ -172,7 +173,8 @@ class pdbFile(ioFile):
         line = ""
         nrems = 0
         isread  = True
-        iscryst = False
+        isheader = False
+        iscryst  = False
         if self._lnum == 0:
             line = self._fio.readline().rstrip()
             """making reader more tolerant of HEADER,CRYST lines wrt spacing, formatting etc"""
@@ -190,6 +192,7 @@ class pdbFile(ioFile):
                 rems.append(line[9:].lstrip())
                 line = self._fio.readline().rstrip()
                 isread = False
+                isheader = True
             if line.startswith("CRYST"):
                 nrems += 1
                 self._lnum += 1
@@ -216,14 +219,14 @@ class pdbFile(ioFile):
                 cell.angs_from_vec(angs)
                 cell.validate()
 
-
-
-
-
+        if not isheader:
+            logger.warning(f"No HEADER/TITLE/REMARK record(s) found in PDB file '{self._fname}'\n"
+                           "  - The structure is not properly annotated and cannot be "
+                           "included in reproducible workflows!")
 
         if not iscryst:
-            logger.warning(f"No CRYST record found in PDB file '{self._fname}' "
-                           f"- cell dimensions will be estimated based "
+            logger.warning(f"No CRYST record found in PDB file '{self._fname}'\n"
+                           f"  - Cell dimensions will be estimated based "
                            f"on bounding box!")
 
         # AB: Replicating logger messages with prints below (commented out)
@@ -251,6 +254,8 @@ class pdbFile(ioFile):
         mnatm = []  # helper list of atom numbers per molecule
         molnm = []  # helper list of molecule names
         mnmol = []  # helper list of molecular species to be read in
+        # AB: Groupping source indices like the resulting MoleculeSets.
+        amap = [[] for _ in mols]
         if len(mols) > 0:
             mnmol = [mset.nitems for mset in mols]
             molnm = [mset.items[0].name for mset in mols]
@@ -327,6 +332,11 @@ class pdbFile(ioFile):
                         if is_another:
                         # AB: a species with a name different from the previous one
 
+                            logger.debug(
+                                f"Another molecule '{resnm}' with resid {resix} "
+                                f"@ {self._lnum - nrems - 1} atom ..."
+                            )
+
                             if nmols > 0:
                                 logger.debug(f"In total(1) {nmols} '{resin}' molecule(s)"
                                             f" of {natms} atom(s) found ... ")
@@ -354,6 +364,7 @@ class pdbFile(ioFile):
                                 nmols = 0
                                 mspec += 1
                                 mols.append(MolSet(mspec, 0, sname=group_resnm, stype='input'))
+                                amap.append([])
                                 logger.debug(
                                     f"Adding new MoleculeSet '{resnm}' "
                                     f"to the input list, "
@@ -364,6 +375,11 @@ class pdbFile(ioFile):
                         mols[mspec].addItem(Molecule(nmols-1, group_resnm, "input"))
                         mlast = len(mols[mspec].items) - 1
                         mmols += 1
+                    # else:
+                    #     logger.debug(
+                    #         f"Skipping molecule '{resnm}' with resid {resix} "
+                    #         f"not in {resnames} or {resids} ..."
+                    #     )
 
                 if is_molin:
                     natms += 1
@@ -384,10 +400,10 @@ class pdbFile(ioFile):
                     # logger.debug(f"Read-in resix = "+str(resix)+", resnm = "+resnm+", atnm = "+atms[i]+ \
                     #      ", coords = "+'({:>8.3f},{:>8.3f},{:>8.3f})'.format(*axyz[i]))
 
+                    # MS: convert atom coordinates from angstroms to nm for assignment
                     avec = lenscale*Vec3(float(latm[0]), float(latm[1]), float(latm[2]))
                     axyz.append(avec)
 
-                    # MS: convert atom coordinates from angstroms to nm for assignment
                     atom = Atom(aname, atype, aindx=natms, arvec=avec)
 
                     if keep_resinfo: # if there is a protein, keep the original atom/res data
@@ -397,6 +413,7 @@ class pdbFile(ioFile):
                         atom.pdb_index = int(line[6:11].strip())
 
                     mols[mspec].items[mlast].addItem(atom)
+                    amap[mspec].append(matms - 1)
 
                             # arvec=lenscale * Vec3(
                             #     float(latm[0]), float(latm[1]), float(latm[2])
@@ -427,11 +444,10 @@ class pdbFile(ioFile):
                     f"Read-in Mmols = {mmols}, Matms = {mnatm}, MolNames = {molnm}"
                 )
             else:
-                logger.error(f"Read-in Mmols = {mmols}, no molecule '{resname}' with "
-                             f"resid in {resids} found - FULL STOP!!!")
-                # print(f"Read-in Mmols = {mmols}, no molecule '{resname}' with "
-                #              f"resid in {resids} found - FULL STOP!!!")
-                sys.exit(2)
+                err_msg = (f"Read-in Mmols = {mmols}, no molecule '{resname}' with resid in "
+                           f"{resids} found in '{self._fname}'")
+                logger.error(err_msg)
+                raise ValueError(err_msg)
 
         matot = sum(mnatm)
 
@@ -512,6 +528,9 @@ class pdbFile(ioFile):
                     for mol in mset.items:
                         mol.build_residues() # calls the new build_residues() method from protomolecule
 
+        # AB: Flatten only after reading, preserving MoleculeSet order.
+        self._atom_map = [idx for ids in amap for idx in ids]
+
         if is_close:
             self.close()
         return (ierr == 0)
@@ -555,14 +574,13 @@ class pdbFile(ioFile):
             self.open(fmode="w")
             logger.debug(f"Ready for writing PDB file '{self._fname}' ...")
         if not self._is_wmode:
-            logger.error(
-                f"Oops! Wrong mode '{self._fmode}' "
-                f"for writing file '{self._fname}' - FULL STOP!!!"
-            )
-            sys.exit(1)
+            err_msg = f"Oops! Wrong mode '{self._fmode}' for writing file '{self._fname}'"
+            logger.error(err_msg)
+            raise ValueError(err_msg)
         if self._fio is None:
-            logger.error("_fio attribute is not defined")
-            sys.exit(1)
+            err_msg = f"_fio attribute is not defined for file '{self._fname}'"
+            logger.error(err_msg)
+            raise RuntimeError(err_msg)
 
         logger.info(
             f"Writing PDB file '{self._fname}' "

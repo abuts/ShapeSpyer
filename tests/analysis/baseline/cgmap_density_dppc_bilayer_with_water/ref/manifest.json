@@ -2,11 +2,11 @@
   "analysis_kind": "coarse_graining",
   "artifacts": {
     "ana-trajectory.log": {
-      "sha256": "316c2d34d1969197c5a61b12c6a10c64491924a24d057c49fa71b286ed57a595",
-      "size": 22559
+      "sha256": "973dcd01ae0c45f901c1c1df0bed9cd3e00459a88a313041322853d8f4192a05",
+      "size": 22540
     },
     "converted.dcd": {
-      "sha256": "3f41cdce7379139119f74206d527e15d73a4f062fdc2f340da04e63235d50845",
+      "sha256": "1d43b98b452d2e33392b81a7d1ff01a1541d7de310d92897adf794f0108eeb2c",
       "size": 211508
     },
     "converted.pdb": {
@@ -22,11 +22,11 @@
       "size": 241795
     },
     "input_frm3_org.pdb": {
-      "sha256": "3541e6902e4dab8339a9e6c7d74d9d0b71bd7fc0fdec201910feb8a76c4d7684",
+      "sha256": "82c9afbaf836d341375ab2f047e5bb88a66558bd3f185e7063a7de7e0d085f20",
       "size": 241795
     },
     "input_zmden_ATOMS_avr.dat": {
-      "sha256": "8fdd6db2ed2710514ff0a35ec182a68a529d200f4e29eac8219339c7ca4e2630",
+      "sha256": "3fd13416a03011cc26af960f4dcb4712c2273f755e41152c35f95b410a18c89d",
       "size": 1435
     },
     "input_zmden_ATOM_C1A_DPPC_avr.dat": {
@@ -126,11 +126,11 @@
       "size": 1435
     },
     "input_zmden_ATOM_WM4_WCG_avr.dat": {
-      "sha256": "9f0f114f16b2b14d6bb7889ea96913c00c936a69c8fb96880a6dfbc1f856ad61",
+      "sha256": "73d1e9d065ca401620c5f42eb5fb32d359516f4f54dee28595445597578e881d",
       "size": 1435
     },
     "input_zmden_ATOM_WM4_avr.dat": {
-      "sha256": "9f0f114f16b2b14d6bb7889ea96913c00c936a69c8fb96880a6dfbc1f856ad61",
+      "sha256": "73d1e9d065ca401620c5f42eb5fb32d359516f4f54dee28595445597578e881d",
       "size": 1435
     },
     "input_znden_ATOM_C1A_DPPC_avr.dat": {
@@ -230,15 +230,15 @@
       "size": 1435
     },
     "input_znden_ATOM_WM4_WCG_avr.dat": {
-      "sha256": "48f083066f84e384519eb6108ed8dd8a1928e0199227c53ef7de3462860f3186",
+      "sha256": "dfb3d50aee44cc52af2338b81ff97ce383c03391d32575106cb5092726bd7d3b",
       "size": 1435
     },
     "input_znden_ATOM_WM4_avr.dat": {
-      "sha256": "48f083066f84e384519eb6108ed8dd8a1928e0199227c53ef7de3462860f3186",
+      "sha256": "dfb3d50aee44cc52af2338b81ff97ce383c03391d32575106cb5092726bd7d3b",
       "size": 1435
     },
     "input_znsld_ATOMS_avr.dat": {
-      "sha256": "733fe576fa7d9b17585f444d42da26b4f12344f7af384310aee6d62bd9d51f18",
+      "sha256": "520d034f82f2fdad942582b5f921d0e8506541830ded8c9feeef2a6afe3a54d7",
       "size": 1435
     },
     "input_znsld_ATOM_C1A_DPPC_avr.dat": {
@@ -338,11 +338,11 @@
       "size": 1435
     },
     "input_znsld_ATOM_WM4_WCG_avr.dat": {
-      "sha256": "08e76e0c503f11739e0168f7f87a6769289c4211a84ba3c5c053e2a57755bd4d",
+      "sha256": "8cc779165d13a4a77a6ce17a7626cf940c458fb50685b4e152d2462580d9beee",
       "size": 1435
     },
     "input_znsld_ATOM_WM4_avr.dat": {
-      "sha256": "08e76e0c503f11739e0168f7f87a6769289c4211a84ba3c5c053e2a57755bd4d",
+      "sha256": "8cc779165d13a4a77a6ce17a7626cf940c458fb50685b4e152d2462580d9beee",
       "size": 1435
     },
     "stderr.txt": {
@@ -378,7 +378,7 @@
     "-o",
     "converted.dcd"
   ],
-  "git_head": "c3f930799608cc65240555a60e1979796384237a",
+  "git_head": "79a6cfb0834319513ed3481036818c043b8bd79c",
   "input_files": {
     "../inputs/DPPC-wTIP3.pdb": "95cf89a13bf0fb57705a3af6d60e5dff58b33fa29492814a17da33eb17c015e4",
     "../inputs/DPPC-wTIP3_3frames.dcd": "5febb488bcc12958e4fa0af5b77621d6122b3b42d76c14a4785bac520de99228",
@@ -387,7 +387,7 @@
   "reference_directory": "ref",
   "returncode": 0,
   "source_files": {
-    "../../../../scripts/ana_trajectory.py": "f80f593a4d6243cf6ec134d0d6922b446bcffc5132504f2e75fa26e2224bc039",
+    "../../../../scripts/ana_trajectory.py": "7b2f12eb569cc01d4c27f82aff8cbed7b67e300409dfc7f1702f2dc52e9470f9",
     "../../../../shapes/stage/protomolecularsystem.py": "3b20b91c763304d1b59dc8d37f1cf5a8d8ce698999f593fae2a43ab6ba35c1da"
   },
   "trajectory_staging": {

@@ -9,7 +9,7 @@ INFO: ana_trajectory.py.main::
     No density types specified: (None,) - skipping density calculation ...
 
 INFO: ana_trajectory.py.ana_traj::
-    Residues ['DPPC'] to be read from ${REPO_ROOT}/bench/CG/inp/DPPC-wTIP3.pdb for density analysis ...
+    Residues ['DPPC'] to be read from ../inputs/DPPC-wTIP3.pdb for density analysis ...
 
 INFO: ana_trajectory.py.ana_traj::
     Residues ['DPPC'] to be centred at Vec3[0.0, 0.0, 0.0] as the overall 'system' ...
@@ -21,16 +21,20 @@ INFO: ana_trajectory.py.ana_traj::
     Will perform cluster analysis for solutes in '['DPPC']' with dmax = 0.8 nm ...
 
 INFO: iotraj.py._read_ref_config::
-    Preparing to read species ['DPPC'] from file ${REPO_ROOT}/bench/CG/inp/DPPC-wTIP3.pdb ...
+    Preparing to read species ['DPPC'] from file ../inputs/DPPC-wTIP3.pdb ...
 
 INFO: iopdb.py.readInMols::
-    Reading PDB file '${REPO_ROOT}/bench/CG/inp/DPPC-wTIP3.pdb' from line # 0 (file is_open = True)...
+    Reading PDB file '../inputs/DPPC-wTIP3.pdb' from line # 0 (file is_open = True)...
 
 INFO: iopdb.py.readInMols::
     PDB CRYST (dims): 'Vec3[84.429, 69.09, 82.607]'
 
+WARNING! iopdb.py.readInMols::
+    No HEADER/TITLE/REMARK record(s) found in PDB file '../inputs/DPPC-wTIP3.pdb'
+  - The structure is not properly annotated and cannot be included in reproducible workflows!
+
 INFO: iopdb.py.readInMols::
-    File '${REPO_ROOT}/bench/CG/inp/DPPC-wTIP3.pdb' successfully read: lines = 49932, natms = 49931 -> 26000 / 26000, frame = 1
+    File '../inputs/DPPC-wTIP3.pdb' successfully read: lines = 49932, natms = 49931 -> 26000 / 26000, frame = 1
 
 INFO: iotraj.py._read_ref_config::
     Read in vbox = Vec3[84.429, 69.09, 82.607] based on 
@@ -44,17 +48,17 @@ INFO: iotraj.py._read_ref_config::
  rcog: Vec3[0.0, 0.0, 0.0] }] ...
 
 INFO: iotraj.py._read_ref_config::
-    Elapsed time in setMassElems(): 0.01998758316040039
+    Elapsed time in setMassElems(): 0.02429056167602539
 
 INFO: iotraj.py._read_ref_config::
-    Elapsed time upon refreshing system: 0.12907648086547852
+    Elapsed time upon refreshing system: 0.1305551528930664
 
 INFO: iotraj.py._read_ref_config::
     Read-in cell_params = 
 CellParameters(a = 84.429, b = 69.09, c = 82.607; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = True)
 
 INFO: iotraj.py._read_ref_config::
-    Successfully loaded reference config from ${REPO_ROOT}/bench/CG/inp/DPPC-wTIP3.pdb
+    Successfully loaded reference config from ../inputs/DPPC-wTIP3.pdb
 
 INFO: iotraj.py._initialize::
     DCD header was read, now reading the file...
@@ -85,7 +89,7 @@ INFO: coarse_grainer.py.create_cg_system::
     All bead CSL in DPPC were set based on elements...
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time before moving solutes 'DPPC' =?= ['DPPC'] of length 200 to the origin = Vec3[0.0, 0.0, 0.0]: 0.90691 seconds
+    Elapsed time before moving solutes 'DPPC' =?= ['DPPC'] of length 200 to the origin = Vec3[0.0, 0.0, 0.0]: 1.01254 seconds
 
 INFO: protomoleculeset.py.updateRvecs::
     Applying PBC to molecules in set 'DPPC': box = Vec3[8.44294815, 6.90903549, 8.26065826] & isMolSetPBC = True & isMolPBC = False
@@ -117,7 +121,7 @@ INFO: ana_trajectory.py.ana_traj::
     Solutes Rcom(1) = Vec3[-0.0, -0.0, -0.0], Rcog = Vec3[0.00392411, -0.00998713, -0.00021261]
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time moving solutes to the origin = Vec3[0.0, 0.0, 0.0]: 0.02980 seconds
+    Elapsed time moving solutes to the origin = Vec3[0.0, 0.0, 0.0]: 0.03076 seconds
 
 INFO: iopdb.py.writeOutMols::
     output cell: 
@@ -133,7 +137,7 @@ INFO: iopdb.py.writeOutMols::
     File 'input_frm0_org.pdb' successfully written: lines = 2402 : n_mols = 200 & n_atms = 2400 / 2400
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time preparing for density calculations: 0.97044 seconds
+    Elapsed time preparing for density calculations: 1.07831 seconds
 
 INFO: ana_trajectory.py.ana_traj::
     Cluster analysis for 'CLS-INT_DPPC' ... 
@@ -222,7 +226,7 @@ INFO: ana_trajectory.py.ana_traj::
     Clust-int Rcom(1) = Vec3[0.62938367, 0.06575227, -0.2376878], Rcog = Vec3[0.64143062, 0.05310693, -0.21610972]
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time for cluster analysis of 'CLS-INT_DPPC' : 0.00626 seconds
+    Elapsed time for cluster analysis of 'CLS-INT_DPPC' : 0.00607 seconds
 
 INFO: ana_trajectory.py.ana_traj::
     Cluster analysis for 'CLS-EXT_DPPC' ... 
@@ -293,7 +297,7 @@ INFO: ana_trajectory.py.ana_traj::
     Clust-ext Rcom(1) = Vec3[-0.40185237, -0.43879257, 0.05395367], Rcog = Vec3[-0.3997721, -0.4481763, 0.04879471]
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time for cluster analysis of 'CLS-EXT_DPPC' : 0.01917 seconds
+    Elapsed time for cluster analysis of 'CLS-EXT_DPPC' : 0.01869 seconds
 
 INFO: iopdb.py.writeOutMols::
     output cell: 
@@ -318,7 +322,7 @@ INFO: coarse_grainer.py.create_cg_system::
     All bead CSL in DPPC were set based on elements...
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time before moving solutes 'DPPC' =?= ['DPPC'] of length 200 to the origin = Vec3[0.0, 0.0, 0.0]: 0.90425 seconds
+    Elapsed time before moving solutes 'DPPC' =?= ['DPPC'] of length 200 to the origin = Vec3[0.0, 0.0, 0.0]: 0.90634 seconds
 
 INFO: protomoleculeset.py.updateRvecs::
     Applying PBC to molecules in set 'DPPC': box = Vec3[8.44294815, 6.90903549, 8.21669922] & isMolSetPBC = True & isMolPBC = False
@@ -356,10 +360,10 @@ INFO: ana_trajectory.py.ana_traj::
     Solutes Rcom(1) = Vec3[-0.0, -0.0, -0.0], Rcog = Vec3[-0.00079883, -0.00451141, -0.00081285]
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time moving solutes to the origin = Vec3[0.0, 0.0, 0.0]: 0.03476 seconds
+    Elapsed time moving solutes to the origin = Vec3[0.0, 0.0, 0.0]: 0.03496 seconds
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time preparing for density calculations: 0.93910 seconds
+    Elapsed time preparing for density calculations: 0.94141 seconds
 
 INFO: ana_trajectory.py.ana_traj::
     Cluster analysis for 'CLS-INT_DPPC' ... 
@@ -442,7 +446,7 @@ INFO: ana_trajectory.py.ana_traj::
     Clust-int Rcom(1) = Vec3[0.3881586, -0.07988941, -0.3603333], Rcog = Vec3[0.39764249, -0.07969752, -0.31801365]
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time for cluster analysis of 'CLS-INT_DPPC' : 0.00609 seconds
+    Elapsed time for cluster analysis of 'CLS-INT_DPPC' : 0.00779 seconds
 
 INFO: ana_trajectory.py.ana_traj::
     Cluster analysis for 'CLS-EXT_DPPC' ... 
@@ -534,7 +538,7 @@ INFO: ana_trajectory.py.ana_traj::
     Clust-ext Rcom(1) = Vec3[0.22759889, -0.56053593, 0.06863492], Rcog = Vec3[0.22484145, -0.5659432, 0.05960635]
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time for cluster analysis of 'CLS-EXT_DPPC' : 0.02188 seconds
+    Elapsed time for cluster analysis of 'CLS-EXT_DPPC' : 0.02127 seconds
 
 INFO: ana_trajectory.py.ana_traj::
     Processing frame 2 for 1 residues ['DPPC'] ...
@@ -546,7 +550,7 @@ INFO: coarse_grainer.py.create_cg_system::
     All bead CSL in DPPC were set based on elements...
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time before moving solutes 'DPPC' =?= ['DPPC'] of length 200 to the origin = Vec3[0.0, 0.0, 0.0]: 0.94275 seconds
+    Elapsed time before moving solutes 'DPPC' =?= ['DPPC'] of length 200 to the origin = Vec3[0.0, 0.0, 0.0]: 0.90442 seconds
 
 INFO: protomoleculeset.py.updateRvecs::
     Applying PBC to molecules in set 'DPPC': box = Vec3[8.44294815, 6.90903549, 8.24358292] & isMolSetPBC = True & isMolPBC = False
@@ -575,10 +579,10 @@ INFO: ana_trajectory.py.ana_traj::
     Solutes Rcom(1) = Vec3[0.0, -0.0, -0.0], Rcog = Vec3[-0.01097132, 0.00680816, -3.014e-05]
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time moving solutes to the origin = Vec3[0.0, 0.0, 0.0]: 0.03173 seconds
+    Elapsed time moving solutes to the origin = Vec3[0.0, 0.0, 0.0]: 0.03302 seconds
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time preparing for density calculations: 0.97456 seconds
+    Elapsed time preparing for density calculations: 0.93755 seconds
 
 INFO: ana_trajectory.py.ana_traj::
     Cluster analysis for 'CLS-INT_DPPC' ... 
@@ -685,7 +689,7 @@ INFO: ana_trajectory.py.ana_traj::
     Clust-int Rcom(1) = Vec3[0.29421896, -0.17633046, -0.00533043], Rcog = Vec3[0.2898392, -0.16938624, -0.00223457]
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time for cluster analysis of 'CLS-INT_DPPC' : 0.00944 seconds
+    Elapsed time for cluster analysis of 'CLS-INT_DPPC' : 0.01049 seconds
 
 INFO: ana_trajectory.py.ana_traj::
     Cluster analysis for 'CLS-EXT_DPPC' ... 
@@ -771,7 +775,7 @@ INFO: ana_trajectory.py.ana_traj::
     Clust-ext Rcom(1) = Vec3[-0.60854802, 1.40802704, 0.00228447], Rcog = Vec3[-0.62234429, 1.41477688, 0.00091461]
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time for cluster analysis of 'CLS-EXT_DPPC' : 0.01795 seconds
+    Elapsed time for cluster analysis of 'CLS-EXT_DPPC' : 0.01916 seconds
 
 INFO: ana_trajectory.py.ana_traj::
     Processing frame 3 for 1 residues ['DPPC'] ...
@@ -783,7 +787,7 @@ INFO: coarse_grainer.py.create_cg_system::
     All bead CSL in DPPC were set based on elements...
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time before moving solutes 'DPPC' =?= ['DPPC'] of length 200 to the origin = Vec3[0.0, 0.0, 0.0]: 0.93696 seconds
+    Elapsed time before moving solutes 'DPPC' =?= ['DPPC'] of length 200 to the origin = Vec3[0.0, 0.0, 0.0]: 0.90908 seconds
 
 INFO: protomoleculeset.py.updateRvecs::
     Applying PBC to molecules in set 'DPPC': box = Vec3[8.44294815, 6.90903549, 8.24484024] & isMolSetPBC = True & isMolPBC = False
@@ -821,7 +825,7 @@ INFO: ana_trajectory.py.ana_traj::
     Solutes Rcom(1) = Vec3[-0.0, 0.0, 0.0], Rcog = Vec3[-0.0060115, 0.00688792, -0.00029748]
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time moving solutes to the origin = Vec3[0.0, 0.0, 0.0]: 0.03396 seconds
+    Elapsed time moving solutes to the origin = Vec3[0.0, 0.0, 0.0]: 0.03468 seconds
 
 INFO: iopdb.py.writeOutMols::
     output cell: 
@@ -837,7 +841,7 @@ INFO: iopdb.py.writeOutMols::
     File 'input_frm3_org.pdb' successfully written: lines = 2402 : n_mols = 200 & n_atms = 2400 / 2400
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time preparing for density calculations: 1.00627 seconds
+    Elapsed time preparing for density calculations: 0.98083 seconds
 
 INFO: ana_trajectory.py.ana_traj::
     Cluster analysis for 'CLS-INT_DPPC' ... 
@@ -929,7 +933,7 @@ INFO: ana_trajectory.py.ana_traj::
     Clust-int Rcom(1) = Vec3[-0.02735297, 0.04901376, -0.18658614], Rcog = Vec3[-0.03629234, 0.057898, -0.1661584]
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time for cluster analysis of 'CLS-INT_DPPC' : 0.00900 seconds
+    Elapsed time for cluster analysis of 'CLS-INT_DPPC' : 0.00888 seconds
 
 INFO: ana_trajectory.py.ana_traj::
     Cluster analysis for 'CLS-EXT_DPPC' ... 
@@ -1021,7 +1025,7 @@ INFO: ana_trajectory.py.ana_traj::
     Clust-ext Rcom(1) = Vec3[1.25597222, -0.10951525, 0.06386505], Rcog = Vec3[1.25096288, -0.10331063, 0.05647371]
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time for cluster analysis of 'CLS-EXT_DPPC' : 0.01939 seconds
+    Elapsed time for cluster analysis of 'CLS-EXT_DPPC' : 0.01956 seconds
 
 INFO: iotraj.py.write::
     Writing 4 frames with 2400 atoms each

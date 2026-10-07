@@ -3,11 +3,11 @@
 # where θ is the angle between tail vector and normal to bilayer
 #
 # frames   mean_order_tail1   std_order_tail1
-#      5          0.209675          0.016439
+#      5          0.645836          0.037246
 #
 # frame   mean_order_tail1   std_order_tail1
-      0          0.217216          0.447667
-      1          0.184852          0.453265
-      2          0.233112          0.437392
-      3          0.214011          0.448986
-      4          0.199185          0.448527
+      0          0.694770          0.267126
+      1          0.584279          0.456483
+      2          0.643528          0.176130
+      3          0.635469          0.226980
+      4          0.671132          0.245988

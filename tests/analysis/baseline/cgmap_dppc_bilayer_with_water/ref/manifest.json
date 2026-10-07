@@ -2,8 +2,8 @@
   "analysis_kind": "coarse_graining",
   "artifacts": {
     "ana-trajectory.log": {
-      "sha256": "eb5a2c3c5c43a76865bb64a8160d8318527b1590494b99b336642588ca404e6f",
-      "size": 69611
+      "sha256": "f7e2be52fe0c32e1978f86bfb1f46620e78bcb11effac86560867da7f6174b37",
+      "size": 69739
     },
     "converted.dcd": {
       "sha256": "1a711c077141ef0dfd3eb698e9ce6c84fcef702547e786a811bf9f8c262f3b1c",
@@ -74,7 +74,7 @@
     "-o",
     "converted.dcd"
   ],
-  "git_head": "c3f930799608cc65240555a60e1979796384237a",
+  "git_head": "79a6cfb0834319513ed3481036818c043b8bd79c",
   "input_files": {
     "../inputs/DPPC-wTIP3.pdb": "95cf89a13bf0fb57705a3af6d60e5dff58b33fa29492814a17da33eb17c015e4",
     "../inputs/DPPC-wTIP3_3frames.dcd": "5febb488bcc12958e4fa0af5b77621d6122b3b42d76c14a4785bac520de99228",
@@ -82,7 +82,10 @@
   },
   "reference_directory": "ref",
   "returncode": 0,
-  "source_files": {},
+  "source_files": {
+    "../../../../scripts/ana_trajectory.py": "7b2f12eb569cc01d4c27f82aff8cbed7b67e300409dfc7f1702f2dc52e9470f9",
+    "../../../../shapes/stage/protomolecularsystem.py": "3b20b91c763304d1b59dc8d37f1cf5a8d8ce698999f593fae2a43ab6ba35c1da"
+  },
   "trajectory_staging": {
     "method": "temporary hard link",
     "path": "input.dcd",

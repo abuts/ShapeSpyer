@@ -94,28 +94,37 @@ def read_mol_xyz(fname: str, atms, axyz, lenscale=0.1):
                 if nlines != nrems + natms + 1:
                     ierr = 1
                     logger.error(f"Oops! Unexpected EOF or format in '{fname}' (line "
-                                 f"{nlines + 1}) - FULL STOP!!!")
+                                 f"{nlines + 1})")
                     # sys.exit(4)
 
             else:  # nlines != nrems+1
                 ierr = 1
                 logger.error(f"Oops! Unexpected EOF or empty line in '{fname}' (line "
-                             f"{nlines + 1}) - FULL STOP!!!")
+                             f"{nlines + 1})")
                 # sys.exit(4)
 
-    except (IOError, ValueError, EOFError) as err:
-        logger.error(f"Oops! Could not open or read file '{fname}' - FULL STOP!!!")
-        sys.exit(4)
-
-    except:
+    except OSError as err:
         ierr = 2
-        logger.error(f"Oops! Unknown error while reading file '{fname}' - FULL STOP!!!")
-        sys.exit(4)
+        err_msg = f"Oops! Could not open or read file '{fname}'"
+        logger.error(err_msg)
+        raise OSError(err_msg) from err
+
+    except (ValueError, EOFError) as err:
+        ierr = 2
+        err_msg = f"Oops! Could not open or read file '{fname}'"
+        logger.error(err_msg)
+        raise ValueError(err_msg) from err
+
+    except Exception as err:
+        ierr = 2
+        err_msg = f"Oops! Unknown error while reading file '{fname}'"
+        logger.error(err_msg)
+        raise RuntimeError(err_msg) from err
 
     finally:
         if ierr == 0:
-            logger.error(f"File '{fname}' successfully read: nlines = {nlines}"
-                         f" & natms = {natms}")
+            logger.info(f"File '{fname}' successfully read: nlines = {nlines}"
+                        f" & natms = {natms}")
 
     return (ierr == 0)
 
@@ -168,18 +177,26 @@ def write_mol_xyz(fname: str, remarks, atms, axyz, resname='MOL', resid=1, start
                 nlines += 1
                 natms += 1
 
-    except (IOError, ValueError, EOFError) as err:
-        logger.error(f"Oops! Could not open or write file '{fname}' - FULL STOP!!!")
+    except OSError as err:
+        ierr = 2
+        err_msg = f"Oops! Could not open or write file '{fname}'"
+        logger.error(err_msg)
         logger.exception(err)
-        sys.exit(4)
+        raise OSError(err_msg) from err
+
+    except (ValueError, EOFError) as err:
+        ierr = 2
+        err_msg = f"Oops! Could not open or write file '{fname}'"
+        logger.error(err_msg)
+        logger.exception(err)
+        raise ValueError(err_msg) from err
 
     except Exception as e:
         ierr = 2
-        logger.error(
-            f"Oops! Unknown error while writing file '{fname}' - FULL STOP!!!"
-        )
+        err_msg = f"Oops! Unknown error while writing file '{fname}'"
+        logger.error(err_msg)
         logger.exception(e)
-        sys.exit(4)
+        raise RuntimeError(err_msg) from e
 
     finally:
         if ierr == 0:

@@ -2,79 +2,79 @@
   "analysis_kind": "lipid_tail_order",
   "artifacts": {
     "ana-lipid-tail-order.log": {
-      "sha256": "3da9fed0eebc0603dff46589b33b762dc23959b261c565254f6ecde88d4bacf8",
-      "size": 12363
+      "sha256": "ae261c6a096d262745dc21d5158f8d22fd4717cb76df201ce405eac0602ec07d",
+      "size": 12361
     },
     "order_DPPC_inner_tail1_scc_order.dat": {
-      "sha256": "bfb19641526c57af631552a6aa1bf20c4390521e445e12450b27c8d6efcd9dbe",
+      "sha256": "234b3d4cc3febf63d6c89b31bddfa6b9b0f29078ccb9c0b302597d02fff413b1",
       "size": 889
     },
     "order_DPPC_inner_tail1_sch_order.dat": {
-      "sha256": "9252dd8fb8a0204b3dc0cd0865fd8b89752d59b72216d2173b8ed77d933f7376",
+      "sha256": "7b55c0335e012845169f44c936841c987341c50e38165c2cb047d595f3c73c01",
       "size": 1069
     },
     "order_DPPC_inner_tail2_scc_order.dat": {
-      "sha256": "d3bdd4795e56cf7c29e20147b39c2d8b059b9d1d12ec4e83a96e3fcd7cd95cc9",
+      "sha256": "0bbed4a41b6ac8015288ae7037d17cc18e1ffc4780538d8ceef2753a19cb82eb",
       "size": 889
     },
     "order_DPPC_inner_tail2_sch_order.dat": {
-      "sha256": "c9d38b4d8bb1816881e4a74719ef4a079e630c90d164756d8b7931ffbb686ae9",
+      "sha256": "a3eaf5a5ee742f6c19f20e195776812f8313ce5c075764a8b1627ae788ad2ecc",
       "size": 1069
     },
     "order_DPPC_outer_tail1_scc_order.dat": {
-      "sha256": "10367ba7fbb77aeb80fa609e2302310e097175484b427ae04e22da5bd31b3e2c",
+      "sha256": "57db1888c0f01740d02b21998d67c45eb77f253a372f5380566759019106787e",
       "size": 889
     },
     "order_DPPC_outer_tail1_sch_order.dat": {
-      "sha256": "6640270ac247523c25c10b3fc31139f29e7995b234897f816d32aa1200866b71",
+      "sha256": "ed38d7511b08d4a56d44e9c2f1755f36042dd0ec235e75f3154a79d278c3e48f",
       "size": 1069
     },
     "order_DPPC_outer_tail2_scc_order.dat": {
-      "sha256": "c56584bdaff550a3472a887f295cd3d245300ef4b83c8c8b1626e79ad78780ab",
+      "sha256": "4bd96d16fd66b20dfbcafbe5ac89a5ac3c0ea8565590908df0cdd58b9ff9ff82",
       "size": 889
     },
     "order_DPPC_outer_tail2_sch_order.dat": {
-      "sha256": "d0e4d2712460f4f92ed6839238e577b586bf2933caf703b0599082388160ab68",
+      "sha256": "fb3d2ba69d9964f2abc4c22891c9f221695843bf89831268f8d569b84268081f",
       "size": 1069
     },
     "order_ECLI_inner_tail1_scc_order.dat": {
-      "sha256": "7ecf56d1a162c26ffae136c45fdf33625996e98c879060879a22e101cdb758bf",
+      "sha256": "20dc555b366309494d8484fc1234b14ac14a4f8c1e51a86852d1fe1e5e95e05d",
       "size": 713
     },
     "order_ECLI_inner_tail1_sch_order.dat": {
-      "sha256": "766992ba2e2a3affde3f1eab4997bcb71c3005e422196e4dfe7edc98409ba092",
+      "sha256": "e98a9c130273c2db9ee9e10fad0470c4d54d9776d81172ee0f3098e363edee1b",
       "size": 893
     },
     "order_ECLI_inner_tail2_scc_order.dat": {
-      "sha256": "6631221015dc428c2440e6c2b05f3b39f88d0d6d7cde5346abddb720f5e7bbee",
+      "sha256": "643e9b96aea3c0b8726802328077b9857e6fcb77def220b2b0f32ff67e69933e",
       "size": 713
     },
     "order_ECLI_inner_tail2_sch_order.dat": {
-      "sha256": "8d5baed3c65b66f64280742115911ab47a744bed945d3c958e8af48232959f95",
+      "sha256": "cad18874e6ff9bcccfd7b77c77ef7d61d26e54a182162a8faddcc14fbe1dc0ba",
       "size": 893
     },
     "order_ECLI_outer_tail1_scc_order.dat": {
-      "sha256": "de4c79d8f30541a62b8ef88c2bb6d0ac7323802976ada700d954d272a1f59e27",
+      "sha256": "99e32591ee198c8b8cae27a9ffcdbd5692039674738bf431b17764c128de793d",
       "size": 713
     },
     "order_ECLI_outer_tail1_sch_order.dat": {
-      "sha256": "a72bb08b9eb2a559dbec5821eea54794f1c9015bf3880bfae7711f45357280d9",
+      "sha256": "f2c74150a9a4c1ab8526717982c8c8c5c010d1fd5d15a59fe2fc216501f4264e",
       "size": 893
     },
     "order_ECLI_outer_tail2_scc_order.dat": {
-      "sha256": "2a1c8224370923e5b8494f0bbfaad1dc05035186ff6ca4e594d8dec01c73b6d6",
+      "sha256": "d02b9169af2dbfd2b1d59d025a1e4c31fa83621f2f17618b0ff023d926c15143",
       "size": 713
     },
     "order_ECLI_outer_tail2_sch_order.dat": {
-      "sha256": "e6d747fc05ff967c58ee710ce78704edc9c3fd6dd2227f7a8051e9d3c6cfe8a2",
+      "sha256": "0512ee1e6d7094353314460fcacbcb52151f6ae0c490bca92d6e6009e5d12eef",
       "size": 893
     },
     "order_frm0_centered.pdb": {
-      "sha256": "676fdc515cfebeea9d2cab79296359747f140eddd9c43fa3063695eed65530b2",
+      "sha256": "c7c399a5dd4a7de30c13921ff8f5166544215add3c42341ad85ee402fc16c440",
       "size": 1789808
     },
     "order_frm4_centered.pdb": {
-      "sha256": "4785a2aab09b1acea3b84bfa6677b8bcc2e9e56a1a3d1520b8db812d71d5b605",
+      "sha256": "a920400251ae87c5be4439a740c28a417ef49e954b42763805aa7fb1879f7156",
       "size": 1789808
     },
     "stderr.txt": {
@@ -104,7 +104,7 @@
     "-o",
     "order"
   ],
-  "git_head": "036cde252d9a0312e219d432b5f95d983ecfc772",
+  "git_head": "79a6cfb0834319513ed3481036818c043b8bd79c",
   "input_files": {
     "../inputs/DPPC_LPS_apl_sample_5frames.dcd": "775310994ddcdc9d78e3a2e64576045132ea2d5d20a1482840fa1252026c4b35",
     "../inputs/DPPC_LPS_bilayer.pdb": "8c0045e74388feb6efcaecd80297fe021bfb75ed6bf7a086995b57a75d771088"
@@ -112,7 +112,7 @@
   "reference_directory": "ref",
   "returncode": 0,
   "source_files": {
-    "../../../../scripts/ana_lipid_tails.py": "c8f14cfc782c7f99e51f7629b31bce3ec9ba4f704a23cef5e10cc63e1cac8e8f",
+    "../../../../scripts/ana_lipid_tails.py": "3b0e93217e796cae7e7d65d6416d1aa31d51746dd3de65a9fff04d2493a70efd",
     "../../../../shapes/stage/protomolecularsystem.py": "3b20b91c763304d1b59dc8d37f1cf5a8d8ce698999f593fae2a43ab6ba35c1da"
   },
   "trajectory_staging": {

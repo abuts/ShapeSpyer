@@ -13,10 +13,10 @@ INFO: ana_trajectory.py.main::
     No density types specified: (None,) - skipping density calculation ...
 
 INFO: ana_trajectory.py.ana_traj::
-    Residues ['SDS', 'POPC', 'TIP3'] to be read from ${REPO_ROOT}/bench/NAMD/inp/POPC-NA-CL-TIP3_bilayer.pdb for density analysis ...
+    Residues ['POPC', 'TIP3'] to be read from ../inputs/POPC-NA-CL-TIP3_bilayer.pdb for density analysis ...
 
 INFO: ana_trajectory.py.ana_traj::
-    Residues ['SDS', 'POPC'] to be centred at Vec3[0.0, 0.0, 0.0] as the overall 'system' ...
+    Residues ['POPC'] to be centred at Vec3[0.0, 0.0, 0.0] as the overall 'system' ...
 
 INFO: ana_trajectory.py.ana_traj::
     Residues ['POPC'] to be included in sub-cluster analysis ...
@@ -25,16 +25,16 @@ INFO: ana_trajectory.py.ana_traj::
     Will perform cluster analysis for solutes in '['POPC']' with dmax = 0.8 nm ...
 
 INFO: iotraj.py._read_ref_config::
-    Preparing to read species ['SDS', 'POPC', 'TIP3'] from file ${REPO_ROOT}/bench/NAMD/inp/POPC-NA-CL-TIP3_bilayer.pdb ...
+    Preparing to read species ['POPC', 'TIP3'] from file ../inputs/POPC-NA-CL-TIP3_bilayer.pdb ...
 
 INFO: iopdb.py.readInMols::
-    Reading PDB file '${REPO_ROOT}/bench/NAMD/inp/POPC-NA-CL-TIP3_bilayer.pdb' from line # 0 (file is_open = True)...
+    Reading PDB file '../inputs/POPC-NA-CL-TIP3_bilayer.pdb' from line # 0 (file is_open = True)...
 
 INFO: iopdb.py.readInMols::
     PDB CRYST (dims): 'Vec3[62.35, 61.394, 70.395]'
 
 INFO: iopdb.py.readInMols::
-    File '${REPO_ROOT}/bench/NAMD/inp/POPC-NA-CL-TIP3_bilayer.pdb' successfully read: lines = 42122, natms = 42120 -> 42106 / 42106, frame = 1
+    File '../inputs/POPC-NA-CL-TIP3_bilayer.pdb' successfully read: lines = 42122, natms = 42120 -> 42106 / 42106, frame = 1
 
 INFO: iotraj.py._read_ref_config::
     Read in vbox = Vec3[62.35, 61.394, 70.395] based on 
@@ -42,7 +42,7 @@ INFO: iotraj.py._read_ref_config::
 CellParameters(a = 62.35, b = 61.394, c = 70.395; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = True) ...
 
 INFO: iotraj.py._read_ref_config::
-    Read in species ['SDS', 'POPC', 'TIP3'] : molsinp = 
+    Read in species ['POPC', 'TIP3'] : molsinp = 
 [MoleculeSet => { index: 0, name: 'POPC', type: 'input', mass: 0.0, charge: 0.0, nitems: 200;
  rvec: Vec3[0.0, 0.0, 0.0];
  rcog: Vec3[0.0, 0.0, 0.0] }, MoleculeSet => { index: 1, name: 'TIP3', type: 'input', mass: 0.0, charge: 0.0, nitems: 5102;
@@ -50,17 +50,17 @@ INFO: iotraj.py._read_ref_config::
  rcog: Vec3[0.0, 0.0, 0.0] }] ...
 
 INFO: iotraj.py._read_ref_config::
-    Elapsed time in setMassElems(): 0.0346980094909668
+    Elapsed time in setMassElems(): 0.036743879318237305
 
 INFO: iotraj.py._read_ref_config::
-    Elapsed time upon refreshing system: 0.30638933181762695
+    Elapsed time upon refreshing system: 0.30396103858947754
 
 INFO: iotraj.py._read_ref_config::
     Read-in cell_params = 
 CellParameters(a = 62.35, b = 61.394, c = 70.395; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = True)
 
 INFO: iotraj.py._read_ref_config::
-    Successfully loaded reference config from ${REPO_ROOT}/bench/NAMD/inp/POPC-NA-CL-TIP3_bilayer.pdb
+    Successfully loaded reference config from ../inputs/POPC-NA-CL-TIP3_bilayer.pdb
 
 INFO: iotraj.py._initialize::
     DCD header was read, now reading the file...
@@ -85,7 +85,7 @@ INFO: ana_trajectory.py.ana_traj::
     Will treat the system as planar bilayer ...
 
 INFO: ana_trajectory.py.ana_traj::
-    Processing frame 0 for 3 residues ['SDS', 'POPC', 'TIP3'] ...
+    Processing frame 0 for 2 residues ['POPC', 'TIP3'] ...
 
 INFO: coarse_grainer.py.create_cg_system::
     All bead masses in POPC were set based on elements...
@@ -110,19 +110,19 @@ INFO: coarse_grainer.py.water_cg_molset::
     Added 2146 PBC-halo vectors to 5102 original ones
 
 INFO: coarse_grainer.py.water_cg_molset::
-    Found 2993 molecule groups overall (2109 excluded) in 0.01625 seconds
+    Found 2993 molecule groups overall (2109 excluded) in 0.01018 seconds
 
 INFO: coarse_grainer.py.water_cg_molset::
-    Found 349 unique non-overlapping molecule groups in 0.00257 seconds
+    Found 349 unique non-overlapping molecule groups in 0.00124 seconds
 
 INFO: coarse_grainer.py.water_cg_molset::
-    Found 1363 unique compact molecule groups with min/max scores = 3.3715704290154074 / 4.3768838632802325 in 0.27730 seconds
+    Found 1363 unique compact molecule groups with min/max scores = 3.3715704290154074 / 4.3768838632802325 in 0.28036 seconds
 
 INFO: coarse_grainer.py.water_cg_molset::
     Group 1274 with the max score: [118, 1931, 254, 260, 2413, 331, 801, 1591] -> 4.1021990970295334
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time before moving solutes 'POPC' =?= ['SDS', 'POPC'] of length 200 to the origin = Vec3[0.0, 0.0, 0.0]: 2.02019 seconds
+    Elapsed time before moving solutes 'POPC' =?= ['POPC'] of length 200 to the origin = Vec3[0.0, 0.0, 0.0]: 2.05867 seconds
 
 INFO: protomoleculeset.py.updateRvecs::
     Undoing PBC for molecules in set 'POPC': box = Vec3[6.21, 6.27, 10.07] & isMolSetPBC = False & isMolPBC = True
@@ -137,7 +137,7 @@ INFO: ana_trajectory.py.ana_traj::
     Solutes Rcom(1) = Vec3[-0.0, 0.0, -0.0], Rcog = Vec3[0.04209159, -5.482e-05, 3.901e-05]
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time moving solutes to the origin = Vec3[0.0, 0.0, 0.0]: 0.02751 seconds
+    Elapsed time moving solutes to the origin = Vec3[0.0, 0.0, 0.0]: 0.02664 seconds
 
 INFO: iopdb.py.writeOutMols::
     output cell: 
@@ -153,7 +153,7 @@ INFO: iopdb.py.writeOutMols::
     File 'input_frm0_org.pdb' successfully written: lines = 3677 : n_mols = 1475 & n_atms = 3675 / 3675
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time preparing for density calculations: 2.10888 seconds
+    Elapsed time preparing for density calculations: 2.14724 seconds
 
 INFO: ana_trajectory.py.ana_traj::
     Cluster analysis for 'CLS-INT_POPC' ... 
@@ -179,7 +179,7 @@ INFO: ana_trajectory.py.ana_traj::
     Clust-int Rcom(1) = Vec3[-0.06288247, -0.24903905, -1.82463138], Rcog = Vec3[-0.02074914, -0.25984337, -1.68718827]
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time for cluster analysis of 'CLS-INT_POPC' : 0.01380 seconds
+    Elapsed time for cluster analysis of 'CLS-INT_POPC' : 0.01250 seconds
 
 INFO: ana_trajectory.py.ana_traj::
     Cluster analysis for 'CLS-EXT_POPC' ... 
@@ -205,7 +205,7 @@ INFO: ana_trajectory.py.ana_traj::
     Clust-ext Rcom(1) = Vec3[0.06288247, 0.24903905, 1.82463138], Rcog = Vec3[0.10493231, 0.25973373, 1.68726629]
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time for cluster analysis of 'CLS-EXT_POPC' : 0.01098 seconds
+    Elapsed time for cluster analysis of 'CLS-EXT_POPC' : 0.01407 seconds
 
 INFO: iopdb.py.writeOutMols::
     output cell: 
@@ -221,7 +221,7 @@ INFO: iopdb.py.writeOutMols::
     File 'converted.pdb' successfully written: lines = 3677 : n_mols = 1475 & n_atms = 3675 / 3675
 
 INFO: ana_trajectory.py.ana_traj::
-    Processing frame 1 for 3 residues ['SDS', 'POPC', 'TIP3'] ...
+    Processing frame 1 for 2 residues ['POPC', 'TIP3'] ...
 
 INFO: coarse_grainer.py.create_cg_system::
     All bead masses in POPC were set based on elements...
@@ -246,19 +246,19 @@ INFO: coarse_grainer.py.water_cg_molset::
     Added 2210 PBC-halo vectors to 5102 original ones
 
 INFO: coarse_grainer.py.water_cg_molset::
-    Found 3080 molecule groups overall (2022 excluded) in 0.00792 seconds
+    Found 3080 molecule groups overall (2022 excluded) in 0.01405 seconds
 
 INFO: coarse_grainer.py.water_cg_molset::
-    Found 345 unique non-overlapping molecule groups in 0.00119 seconds
+    Found 345 unique non-overlapping molecule groups in 0.00218 seconds
 
 INFO: coarse_grainer.py.water_cg_molset::
-    Found 1374 unique compact molecule groups with min/max scores = 3.5731110982304597 / 4.343857245583257 in 0.28159 seconds
+    Found 1374 unique compact molecule groups with min/max scores = 3.5731110982304597 / 4.343857245583257 in 0.35042 seconds
 
 INFO: coarse_grainer.py.water_cg_molset::
     Group 1274 with the max score: [181, 734, 2248, 1505, 2068, 2257, 1685, 762] -> 4.124474571793276
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time before moving solutes 'POPC' =?= ['SDS', 'POPC'] of length 200 to the origin = Vec3[0.0, 0.0, 0.0]: 2.07394 seconds
+    Elapsed time before moving solutes 'POPC' =?= ['POPC'] of length 200 to the origin = Vec3[0.0, 0.0, 0.0]: 2.27967 seconds
 
 INFO: protomoleculeset.py.updateRvecs::
     Undoing PBC for molecules in set 'POPC': box = Vec3[6.21, 6.27, 10.07] & isMolSetPBC = False & isMolPBC = True
@@ -273,10 +273,10 @@ INFO: ana_trajectory.py.ana_traj::
     Solutes Rcom(1) = Vec3[0.0, -0.0, 0.0], Rcog = Vec3[0.03355419, 1.757e-05, -6.638e-05]
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time moving solutes to the origin = Vec3[0.0, 0.0, 0.0]: 0.02703 seconds
+    Elapsed time moving solutes to the origin = Vec3[0.0, 0.0, 0.0]: 0.04593 seconds
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time preparing for density calculations: 2.10107 seconds
+    Elapsed time preparing for density calculations: 2.32572 seconds
 
 INFO: ana_trajectory.py.ana_traj::
     Cluster analysis for 'CLS-INT_POPC' ... 
@@ -302,7 +302,7 @@ INFO: ana_trajectory.py.ana_traj::
     Clust-int Rcom(1) = Vec3[-0.0630773, -0.24952676, -1.81664329], Rcog = Vec3[-0.02951515, -0.25790428, -1.68386516]
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time for cluster analysis of 'CLS-INT_POPC' : 0.01150 seconds
+    Elapsed time for cluster analysis of 'CLS-INT_POPC' : 0.01463 seconds
 
 INFO: ana_trajectory.py.ana_traj::
     Cluster analysis for 'CLS-EXT_POPC' ... 
@@ -328,10 +328,10 @@ INFO: ana_trajectory.py.ana_traj::
     Clust-ext Rcom(1) = Vec3[0.0630773, 0.24952676, 1.81664329], Rcog = Vec3[0.09662353, 0.25793943, 1.6837324]
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time for cluster analysis of 'CLS-EXT_POPC' : 0.01069 seconds
+    Elapsed time for cluster analysis of 'CLS-EXT_POPC' : 0.01642 seconds
 
 INFO: ana_trajectory.py.ana_traj::
-    Processing frame 2 for 3 residues ['SDS', 'POPC', 'TIP3'] ...
+    Processing frame 2 for 2 residues ['POPC', 'TIP3'] ...
 
 INFO: coarse_grainer.py.create_cg_system::
     All bead masses in POPC were set based on elements...
@@ -356,19 +356,19 @@ INFO: coarse_grainer.py.water_cg_molset::
     Added 2221 PBC-halo vectors to 5102 original ones
 
 INFO: coarse_grainer.py.water_cg_molset::
-    Found 3073 molecule groups overall (2029 excluded) in 0.00857 seconds
+    Found 3073 molecule groups overall (2029 excluded) in 0.01038 seconds
 
 INFO: coarse_grainer.py.water_cg_molset::
-    Found 338 unique non-overlapping molecule groups in 0.00140 seconds
+    Found 338 unique non-overlapping molecule groups in 0.00129 seconds
 
 INFO: coarse_grainer.py.water_cg_molset::
-    Found 1360 unique compact molecule groups with min/max scores = 3.5661728137037465 / 4.374775298800424 in 0.31474 seconds
+    Found 1360 unique compact molecule groups with min/max scores = 3.5661728137037465 / 4.374775298800424 in 0.29836 seconds
 
 INFO: coarse_grainer.py.water_cg_molset::
     Group 1274 with the max score: [3107, 4455, 4352, 3747, 3379, 4638, 2865, 4335] -> 4.165839061827728
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time before moving solutes 'POPC' =?= ['SDS', 'POPC'] of length 200 to the origin = Vec3[0.0, 0.0, 0.0]: 2.11765 seconds
+    Elapsed time before moving solutes 'POPC' =?= ['POPC'] of length 200 to the origin = Vec3[0.0, 0.0, 0.0]: 2.19221 seconds
 
 INFO: protomoleculeset.py.updateRvecs::
     Undoing PBC for molecules in set 'POPC': box = Vec3[6.21, 6.27, 10.07] & isMolSetPBC = False & isMolPBC = True
@@ -383,10 +383,10 @@ INFO: ana_trajectory.py.ana_traj::
     Solutes Rcom(1) = Vec3[0.0, 0.0, 0.0], Rcog = Vec3[0.024692, 0.00010474, 9.493e-05]
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time moving solutes to the origin = Vec3[0.0, 0.0, 0.0]: 0.02575 seconds
+    Elapsed time moving solutes to the origin = Vec3[0.0, 0.0, 0.0]: 0.03368 seconds
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time preparing for density calculations: 2.14348 seconds
+    Elapsed time preparing for density calculations: 2.22598 seconds
 
 INFO: ana_trajectory.py.ana_traj::
     Cluster analysis for 'CLS-INT_POPC' ... 
@@ -412,7 +412,7 @@ INFO: ana_trajectory.py.ana_traj::
     Clust-int Rcom(1) = Vec3[-0.06367566, -0.24936528, -1.81213931], Rcog = Vec3[-0.03907744, -0.25563587, -1.68349002]
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time for cluster analysis of 'CLS-INT_POPC' : 0.01059 seconds
+    Elapsed time for cluster analysis of 'CLS-INT_POPC' : 0.01329 seconds
 
 INFO: ana_trajectory.py.ana_traj::
     Cluster analysis for 'CLS-EXT_POPC' ... 
@@ -438,10 +438,10 @@ INFO: ana_trajectory.py.ana_traj::
     Clust-ext Rcom(1) = Vec3[0.06367566, 0.24936528, 1.81213931], Rcog = Vec3[0.08846145, 0.25584536, 1.68367988]
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time for cluster analysis of 'CLS-EXT_POPC' : 0.01134 seconds
+    Elapsed time for cluster analysis of 'CLS-EXT_POPC' : 0.01255 seconds
 
 INFO: ana_trajectory.py.ana_traj::
-    Processing frame 3 for 3 residues ['SDS', 'POPC', 'TIP3'] ...
+    Processing frame 3 for 2 residues ['POPC', 'TIP3'] ...
 
 INFO: coarse_grainer.py.create_cg_system::
     All bead masses in POPC were set based on elements...
@@ -466,19 +466,19 @@ INFO: coarse_grainer.py.water_cg_molset::
     Added 2228 PBC-halo vectors to 5102 original ones
 
 INFO: coarse_grainer.py.water_cg_molset::
-    Found 3156 molecule groups overall (1946 excluded) in 0.00920 seconds
+    Found 3156 molecule groups overall (1946 excluded) in 0.01142 seconds
 
 INFO: coarse_grainer.py.water_cg_molset::
-    Found 346 unique non-overlapping molecule groups in 0.00155 seconds
+    Found 346 unique non-overlapping molecule groups in 0.00159 seconds
 
 INFO: coarse_grainer.py.water_cg_molset::
-    Found 1358 unique compact molecule groups with min/max scores = 3.4921114257216184 / 4.3437504062234 in 0.31326 seconds
+    Found 1358 unique compact molecule groups with min/max scores = 3.4921114257216184 / 4.3437504062234 in 0.30331 seconds
 
 INFO: coarse_grainer.py.water_cg_molset::
     Group 1274 with the max score: [3795, 3186, 4269, 4152, 4674, 4121, 3371] -> 4.147240313639555
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time before moving solutes 'POPC' =?= ['SDS', 'POPC'] of length 200 to the origin = Vec3[0.0, 0.0, 0.0]: 2.02931 seconds
+    Elapsed time before moving solutes 'POPC' =?= ['POPC'] of length 200 to the origin = Vec3[0.0, 0.0, 0.0]: 2.18218 seconds
 
 INFO: protomoleculeset.py.updateRvecs::
     Undoing PBC for molecules in set 'POPC': box = Vec3[6.21, 6.27, 10.07] & isMolSetPBC = False & isMolPBC = True
@@ -493,10 +493,10 @@ INFO: ana_trajectory.py.ana_traj::
     Solutes Rcom(1) = Vec3[-0.0, 0.0, -0.0], Rcog = Vec3[0.01968277, 0.00029257, 0.00013864]
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time moving solutes to the origin = Vec3[0.0, 0.0, 0.0]: 0.02855 seconds
+    Elapsed time moving solutes to the origin = Vec3[0.0, 0.0, 0.0]: 0.02687 seconds
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time preparing for density calculations: 2.05794 seconds
+    Elapsed time preparing for density calculations: 2.20915 seconds
 
 INFO: ana_trajectory.py.ana_traj::
     Cluster analysis for 'CLS-INT_POPC' ... 
@@ -522,7 +522,7 @@ INFO: ana_trajectory.py.ana_traj::
     Clust-int Rcom(1) = Vec3[-0.06410534, -0.24723062, -1.80807669], Rcog = Vec3[-0.04497159, -0.25195835, -1.68005624]
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time for cluster analysis of 'CLS-INT_POPC' : 0.01185 seconds
+    Elapsed time for cluster analysis of 'CLS-INT_POPC' : 0.01348 seconds
 
 INFO: ana_trajectory.py.ana_traj::
     Cluster analysis for 'CLS-EXT_POPC' ... 
@@ -548,10 +548,10 @@ INFO: ana_trajectory.py.ana_traj::
     Clust-ext Rcom(1) = Vec3[2.61020534, 0.24723062, 1.80807669], Rcog = Vec3[2.63043713, 0.2525435, 1.68033353]
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time for cluster analysis of 'CLS-EXT_POPC' : 0.01055 seconds
+    Elapsed time for cluster analysis of 'CLS-EXT_POPC' : 0.01342 seconds
 
 INFO: ana_trajectory.py.ana_traj::
-    Processing frame 4 for 3 residues ['SDS', 'POPC', 'TIP3'] ...
+    Processing frame 4 for 2 residues ['POPC', 'TIP3'] ...
 
 INFO: coarse_grainer.py.create_cg_system::
     All bead masses in POPC were set based on elements...
@@ -576,19 +576,19 @@ INFO: coarse_grainer.py.water_cg_molset::
     Added 2238 PBC-halo vectors to 5102 original ones
 
 INFO: coarse_grainer.py.water_cg_molset::
-    Found 3200 molecule groups overall (1902 excluded) in 0.00993 seconds
+    Found 3200 molecule groups overall (1902 excluded) in 0.00958 seconds
 
 INFO: coarse_grainer.py.water_cg_molset::
     Found 349 unique non-overlapping molecule groups in 0.00131 seconds
 
 INFO: coarse_grainer.py.water_cg_molset::
-    Found 1361 unique compact molecule groups with min/max scores = 3.5655500793147716 / 4.336757996895035 in 0.30034 seconds
+    Found 1361 unique compact molecule groups with min/max scores = 3.5655500793147716 / 4.336757996895035 in 0.31754 seconds
 
 INFO: coarse_grainer.py.water_cg_molset::
     Group 1274 with the max score: [1876, 2127, 240, 2271, 1331, 2389, 1387] -> 4.145447636092399
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time before moving solutes 'POPC' =?= ['SDS', 'POPC'] of length 200 to the origin = Vec3[0.0, 0.0, 0.0]: 2.16707 seconds
+    Elapsed time before moving solutes 'POPC' =?= ['POPC'] of length 200 to the origin = Vec3[0.0, 0.0, 0.0]: 2.11902 seconds
 
 INFO: protomoleculeset.py.updateRvecs::
     Undoing PBC for molecules in set 'POPC': box = Vec3[6.21, 6.27, 10.07] & isMolSetPBC = False & isMolPBC = True
@@ -603,10 +603,10 @@ INFO: ana_trajectory.py.ana_traj::
     Solutes Rcom(1) = Vec3[-0.0, -0.0, -0.0], Rcog = Vec3[0.01616234, 0.00057814, 0.00018618]
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time moving solutes to the origin = Vec3[0.0, 0.0, 0.0]: 0.02539 seconds
+    Elapsed time moving solutes to the origin = Vec3[0.0, 0.0, 0.0]: 0.02752 seconds
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time preparing for density calculations: 2.19254 seconds
+    Elapsed time preparing for density calculations: 2.14669 seconds
 
 INFO: ana_trajectory.py.ana_traj::
     Cluster analysis for 'CLS-INT_POPC' ... 
@@ -632,7 +632,7 @@ INFO: ana_trajectory.py.ana_traj::
     Clust-int Rcom(1) = Vec3[-0.06461824, -0.2450799, -1.80431912], Rcog = Vec3[-0.04914561, -0.24856615, -1.67657292]
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time for cluster analysis of 'CLS-INT_POPC' : 0.01067 seconds
+    Elapsed time for cluster analysis of 'CLS-INT_POPC' : 0.01213 seconds
 
 INFO: ana_trajectory.py.ana_traj::
     Cluster analysis for 'CLS-EXT_POPC' ... 
@@ -658,10 +658,10 @@ INFO: ana_trajectory.py.ana_traj::
     Clust-ext Rcom(1) = Vec3[0.06461824, 0.2450799, 1.80431912], Rcog = Vec3[0.08147029, 0.24972244, 1.67694527]
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time for cluster analysis of 'CLS-EXT_POPC' : 0.01091 seconds
+    Elapsed time for cluster analysis of 'CLS-EXT_POPC' : 0.01540 seconds
 
 INFO: ana_trajectory.py.ana_traj::
-    Processing frame 5 for 3 residues ['SDS', 'POPC', 'TIP3'] ...
+    Processing frame 5 for 2 residues ['POPC', 'TIP3'] ...
 
 INFO: coarse_grainer.py.create_cg_system::
     All bead masses in POPC were set based on elements...
@@ -686,19 +686,19 @@ INFO: coarse_grainer.py.water_cg_molset::
     Added 2228 PBC-halo vectors to 5102 original ones
 
 INFO: coarse_grainer.py.water_cg_molset::
-    Found 3230 molecule groups overall (1872 excluded) in 0.00846 seconds
+    Found 3230 molecule groups overall (1872 excluded) in 0.00914 seconds
 
 INFO: coarse_grainer.py.water_cg_molset::
-    Found 345 unique non-overlapping molecule groups in 0.00147 seconds
+    Found 345 unique non-overlapping molecule groups in 0.00126 seconds
 
 INFO: coarse_grainer.py.water_cg_molset::
-    Found 1345 unique compact molecule groups with min/max scores = 3.524677195451736 / 4.368503397445205 in 0.31797 seconds
+    Found 1345 unique compact molecule groups with min/max scores = 3.524677195451736 / 4.368503397445205 in 0.30192 seconds
 
 INFO: coarse_grainer.py.water_cg_molset::
     Group 1274 with the max score: [4664, 4845, 3790, 4822, 2594, 4181, 1445, 2007] -> 4.145878998119194
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time before moving solutes 'POPC' =?= ['SDS', 'POPC'] of length 200 to the origin = Vec3[0.0, 0.0, 0.0]: 2.13551 seconds
+    Elapsed time before moving solutes 'POPC' =?= ['POPC'] of length 200 to the origin = Vec3[0.0, 0.0, 0.0]: 2.23363 seconds
 
 INFO: protomoleculeset.py.updateRvecs::
     Undoing PBC for molecules in set 'POPC': box = Vec3[6.21, 6.27, 10.07] & isMolSetPBC = False & isMolPBC = True
@@ -713,10 +713,10 @@ INFO: ana_trajectory.py.ana_traj::
     Solutes Rcom(1) = Vec3[-0.0, -0.0, 0.0], Rcog = Vec3[0.01395297, 0.00056777, 0.00025]
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time moving solutes to the origin = Vec3[0.0, 0.0, 0.0]: 0.02599 seconds
+    Elapsed time moving solutes to the origin = Vec3[0.0, 0.0, 0.0]: 0.02533 seconds
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time preparing for density calculations: 2.16158 seconds
+    Elapsed time preparing for density calculations: 2.25905 seconds
 
 INFO: ana_trajectory.py.ana_traj::
     Cluster analysis for 'CLS-INT_POPC' ... 
@@ -742,7 +742,7 @@ INFO: ana_trajectory.py.ana_traj::
     Clust-int Rcom(1) = Vec3[1.17639712, -0.24276244, -1.80090692], Rcog = Vec3[1.18986462, -0.24545809, -1.67326761]
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time for cluster analysis of 'CLS-INT_POPC' : 0.01044 seconds
+    Elapsed time for cluster analysis of 'CLS-INT_POPC' : 0.01088 seconds
 
 INFO: ana_trajectory.py.ana_traj::
     Cluster analysis for 'CLS-EXT_POPC' ... 
@@ -768,10 +768,10 @@ INFO: ana_trajectory.py.ana_traj::
     Clust-ext Rcom(1) = Vec3[-0.74169712, 0.24276244, 1.80090692], Rcog = Vec3[-0.72725868, 0.24659364, 1.67376761]
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time for cluster analysis of 'CLS-EXT_POPC' : 0.01144 seconds
+    Elapsed time for cluster analysis of 'CLS-EXT_POPC' : 0.01141 seconds
 
 INFO: ana_trajectory.py.ana_traj::
-    Processing frame 6 for 3 residues ['SDS', 'POPC', 'TIP3'] ...
+    Processing frame 6 for 2 residues ['POPC', 'TIP3'] ...
 
 INFO: coarse_grainer.py.create_cg_system::
     All bead masses in POPC were set based on elements...
@@ -796,19 +796,19 @@ INFO: coarse_grainer.py.water_cg_molset::
     Added 2229 PBC-halo vectors to 5102 original ones
 
 INFO: coarse_grainer.py.water_cg_molset::
-    Found 3274 molecule groups overall (1828 excluded) in 0.00993 seconds
+    Found 3274 molecule groups overall (1828 excluded) in 0.00944 seconds
 
 INFO: coarse_grainer.py.water_cg_molset::
-    Found 354 unique non-overlapping molecule groups in 0.00172 seconds
+    Found 354 unique non-overlapping molecule groups in 0.00136 seconds
 
 INFO: coarse_grainer.py.water_cg_molset::
-    Found 1370 unique compact molecule groups with min/max scores = 3.544358040881367 / 4.287520541981574 in 0.32377 seconds
+    Found 1370 unique compact molecule groups with min/max scores = 3.544358040881367 / 4.287520541981574 in 0.28595 seconds
 
 INFO: coarse_grainer.py.water_cg_molset::
     Group 1274 with the max score: [4253, 3831, 4973, 3258, 3441, 4103, 4700] -> 4.133754608274174
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time before moving solutes 'POPC' =?= ['SDS', 'POPC'] of length 200 to the origin = Vec3[0.0, 0.0, 0.0]: 2.13398 seconds
+    Elapsed time before moving solutes 'POPC' =?= ['POPC'] of length 200 to the origin = Vec3[0.0, 0.0, 0.0]: 2.03302 seconds
 
 INFO: protomoleculeset.py.updateRvecs::
     Undoing PBC for molecules in set 'POPC': box = Vec3[6.21, 6.27, 10.07] & isMolSetPBC = False & isMolPBC = True
@@ -823,10 +823,10 @@ INFO: ana_trajectory.py.ana_traj::
     Solutes Rcom(1) = Vec3[0.0, -0.0, 0.0], Rcog = Vec3[0.0124166, 0.00062131, 0.00030724]
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time moving solutes to the origin = Vec3[0.0, 0.0, 0.0]: 0.02683 seconds
+    Elapsed time moving solutes to the origin = Vec3[0.0, 0.0, 0.0]: 0.02670 seconds
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time preparing for density calculations: 2.16090 seconds
+    Elapsed time preparing for density calculations: 2.05983 seconds
 
 INFO: ana_trajectory.py.ana_traj::
     Cluster analysis for 'CLS-INT_POPC' ... 
@@ -852,7 +852,7 @@ INFO: ana_trajectory.py.ana_traj::
     Clust-int Rcom(1) = Vec3[1.14496893, -0.24022375, -1.79787056], Rcog = Vec3[1.15707645, -0.24271395, -1.67027997]
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time for cluster analysis of 'CLS-INT_POPC' : 0.01132 seconds
+    Elapsed time for cluster analysis of 'CLS-INT_POPC' : 0.01102 seconds
 
 INFO: ana_trajectory.py.ana_traj::
     Cluster analysis for 'CLS-EXT_POPC' ... 
@@ -878,10 +878,10 @@ INFO: ana_trajectory.py.ana_traj::
     Clust-ext Rcom(1) = Vec3[-1.39336893, 0.24022375, 1.79787056], Rcog = Vec3[-1.38064325, 0.24395658, 1.67089445]
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time for cluster analysis of 'CLS-EXT_POPC' : 0.01170 seconds
+    Elapsed time for cluster analysis of 'CLS-EXT_POPC' : 0.01200 seconds
 
 INFO: ana_trajectory.py.ana_traj::
-    Processing frame 7 for 3 residues ['SDS', 'POPC', 'TIP3'] ...
+    Processing frame 7 for 2 residues ['POPC', 'TIP3'] ...
 
 INFO: coarse_grainer.py.create_cg_system::
     All bead masses in POPC were set based on elements...
@@ -906,19 +906,19 @@ INFO: coarse_grainer.py.water_cg_molset::
     Added 2218 PBC-halo vectors to 5102 original ones
 
 INFO: coarse_grainer.py.water_cg_molset::
-    Found 3317 molecule groups overall (1785 excluded) in 0.00854 seconds
+    Found 3317 molecule groups overall (1785 excluded) in 0.00952 seconds
 
 INFO: coarse_grainer.py.water_cg_molset::
-    Found 350 unique non-overlapping molecule groups in 0.00122 seconds
+    Found 350 unique non-overlapping molecule groups in 0.00140 seconds
 
 INFO: coarse_grainer.py.water_cg_molset::
-    Found 1355 unique compact molecule groups with min/max scores = 3.555577955351932 / 4.345872656419441 in 0.30916 seconds
+    Found 1355 unique compact molecule groups with min/max scores = 3.555577955351932 / 4.345872656419441 in 0.29484 seconds
 
 INFO: coarse_grainer.py.water_cg_molset::
     Group 1274 with the max score: [4118, 4321, 38, 4715, 2589, 1061, 4776, 2396] -> 4.138504621813733
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time before moving solutes 'POPC' =?= ['SDS', 'POPC'] of length 200 to the origin = Vec3[0.0, 0.0, 0.0]: 2.05577 seconds
+    Elapsed time before moving solutes 'POPC' =?= ['POPC'] of length 200 to the origin = Vec3[0.0, 0.0, 0.0]: 2.00984 seconds
 
 INFO: protomoleculeset.py.updateRvecs::
     Undoing PBC for molecules in set 'POPC': box = Vec3[6.21, 6.27, 10.07] & isMolSetPBC = False & isMolPBC = True
@@ -933,10 +933,10 @@ INFO: ana_trajectory.py.ana_traj::
     Solutes Rcom(1) = Vec3[-0.0, -0.0, -0.0], Rcog = Vec3[0.01122523, 0.0006138, 0.0002473]
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time moving solutes to the origin = Vec3[0.0, 0.0, 0.0]: 0.02662 seconds
+    Elapsed time moving solutes to the origin = Vec3[0.0, 0.0, 0.0]: 0.02733 seconds
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time preparing for density calculations: 2.08247 seconds
+    Elapsed time preparing for density calculations: 2.03726 seconds
 
 INFO: ana_trajectory.py.ana_traj::
     Cluster analysis for 'CLS-INT_POPC' ... 
@@ -962,7 +962,7 @@ INFO: ana_trajectory.py.ana_traj::
     Clust-int Rcom(1) = Vec3[-0.0967999, -0.23807447, -1.79473311], Rcog = Vec3[-0.08584196, -0.24023261, -1.66723062]
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time for cluster analysis of 'CLS-INT_POPC' : 0.01080 seconds
+    Elapsed time for cluster analysis of 'CLS-INT_POPC' : 0.01154 seconds
 
 INFO: ana_trajectory.py.ana_traj::
     Cluster analysis for 'CLS-EXT_POPC' ... 
@@ -988,10 +988,10 @@ INFO: ana_trajectory.py.ana_traj::
     Clust-ext Rcom(1) = Vec3[-1.4557001, 0.23807447, 1.79473311], Rcog = Vec3[-1.44420758, 0.2414602, 1.66772521]
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time for cluster analysis of 'CLS-EXT_POPC' : 0.01148 seconds
+    Elapsed time for cluster analysis of 'CLS-EXT_POPC' : 0.01078 seconds
 
 INFO: ana_trajectory.py.ana_traj::
-    Processing frame 8 for 3 residues ['SDS', 'POPC', 'TIP3'] ...
+    Processing frame 8 for 2 residues ['POPC', 'TIP3'] ...
 
 INFO: coarse_grainer.py.create_cg_system::
     All bead masses in POPC were set based on elements...
@@ -1016,19 +1016,19 @@ INFO: coarse_grainer.py.water_cg_molset::
     Added 2199 PBC-halo vectors to 5102 original ones
 
 INFO: coarse_grainer.py.water_cg_molset::
-    Found 3341 molecule groups overall (1761 excluded) in 0.00927 seconds
+    Found 3341 molecule groups overall (1761 excluded) in 0.00959 seconds
 
 INFO: coarse_grainer.py.water_cg_molset::
-    Found 345 unique non-overlapping molecule groups in 0.00140 seconds
+    Found 345 unique non-overlapping molecule groups in 0.00144 seconds
 
 INFO: coarse_grainer.py.water_cg_molset::
-    Found 1359 unique compact molecule groups with min/max scores = 3.5968820960399235 / 4.297820790227743 in 0.30883 seconds
+    Found 1359 unique compact molecule groups with min/max scores = 3.5968820960399235 / 4.297820790227743 in 0.28660 seconds
 
 INFO: coarse_grainer.py.water_cg_molset::
     Group 1274 with the max score: [817, 526, 1988, 1906, 119, 497, 25, 849] -> 4.135328048263473
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time before moving solutes 'POPC' =?= ['SDS', 'POPC'] of length 200 to the origin = Vec3[0.0, 0.0, 0.0]: 2.13961 seconds
+    Elapsed time before moving solutes 'POPC' =?= ['POPC'] of length 200 to the origin = Vec3[0.0, 0.0, 0.0]: 2.01702 seconds
 
 INFO: protomoleculeset.py.updateRvecs::
     Undoing PBC for molecules in set 'POPC': box = Vec3[6.21, 6.27, 10.07] & isMolSetPBC = False & isMolPBC = True
@@ -1043,10 +1043,10 @@ INFO: ana_trajectory.py.ana_traj::
     Solutes Rcom(1) = Vec3[0.0, -0.0, -0.0], Rcog = Vec3[0.0101001, 0.00047515, 0.00018134]
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time moving solutes to the origin = Vec3[0.0, 0.0, 0.0]: 0.03261 seconds
+    Elapsed time moving solutes to the origin = Vec3[0.0, 0.0, 0.0]: 0.02776 seconds
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time preparing for density calculations: 2.17231 seconds
+    Elapsed time preparing for density calculations: 2.04486 seconds
 
 INFO: ana_trajectory.py.ana_traj::
     Cluster analysis for 'CLS-INT_POPC' ... 
@@ -1072,7 +1072,7 @@ INFO: ana_trajectory.py.ana_traj::
     Clust-int Rcom(1) = Vec3[-0.09588019, -0.23527554, -1.79081497], Rcog = Vec3[-0.08626621, -0.23732238, -1.66336666]
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time for cluster analysis of 'CLS-INT_POPC' : 0.01139 seconds
+    Elapsed time for cluster analysis of 'CLS-INT_POPC' : 0.01222 seconds
 
 INFO: ana_trajectory.py.ana_traj::
     Cluster analysis for 'CLS-EXT_POPC' ... 
@@ -1098,10 +1098,10 @@ INFO: ana_trajectory.py.ana_traj::
     Clust-ext Rcom(1) = Vec3[-1.45661981, 0.23527554, 1.79081497], Rcog = Vec3[-1.4460336, 0.23827269, 1.66372933]
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time for cluster analysis of 'CLS-EXT_POPC' : 0.01147 seconds
+    Elapsed time for cluster analysis of 'CLS-EXT_POPC' : 0.01169 seconds
 
 INFO: ana_trajectory.py.ana_traj::
-    Processing frame 9 for 3 residues ['SDS', 'POPC', 'TIP3'] ...
+    Processing frame 9 for 2 residues ['POPC', 'TIP3'] ...
 
 INFO: coarse_grainer.py.create_cg_system::
     All bead masses in POPC were set based on elements...
@@ -1126,19 +1126,19 @@ INFO: coarse_grainer.py.water_cg_molset::
     Added 2193 PBC-halo vectors to 5102 original ones
 
 INFO: coarse_grainer.py.water_cg_molset::
-    Found 3361 molecule groups overall (1741 excluded) in 0.00939 seconds
+    Found 3361 molecule groups overall (1741 excluded) in 0.01046 seconds
 
 INFO: coarse_grainer.py.water_cg_molset::
-    Found 350 unique non-overlapping molecule groups in 0.00141 seconds
+    Found 350 unique non-overlapping molecule groups in 0.00139 seconds
 
 INFO: coarse_grainer.py.water_cg_molset::
-    Found 1364 unique compact molecule groups with min/max scores = 3.5676935519428343 / 4.325994422890153 in 0.31630 seconds
+    Found 1364 unique compact molecule groups with min/max scores = 3.5676935519428343 / 4.325994422890153 in 0.30158 seconds
 
 INFO: coarse_grainer.py.water_cg_molset::
     Group 1274 with the max score: [4576, 3126, 3626, 4481, 3839, 5009, 2615] -> 4.1280340228844805
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time before moving solutes 'POPC' =?= ['SDS', 'POPC'] of length 200 to the origin = Vec3[0.0, 0.0, 0.0]: 2.14337 seconds
+    Elapsed time before moving solutes 'POPC' =?= ['POPC'] of length 200 to the origin = Vec3[0.0, 0.0, 0.0]: 2.00749 seconds
 
 INFO: protomoleculeset.py.updateRvecs::
     Undoing PBC for molecules in set 'POPC': box = Vec3[6.21, 6.27, 10.07] & isMolSetPBC = False & isMolPBC = True
@@ -1153,7 +1153,7 @@ INFO: ana_trajectory.py.ana_traj::
     Solutes Rcom(1) = Vec3[-0.0, -0.0, 0.0], Rcog = Vec3[0.00910391, 0.00037046, 0.00028005]
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time moving solutes to the origin = Vec3[0.0, 0.0, 0.0]: 0.03170 seconds
+    Elapsed time moving solutes to the origin = Vec3[0.0, 0.0, 0.0]: 0.02626 seconds
 
 INFO: iopdb.py.writeOutMols::
     output cell: 
@@ -1169,7 +1169,7 @@ INFO: iopdb.py.writeOutMols::
     File 'input_frm9_org.pdb' successfully written: lines = 3677 : n_mols = 1475 & n_atms = 3675 / 3675
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time preparing for density calculations: 2.23956 seconds
+    Elapsed time preparing for density calculations: 2.08875 seconds
 
 INFO: ana_trajectory.py.ana_traj::
     Cluster analysis for 'CLS-INT_POPC' ... 
@@ -1195,7 +1195,7 @@ INFO: ana_trajectory.py.ana_traj::
     Clust-int Rcom(1) = Vec3[-0.12654684, -0.23232579, -1.78737729], Rcog = Vec3[-0.11800696, -0.23456721, -1.65988788]
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time for cluster analysis of 'CLS-INT_POPC' : 0.01104 seconds
+    Elapsed time for cluster analysis of 'CLS-INT_POPC' : 0.01189 seconds
 
 INFO: ana_trajectory.py.ana_traj::
     Cluster analysis for 'CLS-EXT_POPC' ... 
@@ -1221,7 +1221,7 @@ INFO: ana_trajectory.py.ana_traj::
     Clust-ext Rcom(1) = Vec3[-1.48805316, 0.23232579, 1.78737729], Rcog = Vec3[-1.47838522, 0.23530813, 1.66044799]
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time for cluster analysis of 'CLS-EXT_POPC' : 0.01151 seconds
+    Elapsed time for cluster analysis of 'CLS-EXT_POPC' : 0.01416 seconds
 
 INFO: iotraj.py.write::
     Writing 10 frames with 3675 atoms each

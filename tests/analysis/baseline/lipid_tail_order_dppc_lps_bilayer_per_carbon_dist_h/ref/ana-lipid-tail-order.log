@@ -65,10 +65,10 @@ INFO: iotraj.py._read_ref_config::
  rcog: Vec3[0.0, 0.0, 0.0] }] ...
 
 INFO: iotraj.py._read_ref_config::
-    Elapsed time in setMassElems(): 0.026914596557617188
+    Elapsed time in setMassElems(): 0.024947643280029297
 
 INFO: iotraj.py._read_ref_config::
-    Elapsed time upon refreshing system: 0.15523552894592285
+    Elapsed time upon refreshing system: 0.14942193031311035
 
 INFO: iotraj.py._read_ref_config::
     Read-in cell_params = 
@@ -136,10 +136,10 @@ INFO: protomoleculeset.py.updateRvecs::
     Skipping 'undo PBC' for molecules in set 'Solutes': box = None & isMolSetPBC = False & isMolPBC = False
 
 INFO: ana_lipid_tails.py.ana_lipid_order::
-    Bilayer center of mass at: Vec3[0.01768105, 0.40298521, 1.34049637]
+    Bilayer center of mass at: Vec3[-0.07349426, 0.11831123, -0.0320148]
 
 INFO: ana_lipid_tails.py.ana_lipid_order::
-    System translated by Vec3[-0.01768105, -0.40298521, -1.34049637]
+    System translated by Vec3[0.07349426, -0.11831123, 0.0320148]
 
 INFO: iopdb.py.writeOutMols::
     output cell: 
@@ -155,7 +155,7 @@ INFO: iopdb.py.writeOutMols::
     File 'order_frm0_centered.pdb' successfully written: lines = 32542 : n_mols = 198 & n_atms = 32540 / 32540
 
 INFO: ana_lipid_tails.py.ana_lipid_order::
-    Frame 0 processed in 3.56056 seconds
+    Frame 0 processed in 3.45636 seconds
 
 INFO: ana_lipid_tails.py.ana_lipid_order::
     Processing frame 1 ...
@@ -176,13 +176,13 @@ INFO: protomoleculeset.py.updateRvecs::
     Skipping 'undo PBC' for molecules in set 'Solutes': box = None & isMolSetPBC = False & isMolPBC = False
 
 INFO: ana_lipid_tails.py.ana_lipid_order::
-    Bilayer center of mass at: Vec3[0.09220237, 0.408696, 1.32479413]
+    Bilayer center of mass at: Vec3[0.10792423, 0.00040706, -0.03249004]
 
 INFO: ana_lipid_tails.py.ana_lipid_order::
-    System translated by Vec3[-0.09220237, -0.408696, -1.32479413]
+    System translated by Vec3[-0.10792423, -0.00040706, 0.03249004]
 
 INFO: ana_lipid_tails.py.ana_lipid_order::
-    Frame 1 processed in 3.10876 seconds
+    Frame 1 processed in 2.84312 seconds
 
 INFO: ana_lipid_tails.py.ana_lipid_order::
     Processing frame 2 ...
@@ -203,13 +203,13 @@ INFO: protomoleculeset.py.updateRvecs::
     Skipping 'undo PBC' for molecules in set 'Solutes': box = None & isMolSetPBC = False & isMolPBC = False
 
 INFO: ana_lipid_tails.py.ana_lipid_order::
-    Bilayer center of mass at: Vec3[0.13417046, 0.43295811, 1.33584981]
+    Bilayer center of mass at: Vec3[0.062716, 0.07574471, -0.02774654]
 
 INFO: ana_lipid_tails.py.ana_lipid_order::
-    System translated by Vec3[-0.13417046, -0.43295811, -1.33584981]
+    System translated by Vec3[-0.062716, -0.07574471, 0.02774654]
 
 INFO: ana_lipid_tails.py.ana_lipid_order::
-    Frame 2 processed in 3.06405 seconds
+    Frame 2 processed in 2.95109 seconds
 
 INFO: ana_lipid_tails.py.ana_lipid_order::
     Processing frame 3 ...
@@ -230,13 +230,13 @@ INFO: protomoleculeset.py.updateRvecs::
     Skipping 'undo PBC' for molecules in set 'Solutes': box = None & isMolSetPBC = False & isMolPBC = False
 
 INFO: ana_lipid_tails.py.ana_lipid_order::
-    Bilayer center of mass at: Vec3[0.16439836, 0.49051541, 1.33729876]
+    Bilayer center of mass at: Vec3[-0.07462842, 0.03299915, -0.03253034]
 
 INFO: ana_lipid_tails.py.ana_lipid_order::
-    System translated by Vec3[-0.16439836, -0.49051541, -1.33729876]
+    System translated by Vec3[0.07462842, -0.03299915, 0.03253034]
 
 INFO: ana_lipid_tails.py.ana_lipid_order::
-    Frame 3 processed in 3.15263 seconds
+    Frame 3 processed in 3.07460 seconds
 
 INFO: ana_lipid_tails.py.ana_lipid_order::
     Processing frame 4 ...
@@ -257,10 +257,10 @@ INFO: protomoleculeset.py.updateRvecs::
     Skipping 'undo PBC' for molecules in set 'Solutes': box = None & isMolSetPBC = False & isMolPBC = False
 
 INFO: ana_lipid_tails.py.ana_lipid_order::
-    Bilayer center of mass at: Vec3[0.13061748, 0.43395924, 1.30686345]
+    Bilayer center of mass at: Vec3[-0.20101216, 0.08043223, -0.03259596]
 
 INFO: ana_lipid_tails.py.ana_lipid_order::
-    System translated by Vec3[-0.13061748, -0.43395924, -1.30686345]
+    System translated by Vec3[0.20101216, -0.08043223, 0.03259596]
 
 INFO: iopdb.py.writeOutMols::
     output cell: 
@@ -276,7 +276,7 @@ INFO: iopdb.py.writeOutMols::
     File 'order_frm4_centered.pdb' successfully written: lines = 32542 : n_mols = 198 & n_atms = 32540 / 32540
 
 INFO: ana_lipid_tails.py.ana_lipid_order::
-    Frame 4 processed in 3.50136 seconds
+    Frame 4 processed in 3.38948 seconds
 
 INFO: ana_lipid_tails.py.write_tail_profile_files::
     Saved order_DPPC_outer_tail1_scc_order.dat

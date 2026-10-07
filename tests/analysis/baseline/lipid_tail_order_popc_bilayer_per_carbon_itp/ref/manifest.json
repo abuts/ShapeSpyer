@@ -2,8 +2,8 @@
   "analysis_kind": "lipid_tail_order",
   "artifacts": {
     "ana-lipid-tail-order.log": {
-      "sha256": "54d9bc23318c5463d9f7db67a21f16b36a513f60de808ebea47ddef12b4fa108",
-      "size": 15901
+      "sha256": "a2bacca8e50ab866e4dbe87c1a2d57195b9e371ba06b9e87b98223290d8f3542",
+      "size": 15812
     },
     "order_POPC_inner_tail1_scc_order.dat": {
       "sha256": "5e7b40363e5d671f3cf31fdd8da3483a1c23cd7e5c6e22e159a677f990960783",
@@ -72,7 +72,7 @@
     "-o",
     "order"
   ],
-  "git_head": "c3f930799608cc65240555a60e1979796384237a",
+  "git_head": "79a6cfb0834319513ed3481036818c043b8bd79c",
   "input_files": {
     "../inputs/POPC-NA-CL-TIP3_bilayer.pdb": "90134b7585d5585468755fb725fc79391d4425e57913bdbfed153c6ae33c8933",
     "../inputs/POPC-NA-CL-TIP3_bilayer_min.dcd": "981612c2ded87f2f1612a44e32f874b8c7c183a991a2dd9def1f5ad3771edd7f",
@@ -80,7 +80,10 @@
   },
   "reference_directory": "ref",
   "returncode": 0,
-  "source_files": {},
+  "source_files": {
+    "../../../../scripts/ana_lipid_tails.py": "3b0e93217e796cae7e7d65d6416d1aa31d51746dd3de65a9fff04d2493a70efd",
+    "../../../../shapes/stage/protomolecularsystem.py": "3b20b91c763304d1b59dc8d37f1cf5a8d8ce698999f593fae2a43ab6ba35c1da"
+  },
   "trajectory_staging": {
     "method": "temporary hard link",
     "path": "input.dcd",

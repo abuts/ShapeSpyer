@@ -12,7 +12,7 @@ INFO: ana_trajectory.py.main::
     Will use R-grid: [0.0, 8.0, 0.2] (nm)
 
 INFO: ana_trajectory.py.ana_traj::
-    Residues ['SDS', 'TIP3'] to be read from ${REPO_ROOT}/bench/CG/inp/SDS80-NAT80-wTIP3.gro for density analysis ...
+    Residues ['SDS', 'TIP3'] to be read from ../inputs/SDS80-NAT80-wTIP3.gro for density analysis ...
 
 INFO: ana_trajectory.py.ana_traj::
     Residues ['SDS'] to be centred at Vec3[0.0, 0.0, 0.0] as the overall 'system' ...
@@ -24,13 +24,13 @@ INFO: ana_trajectory.py.ana_traj::
     Will calculate R-densities: ['nden', 'nsld'] ...
 
 INFO: iotraj.py._read_ref_config::
-    Preparing to read species ['SDS', 'TIP3'] from file ${REPO_ROOT}/bench/CG/inp/SDS80-NAT80-wTIP3.gro ...
+    Preparing to read species ['SDS', 'TIP3'] from file ../inputs/SDS80-NAT80-wTIP3.gro ...
 
 INFO: iogro.py.readInMols::
-    Reading GRO file '${REPO_ROOT}/bench/CG/inp/SDS80-NAT80-wTIP3.gro' from line # 0 (file is_open = True)...
+    Reading GRO file '../inputs/SDS80-NAT80-wTIP3.gro' from line # 0 (file is_open = True)...
 
 INFO: iogro.py.readInMols::
-    File '${REPO_ROOT}/bench/CG/inp/SDS80-NAT80-wTIP3.gro' successfully read: lines = 29317, natms = 29315 -> 29235 / 29315, frame = 1
+    File '../inputs/SDS80-NAT80-wTIP3.gro' successfully read: lines = 29317, natms = 29315 -> 29235 / 29315, frame = 1
 
 INFO: iotraj.py._read_ref_config::
     Read in vbox = Vec3[6.63111, 6.63111, 6.63111] based on 
@@ -46,17 +46,17 @@ INFO: iotraj.py._read_ref_config::
  rcog: Vec3[0.0, 0.0, 0.0] }] ...
 
 INFO: iotraj.py._read_ref_config::
-    Elapsed time in setMassElems(): 0.026538848876953125
+    Elapsed time in setMassElems(): 0.027792692184448242
 
 INFO: iotraj.py._read_ref_config::
-    Elapsed time upon refreshing system: 0.3844587802886963
+    Elapsed time upon refreshing system: 0.3891770839691162
 
 INFO: iotraj.py._read_ref_config::
     Read-in cell_params = 
 CellParameters(a = 6.631, b = 6.631, c = 6.631; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = True)
 
 INFO: iotraj.py._read_ref_config::
-    Successfully loaded reference config from ${REPO_ROOT}/bench/CG/inp/SDS80-NAT80-wTIP3.gro
+    Successfully loaded reference config from ../inputs/SDS80-NAT80-wTIP3.gro
 
 INFO: iotraj.py._initialize::
     DCD header was read, now reading the file...
@@ -77,7 +77,7 @@ INFO: ana_trajectory.py.ana_traj::
     Processing frame 0 for 2 residues ['SDS', 'TIP3'] ...
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time before moving solutes 'SDS' =?= ['SDS'] of length 80 to the origin = Vec3[0.0, 0.0, 0.0]: 0.56519 seconds
+    Elapsed time before moving solutes 'SDS' =?= ['SDS'] of length 80 to the origin = Vec3[0.0, 0.0, 0.0]: 0.53293 seconds
 
 INFO: protomoleculeset.py.updateRvecs::
     Applying PBC to molecules in set 'SDS': box = Vec3[6.63111038, 6.63111038, 6.63111038] & isMolSetPBC = True & isMolPBC = False
@@ -106,13 +106,13 @@ INFO: ana_trajectory.py.ana_traj::
     Solutes Rcom(1) = Vec3[0.0, -0.0, 0.0], Rcog = Vec3[-0.01152274, -0.00290962, -0.01331416]
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time moving solutes to the origin = Vec3[0.0, 0.0, 0.0]: 0.07804 seconds
+    Elapsed time moving solutes to the origin = Vec3[0.0, 0.0, 0.0]: 0.08474 seconds
 
 INFO: iogro.py.writeOutMols::
     Writing GRO file 'input_frm0_org.gro' from line # 0 with 29235 atoms in total ...
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time preparing for density calculations: 1.09224 seconds
+    Elapsed time preparing for density calculations: 1.12906 seconds
 
 INFO: protomolecularsystem.py.Densities::
     Will use element masses: 
@@ -141,25 +141,25 @@ INFO: protomolecularsystem.py.Densities::
     Will collect histograms for solutes ['SDS', 'TIP3'] in range [0.1 ... 7.9] with dbin = 0.2 -> 40 bins, centered @ Vec3[0.0, 0.0, 0.0] ...
 
 INFO: protomolecularsystem.py.Densities::
-    Elapsed time after atom search: 0.061150550842285156
+    Elapsed time after atom search: 0.06114840507507324
 
 INFO: protomolecularsystem.py.Densities::
     Collecting histograms for 29235 atoms on species ['SDS', 'TIP3']
 
 INFO: protomolecularsystem.py.Densities::
-    Elapsed time after atom binning: 0.32855963706970215
+    Elapsed time after atom binning: 0.34949731826782227
 
 INFO: protomolecularsystem.py.Densities::
     Overall number of groups = 28035.0
 
 INFO: protomolecularsystem.py.Densities::
-    Overall number of atoms in (sub-)system empty = 58328.0
+    Overall number of atoms in (sub-)system empty = 58470.0
 
 INFO: ana_trajectory.py.ana_traj::
     Processing frame 1 for 2 residues ['SDS', 'TIP3'] ...
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time before moving solutes 'SDS' =?= ['SDS'] of length 80 to the origin = Vec3[0.0, 0.0, 0.0]: 0.62173 seconds
+    Elapsed time before moving solutes 'SDS' =?= ['SDS'] of length 80 to the origin = Vec3[0.0, 0.0, 0.0]: 0.57698 seconds
 
 INFO: protomoleculeset.py.updateRvecs::
     Applying PBC to molecules in set 'SDS': box = Vec3[6.63111038, 6.63111038, 6.63111038] & isMolSetPBC = True & isMolPBC = False
@@ -188,10 +188,10 @@ INFO: ana_trajectory.py.ana_traj::
     Solutes Rcom(1) = Vec3[-0.0, -0.0, -0.0], Rcog = Vec3[-0.01152275, -0.00290962, -0.01331417]
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time moving solutes to the origin = Vec3[0.0, 0.0, 0.0]: 0.07997 seconds
+    Elapsed time moving solutes to the origin = Vec3[0.0, 0.0, 0.0]: 0.07968 seconds
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time preparing for density calculations: 0.70178 seconds
+    Elapsed time preparing for density calculations: 0.65675 seconds
 
 INFO: protomolecularsystem.py.Densities::
     Will use element masses: 
@@ -220,25 +220,25 @@ INFO: protomolecularsystem.py.Densities::
     Will collect histograms for solutes ['SDS', 'TIP3'] in range [0.1 ... 7.9] with dbin = 0.2 -> 40 bins, centered @ Vec3[0.0, 0.0, 0.0] ...
 
 INFO: protomolecularsystem.py.Densities::
-    Elapsed time after atom search: 0.1034855842590332
+    Elapsed time after atom search: 0.10644984245300293
 
 INFO: protomolecularsystem.py.Densities::
     Collecting histograms for 29235 atoms on species ['SDS', 'TIP3']
 
 INFO: protomolecularsystem.py.Densities::
-    Elapsed time after atom binning: 0.3221261501312256
+    Elapsed time after atom binning: 0.35085344314575195
 
 INFO: protomolecularsystem.py.Densities::
     Overall number of groups = 28035.0
 
 INFO: protomolecularsystem.py.Densities::
-    Overall number of atoms in (sub-)system empty = 58328.0
+    Overall number of atoms in (sub-)system empty = 58470.0
 
 INFO: ana_trajectory.py.ana_traj::
     Processing frame 2 for 2 residues ['SDS', 'TIP3'] ...
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time before moving solutes 'SDS' =?= ['SDS'] of length 80 to the origin = Vec3[0.0, 0.0, 0.0]: 0.58392 seconds
+    Elapsed time before moving solutes 'SDS' =?= ['SDS'] of length 80 to the origin = Vec3[0.0, 0.0, 0.0]: 0.56008 seconds
 
 INFO: protomoleculeset.py.updateRvecs::
     Applying PBC to molecules in set 'SDS': box = Vec3[6.62823181, 6.62823181, 6.62823181] & isMolSetPBC = True & isMolPBC = False
@@ -267,13 +267,13 @@ INFO: ana_trajectory.py.ana_traj::
     Solutes Rcom(1) = Vec3[0.0, 0.0, 0.0], Rcog = Vec3[-0.00737256, -0.01188288, -0.01019208]
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time moving solutes to the origin = Vec3[0.0, 0.0, 0.0]: 0.07730 seconds
+    Elapsed time moving solutes to the origin = Vec3[0.0, 0.0, 0.0]: 0.07822 seconds
 
 INFO: iogro.py.writeOutMols::
     Writing GRO file 'input_frm2_org.gro' from line # 0 with 29235 atoms in total ...
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time preparing for density calculations: 1.08553 seconds
+    Elapsed time preparing for density calculations: 1.09473 seconds
 
 INFO: protomolecularsystem.py.Densities::
     Will use element masses: 
@@ -302,16 +302,16 @@ INFO: protomolecularsystem.py.Densities::
     Will collect histograms for solutes ['SDS', 'TIP3'] in range [0.1 ... 7.9] with dbin = 0.2 -> 40 bins, centered @ Vec3[0.0, 0.0, 0.0] ...
 
 INFO: protomolecularsystem.py.Densities::
-    Elapsed time after atom search: 0.10405635833740234
+    Elapsed time after atom search: 0.11313509941101074
 
 INFO: protomolecularsystem.py.Densities::
     Collecting histograms for 29235 atoms on species ['SDS', 'TIP3']
 
 INFO: protomolecularsystem.py.Densities::
-    Elapsed time after atom binning: 0.32797908782958984
+    Elapsed time after atom binning: 0.3943347930908203
 
 INFO: protomolecularsystem.py.Densities::
     Overall number of groups = 28035.0
 
 INFO: protomolecularsystem.py.Densities::
-    Overall number of atoms in (sub-)system empty = 58318.0
+    Overall number of atoms in (sub-)system empty = 58470.0

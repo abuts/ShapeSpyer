@@ -2,8 +2,8 @@
   "analysis_kind": "density",
   "artifacts": {
     "ana-trajectory.log": {
-      "sha256": "5b4f79c1d090d28bdfa2a22fff435a7fe1598875f26bf2d5f96b2f55c4fca26d",
-      "size": 14386
+      "sha256": "de16f0302d662da74175e9a8ddd989793f32429af68ba1dead84a13acfb42444",
+      "size": 14518
     },
     "input_cell_evol.dat": {
       "sha256": "46643790b6f73b207c5fccada0606c5cb0a41c8c36237b9db8c9da9fafa9f026",
@@ -403,7 +403,7 @@
     "-z",
     "0.1"
   ],
-  "git_head": "c3f930799608cc65240555a60e1979796384237a",
+  "git_head": "79a6cfb0834319513ed3481036818c043b8bd79c",
   "input_files": {
     "../inputs/DPPC-wTIP3.pdb": "95cf89a13bf0fb57705a3af6d60e5dff58b33fa29492814a17da33eb17c015e4",
     "../inputs/DPPC-wTIP3_3frames.dcd": "5febb488bcc12958e4fa0af5b77621d6122b3b42d76c14a4785bac520de99228"

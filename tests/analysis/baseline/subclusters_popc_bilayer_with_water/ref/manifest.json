@@ -2,8 +2,8 @@
   "analysis_kind": "subclusters",
   "artifacts": {
     "ana-trajectory.log": {
-      "sha256": "f76f180a1a63cb2916018bf7b016a235f18aa45333c0a528315abac44467e6e1",
-      "size": 41844
+      "sha256": "43b769be9c4b175e06fa043c1e63284d8bf9a8efd88a016213730cef752a1385",
+      "size": 41752
     },
     "input_dmax1.5-0.8_hcls_ext_POPC_avr.dat": {
       "sha256": "01dc4711037d97552cdf01967d26327c8e11271ca70ab88e16875f5432731470",
@@ -57,7 +57,7 @@
     "-z",
     "0.1"
   ],
-  "git_head": "c3f930799608cc65240555a60e1979796384237a",
+  "git_head": "79a6cfb0834319513ed3481036818c043b8bd79c",
   "input_files": {
     "../inputs/POPC-NA-CL-TIP3_bilayer.pdb": "90134b7585d5585468755fb725fc79391d4425e57913bdbfed153c6ae33c8933",
     "../inputs/POPC-NA-CL-TIP3_bilayer_min.dcd": "981612c2ded87f2f1612a44e32f874b8c7c183a991a2dd9def1f5ad3771edd7f"

@@ -16,7 +16,7 @@ INFO: ana_trajectory.py.main::
     Will use Z-grid: ['-zmid', '+zmid', '0.1'] (nm)
 
 INFO: ana_trajectory.py.ana_traj::
-    Residues ['DPPC', 'WCG'] to be read from ${REPO_ROOT}/tests/analysis/baseline/coarse_graining/ref/coarse_graining_density_with_water/input_frm0_org.pdb for density analysis ...
+    Residues ['DPPC', 'WCG'] to be read from ../inputs/DPPC-CGW.pdb for density analysis ...
 
 INFO: ana_trajectory.py.ana_traj::
     Residues ['DPPC'] to be centred at Vec3[0.0, 0.0, 0.0] as the overall 'system' ...
@@ -28,16 +28,16 @@ INFO: ana_trajectory.py.ana_traj::
     Will calculate Z-densities: ['nden', 'nsld'] ...
 
 INFO: iotraj.py._read_ref_config::
-    Preparing to read species ['DPPC', 'WCG'] from file ${REPO_ROOT}/tests/analysis/baseline/coarse_graining/ref/coarse_graining_density_with_water/input_frm0_org.pdb ...
+    Preparing to read species ['DPPC', 'WCG'] from file ../inputs/DPPC-CGW.pdb ...
 
 INFO: iopdb.py.readInMols::
-    Reading PDB file '${REPO_ROOT}/tests/analysis/baseline/coarse_graining/ref/coarse_graining_density_with_water/input_frm0_org.pdb' from line # 0 (file is_open = True)...
+    Reading PDB file '../inputs/DPPC-CGW.pdb' from line # 0 (file is_open = True)...
 
 INFO: iopdb.py.readInMols::
     PDB CRYST (dims): 'Vec3[84.429, 69.09, 82.607]'
 
 INFO: iopdb.py.readInMols::
-    File '${REPO_ROOT}/tests/analysis/baseline/coarse_graining/ref/coarse_graining_density_with_water/input_frm0_org.pdb' successfully read: lines = 4396, natms = 4394 -> 4394 / 4394, frame = 1
+    File '../inputs/DPPC-CGW.pdb' successfully read: lines = 4396, natms = 4394 -> 4394 / 4394, frame = 1
 
 INFO: iotraj.py._read_ref_config::
     Read in vbox = Vec3[84.429, 69.09, 82.607] based on 
@@ -53,17 +53,17 @@ INFO: iotraj.py._read_ref_config::
  rcog: Vec3[0.0, 0.0, 0.0] }] ...
 
 INFO: iotraj.py._read_ref_config::
-    Elapsed time in setMassElems(): 1.9788742065429688e-05
+    Elapsed time in setMassElems(): 3.0517578125e-05
 
 INFO: iotraj.py._read_ref_config::
-    Elapsed time upon refreshing system: 0.06279826164245605
+    Elapsed time upon refreshing system: 0.0622403621673584
 
 INFO: iotraj.py._read_ref_config::
     Read-in cell_params = 
 CellParameters(a = 84.429, b = 69.09, c = 82.607; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = True)
 
 INFO: iotraj.py._read_ref_config::
-    Successfully loaded reference config from ${REPO_ROOT}/tests/analysis/baseline/coarse_graining/ref/coarse_graining_density_with_water/input_frm0_org.pdb
+    Successfully loaded reference config from ../inputs/DPPC-CGW.pdb
 
 INFO: iotraj.py._initialize::
     DCD header was read, now reading the file...
@@ -91,7 +91,7 @@ INFO: ana_trajectory.py.ana_traj::
     Processing frame 0 for 2 residues ['DPPC', 'WCG'] ...
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time before moving solutes 'DPPC' =?= ['DPPC'] of length 200 to the origin = Vec3[0.0, 0.0, 0.0]: 0.14140 seconds
+    Elapsed time before moving solutes 'DPPC' =?= ['DPPC'] of length 200 to the origin = Vec3[0.0, 0.0, 0.0]: 0.16440 seconds
 
 INFO: protomoleculeset.py.updateRvecs::
     Undoing PBC for molecules in set 'DPPC': box = Vec3[8.44294815, 6.90903549, 8.26065826] & isMolSetPBC = False & isMolPBC = True
@@ -106,7 +106,7 @@ INFO: ana_trajectory.py.ana_traj::
     Solutes Rcom(1) = Vec3[0.0, -0.0, -0.0], Rcog = Vec3[0.00392411, -0.00998713, -0.00021261]
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time moving solutes to the origin = Vec3[0.0, 0.0, 0.0]: 0.02732 seconds
+    Elapsed time moving solutes to the origin = Vec3[0.0, 0.0, 0.0]: 0.03462 seconds
 
 INFO: iopdb.py.writeOutMols::
     output cell: 
@@ -122,7 +122,7 @@ INFO: iopdb.py.writeOutMols::
     File 'input_frm0_org.pdb' successfully written: lines = 4396 : n_mols = 2194 & n_atms = 4394 / 4394
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time preparing for density calculations: 0.23650 seconds
+    Elapsed time preparing for density calculations: 0.27554 seconds
 
 INFO: protomolecularsystem.py.Densities::
     Will use element masses: 
@@ -151,13 +151,13 @@ INFO: protomolecularsystem.py.Densities::
     Will collect histograms for solutes ['DPPC', 'WCG'] in range [-4.050000000000001 ... 4.05] with dbin = 0.1 -> 82 bins, centered @ Vec3[0.0, 0.0, 0.0] ...
 
 INFO: protomolecularsystem.py.Densities::
-    Elapsed time after atom search: 0.009392738342285156
+    Elapsed time after atom search: 0.011977195739746094
 
 INFO: protomolecularsystem.py.Densities::
     Collecting histograms for 4394 atoms on species ['DPPC', 'WCG']
 
 INFO: protomolecularsystem.py.Densities::
-    Elapsed time after atom binning: 0.010212182998657227
+    Elapsed time after atom binning: 0.01014852523803711
 
 INFO: protomolecularsystem.py.Densities::
     Overall number of atoms in (sub-)system empty = 8752.0
@@ -166,7 +166,7 @@ INFO: ana_trajectory.py.ana_traj::
     Processing frame 1 for 2 residues ['DPPC', 'WCG'] ...
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time before moving solutes 'DPPC' =?= ['DPPC'] of length 200 to the origin = Vec3[0.0, 0.0, 0.0]: 0.13992 seconds
+    Elapsed time before moving solutes 'DPPC' =?= ['DPPC'] of length 200 to the origin = Vec3[0.0, 0.0, 0.0]: 0.14476 seconds
 
 INFO: protomoleculeset.py.updateRvecs::
     Undoing PBC for molecules in set 'DPPC': box = Vec3[8.44294815, 6.90903549, 8.21669922] & isMolSetPBC = False & isMolPBC = True
@@ -181,10 +181,10 @@ INFO: ana_trajectory.py.ana_traj::
     Solutes Rcom(1) = Vec3[0.0, 0.0, 0.0], Rcog = Vec3[-0.00079883, -0.00451141, -0.00081285]
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time moving solutes to the origin = Vec3[0.0, 0.0, 0.0]: 0.02843 seconds
+    Elapsed time moving solutes to the origin = Vec3[0.0, 0.0, 0.0]: 0.02954 seconds
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time preparing for density calculations: 0.16844 seconds
+    Elapsed time preparing for density calculations: 0.17438 seconds
 
 INFO: protomolecularsystem.py.Densities::
     Will use element masses: 
@@ -213,13 +213,13 @@ INFO: protomolecularsystem.py.Densities::
     Will collect histograms for solutes ['DPPC', 'WCG'] in range [-4.050000000000001 ... 4.05] with dbin = 0.1 -> 82 bins, centered @ Vec3[0.0, 0.0, 0.0] ...
 
 INFO: protomolecularsystem.py.Densities::
-    Elapsed time after atom search: 0.009432792663574219
+    Elapsed time after atom search: 0.008909940719604492
 
 INFO: protomolecularsystem.py.Densities::
     Collecting histograms for 4394 atoms on species ['DPPC', 'WCG']
 
 INFO: protomolecularsystem.py.Densities::
-    Elapsed time after atom binning: 0.010815858840942383
+    Elapsed time after atom binning: 0.010221004486083984
 
 INFO: protomolecularsystem.py.Densities::
     Overall number of atoms in (sub-)system empty = 8750.0
@@ -228,7 +228,7 @@ INFO: ana_trajectory.py.ana_traj::
     Processing frame 2 for 2 residues ['DPPC', 'WCG'] ...
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time before moving solutes 'DPPC' =?= ['DPPC'] of length 200 to the origin = Vec3[0.0, 0.0, 0.0]: 0.14419 seconds
+    Elapsed time before moving solutes 'DPPC' =?= ['DPPC'] of length 200 to the origin = Vec3[0.0, 0.0, 0.0]: 0.14841 seconds
 
 INFO: protomoleculeset.py.updateRvecs::
     Undoing PBC for molecules in set 'DPPC': box = Vec3[8.44294815, 6.90903549, 8.24358292] & isMolSetPBC = False & isMolPBC = True
@@ -243,10 +243,10 @@ INFO: ana_trajectory.py.ana_traj::
     Solutes Rcom(1) = Vec3[0.0, 0.0, 0.0], Rcog = Vec3[-0.01097132, 0.00680816, -3.014e-05]
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time moving solutes to the origin = Vec3[0.0, 0.0, 0.0]: 0.02785 seconds
+    Elapsed time moving solutes to the origin = Vec3[0.0, 0.0, 0.0]: 0.03375 seconds
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time preparing for density calculations: 0.17212 seconds
+    Elapsed time preparing for density calculations: 0.18225 seconds
 
 INFO: protomolecularsystem.py.Densities::
     Will use element masses: 
@@ -275,13 +275,13 @@ INFO: protomolecularsystem.py.Densities::
     Will collect histograms for solutes ['DPPC', 'WCG'] in range [-4.050000000000001 ... 4.05] with dbin = 0.1 -> 82 bins, centered @ Vec3[0.0, 0.0, 0.0] ...
 
 INFO: protomolecularsystem.py.Densities::
-    Elapsed time after atom search: 0.00816035270690918
+    Elapsed time after atom search: 0.009383916854858398
 
 INFO: protomolecularsystem.py.Densities::
     Collecting histograms for 4394 atoms on species ['DPPC', 'WCG']
 
 INFO: protomolecularsystem.py.Densities::
-    Elapsed time after atom binning: 0.012772798538208008
+    Elapsed time after atom binning: 0.010106563568115234
 
 INFO: protomolecularsystem.py.Densities::
     Overall number of atoms in (sub-)system empty = 8746.0
@@ -290,7 +290,7 @@ INFO: ana_trajectory.py.ana_traj::
     Processing frame 3 for 2 residues ['DPPC', 'WCG'] ...
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time before moving solutes 'DPPC' =?= ['DPPC'] of length 200 to the origin = Vec3[0.0, 0.0, 0.0]: 0.13662 seconds
+    Elapsed time before moving solutes 'DPPC' =?= ['DPPC'] of length 200 to the origin = Vec3[0.0, 0.0, 0.0]: 0.13800 seconds
 
 INFO: protomoleculeset.py.updateRvecs::
     Undoing PBC for molecules in set 'DPPC': box = Vec3[8.44294815, 6.90903549, 8.24484024] & isMolSetPBC = False & isMolPBC = True
@@ -305,7 +305,7 @@ INFO: ana_trajectory.py.ana_traj::
     Solutes Rcom(1) = Vec3[-0.0, 0.0, -0.0], Rcog = Vec3[-0.0060115, 0.00688792, -0.00029748]
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time moving solutes to the origin = Vec3[0.0, 0.0, 0.0]: 0.02874 seconds
+    Elapsed time moving solutes to the origin = Vec3[0.0, 0.0, 0.0]: 0.03134 seconds
 
 INFO: iopdb.py.writeOutMols::
     output cell: 
@@ -321,7 +321,7 @@ INFO: iopdb.py.writeOutMols::
     File 'input_frm3_org.pdb' successfully written: lines = 4396 : n_mols = 2194 & n_atms = 4394 / 4394
 
 INFO: ana_trajectory.py.ana_traj::
-    Elapsed time preparing for density calculations: 0.23249 seconds
+    Elapsed time preparing for density calculations: 0.24791 seconds
 
 INFO: protomolecularsystem.py.Densities::
     Will use element masses: 
@@ -350,13 +350,13 @@ INFO: protomolecularsystem.py.Densities::
     Will collect histograms for solutes ['DPPC', 'WCG'] in range [-4.050000000000001 ... 4.05] with dbin = 0.1 -> 82 bins, centered @ Vec3[0.0, 0.0, 0.0] ...
 
 INFO: protomolecularsystem.py.Densities::
-    Elapsed time after atom search: 0.009665966033935547
+    Elapsed time after atom search: 0.010370016098022461
 
 INFO: protomolecularsystem.py.Densities::
     Collecting histograms for 4394 atoms on species ['DPPC', 'WCG']
 
 INFO: protomolecularsystem.py.Densities::
-    Elapsed time after atom binning: 0.01019144058227539
+    Elapsed time after atom binning: 0.009837627410888672
 
 INFO: protomolecularsystem.py.Densities::
     Overall number of atoms in (sub-)system empty = 8766.0

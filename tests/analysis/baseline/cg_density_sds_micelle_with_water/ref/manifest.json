@@ -2,8 +2,8 @@
   "analysis_kind": "cg_density",
   "artifacts": {
     "ana-trajectory.log": {
-      "sha256": "3a6754370a98ecbb44ce27511b8acc4e657a34ec41a83f05f0f0d8e36228b6f0",
-      "size": 13113
+      "sha256": "a34304c3805f903f7b6b3f092ec87d9b03027b6be0b276c518f5e6fc4a3dd678",
+      "size": 13032
     },
     "input_cell_evol.dat": {
       "sha256": "9195ef6c460eaed1b65c5d67f25d5d189dac489e8339263a25519c7904ece08c",
@@ -174,7 +174,7 @@
     "-g",
     "0,8,0.2"
   ],
-  "git_head": "c3f930799608cc65240555a60e1979796384237a",
+  "git_head": "79a6cfb0834319513ed3481036818c043b8bd79c",
   "input_files": {
     "../inputs/SDS-charm36-martini_cgmap.json": "e26c046d84f36828c5b8823a613c099441e8217efd9a876478cd4bb1169aa7a5",
     "../inputs/SDS80-wM_3frames_cg4.dcd": "65777762a6de9667757c31089282b1b34335187dce60a8ff87a0ca636425f5ca",

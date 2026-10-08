@@ -1,0 +1,3 @@
+# Asset files are served raw from GitLab and indexed by sha256 hash.
+# Keep them byte-identical to the repository (no CRLF conversion on checkout).
+assets/** -text

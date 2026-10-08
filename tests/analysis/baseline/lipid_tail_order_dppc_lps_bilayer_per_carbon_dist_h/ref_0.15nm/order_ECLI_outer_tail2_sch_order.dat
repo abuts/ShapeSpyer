@@ -1,0 +1,30 @@
+# S_CH lipid tail order profile for outer ECLI tail 2
+# Values are pooled averages over all analyzed lipids in all included trajectory frames
+# frames_included 5
+# S = (3 cos(theta)^2 - 1) / 2
+# theta is defined by a C_i--H director and the membrane normal; hydrogens on C_i are averaged first
+# C-H association uses the nearest carbon within 0.15 nm (--dist_h)
+# Atom names: C52 C53 C53 C54 C54 C55 C55 C56 C56 C57 C57 C58 C58 C59 C59 C510 C510 C511 C511 C512 C512
+#
+# index mean_order std_order n_samples
+      1  -0.104753  0.284582        76
+      1  -0.229612  0.166474         4
+      2   0.016681  0.439798       165
+      2  -0.025966  0.217630         4
+      3  -0.096543  0.297402       160
+      3   0.225747  0.279498         5
+      4  -0.089970  0.370225       154
+      4   0.109250  0.398530         6
+      5  -0.076652  0.345936       153
+      5  -0.290044  0.121502        15
+      6  -0.106034  0.337082       146
+      6   0.470020  0.387403        20
+      7  -0.059404  0.363343       137
+      7  -0.057644  0.305680        23
+      8  -0.107645  0.341314       152
+      8   0.349641  0.559650        20
+      9  -0.094819  0.370582       136
+      9  -0.067759  0.416533        26
+     10  -0.137505  0.340254       132
+     10  -0.228169  0.309398        32
+     11  -0.069231  0.419598       138

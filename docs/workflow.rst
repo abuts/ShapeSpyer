@@ -270,6 +270,17 @@ NAMD workflow (by V. Losasso):
 
 - **namd-bilayer-calculate-ndens-sld**
 
+- **namd-calculate-apl**
+
+  Calculates the area per lipid from a variable-cell NAMD DCD trajectory, writing a
+  per-frame time series (``apl_timeseries.csv``) and a summary (``apl_summary.json``)
+  into the output directory. The lipids sharing the interfacial area are either counted
+  in the reference structure (``-l/--lnames``) or given directly (``-n/--nlips``), and
+  ``-g/--geometry`` selects how the leaflets are treated. As with the other analysis
+  tools, the frames to use are chosen with ``-b/--begin``, ``-e/--end`` and
+  ``-q/--freq``; ``--begin`` and ``--end`` are both *inclusive* frame indices, so
+  ``-b 10 -e 19`` analyses ten frames.
+
 DL_MESO DPD workflow (by M. Seaton):
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 

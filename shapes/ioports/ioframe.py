@@ -31,6 +31,7 @@ from abc import ABC, abstractmethod
 from dataclasses import dataclass
 
 from shapes.basics.globals import TINY, Rad2Degs, Degs2Rad
+#from shapes.stage.backup.protomolecule import Molecule
 from shapes.stage.protovector import Vec3
 from shapes.stage.protomolecularsystem import MolecularSystem  # as MolSys
 
@@ -653,15 +654,17 @@ class Frame(ABC):
 class FrameMolSys(object):
 
     def __init__(self, frame: Frame = None,
-                 shift_flag: int = 0,
-                 rnames: list[str] = None,
-                 *args, **kwargs
-                 ):
+                shift_flag: int = 0,
+                rnames: list[str] = None,
+                atmmap: list[int] = None,
+                *args, **kwargs
+                ):
         #super.__init__(*args, **kwargs)
         self.molsys = MolecularSystem(*args, **kwargs)
         self.frame  = frame
         self.molsys_shift_flag = shift_flag
         self.rnames = rnames if rnames else ['ALL']
+        self.atmmap = atmmap or []
 
     @property
     def frame(self) -> Frame:
@@ -737,7 +740,7 @@ class FrameMolSys(object):
                                  f"{self.frame.cell_params}")
             cbox = self.frame.cell_params.dims()
             bmax = max(cbox)
-            self.molsys.vbox = Vec3(*cbox)
+            self._molsys.vbox = Vec3(*cbox)
 
             # AB: set the flag for centering (or not) the system at the origin
             # (in case it was not initially; do it only once!)
@@ -789,54 +792,41 @@ class FrameMolSys(object):
 
         # try to assign atom masses to their elements' masses
         if tryMassElems:
-            self.molsys.setMassElems()
+            self._molsys.setMassElems()
 
         # is_update_all  = ('ALL' in self.rnames or
         #                   'All' in self.rnames or
         #                   'all' in self.rnames )
 
+        # AB: Mapping retained atoms directly to their full-frame coordinates.
+        atoms = [atom for mset in self._molsys.items for mol in mset.items for atom in mol.items]
+        amap = self.atmmap or list(range(len(atoms)))
+        if len(amap) != len(atoms):
+            raise ValueError(f"Atom map length {len(amap)} does not match retained atom count "
+                             f"{len(atoms)}")
+        if amap and (min(amap) < 0 or max(amap) >= len(self.frame.coordinates)):
+            raise IndexError(f"Atom map range {min(amap)}:{max(amap)} exceeds frame atom count "
+                             f"{len(self.frame.coordinates)}")
+        for atom, src_idx in zip(atoms, amap, strict=True):
+            atom.setRvec(lscale * (Vec3(*self.frame.coordinates[src_idx]) - hbox))
+
         if is_MolPBC:
-            atom_idx  = 0
             scaledBox = lscale*(Vec3(*cbox))
             logger.debug(f"Applying Mol.COM.PBC: {is_MolPBC}, box shift = {hbox}")
-            for molset in self.molsys.items:
-                # AB: Only keep a subset of molecules
-                # if is_update_all or molset.items[0].name in self.rnames:
-                if molset.items[0].name in self.rnames:
-                    for mol in molset:
-                        for atom in mol:
-                            atom.setRvec(lscale*(Vec3(*self.frame.coordinates[atom_idx])-hbox))
-                            atom_idx += 1
-                        # make molecule whole, update COM & COG
-                        # and re-apply PBC molecule-wise
-                        mol.refresh(box=scaledBox, isMolPBC=is_MolPBC)
-                else:
-                    logger.debug(f"Skipping unrecognised residue: {molset.items[0].name} "
-                          f"not in {self.rnames}")
 
+            for molset in self._molsys.items:
+                for mol in molset.items:
+                    mol.refresh(box=scaledBox, isMolPBC=is_MolPBC)
             # self.molsys.refresh()
         else:
-            atom_idx  = 0
-            scaledBox = lscale*(Vec3(*cbox))
             logger.debug(f"Skipping Mol.COM.PBC: {not is_MolPBC}, box shift = {hbox}")
-            for molset in self.molsys.items:
-                # AB: Only keep a subset of molecules
-                # if is_update_all or molset.items[0].name in self.rnames:
-                if molset.items[0].name in self.rnames:
-                    for mol in molset:
-                        for atom in mol:
-                            atom.setRvec(lscale*(Vec3(*self.frame.coordinates[atom_idx]) - hbox))
-                            atom_idx += 1
-                        # AB: keep original atom-wise PBC intact
-                        mol.refresh()  # box=scaledBox)
-                else:
-                    logger.debug(
-                        f"Skipping unrecognised residue: {molset.items[0].name} "
-                        f"not in {self.rnames}"
-                    )
+
+            for molset in self._molsys.items:
+                for mol in molset.items:
+                    mol.refresh()
             # self.molsys.refresh()
 
-        return self.molsys
+        return self._molsys
     # end of update_molsys()
 
 

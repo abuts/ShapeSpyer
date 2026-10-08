@@ -1,0 +1,578 @@
+
+INFO: input.py.parseCLI::
+    Verbose mode is ON
+
+INFO: options.py.file::
+    User-provided input file name 'POPC-CHOL-PSM_singles.pdb'
+
+DEBUG: options.py.file::
+    Input file extension: '.pdb'
+
+INFO: options.py.ext::
+    User-provided output file extension '.gro' (given separately or by default)
+
+DEBUG: options.py.deserialize::
+    Yaml read options.other = {'ldpd': 0.1, 'offset': [], 'origin': 'cog', 'sbuff': 1.0} ...
+
+INFO: options.py.__init__::
+    NOTE: Initial Layers[0] (count) -> 2
+
+INFO: options.py.__init__::
+    NOTE: Initial Layers[1] (scale) -> 1.0
+
+INFO: options.py.__init__::
+    NOTE: Initial Layers[2] (scale) -> 1.0
+
+INFO: options.py.fracs::
+    Species' fractions from input = [[0.34, 0.33, 0.33], [0.34, 0.33, 0.33]]
+
+INFO: options.py.fracs::
+    Species' normalised fractions = [[0.34, 0.33, 0.33], [0.34, 0.33, 0.33]]
+
+INFO: options.py.fracs::
+    Species' cumulative fractions = [[0.34, 0.67, 1.0], [0.34, 0.67, 1.0]]
+
+INFO: shape.py.main::
+    Check globals & defaults:
+    Pi = 3.141592653589793, 2*pi = 6.283185307179586, TINY = 1e-12, HUGE = 1e+100
+    BUFF = 1.0, DMIN = 0.5, RMIN = 0.25
+
+INFO: shape.py.main::
+    Requested molecule names and ids: ['POPC', 'CHL1', 'PSM'] -> POPC & [1] -> 1
+
+INFO: shape.py.main::
+    Requested shape 'bone' indices: [] ... []
+
+INFO: shape.py.main::
+    Using Nmol = 3
+
+INFO: shape.py.main::
+    Using Nlay = 2
+
+INFO: shape.py.main::
+    Dmin scale = 1.0
+
+INFO: shape.py.main::
+    Rcav scale = 1.0
+
+INFO: shape.py.main::
+    Using Nlay = 2
+
+INFO: shape.py.main::
+    Using Dmin = 0.5 for min separation between heavy atoms
+
+INFO: shape.py.main::
+    Using Rmin = 0.25 for target internal radius (if applicable)
+
+INFO: shape.py.main::
+    Using Rbuf = 1.0 for solvation buffer
+
+INFO: shape.py.main::
+    Doing: input 'POPC-CHOL-PSM_singles.pdb' => output 'None'
+
+INFO: utils.py.__init__::
+    Initial user-provided output name = None
+
+INFO: utils.py.__init__::
+    Flags: options.must_add_suffixes / shape_sfx / mol_suffixes = True / True / True
+
+INFO: utils.py._construct_shape_suffixes::
+    Suffixes to add to base file name = ['bilayer', 'ns10', 'zs30A', 'prot2', 'alpha0', 'theta90', 'fpcircle']
+
+
+INFO: utils.py._construct_mol_suffixes::
+    res-names suffix = 'POPC-CHL1-PSM'  based on unique names '['POPC', 'CHL1', 'PSM']' ...
+
+INFO: utils.py.__init__::
+    input-based output file name = './YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_fpcircle.gro'
+
+DEBUG: utils.py.__init__::
+    Created [] - empty input list of species
+
+INFO: utils.py.__init__::
+    Created [] - empty (output) list of species
+
+DEBUG: iopdb.py.readInMols::
+    Cell dimensions not set Vec3[0.0, 0.0, 0.0] -> proper: False; ortho: True
+
+DEBUG: iopdb.py.readInMols::
+     Ready for reading PDB file 'inp/POPC-CHOL-PSM_singles.pdb' ...
+
+INFO: iopdb.py.readInMols::
+    Reading PDB file 'inp/POPC-CHOL-PSM_singles.pdb' from line # 0 (file is_open = True)...
+
+DEBUG: iopdb.py.readInMols::
+    PDB title: 'POPC, Cholesterol, PSM template molecule coordinates '
+
+DEBUG: iopdb.py.readInMols::
+    PDB title: 'POPC, Cholesterol, PSM template molecule coordinates  '
+
+WARNING! iopdb.py.readInMols::
+    No CRYST record found in PDB file 'inp/POPC-CHOL-PSM_singles.pdb'
+  - Cell dimensions will be estimated based on bounding box!
+
+DEBUG: iopdb.py.readInMols::
+    Another molecule 'POPC' with resid 1 @ 0 atom ...
+
+DEBUG: iopdb.py.readInMols::
+    Adding new MoleculeSet 'POPC' to the input list, mspec = 0, nmols -> 1
+
+DEBUG: iopdb.py.readInMols::
+    Another molecule 'CHL1' with resid 2 @ 134 atom ...
+
+DEBUG: iopdb.py.readInMols::
+    In total(1) 1 'POPC' molecule(s) of 134 atom(s) found ... 
+
+DEBUG: iopdb.py.readInMols::
+    Adding new MoleculeSet 'CHL1' to the input list, mspec = 1, nmols -> 1
+
+DEBUG: iopdb.py.readInMols::
+    Another molecule 'PSM' with resid 3 @ 208 atom ...
+
+DEBUG: iopdb.py.readInMols::
+    In total(1) 1 'CHL1' molecule(s) of 74 atom(s) found ... 
+
+DEBUG: iopdb.py.readInMols::
+    Adding new MoleculeSet 'PSM' to the input list, mspec = 2, nmols -> 1
+
+DEBUG: iopdb.py.readInMols::
+    In total(2) 1 'PSM' molecule(s) of 127 atom(s) found ... 
+
+DEBUG: iopdb.py.readInMols::
+    Read-in Mmols = 3, Matms = [134, 74, 127], MolNames = ['POPC', 'CHL1', 'PSM']
+
+INFO: iopdb.py.readInMols::
+    File 'inp/POPC-CHOL-PSM_singles.pdb' successfully read: lines = 337, natms = 335 -> 335 / 335, frame = 1
+
+DEBUG: functions.py.get_mins::
+    get_mins(0): Min(x) = -0.6302 @ [21]
+
+DEBUG: functions.py.get_mins::
+    get_mins(1): Min(y) = -1.1481999999999999 @ [163]
+
+DEBUG: functions.py.get_mins::
+    get_mins(2): Min(z) = -1.4503000000000001 @ [133]
+
+DEBUG: functions.py.get_maxs::
+    get_maxs(0): Max(x) = 0.8445 @ [89]
+
+DEBUG: functions.py.get_maxs::
+    get_maxs(1): Max(y) = 0.5793 @ [83]
+
+DEBUG: functions.py.get_maxs::
+    get_maxs(2): Max(z) = 2.4336 @ [216]
+
+DEBUG: iopdb.py.readInMols::
+    pdbFile::readInMols(1): Cell dims reset to Vec3[2.4747, 2.7275, 4.8839] -> proper: True; ortho: True
+
+DEBUG: utils.py._read_spdb::
+    Read-in PDB box:
+CellParameters(a = 2.475, b = 2.728, c = 4.884; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = True)
+
+DEBUG: iogro.py.readInMols::
+    Ready for reading GRO file 'inp/peptide.gro' ...
+
+INFO: iogro.py.readInMols::
+    Reading GRO file 'inp/peptide.gro' from line # 0 (file is_open = True)...
+
+DEBUG: iogro.py.readInMols::
+    GRO title: 'generated by VMD, t= 0.000000'
+
+DEBUG: iogro.py.readInMols::
+    Adding new MoleculeSet 'LEU' to the input list, mspec = 3, nmols -> 1
+
+DEBUG: iogro.py.readInMols::
+    In total(2) 1 'PROT1' molecule(s) of 151 atom(s) found ... 
+
+DEBUG: iogro.py.readInMols::
+    Read-in Mmols = 1, Matms = [134, 74, 127, 151], MolNames = ['POPC', 'CHL1', 'PSM', 'PROT1']
+
+INFO: iogro.py.readInMols::
+    File 'inp/peptide.gro' successfully read: lines = 153, natms = 151 -> 486 / 486, frame = 1
+
+DEBUG: functions.py.get_mins::
+    get_mins(0): Min(x) = 3.207 @ [149]
+
+DEBUG: functions.py.get_mins::
+    get_mins(1): Min(y) = 4.462 @ [133]
+
+DEBUG: functions.py.get_mins::
+    get_mins(2): Min(z) = 6.745 @ [75]
+
+DEBUG: functions.py.get_maxs::
+    get_maxs(0): Max(x) = 6.574 @ [0]
+
+DEBUG: functions.py.get_maxs::
+    get_maxs(1): Max(y) = 5.609 @ [47]
+
+DEBUG: functions.py.get_maxs::
+    get_maxs(2): Max(z) = 7.886 @ [11]
+
+DEBUG: functions.py.wrap::
+    function readInMols() took: 0.00299 seconds
+
+INFO: utils.py._read_protein_gro::
+    Read protein input 'inp/peptide.gro' as 'PROT1'
+
+DEBUG: iogro.py.readInMols::
+    Ready for reading GRO file 'inp/peptide2.gro' ...
+
+INFO: iogro.py.readInMols::
+    Reading GRO file 'inp/peptide2.gro' from line # 0 (file is_open = True)...
+
+DEBUG: iogro.py.readInMols::
+    GRO title: 'generated by VMD, t= 0.000000'
+
+DEBUG: iogro.py.readInMols::
+    Adding new MoleculeSet 'ALA' to the input list, mspec = 4, nmols -> 1
+
+DEBUG: iogro.py.readInMols::
+    In total(2) 1 'PROT2' molecule(s) of 41 atom(s) found ... 
+
+DEBUG: iogro.py.readInMols::
+    Read-in Mmols = 1, Matms = [134, 74, 127, 151, 41], MolNames = ['POPC', 'CHL1', 'PSM', 'PROT1', 'PROT2']
+
+INFO: iogro.py.readInMols::
+    File 'inp/peptide2.gro' successfully read: lines = 43, natms = 41 -> 527 / 527, frame = 1
+
+DEBUG: functions.py.get_mins::
+    get_mins(0): Min(x) = 4.932 @ [0]
+
+DEBUG: functions.py.get_mins::
+    get_mins(1): Min(y) = 4.859 @ [26]
+
+DEBUG: functions.py.get_mins::
+    get_mins(2): Min(z) = 6.921 @ [25]
+
+DEBUG: functions.py.get_maxs::
+    get_maxs(0): Max(x) = 6.791 @ [39]
+
+DEBUG: functions.py.get_maxs::
+    get_maxs(1): Max(y) = 5.912 @ [37]
+
+DEBUG: functions.py.get_maxs::
+    get_maxs(2): Max(z) = 7.489 @ [17]
+
+DEBUG: functions.py.wrap::
+    function readInMols() took: 0.00112 seconds
+
+INFO: utils.py._read_protein_gro::
+    Read protein input 'inp/peptide2.gro' as 'PROT2'
+
+INFO: utils.py.generate_shape::
+    Added MoleculeSet => { index: 0, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: None;
+ rcog: None } to the output list of species
+
+INFO: utils.py.generate_shape::
+    Added MoleculeSet => { index: 1, name: 'CHL1', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: None;
+ rcog: None } to the output list of species
+
+INFO: utils.py.generate_shape::
+    Added MoleculeSet => { index: 2, name: 'PSM', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: None;
+ rcog: None } to the output list of species
+
+DEBUG: utils.py.order_species::
+    Read-in [MoleculeSet => { index: 0, name: 'POPC', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] }, MoleculeSet => { index: 1, name: 'CHL1', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] }, MoleculeSet => { index: 2, name: 'PSM', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] }, MoleculeSet => { index: 3, name: 'PROT1', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] }, MoleculeSet => { index: 4, name: 'PROT2', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] }]
+
+DEBUG: utils.py.order_species::
+    Ordered [MoleculeSet => { index: 0, name: 'POPC', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] }, MoleculeSet => { index: 1, name: 'CHL1', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] }, MoleculeSet => { index: 2, name: 'PSM', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] }, MoleculeSet => { index: 3, name: 'PROT1', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] }, MoleculeSet => { index: 4, name: 'PROT2', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] }]
+
+INFO: utils.py.order_species::
+    Read-in M_mols = 5, Mol_Names = ['POPC', 'CHL1', 'PSM', 'PROT1', 'PROT2'], N_mols = [1, 1, 1, 1, 1], N_atms = [134, 74, 127, 151, 41], M_atms = 527
+
+DEBUG: utils.py._backbone_director::
+    The number of mint indices 0 < 5 (number of species read in) - resetting ...
+
+DEBUG: utils.py._backbone_director::
+    The number of mext indices 0 < 5 (number of species read in) - resetting ...
+
+DEBUG: utils.py._backbone_director::
+    Setting molecule 'bone' indices: [130, 70, 123, 150, 40] ... [0, 0, 0, 0, 0] ->  [130, 70, 123, 150, 40] ... [0, 0, 0, 0, 0]
+
+INFO: utils.py.__init__::
+    Initial user-provided output name = None
+
+INFO: utils.py.__init__::
+    Flags: options.must_add_suffixes / shape_sfx / mol_suffixes = True / True / True
+
+INFO: utils.py._construct_shape_suffixes::
+    Suffixes to add to base file name = ['bilayer', 'ns10', 'zs30A', 'prot2', 'alpha0', 'theta90', 'fpcircle']
+
+
+INFO: utils.py._construct_mol_suffixes::
+    res-names suffix = 'POPC-CHL1-PSM'  based on unique names '['POPC', 'CHL1', 'PSM']' ...
+
+INFO: utils.py.__init__::
+    input-based output file name = './YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-150-40_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_fpcircle.gro'
+
+INFO: protolayer.py.make::
+    The given list of fractions: [[0.34, 0.33, 0.33], [0.34, 0.33, 0.33]]
+
+INFO: protolayer.py.make::
+    NOTE: Fractions in leaflet 1: [0.34, 0.33, 0.33]
+
+INFO: protolayer.py.make::
+    Molecules in leaflet 1: [32, 32, 32]
+
+INFO: protolayer.py.make::
+    Fractions in leaflet 2: [0.34, 0.33, 0.33]
+
+INFO: protolayer.py.make::
+    Molecules in leaflet 2: [32, 32, 32]
+
+INFO: utils.py._calc_mols_num::
+    Total number of molecules = 194
+
+INFO: utils.py._calc_mols_num::
+    Molecule distribution = [64, 64, 64, 1, 1]
+
+DEBUG: functions.py.wrap::
+    function refresh() took: 0.07806 seconds
+
+INFO: utils.py.__init__::
+    MolSys resetting mass (a.u.) of all 21632 atoms -> 121681.80939999978 (isMassElems = True)
+
+INFO: protomoleculeset.py.updateRvecs::
+    Skipping 'undo PBC' for molecules in set 'POPC': box = None & isMolSetPBC = False & isMolPBC = False
+
+DEBUG: functions.py.wrap::
+    function updateRvecs() took: 0.02993 seconds
+
+INFO: protomoleculeset.py.updateRvecs::
+    Skipping 'undo PBC' for molecules in set 'CHL1': box = None & isMolSetPBC = False & isMolPBC = False
+
+DEBUG: functions.py.wrap::
+    function updateRvecs() took: 0.01667 seconds
+
+INFO: protomoleculeset.py.updateRvecs::
+    Skipping 'undo PBC' for molecules in set 'PSM': box = None & isMolSetPBC = False & isMolPBC = False
+
+DEBUG: functions.py.wrap::
+    function updateRvecs() took: 0.02825 seconds
+
+INFO: protomoleculeset.py.updateRvecs::
+    Skipping 'undo PBC' for molecules in set 'PROT1': box = None & isMolSetPBC = False & isMolPBC = False
+
+DEBUG: functions.py.wrap::
+    function updateRvecs() took: 0.00058 seconds
+
+INFO: protomoleculeset.py.updateRvecs::
+    Skipping 'undo PBC' for molecules in set 'PROT2': box = None & isMolSetPBC = False & isMolPBC = False
+
+DEBUG: functions.py.wrap::
+    function updateRvecs() took: 0.00019 seconds
+
+DEBUG: functions.py.wrap::
+    function updateRvecs() took: 0.07581 seconds
+
+INFO: utils.py.place::
+    MolSys initial Rcom = Vec3[2.73745038, 2.76289488, 0.00021558]
+
+INFO: utils.py.place::
+    MolSys initial Rcog = Vec3[2.75580626, 2.75135134, 0.00221755]
+
+DEBUG: protomolecularsystem.py.getDims::
+    min_xyz, min_ids = [-0.5334920258372158, -0.18051539031108155, -1.7087665086538544] @ (4377, 13352, 4302)
+
+DEBUG: protomolecularsystem.py.getDims::
+    max_xyz, max_ids = [6.033492025837216, 5.680515390311082, 1.7309420165115221] @ (3707, 17924, 21589)
+
+INFO: utils.py._move_structure::
+    MolSys cbox before solvbuffer = [6.56698405 5.86103078 3.43970853]
+
+INFO: utils.py._move_structure::
+    MolSys cbox after solvbuffer = [5.         5.         4.43970853]
+
+INFO: protomoleculeset.py.updateRvecs::
+    Undoing PBC for molecules in set 'POPC': box = [5.         5.         4.43970853] & isMolSetPBC = False & isMolPBC = True
+
+DEBUG: functions.py.wrap::
+    function updateRvecs() took: 0.11920 seconds
+
+INFO: protomoleculeset.py.updateRvecs::
+    Undoing PBC for molecules in set 'CHL1': box = [5.         5.         4.43970853] & isMolSetPBC = False & isMolPBC = True
+
+DEBUG: functions.py.wrap::
+    function updateRvecs() took: 0.06607 seconds
+
+INFO: protomoleculeset.py.updateRvecs::
+    Undoing PBC for molecules in set 'PSM': box = [5.         5.         4.43970853] & isMolSetPBC = False & isMolPBC = True
+
+DEBUG: functions.py.wrap::
+    function updateRvecs() took: 0.11220 seconds
+
+INFO: protomoleculeset.py.updateRvecs::
+    Undoing PBC for molecules in set 'PROT1': box = [5.         5.         4.43970853] & isMolSetPBC = False & isMolPBC = True
+
+DEBUG: functions.py.wrap::
+    function updateRvecs() took: 0.00229 seconds
+
+INFO: protomoleculeset.py.updateRvecs::
+    Undoing PBC for molecules in set 'PROT2': box = [5.         5.         4.43970853] & isMolSetPBC = False & isMolPBC = True
+
+DEBUG: functions.py.wrap::
+    function updateRvecs() took: 0.00073 seconds
+
+DEBUG: functions.py.wrap::
+    function updateRvecs() took: 0.30073 seconds
+
+INFO: utils.py._move_structure::
+    MolSys *PBC* Rcom = Vec3[-0.03466367, -0.08305176, 0.00021558]
+
+INFO: utils.py._move_structure::
+    MolSys *PBC* Rcog = Vec3[-0.88481874, -0.87364866, 0.00221755]
+
+INFO: utils.py._move_structure::
+    MolSys rcob = [2.75, 2.75, 0.011087753928833877]
+    MolSys hbox = [2.5        2.5        2.21985426]
+    MolSys orig = [2.5        2.5        2.21985426] + [0.0, 0.0, 0.0]
+
+INFO: utils.py._move_structure::
+    MolSys placing structure COG Vec3[2.75580626, 2.75135134, 0.00221755] at [2.5        2.5        2.21985426] ...
+
+INFO: protomoleculeset.py.updateRvecs::
+    Undoing PBC for molecules in set 'POPC': box = [5.         5.         4.43970853] & isMolSetPBC = False & isMolPBC = True
+
+DEBUG: functions.py.wrap::
+    function updateRvecs() took: 0.11933 seconds
+
+INFO: protomoleculeset.py.updateRvecs::
+    Undoing PBC for molecules in set 'CHL1': box = [5.         5.         4.43970853] & isMolSetPBC = False & isMolPBC = True
+
+DEBUG: functions.py.wrap::
+    function updateRvecs() took: 0.18048 seconds
+
+INFO: protomoleculeset.py.updateRvecs::
+    Undoing PBC for molecules in set 'PSM': box = [5.         5.         4.43970853] & isMolSetPBC = False & isMolPBC = True
+
+DEBUG: functions.py.wrap::
+    function updateRvecs() took: 0.11591 seconds
+
+INFO: protomoleculeset.py.updateRvecs::
+    Undoing PBC for molecules in set 'PROT1': box = [5.         5.         4.43970853] & isMolSetPBC = False & isMolPBC = True
+
+DEBUG: functions.py.wrap::
+    function updateRvecs() took: 0.00240 seconds
+
+INFO: protomoleculeset.py.updateRvecs::
+    Undoing PBC for molecules in set 'PROT2': box = [5.         5.         4.43970853] & isMolSetPBC = False & isMolPBC = True
+
+DEBUG: functions.py.wrap::
+    function updateRvecs() took: 0.00075 seconds
+
+DEBUG: functions.py.wrap::
+    function updateRvecs() took: 0.41917 seconds
+
+DEBUG: utils.py._move_structure::
+    MolSys *PBC* Rcom = Vec3[-0.01835589, 0.01154353, -0.00200197]
+
+DEBUG: utils.py._move_structure::
+    MolSys *PBC* Rcog = Vec3[0.0, -0.0, 0.0]
+
+DEBUG: utils.py._move_structure::
+    MolSys final Rcob = Vec3[2.49419374, 2.49864866, 2.22872447]
+
+DEBUG: utils.py._move_structure::
+    MolSys final Rcom = Vec3[2.48164411, 2.51154353, 2.21785229]
+
+DEBUG: utils.py._move_structure::
+    MolSys final Rcog = Vec3[2.5, 2.5, 2.21985426]
+
+DEBUG: utils.py._move_structure::
+    MolSys cell after solvbuffer = 
+CellParameters(a = 5.0, b = 5.0, c = 4.44; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = True)
+
+DEBUG: iogro.py.writeOutMols::
+    Ready for writing GRO file './YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-150-40_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_fpcircle.gro' ...
+
+INFO: iogro.py.writeOutMols::
+    Writing GRO file './YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-150-40_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_fpcircle.gro' from line # 0 with 21632 atoms in total ...
+
+DEBUG: iogro.py.writeOutMols::
+    Writing molecule '1POPC' into GRO file './YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-150-40_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_fpcircle.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    Appending molecule '2POPC' to file './YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-150-40_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_fpcircle.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    Appending molecule '3POPC' to file './YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-150-40_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_fpcircle.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    Appending molecule '4POPC' to file './YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-150-40_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_fpcircle.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    Appending molecule '5POPC' to file './YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-150-40_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_fpcircle.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    Appending molecule '6POPC' to file './YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-150-40_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_fpcircle.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    Appending molecule '7POPC' to file './YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-150-40_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_fpcircle.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    Appending molecule '8POPC' to file './YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-150-40_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_fpcircle.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    Appending molecule '9POPC' to file './YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-150-40_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_fpcircle.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    Appending molecule '10POPC' to file './YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-150-40_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_fpcircle.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    Appending molecule '20POPC' to file './YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-150-40_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_fpcircle.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    Appending molecule '30POPC' to file './YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-150-40_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_fpcircle.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    Appending molecule '40POPC' to file './YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-150-40_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_fpcircle.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    Appending molecule '50POPC' to file './YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-150-40_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_fpcircle.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    Appending molecule '60POPC' to file './YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-150-40_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_fpcircle.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    Appending molecule '70CHL1' to file './YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-150-40_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_fpcircle.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    Appending molecule '80CHL1' to file './YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-150-40_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_fpcircle.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    Appending molecule '90CHL1' to file './YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-150-40_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_fpcircle.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    Appending molecule '100CHL1' to file './YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-150-40_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_fpcircle.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    Appending molecule '194PROT2' to file './YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-150-40_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_fpcircle.gro' ...
+
+DEBUG: iogro.py.writeOutMols::
+    File './YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-150-40_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_fpcircle.gro' successfully written: lines = 21635, nmols = 194, natms = 21632 / 21632
+
+DEBUG: functions.py.wrap::
+    function writeOutMols() took: 0.63102 seconds

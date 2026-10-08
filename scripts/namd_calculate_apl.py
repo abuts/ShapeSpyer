@@ -1,17 +1,33 @@
 #!/usr/bin/env python3
-"""Calculate area per lipid from a variable-cell DCD trajectory."""
+"""Calculate area per lipid from a variable-cell DCD trajectory.
+
+The command-line options follow the conventions used by the other shapespyer
+analysis tools, ana-trajectory in particular: -i/--inp for the trajectory,
+-r/--ref for the reference structure, -o/--out for the output, and
+-b/--begin, -e/--end, -q/--freq to select the frames to analyse.
+
+Both --begin and --end are *inclusive* frame indices, so '-b 10 -e 19' reads
+ten frames. This differs from the exclusive 'stop' taken by calculate_apl()
+below, which keeps Python slice semantics for callers using it as a library;
+the two are reconciled in main().
+"""
 
 from __future__ import annotations
 
 import argparse
 import csv
 import json
+import logging
+import os
+import sys
 from collections import Counter
 from pathlib import Path
 
 import mdtraj as md
 import numpy as np
 
+from shapes.basics.help import beauty
+from shapes.basics.utils import LogConfiguration
 from shapes.ioports.iotraj import DCDTrajectory
 
 
@@ -495,28 +511,77 @@ def save_results(
     return csv_path, json_path
 
 
-def parse_args() -> argparse.Namespace:
+def frame_stop(
+    begin: int,
+    end: int | None,
+    freq: int,
+) -> int | None:
+    """Validate a --begin/--end/--freq window and return an exclusive stop.
+
+    The command line takes an inclusive last frame, which is what the other
+    shapespyer analysis tools do, whereas calculate_apl() slices the trajectory
+    and so wants a Python-style exclusive bound. The conversion is done here so
+    that the error messages name the options the user actually typed.
+    """
+    if begin < 0:
+        raise ValueError(
+            f"--begin ({begin}) must be zero or greater."
+        )
+
+    if freq <= 0:
+        raise ValueError(
+            f"--freq ({freq}) must be a positive integer."
+        )
+
+    if end is None:
+        return None
+
+    if end < begin:
+        raise ValueError(
+            f"--end ({end}) must not be smaller than --begin ({begin})."
+        )
+
+    return end + 1
+
+
+def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     """Parse command-line options."""
+    if argv is None:
+        argv = sys.argv
+
+    sname = os.path.basename(argv[0])
+
+    tb = beauty()
+
     parser = argparse.ArgumentParser(
-        prog="shapespyer-apl",
+        prog=sname,
+        usage=tb.BOLD
+              + sname
+              + " [-v] -i <INP> -r <REF> (-n <NLIPS> | -l <LNAMES>)"
+                " [-o <OUT>] [-b <BEGIN>] [-e <END>] [-q <FREQ>] [extra options]"
+              + tb.END,
         description=(
             "Calculate area per lipid from a variable-cell "
             "NAMD DCD trajectory."
         ),
+        epilog="End of help (nothing done)",
     )
 
     parser.add_argument(
-        "-d",
-        "--dcd",
-        required=True,
-        help="Input DCD trajectory.",
+        "-v", "--verbose", action="store_true",
+        help="Enable verbose output for debugging"
     )
 
     parser.add_argument(
-        "-r",
-        "--reference",
+        "-i", "--inp",
         required=True,
-        help="Reference PDB or GRO file.",
+        help="Path to the input trajectory file (*.dcd)"
+    )
+
+    parser.add_argument(
+        "-r", "--ref",
+        required=True,
+        help="Path to the reference structure file (*.gro|*.pdb)"
     )
 
     lipid_source = parser.add_mutually_exclusive_group(
@@ -524,65 +589,50 @@ def parse_args() -> argparse.Namespace:
     )
 
     lipid_source.add_argument(
-        "-n",
-        "--lipid-count",
+        "-n", "--nlips",
         type=int,
-        help=(
-            "Number of lipids sharing the interfacial area. "
-            "This overrides automatic residue counting."
-        ),
+        help="Number of lipids sharing the interfacial area; "
+             "overrides automatic residue counting"
     )
 
     lipid_source.add_argument(
-        "--lipid-resname",
+        "-l", "--lnames",
         nargs="+",
-        help=(
-            "Automatically count lipid residues with these "
-            "names in the reference structure."
-        ),
+        help="List of lipid residue names to count in the reference structure"
     )
 
     parser.add_argument(
-        "--lipid-alias",
+        "--lalias",
         action="append",
         default=[],
         metavar="SPECIES=RESNAME",
-        help=(
-            "Map a molecular species to one representative "
-            "residue, for example LPS=ECLI. May be repeated."
-        ),
+        help="Map a molecular species to one representative residue, "
+             "e.g. LPS=ECLI; may be repeated"
     )
 
     parser.add_argument(
-        "--start",
-        type=int,
-        default=0,
-        help="First frame index; default: 0.",
+        "-b", "--begin", type=int, default=0,
+        help="Index of first frame to take from trajectory (inclusive) {0*}"
     )
 
     parser.add_argument(
-        "--stop",
-        type=int,
-        default=None,
-        help="Exclusive final frame index.",
+        "-e", "--end", type=int, default=None,
+        help="Index of last frame to take from trajectory (inclusive) "
+             "{last frame*}"
     )
 
     parser.add_argument(
-        "--stride",
-        type=int,
-        default=1,
-        help="Frame stride; default: 1.",
+        "-q", "--freq", type=int, default=1,
+        help="Frequency of frames taken from trajectory (stride) {1*}"
     )
 
     parser.add_argument(
-        "-o",
-        "--output",
-        default="APL",
-        help="Output directory; default: APL.",
+        "-o", "--out", default="APL",
+        help="Path to the output directory {APL*}"
     )
 
     parser.add_argument(
-        "--geometry",
+        "-g", "--geometry",
         choices=[
             "monolayer",
             "paired-monolayers",
@@ -590,40 +640,63 @@ def parse_args() -> argparse.Namespace:
             "asymmetric-bilayer",
         ],
         default="monolayer",
-        help=(
-            "Membrane geometry. Mixed compositions are "
-            "detected and reported automatically. "
-            "Default: monolayer."
-        ),
+        help="Membrane geometry {monolayer,paired-monolayers,"
+             "symmetric-bilayer,asymmetric-bilayer; 'monolayer'*}; "
+             "mixed compositions are detected and reported automatically"
     )
 
-    return parser.parse_args()
+    return parser.parse_args(argv[1:])
 
 
-def main() -> None:
+def main(argv: list[str] | None = None) -> None:
     """Run the APL calculator."""
-    args = parse_args()
+    # NB: resolved here rather than as a signature default, so that a caller or
+    # a test replacing sys.argv is actually honoured.
+    if argv is None:
+        argv = sys.argv
+
+    if len(argv) - 1 < 1:
+        # print the help page if no arguments are given
+        argv = argv + ["-h"]
+
+    # NB: parsed before the log file is opened, so that '-h' and a rejected
+    # command line do not leave a stray log behind in the working directory.
+    args = parse_args(argv)
+
+    logger = LogConfiguration(file_name="namd-calculate-apl.log").logger
+
+    log_config = LogConfiguration()
+    if args.verbose:
+        log_config.set_console_level(logging.WARNING)
+        log_config.set_file_level(logging.DEBUG)
+        logger.info("Verbose mode is ON (DEBUG level)")
+    else:
+        log_config.set_console_level(logging.ERROR)
+        log_config.set_file_level(logging.INFO)
+        logger.info("Verbose mode is OFF (INFO level)")
+
+    stop = frame_stop(args.begin, args.end, args.freq)
 
     lipid_aliases = parse_lipid_aliases(
-        args.lipid_alias
+        args.lalias
     )
 
     compositions = {}
     total_selected_lipid_count = None
 
-    if args.lipid_count is not None:
+    if args.nlips is not None:
         if args.geometry in {
             "paired-monolayers",
             "asymmetric-bilayer",
         }:
             raise ValueError(
                 f"{args.geometry} analysis requires "
-                "--lipid-resname so upper and lower layer "
+                "--lnames so upper and lower layer "
                 "counts can be determined separately."
             )
 
         region_counts = {
-            "system": args.lipid_count,
+            "system": args.nlips,
         }
 
         lipid_count_source = "command_line"
@@ -631,19 +704,19 @@ def main() -> None:
 
         print(
             f"Lipids used for APL: "
-            f"{args.lipid_count}"
+            f"{args.nlips}"
         )
     else:
 
         lipids = identify_lipids(
-            args.reference,
-            args.lipid_resname,
+            args.ref,
+            args.lnames,
             lipid_aliases=lipid_aliases,
         )
 
         total_selected_lipid_count = len(lipids)
         lipid_count_source = "reference_structure"
-        lipid_resnames = args.lipid_resname
+        lipid_resnames = args.lnames
 
         if args.geometry == "monolayer":
             region_counts = {
@@ -720,7 +793,7 @@ def main() -> None:
             )
 
     trajectory = DCDTrajectory(
-        fpath=args.dcd,
+        fpath=args.inp,
         mode="r",
     )
 
@@ -731,9 +804,9 @@ def main() -> None:
             results = calculate_apl(
                 trajectory,
                 lipid_count=lipid_count,
-                start=args.start,
-                stop=args.stop,
-                stride=args.stride,
+                start=args.begin,
+                stop=stop,
+                stride=args.freq,
             )
 
             if args.geometry == "symmetric-bilayer":
@@ -763,11 +836,17 @@ def main() -> None:
             "lipid_resnames": lipid_resnames,
             "lipid_aliases": lipid_aliases,
             "composition": compositions,
+            # recorded as typed on the command line, i.e. --end inclusive
+            "frame_selection": {
+                "begin": args.begin,
+                "end": args.end,
+                "freq": args.freq,
+            },
         }
 
         csv_path, json_path = save_results(
             results_by_region,
-            output_directory=args.output,
+            output_directory=args.out,
             metadata=metadata,
         )
     finally:

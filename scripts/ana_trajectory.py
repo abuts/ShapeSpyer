@@ -903,7 +903,7 @@ def main(argv: list[str]=sys.argv):
             #if float(args.wdmax) > 6.0:
             if float(args.wdmax) > 0.6:
                 raise Exception("\nERROR: wdmax cannot be set > 0.6 nm (6.0 A)")
-            if len(wname) < 2:
+            if args.cg and args.out and len(wname) < 2:
                 raise Exception("\nERROR: You must provide at least two "
                                 " water residue names for coarse-graining!")
             wpars = {"name": wname,

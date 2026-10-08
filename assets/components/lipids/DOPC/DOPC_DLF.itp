@@ -8,7 +8,7 @@
 
 [ moleculetype ]
 ; name    nrexcl
-X    3
+DOPC      3
 
 [ atoms ]
 ; nr   type   resnr   residu    atom    cgnr    charge    mass

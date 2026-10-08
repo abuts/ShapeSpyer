@@ -1,0 +1,23 @@
+
+==============
+  DCD header
+--------------
+dcd type     = CORD
+dcd # frames = 10 (505520 bytes each)
+dcd 1st step = 1000
+dcd # stride = 1000
+dcd fin step = 10000
+dcd # steps  = 0 9000
+dcd timestep = 0.02045483 -> 0.020454829558730125
+--------------
+dcd var cell = 1  (1 = CHARMM unit cell blocks present)
+--------------
+dcd # titles = 2
+dcd title  1 = 'REMARKS FILENAME=min.dcd CREATED BY NAMD                                        '
+dcd title  2 = 'REMARKS DATE: 05/07/25 CREATED BY USER: scarf232                                '
+creator vers = 24 (> 0 for CHARMM 22+ or NAMD 2.5+)
+--------------
+total atoms  = 42120
+fixed atoms  = 0
+==============
+

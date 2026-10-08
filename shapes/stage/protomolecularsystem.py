@@ -772,8 +772,8 @@ class MolecularSystem(object):
         # elems_csl = dict( D=6.674, H=-3.741, C=6.648, N=9.360, O=5.805, P=5.130, S=2.847 )
         # elems_sld = dict( D=2.823, H=-1.582, C=7.000, N=3.252, O=2.491, P=1.815, S=1.107 )
 
-        cgw_ecsl = dict(W=-6.708, WF=-6.708, WCG=-6.708, O4H8=-6.708)
-        cgw_mass = dict(W=72.0, WF=72.0, WCG=72.0, O4H8=72.0)
+        cgw_ecsl = dict(W=-6.708, WF=-6.708, WCG=-6.708, WCGB=-6.708, WM4=-6.708, WMP=-6.708, WMP4=-6.708, O4H8=-6.708)
+        cgw_mass = dict(W=72.0, WF=72.0, WCG=72.0, WCGB=72.0, WM4=72.0, WMP=72.0, WMP4=72.0, O4H8=72.0)
 
         elems_csl = Chemistry.ecsl
         elems_sld = Chemistry.esld
@@ -929,13 +929,22 @@ class MolecularSystem(object):
         )
 
         # stime = time.time()
-        atms, axyz, anms, amol = zip(*[
-            (a, (a.getRvec()-vorg).arr3(), a.getName(), a.getName()[0] + '_' + mol.name) 
-                for molset in self.items 
-                    for mol in molset.items 
-                        for a in mol.items 
-                            if mol.name in clist
-            ])
+        if is_cg:
+            atms, axyz, anms, amol = zip(*[
+                (a, (a.getRvec()-vorg).arr3(), a.getName(), a.getName() + '_' + mol.name) 
+                    for molset in self.items 
+                        for mol in molset.items 
+                            for a in mol.items 
+                                if mol.name in clist
+                ])
+        else:
+            atms, axyz, anms, amol = zip(*[
+                (a, (a.getRvec()-vorg).arr3(), a.getName(), a.getName()[0] + '_' + mol.name) 
+                    for molset in self.items 
+                        for mol in molset.items 
+                            for a in mol.items 
+                                if mol.name in clist
+                ])
         
         # if is_zden:
         #     axyz += vecz_mid.arr3()
@@ -957,6 +966,8 @@ class MolecularSystem(object):
         aother = []
         nother = []
         if is_cg:
+            # AB: with a single residue use mol-atoms only
+            # if len(clist) > 1:
             for ia, aname in enumerate(anms):
                 atmlist = [hatm[0][0] for hatm in halst]
                 if aname in atmlist:
@@ -975,7 +986,6 @@ class MolecularSystem(object):
                     ibin = i_bin(axyz[ia], dbin, is_zden) - ibin0
                     if -1 < ibin < nbins:
                         halst[-1][1][ibin] = 1.0
-            
             for ia, aname in enumerate(amol):
                 atmlist = [hatm[0][0] for hatm in hmlst]
                 if aname in atmlist:
@@ -994,8 +1004,14 @@ class MolecularSystem(object):
                     ibin = i_bin(axyz[ia], dbin, is_zden) - ibin0
                     if -1 < ibin < nbins:
                         hmlst[-1][1][ibin] = 1.0
+            
+            #AB: DEBUG
+            #print(f"\nCG route: halst = \n{halst}\n")
+            #print(f"\nCG route: hmlst = \n{hmlst}\n")
             halst.extend(hmlst)
         else:
+            # AB: with a single residue use mol-atoms only
+            # if len(clist) > 1:
             for ia, aname in enumerate(amol):
                 atmlist = [hatm[0][0] for hatm in hmlst]
                 if aname in atmlist:
@@ -1013,7 +1029,6 @@ class MolecularSystem(object):
                     ibin = i_bin(axyz[ia], dbin, is_zden) - ibin0
                     if -1 < ibin < nbins:
                         hmlst[-1][1][ibin] = 1.0
-
             mprev = ""
             for ia, aname in enumerate(anms):
                 atmlist = [hatm[0][0] for hatm in halst]
@@ -1324,7 +1339,12 @@ class MolecularSystem(object):
             if printM:
                 np.savetxt(bname + '_' + sz + 'mden_UAGRS.dat',
                             np.column_stack((drange, histMGA+0.0)), fmt='%-0.3f %10.7f')
-        
+
+        #AB: DEBUG: 
+        #print(f"\nhalst = \n{halst}\n")
+        #print(f"\nelems_csl = {elems_csl}\n")
+        #print(f"\nelem_mass = {elem_mass}\n")
+                
         # print(f"Densities(): Store histograms for atoms {halst[0]} ({checkA}) ...")
         if any(checkA):  # AB: Atom contributions
             natot = 0

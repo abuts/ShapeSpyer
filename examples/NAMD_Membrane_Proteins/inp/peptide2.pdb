@@ -1,3 +1,6 @@
+HEADER    Test hexapeptide - single molecule coordinates
+REMARK    ALA-ALA-GLU-MET-THR-VAL, residues 22-27, 82 atoms.
+REMARK    Insertion probe for the NAMD membrane-protein examples.
 CRYST1  100.000  100.000  120.000  90.00  90.00  90.00 P 1
 ATOM      1  N   ALA    22      49.320  48.768  72.014  1.00  0.00           N  
 ATOM      2  CA  ALA    22      49.996  50.062  72.014  1.00  0.00           C  

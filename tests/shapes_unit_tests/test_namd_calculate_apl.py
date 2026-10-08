@@ -5,11 +5,12 @@ from types import SimpleNamespace
 import numpy as np
 import pytest
 
-import scripts.calculate_apl as apl_module
-from scripts.calculate_apl import (
+import scripts.namd_calculate_apl as apl_module
+from scripts.namd_calculate_apl import (
     calculate_apl,
     calculate_component_apl,
     count_lipids,
+    frame_stop,
     identify_lipids,
     leaflet_composition,
     parse_args,
@@ -455,12 +456,12 @@ def test_parse_args_accepts_paired_monolayers(
         sys,
         "argv",
         [
-            "shapespyer-apl",
-            "--dcd",
+            "namd-calculate-apl",
+            "--inp",
             "trajectory.dcd",
-            "--reference",
+            "--ref",
             "system.pdb",
-            "--lipid-resname",
+            "--lnames",
             "DSPC",
             "--geometry",
             "paired-monolayers",
@@ -470,7 +471,120 @@ def test_parse_args_accepts_paired_monolayers(
     args = parse_args()
 
     assert args.geometry == "paired-monolayers"
-    assert args.lipid_resname == ["DSPC"]
+    assert args.lnames == ["DSPC"]
+
+
+def test_parse_args_short_flags_and_frame_defaults() -> None:
+    args = parse_args(
+        [
+            "namd-calculate-apl",
+            "-i",
+            "trajectory.dcd",
+            "-r",
+            "system.pdb",
+            "-n",
+            "64",
+            "-b",
+            "10",
+            "-e",
+            "19",
+            "-q",
+            "2",
+            "-o",
+            "results",
+        ],
+    )
+
+    assert args.inp == "trajectory.dcd"
+    assert args.ref == "system.pdb"
+    assert args.nlips == 64
+    assert args.begin == 10
+    assert args.end == 19
+    assert args.freq == 2
+    assert args.out == "results"
+    assert args.geometry == "monolayer"
+    assert args.verbose is False
+
+
+def test_parse_args_frame_window_defaults_to_whole_trajectory() -> None:
+    args = parse_args(
+        [
+            "namd-calculate-apl",
+            "-i",
+            "trajectory.dcd",
+            "-r",
+            "system.pdb",
+            "-n",
+            "64",
+        ],
+    )
+
+    assert args.begin == 0
+    assert args.end is None
+    assert args.freq == 1
+
+
+def test_frame_stop_converts_inclusive_end_to_exclusive() -> None:
+    # '-b 10 -e 19' must select ten frames, so the slice stops at 20
+    assert frame_stop(10, 19, 1) == 20
+
+    # a single frame
+    assert frame_stop(3, 3, 1) == 4
+
+    # no --end means run to the end of the trajectory
+    assert frame_stop(0, None, 1) is None
+
+
+@pytest.mark.parametrize(
+    ("begin", "end", "freq", "expected_message"),
+    [
+        (-1, None, 1, r"--begin"),
+        (0, None, 0, r"--freq"),
+        (0, None, -2, r"--freq"),
+        (10, 9, 1, r"--end"),
+    ],
+)
+def test_frame_stop_rejects_invalid_windows(
+    begin: int,
+    end: int | None,
+    freq: int,
+    expected_message: str,
+) -> None:
+    with pytest.raises(
+        ValueError,
+        match=expected_message,
+    ):
+        frame_stop(begin, end, freq)
+
+
+def test_inclusive_end_selects_expected_frames() -> None:
+    cells = [
+        CellParameters(
+            a=value,
+            b=10.0,
+            c=20.0,
+            stime=float(index),
+        )
+        for index, value in enumerate(
+            [10.0, 12.0, 14.0, 16.0, 18.0]
+        )
+    ]
+
+    trajectory = make_trajectory(cells)
+
+    # '-b 1 -e 3' is three frames, of which the stride keeps the first and last
+    results = calculate_apl(
+        trajectory,
+        lipid_count=2,
+        start=1,
+        stop=frame_stop(1, 3, 2),
+        stride=2,
+    )
+
+    np.testing.assert_array_equal(
+        results["frame"],
+        [1, 3],
+    )
 
 
 def test_pure_system_has_no_component_apl(
@@ -527,23 +641,27 @@ def test_main_adds_component_apl_for_mixed_monolayer(
     monkeypatch: pytest.MonkeyPatch,
     tmp_path,
 ) -> None:
+    # main() opens a log file in the working directory, so keep it out of the repo
+    monkeypatch.chdir(tmp_path)
+
     args = SimpleNamespace(
-        dcd="trajectory.dcd",
-        reference="system.pdb",
-        lipid_count=None,
-        lipid_resname=["DPPC", "LPS"],
-        lipid_alias=[],
-        start=0,
-        stop=None,
-        stride=1,
-        output=str(tmp_path),
+        verbose=False,
+        inp="trajectory.dcd",
+        ref="system.pdb",
+        nlips=None,
+        lnames=["DPPC", "LPS"],
+        lalias=[],
+        begin=0,
+        end=None,
+        freq=1,
+        out=str(tmp_path),
         geometry="monolayer",
     )
 
     monkeypatch.setattr(
         apl_module,
         "parse_args",
-        lambda: args,
+        lambda *_args, **_kwargs: args,
     )
 
     lipids = [

@@ -9,4 +9,4 @@ BRA	     1
 
 [ atoms ]
 ; nr	type	resnr	residu	atom	cgnr	charge	mass
-     1        BRA      1      BRA    B        1    -1.000000    79.9040   ; qtot -1.000
+     1        BRA      1      BRA    BRA      1    -1.000000    79.9040   ; qtot -1.000

@@ -27,7 +27,6 @@ import numpy as np
 from shapes.basics.defaults import (
     FWAV,
     NL_INDENT,
-    SPDB,
     Defaults,
     Fill,
     Origin,
@@ -325,6 +324,8 @@ class WriterHandler:
         return suffixes
 
     def update_nmr_suffix(self, mols: int):
+        if not self.opts.output.must_add_shape_sfx:
+            return
         # AB: no need to use extra suffix for the fill method
         # AB: since it's encoded in nmr/nmx/nmf suffix
         # if self.opts.shape.fill is Fill.RINGS0:
@@ -351,6 +352,8 @@ class WriterHandler:
         )
 
     def update_rmin_suffix(self, new_rmin: float, rmin0: float):
+        if not self.opts.output.must_add_shape_sfx:
+            return
         if (
             abs(new_rmin - rmin0) > TINY
             and self.opts.shape.lring < self.opts.shape.MINIMUM_LRING
@@ -962,7 +965,7 @@ class Generator:
                 nonprotein_mols_in.append(molset)
 
         slen = -1
-        if self.opts.output.ext == SPDB:
+        if self.opts.output.is_pdb:
             slen = 4
 
         mols_inp = []

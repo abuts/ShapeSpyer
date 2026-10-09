@@ -1541,7 +1541,7 @@ class OutputOptions:
 
     @property
     def has_config_prefix(self) -> bool:
-        return self.base[:6] == "CONFIG" if self.base else False
+        return self._base[:6] == "CONFIG" if self._base else False
 
     @property
     def must_add_suffixes(self) -> bool:
@@ -1554,15 +1554,15 @@ class OutputOptions:
 
     @property
     def is_gro(self) -> bool:
-        return self.ext == SGRO
+        return self._ext == SGRO
 
     @property
     def is_xyz(self) -> bool:
-        return self.ext == SXYZ
+        return self._ext == SXYZ
 
     @property
     def is_pdb(self) -> bool:
-        return self.ext == SPDB
+        return self._ext == SPDB
 
 
 class DensityOptions:

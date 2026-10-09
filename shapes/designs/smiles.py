@@ -29,7 +29,6 @@ __author__ = "Andrey Brukhno"
 # numpy.set_printoptions(threshold=sys.maxsize)
 import logging
 import re  # , os, yaml
-import sys
 from math import cos, sin, sqrt  # , acos
 
 # import importlib.util
@@ -66,20 +65,16 @@ class smlFile(ioFile):
         # def __init__(self, fname: str, fmode='r', try_open=False):
         super(smlFile, self).__init__(*args, **keys)
         if self._ext != ".sml":
-            logger.error(
-                f"Wrong extension '{self._ext}' for Smiles file "
-                f"'{self._fname}' - FULL STOP!!!"
-            )
-            sys.exit(1)
+            err_msg = f"Wrong extension '{self._ext}' for Smiles file '{self._fname}'"
+            logger.error(err_msg)
+            raise ValueError(err_msg)
         self._lnum = 0
         self._lfrm = 0
         self._remark = ""
         if self._fmode not in ["r", "w", "a"]:
-            logger.error(
-                f"Oops! Unkown mode '{self._fmode}' "
-                f"for file '{self._fname}' - FULL STOP!!!"
-            )
-            sys.exit(1)
+            err_msg = f"Oops! Unkown mode '{self._fmode}' for file '{self._fname}'"
+            logger.error(err_msg)
+            raise ValueError(err_msg)
 
     def readInSmiles(self,
         rems: list | None = None,
@@ -128,9 +123,11 @@ class smlFile(ioFile):
 
         Raises
         ------
-        SystemExit
-            If file is not in read mode, file handle is invalid, or no
-            matching molecules are found.
+        ValueError
+            If file is not in read mode, no matching molecules are found, or the
+            file ends before the SMILES strings.
+        RuntimeError
+            If file handle is invalid.
 
         Notes
         -----
@@ -151,15 +148,14 @@ class smlFile(ioFile):
             self.open(fmode="r")
             logger.info(f"Ready for reading Smiles file '{self._fname}' ...")
         if not self.is_rmode():
-            logger.error(
-                f"Oops! Wrong mode '{self._fmode}' "
-                f"(file in rmode = {self._is_rmode}) for reading file "
-                f"'{self._fname}' - FULL STOP!!!"
-            )
-            sys.exit(1)
+            err_msg = (f"Oops! Wrong mode '{self._fmode}' (file in rmode = {self._is_rmode}) "
+                       f"for reading file '{self._fname}'")
+            logger.error(err_msg)
+            raise ValueError(err_msg)
         if self._fio is None:
-            logger.error("_fio attribute was not defined")
-            sys.exit(1)
+            err_msg = f"_fio attribute was not defined for file '{self._fname}'"
+            logger.error(err_msg)
+            raise RuntimeError(err_msg)
         logger.info(
             f"Reading Smiles file '{self._fname}' "
             f"from line # {str(self._lnum)} (file is_open = {self.is_open()})..."
@@ -337,12 +333,10 @@ class smlFile(ioFile):
                     f"Msmiles = {str(mmols)}, MolNames = {str(molnm)}"
                 )
             else:
-                logger.error(
-                    f"Read-in Mmols = {str(mfound)}, "
-                    f"no molecule name in {smlnames} with index(ices) in "
-                    f"{str(smlids)} found - FULL STOP!!!"
-                )
-                sys.exit(2)
+                err_msg = (f"Read-in Mmols = {str(mfound)}, no molecule name in {smlnames} "
+                           f"with index(ices) in {str(smlids)} found in '{self._fname}'")
+                logger.error(err_msg)
+                raise ValueError(err_msg)
 
             line = self._fio.readline().rstrip()
             lbox = line.split()
@@ -358,11 +352,10 @@ class smlFile(ioFile):
             #    sys.exit(4)
         else:  # self._lnum != nrems+1
             ierr = 1
-            logger.error(
-                f"Oops! Unexpected EOF or empty line in '{self._fname}' "
-                f"(line {str(self._lnum + 1)}) - FULL STOP!!!"
-            )
-            sys.exit(4)
+            err_msg = (f"Oops! Unexpected EOF or empty line in '{self._fname}' "
+                       f"(line {str(self._lnum + 1)})")
+            logger.error(err_msg)
+            raise ValueError(err_msg)
 
         # natms = len([a for mset in mols for mol in mset.items for a in mol.items])
         # if matms != natms:
@@ -489,7 +482,7 @@ class Smiles(object):
 
         Raises
         ------
-        SystemExit
+        ValueError
             If a bond symbol is found at invalid position (beginning or end of
             string) or adjacent to invalid characters.
 
@@ -517,11 +510,10 @@ class Smiles(object):
                         ):  # this is not a bond designation but charge sign!
                             ipos = -1
                         elif not sp.isalnum() and sp != "(":
-                            logger.error(
-                                f"Found symbol '{sc}' (not a letter) following '{sp}' "
-                                f"(not allowed) at position {ipos} in SMILES '{self._spc}' - FULL STOP!"
-                            )
-                            sys.exit(-8)
+                            err_msg = (f"Found symbol '{sc}' (not a letter) following '{sp}' "
+                                       f"(not allowed) at position {ipos} in SMILES '{self._spc}'")
+                            logger.error(err_msg)
+                            raise ValueError(err_msg)
                     if ipos > -1:
                         ipc[ic] = ipos + 1
                         ip = -1
@@ -534,11 +526,10 @@ class Smiles(object):
                         else:
                             self.sbonds[ip].append(ipos)
                 elif ipos == 0 or ipos == len(self._spc) - 1:
-                    logger.error(
-                        f"Found symbol '{sc}' at wrong position "
-                        f"{ipos} (beginning or end) in smiles '{self._spc}' - FULL STOP!"
-                    )
-                    sys.exit(-9)
+                    err_msg = (f"Found symbol '{sc}' at wrong position "
+                               f"{ipos} (beginning or end) in smiles '{self._spc}'")
+                    logger.error(err_msg)
+                    raise ValueError(err_msg)
             if nend == len(self.sbonds):
                 break
         return len(self.sbonds)
@@ -566,7 +557,7 @@ class Smiles(object):
 
         Raises
         ------
-        SystemExit
+        ValueError
             If a double bond symbol is found at invalid position (beginning or
             end of string) or adjacent to invalid characters.
 
@@ -585,26 +576,23 @@ class Smiles(object):
             sc = self._criteria[1]
             ip = self._spc.find(sc, ip + 1)
             if ip == 0 or ip == len(self._spc) - 1:
-                logger.error(
-                    f"Found symbol '{sc}' at wrong position "
-                    f"{ip} (beginning or end) in smiles '{self._spc}' - FULL STOP!"
-                )
-                sys.exit(-9)
+                err_msg = (f"Found symbol '{sc}' at wrong position "
+                           f"{ip} (beginning or end) in smiles '{self._spc}'")
+                logger.error(err_msg)
+                raise ValueError(err_msg)
             elif ip > 0:
                 sp = self._spc[ip - 1]
                 sn = self._spc[ip + 1]
                 if not sp.isalnum() and sp not in {"(", ")"}:
-                    logger.error(
-                        f"Found symbol '{sc}' following '{sp}' "
-                        f"(not allowed) at position {ip} in SMILES '{self._spc}' - FULL STOP!"
-                    )
-                    sys.exit(-8)
+                    err_msg = (f"Found symbol '{sc}' following '{sp}' "
+                               f"(not allowed) at position {ip} in SMILES '{self._spc}'")
+                    logger.error(err_msg)
+                    raise ValueError(err_msg)
                 elif not sn.isalnum():
-                    logger.error(
-                        f"Found symbol '{sc}' preceding '{sn}' "
-                        f"(not allowed) at position {ip} in SMILES '{self._spc}' - FULL STOP!"
-                    )
-                    sys.exit(-8)
+                    err_msg = (f"Found symbol '{sc}' preceding '{sn}' "
+                               f"(not allowed) at position {ip} in SMILES '{self._spc}'")
+                    logger.error(err_msg)
+                    raise ValueError(err_msg)
             # if ip == -1:
             else:
                 return len(self.dbonds)
@@ -633,7 +621,7 @@ class Smiles(object):
 
         Raises
         ------
-        SystemExit
+        ValueError
             If a triple bond symbol is found at invalid position (beginning or
             end of string) or adjacent to invalid characters.
 
@@ -652,26 +640,23 @@ class Smiles(object):
             sc = self._criteria[2]
             ip = self._spc.find(sc, ip + 1)
             if ip == 0 or ip == len(self._spc) - 1:
-                logger.error(
-                    f"Found symbol '{sc}' at wrong position "
-                    f"{ip} (beginning or end) in smiles '{self._spc}' - FULL STOP!"
-                )
-                sys.exit(-9)
+                err_msg = (f"Found symbol '{sc}' at wrong position "
+                           f"{ip} (beginning or end) in smiles '{self._spc}'")
+                logger.error(err_msg)
+                raise ValueError(err_msg)
             elif ip > 0:
                 sp = self._spc[ip - 1]
                 sn = self._spc[ip + 1]
                 if not sp.isalnum() and sp != "(":
-                    logger.error(
-                        f"Found symbol '{sc}' following '{sp}' "
-                        f"(not allowed) at position {ip} in SMILES '{self._spc}' - FULL STOP!"
-                    )
-                    sys.exit(-8)
+                    err_msg = (f"Found symbol '{sc}' following '{sp}' "
+                               f"(not allowed) at position {ip} in SMILES '{self._spc}'")
+                    logger.error(err_msg)
+                    raise ValueError(err_msg)
                 elif not sn.isalnum():
-                    logger.error(
-                        f"Found symbol '{sc}' preceding '{sn}' "
-                        f"(not allowed) at position {ip} in SMILES '{self._spc}' - FULL STOP!"
-                    )
-                    sys.exit(-8)
+                    err_msg = (f"Found symbol '{sc}' preceding '{sn}' "
+                               f"(not allowed) at position {ip} in SMILES '{self._spc}'")
+                    logger.error(err_msg)
+                    raise ValueError(err_msg)
             # if ip == -1:
             else:
                 return len(self.tbonds)
@@ -700,7 +685,7 @@ class Smiles(object):
 
         Raises
         ------
-        SystemExit
+        ValueError
             If a quadruple bond symbol is found at invalid position (beginning or
             end of string) or adjacent to invalid characters.
 
@@ -719,26 +704,23 @@ class Smiles(object):
             sc = self._criteria[3]
             ip = self._spc.find(sc, ip + 1)
             if ip == 0 or ip == len(self._spc) - 1:
-                logger.error(
-                    f"Found symbol '{sc}' at wrong position "
-                    f"{ip} (beginning or end) in smiles '{self._spc}' - FULL STOP!"
-                )
-                sys.exit(-9)
+                err_msg = (f"Found symbol '{sc}' at wrong position "
+                           f"{ip} (beginning or end) in smiles '{self._spc}'")
+                logger.error(err_msg)
+                raise ValueError(err_msg)
             elif ip > 0:
                 sp = self._spc[ip - 1]
                 sn = self._spc[ip + 1]
                 if not sp.isalnum() and sp != "(":
-                    logger.error(
-                        f"Found symbol '{sc}' following '{sp}' "
-                        f"(not allowed) at position {ip} in SMILES '{self._spc}' - FULL STOP!"
-                    )
-                    sys.exit(-8)
+                    err_msg = (f"Found symbol '{sc}' following '{sp}' "
+                               f"(not allowed) at position {ip} in SMILES '{self._spc}'")
+                    logger.error(err_msg)
+                    raise ValueError(err_msg)
                 elif not sn.isalnum():
-                    logger.error(
-                        f"Found symbol '{sc}' preceding '{sn}' "
-                        f"(not allowed) at position {ip} in SMILES '{self._spc}' - FULL STOP!"
-                    )
-                    sys.exit(-8)
+                    err_msg = (f"Found symbol '{sc}' preceding '{sn}' "
+                               f"(not allowed) at position {ip} in SMILES '{self._spc}'")
+                    logger.error(err_msg)
+                    raise ValueError(err_msg)
             # if ip == -1:
             else:
                 return len(self.qbonds)
@@ -814,7 +796,7 @@ class Smiles(object):
 
         Raises
         ------
-        SystemExit
+        ValueError
             If bond type cannot be determined for a valid atom pair.
 
         """
@@ -876,11 +858,10 @@ class Smiles(object):
             brank = Chemistry.btypes["nobond"]
             return
         else:
-            logger.error(
-                f"Could not find a bond of known type "
-                f"for atom pair '{atc[0]} -?- {atn[0]}' ({iac}, {ian}) - FULL STOP!"
-            )
-            sys.exit(-8)
+            err_msg = (f"Could not find a bond of known type "
+                       f"for atom pair '{atc[0]} -?- {atn[0]}' ({iac}, {ian})")
+            logger.error(err_msg)
+            raise ValueError(err_msg)
 
         btype = (
             re.sub(r"[-+]", "", atc[0].upper())
@@ -1058,7 +1039,7 @@ class Smiles(object):
 
         Raises
         ------
-        SystemExit
+        ValueError
             If brackets are mismatched (unequal '[' and ']' counts).
 
         Notes
@@ -1068,7 +1049,6 @@ class Smiles(object):
         - Each element is stored as: [symbol_or_bracketed_string, topology_dict, position].
         - Topology includes empty lists for bonds, branch, rings, runits.
         - Must be called before _parseBonds, _parseBranches, and _parseRings.
-        - Bracket mismatch triggers SystemExit with code 1.
 
         """
         ipb = ips - 1
@@ -1085,12 +1065,9 @@ class Smiles(object):
                 self._criteria[5][1], ipb + 1
             )  # position of closing ']'
             if ipe == -1:
-                logger.error(
-                    "Invalid specs for elements, "
-                    " mismatch in numbers of '[' and ']' - FULL STOP!"
-                )
-                sys.exit(1)
-                break
+                err_msg = "Invalid specs for elements,  mismatch in numbers of '[' and ']'"
+                logger.error(err_msg)
+                raise ValueError(err_msg)
             self.elements.append((self._spc[ipb : ipe + 1], [ipb, ipe]))
             self.atoms.append(
                 [
@@ -1149,12 +1126,9 @@ class Smiles(object):
                 self._criteria[6][0], 0, ipe
             )  # position of opening '('
             if ipb == -1:
-                logger.error(
-                    "Invalid specs for branches, "
-                    " mismatch in numbers of '(' and ')' - FULL STOP!"
-                )
-                sys.exit(1)
-                break
+                err_msg = "Invalid specs for branches,  mismatch in numbers of '(' and ')'"
+                logger.error(err_msg)
+                raise ValueError(err_msg)
             # now find the root element for the branch
             ipc = self._spc.rfind(self._criteria[6][0], 0, ipb + 1)
 
@@ -1245,7 +1219,7 @@ class Smiles(object):
 
         Raises
         ------
-        SystemExit
+        ValueError
             If the SMILES record starts with a digit (invalid SMILES syntax).
 
         Notes
@@ -1264,11 +1238,9 @@ class Smiles(object):
                 logger.info(f"No digit in empty record '{record}'")
                 return []
         if record[0].isdigit():
-            logger.error(
-                f"Invalid SMILES '{record}'; "
-                f"cannot start with a digit - FULL STOP!"
-            )
-            sys.exit(-11)
+            err_msg = f"Invalid SMILES '{record}'; cannot start with a digit"
+            logger.error(err_msg)
+            raise ValueError(err_msg)
 
         self.numbers = [
             [i, c, record[i - 1]] for i, c in enumerate(record) if c.isdigit()
@@ -1530,11 +1502,10 @@ class Smiles(object):
                             self._spc[self.rings[ip][1] : ipos + 1]
                         )
                 elif ipos == 0:
-                    logger.error(
-                        f"Invalid specs for rings - "
-                        f" a ring index {sc} found before any element symbol - FULL STOP!"
-                    )
-                    sys.exit(1)
+                    err_msg = (f"Invalid specs for rings - "
+                               f" a ring index {sc} found before any element symbol")
+                    logger.error(err_msg)
+                    raise ValueError(err_msg)
             if nend == len(self.rings):
                 break
 
@@ -1658,7 +1629,7 @@ class Smiles(object):
 
         Raises
         ------
-        SystemExit
+        ValueError
             If repeat unit syntax is invalid, including:
             - Missing repetition count after closing brace
             - Mismatched curly braces
@@ -1691,37 +1662,30 @@ class Smiles(object):
                 if smile[ipn] not in self._criteria[7]:
                     # scurly = "'}_'"
                     scurly = "'}'"
-                    logger.error(
-                        f"Invalid specs for repeat-units, "
-                        f" missing number of R-units after {scurly} - FULL STOP!"
-                    )
-                    sys.exit(1)
-                    break
+                    err_msg = (f"Invalid specs for repeat-units, "
+                               f" missing number of R-units after {scurly}")
+                    logger.error(err_msg)
+                    raise ValueError(err_msg)
                 while ipn < len(smile) and smile[ipn] in self._criteria[7]:
                     ipn += 1
                 nreps = int(smile[ipe + 1 : ipn])
             else:
                 ipe = -1
                 scurly = "'}'"
-                logger.error(
-                    f"Invalid specs for repeat-units, "
-                    f" missing number of R-units after closing {scurly} - FULL STOP!"
-                )
+                err_msg = (f"Invalid specs for repeat-units, "
+                           f" missing number of R-units after closing {scurly}")
+                logger.error(err_msg)
                 #    logger.error(f"Invalid specs for repeat-units, "
                 #          f" missing '_' (underscore) after closing {scurly} - FULL STOP!")
-                sys.exit(1)
-                break
+                raise ValueError(err_msg)
             ipb = smile.rfind(
                 self._criteria[11][0], 0, ipe
             )  # position of opening '{'
             if ipb == -1:
                 scurly = "'{' and '}'"
-                logger.error(
-                    f"Invalid specs for repeat-units, "
-                    f" mismatch in numbers of {scurly} - FULL STOP!"
-                )
-                sys.exit(1)
-                break
+                err_msg = f"Invalid specs for repeat-units,  mismatch in numbers of {scurly}"
+                logger.error(err_msg)
+                raise ValueError(err_msg)
 
             # now find the root element for the r-unit - original version
             ipc = self._spc.rfind(self._criteria[11][0], 0, ipb + 1)
@@ -1819,7 +1783,6 @@ class Smiles(object):
                 logger.error(
                     f"Inconsistency in bonding of repeat-unit # {ib},"
                     f" check the entry atom index {ibg0} =/= {ibeg} - 1 "
-                    f" - FULL STOP!"
                 )
                 isStop = True
             if self.atoms[ibg0][0].upper() != self.atoms[iend][0].upper():
@@ -1827,7 +1790,6 @@ class Smiles(object):
                     f"Inconsistency in bonding of repeat-unit # {ib},"
                     f" different entry and ending atoms,"
                     f" '{self.atoms[ibg0][0]}' =/= '{self.atoms[iend][0]}' ({ibg0} & {iend})"
-                    f" - FULL STOP!"
                 )
                 isStop = True
             if (
@@ -1839,12 +1801,13 @@ class Smiles(object):
                     f"Inconsistency in bonding of repeat-unit # {ib},"
                     f" different first and follow-up atoms,"
                     f" '{self.atoms[ibeg][0]}' =/= '{self.atoms[iend+1][0]}' ({ibeg} & {iend+1})"
-                    f" - FULL STOP!"
                 )
                 isStop = True
 
         if isStop:
-            sys.exit(0)
+            err_msg = f"Inconsistent repeat-units in SMILES '{self._spc}', see the errors above"
+            logger.error(err_msg)
+            raise ValueError(err_msg)
 
         return len(self.runits)
 
@@ -1870,9 +1833,10 @@ class Smiles(object):
 
         Raises
         ------
-        SystemExit
-            If ``type`` is missing, unrecognised, or if an internal parser
-            encounters an error.
+        ValueError
+            If ``type`` is missing or unrecognised.
+        RuntimeError
+            If ``type`` is a known feature that has no parser.
         """
         if isinstance(type, str):
             if type in self._features:
@@ -1908,19 +1872,17 @@ class Smiles(object):
                     self._parseRunits()
                     return len(self.runits)
                 else:
-                    logger.error(
-                        f"Unknown feature '{type}' (should not happen here!) - FULL STOP!"
-                    )
-                    sys.exit(1)
-                    return -1
+                    err_msg = f"Unknown feature '{type}' (should not happen here!)"
+                    logger.error(err_msg)
+                    raise RuntimeError(err_msg)
             else:
-                logger.error(f"Unrecognised feature '{type}' - FULL STOP!")
-                sys.exit(1)
-                return -1
+                err_msg = f"Unrecognised feature '{type}'"
+                logger.error(err_msg)
+                raise ValueError(err_msg)
         else:
-            logger.error("Missing feature spec in this call - FULL STOP!")
-            sys.exit(1)
-            return -1
+            err_msg = "Missing feature spec in this call"
+            logger.error(err_msg)
+            raise ValueError(err_msg)
 
     # end of _parseProperty()
 
@@ -1958,8 +1920,9 @@ class Smiles(object):
 
         Raises
         ------
-        SystemExit
-            If required SMILES string or name is missing or parsing fails.
+        ValueError
+            If required SMILES string or name is missing, or an atom's bonds don't
+            match its valency.
         """
 
         # class_method = f"{self.__class__.__name__}.getTopology()"
@@ -1970,10 +1933,9 @@ class Smiles(object):
                 logger.debug(f"SMILES molecule name (re)set to '{name}'")
                 self._mol = name
         elif len(self._mol) < 1:
-            logger.error(
-                "No SMILES molecule name given nor set in the object specs!.."
-            )
-            sys.exit(1)
+            err_msg = "No SMILES molecule name given nor set in the object specs!.."
+            logger.error(err_msg)
+            raise ValueError(err_msg)
         if len(smile) > 0:
             if len(self._spc) > 0:
                 logger.info(
@@ -1981,10 +1943,9 @@ class Smiles(object):
                 )
                 self._spc = smile
         elif len(self._spc) < 1:
-            logger.error(
-                "No SMILES string given nor set in the object specs!.."
-            )
-            sys.exit(1)
+            err_msg = "No SMILES string given nor set in the object specs!.."
+            logger.error(err_msg)
+            raise ValueError(err_msg)
 
         if len(self.topology) > 0:  # the topology has been determined already
             return self.topology
@@ -2154,12 +2115,13 @@ class Smiles(object):
 
                     if round(tbonds) + hatoms != valency:  # or hatoms < 0:
                         # if (round(tbonds)+hatoms != valency and valency not in vals ) or hatoms < 0:
-                        logger.error(
-                            f"Inconsistent number of bonds for atom "
-                            f"'{me[0]}' ({mi}) : cbonds + hatoms = {round(tbonds)}({tbonds}) + {hatoms} =?= "
-                            f"{valency} {vals} (its valency); lbonds = {lbonds} - FULL STOP!!!"
+                        err_msg = (
+                            f"Inconsistent number of bonds for atom '{me[0]}' ({mi}) : "
+                            f"cbonds + hatoms = {round(tbonds)}({tbonds}) + {hatoms} =?= "
+                            f"{valency} {vals} (its valency); lbonds = {lbonds}"
                         )
-                        sys.exit(-10)
+                        logger.error(err_msg)
+                        raise ValueError(err_msg)
                     else:
                         logger.debug(
                             f"Check out number of bonds for atom "
@@ -2534,7 +2496,7 @@ class Smiles(object):
 
         Raises
         ------
-        SystemExit
+        ValueError
             If no matching bond entry is found.
         """
         apair = atype + ", " + btype
@@ -2554,11 +2516,9 @@ class Smiles(object):
                 ipair = ip
                 break
         if ipair < 0:
-            logger.error(
-                f"Atom bond '{apair}' with rank = {brank}, "
-                " not found in the bonds table - FULL STOP!"
-            )
-            sys.exit(-10)
+            err_msg = f"Atom bond '{apair}' with rank = {brank},  not found in the bonds table"
+            logger.error(err_msg)
+            raise ValueError(err_msg)
         return ipair
 
     # end of idBondPair()
@@ -2581,7 +2541,7 @@ class Smiles(object):
 
         Raises
         ------
-        SystemExit
+        RuntimeError
             If the specified atom pair is not bonded.
         """
         if ia > ib:
@@ -2594,11 +2554,9 @@ class Smiles(object):
         if ibond > -1:
             brank = self.bonds[ibond][0]
         else:
-            logger.error(
-                f"Bonded pair ({ia},{ib}) "
-                f" not found amongst the molecule bonds - FULL STOP!"
-            )
-            sys.exit(-10)
+            err_msg = f"Bonded pair ({ia},{ib})  not found amongst the molecule bonds"
+            logger.error(err_msg)
+            raise RuntimeError(err_msg)
         return brank
 
     # end of getBondRank()
@@ -2720,22 +2678,19 @@ class Smiles(object):
         isAroma = self.topology[mi][1]["isaroma"]
         if isAroma:
             if mring != 6:
-                logger.error(
-                    f"Atom # {mi} ({nring + 1}) of type '{atype}' "
-                    f"defined as a member of a {mring}-membered aromatic ring "
-                    f"(not allowed) - FULL STOP!"
-                )
-                sys.exit(-12)
+                err_msg = (f"Atom # {mi} ({nring + 1}) of type '{atype}' "
+                           f"defined as a member of a {mring}-membered aromatic ring "
+                           f"(not allowed)")
+                logger.error(err_msg)
+                raise ValueError(err_msg)
         # elif mring == 6:
         #    zsign = 1.0
         #    zflip = 1.0
         elif mring < 3 or mring > 6:
-            logger.error(
-                f"Atom # {mi} ({nring + 1}) of type '{atype}' "
-                f"found to be a member of a {mring}-membered ring (not allowed) "
-                f"- FULL STOP!"
-            )
-            sys.exit(-12)
+            err_msg = (f"Atom # {mi} ({nring + 1}) of type '{atype}' "
+                       f"found to be a member of a {mring}-membered ring (not allowed)")
+            logger.error(err_msg)
+            raise ValueError(err_msg)
         rvecO = Vec3(0.0, 0.0, 0.0)
         rvecP = Vec3(1.0, 0.0, 0.0)
         # for mi in self.rings[ir][1]:
@@ -2828,21 +2783,17 @@ class Smiles(object):
                         Vec3(1.0, 0.0, 0.0),
                     ]
                 else:
-                    logger.error(
-                        f"Atom # {mi} ({nring}) of type '{atype}' "
-                        f"(not 'O') with 2 'primary' bonds is a member of a "
-                        f"{mring}-membered ring (not allowed) "
-                        "- FULL STOP!"
-                    )
-                    sys.exit(-12)
+                    err_msg = (f"Atom # {mi} ({nring}) of type '{atype}' "
+                               f"(not 'O') with 2 'primary' bonds is a member of a "
+                               f"{mring}-membered ring (not allowed)")
+                    logger.error(err_msg)
+                    raise ValueError(err_msg)
             else:
-                logger.error(
-                    f"Atom # {mi} ({nring}) of type '{atype} "
-                    f"found to be a member of a {mring}-membered ring has less"
-                    " than 2 'primary' bonds (not allowed) "
-                    "- FULL STOP!"
-                )
-                sys.exit(-12)
+                err_msg = (f"Atom # {mi} ({nring}) of type '{atype} "
+                           f"found to be a member of a {mring}-membered ring has less"
+                           " than 2 'primary' bonds (not allowed)")
+                logger.error(err_msg)
+                raise ValueError(err_msg)
 
             logger.debug(f"Intermediate  rvecsT = {rvecsT}")
 
@@ -3711,19 +3662,19 @@ class Smiles(object):
                                     f"{allAroma}"
                                 )
                             if not allAroma:
-                                logger.error(
+                                err_msg = (
                                     f"{class_method}: Not all atoms in ring # {iring} "
-                                    f"{self.rings[iring]} are defined as 'aromatic' (not allowed) "
-                                    f"- FULL STOP!"
+                                    f"{self.rings[iring]} are defined as 'aromatic' (not allowed)"
                                 )
-                                sys.exit(-12)
+                                logger.error(err_msg)
+                                raise ValueError(err_msg)
                             elif mring != 6:
-                                logger.error(
+                                err_msg = (
                                     f"Atom # {mi} ({natoms}) defined as "
-                                    f"a member of a {mring}-membered aromatic ring (not allowed) "
-                                    f"- FULL STOP!"
+                                    f"a member of a {mring}-membered aromatic ring (not allowed)"
                                 )
-                                sys.exit(-12)
+                                logger.error(err_msg)
+                                raise ValueError(err_msg)
                             molrings.append(
                                 [iring, ic1, self.genRingC6A(iring)]
                             )
@@ -3746,12 +3697,12 @@ class Smiles(object):
                                 [iring, ic1, self.genRingC5P(iring)]
                             )
                         else:
-                            logger.error(
+                            err_msg = (
                                 f"Atom # {mi} ({natoms}) found to be "
-                                f"a member of a {mring}-membered ring (not supported) "
-                                f"- FULL STOP!"
+                                f"a member of a {mring}-membered ring (not supported)"
                             )
-                            sys.exit(-12)
+                            logger.error(err_msg)
+                            raise ValueError(err_msg)
 
                         isAlign = True
                         ibond = 0
@@ -3924,21 +3875,17 @@ class Smiles(object):
             if mi > 0:
                 if isAlign and (rvecP + rvecB).norm() > TINY:
                     if abs(rvecB[0]) - 1.0 > TINY:
-                        logger.error(
-                            f"Target rvecB = {rvecB} is not X-aligned! "
-                            f"- FULL STOP!"
-                        )
-                        sys.exit(-10)
+                        err_msg = f"Target rvecB = {rvecB} is not X-aligned!"
+                        logger.error(err_msg)
+                        raise RuntimeError(err_msg)
                     rotM = rvecP.getMatrixAligningTo(-rvecB)
                     vec2 = rotM.dot(rvecP)
                     vec1 = rvecP
                     rvecP = Vec3(*vec2)
                     if abs(rvecP[0]) - 1.0 > TINY:
-                        logger.error(
-                            f"Adjusted rvecP = {rvecP} is not X-aligned! "
-                            f"- FULL STOP!"
-                        )
-                        sys.exit(-10)
+                        err_msg = f"Adjusted rvecP = {rvecP} is not X-aligned!"
+                        logger.error(err_msg)
+                        raise RuntimeError(err_msg)
                     logger.debug(
                         f"Adjusting rvecP: {vec1} -> {rvecP} "
                         f"(X-aligned?) ..."
@@ -4218,10 +4165,9 @@ class Smiles(object):
                     self.genMolRing(iring)
 
         if len(self.rings) > 5:
-            logger.error(
-                "Species with more than 5 rings not supported yet - FULL STOP!"
-            )
-            sys.exit(-1)
+            err_msg = "Species with more than 5 rings not supported yet"
+            logger.error(err_msg)
+            raise ValueError(err_msg)
             # return molrvecs
 
         # TODO:

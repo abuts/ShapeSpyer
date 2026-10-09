@@ -29,6 +29,7 @@ __author__ = "Andrey Brukhno"
 #from numpy.linalg import norm
 
 import logging
+import re
 
 from shapes.basics.functions import pbc #, pbc_rect, pbc_cube
 from shapes.basics.mendeleyev import Chemistry
@@ -309,11 +310,17 @@ class Atom(object):
         ``False`` - otherwise
         """
         # TODO: similar method for setting atom mass from topology / force-field
-        atype = self.name
-        if len(atype) > 1:
-            atype = atype[0:2].capitalize()
-            if atype not in Chemistry.etypes:
-                atype = atype[0]
+        # atype = self.name
+        # if len(atype) > 1:
+        #     atype = atype[0:2].capitalize()
+        #     if atype not in Chemistry.etypes:
+        #         atype = atype[0]
+        # AB: remove any digits from the atom name
+        atype = re.findall(r'\D+', self.name)[0]
+        atype = atype[0:2].capitalize()
+        if atype not in Chemistry.etypes:
+            atype = atype[0]
+            # print(f"Atom name '{self.name}' has been interpreted as element type '{atype}'")
         self.isMassElem = False
         if atype in Chemistry.etypes:
             self.mass = Chemistry.etable[atype]['mau']

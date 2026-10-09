@@ -542,10 +542,6 @@ WARNING! iopdb.py.readInMols::
     No CRYST record found in PDB file 'inp/POPC-CHOL-PSM_singles.pdb'
   - Cell dimensions will be estimated based on bounding box!
 
-WARNING! iopdb.py.readInMols::
-    No HEADER/TITLE/REMARK record(s) found in PDB file 'inp/peptide.pdb'
-  - The structure is not properly annotated and cannot be included in reproducible workflows!
-
 Looking for pattern: 'CLI_POPC-CHOL-PSM_singles_POPC,CHL1,PSM*.pdb' =?= CLI_POPC-CHOL-PSM_singles_POPC-CHL1-PSM*.pdb ...
 CONFOUT = CLI_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot1_alpha0_theta90_fpcircle.pdb
 SUFFIX = POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot1_alpha0_theta90_fpcircle.pdb
@@ -556,10 +552,6 @@ SUFFIX = POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A
 WARNING! iopdb.py.readInMols::
     No CRYST record found in PDB file 'inp/POPC-CHOL-PSM_singles.pdb'
   - Cell dimensions will be estimated based on bounding box!
-
-WARNING! iopdb.py.readInMols::
-    No HEADER/TITLE/REMARK record(s) found in PDB file 'inp/peptide.pdb'
-  - The structure is not properly annotated and cannot be included in reproducible workflows!
 renamed 'POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot1_alpha0_theta90_fpcircle.pdb.inp.yaml' -> 'YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot1_alpha0_theta90_fpcircle.pdb.inp.yaml'
 
 TEST PASSED
@@ -583,10 +575,6 @@ WARNING! iopdb.py.readInMols::
     No CRYST record found in PDB file 'inp/POPC-CHOL-PSM_singles.pdb'
   - Cell dimensions will be estimated based on bounding box!
 
-WARNING! iopdb.py.readInMols::
-    No HEADER/TITLE/REMARK record(s) found in PDB file 'inp/peptide.pdb'
-  - The structure is not properly annotated and cannot be included in reproducible workflows!
-
 Looking for pattern: 'CLI_POPC-CHOL-PSM_singles_POPC,CHL1,PSM*.pdb' =?= CLI_POPC-CHOL-PSM_singles_POPC-CHL1-PSM*.pdb ...
 CONFOUT = CLI_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot1_alpha0_theta90_pzs20A_fpcircle.pdb
 SUFFIX = POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot1_alpha0_theta90_pzs20A_fpcircle.pdb
@@ -597,10 +585,6 @@ SUFFIX = POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A
 WARNING! iopdb.py.readInMols::
     No CRYST record found in PDB file 'inp/POPC-CHOL-PSM_singles.pdb'
   - Cell dimensions will be estimated based on bounding box!
-
-WARNING! iopdb.py.readInMols::
-    No HEADER/TITLE/REMARK record(s) found in PDB file 'inp/peptide.pdb'
-  - The structure is not properly annotated and cannot be included in reproducible workflows!
 renamed 'POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot1_alpha0_theta90_pzs20A_fpcircle.pdb.inp.yaml' -> 'YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot1_alpha0_theta90_pzs20A_fpcircle.pdb.inp.yaml'
 
 TEST PASSED
@@ -623,57 +607,27 @@ WARNING! iopdb.py.readInMols::
     No CRYST record found in PDB file 'inp/POPC-CHOL-PSM_singles.pdb'
   - Cell dimensions will be estimated based on bounding box!
 
-WARNING! iopdb.py.readInMols::
-    No HEADER/TITLE/REMARK record(s) found in PDB file 'inp/peptide.pdb'
-  - The structure is not properly annotated and cannot be included in reproducible workflows!
-
-WARNING! iopdb.py.readInMols::
-    No HEADER/TITLE/REMARK record(s) found in PDB file 'inp/peptide2.pdb'
-  - The structure is not properly annotated and cannot be included in reproducible workflows!
-
-WARNING! iopdb.py.readInMols::
-    No CRYST record found in PDB file 'inp/peptide2.pdb'
-  - Cell dimensions will be estimated based on bounding box!
-
-WARNING! utils.py.__init__::
-    MolSys failed to reset mass (a.u.) of all 20109 atoms -> 20109.0 (isMassElems = False)
-
 Looking for pattern: 'CLI_POPC-CHOL-PSM_singles_POPC,CHL1,PSM*.pdb' =?= CLI_POPC-CHOL-PSM_singles_POPC-CHL1-PSM*.pdb ...
-CONFOUT = CLI_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329-80_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_pzs20A_fpcircle.pdb
-SUFFIX = POPC-CHL1-PSM_mi130-70-123-329-80_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_pzs20A_fpcircle.pdb
-'inp/POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329-80_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_pzs20A_fpcircle.pdb.inp.yaml' -> './POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329-80_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_pzs20A_fpcircle.pdb.inp.yaml'
+CONFOUT = CLI_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329-81_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_pzs20A_fpcircle.pdb
+SUFFIX = POPC-CHL1-PSM_mi130-70-123-329-81_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_pzs20A_fpcircle.pdb
+'inp/POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329-81_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_pzs20A_fpcircle.pdb.inp.yaml' -> './POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329-81_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_pzs20A_fpcircle.pdb.inp.yaml'
 
-> shape -v -y POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329-80_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_pzs20A_fpcircle.pdb.inp.yaml # > YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329-80_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_pzs20A_fpcircle.pdb.log
+> shape -v -y POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329-81_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_pzs20A_fpcircle.pdb.inp.yaml # > YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329-81_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_pzs20A_fpcircle.pdb.log
 
 WARNING! iopdb.py.readInMols::
     No CRYST record found in PDB file 'inp/POPC-CHOL-PSM_singles.pdb'
   - Cell dimensions will be estimated based on bounding box!
-
-WARNING! iopdb.py.readInMols::
-    No HEADER/TITLE/REMARK record(s) found in PDB file 'inp/peptide.pdb'
-  - The structure is not properly annotated and cannot be included in reproducible workflows!
-
-WARNING! iopdb.py.readInMols::
-    No HEADER/TITLE/REMARK record(s) found in PDB file 'inp/peptide2.pdb'
-  - The structure is not properly annotated and cannot be included in reproducible workflows!
-
-WARNING! iopdb.py.readInMols::
-    No CRYST record found in PDB file 'inp/peptide2.pdb'
-  - Cell dimensions will be estimated based on bounding box!
-
-WARNING! utils.py.__init__::
-    MolSys failed to reset mass (a.u.) of all 20109 atoms -> 20109.0 (isMassElems = False)
-renamed 'POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329-80_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_pzs20A_fpcircle.pdb.inp.yaml' -> 'YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329-80_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_pzs20A_fpcircle.pdb.inp.yaml'
+renamed 'POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329-81_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_pzs20A_fpcircle.pdb.inp.yaml' -> 'YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329-81_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_pzs20A_fpcircle.pdb.inp.yaml'
 
 TEST PASSED
-removed 'CLI_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329-80_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_pzs20A_fpcircle.pdb'
-removed 'CLI_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329-80_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_pzs20A_fpcircle.pdb.inp.yaml'
-removed 'CLI_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329-80_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_pzs20A_fpcircle.pdb.log'
-removed 'CLI_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329-80_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_pzs20A_fpcircle.pdb.yaml'
-removed 'YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329-80_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_pzs20A_fpcircle.pdb'
-removed 'YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329-80_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_pzs20A_fpcircle.pdb.inp.yaml'
-removed 'YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329-80_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_pzs20A_fpcircle.pdb.log'
-removed 'YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329-80_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_pzs20A_fpcircle.pdb.yaml'
+removed 'CLI_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329-81_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_pzs20A_fpcircle.pdb'
+removed 'CLI_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329-81_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_pzs20A_fpcircle.pdb.inp.yaml'
+removed 'CLI_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329-81_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_pzs20A_fpcircle.pdb.log'
+removed 'CLI_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329-81_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_pzs20A_fpcircle.pdb.yaml'
+removed 'YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329-81_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_pzs20A_fpcircle.pdb'
+removed 'YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329-81_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_pzs20A_fpcircle.pdb.inp.yaml'
+removed 'YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329-81_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_pzs20A_fpcircle.pdb.log'
+removed 'YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329-81_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_pzs20A_fpcircle.pdb.yaml'
 removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i POPC-CHOL-PSM_singles.pdb -o CLI_POPC-CHOL-PSM_singles -x .gro -r POPC,CHL1,PSM -s bilayer --zsep 3 --fracs [0.34,0.33,0.33] --prot inp/peptide.gro,inp/peptide2.gro --alpha 0 --theta 90 --prot-zshift 0.0 # > POPC-CHOL-PSM_singles.log
@@ -685,9 +639,6 @@ WARNING! iopdb.py.readInMols::
     No CRYST record found in PDB file 'inp/POPC-CHOL-PSM_singles.pdb'
   - Cell dimensions will be estimated based on bounding box!
 
-WARNING! utils.py.__init__::
-    MolSys failed to reset mass (a.u.) of all 20110 atoms -> 20110.0 (isMassElems = False)
-
 Looking for pattern: 'CLI_POPC-CHOL-PSM_singles_POPC,CHL1,PSM*.gro' =?= CLI_POPC-CHOL-PSM_singles_POPC-CHL1-PSM*.gro ...
 CONFOUT = CLI_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329-81_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_fpcircle.gro
 SUFFIX = POPC-CHL1-PSM_mi130-70-123-329-81_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_fpcircle.gro
@@ -698,9 +649,6 @@ SUFFIX = POPC-CHL1-PSM_mi130-70-123-329-81_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_
 WARNING! iopdb.py.readInMols::
     No CRYST record found in PDB file 'inp/POPC-CHOL-PSM_singles.pdb'
   - Cell dimensions will be estimated based on bounding box!
-
-WARNING! utils.py.__init__::
-    MolSys failed to reset mass (a.u.) of all 20110 atoms -> 20110.0 (isMassElems = False)
 renamed 'POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329-81_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_fpcircle.gro.inp.yaml' -> 'YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329-81_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_fpcircle.gro.inp.yaml'
 
 TEST PASSED
@@ -723,10 +671,6 @@ WARNING! iopdb.py.readInMols::
     No CRYST record found in PDB file 'inp/POPC-CHOL-PSM_singles.pdb'
   - Cell dimensions will be estimated based on bounding box!
 
-WARNING! iopdb.py.readInMols::
-    No HEADER/TITLE/REMARK record(s) found in PDB file 'inp/peptide.pdb'
-  - The structure is not properly annotated and cannot be included in reproducible workflows!
-
 Looking for pattern: 'CLI_POPC-CHOL-PSM_singles_POPC,CHL1,PSM*.pdb' =?= CLI_POPC-CHOL-PSM_singles_POPC-CHL1-PSM*.pdb ...
 CONFOUT = CLI_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot1_alpha45_theta45_fpcircle.pdb
 SUFFIX = POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot1_alpha45_theta45_fpcircle.pdb
@@ -737,10 +681,6 @@ SUFFIX = POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A
 WARNING! iopdb.py.readInMols::
     No CRYST record found in PDB file 'inp/POPC-CHOL-PSM_singles.pdb'
   - Cell dimensions will be estimated based on bounding box!
-
-WARNING! iopdb.py.readInMols::
-    No HEADER/TITLE/REMARK record(s) found in PDB file 'inp/peptide.pdb'
-  - The structure is not properly annotated and cannot be included in reproducible workflows!
 renamed 'POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot1_alpha45_theta45_fpcircle.pdb.inp.yaml' -> 'YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot1_alpha45_theta45_fpcircle.pdb.inp.yaml'
 
 TEST PASSED
@@ -764,10 +704,6 @@ WARNING! iopdb.py.readInMols::
     No CRYST record found in PDB file 'inp/POPC-CHOL-PSM_singles.pdb'
   - Cell dimensions will be estimated based on bounding box!
 
-WARNING! iopdb.py.readInMols::
-    No HEADER/TITLE/REMARK record(s) found in PDB file 'inp/peptide.pdb'
-  - The structure is not properly annotated and cannot be included in reproducible workflows!
-
 Looking for pattern: 'CLI_POPC-CHOL-PSM_singles_POPC,CHL1,PSM*.pdb' =?= CLI_POPC-CHOL-PSM_singles_POPC-CHL1-PSM*.pdb ...
 CONFOUT = CLI_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot1_alpha0_theta0_fpcircle.pdb
 SUFFIX = POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot1_alpha0_theta0_fpcircle.pdb
@@ -778,10 +714,6 @@ SUFFIX = POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A
 WARNING! iopdb.py.readInMols::
     No CRYST record found in PDB file 'inp/POPC-CHOL-PSM_singles.pdb'
   - Cell dimensions will be estimated based on bounding box!
-
-WARNING! iopdb.py.readInMols::
-    No HEADER/TITLE/REMARK record(s) found in PDB file 'inp/peptide.pdb'
-  - The structure is not properly annotated and cannot be included in reproducible workflows!
 renamed 'POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot1_alpha0_theta0_fpcircle.pdb.inp.yaml' -> 'YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot1_alpha0_theta0_fpcircle.pdb.inp.yaml'
 
 TEST PASSED
@@ -804,10 +736,6 @@ WARNING! iopdb.py.readInMols::
     No CRYST record found in PDB file 'inp/POPC-CHOL-PSM_singles.pdb'
   - Cell dimensions will be estimated based on bounding box!
 
-WARNING! iopdb.py.readInMols::
-    No HEADER/TITLE/REMARK record(s) found in PDB file 'inp/peptide.pdb'
-  - The structure is not properly annotated and cannot be included in reproducible workflows!
-
 Looking for pattern: 'CLI_POPC-CHOL-PSM_singles_POPC,CHL1,PSM*.pdb' =?= CLI_POPC-CHOL-PSM_singles_POPC-CHL1-PSM*.pdb ...
 CONFOUT = CLI_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot1_alpha0_theta0_fpbox.pdb
 SUFFIX = POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot1_alpha0_theta0_fpbox.pdb
@@ -818,10 +746,6 @@ SUFFIX = POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A
 WARNING! iopdb.py.readInMols::
     No CRYST record found in PDB file 'inp/POPC-CHOL-PSM_singles.pdb'
   - Cell dimensions will be estimated based on bounding box!
-
-WARNING! iopdb.py.readInMols::
-    No HEADER/TITLE/REMARK record(s) found in PDB file 'inp/peptide.pdb'
-  - The structure is not properly annotated and cannot be included in reproducible workflows!
 renamed 'POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot1_alpha0_theta0_fpbox.pdb.inp.yaml' -> 'YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot1_alpha0_theta0_fpbox.pdb.inp.yaml'
 
 TEST PASSED
@@ -844,10 +768,6 @@ WARNING! iopdb.py.readInMols::
     No CRYST record found in PDB file 'inp/POPC-CHOL-PSM_singles.pdb'
   - Cell dimensions will be estimated based on bounding box!
 
-WARNING! iopdb.py.readInMols::
-    No HEADER/TITLE/REMARK record(s) found in PDB file 'inp/peptide.pdb'
-  - The structure is not properly annotated and cannot be included in reproducible workflows!
-
 Looking for pattern: 'CLI_POPC-CHOL-PSM_singles_POPC,CHL1,PSM*.pdb' =?= CLI_POPC-CHOL-PSM_singles_POPC-CHL1-PSM*.pdb ...
 CONFOUT = CLI_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns8_zs30A_prot1_alpha0_theta90_fpcircle.pdb
 SUFFIX = POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns8_zs30A_prot1_alpha0_theta90_fpcircle.pdb
@@ -858,10 +778,6 @@ SUFFIX = POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns8_zs30A_
 WARNING! iopdb.py.readInMols::
     No CRYST record found in PDB file 'inp/POPC-CHOL-PSM_singles.pdb'
   - Cell dimensions will be estimated based on bounding box!
-
-WARNING! iopdb.py.readInMols::
-    No HEADER/TITLE/REMARK record(s) found in PDB file 'inp/peptide.pdb'
-  - The structure is not properly annotated and cannot be included in reproducible workflows!
 renamed 'POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns8_zs30A_prot1_alpha0_theta90_fpcircle.pdb.inp.yaml' -> 'YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns8_zs30A_prot1_alpha0_theta90_fpcircle.pdb.inp.yaml'
 
 TEST PASSED

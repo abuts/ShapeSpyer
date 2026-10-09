@@ -35,9 +35,11 @@ membrane:
   zsep: 3.0
 molecule:
   fracs:
-  - - 0.34
+  - &id001
+    - 0.34
     - 0.33
     - 0.33
+  - *id001
   mext: []
   mint: []
   molids:
@@ -47,7 +49,7 @@ molecule:
   - CHL1
   - PSM
 output:
-  base: CLI_POPC-CHOL-PSM_singles
+  base: YAML_POPC-CHOL-PSM_singles
   ext: .pdb
   file: null
   path: .

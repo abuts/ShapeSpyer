@@ -127,6 +127,7 @@ max-args = 12
 max-locals = 24
 max-statements = 80
 max-branches = 18
+max-public-methods = 25
 allow-magic-value-types = ["int", "str"]
 
 [tool.ruff.lint.pycodestyle]
@@ -194,6 +195,7 @@ select = [
   "TC",    # https://docs.astral.sh/ruff/rules/#flake8-type-checking-tc
   "TD",    # https://docs.astral.sh/ruff/rules/#flake8-todos-td
   "TID",   # https://docs.astral.sh/ruff/rules/#flake8-tidy-imports-tid
+  "DOC501", # https://docs.astral.sh/ruff/rules/docstring-missing-exception/
 ]
 
 # Directories to exclude on ruff checks, until they"re being worked on
@@ -219,13 +221,9 @@ exclude = [
   "shapes/ioports/**",
   "shapes/models/**",
   "shapes/stage/**",
-  # "shapes/project/**",
+  #"shapes/project/**",
   "tests/CG/**",
-  "tests/shapes_unit_tests/test_cell.py",
-  "tests/shapes_unit_tests/test_box_cell.py",
-  "tests/shapes_unit_tests/test_assets_file.py",
-  "tests/shapes_unit_tests/project/**",
-  "tests/shapes_unit_tests/basics/**",
+  "tests/shapes_unit_tests/**",
   "bench/**",
 ]
 
@@ -276,6 +274,10 @@ ignore = [
 "docs/**" = [
   "INP001", # https://docs.astral.sh/ruff/rules/implicit-namespace-package/
   "T201",   # https://docs.astral.sh/ruff/rules/print/
+]
+"shapes/project/**" = [
+  "S404", # https://docs.astral.sh/ruff/rules/suspicious-subprocess-import/
+  "S603", # https://docs.astral.sh/ruff/rules/subprocess-without-shell-equals-true/
 ]
 
 [tool.pydoclint]

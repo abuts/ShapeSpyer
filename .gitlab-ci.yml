@@ -8,7 +8,6 @@ variables:
   UV_LINK_MODE: copy
   UV_CACHE_DIR: .uv-cache
   BASE_LAYER: trixie
-  VERSION_KEY: patch
   CI_BOT_NAME: CI_bot
   CI_BOT_PATTERN: '/CI_bot/i'
   REPOSITORY_URL: "https://shapes_ci:${ACCESS_TOKEN}@gitlab.com/${CI_PROJECT_PATH}.git"
@@ -185,19 +184,19 @@ pytest:
 # This pipeline creates a commit in the default branch. 
 # Be careful with rules not to create cyclic pipelines.
 # This job has access to push to main, BE CAREFUL.
-versioning: 
+# Manual: after a merge into main, play the bump you want in the pipeline view.
+versioning:
   stage: versioning
   extends: .sparse-clone
+  parallel:
+    matrix:
+      - VERSION_KEY: [patch, minor, major]
   rules:
     - if: $CI_COMMIT_AUTHOR =~ $CI_BOT_PATTERN
       when: never
-    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_COMMIT_MESSAGE =~ /.*Major release!.*/i
-      variables:
-        VERSION_KEY: 'major'
-    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_COMMIT_MESSAGE =~ /.*Minor release!.*/i
-      variables:
-        VERSION_KEY: 'minor'
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+      when: manual
+      allow_failure: true
   before_script:
     - git sparse-checkout set shapes scripts
   script:
@@ -242,7 +241,7 @@ release_job:
   rules:
     - if: $CI_COMMIT_TAG
   script:
-    - echo "running release_job for $TAG"
+    - echo "running release_job for $CI_COMMIT_TAG"
   release:
     name: Release $CI_COMMIT_TAG
     tag_name: $CI_COMMIT_TAG

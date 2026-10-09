@@ -1,7 +1,10 @@
+from enum import Enum
+from pathlib import Path
+
 import pytest
 
-from shapes.project.core import BaseItem
-from shapes.project.core.base_item import SerializedObj
+from shapes.project.base import BaseItem
+from shapes.project.base.item import SerializedObj
 
 
 def _without_ids(value):
@@ -19,7 +22,7 @@ class ShallowItem(BaseItem):
             self,
             inner_attribute="inner",
             read_write_attribute="read_write",
-            name="shallow_item"
+            name="shallow_item",
         ):
         super().__init__(name=name)
         self.inner_attribute = inner_attribute
@@ -69,7 +72,7 @@ def shallow_dict():
 class CustomPublicAttrsItem(ShallowItem):
     @property
     def _attr_param_map(self):
-        return {f"name": "name", "read_write_attribute": "custom_attr"}
+        return {"name": "name", "read_write_attribute": "custom_attr"}
 
 
 @pytest.fixture
@@ -83,7 +86,7 @@ class SequenceItem(BaseItem):
             list_attribute=None,
             tuple_attribute=None,
             dict_attribute=None,
-            name="sequence_item"
+            name="sequence_item",
         ):
         super().__init__(name=name)
         if list_attribute is None:
@@ -128,6 +131,20 @@ class NestedSequenceItem(BaseItem):
 @pytest.fixture
 def nested_sequence_item():
     return NestedSequenceItem()
+
+
+class ScalarEnum(Enum):
+    ONE = 1
+
+
+class PayloadItem(BaseItem):
+    def __init__(self, payload=None, name="payload_item"):
+        super().__init__(name=name)
+        self.payload = payload
+
+    @property
+    def _attr_param_map(self):
+        return {"payload": "payload"}
 
 
 class TestBaseItem:
@@ -447,6 +464,113 @@ class TestBaseItem:
         actual = ShallowItem.from_dict(references_dict)
         assert actual.inner_attribute is actual.read_write_attribute
 
+    @pytest.mark.parametrize(
+        "dtype,module,expected_error,expected_message",
+        [
+            ("BaseItem", "no_such_module", ImportError, "Could not import module"),
+            ("NoSuchClass", BaseItem.__module__, ValueError, "not found in module"),
+        ]
+    )
+    def test_from_dict_raises_when_class_cannot_be_imported(
+        self, dtype, module, expected_error, expected_message
+    ):
+        with pytest.raises(expected_error, match=expected_message):
+            BaseItem.from_dict({"dtype": dtype, "module": module, "data": {}})
+
+    def test_from_dict_raises_on_class_mismatch(self, shallow_item):
+        with pytest.raises(ValueError, match="ShallowItem class, but was passed to BaseItem"):
+            BaseItem.from_dict(shallow_item.to_dict())
+
+    def test_from_dict_raises_on_non_dict_data(self):
+        ser_data = {"dtype": "ShallowItem", "module": __name__, "data": "not a dict"}
+
+        with pytest.raises(TypeError, match="Expected dict, got"):
+            ShallowItem.from_dict(ser_data)
+
+    def test_from_dict_none_value(self):
+        item = PayloadItem(payload=None)
+
+        actual = PayloadItem.from_dict(item.to_dict())
+
+        assert actual.payload is None
+
+    @pytest.mark.parametrize(
+        "dtype,module",
+        [
+            ("Path", "pathlib"),
+            ("PosixPath", "pathlib._local"),
+            ("WindowsPath", "pathlib"),
+        ]
+    )
+    def test_from_dict_reads_any_pathlib_type_as_path(self, dtype, module):
+        item = PayloadItem.from_dict({
+            "dtype": "PayloadItem",
+            "module": __name__,
+            "data": {"payload": {"dtype": dtype, "data": "some/path", "module": module}}
+        })
+
+        assert item.payload == Path("some/path")
+
+    def test_from_dict_resolves_relative_path_against_root(self, tmp_path):
+        item = PayloadItem.from_dict({
+            "dtype": "PayloadItem",
+            "module": __name__,
+            "data": {
+                "payload": {"dtype": "Path", "data": "structures/ring.gro", "module": "pathlib"}
+            }
+        }, tmp_path)
+
+        assert item.payload == tmp_path / "structures" / "ring.gro"
+
+    def test_root_relative_payload_reloads_under_a_new_root(self, tmp_path):
+        original_root = tmp_path / "project"
+        moved_root = tmp_path / "moved"
+        item = PayloadItem(payload=original_root / "structures" / "ring.gro")
+
+        ser_data = item.to_dict(original_root)
+
+        assert PayloadItem.from_dict(ser_data, moved_root).payload == (
+            moved_root / "structures" / "ring.gro"
+        )
+
+    def test_from_dict_reads_enum(self):
+        item = PayloadItem.from_dict({
+            "dtype": "PayloadItem",
+            "module": __name__,
+            "data": {"payload": {"dtype": "ScalarEnum", "data": 1, "module": __name__}}
+        })
+
+        assert item.payload is ScalarEnum.ONE
+
+    def test_from_dict_raises_on_unknown_enum_value(self):
+        ser_data = {
+            "dtype": "PayloadItem",
+            "module": __name__,
+            "data": {"payload": {"dtype": "ScalarEnum", "data": 99, "module": __name__}}
+        }
+
+        with pytest.raises(ValueError, match="attr_dtype ScalarEnum"):
+            PayloadItem.from_dict(ser_data)
+
+    @pytest.mark.parametrize(
+        "dtype,module,data,expected_message",
+        [
+            ("Path", "pathlib", 42, "Expected serialized str value"),
+            ("dict", "builtins", 42, "Expected serialized dict value"),
+            ("str", "builtins", [], "Expected int or float or str value"),
+            ("object", "builtins", 1, "Unexpected dtype"),
+        ]
+    )
+    def test_from_dict_raises_on_unreadable_payload(self, dtype, module, data, expected_message):
+        ser_data = {
+            "dtype": "PayloadItem",
+            "module": __name__,
+            "data": {"payload": {"dtype": dtype, "data": data, "module": module}}
+        }
+
+        with pytest.raises(TypeError, match=expected_message):
+            PayloadItem.from_dict(ser_data)
+
     def test_to_dict_custom_public_attrs(self, custom_public_attrs_item):
         actual = _without_ids(custom_public_attrs_item.to_dict())
 
@@ -464,6 +588,121 @@ class TestBaseItem:
         }
 
         assert actual == expected
+
+    def test_to_dict_serializes_enum(self):
+        item = PayloadItem(payload=ScalarEnum.ONE)
+
+        actual = item.to_dict()["data"]["payload"]
+
+        assert actual == {"dtype": "ScalarEnum", "data": 1, "module": __name__}
+
+    def test_to_dict_serializes_path(self, tmp_path):
+        item = PayloadItem(payload=tmp_path / "structures" / "ring.gro")
+
+        actual = item.to_dict()["data"]["payload"]
+
+        assert actual == {
+            "dtype": "Path",
+            "data": (tmp_path / "structures" / "ring.gro").as_posix(),
+            "module": "pathlib",
+        }
+        assert Path(actual["data"]).is_absolute()
+
+    def test_to_dict_serializes_path_relative_to_root(self, tmp_path):
+        item = PayloadItem(payload=tmp_path / "structures" / "ring.gro")
+
+        actual = item.to_dict(tmp_path)["data"]["payload"]
+
+        assert actual == {"dtype": "Path", "data": "structures/ring.gro", "module": "pathlib"}
+
+    def test_to_dict_raises_on_path_outside_root(self, tmp_path):
+        item = PayloadItem(payload=tmp_path / "structures" / "ring.gro")
+
+        with pytest.raises(ValueError, match="Failed to serialize payload") as excinfo:
+            item.to_dict(tmp_path / "other")
+
+        assert "lies outside the serialization root" in str(excinfo.value.__cause__)
+
+    def test_to_dict_applies_root_to_nested_and_sequence_paths(self, tmp_path):
+        item = NestedItem(
+            nested_attribute=PayloadItem(payload=[tmp_path / "structures" / "ring.gro"])
+        )
+
+        actual = item.to_dict(tmp_path)["data"]["nested_attribute"]["data"]["payload"]
+
+        assert actual["data"] == [
+            {"dtype": "Path", "data": "structures/ring.gro", "module": "pathlib"}
+        ]
+
+    def test_to_dict_raises_on_attribute_missing_from_object(self):
+        class MissingAttrItem(BaseItem):
+            @property
+            def _attr_param_map(self):
+                return {"nope": "nope"}
+
+        item = MissingAttrItem(name="missing_item")
+
+        with pytest.raises(KeyError, match="does not have the attribute 'nope'"):
+            item.to_dict()
+
+    def test_to_dict_raises_when_attribute_access_fails(self):
+        class UnavailableAttrItem(BaseItem):
+            @property
+            def unavailable_attribute(self):
+                raise AttributeError("not available")
+
+            @property
+            def _attr_param_map(self):
+                return {"unavailable_attribute": "unavailable_attribute"}
+
+        item = UnavailableAttrItem(name="unavailable_item")
+
+        with pytest.raises(KeyError, match="unavailable_attribute"):
+            item.to_dict()
+
+    def test_to_dict_leaves_read_only_properties_unread(self):
+        class FailingReadOnlyItem(BaseItem):
+            @property
+            def failing_attribute(self):
+                raise ValueError("not readable")
+
+        item = FailingReadOnlyItem(name="failing_item")
+
+        ser = item.to_dict()
+
+        assert "failing_attribute" not in ser["data"]
+
+    @pytest.mark.parametrize(
+        "payload,expected_cause",
+        [
+            (complex(1, 2), ValueError),
+            ({(1, 2): "value"}, TypeError),
+            (Enum("NonScalarEnum", [("ORIGIN", (0, 0))]).ORIGIN, TypeError),
+        ]
+    )
+    def test_to_dict_wraps_serialization_errors(self, payload, expected_cause):
+        item = PayloadItem(payload=payload)
+
+        with pytest.raises(ValueError, match="Failed to serialize payload") as excinfo:
+            item.to_dict()
+
+        assert isinstance(excinfo.value.__cause__, expected_cause)
+
+    def test_to_dict_raises_on_duplicate_parameter_name(self):
+        class CollidingParamsItem(BaseItem):
+            def __init__(self, name="colliding_item"):
+                super().__init__(name=name)
+                self.first_attribute = "first"
+                self.second_attribute = "second"
+
+            @property
+            def _attr_param_map(self):
+                return {"first_attribute": "same", "second_attribute": "same"}
+
+        item = CollidingParamsItem()
+
+        with pytest.raises(KeyError, match="parameter 'same'"):
+            item.to_dict()
 
     def test_init_warns_on_unexpected_kwargs(self):
         with pytest.warns(UserWarning, match="some attributes were not assigned"):
@@ -491,21 +730,66 @@ class TestBaseItem:
 
         assert len(recwarn) == 0
 
+    def test_name_falls_back_to_generated_identifier(self):
+        """An item given no name still has one: the identifier generated for it."""
+        item = BaseItem()
+
+        assert isinstance(item.name, str)
+        assert item.name
+
+    def test_name_is_kept_when_given(self):
+        item = BaseItem(name="named_item")
+
+        assert item.name == "named_item"
+
+    def test_name_setter_replaces_the_fallback(self):
+        item = BaseItem()
+
+        item.name = "renamed_item"
+
+        assert item.name == "renamed_item"
+
     def test_str(self, shallow_item):
         assert str(shallow_item) == "ShallowItem(shallow_item)"
 
     def test_repr(self, shallow_item):
         expected = (
-            f"{__name__}.ShallowItem("
-            "inner_attribute=inner, name=shallow_item, read_write_attribute=read_write)"
+            "ShallowItem("
+            "inner_attribute=inner, read_write_attribute=read_write, "
+            "name=shallow_item)"
         )
 
         assert repr(shallow_item) == expected
 
     def test_repr_custom_attr_param_map(self, custom_public_attrs_item):
         expected = (
-            f"{__name__}.CustomPublicAttrsItem("
+            "CustomPublicAttrsItem("
             "name=shallow_item, custom_attr=read_write)"
         )
 
         assert repr(custom_public_attrs_item) == expected
+
+    def test_subscriber_is_notified_after_the_rename(self):
+        item = BaseItem(name="old")
+        notifications = []
+        item.subscribe(lambda: notifications.append(item.name))
+
+        item.name = "new"
+        item.name = "new"
+
+        assert notifications == ["new"]
+
+    def test_failing_subscriber_does_not_stop_the_others(self):
+        item = BaseItem(name="old")
+        notifications = []
+
+        def reject():
+            raise ValueError
+
+        item.subscribe(reject)
+        item.subscribe(lambda: notifications.append(item.name))
+
+        with pytest.raises(ValueError):
+            item.name = "new"
+
+        assert notifications == ["new"]

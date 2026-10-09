@@ -1,176 +1,180 @@
 import logging
-from copy import deepcopy
 from typing import Any
 
 from typeguard import typechecked
 
 from shapes.basics.defaults import Defaults
-from shapes.project.core import (
-    BaseCollection,
-    BaseItem,
-    Component,
-    Components,
-    Fractions,
-)
+from shapes.project.base import BaseCollection, BaseItem
+from shapes.project.composition import Composition
+from shapes.project.species import Components
 
 logger = logging.getLogger("__main__")
 
 
 class Layer(BaseItem):
-    """A layer of spherical structures.
-
-    Attributes
-    ----------
-    fractions : Fractions
-        A map of components and their corresponding fractions.
-    dmin : float
-        A minimum distance between 'bone' atoms in the structure.
-    rmin : float
-        A radius of internal cavity in the centre of the structure.
-    """
+    """A layer of spherical structures."""
 
     @typechecked
     def __init__(
         self,
         components: Components,
-        fractions: Fractions | None = None,
+        composition: Composition | None = None,
         dmin: float | None = None,
         rmin: float | None = None,
-        *,
-        empty: bool = True,
         **kwargs: Any,
     ) -> None:
-        """Initialize the object.
+        """Initialize the layer over the structure components.
 
         Parameters
         ----------
         components : Components
-            A collection of structure components.
-        empty : bool, optional
-            A flag to create fractions empty (if True), or fill it with the contents of
-            the `Components` object otherwise, by default True.
-        fractions : Fractions, optional
-            A map of components and their corresponding fractions.
-        dmin : float, optional
-            A minimum distance between 'bone' atoms in the structure.
-        rmin : float, optional
-            A radius of internal cavity in the centre of the structure.
-        """
+            The structure components.
+        composition : Composition | None, default=None
+            How much of each component the layer holds. None takes a new composition
+            over *components*.
+        dmin : float | None, default=None
+            Minimum distance between 'bone' atoms in the layer. The first layer needs
+            one; None in every later layer scales it from layer to layer instead.
+        rmin : float | None, default=None
+            Radius of the internal cavity in the centre of the layer. The first layer
+            needs one; None in every later layer scales it from layer to layer instead.
+        **kwargs : Any
+            Passed on to the parent initializer.
 
+        Raises
+        ------
+        ValueError
+            If *composition* has no entry for one of *components*.
+        """
         super().__init__(**kwargs)
         self.components = components
-        if fractions is None:
-            self.fractions = Fractions(self.components, empty=empty)
+        if composition is None:
+            composition = Composition(components)
         else:
-            self.fractions = fractions
+            for component in components:
+                if component not in composition:
+                    err_msg = (
+                        f"The composition given to {self.name} has no entry for "
+                        f"{component.name}"
+                    )
+                    raise ValueError(err_msg)
+        self.composition = composition
         self.dmin = dmin
         self.rmin = rmin
 
     def __str__(self) -> str:
-        """Custom casting of the object to `str`"""
+        """Return the layer's name, spacing and composition.
+
+        Returns
+        -------
+        str
+            ``Layer name: dmin=..., rmin=..., composition=...``.
+        """
         return (
             f"Layer {self.name}: dmin={self.dmin}, rmin={self.rmin}, "
-            f"fractions={self.fractions}"
+            f"composition={self.composition}"
         )
 
     def __repr__(self) -> str:
         """Custom representation of the object."""
         return str(self)
 
-    @typechecked
-    def add_component(self, component: Component) -> None:
-        """Adds a component to the layer.
-
-        The component is automatically assigned a default fraction. If it's not present
-        in the structure components, it's added to the collection as well.
-
-        Parameters
-        ----------
-        component : Component
-            A component.
-        """
-        self.fractions[component] = self.fractions.DEFAULT_FRACTION
-
-    @typechecked
-    def remove_component(self, component: str | Component) -> None:
-        """Removes a component from the layer.
-
-        Gets the component's reference and fraction removed form `fractions`.
-
-        Parameters
-        ----------
-        component : str | Component
-            A component or its name.
-        """
-        logger.debug(f"Removing component {component} from Layer {self}")
-        self.fractions.remove(component)
-
 
 class Lamella(BaseItem):
-    """A lamella containing two leaflets with a symmetric or asymmetric
-    composition.
-
-    Parameters
-    ----------
-    inner_leaflet : Layer
-        The inner leaflet of the lamella.
-    outer_leaflet : Layer
-        The outer leaflet of the lamella.
-    components : Components
-        A collection of structure components.
-    empty : bool, optional
-        A flag to create fractions empty (if True), or fill it with the contents of
-        the `Components` object otherwise, by default True.
-    symmetric : bool, optional
-        A flag indicating if the layer should act as symmetric or asymmetric,
-        by default True
-    """
+    """A lamella of two leaflets, sharing one composition or holding one each."""
 
     @typechecked
     def __init__(
         self,
         components: Components,
-        inner_leaflet: Layer | None = None,
-        outer_leaflet: Layer | None = None,
+        rmin: float | None = None,
+        shell_thickness: float = 0.0,
+        inner_leaflet_dmin: float | None = None,
+        outer_leaflet_dmin: float | None = None,
+        inner_leaflet_composition: Composition | None = None,
+        outer_leaflet_composition: Composition | None = None,
         *,
-        empty: bool = True,
         symmetric: bool = True,
         **kwargs: Any,
     ) -> None:
-        """Initialize the object.
+        """Initialize the lamella's two leaflets over the structure components.
 
         Parameters
         ----------
-        inner_leaflet : Layer
-            The inner leaflet of the lamella.
-        outer_leaflet : Layer
-            The outer leaflet of the lamella.
         components : Components
-            A collection of structure components.
-        empty : bool, optional
-            A flag to create fractions empty (if True), or fill it with the contents of
-            the `Components` object otherwise, by default True.
-        symmetric : bool, optional
-            A flag indicating if the layer should act as symmetric or asymmetric,
-            by default True
+            The structure components.
+        rmin : float | None, default=None
+            Radius of the internal cavity, where the inner leaflet starts. The first
+            lamella needs one. Set it with a shell on every lamella, or on the first alone
+            without a shell, to have the generator scale the leaflet radii.
+        shell_thickness : float, default=0.0
+            Distance from *rmin* to the outer end of the outer leaflet's bones, from which
+            the outer leaflet's rmin is worked out at generation. 0.0 leaves the outer
+            leaflet's rmin unset, for the generator to scale.
+        inner_leaflet_dmin : float | None, default=None
+            Minimum distance between 'bone' atoms in the inner leaflet. The first
+            lamella needs one; None in every later leaflet scales it instead.
+        outer_leaflet_dmin : float | None, default=None
+            Minimum distance between 'bone' atoms in the outer leaflet. None in every
+            leaflet after the first lamella's inner one scales it instead.
+        inner_leaflet_composition : Composition | None, default=None
+            How much of each component the inner leaflet holds. None takes a new
+            composition over *components*.
+        outer_leaflet_composition : Composition | None, default=None
+            How much of each component the outer leaflet holds. None takes a new
+            composition over *components*. Detached and dropped when *symmetric*.
+        symmetric : bool, default=True
+            Whether the leaflets share one composition, as set through ``symmetric``.
+        **kwargs : Any
+            Passed on to the parent initializer.
+
+        Raises
+        ------
+        ValueError
+            If a given composition has no entry for one of *components*.
         """
         super().__init__(**kwargs)
+        for composition in (inner_leaflet_composition, outer_leaflet_composition):
+            if composition is None:
+                continue
+            for component in components:
+                if component not in composition:
+                    err_msg = (
+                        f"A composition given to {self.name} has no entry for "
+                        f"{component.name}"
+                    )
+                    raise ValueError(err_msg)
         self.components = components
-        self.empty = empty
-        if inner_leaflet is None:
-            self.inner_leaflet = Layer(components, empty=empty, name=f"inner_{self.name}")
-        else:
-            self.inner_leaflet = inner_leaflet
-        if outer_leaflet is None:
-            self.outer_leaflet = Layer(components, empty=empty, name=f"outer_{self.name}")
-        else:
-            self.outer_leaflet = outer_leaflet
+        self.rmin = rmin
+        self.shell_thickness = shell_thickness
+        self.inner_leaflet_dmin = inner_leaflet_dmin
+        self.outer_leaflet_dmin = outer_leaflet_dmin
+        if inner_leaflet_composition is None:
+            inner_leaflet_composition = Composition(components)
+        if outer_leaflet_composition is None:
+            outer_leaflet_composition = Composition(components)
+        self.inner_leaflet_composition = inner_leaflet_composition
+        self.outer_leaflet_composition = outer_leaflet_composition
         self.symmetric = symmetric
 
     def __str__(self) -> str:
-        """Custom casting of the object to `str`"""
-        return (f"Lamella {self.name}: (\n    {self.inner_leaflet};"
-                f"\n    {self.outer_leaflet}\n  )")
+        """Return the lamella's geometry and each leaflet's composition.
+
+        Returns
+        -------
+        str
+            ``Lamella name: rmin=..., shell_thickness=... (``, then one indented line per
+            leaflet, inner first: ``inner: dmin=..., composition=...``.
+        """
+        return (
+            f"Lamella {self.name}: rmin={self.rmin}, "
+            f"shell_thickness={self.shell_thickness} (\n"
+            f"    inner: dmin={self.inner_leaflet_dmin}, "
+            f"composition={self.inner_leaflet_composition};\n"
+            f"    outer: dmin={self.outer_leaflet_dmin}, "
+            f"composition={self.outer_leaflet_composition}\n"
+            "  )"
+        )
 
     def __repr__(self) -> str:
         """Custom representation of the object."""
@@ -178,76 +182,71 @@ class Lamella(BaseItem):
 
     @property
     def symmetric(self) -> bool:
-        """A flag indicating if the layer acts as symmetric or asymmetric.
+        """Whether the two leaflets share one composition.
 
         Returns
         -------
         bool
-            Indication of symmetry.
+            True if the outer leaflet holds the inner leaflet's composition itself.
         """
-
-        return self.inner_leaflet.fractions is self.outer_leaflet.fractions
+        return self.inner_leaflet_composition is self.outer_leaflet_composition
 
     @symmetric.setter
     @typechecked
     def symmetric(self, value: bool) -> None:
-        """Set if the layer should act as symmetric or asymmetric.
+        """Make the leaflets share one composition, or give each its own.
+
+        Sharing detaches the outer leaflet's own composition, which then no longer
+        follows the components. Splitting gives the outer leaflet a copy of the shared
+        one. Setting the current state changes nothing.
 
         Parameters
         ----------
         value : bool
-            If True, the inner leaflet's fractions are assigned to the outer leaflet.
-            If False, creates a copy from the inner leaflet's fractions and assigns
-            to the outer one.
+            True to share the inner leaflet's composition, False to split it.
         """
-        if value:
-            self.outer_leaflet.fractions = self.inner_leaflet.fractions
+        if value and not self.symmetric:
+            self.outer_leaflet_composition.detach()
+            self.outer_leaflet_composition = self.inner_leaflet_composition
         elif not value and self.symmetric:
-            self.outer_leaflet.fractions = deepcopy(self.inner_leaflet.fractions)
+            self.outer_leaflet_composition = self.inner_leaflet_composition.copy()
 
     def swap(self) -> None:
-        """Swaps the inner and outer leaflets."""
-        inner_name = self.inner_leaflet.name
-        outer_name = self.outer_leaflet.name
-        outer = self.inner_leaflet
-        inner = self.outer_leaflet
-        self.inner_leaflet = inner
-        self.inner_leaflet.name = inner_name
-        self.outer_leaflet = outer
-        self.outer_leaflet.name = outer_name
+        """Exchange the inner and outer leaflet compositions.
+
+        The dmins, ``rmin`` and ``shell_thickness`` stay as they are.
+        """
+        self.inner_leaflet_composition, self.outer_leaflet_composition = (
+            self.outer_leaflet_composition,
+            self.inner_leaflet_composition,
+        )
 
 
 class Layers(BaseCollection[Layer]):
-    """A collection of layers for spherical structures.
-
-    Attributes
-    ----------
-    rmin_scaling : float
-        A scaling value to use in place of manually set rmin values for each layer.
-    dmin_scaling : float
-        A scaling value to use in place of manually set dmin values for each layer.
-    _components : Components
-        A collection of structure components.
-    """
+    """A collection of layers for spherical structures."""
 
     @typechecked
     def __init__(
         self,
         components: Components,
-        rmin_scaling: float = Defaults.Shape.LAYERS[1],
-        dmin_scaling: float = Defaults.Shape.LAYERS[2],
+        rmin_scaling: float = Defaults.Shape.LAYERS[2],
+        dmin_scaling: float = Defaults.Shape.LAYERS[1],
         **kwargs: Any,
     ) -> None:
-        """Initialize the object.
+        """Initialize the collection over the structure components.
 
         Parameters
         ----------
         components : Components
-            A collection of structure components.
-        rmin_scaling : float
-            A scaling value to use in place of manually set rmin values for each layer.
-        dmin_scaling : float
-            A scaling value to use in place of manually set dmin values for each layer.
+            The structure components each new layer is built over.
+        rmin_scaling : float, default=Defaults.Shape.LAYERS[2]
+            Scaling of rmin from layer to layer, used when every layer after the first
+            leaves its rmin unset.
+        dmin_scaling : float, default=Defaults.Shape.LAYERS[1]
+            Scaling of dmin from layer to layer, used when every layer after the first
+            leaves its dmin unset.
+        **kwargs : Any
+            Passed on to the parent initializer.
         """
         super().__init__(**kwargs)
         self._components: Components = components
@@ -255,49 +254,28 @@ class Layers(BaseCollection[Layer]):
         self.dmin_scaling: float = dmin_scaling
 
     @typechecked
-    def add(self, value: int | None = None, *, empty: bool = True) -> None:
-        """Add a new layer(s) to the collection.
+    def add(self, value: int | None = None) -> None:
+        """Add new layers, each over the structure components.
+
+        The first layer of an empty collection takes the default dmin and rmin. Any
+        other leaves them unset, to be scaled from the layer before.
 
         Parameters
         ----------
-        value : int | None, optional
-            An amount of layers to add, by default None
-        empty : bool, optional
-            A flag to create fractions empty (if True), or fill it with the contents of
-            the `Components` object otherwise, by default True.
+        value : int | None, default=None
+            Number of layers to add. None adds one.
         """
-        if value is None:
-            amount = 1
-        elif isinstance(value, int):
-            amount = value
-        else:
-            amount = 0
+        amount = 1 if value is None else value
         for _ in range(amount):
-            self.append(Layer(self._components, empty=empty, name=f"lr_{len(self)}"))
-
-    @typechecked
-    def add_component_to_all(self, component: Component) -> None:
-        """Add a component to every layer in the collection.
-
-        Parameters
-        ----------
-        component : Component
-            A component to add.
-        """
-        for item in self._items:
-            item.add_component(component)
-
-    @typechecked
-    def remove_component_from_all(self, component: Component) -> None:
-        """Remove a component from every layer in the collection.
-
-        Parameters
-        ----------
-        component : Component
-            A component to remove.
-        """
-        for item in self._items:
-            item.remove_component(component)
+            first = len(self) == 0
+            self.append(
+                Layer(
+                    self._components,
+                    dmin=Defaults.Shape.DMIN if first else None,
+                    rmin=Defaults.Shape.RMIN if first else None,
+                    name=f"lr_{len(self)}",
+                )
+            )
 
     @property
     def as_list(self) -> list[Layer]:
@@ -318,36 +296,30 @@ class Layers(BaseCollection[Layer]):
 
 
 class Lamellae(BaseCollection[Lamella]):
-    """A collection of lamellae for spherical structures.
-
-    Attributes
-    ----------
-    rmin_scaling : float
-        A scaling value to use in place of manually set rmin values for each layer.
-    dmin_scaling : float
-        A scaling value to use in place of manually set dmin values for each layer.
-    _components : Components
-        A collection of structure components.
-    """
+    """A collection of lamellae for spherical structures."""
 
     @typechecked
     def __init__(
         self,
         components: Components,
-        rmin_scaling: float = Defaults.Shape.LAYERS[1],
-        dmin_scaling: float = Defaults.Shape.LAYERS[2],
+        rmin_scaling: float = Defaults.Shape.LAYERS[2],
+        dmin_scaling: float = Defaults.Shape.LAYERS[1],
         **kwargs: Any,
     ) -> None:
-        """Initialize the object.
+        """Initialize the collection over the structure components.
 
         Parameters
         ----------
         components : Components
-            A collection of structure components.
-        rmin_scaling : float
-            A scaling value to use in place of manually set rmin values for each layer.
-        dmin_scaling : float
-            A scaling value to use in place of manually set dmin values for each layer.
+            The structure components each new lamella is built over.
+        rmin_scaling : float, default=Defaults.Shape.LAYERS[2]
+            Scaling of rmin from leaflet to leaflet, used when every lamella after the
+            first leaves its rmin unset.
+        dmin_scaling : float, default=Defaults.Shape.LAYERS[1]
+            Scaling of dmin from leaflet to leaflet, used when every leaflet after the
+            first lamella's inner one leaves its dmin unset.
+        **kwargs : Any
+            Passed on to the parent initializer.
         """
         super().__init__(**kwargs)
         self._components: Components = components
@@ -355,66 +327,28 @@ class Lamellae(BaseCollection[Lamella]):
         self.dmin_scaling: float = dmin_scaling
 
     @typechecked
-    def add(self, value: int | None = None, *, empty: bool = True) -> None:
-        """Add a new layer(s) to the collection.
+    def add(self, value: int | None = None) -> None:
+        """Add new lamellae, each over the structure components.
+
+        The first lamella of an empty collection takes the default rmin and the default
+        dmin for its inner leaflet. Everything else is left unset, to be scaled.
 
         Parameters
         ----------
-        value : int | None, optional
-            An amount of layers to add, by default None
-        empty : bool, optional
-            A flag to create fractions empty (if True), or fill it with the contents of
-            the `Components` object otherwise, by default True.
+        value : int | None, default=None
+            Number of lamellae to add. None adds one.
         """
-        if value is None:
-            amount = 1
-        elif isinstance(value, int):
-            amount = value
-        else:
-            amount = 0
+        amount = 1 if value is None else value
         for _ in range(amount):
-            self.append(Lamella(self._components, empty=empty, name=f"lr_{len(self)}"))
-
-    @typechecked
-    def add_component_to_all(self, component: Component) -> None:
-        """Add a component to every layer and its leaflets in the collection.
-
-        Parameters
-        ----------
-        component : Component
-            A component to add.
-        """
-        for item in self._items:
-            item.inner_leaflet.add_component(component)
-            item.outer_leaflet.add_component(component)
-
-    @typechecked
-    def remove_component_from_all(self, component: Component) -> None:
-        """Remove a component from every leaflet in the collection.
-
-        Parameters
-        ----------
-        component : Component
-            A component to remove.
-        """
-        for item in self._items:
-            item.inner_leaflet.remove_component(component)
-            item.outer_leaflet.remove_component(component)
-
-    @property
-    def as_list(self) -> list[Layer]:
-        """A property that provides a list of all lamellae leaflets in the
-        collection.
-
-        Returns
-        -------
-        list[Layer]
-            the list of layers in the collection.
-        """
-        return [
-            leaflet for layer in self._items
-            for leaflet in (layer.inner_leaflet, layer.outer_leaflet)
-        ]
+            first = len(self) == 0
+            self.append(
+                Lamella(
+                    self._components,
+                    rmin=Defaults.Shape.RMIN if first else None,
+                    inner_leaflet_dmin=Defaults.Shape.DMIN if first else None,
+                    name=f"lr_{len(self)}",
+                )
+            )
 
     @property
     def _attr_param_map(self) -> dict[str, str]:

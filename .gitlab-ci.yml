@@ -184,25 +184,31 @@ pytest:
 # This pipeline creates a commit in the default branch. 
 # Be careful with rules not to create cyclic pipelines.
 # This job has access to push to main, BE CAREFUL.
-# Manual: after a merge into main, play the bump you want in the pipeline view.
+# The merged develop->main MR picks the bump: label release:major or release:minor
+# (major wins if both), none = patch.
 versioning:
   stage: versioning
   extends: .sparse-clone
-  parallel:
-    matrix:
-      - VERSION_KEY: [patch, minor, major]
   rules:
     - if: $CI_COMMIT_AUTHOR =~ $CI_BOT_PATTERN
       when: never
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
-      when: manual
-      allow_failure: true
   before_script:
     - git sparse-checkout set shapes scripts
   script:
     - apt-get install -y bash
     - apt-get install -y git
 
+    - MR_IID=$(echo "$CI_COMMIT_MESSAGE" | sed -n 's/^See merge request .*!\([0-9][0-9]*\)$/\1/p')
+    - test -n "$MR_IID" || { echo "No 'See merge request' line in the merge commit message"; exit 1; }
+    - |
+      VERSION_KEY=$(curl -sSf --header "PRIVATE-TOKEN: $ACCESS_TOKEN" \
+        "$CI_API_V4_URL/projects/$CI_PROJECT_ID/merge_requests/$MR_IID" \
+        | python3 -c '
+      import json, sys
+      labels = json.load(sys.stdin)["labels"]
+      print("major" if "release:major" in labels else "minor" if "release:minor" in labels else "patch")
+      ')
     - echo "Detected version bump $VERSION_KEY"
 
     - git config user.name "${CI_BOT_NAME}"

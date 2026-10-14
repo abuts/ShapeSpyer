@@ -184,54 +184,33 @@ pytest:
 # This pipeline creates a commit in the default branch. 
 # Be careful with rules not to create cyclic pipelines.
 # This job has access to push to main, BE CAREFUL.
-# Manual: after a merge into main, play the bump you want in the pipeline view.
+# The merged develop->main MR picks the bump: label release:major or release:minor
+# (major wins if both), none = patch.
 versioning:
   stage: versioning
   extends: .sparse-clone
-  parallel:
-    matrix:
-      - VERSION_KEY: [patch, minor, major]
   rules:
-    # 1. Block unknown bots first to avoid loops
     - if: $CI_COMMIT_AUTHOR =~ $CI_BOT_PATTERN
       when: never
-
-    # 2. Automated: Run automatically on main when an MR lands
-    # (The script will filter out whether it matches the label)
-    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_COMMIT_TITLE =~ /^Merge branch/i'
-      when: on_success
-
-    # 3. Fallback: Show manual buttons for direct pushes or manual gates
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
-      when: manual
-      allow_failure: true
-
-  before_script: # Fixed: Indentation aligned correctly
+  before_script:
     - git sparse-checkout set shapes scripts
-
   script:
-    - apt-get install -y bash git jq curl # Added jq and curl for the API query
+    - apt-get install -y bash
+    - apt-get install -y git
 
-    # --- Extract MR Labels from GitLab API ---
-    # 1. Look up the MR associated with this merge commit SHA
-    - MR_URL="${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/repository/commits/${CI_COMMIT_SHA}/merge_requests"
-    - MR_DATA=$(curl --silent --header "PRIVATE-TOKEN: ${GITLAB_API_TOKEN}" "$MR_URL")
-    
-    # 2. Safely extract all labels from the array of merge requests
-    - MR_LABELS=$(echo "$MR_DATA" | jq -r '.[] | .labels[]?' | tr '[:upper:]' '[:lower:]')
-    
-    # 3. If an MR triggered this but *this* specific job matrix item doesn't have its label, exit early
+    - MR_IID=$(echo "$CI_COMMIT_MESSAGE" | sed -n 's/^See merge request .*!\([0-9][0-9]*\)$/\1/p')
+    - test -n "$MR_IID" || { echo "No 'See merge request' line in the merge commit message"; exit 1; }
     - |
-      if [[ "$CI_COMMIT_TITLE" =~ ^Merge\ branch ]]; then
-        if [[ ! " $MR_LABELS " =~ " ${VERSION_KEY} " ]]; then
-          echo "MR labels found: [$MR_LABELS]. This job is for [$VERSION_KEY]. Skipping."
-          exit 0
-        fi
-        echo "Match found! Automatically bumping $VERSION_KEY based on MR label."
-      fi
-    # -----------------------------------------------
-
+      VERSION_KEY=$(curl -sSf --header "PRIVATE-TOKEN: $ACCESS_TOKEN" \
+        "$CI_API_V4_URL/projects/$CI_PROJECT_ID/merge_requests/$MR_IID" \
+        | python3 -c '
+      import json, sys
+      labels = json.load(sys.stdin)["labels"]
+      print("major" if "release:major" in labels else "minor" if "release:minor" in labels else "patch")
+      ')
     - echo "Detected version bump $VERSION_KEY"
+
     - git config user.name "${CI_BOT_NAME}"
     - git config user.email "ci-pipeline@gitlab.com"
     - git remote set-url --push origin "$REPOSITORY_URL"
@@ -242,7 +221,7 @@ versioning:
     - uv sync
 
     - git add pyproject.toml uv.lock
-    - git commit -m "Preparing release $OLD_VERSION → $NEW_VERSION [skip ci]"
+    - git commit -m "Preparing release $OLD_VERSION → $NEW_VERSION"
     - TAG="v$NEW_VERSION"
     - git tag -a "$TAG" -m "Version $NEW_VERSION"
     - git push origin HEAD:main

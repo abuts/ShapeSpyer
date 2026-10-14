@@ -39,6 +39,7 @@ import argparse
 import logging
 import os
 import re
+import json
 
 from shapes.basics.defaults import (
     CONFIG_BASE,
@@ -53,6 +54,7 @@ from shapes.basics.defaults import (
 from shapes.basics.help import beauty, help
 from shapes.basics.options import Options, OptionsSerDes, ShapeType
 from shapes.basics.utils import LogConfiguration
+#from tests.shapes_unit_tests.basics.test_options import options
 
 logger = logging.getLogger("__main__")
 
@@ -107,13 +109,19 @@ class InputParser(object):
         ("--dbcis",): {"help": help.CIS},
         ("--alignz",): {"action": "store_true", "help": help.ALIGNZ},
         ("--dnames",): {"help": help.DNAMES},
+        ("--prot",): {"help": help.PROT,},
+        ("--prot-zshift",): {"help": help.PROT_ZSHIFT,},
+        ("--prot-json",): {"help": help.PROT_JSON,},
+        ("--prot-lipid-ratio",): {"help": help.PROT_LIPID_RATIO,},
+        ("--prot-footprint",): {"help": help.PROT_FOOTPRINT,},
     }
     SHAPE_ARGS = [
         "--yaml", "--verbose", "--dio", "--box", "--inp", "--out", "--xout", "--molids", 
-        "--rnames", "--resnames", "--stype", "--lring", "--turns", "--fill", "--nmols", 
+        "--rnames", "--resnames", "--stype", "--lring", "--turns", "--fill", "--nmols",
         "--mint", "--mext", "--dmin", "--rmin", "--layers", "--frc", "--fracs", "--sbuff", 
         "--origin", "--offset", "--alpha", "--theta", "--nside", "--zsep", "--ldpd", 
-        "--fxz", "--rev", "--nl", "--rcut",
+        "--fxz", "--rev", "--nl", "--rcut", "--prot", "--prot-zshift", "--prot-json",
+        "--prot-lipid-ratio","--prot-footprint",
     ]  # fmt: skip
     SMILES_ARGS = [
         "--yaml", "--verbose", "--dio", "--inp", "--out", "--xout", "--molids", 
@@ -282,9 +290,71 @@ class InputParser(object):
                 f"Got inp_path = '{options.input.path}';"
                 f" out_path = '{options.output.path}'"
             )
-
         if args.inp:
             options.input.file = args.inp.strip()
+
+            # Read placement JSON first 
+            if getattr(args, "prot_json", False):
+                options.input.protein_placement_json = args.prot_json
+
+                with open(args.prot_json, "r", encoding="utf-8") as f:
+                    placement = json.load(f)
+
+                options.input.protein_files = [placement["structure"]]
+                options.angle.theta = float(placement["theta"])
+                options.angle.alpha = float(placement["phi"])
+                options.input.protein_zshift = float(placement["zshift"]                )
+                if "protein_lipid_ratio" in placement:
+                    options.input.protein_lipid_ratio = float(
+                        placement["protein_lipid_ratio"]
+                    )
+
+                if "footprint" in placement:
+                    options.input.protein_footprint = placement["footprint"]
+
+                logger.info(
+                    f"Loaded protein placement from JSON: {args.prot_json}"
+                )
+
+            # Explicit CLI options override JSON values
+            if getattr(args, "prot", False):
+                options.input.protein_files = [
+                    item.strip()
+                    for item in args.prot.split(",")
+                    if item.strip()
+                ]
+                logger.info(
+                    f"Given protein files = {options.input.protein_files}"
+                )
+
+            if getattr(args, "prot_zshift", False):
+                options.input.protein_zshift = float(
+                    args.prot_zshift.strip()
+                )
+                logger.info(
+                    f"Given protein_zshift = {args.prot_zshift} "
+                    f"({options.input.protein_zshift})"
+                )
+            
+            if getattr(args, "prot_lipid_ratio", False):
+                options.input.protein_lipid_ratio = float(
+                    args.prot_lipid_ratio.strip()
+                )
+                logger.info(
+                    f"Given protein_lipid_ratio = {args.prot_lipid_ratio} "
+                    f"({options.input.protein_lipid_ratio})"
+                )
+                
+            if getattr(args, "prot_footprint", False):
+
+                value = args.prot_footprint.strip().lower()
+
+                if value not in ("circle", "box"):
+                    raise ValueError(
+                        f"Unknown footprint model '{value}'"
+                    )
+
+                options.input.protein_footprint = value
 
         if args.out:
             fout = args.out.strip()
@@ -327,8 +397,15 @@ class InputParser(object):
         # if getattr(args, "shape", False):
         #     options.shape.stype = ShapeType[args.shape.rstrip().upper()]
 
+        # AK: options below are assigned in dependency order (a prime attribute
+        # AK: before the attributes that depend on it) as there is no validation
+        # AK: cascade anymore - cross-attribute consistency is enforced here.
         if getattr(args, "stype", False):
             options.shape.stype = ShapeType[args.stype.strip().upper()]
+
+        # AK: re-assert dmin (scalar) after stype so the 'waves' default reset is
+        # AK: applied even when '--dmin' is not given on the CLI
+        options.shape.dmin = options.shape.dmin
 
         if getattr(args, "fill", False):
             try:
@@ -342,14 +419,15 @@ class InputParser(object):
         if getattr(args, "turns", False):
             options.shape.turns = int(args.turns.strip())
 
-        if getattr(args, "molids", False):
-            options.molecule.molids = self.list_of_abs_ints(args.molids)
-
+        # AK: set names before ids - the molids setter validates against resnames
         if getattr(args, "rnames", False):
             options.molecule.resnames = self.list_of_strings(args.rnames)
 
         if getattr(args, "resnames", False):
             options.molecule.resnames = self.list_of_strings(args.resnames)
+
+        if getattr(args, "molids", False):
+            options.molecule.molids = self.list_of_abs_ints(args.molids)
 
         if getattr(args, "dmin", False):
             options.shape.dmin = self.list_of_floats(args.dmin)
@@ -363,15 +441,20 @@ class InputParser(object):
         if getattr(args, "rcut", False):
             options.shape.rmin = self.list_of_floats(args.rcut)
 
-        if getattr(args, "layers", False):
-            options.shape.layers = self.list_of_floats(args.layers)
-
         if getattr(args, "lring", False):
             options.shape.lring = int(args.lring.strip())
 
         if getattr(args, "nmols", False):
             options.shape.nmols = self.list_of_abs_ints(args.nmols)
             #options.shape.nmols = int(args.nmols.strip())
+
+        # AK: set layers after stype/dmin/rmin/nmols; re-assert unconditionally so
+        # AK: the stype-driven reconciliation (e.g. >=2 layers for a vesicle) runs
+        # AK: even when '--layers' is not given on the CLI
+        if getattr(args, "layers", False):
+            options.shape.layers = self.list_of_floats(args.layers)
+        else:
+            options.shape.layers = options.shape.layers
 
         if getattr(args, "nside", False):
             options.membrane.nside = abs(int(args.nside))

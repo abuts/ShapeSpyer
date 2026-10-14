@@ -1,0 +1,303 @@
+{
+  "analysis_kind": "density",
+  "artifacts": {
+    "ana-trajectory.log": {
+      "sha256": "c4b46ec2c94e1e8fc0aedcb18561a4bdc1f47bbe040c81bf70ee2e4083061085",
+      "size": 12776
+    },
+    "input_cell_evol.dat": {
+      "sha256": "9195ef6c460eaed1b65c5d67f25d5d189dac489e8339263a25519c7904ece08c",
+      "size": 462
+    },
+    "input_frm0_org.gro": {
+      "sha256": "040d248e9d18334757039a4eb3e811f8a58b899fed0451ddc44c45082f65d283",
+      "size": 1315656
+    },
+    "input_frm2_org.gro": {
+      "sha256": "6633093f494e72a947f1e4707fc015f39074d742d130b9431ef471e2b7b5a746",
+      "size": 1315656
+    },
+    "input_mden_ATOMS_avr.dat": {
+      "sha256": "6e40a6d371ad8f507bb872274766cb18b09943538cfbdae973d0dedcabf1da48",
+      "size": 680
+    },
+    "input_mden_ATOM_C_SDS_avr.dat": {
+      "sha256": "ca0b4ed9740e4d130a5f16c4b567f2d7fa1619b8fa12644d37906b467d2dbe9b",
+      "size": 680
+    },
+    "input_mden_ATOM_C_avr.dat": {
+      "sha256": "ca0b4ed9740e4d130a5f16c4b567f2d7fa1619b8fa12644d37906b467d2dbe9b",
+      "size": 680
+    },
+    "input_mden_ATOM_H_SDS_avr.dat": {
+      "sha256": "b473b57b18136d86c461702b075deedefb8abb1eda447bab22b2ae352e396b6d",
+      "size": 680
+    },
+    "input_mden_ATOM_H_TIP3_avr.dat": {
+      "sha256": "01b2ec0f5342b6b591ace73b844fc8b85b79ee698d88dc14919013d34f1a48a8",
+      "size": 680
+    },
+    "input_mden_ATOM_H_avr.dat": {
+      "sha256": "c0e60426ed292ca380f57ec153cca5cd99f3635743140cc05429aa23874282c7",
+      "size": 680
+    },
+    "input_mden_ATOM_O_SDS_avr.dat": {
+      "sha256": "dd06206b95b21245cefb0740c5c641480243411d92470dde14e4a236f8731324",
+      "size": 680
+    },
+    "input_mden_ATOM_O_TIP3_avr.dat": {
+      "sha256": "fc78150ac4c62f58cb190bdcf68b9144036dcea366f7ab092e186d4ae7b2f804",
+      "size": 680
+    },
+    "input_mden_ATOM_O_avr.dat": {
+      "sha256": "3f7973ab66bcf2e456c31afbc669dc997a0560735aff352c79e9a9680a22f186",
+      "size": 680
+    },
+    "input_mden_ATOM_S_SDS_avr.dat": {
+      "sha256": "d85fab21e88ee72f418ecd83189e19e6de95a9ae8bffc9bc0dfb5bb7d0f1edbb",
+      "size": 680
+    },
+    "input_mden_ATOM_S_avr.dat": {
+      "sha256": "d85fab21e88ee72f418ecd83189e19e6de95a9ae8bffc9bc0dfb5bb7d0f1edbb",
+      "size": 680
+    },
+    "input_mden_UAGRS_avr.dat": {
+      "sha256": "e7291728e652edb0a725f3b660698104d8e790dd0b202d56163f9efb408836f3",
+      "size": 680
+    },
+    "input_mden_UAGR_CH2_SDS_avr.dat": {
+      "sha256": "6a81517f219d8229a3718d770fdd5ae1233dea4636692b553a4bf9e7465dc706",
+      "size": 680
+    },
+    "input_mden_UAGR_CH2_avr.dat": {
+      "sha256": "6a81517f219d8229a3718d770fdd5ae1233dea4636692b553a4bf9e7465dc706",
+      "size": 680
+    },
+    "input_mden_UAGR_CH3_SDS_avr.dat": {
+      "sha256": "c8a3ddf0eecc18158676a20c4c324776a9c26fc05203ba964c598e0199ca3e3b",
+      "size": 680
+    },
+    "input_mden_UAGR_CH3_avr.dat": {
+      "sha256": "c8a3ddf0eecc18158676a20c4c324776a9c26fc05203ba964c598e0199ca3e3b",
+      "size": 680
+    },
+    "input_mden_UAGR_OH2_TIP3_avr.dat": {
+      "sha256": "b731b0c93fe3dda4ea8e569087d04a3b3f9197c33e5d37a77d40260ef6153182",
+      "size": 680
+    },
+    "input_mden_UAGR_OH2_avr.dat": {
+      "sha256": "b731b0c93fe3dda4ea8e569087d04a3b3f9197c33e5d37a77d40260ef6153182",
+      "size": 680
+    },
+    "input_mden_UAGR_SO4_SDS_avr.dat": {
+      "sha256": "40664a05187ab833d41fd49680f1e51717d391ab6a3565c1f0ff48bb08e2b912",
+      "size": 680
+    },
+    "input_mden_UAGR_SO4_avr.dat": {
+      "sha256": "40664a05187ab833d41fd49680f1e51717d391ab6a3565c1f0ff48bb08e2b912",
+      "size": 680
+    },
+    "input_nden_ATOM_C_SDS_avr.dat": {
+      "sha256": "93d01d1ec996f923507b55084c149f68fdcd6307ac04ec79ef67121e7402daed",
+      "size": 680
+    },
+    "input_nden_ATOM_C_avr.dat": {
+      "sha256": "93d01d1ec996f923507b55084c149f68fdcd6307ac04ec79ef67121e7402daed",
+      "size": 680
+    },
+    "input_nden_ATOM_H_SDS_avr.dat": {
+      "sha256": "9a42bc5efaf7a0ffb52927e0ff75c6f4cefc3ab5c1fdcbea343c8dd99800b9fe",
+      "size": 680
+    },
+    "input_nden_ATOM_H_TIP3_avr.dat": {
+      "sha256": "b60313389e27979fba867d4c91d9e7b9f098ad4872c0e92aa1de180a36b6d0c8",
+      "size": 680
+    },
+    "input_nden_ATOM_H_avr.dat": {
+      "sha256": "0e4e35192a95948ae14b9719bb149c1f777005fdc4d0f2edee22ccac017b0cfc",
+      "size": 680
+    },
+    "input_nden_ATOM_O_SDS_avr.dat": {
+      "sha256": "0ff6d8a23f1fb664eea2da432fe3802d81184f2c99b539496880161cfabaeab9",
+      "size": 680
+    },
+    "input_nden_ATOM_O_TIP3_avr.dat": {
+      "sha256": "eb4d1ddb48d539887a4d5d0dfccf60ba321b0c4c017624aaee8f397766fb8e25",
+      "size": 680
+    },
+    "input_nden_ATOM_O_avr.dat": {
+      "sha256": "85bb61de35d3f640ff82d5ab4e24b4102ee1fa49d6664e142db7fa759f25654f",
+      "size": 680
+    },
+    "input_nden_ATOM_S_SDS_avr.dat": {
+      "sha256": "bafddd8599254021cbdbd54500eb51dcf6607f6ec903e5d89cb7d186e9706951",
+      "size": 680
+    },
+    "input_nden_ATOM_S_avr.dat": {
+      "sha256": "bafddd8599254021cbdbd54500eb51dcf6607f6ec903e5d89cb7d186e9706951",
+      "size": 680
+    },
+    "input_nden_MCOM_SDS_avr.dat": {
+      "sha256": "88ca6fb6ba8500b26923c6924e1f014f1f82c47c669f975530c7517a33ee1315",
+      "size": 680
+    },
+    "input_nden_MCOM_TIP3_avr.dat": {
+      "sha256": "676eff4b0b4f34ff1a3d2919c1e26fa9d17ac4ea22a1da767baa95cf3f30363c",
+      "size": 680
+    },
+    "input_nden_UAGR_CH2_SDS_avr.dat": {
+      "sha256": "54366d8e30126bc0f57339367a085eee08c69191633f473eea31315ab8f26074",
+      "size": 680
+    },
+    "input_nden_UAGR_CH2_avr.dat": {
+      "sha256": "54366d8e30126bc0f57339367a085eee08c69191633f473eea31315ab8f26074",
+      "size": 680
+    },
+    "input_nden_UAGR_CH3_SDS_avr.dat": {
+      "sha256": "c1c56c9c38f6190d44d4c427682824419a4022ea37141f9fdcdf87b86b0341f5",
+      "size": 680
+    },
+    "input_nden_UAGR_CH3_avr.dat": {
+      "sha256": "c1c56c9c38f6190d44d4c427682824419a4022ea37141f9fdcdf87b86b0341f5",
+      "size": 680
+    },
+    "input_nden_UAGR_OH2_TIP3_avr.dat": {
+      "sha256": "676eff4b0b4f34ff1a3d2919c1e26fa9d17ac4ea22a1da767baa95cf3f30363c",
+      "size": 680
+    },
+    "input_nden_UAGR_OH2_avr.dat": {
+      "sha256": "676eff4b0b4f34ff1a3d2919c1e26fa9d17ac4ea22a1da767baa95cf3f30363c",
+      "size": 680
+    },
+    "input_nden_UAGR_SO4_SDS_avr.dat": {
+      "sha256": "22f11e7e84768606129467d334334948fee3a625c24f549dacdd3c55fdea0c13",
+      "size": 680
+    },
+    "input_nden_UAGR_SO4_avr.dat": {
+      "sha256": "22f11e7e84768606129467d334334948fee3a625c24f549dacdd3c55fdea0c13",
+      "size": 680
+    },
+    "input_nsld_ATOMS_avr.dat": {
+      "sha256": "d5ac51559f54897b03b6d418ec94315b74181e75633e4cdd3d165b5768c324d9",
+      "size": 680
+    },
+    "input_nsld_ATOM_C_SDS_avr.dat": {
+      "sha256": "02f7010462de5b9f64702fb9a148d26381391aee4ac6331d2c7e1f847bff6b69",
+      "size": 680
+    },
+    "input_nsld_ATOM_C_avr.dat": {
+      "sha256": "02f7010462de5b9f64702fb9a148d26381391aee4ac6331d2c7e1f847bff6b69",
+      "size": 680
+    },
+    "input_nsld_ATOM_H_SDS_avr.dat": {
+      "sha256": "ef9093356eb93a9c0bcb059996fbf954bf17cea18154a16c5e9d58f2550bb7cd",
+      "size": 680
+    },
+    "input_nsld_ATOM_H_TIP3_avr.dat": {
+      "sha256": "3d0e5b52b5f65f5aa5a1b73eb4feb99c11bb5962d462e172c036f356afaccf5a",
+      "size": 680
+    },
+    "input_nsld_ATOM_H_avr.dat": {
+      "sha256": "71cefefb7e26a6cb99d439ef0d1b7bcaee7b4600fe7cbfd645938996e28b98f5",
+      "size": 680
+    },
+    "input_nsld_ATOM_O_SDS_avr.dat": {
+      "sha256": "0f8034c36c3b6504ba82d4d548d5ecccde0e032b75110b72ceca15db51010baa",
+      "size": 680
+    },
+    "input_nsld_ATOM_O_TIP3_avr.dat": {
+      "sha256": "27b4bf97ce869865bde504ff3e5761cc6b001c1d2de3989f91162a81922df5a1",
+      "size": 680
+    },
+    "input_nsld_ATOM_O_avr.dat": {
+      "sha256": "384d0c15ae6f634ddb6dacaa639f951887283f401b982f50b7e4b37ed7847df0",
+      "size": 680
+    },
+    "input_nsld_ATOM_S_SDS_avr.dat": {
+      "sha256": "641f2d82cee906142d8867f9c9084d738f75fd7fb5b75e6382cb3bc5e612f5a2",
+      "size": 680
+    },
+    "input_nsld_ATOM_S_avr.dat": {
+      "sha256": "641f2d82cee906142d8867f9c9084d738f75fd7fb5b75e6382cb3bc5e612f5a2",
+      "size": 680
+    },
+    "input_nsld_UAGRS_avr.dat": {
+      "sha256": "f9c7c9b4c9dd83d151e687c172f4cc3307a3680d853fbf5224ada258bbe39409",
+      "size": 680
+    },
+    "input_nsld_UAGR_CH2_SDS_avr.dat": {
+      "sha256": "7020fca8754afe183300b1f9aa4172a551b965fcb88781b5eb04a540ae46cac1",
+      "size": 680
+    },
+    "input_nsld_UAGR_CH2_avr.dat": {
+      "sha256": "7020fca8754afe183300b1f9aa4172a551b965fcb88781b5eb04a540ae46cac1",
+      "size": 680
+    },
+    "input_nsld_UAGR_CH3_SDS_avr.dat": {
+      "sha256": "3fe70639e917c7077300cace9f62b49d3561f8bc254809575e7ef56fa6863b22",
+      "size": 680
+    },
+    "input_nsld_UAGR_CH3_avr.dat": {
+      "sha256": "3fe70639e917c7077300cace9f62b49d3561f8bc254809575e7ef56fa6863b22",
+      "size": 680
+    },
+    "input_nsld_UAGR_OH2_TIP3_avr.dat": {
+      "sha256": "2d36d0f494d5e12b10319e1df41426790c748e47c325392dd74c5997f992fde3",
+      "size": 680
+    },
+    "input_nsld_UAGR_OH2_avr.dat": {
+      "sha256": "2d36d0f494d5e12b10319e1df41426790c748e47c325392dd74c5997f992fde3",
+      "size": 680
+    },
+    "input_nsld_UAGR_SO4_SDS_avr.dat": {
+      "sha256": "6fad8722d84da6d3168345506cdd4bd90d405053740184fe6a930ddb5ffab4f0",
+      "size": 680
+    },
+    "input_nsld_UAGR_SO4_avr.dat": {
+      "sha256": "6fad8722d84da6d3168345506cdd4bd90d405053740184fe6a930ddb5ffab4f0",
+      "size": 680
+    },
+    "stderr.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "stdout.txt": {
+      "sha256": "0c6808e8ebeb8cedce0408d404c4c969105593a78c3a2c72e64dc52f4edda83d",
+      "size": 515
+    }
+  },
+  "case": "density_sds_micelle_with_water",
+  "command": [
+    "python",
+    "../../../../scripts/ana_trajectory.py",
+    "-i",
+    "input.dcd",
+    "-r",
+    "../inputs/SDS80-NAT80-wTIP3.gro",
+    "--rnames",
+    "SDS",
+    "--wname",
+    "TIP3",
+    "-d",
+    "nden,nsld",
+    "-g",
+    "0,8,0.2"
+  ],
+  "git_head": "79a6cfb0834319513ed3481036818c043b8bd79c",
+  "input_files": {
+    "../inputs/SDS80-NAT80-wTIP3.gro": "6ec85667e2102bdb8ccc56f9a09d1a75242a1dfe457f5dc3e3bf67e423054c8a",
+    "../inputs/SDS80-NAT80-wTIP3_3frames.dcd": "c4ba7c41fa3f9176974d2dede0741fe83c0b6fbd663930fcf4c306142027cdb0"
+  },
+  "reference_directory": "ref",
+  "returncode": 0,
+  "source_files": {
+    "../../../../scripts/ana_trajectory.py": "f80f593a4d6243cf6ec134d0d6922b446bcffc5132504f2e75fa26e2224bc039",
+    "../../../../shapes/stage/protomolecularsystem.py": "3b20b91c763304d1b59dc8d37f1cf5a8d8ce698999f593fae2a43ab6ba35c1da"
+  },
+  "trajectory_staging": {
+    "method": "temporary hard link",
+    "path": "input.dcd",
+    "source": "../inputs/SDS80-NAT80-wTIP3_3frames.dcd"
+  },
+  "working_directory": "."
+}

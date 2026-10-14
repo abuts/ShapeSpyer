@@ -1,5 +1,11 @@
-from shapes.basics.options import Options
-from shapes.project.core import Component
+from pathlib import Path
+from typing import Any
+
+import pytest
+
+from shapes.basics.options import Options, ShapeType
+from shapes.project.files import AppFileManager
+from shapes.project.species import Component, Components
 from shapes.project.structure import (
     BallStructure,
     BilayerStructure,
@@ -12,14 +18,35 @@ from shapes.project.structure import (
     VesicleStructure,
 )
 
+SDS_GRO = Path(__file__).parents[3] / "assets" / "components" / "surfactants" / "SDS" / "SDS.gro"
+
+
+class _PlainStructure(Structure):
+    """A Structure with no components and nothing to generate, standing in for the abstract base."""
+
+    @property
+    def components(self) -> Components:
+        return Components()
+
+    def recipe(self, output_path: Path) -> dict[str, Any]:
+        return {}
+
+
+class _PlainDiscreteStructure(DiscreteStructure):
+    """A DiscreteStructure with no layers, standing in for the abstract base."""
+
+    @property
+    def fracs(self) -> list[list[float]]:
+        return []
+
 
 class TestRingStructure:
     def test_serialization_roundtrip(self):
-        obj = RingStructure()
+        obj = RingStructure(name="TestRingStructure")
         ser = obj.to_dict()
         restored = RingStructure.from_dict(ser)
 
-        # Non-BaseItem attrs only; components/fractions have their own roundtrip tests.
+        # Non-BaseItem attrs only; components/composition have their own roundtrip tests.
         assert restored.name == obj.name
         assert restored.paths == obj.paths
         assert restored.alpha == obj.alpha
@@ -59,8 +86,8 @@ class TestRingStructure:
         def_ring.rmin = 1.1
         def_ring.fxz = True
         def_ring.rev = True
-        def_ring.fractions["Test1"] = 66
-        def_ring.fractions["Test2"] = 32
+        def_ring.composition.set_mol_ratio("Test1", 66)
+        def_ring.composition.set_mol_ratio("Test2", 32)
 
         def_ring._to_options()
 
@@ -74,15 +101,13 @@ class TestRingStructure:
 
 class TestBallStructure:
     def test_serialization_roundtrip(self):
-        obj = BallStructure()
+        obj = BallStructure(name="TestBallStructure")
         ser = obj.to_dict()
         restored = BallStructure.from_dict(ser)
 
         # Non-BaseItem attrs only; components/layers have their own roundtrip tests.
         assert restored.name == obj.name
         assert restored.paths == obj.paths
-        assert restored.dmin == obj.dmin
-        assert restored.rmin == obj.rmin
         assert restored.fill == obj.fill
         assert restored.fxz == obj.fxz
         assert restored.rev == obj.rev
@@ -104,24 +129,22 @@ class TestBallStructure:
         options.shape.fill = "FIBO"
         options.shape.layers = 3
         options.molecule.resnames = ["Test1", "Test2"]
-        options.molecule.fracs = [[66.0, 32.0], [100.0, 100.0], [0.0, 100.0]]
+        options.molecule.fracs = [[66.0, 32.0], [1.0, 1.0], [0.0, 1.0]]
         options.flags.fxz = True
         options.flags.rev = True
 
         ball = BallStructure()
         ball.components.append(Component(name="Test1"))
         ball.components.append(Component(name="Test2"))
-        ball.dmin = 0.8
-        ball.rmin = 1.1
+        ball.layers[0].dmin = 0.8
+        ball.layers[0].rmin = 1.1
         ball.fxz = True
         ball.rev = True
         ball.fill = "FIBO"
-        ball.layers[0].fractions["Test1"] = 66.0
-        ball.layers[0].fractions["Test2"] = 32.0
-        ball.layers.add(2, empty=True)
-        ball.layers[1].add_component(ball.components["Test1"])
-        ball.layers[1].add_component(ball.components["Test2"])
-        ball.layers[2].add_component(ball.components["Test2"])
+        ball.layers[0].composition.set_mol_ratio("Test1", 66.0)
+        ball.layers[0].composition.set_mol_ratio("Test2", 32.0)
+        ball.layers.add(2)
+        ball.layers[2].composition.set_presence("Test1", False)
 
         ball._to_options()
 
@@ -131,17 +154,39 @@ class TestBallStructure:
         assert options.flags.fxz == ball._options.flags.fxz
         assert options.flags.rev == ball._options.flags.rev
 
+    def test_to_options_first_layer_without_dmin_raises(self):
+        ball = BallStructure()
+        ball.layers[0].dmin = None
+
+        with pytest.raises(ValueError):
+            ball._to_options()
+
+    def test_to_options_some_later_layers_with_dmin_raises(self):
+        ball = BallStructure()
+        ball.layers.add(2)
+        ball.layers[1].dmin = 0.6
+
+        with pytest.raises(ValueError):
+            ball._to_options()
+
+    def test_to_options_every_layer_with_dmin_sends_each(self):
+        ball = BallStructure()
+        ball.layers.add(1)
+        ball.layers[1].dmin = 0.6
+
+        ball._to_options()
+
+        assert ball._options.shape.dmin_list == [0.5, 0.6]
+
 class TestVesicleStructure:
     def test_serialization_roundtrip(self):
-        obj = VesicleStructure()
+        obj = VesicleStructure(name="TestVesicleStructure")
         ser = obj.to_dict()
         restored = VesicleStructure.from_dict(ser)
 
         # Non-BaseItem attrs only; components/lamellae have their own roundtrip tests.
         assert restored.name == obj.name
         assert restored.paths == obj.paths
-        assert restored.dmin == obj.dmin
-        assert restored.rmin == obj.rmin
         assert restored.fill == obj.fill
         assert restored.fxz == obj.fxz
         assert restored.rev == obj.rev
@@ -149,6 +194,9 @@ class TestVesicleStructure:
     def test_default_to_options(self):
         def_options = Options()
         def_options.shape.stype = "VES"
+        # a default vesicle has a single lamella, i.e. 2 (mono-)layers; this is
+        # set explicitly as there is no validation cascade to derive it from stype
+        def_options.shape.layers = 2
         def_ves = VesicleStructure()
 
         def_ves._to_options()
@@ -163,26 +211,25 @@ class TestVesicleStructure:
         options.shape.fill = "FIBO"
         options.shape.layers = 4
         options.molecule.resnames = ["Test1", "Test2"]
-        options.molecule.fracs = [[66.0, 32.0], [100.0, 100.0], 
-                                      [0.0, 100.0], [100.0, 0.0]]
+        options.molecule.fracs = [[66.0, 32.0], [1.0, 1.0], [0.0, 1.0], [1.0, 0.0]]
         options.flags.fxz = True
         options.flags.rev = True
 
         ves = VesicleStructure()
         ves.components.append(Component(name="Test1"))
         ves.components.append(Component(name="Test2"))
-        ves.dmin = 0.8
-        ves.rmin = 1.1
+        ves.lamellae[0].inner_leaflet_dmin = 0.8
+        ves.lamellae[0].rmin = 1.1
         ves.fxz = True
         ves.rev = True
         ves.fill = "FIBO"
         ves.lamellae[0].symmetric = False
-        ves.lamellae[0].inner_leaflet.fractions["Test1"] = 66.0
-        ves.lamellae[0].inner_leaflet.fractions["Test2"] = 32.0
-        ves.lamellae.add(1, empty=True)
+        ves.lamellae[0].inner_leaflet_composition.set_mol_ratio("Test1", 66.0)
+        ves.lamellae[0].inner_leaflet_composition.set_mol_ratio("Test2", 32.0)
+        ves.lamellae.add(1)
         ves.lamellae[1].symmetric = False
-        ves.lamellae[1].outer_leaflet.add_component(ves.components["Test1"])
-        ves.lamellae[1].inner_leaflet.add_component(ves.components["Test2"])
+        ves.lamellae[1].inner_leaflet_composition.set_presence("Test1", False)
+        ves.lamellae[1].outer_leaflet_composition.set_presence("Test2", False)
 
         ves._to_options()
 
@@ -194,13 +241,78 @@ class TestVesicleStructure:
         # regarding any shape is opposite of rev flag specifically for Vesicle class
         assert options.flags.rev != ves._options.flags.rev
 
+    def test_to_options_zero_shell_leaves_outer_rmin_to_generator(self):
+        ves = VesicleStructure()
+        ves.lamellae[0].rmin = 2.0
+
+        ves._to_options()
+
+        assert ves._options.shape.rmin_list == [2.0]
+
+    def test_to_options_shell_with_bone_length(self, tmp_path: Path):
+        structure = tmp_path / "BONED.gro"
+        structure.write_text(
+            "one BONED molecule\n"
+            "    2\n"
+            "    1BONED   N1    1   0.000   0.000   0.000\n"
+            "    1BONED   C1    2   2.300   0.000   0.000\n"
+            "   1.00000   1.00000   1.00000\n"
+        )
+        ves = VesicleStructure()
+        ves.components.append(Component(name="BONED", paths=[structure], mint=1, mext=0))
+        ves.lamellae[0].rmin = 2.0
+        ves.lamellae[0].shell_thickness = 4.3
+
+        ves._to_options()
+
+        assert ves._options.shape.rmin_list == pytest.approx([2.0, 4.0])
+
+    def test_to_options_shell_without_bone_length(self):
+        ves = VesicleStructure()
+        ves.components.append(Component(name="UNBONED"))
+        ves.lamellae[0].rmin = 2.0
+        ves.lamellae[0].shell_thickness = 4.3
+
+        ves._to_options()
+
+        assert ves._options.shape.rmin_list == pytest.approx([2.0, 4.15])
+
+    def test_to_options_rmin_scales_when_later_lamellae_unset(self):
+        ves = VesicleStructure()
+        ves.lamellae.add(1)
+        ves.lamellae[0].rmin = 2.0
+
+        ves._to_options()
+
+        assert ves._options.shape.rmin_list == [2.0]
+
+    def test_to_options_shell_on_first_of_two_lamellae_raises(self):
+        ves = VesicleStructure()
+        ves.components.append(Component(name="UNBONED"))
+        ves.lamellae.add(1)
+        ves.lamellae[0].shell_thickness = 4.3
+
+        with pytest.raises(ValueError):
+            ves._to_options()
+
+    def test_fracs_symmetric_then_asymmetric(self):
+        ves = VesicleStructure()
+        ves.components.append(Component(name="Test1"))
+        ves.components.append(Component(name="Test2"))
+        ves.lamellae[0].inner_leaflet_composition.set_mol_ratio("Test1", 3.0)
+        ves.lamellae.add(1)
+        ves.lamellae[1].symmetric = False
+        ves.lamellae[1].outer_leaflet_composition.set_mol_ratio("Test2", 7.0)
+
+        assert ves.fracs == [[3.0, 1.0], [3.0, 1.0], [1.0, 1.0], [1.0, 7.0]]
+
 class TestRodStructure:
     def test_serialization_roundtrip(self):
-        obj = RodStructure()
+        obj = RodStructure(name="TestRodStructure")
         ser = obj.to_dict()
         restored = RodStructure.from_dict(ser)
 
-        # Non-BaseItem attrs only; components/fractions have their own roundtrip tests.
+        # Non-BaseItem attrs only; components/composition have their own roundtrip tests.
         assert restored.name == obj.name
         assert restored.paths == obj.paths
         assert restored.dmin == obj.dmin
@@ -236,8 +348,8 @@ class TestRodStructure:
         rod.rmin = 1.1
         rod.fxz = True
         rod.rev = True
-        rod.fractions["Test1"] = 66
-        rod.fractions["Test2"] = 32
+        rod.composition.set_mol_ratio("Test1", 66)
+        rod.composition.set_mol_ratio("Test2", 32)
         rod.turns = 20
 
         rod._to_options()
@@ -250,11 +362,11 @@ class TestRodStructure:
 
 class TestMonolayerStructure:
     def test_serialization_roundtrip(self):
-        obj = MonolayerStructure()
+        obj = MonolayerStructure(name="TestMonolayerStructure")
         ser = obj.to_dict()
         restored = MonolayerStructure.from_dict(ser)
 
-        # Non-BaseItem attrs only; components/fractions have their own roundtrip tests.
+        # Non-BaseItem attrs only; components/composition have their own roundtrip tests.
         assert restored.name == obj.name
         assert restored.paths == obj.paths
         assert restored.dmin == obj.dmin
@@ -283,8 +395,8 @@ class TestMonolayerStructure:
         monolayer.components.append(Component(name="Test1"))
         monolayer.components.append(Component(name="Test2"))
         monolayer.dmin = 0.8
-        monolayer.fractions["Test1"] = 66
-        monolayer.fractions["Test2"] = 32
+        monolayer.composition.set_mol_ratio("Test1", 66)
+        monolayer.composition.set_mol_ratio("Test2", 32)
         monolayer.nside = 3
         monolayer.zsep = 2.3
 
@@ -299,11 +411,11 @@ class TestMonolayerStructure:
 
 class TestBilayerStructure:
     def test_serialization_roundtrip(self):
-        obj = BilayerStructure()
+        obj = BilayerStructure(name="TestBilayerStructure")
         ser = obj.to_dict()
         restored = BilayerStructure.from_dict(ser)
 
-        # Non-BaseItem attrs only; components/fractions have their own roundtrip tests.
+        # Non-BaseItem attrs only; components/composition have their own roundtrip tests.
         assert restored.name == obj.name
         assert restored.paths == obj.paths
         assert restored.dmin == obj.dmin
@@ -332,8 +444,8 @@ class TestBilayerStructure:
         bilayer.components.append(Component(name="Test1"))
         bilayer.components.append(Component(name="Test2"))
         bilayer.dmin = 0.8
-        bilayer.fractions["Test1"] = 66
-        bilayer.fractions["Test2"] = 32
+        bilayer.composition.set_mol_ratio("Test1", 66)
+        bilayer.composition.set_mol_ratio("Test2", 32)
         bilayer.nside = 3
         bilayer.zsep = 2.3
 
@@ -347,11 +459,11 @@ class TestBilayerStructure:
 
 class TestLatticeStructure:
     def test_serialization_roundtrip(self):
-        obj = LatticeStructure()
+        obj = LatticeStructure(name="TestLatticeStructure")
         ser = obj.to_dict()
         restored = LatticeStructure.from_dict(ser)
 
-        # Non-BaseItem attrs only; substructure has its own roundtrip tests.
+        # Non-BaseItem attrs only; unit has its own roundtrip tests.
         assert restored.name == obj.name
         assert restored.paths == obj.paths
         assert restored.lattice_type == obj.lattice_type
@@ -361,6 +473,31 @@ class TestLatticeStructure:
         assert restored.nlaty == obj.nlaty
         assert restored.nlatz == obj.nlatz
         assert restored.sbuff == obj.sbuff
+
+    def test_components_are_the_units(self):
+        """The lattice's components are its unit's collection, so an append lands there."""
+        unit = BallStructure(name="TestBall")
+        lattice = LatticeStructure(name="TestLattice", unit=unit)
+
+        lattice.components.append(Component(name="SDS"))
+
+        assert lattice.components is unit.components
+        assert unit.components.names == ("SDS",)
+
+    def test_lattice_type_takes_name_in_any_case(self):
+        """A lattice type given by name, lower case included, is stored as its ShapeType."""
+        lattice = LatticeStructure(name="TestLattice")
+
+        lattice.lattice_type = "lhcp"
+
+        assert lattice.lattice_type == ShapeType.LHCP
+
+    def test_lattice_type_refuses_non_lattice_shape(self):
+        """A ShapeType that is not a lattice, such as a ring, raises ValueError."""
+        lattice = LatticeStructure(name="TestLattice")
+
+        with pytest.raises(ValueError):
+            lattice.lattice_type = ShapeType.RING
 
     def test_default_to_options(self):
         def_options = Options()
@@ -398,9 +535,9 @@ class TestLatticeStructure:
 
 class TestStructure:
     def test_serialization_roundtrip(self):
-        obj = Structure()
+        obj = _PlainStructure(name="TestStructure")
         ser = obj.to_dict()
-        restored = Structure.from_dict(ser)
+        restored = _PlainStructure.from_dict(ser)
 
         # Non-BaseItem attrs only.
         assert restored.name == obj.name
@@ -409,10 +546,163 @@ class TestStructure:
 
 class TestDiscreteStructure:
     def test_serialization_roundtrip(self):
-        obj = DiscreteStructure()
+        obj = _PlainDiscreteStructure(name="TestDiscreteStructure")
+        obj.components.append(Component(name="Test1"))
+        obj.components.append(Component(name="Test2"))
         ser = obj.to_dict()
-        restored = DiscreteStructure.from_dict(ser)
+        restored = _PlainDiscreteStructure.from_dict(ser)
 
-        # Non-BaseItem attrs only; components has its own roundtrip tests.
+        # Non-BaseItem attrs, and component names only, as components is read-only and
+        # serialized through _attr_param_map; Components has its own roundtrip tests.
         assert restored.name == obj.name
         assert restored.paths == obj.paths
+        assert restored.components.names == obj.components.names
+
+
+class TestDiscreteStructureRecipe:
+    """Tests for DiscreteStructure.recipe.
+
+    RingStructure is the concrete subclass, BallStructure where layers matter; only the
+    plain values are checked, nothing is generated.
+    """
+
+    def test_recipe_reads_component_files_and_names_the_output(self, tmp_path: Path):
+        ring = RingStructure(name="SDSRing")
+        ring.components.append(Component(name="SDS", paths=[SDS_GRO]))
+
+        recipe = ring.recipe(tmp_path / "out.gro")
+
+        assert recipe["inputs"] == [(SDS_GRO.resolve(), ("SDS",))]
+        assert recipe["options"].output.full_path == str(tmp_path / "out.gro")
+        assert not recipe["options"].output.must_add_suffixes
+
+    def test_component_without_structure_file_refused(self, tmp_path: Path):
+        ring = RingStructure(name="SDSRing")
+        ring.components.append(Component(name="NoFile"))
+
+        with pytest.raises(ValueError, match="NoFile of SDSRing holds no structure file"):
+            ring.recipe(tmp_path / "out.gro")
+
+    def test_component_absent_from_every_layer_refused(self, tmp_path: Path):
+        """CTA, unticked in both layers, is refused before its missing file is asked for."""
+        ball = BallStructure(name="SDSBall")
+        ball.components.append(Component(name="SDS", paths=[SDS_GRO]))
+        ball.components.append(Component(name="CTA"))
+        ball.layers.add()
+        ball.layers[0].composition.set_presence("CTA", False)
+        ball.layers[1].composition.set_presence("CTA", False)
+
+        with pytest.raises(ValueError, match="Components unused by SDSBall: CTA"):
+            ball.recipe(tmp_path / "out.gro")
+
+
+class TestStructureGenerate:
+    """Tests for Structure.generate."""
+
+    @staticmethod
+    def _gro_lines(gro: Path) -> list[str]:
+        """The lines of a .gro file."""
+        return gro.read_text(encoding="utf-8").splitlines()
+
+    def test_returns_the_molecules_written_and_the_box_volume(self, tmp_path: Path):
+        """An SDS ring's count matches the atoms written, its volume the box line."""
+        ring = RingStructure(name="SDSRing")
+        ring.components.append(Component(name="SDS", paths=[SDS_GRO]))
+        output = tmp_path / "ring.gro"
+
+        molecules, volume = Structure.generate(**ring.recipe(output))
+
+        written = self._gro_lines(output)
+        a, b, c = (float(value) for value in written[-1].split()[:3])
+        sds_atoms = int(self._gro_lines(SDS_GRO)[1])
+        assert [name for name, _ in molecules] == ["SDS"]
+        assert molecules[0][1] * sds_atoms == int(written[1])
+        assert volume == pytest.approx(a * b * c, rel=1e-4)
+
+
+@pytest.mark.usefixtures("fresh_file_manager")
+class TestDiscreteStructureAssemble:
+    """Tests for Structure.assemble on a discrete structure.
+
+    RingStructure is the concrete subclass, built from the single SDS molecule shipped
+    in assets, the way the bench builds its SDS rings.
+    """
+
+    def test_assemble_holds_the_output_file(self):
+        """The structure holds <name>.gro and the job's log in its working directory.
+
+        The generator writes into a scratch directory there, which is removed once the
+        file is taken in, so nothing but the structure's files is left.
+        """
+        ring = RingStructure(name="SDSRing")
+        ring.components.append(Component(name="SDS", paths=[SDS_GRO]))
+
+        ring.assemble()
+
+        working_dir = AppFileManager().locate_asset_dir(ring)
+        assert ring.paths == (working_dir / "SDSRing.gro", working_dir / "assembly.log")
+        assert sorted(path.name for path in working_dir.iterdir()) == [
+            "SDSRing.gro",
+            "assembly.log",
+        ]
+
+    def test_second_assemble_replaces_the_file_in_place(self):
+        """Assembling again writes over the same paths and keeps holding the same files.
+
+        The path stays what a saved record names, so a saved project finds the newer
+        file without being saved again.
+        """
+        ring = RingStructure(name="SDSRing")
+        ring.components.append(Component(name="SDS", paths=[SDS_GRO]))
+        ring.assemble()
+        first_paths = ring.paths
+        first_content = first_paths[0].read_text()
+        ring.rmin = ring.rmin + 0.5
+
+        ring.assemble()
+
+        assert ring.paths == first_paths
+        assert first_paths[0].read_text() != first_content
+
+    def test_assemble_after_rename_drops_the_old_name_file(self):
+        """A file held under the structure's earlier name is stale once the new one is in.
+
+        No saved record names it in Temp, so it leaves the disk as well as the structure.
+        """
+        ring = RingStructure(name="SDSRing")
+        ring.components.append(Component(name="SDS", paths=[SDS_GRO]))
+        ring.assemble()
+        ring.name = "RenamedRing"
+
+        ring.assemble()
+
+        working_dir = AppFileManager().locate_asset_dir(ring)
+        assert ring.paths == (working_dir / "RenamedRing.gro", working_dir / "assembly.log")
+        assert sorted(path.name for path in working_dir.iterdir()) == [
+            "RenamedRing.gro",
+            "assembly.log",
+        ]
+
+
+@pytest.mark.usefixtures("fresh_file_manager")
+class TestLatticeStructureAssemble:
+    """Tests for Structure.assemble on a lattice.
+
+    The unit is an SDS ring, generated in the same run as the lattice.
+    """
+
+    def test_lattice_holds_its_file_and_its_unit_none(self):
+        """A lattice of a unit never assembled holds its file; the unit holds none.
+
+        The unit is generated first in the lattice's scratch directory, as an
+        intermediate that goes with the scratch.
+        """
+        ring = RingStructure(name="SDSRing")
+        ring.components.append(Component(name="SDS", paths=[SDS_GRO]))
+        lattice = LatticeStructure(name="SDSLattice", unit=ring)
+
+        lattice.assemble()
+
+        working_dir = AppFileManager().locate_asset_dir(lattice)
+        assert lattice.paths == (working_dir / "SDSLattice.gro", working_dir / "assembly.log")
+        assert ring.paths == ()

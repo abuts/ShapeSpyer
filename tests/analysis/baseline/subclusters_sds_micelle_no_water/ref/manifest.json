@@ -1,0 +1,73 @@
+{
+  "analysis_kind": "subclusters",
+  "artifacts": {
+    "ana-trajectory.log": {
+      "sha256": "7ac041d420707c5d2a0915d562c5869afed970452aef7989f7c9e3d72424989d",
+      "size": 15101
+    },
+    "input_dmax1.5-0.8_hcls_ext_SDS_avr.dat": {
+      "sha256": "3de5152126179b98baeeecd1531d28073bde8f838aca0e8ad71087a70697aa6d",
+      "size": 1412
+    },
+    "input_dmax1.5-0.8_hcls_int_SDS_avr.dat": {
+      "sha256": "4b7979297557550103969f2870c326e5addc76e4e7f989e54e19dc063c08410f",
+      "size": 34
+    },
+    "input_dmax1.5-0.8_xcls_ext_SDS_evol.dat": {
+      "sha256": "2077bcb02bddf5a4ea62634fe7376f9bb7ba2b00860e19389dfe010b9a351ce2",
+      "size": 119
+    },
+    "input_dmax1.5-0.8_xcls_int_SDS_evol.dat": {
+      "sha256": "cf23ff472bc86d59a9e2da7511c521fb721c5d2550a60422d395eb21fb6b13b6",
+      "size": 119
+    },
+    "input_frm0_org.gro": {
+      "sha256": "186a88589ef682290a377419d04420784f48ba94b116245eb0e191afe0c0605e",
+      "size": 151280
+    },
+    "input_frm2_org.gro": {
+      "sha256": "2a4ee7cf9d94cca4b05fd224a9e3bbef69da705b54c306fd44d4084d00d15b0a",
+      "size": 151280
+    },
+    "stderr.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "stdout.txt": {
+      "sha256": "0c6808e8ebeb8cedce0408d404c4c969105593a78c3a2c72e64dc52f4edda83d",
+      "size": 515
+    }
+  },
+  "case": "subclusters_sds_micelle_no_water",
+  "command": [
+    "python",
+    "../../../../scripts/ana_trajectory.py",
+    "-i",
+    "input.dcd",
+    "-r",
+    "../inputs/SDS80-NAT80-wTIP3.gro",
+    "--rnames",
+    "SDS",
+    "--snames",
+    "SDS",
+    "--dmax",
+    "1.5,0.8"
+  ],
+  "git_head": "79a6cfb0834319513ed3481036818c043b8bd79c",
+  "input_files": {
+    "../inputs/SDS80-NAT80-wTIP3.gro": "6ec85667e2102bdb8ccc56f9a09d1a75242a1dfe457f5dc3e3bf67e423054c8a",
+    "../inputs/SDS80-NAT80-wTIP3_3frames.dcd": "c4ba7c41fa3f9176974d2dede0741fe83c0b6fbd663930fcf4c306142027cdb0"
+  },
+  "reference_directory": "ref",
+  "returncode": 0,
+  "source_files": {
+    "../../../../scripts/ana_trajectory.py": "f80f593a4d6243cf6ec134d0d6922b446bcffc5132504f2e75fa26e2224bc039",
+    "../../../../shapes/stage/protomolecularsystem.py": "3b20b91c763304d1b59dc8d37f1cf5a8d8ce698999f593fae2a43ab6ba35c1da"
+  },
+  "trajectory_staging": {
+    "method": "temporary hard link",
+    "path": "input.dcd",
+    "source": "../inputs/SDS80-NAT80-wTIP3_3frames.dcd"
+  },
+  "working_directory": "."
+}

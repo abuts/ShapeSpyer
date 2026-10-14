@@ -520,6 +520,9 @@ removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i NC15H34_smiles_az.gro -o CLI_NC15H34_smiles_az -x .gro -r DTA -s ves -l 16 --fxz # > NC15H34_smiles_az.log
 
+WARNING! options.py.layers::
+    NOTE: Resetting Layers -> [2, 1.0, 1.0] (due to shape type ves)
+
 Looking for pattern: 'CLI_NC15H34_smiles_az_DTA*.gro' =?= CLI_NC15H34_smiles_az_DTA*.gro ...
 CONFOUT = CLI_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.gro
 SUFFIX = DTA_ves_nmr588_lr16_cr12.73A_fxz.gro
@@ -541,6 +544,9 @@ removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i NC15H34_smiles_az.gro -o CLI_NC15H34_smiles_az -x .gro -r DTA -s ves -l 16 --fxz --rev # > NC15H34_smiles_az.log
 
+WARNING! options.py.layers::
+    NOTE: Resetting Layers -> [2, 1.0, 1.0] (due to shape type ves)
+
 Looking for pattern: 'CLI_NC15H34_smiles_az_DTA*.gro' =?= CLI_NC15H34_smiles_az_DTA*.gro ...
 CONFOUT = CLI_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz_rev.gro
 SUFFIX = DTA_ves_nmr588_lr16_cr12.73A_fxz_rev.gro
@@ -561,6 +567,9 @@ removed 'YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz_rev.gro.yaml'
 removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i NC15H34_smiles_az.gro -o CLI_NC15H34_smiles_az -x .gro -r DTA -s ves -l 16 --fxz --mint=0 --mext=46 # > NC15H34_smiles_az.log
+
+WARNING! options.py.layers::
+    NOTE: Resetting Layers -> [2, 1.0, 1.0] (due to shape type ves)
 
 Looking for pattern: 'CLI_NC15H34_smiles_az_DTA*.gro' =?= CLI_NC15H34_smiles_az_DTA*.gro ...
 CONFOUT = CLI_NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_cr12.73A_fxz.gro

@@ -59,60 +59,60 @@ else
   fi
 fi
 
-${OTIME}./test_shape.bsh SDS.sml ".gro" C12SO4 smiles "--alignz"
+${OTIME}../test_shape.bsh SDS.sml ".gro" C12SO4 smiles "--alignz"
 
 #status=$?
 #[[ $? -gt 0 ]] && exit 1
 
-${OTIME}./test_shape.bsh SDS.sml ".gro" SO4C12 smiles "--alignz"
+${OTIME}../test_shape.bsh SDS.sml ".gro" SO4C12 smiles "--alignz"
 
 #[[ $? -gt 0 ]] && exit 1
 
-${OTIME}./test_shape.bsh SDS-single2.gro ".gro" SDS ring "-l 15 --fxz"
+${OTIME}../test_shape.bsh SDS-single2.gro ".gro" SDS ring "-l 15 --fxz"
 
 #[[ $? -gt 0 ]] && exit 1
 
-${OTIME}./test_shape.bsh SDS-single2.gro ".gro" SDS ball "-l 15 --fxz"
+${OTIME}../test_shape.bsh SDS-single2.gro ".gro" SDS ball "-l 15 --fxz"
 
 #[[ $? -gt 0 ]] && exit 1
 
-${OTIME}./test_shape.bsh SDS-single2.gro ".gro" SDS ball "-l 15 --fxz --fill rings"
+${OTIME}../test_shape.bsh SDS-single2.gro ".gro" SDS ball "-l 15 --fxz --fill rings"
 
 #[[ $? -gt 0 ]] && exit 1
 
-${OTIME}./test_shape.bsh SDS-single2.gro ".gro" SDS ball "--rmin 1.275 --fxz --fill fibo"
+${OTIME}../test_shape.bsh SDS-single2.gro ".gro" SDS ball "--rmin 1.275 --fxz --fill fibo"
 
 #[[ $? -gt 0 ]] && exit 1
 
-${OTIME}./test_shape.bsh SDS-single2.gro ".gro" SDS rod "-l 15 -t 10 --fxz"
+${OTIME}../test_shape.bsh SDS-single2.gro ".gro" SDS rod "-l 15 -t 10 --fxz"
 
 #[[ $? -gt 0 ]] && exit 1
 
-${OTIME}./test_shape.bsh SDS-single2.gro ".gro" SDS ves "-l 15 --fxz"
+${OTIME}../test_shape.bsh SDS-single2.gro ".gro" SDS ves "-l 15 --fxz"
 
 #[[ $? -gt 0 ]] && exit 1
 
-${OTIME}./test_shape.bsh SDS-single2.gro ".gro" SDS ves "-l 15 --fxz --rev"
+${OTIME}../test_shape.bsh SDS-single2.gro ".gro" SDS ves "-l 15 --fxz --rev"
 
 #[[ $? -gt 0 ]] && exit 1
 
-${OTIME}./test_shape.bsh SDS-single2.gro ".gro" SDS ves "-l 15 --fxz --rev --fill rings"
+${OTIME}../test_shape.bsh SDS-single2.gro ".gro" SDS ves "-l 15 --fxz --rev --fill rings"
 
 #[[ $? -gt 0 ]] && exit 1
 
-${OTIME}./test_shape.bsh SDS-single2.gro ".gro" SDS ves "--rmin 1.275 --fxz --fill fibo"
+${OTIME}../test_shape.bsh SDS-single2.gro ".gro" SDS ves "--rmin 1.275 --fxz --fill fibo"
 
 #[[ $? -gt 0 ]] && exit 1
 
-${OTIME}./test_shape.bsh SO4C12_smiles_az.gro ".gro" SDS ring "-l 15"
+${OTIME}../test_shape.bsh SO4C12_smiles_az.gro ".gro" SDS ring "-l 15"
 
 #[[ $? -gt 0 ]] && exit 1
 
-${OTIME}./test_shape.bsh SO4C12_smiles_az.gro ".gro" SDS ring "-l 15 --rev"
+${OTIME}../test_shape.bsh SO4C12_smiles_az.gro ".gro" SDS ring "-l 15 --rev"
 
 #[[ $? -gt 0 ]] && exit 1
 
-${OTIME}./test_shape.bsh SO4C12_smiles_az.gro ".gro" SDS ring "-l 15 --mint=38 --mext=0  --rev"
+${OTIME}../test_shape.bsh SO4C12_smiles_az.gro ".gro" SDS ring "-l 15 --mint=38 --mext=0  --rev"
 
 #[[ $? -gt 0 ]] && exit 1
 
@@ -127,7 +127,7 @@ if [ "$DIFF" != "" ]; then
   #exit 1
 fi
 
-${OTIME}./test_shape.bsh SO4C12_smiles_az.gro ".gro" SDS ring "-l 15 --mint=38 --mext=0"
+${OTIME}../test_shape.bsh SO4C12_smiles_az.gro ".gro" SDS ring "-l 15 --mint=38 --mext=0"
 
 #[[ $? -gt 0 ]] && exit 1
 
@@ -142,7 +142,7 @@ if [ "$DIFF" != "" ]; then
   #exit 1
 fi
 
-${OTIME}./test_shape.bsh SO4C12_smiles_az.gro ".gro" SDS ring "-l 15 --mint=0 --mext=38"
+${OTIME}../test_shape.bsh SO4C12_smiles_az.gro ".gro" SDS ring "-l 15 --mint=0 --mext=38"
 
 #[[ $? -gt 0 ]] && exit 1
 
@@ -157,7 +157,7 @@ if [ "$DIFF" != "" ]; then
   #exit 1
 fi
 
-${OTIME}./test_shape.bsh SO4C12_smiles_az.gro ".gro" SDS ring "-l 15 --mint=0 --mext=38 --rev"
+${OTIME}../test_shape.bsh SO4C12_smiles_az.gro ".gro" SDS ring "-l 15 --mint=0 --mext=38 --rev"
 
 #[[ $? -gt 0 ]] && exit 1
 
@@ -172,15 +172,15 @@ if [ "$DIFF" != "" ]; then
   #exit 1
 fi
 
-${OTIME}./test_shape.bsh SO4C12_smiles_az.gro ".gro" SDS ring "-l 15 --dmin=0.4 --sbuff=1.2"
+${OTIME}../test_shape.bsh SO4C12_smiles_az.gro ".gro" SDS ring "-l 15 --dmin=0.4 --sbuff=1.2"
 
 #[[ $? -gt 0 ]] && exit 1
 
-${OTIME}./test_shape.bsh "SO4C12_smiles_az.gro" .gro SDS ball "-l 16 --fxz"
+${OTIME}../test_shape.bsh "SO4C12_smiles_az.gro" .gro SDS ball "-l 16 --fxz"
 
 #[[ $? -gt 0 ]] && exit 1
 
-${OTIME}./test_shape.bsh SO4C12_smiles_az.gro .gro SDS ball "-l 16 --fxz --mint=38 --mext=0"
+${OTIME}../test_shape.bsh SO4C12_smiles_az.gro .gro SDS ball "-l 16 --fxz --mint=38 --mext=0"
 
 #[[ $? -gt 0 ]] && exit 1
 
@@ -195,11 +195,11 @@ if [ "$DIFF" != "" ]; then
   #exit 1
 fi
 
-${OTIME}./test_shape.bsh SO4C12_smiles_az.gro .gro SDS ball "-l 16 --fxz --rev"
+${OTIME}../test_shape.bsh SO4C12_smiles_az.gro .gro SDS ball "-l 16 --fxz --rev"
 
 #[[ $? -gt 0 ]] && exit 1
 
-${OTIME}./test_shape.bsh SO4C12_smiles_az.gro .gro SDS ball "-l 16 --fxz --mint=0 --mext=38"
+${OTIME}../test_shape.bsh SO4C12_smiles_az.gro .gro SDS ball "-l 16 --fxz --mint=0 --mext=38"
 
 #[[ $? -gt 0 ]] && exit 1
 
@@ -214,7 +214,7 @@ if [ "$DIFF" != "" ]; then
   #exit 1
 fi
 
-${OTIME}./test_shape.bsh SO4C12_smiles_az.gro .gro SDS ball "-l 16 --fxz --mint=0 --mext=38 --rev"
+${OTIME}../test_shape.bsh SO4C12_smiles_az.gro .gro SDS ball "-l 16 --fxz --mint=0 --mext=38 --rev"
 
 #[[ $? -gt 0 ]] && exit 1
 
@@ -229,7 +229,7 @@ if [ "$DIFF" != "" ]; then
   #exit 1
 fi
 
-${OTIME}./test_shape.bsh SO4C12_smiles_az.gro .gro SDS ball "-l 16 --fxz --mint=38 --mext=0 --rev"
+${OTIME}../test_shape.bsh SO4C12_smiles_az.gro .gro SDS ball "-l 16 --fxz --mint=38 --mext=0 --rev"
 
 #[[ $? -gt 0 ]] && exit 1
 
@@ -244,11 +244,11 @@ if [ "$DIFF" != "" ]; then
   #exit 1
 fi
 
-${OTIME}./test_shape.bsh SO4C12_smiles_az.gro .gro SDS ves "-l 16 --fxz --rev"
+${OTIME}../test_shape.bsh SO4C12_smiles_az.gro .gro SDS ves "-l 16 --fxz --rev"
 
 #[[ $? -gt 0 ]] && exit 1
 
-${OTIME}./test_shape.bsh SO4C12_smiles_az.gro .gro SDS ves "-l 16 --fxz --mint=0 --mext=38"
+${OTIME}../test_shape.bsh SO4C12_smiles_az.gro .gro SDS ves "-l 16 --fxz --mint=0 --mext=38"
 
 #[[ $? -gt 0 ]] && exit 1
 
@@ -263,11 +263,11 @@ if [ "$DIFF" != "" ]; then
   #exit 1
 fi
 
-${OTIME}./test_shape.bsh SO4C12_smiles_az.gro .gro SDS ves "-l 16 --fxz"
+${OTIME}../test_shape.bsh SO4C12_smiles_az.gro .gro SDS ves "-l 16 --fxz"
 
 #[[ $? -gt 0 ]] && exit 1
 
-${OTIME}./test_shape.bsh SO4C12_smiles_az.gro .gro SDS ves "-l 16 --fxz --mint=38 --mext=0"
+${OTIME}../test_shape.bsh SO4C12_smiles_az.gro .gro SDS ves "-l 16 --fxz --mint=38 --mext=0"
 
 #[[ $? -gt 0 ]] && exit 1
 
@@ -282,15 +282,15 @@ if [ "$DIFF" != "" ]; then
   #exit 1
 fi
 
-${OTIME}./test_shape.bsh SO4C12_smiles_az.gro .gro SDS rod "-l 15 -t 10 --mint=41 --mext=5 --dmin=0.4 --sbuff=2.0"
+${OTIME}../test_shape.bsh SO4C12_smiles_az.gro .gro SDS rod "-l 15 -t 10 --mint=41 --mext=5 --dmin=0.4 --sbuff=2.0"
 
 #[[ $? -gt 0 ]] && exit 1
 
-${OTIME}./test_shape.bsh SO4C12_smiles_az.gro .gro SDS rod "-l 15 -t 10 --mint=41 --mext=5 --dmin=0.4 --sbuff=2.0 --rev"
+${OTIME}../test_shape.bsh SO4C12_smiles_az.gro .gro SDS rod "-l 15 -t 10 --mint=41 --mext=5 --dmin=0.4 --sbuff=2.0 --rev"
 
 #[[ $? -gt 0 ]] && exit 1
 
-${OTIME}./test_shape.bsh SO4C12_smiles_az.gro .gro SDS rod "-l 15 -t 10 --mint=5 --mext=41 --dmin=0.4 --sbuff=2.0"
+${OTIME}../test_shape.bsh SO4C12_smiles_az.gro .gro SDS rod "-l 15 -t 10 --mint=5 --mext=41 --dmin=0.4 --sbuff=2.0"
 
 #[[ $? -gt 0 ]] && exit 1
 
@@ -305,7 +305,7 @@ if [ "$DIFF" != "" ]; then
   #exit 1
 fi
 
-${OTIME}./test_shape.bsh SO4C12_smiles_az.gro .gro SDS rod "-l 15 -t 10 --mint=5 --mext=41 --dmin=0.4 --sbuff=2.0 --rev"
+${OTIME}../test_shape.bsh SO4C12_smiles_az.gro .gro SDS rod "-l 15 -t 10 --mint=5 --mext=41 --dmin=0.4 --sbuff=2.0 --rev"
 
 #[[ $? -gt 0 ]] && exit 1
 
@@ -320,31 +320,31 @@ if [ "$DIFF" != "" ]; then
   #exit 1
 fi
 
-${OTIME}./test_shape.bsh SO4C12_smiles_az.gro .gro SDS rod "--rmin 1.0 -t 10 --mint=5 --mext=41 --sbuff=2.0"
+${OTIME}../test_shape.bsh SO4C12_smiles_az.gro .gro SDS rod "--rmin 1.0 -t 10 --mint=5 --mext=41 --sbuff=2.0"
 
 #[[ $? -gt 0 ]] && exit 1
 
-${OTIME}./test_shape.bsh SO4C12_smiles_az.gro .gro SDS ball "--rmin 1.0 --fxz"
+${OTIME}../test_shape.bsh SO4C12_smiles_az.gro .gro SDS ball "--rmin 1.0 --fxz"
 
 #[[ $? -gt 0 ]] && exit 1
 
-${OTIME}./test_shape.bsh SO4C12_smiles_az.gro .gro SDS ves "--rmin 1.274 --fxz"
+${OTIME}../test_shape.bsh SO4C12_smiles_az.gro .gro SDS ves "--rmin 1.274 --fxz"
 
 #[[ $? -gt 0 ]] && exit 1
 
-${OTIME}./test_shape.bsh SO4C12_smiles_az.gro .gro SDS ves "--rmin=[1.274,3.4033] --dmin=[0.5,0.6] --fxz --rev"
+${OTIME}../test_shape.bsh SO4C12_smiles_az.gro .gro SDS ves "--rmin=[1.274,3.4033] --dmin=[0.5,0.6] --fxz --rev"
 
 #[[ $? -gt 0 ]] && exit 1
 
-${OTIME}./test_shape.bsh SO4C12_smiles_az.gro .gro SDS ves "--rmin=[1.274,3.4033] --dmin=[0.5,0.6] --fxz --rev --fill=fibo"
+${OTIME}../test_shape.bsh SO4C12_smiles_az.gro .gro SDS ves "--rmin=[1.274,3.4033] --dmin=[0.5,0.6] --fxz --rev --fill=fibo"
 
 #[[ $? -gt 0 ]] && exit 1
 
-${OTIME}./test_shape.bsh SO4C12_smiles_az.gro .gro SDS ves "--layers [2,1.25,0.975] --rmin 1.275 --fxz --rev"
+${OTIME}../test_shape.bsh SO4C12_smiles_az.gro .gro SDS ves "--layers [2,1.25,0.975] --rmin 1.275 --fxz --rev"
 
 #[[ $? -gt 0 ]] && exit 1
 
-${OTIME}./test_shape.bsh SO4C12_smiles_az.gro .gro SDS ball "--layers [2,1.25,0.975] --rmin 1.275 --fxz --rev"
+${OTIME}../test_shape.bsh SO4C12_smiles_az.gro .gro SDS ball "--layers [2,1.25,0.975] --rmin 1.275 --fxz --rev"
 
 #[[ $? -gt 0 ]] && exit 1
 
@@ -359,11 +359,11 @@ if [ "$DIFF" != "" ]; then
   #exit 1
 fi
 
-${OTIME}./test_shape.bsh SO4C12_smiles_az.gro .gro SDS ves "--layers 3 --rmin 1.274 --dmin [0.5,0.55,0.6] --fxz"
+${OTIME}../test_shape.bsh SO4C12_smiles_az.gro .gro SDS ves "--layers 3 --rmin 1.274 --dmin [0.5,0.55,0.6] --fxz"
 
 #[[ $? -gt 0 ]] && exit 1
 
-${OTIME}./test_shape.bsh SO4C12_smiles_az.gro .gro SDS ves "--layers 3 --rmin [1.274,3.033,5.5326] --fxz --rev"
+${OTIME}../test_shape.bsh SO4C12_smiles_az.gro .gro SDS ves "--layers 3 --rmin [1.274,3.033,5.5326] --fxz --rev"
 
 #[[ $? -gt 0 ]] && exit 1
 

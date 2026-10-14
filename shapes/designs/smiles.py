@@ -29,7 +29,6 @@ __author__ = "Andrey Brukhno"
 # numpy.set_printoptions(threshold=sys.maxsize)
 import logging
 import re  # , os, yaml
-import sys
 from math import cos, sin, sqrt  # , acos
 
 # import importlib.util
@@ -66,20 +65,16 @@ class smlFile(ioFile):
         # def __init__(self, fname: str, fmode='r', try_open=False):
         super(smlFile, self).__init__(*args, **keys)
         if self._ext != ".sml":
-            logger.error(
-                f"Wrong extension '{self._ext}' for Smiles file "
-                f"'{self._fname}' - FULL STOP!!!"
-            )
-            sys.exit(1)
+            err_msg = f"Wrong extension '{self._ext}' for Smiles file '{self._fname}'"
+            logger.error(err_msg)
+            raise ValueError(err_msg)
         self._lnum = 0
         self._lfrm = 0
         self._remark = ""
         if self._fmode not in ["r", "w", "a"]:
-            logger.error(
-                f"Oops! Unkown mode '{self._fmode}' "
-                f"for file '{self._fname}' - FULL STOP!!!"
-            )
-            sys.exit(1)
+            err_msg = f"Oops! Unkown mode '{self._fmode}' for file '{self._fname}'"
+            logger.error(err_msg)
+            raise ValueError(err_msg)
 
     def readInSmiles(self,
         rems: list | None = None,
@@ -128,9 +123,11 @@ class smlFile(ioFile):
 
         Raises
         ------
-        SystemExit
-            If file is not in read mode, file handle is invalid, or no
-            matching molecules are found.
+        ValueError
+            If file is not in read mode, no matching molecules are found, or the
+            file ends before the SMILES strings.
+        RuntimeError
+            If file handle is invalid.
 
         Notes
         -----
@@ -151,15 +148,14 @@ class smlFile(ioFile):
             self.open(fmode="r")
             logger.info(f"Ready for reading Smiles file '{self._fname}' ...")
         if not self.is_rmode():
-            logger.error(
-                f"Oops! Wrong mode '{self._fmode}' "
-                f"(file in rmode = {self._is_rmode}) for reading file "
-                f"'{self._fname}' - FULL STOP!!!"
-            )
-            sys.exit(1)
+            err_msg = (f"Oops! Wrong mode '{self._fmode}' (file in rmode = {self._is_rmode}) "
+                       f"for reading file '{self._fname}'")
+            logger.error(err_msg)
+            raise ValueError(err_msg)
         if self._fio is None:
-            logger.error("_fio attribute was not defined")
-            sys.exit(1)
+            err_msg = f"_fio attribute was not defined for file '{self._fname}'"
+            logger.error(err_msg)
+            raise RuntimeError(err_msg)
         logger.info(
             f"Reading Smiles file '{self._fname}' "
             f"from line # {str(self._lnum)} (file is_open = {self.is_open()})..."
@@ -315,10 +311,11 @@ class smlFile(ioFile):
                     # mlast = len(mols[mspec-1])-1
                     mmols += 1
                 else:
-                    logger.info(
-                        f"Found a SMILES string for compound {smlnm}"
-                        f" with chemical formula {chemf} - not requested, skipping ... "
-                    )
+                    if verbose:
+                        logger.debug(
+                            f"Found a SMILES string for compound {smlnm}"
+                            f" with chemical formula {chemf} - not requested, skipping ... "
+                        )
                     #    logger.info(f"Found another SMILES string for compound {smlnm}"
                     #          f" with chemical formula {chemf} - only the first entry is taken (considered 'canonical'), skipping ... ")
                     continue
@@ -336,12 +333,10 @@ class smlFile(ioFile):
                     f"Msmiles = {str(mmols)}, MolNames = {str(molnm)}"
                 )
             else:
-                logger.error(
-                    f"Read-in Mmols = {str(mfound)}, "
-                    f"no molecule name in {smlnames} with index(ices) in "
-                    f"{str(smlids)} found - FULL STOP!!!"
-                )
-                sys.exit(2)
+                err_msg = (f"Read-in Mmols = {str(mfound)}, no molecule name in {smlnames} "
+                           f"with index(ices) in {str(smlids)} found in '{self._fname}'")
+                logger.error(err_msg)
+                raise ValueError(err_msg)
 
             line = self._fio.readline().rstrip()
             lbox = line.split()
@@ -357,11 +352,10 @@ class smlFile(ioFile):
             #    sys.exit(4)
         else:  # self._lnum != nrems+1
             ierr = 1
-            logger.error(
-                f"Oops! Unexpected EOF or empty line in '{self._fname}' "
-                f"(line {str(self._lnum + 1)}) - FULL STOP!!!"
-            )
-            sys.exit(4)
+            err_msg = (f"Oops! Unexpected EOF or empty line in '{self._fname}' "
+                       f"(line {str(self._lnum + 1)})")
+            logger.error(err_msg)
+            raise ValueError(err_msg)
 
         # natms = len([a for mset in mols for mol in mset.items for a in mol.items])
         # if matms != natms:
@@ -488,7 +482,7 @@ class Smiles(object):
 
         Raises
         ------
-        SystemExit
+        ValueError
             If a bond symbol is found at invalid position (beginning or end of
             string) or adjacent to invalid characters.
 
@@ -516,11 +510,10 @@ class Smiles(object):
                         ):  # this is not a bond designation but charge sign!
                             ipos = -1
                         elif not sp.isalnum() and sp != "(":
-                            logger.error(
-                                f"Found symbol '{sc}' (not a letter) following '{sp}' "
-                                f"(not allowed) at position {ipos} in SMILES '{self._spc}' - FULL STOP!"
-                            )
-                            sys.exit(-8)
+                            err_msg = (f"Found symbol '{sc}' (not a letter) following '{sp}' "
+                                       f"(not allowed) at position {ipos} in SMILES '{self._spc}'")
+                            logger.error(err_msg)
+                            raise ValueError(err_msg)
                     if ipos > -1:
                         ipc[ic] = ipos + 1
                         ip = -1
@@ -533,11 +526,10 @@ class Smiles(object):
                         else:
                             self.sbonds[ip].append(ipos)
                 elif ipos == 0 or ipos == len(self._spc) - 1:
-                    logger.error(
-                        f"Found symbol '{sc}' at wrong position "
-                        f"{ipos} (beginning or end) in smiles '{self._spc}' - FULL STOP!"
-                    )
-                    sys.exit(-9)
+                    err_msg = (f"Found symbol '{sc}' at wrong position "
+                               f"{ipos} (beginning or end) in smiles '{self._spc}'")
+                    logger.error(err_msg)
+                    raise ValueError(err_msg)
             if nend == len(self.sbonds):
                 break
         return len(self.sbonds)
@@ -565,7 +557,7 @@ class Smiles(object):
 
         Raises
         ------
-        SystemExit
+        ValueError
             If a double bond symbol is found at invalid position (beginning or
             end of string) or adjacent to invalid characters.
 
@@ -584,26 +576,23 @@ class Smiles(object):
             sc = self._criteria[1]
             ip = self._spc.find(sc, ip + 1)
             if ip == 0 or ip == len(self._spc) - 1:
-                logger.error(
-                    f"Found symbol '{sc}' at wrong position "
-                    f"{ip} (beginning or end) in smiles '{self._spc}' - FULL STOP!"
-                )
-                sys.exit(-9)
+                err_msg = (f"Found symbol '{sc}' at wrong position "
+                           f"{ip} (beginning or end) in smiles '{self._spc}'")
+                logger.error(err_msg)
+                raise ValueError(err_msg)
             elif ip > 0:
                 sp = self._spc[ip - 1]
                 sn = self._spc[ip + 1]
                 if not sp.isalnum() and sp not in {"(", ")"}:
-                    logger.error(
-                        f"Found symbol '{sc}' following '{sp}' "
-                        f"(not allowed) at position {ip} in SMILES '{self._spc}' - FULL STOP!"
-                    )
-                    sys.exit(-8)
+                    err_msg = (f"Found symbol '{sc}' following '{sp}' "
+                               f"(not allowed) at position {ip} in SMILES '{self._spc}'")
+                    logger.error(err_msg)
+                    raise ValueError(err_msg)
                 elif not sn.isalnum():
-                    logger.error(
-                        f"Found symbol '{sc}' preceding '{sn}' "
-                        f"(not allowed) at position {ip} in SMILES '{self._spc}' - FULL STOP!"
-                    )
-                    sys.exit(-8)
+                    err_msg = (f"Found symbol '{sc}' preceding '{sn}' "
+                               f"(not allowed) at position {ip} in SMILES '{self._spc}'")
+                    logger.error(err_msg)
+                    raise ValueError(err_msg)
             # if ip == -1:
             else:
                 return len(self.dbonds)
@@ -632,7 +621,7 @@ class Smiles(object):
 
         Raises
         ------
-        SystemExit
+        ValueError
             If a triple bond symbol is found at invalid position (beginning or
             end of string) or adjacent to invalid characters.
 
@@ -651,26 +640,23 @@ class Smiles(object):
             sc = self._criteria[2]
             ip = self._spc.find(sc, ip + 1)
             if ip == 0 or ip == len(self._spc) - 1:
-                logger.error(
-                    f"Found symbol '{sc}' at wrong position "
-                    f"{ip} (beginning or end) in smiles '{self._spc}' - FULL STOP!"
-                )
-                sys.exit(-9)
+                err_msg = (f"Found symbol '{sc}' at wrong position "
+                           f"{ip} (beginning or end) in smiles '{self._spc}'")
+                logger.error(err_msg)
+                raise ValueError(err_msg)
             elif ip > 0:
                 sp = self._spc[ip - 1]
                 sn = self._spc[ip + 1]
                 if not sp.isalnum() and sp != "(":
-                    logger.error(
-                        f"Found symbol '{sc}' following '{sp}' "
-                        f"(not allowed) at position {ip} in SMILES '{self._spc}' - FULL STOP!"
-                    )
-                    sys.exit(-8)
+                    err_msg = (f"Found symbol '{sc}' following '{sp}' "
+                               f"(not allowed) at position {ip} in SMILES '{self._spc}'")
+                    logger.error(err_msg)
+                    raise ValueError(err_msg)
                 elif not sn.isalnum():
-                    logger.error(
-                        f"Found symbol '{sc}' preceding '{sn}' "
-                        f"(not allowed) at position {ip} in SMILES '{self._spc}' - FULL STOP!"
-                    )
-                    sys.exit(-8)
+                    err_msg = (f"Found symbol '{sc}' preceding '{sn}' "
+                               f"(not allowed) at position {ip} in SMILES '{self._spc}'")
+                    logger.error(err_msg)
+                    raise ValueError(err_msg)
             # if ip == -1:
             else:
                 return len(self.tbonds)
@@ -699,7 +685,7 @@ class Smiles(object):
 
         Raises
         ------
-        SystemExit
+        ValueError
             If a quadruple bond symbol is found at invalid position (beginning or
             end of string) or adjacent to invalid characters.
 
@@ -718,26 +704,23 @@ class Smiles(object):
             sc = self._criteria[3]
             ip = self._spc.find(sc, ip + 1)
             if ip == 0 or ip == len(self._spc) - 1:
-                logger.error(
-                    f"Found symbol '{sc}' at wrong position "
-                    f"{ip} (beginning or end) in smiles '{self._spc}' - FULL STOP!"
-                )
-                sys.exit(-9)
+                err_msg = (f"Found symbol '{sc}' at wrong position "
+                           f"{ip} (beginning or end) in smiles '{self._spc}'")
+                logger.error(err_msg)
+                raise ValueError(err_msg)
             elif ip > 0:
                 sp = self._spc[ip - 1]
                 sn = self._spc[ip + 1]
                 if not sp.isalnum() and sp != "(":
-                    logger.error(
-                        f"Found symbol '{sc}' following '{sp}' "
-                        f"(not allowed) at position {ip} in SMILES '{self._spc}' - FULL STOP!"
-                    )
-                    sys.exit(-8)
+                    err_msg = (f"Found symbol '{sc}' following '{sp}' "
+                               f"(not allowed) at position {ip} in SMILES '{self._spc}'")
+                    logger.error(err_msg)
+                    raise ValueError(err_msg)
                 elif not sn.isalnum():
-                    logger.error(
-                        f"Found symbol '{sc}' preceding '{sn}' "
-                        f"(not allowed) at position {ip} in SMILES '{self._spc}' - FULL STOP!"
-                    )
-                    sys.exit(-8)
+                    err_msg = (f"Found symbol '{sc}' preceding '{sn}' "
+                               f"(not allowed) at position {ip} in SMILES '{self._spc}'")
+                    logger.error(err_msg)
+                    raise ValueError(err_msg)
             # if ip == -1:
             else:
                 return len(self.qbonds)
@@ -813,7 +796,7 @@ class Smiles(object):
 
         Raises
         ------
-        SystemExit
+        ValueError
             If bond type cannot be determined for a valid atom pair.
 
         """
@@ -875,11 +858,10 @@ class Smiles(object):
             brank = Chemistry.btypes["nobond"]
             return
         else:
-            logger.error(
-                f"Could not find a bond of known type "
-                f"for atom pair '{atc[0]} -?- {atn[0]}' ({iac}, {ian}) - FULL STOP!"
-            )
-            sys.exit(-8)
+            err_msg = (f"Could not find a bond of known type "
+                       f"for atom pair '{atc[0]} -?- {atn[0]}' ({iac}, {ian})")
+            logger.error(err_msg)
+            raise ValueError(err_msg)
 
         btype = (
             re.sub(r"[-+]", "", atc[0].upper())
@@ -1057,7 +1039,7 @@ class Smiles(object):
 
         Raises
         ------
-        SystemExit
+        ValueError
             If brackets are mismatched (unequal '[' and ']' counts).
 
         Notes
@@ -1067,7 +1049,6 @@ class Smiles(object):
         - Each element is stored as: [symbol_or_bracketed_string, topology_dict, position].
         - Topology includes empty lists for bonds, branch, rings, runits.
         - Must be called before _parseBonds, _parseBranches, and _parseRings.
-        - Bracket mismatch triggers SystemExit with code 1.
 
         """
         ipb = ips - 1
@@ -1084,12 +1065,9 @@ class Smiles(object):
                 self._criteria[5][1], ipb + 1
             )  # position of closing ']'
             if ipe == -1:
-                logger.error(
-                    "Invalid specs for elements, "
-                    " mismatch in numbers of '[' and ']' - FULL STOP!"
-                )
-                sys.exit(1)
-                break
+                err_msg = "Invalid specs for elements,  mismatch in numbers of '[' and ']'"
+                logger.error(err_msg)
+                raise ValueError(err_msg)
             self.elements.append((self._spc[ipb : ipe + 1], [ipb, ipe]))
             self.atoms.append(
                 [
@@ -1148,12 +1126,9 @@ class Smiles(object):
                 self._criteria[6][0], 0, ipe
             )  # position of opening '('
             if ipb == -1:
-                logger.error(
-                    "Invalid specs for branches, "
-                    " mismatch in numbers of '(' and ')' - FULL STOP!"
-                )
-                sys.exit(1)
-                break
+                err_msg = "Invalid specs for branches,  mismatch in numbers of '(' and ')'"
+                logger.error(err_msg)
+                raise ValueError(err_msg)
             # now find the root element for the branch
             ipc = self._spc.rfind(self._criteria[6][0], 0, ipb + 1)
 
@@ -1244,7 +1219,7 @@ class Smiles(object):
 
         Raises
         ------
-        SystemExit
+        ValueError
             If the SMILES record starts with a digit (invalid SMILES syntax).
 
         Notes
@@ -1263,11 +1238,9 @@ class Smiles(object):
                 logger.info(f"No digit in empty record '{record}'")
                 return []
         if record[0].isdigit():
-            logger.error(
-                f"Invalid SMILES '{record}'; "
-                f"cannot start with a digit - FULL STOP!"
-            )
-            sys.exit(-11)
+            err_msg = f"Invalid SMILES '{record}'; cannot start with a digit"
+            logger.error(err_msg)
+            raise ValueError(err_msg)
 
         self.numbers = [
             [i, c, record[i - 1]] for i, c in enumerate(record) if c.isdigit()
@@ -1529,11 +1502,10 @@ class Smiles(object):
                             self._spc[self.rings[ip][1] : ipos + 1]
                         )
                 elif ipos == 0:
-                    logger.error(
-                        f"Invalid specs for rings - "
-                        f" a ring index {sc} found before any element symbol - FULL STOP!"
-                    )
-                    sys.exit(1)
+                    err_msg = (f"Invalid specs for rings - "
+                               f" a ring index {sc} found before any element symbol")
+                    logger.error(err_msg)
+                    raise ValueError(err_msg)
             if nend == len(self.rings):
                 break
 
@@ -1657,7 +1629,7 @@ class Smiles(object):
 
         Raises
         ------
-        SystemExit
+        ValueError
             If repeat unit syntax is invalid, including:
             - Missing repetition count after closing brace
             - Mismatched curly braces
@@ -1690,37 +1662,30 @@ class Smiles(object):
                 if smile[ipn] not in self._criteria[7]:
                     # scurly = "'}_'"
                     scurly = "'}'"
-                    logger.error(
-                        f"Invalid specs for repeat-units, "
-                        f" missing number of R-units after {scurly} - FULL STOP!"
-                    )
-                    sys.exit(1)
-                    break
+                    err_msg = (f"Invalid specs for repeat-units, "
+                               f" missing number of R-units after {scurly}")
+                    logger.error(err_msg)
+                    raise ValueError(err_msg)
                 while ipn < len(smile) and smile[ipn] in self._criteria[7]:
                     ipn += 1
                 nreps = int(smile[ipe + 1 : ipn])
             else:
                 ipe = -1
                 scurly = "'}'"
-                logger.error(
-                    f"Invalid specs for repeat-units, "
-                    f" missing number of R-units after closing {scurly} - FULL STOP!"
-                )
+                err_msg = (f"Invalid specs for repeat-units, "
+                           f" missing number of R-units after closing {scurly}")
+                logger.error(err_msg)
                 #    logger.error(f"Invalid specs for repeat-units, "
                 #          f" missing '_' (underscore) after closing {scurly} - FULL STOP!")
-                sys.exit(1)
-                break
+                raise ValueError(err_msg)
             ipb = smile.rfind(
                 self._criteria[11][0], 0, ipe
             )  # position of opening '{'
             if ipb == -1:
                 scurly = "'{' and '}'"
-                logger.error(
-                    f"Invalid specs for repeat-units, "
-                    f" mismatch in numbers of {scurly} - FULL STOP!"
-                )
-                sys.exit(1)
-                break
+                err_msg = f"Invalid specs for repeat-units,  mismatch in numbers of {scurly}"
+                logger.error(err_msg)
+                raise ValueError(err_msg)
 
             # now find the root element for the r-unit - original version
             ipc = self._spc.rfind(self._criteria[11][0], 0, ipb + 1)
@@ -1818,7 +1783,6 @@ class Smiles(object):
                 logger.error(
                     f"Inconsistency in bonding of repeat-unit # {ib},"
                     f" check the entry atom index {ibg0} =/= {ibeg} - 1 "
-                    f" - FULL STOP!"
                 )
                 isStop = True
             if self.atoms[ibg0][0].upper() != self.atoms[iend][0].upper():
@@ -1826,7 +1790,6 @@ class Smiles(object):
                     f"Inconsistency in bonding of repeat-unit # {ib},"
                     f" different entry and ending atoms,"
                     f" '{self.atoms[ibg0][0]}' =/= '{self.atoms[iend][0]}' ({ibg0} & {iend})"
-                    f" - FULL STOP!"
                 )
                 isStop = True
             if (
@@ -1838,12 +1801,13 @@ class Smiles(object):
                     f"Inconsistency in bonding of repeat-unit # {ib},"
                     f" different first and follow-up atoms,"
                     f" '{self.atoms[ibeg][0]}' =/= '{self.atoms[iend+1][0]}' ({ibeg} & {iend+1})"
-                    f" - FULL STOP!"
                 )
                 isStop = True
 
         if isStop:
-            sys.exit(0)
+            err_msg = f"Inconsistent repeat-units in SMILES '{self._spc}', see the errors above"
+            logger.error(err_msg)
+            raise ValueError(err_msg)
 
         return len(self.runits)
 
@@ -1869,9 +1833,10 @@ class Smiles(object):
 
         Raises
         ------
-        SystemExit
-            If ``type`` is missing, unrecognised, or if an internal parser
-            encounters an error.
+        ValueError
+            If ``type`` is missing or unrecognised.
+        RuntimeError
+            If ``type`` is a known feature that has no parser.
         """
         if isinstance(type, str):
             if type in self._features:
@@ -1907,19 +1872,17 @@ class Smiles(object):
                     self._parseRunits()
                     return len(self.runits)
                 else:
-                    logger.error(
-                        f"Unknown feature '{type}' (should not happen here!) - FULL STOP!"
-                    )
-                    sys.exit(1)
-                    return -1
+                    err_msg = f"Unknown feature '{type}' (should not happen here!)"
+                    logger.error(err_msg)
+                    raise RuntimeError(err_msg)
             else:
-                logger.error(f"Unrecognised feature '{type}' - FULL STOP!")
-                sys.exit(1)
-                return -1
+                err_msg = f"Unrecognised feature '{type}'"
+                logger.error(err_msg)
+                raise ValueError(err_msg)
         else:
-            logger.error("Missing feature spec in this call - FULL STOP!")
-            sys.exit(1)
-            return -1
+            err_msg = "Missing feature spec in this call"
+            logger.error(err_msg)
+            raise ValueError(err_msg)
 
     # end of _parseProperty()
 
@@ -1957,8 +1920,9 @@ class Smiles(object):
 
         Raises
         ------
-        SystemExit
-            If required SMILES string or name is missing or parsing fails.
+        ValueError
+            If required SMILES string or name is missing, or an atom's bonds don't
+            match its valency.
         """
 
         # class_method = f"{self.__class__.__name__}.getTopology()"
@@ -1969,10 +1933,9 @@ class Smiles(object):
                 logger.debug(f"SMILES molecule name (re)set to '{name}'")
                 self._mol = name
         elif len(self._mol) < 1:
-            logger.error(
-                "No SMILES molecule name given nor set in the object specs!.."
-            )
-            sys.exit(1)
+            err_msg = "No SMILES molecule name given nor set in the object specs!.."
+            logger.error(err_msg)
+            raise ValueError(err_msg)
         if len(smile) > 0:
             if len(self._spc) > 0:
                 logger.info(
@@ -1980,10 +1943,9 @@ class Smiles(object):
                 )
                 self._spc = smile
         elif len(self._spc) < 1:
-            logger.error(
-                "No SMILES string given nor set in the object specs!.."
-            )
-            sys.exit(1)
+            err_msg = "No SMILES string given nor set in the object specs!.."
+            logger.error(err_msg)
+            raise ValueError(err_msg)
 
         if len(self.topology) > 0:  # the topology has been determined already
             return self.topology
@@ -2153,12 +2115,13 @@ class Smiles(object):
 
                     if round(tbonds) + hatoms != valency:  # or hatoms < 0:
                         # if (round(tbonds)+hatoms != valency and valency not in vals ) or hatoms < 0:
-                        logger.error(
-                            f"Inconsistent number of bonds for atom "
-                            f"'{me[0]}' ({mi}) : cbonds + hatoms = {round(tbonds)}({tbonds}) + {hatoms} =?= "
-                            f"{valency} {vals} (its valency); lbonds = {lbonds} - FULL STOP!!!"
+                        err_msg = (
+                            f"Inconsistent number of bonds for atom '{me[0]}' ({mi}) : "
+                            f"cbonds + hatoms = {round(tbonds)}({tbonds}) + {hatoms} =?= "
+                            f"{valency} {vals} (its valency); lbonds = {lbonds}"
                         )
-                        sys.exit(-10)
+                        logger.error(err_msg)
+                        raise ValueError(err_msg)
                     else:
                         logger.debug(
                             f"Check out number of bonds for atom "
@@ -2533,7 +2496,7 @@ class Smiles(object):
 
         Raises
         ------
-        SystemExit
+        ValueError
             If no matching bond entry is found.
         """
         apair = atype + ", " + btype
@@ -2553,11 +2516,9 @@ class Smiles(object):
                 ipair = ip
                 break
         if ipair < 0:
-            logger.error(
-                f"Atom bond '{apair}' with rank = {brank}, "
-                " not found in the bonds table - FULL STOP!"
-            )
-            sys.exit(-10)
+            err_msg = f"Atom bond '{apair}' with rank = {brank},  not found in the bonds table"
+            logger.error(err_msg)
+            raise ValueError(err_msg)
         return ipair
 
     # end of idBondPair()
@@ -2580,7 +2541,7 @@ class Smiles(object):
 
         Raises
         ------
-        SystemExit
+        RuntimeError
             If the specified atom pair is not bonded.
         """
         if ia > ib:
@@ -2593,11 +2554,9 @@ class Smiles(object):
         if ibond > -1:
             brank = self.bonds[ibond][0]
         else:
-            logger.error(
-                f"Bonded pair ({ia},{ib}) "
-                f" not found amongst the molecule bonds - FULL STOP!"
-            )
-            sys.exit(-10)
+            err_msg = f"Bonded pair ({ia},{ib})  not found amongst the molecule bonds"
+            logger.error(err_msg)
+            raise RuntimeError(err_msg)
         return brank
 
     # end of getBondRank()
@@ -2719,22 +2678,19 @@ class Smiles(object):
         isAroma = self.topology[mi][1]["isaroma"]
         if isAroma:
             if mring != 6:
-                logger.error(
-                    f"Atom # {mi} ({nring + 1}) of type '{atype}' "
-                    f"defined as a member of a {mring}-membered aromatic ring "
-                    f"(not allowed) - FULL STOP!"
-                )
-                sys.exit(-12)
+                err_msg = (f"Atom # {mi} ({nring + 1}) of type '{atype}' "
+                           f"defined as a member of a {mring}-membered aromatic ring "
+                           f"(not allowed)")
+                logger.error(err_msg)
+                raise ValueError(err_msg)
         # elif mring == 6:
         #    zsign = 1.0
         #    zflip = 1.0
         elif mring < 3 or mring > 6:
-            logger.error(
-                f"Atom # {mi} ({nring + 1}) of type '{atype}' "
-                f"found to be a member of a {mring}-membered ring (not allowed) "
-                f"- FULL STOP!"
-            )
-            sys.exit(-12)
+            err_msg = (f"Atom # {mi} ({nring + 1}) of type '{atype}' "
+                       f"found to be a member of a {mring}-membered ring (not allowed)")
+            logger.error(err_msg)
+            raise ValueError(err_msg)
         rvecO = Vec3(0.0, 0.0, 0.0)
         rvecP = Vec3(1.0, 0.0, 0.0)
         # for mi in self.rings[ir][1]:
@@ -2827,21 +2783,17 @@ class Smiles(object):
                         Vec3(1.0, 0.0, 0.0),
                     ]
                 else:
-                    logger.error(
-                        f"Atom # {mi} ({nring}) of type '{atype}' "
-                        f"(not 'O') with 2 'primary' bonds is a member of a "
-                        f"{mring}-membered ring (not allowed) "
-                        "- FULL STOP!"
-                    )
-                    sys.exit(-12)
+                    err_msg = (f"Atom # {mi} ({nring}) of type '{atype}' "
+                               f"(not 'O') with 2 'primary' bonds is a member of a "
+                               f"{mring}-membered ring (not allowed)")
+                    logger.error(err_msg)
+                    raise ValueError(err_msg)
             else:
-                logger.error(
-                    f"Atom # {mi} ({nring}) of type '{atype} "
-                    f"found to be a member of a {mring}-membered ring has less"
-                    " than 2 'primary' bonds (not allowed) "
-                    "- FULL STOP!"
-                )
-                sys.exit(-12)
+                err_msg = (f"Atom # {mi} ({nring}) of type '{atype} "
+                           f"found to be a member of a {mring}-membered ring has less"
+                           " than 2 'primary' bonds (not allowed)")
+                logger.error(err_msg)
+                raise ValueError(err_msg)
 
             logger.debug(f"Intermediate  rvecsT = {rvecsT}")
 
@@ -3530,6 +3482,7 @@ class Smiles(object):
 
     # end of genRingC5P()
 
+
     def genBranch(self,
         ioff: int = 0,
         ib: int = 0,
@@ -3582,13 +3535,13 @@ class Smiles(object):
             Updated ``self.molrvecs`` list containing coordinates generated so
             far.
         """
-        # do nothing by default!
-        # AB: this is the latest variant of the method, pre-generating each ring prior aligning it - more robust but still may fail!
-        # class_method = f"{self.__class__.__name__}.genBranch()"
         class_method = f"{self.genBranch.__qualname__}()"
 
+        rvecO0   = rvecO
+        rvecsP   = []
         rvecO = Vec3() if rvecO is None else rvecO
         rvecP = Vec3() if rvecP is None else rvecP
+
         branches = [] if branches is None else branches
         dbkinks = [] if dbkinks is None else dbkinks
 
@@ -3596,10 +3549,8 @@ class Smiles(object):
         withKinks = len(dbkinks) > 0
         ioffset = ioff
         natoms = len(self.molrvecs)
-        # ralign = Vec3(-1.0, 0.0, 0.0)
         xsign = 1.0
-        zsign = -zflip  # 1.0
-        # zflip =-1.0
+        zsign = -zflip
         adist = 1.0
         pring = -1
         iring = -1
@@ -3617,7 +3568,6 @@ class Smiles(object):
 
             me = self.topology[mi]
             element = me[0]
-            # valency = int(abs(me[1]["valency"]))
             hatoms = me[1]["hatoms"]
             mbonds = me[1]["geometry"]
             cbonds = me[1]["cbonds"]
@@ -3627,24 +3577,40 @@ class Smiles(object):
             mring = 0
             isAroma = me[1]["isaroma"]
             isAlign = False
-            # ralign = Vec3(-1.0, 0.0, 0.0)
 
             runits = me[1]["runits"]
             if len(runits) > 0:
                 ipu = iru
                 iru = runits[0] - 1
-                # isAlter = ( ipu != iru )
                 crunit = self.runits[iru][1]
                 nrunit = len(crunit)
                 mreps = self.runits[iru][-2]
                 nreps = self.runits[iru][-1] + 1
+
+                # AB: The next bits (isAlter = ...) are a hard-coded 'hack' 
+                # AB: to try and get the PEG chain to spiral nicely in 3D
+                #
+                # try it with the following SMILES:
+                # PEG45 PEG45 NCCCO{CCOCCOCCO}5C(O)N 
+                # PEGDOPE PEG-DOPE NCCCO{CCOCCOCCO}5C(O)NCCOP(O)(=O)OCC(COC(=O)CCCCCCCC=CCCCCCCCC)OC(=O)CCCCCCCC=CCCCCCCCC
+                #
+                # AB: comment out for normal use (mostly stretched chains)
+                ### for PEG - BEG
+                #isAlter = (mi in {5,6,9,10,12})     # nice spiral no clashes (10.0 nm)
+                isAlter = (mi in {5,6,9,11,13})     # good spiral only mild clashes (9.583 nm)
+                #isAlter = (mi in {5,6,8,10,12})     # shorter spiral but some H-H clashes (9.035 nm)
+                #isAlter = (mi in {5,6,8,10,11})     # still shorter spiral but some H-H clashes (8.374 nm)
+                #isAlter = (mi in {5,6,9,10,11,12})  # next to shortest spiral but severe O-H clashes (7.112 nm)
+                #isAlter = (mi in {5,6,8,9})         # shortest spiral but lots of C-O / H-C clashes (4.839 nm)
+                ### for PEG - END
+
                 if (
                     mi == crunit[-1] and nreps < mreps
-                ):  # this is the last atom in a repeating unit
+                ):  # the last atom in a repeating unit
+                    mi = self.runits[iru][0]
                     mip = crunit[0]
                     ioffset += nrunit
                     self.runits[iru][-1] += 1
-                    # if iru+1 == len(runits) and hatoms > 0:
                     if mi == len(self.atoms) - 1 and hatoms > 0:
                         hatoms -= 1
                         cbonds += 1
@@ -3665,15 +3631,10 @@ class Smiles(object):
                     iring = rings[0]
                     mring = len(self.rings[iring][1])
 
-                    # zsign = 1.0
-                    # zflip = 1.0
-                    # zflip *= -1.0
-
                     orings = [mr[0] for mr in molrings]
-                    # TODO: ???
                     if (
                         iring in orings
-                    ):  # getting back onto a previously open ring
+                    ):
                         ip = molrings[pring][1]
                         ir = molrings[iring][1]
                         ia = self.rings[iring][1][ir]
@@ -3682,20 +3643,6 @@ class Smiles(object):
                             f"({ip} / {ir} on rings {pring} / {iring}) : "
                             f"isAroma = {self.topology[ia][1]['isaroma']}"
                         )
-                        # isAlign = True
-                        # if iring > 0:  #pring:
-                        #    lring = len(self.rings[iring][1])  # length of the current ring set
-                        #    kring = int(len(molrings[iring][2])/lring)  # number of atoms per ring member (group)
-                        #    crprv = molrings[iring][1] #-1
-                        #    rvecP = molrings[iring][2][crprv*kring] - molrings[iring][2][(crprv-1)*kring]
-                        #    rvecP /= rvecP.norm()
-                        # if iring > 0:  #pring:
-                        #    lring = len(self.rings[pring][1])  # length of the current ring set
-                        #    kring = int(len(molrings[pring][2])/lring)  # number of atoms per ring member (group)
-                        #    crprv = molrings[pring][1] #-1
-                        #    rvecP = molrings[pring][2][crprv*kring] - molrings[pring][2][(crprv-1)*kring]
-                        #    rvecP /= rvecP.norm()
-                        pass
                     else:
                         ic1 = 0
                         if pring > -1:
@@ -3715,100 +3662,66 @@ class Smiles(object):
                                     f"{allAroma}"
                                 )
                             if not allAroma:
-                                logger.error(
+                                err_msg = (
                                     f"{class_method}: Not all atoms in ring # {iring} "
-                                    f"{self.rings[iring]} are defined as 'aromatic' (not allowed) "
-                                    f"- FULL STOP!"
+                                    f"{self.rings[iring]} are defined as 'aromatic' (not allowed)"
                                 )
-                                sys.exit(-12)
+                                logger.error(err_msg)
+                                raise ValueError(err_msg)
                             elif mring != 6:
-                                logger.error(
+                                err_msg = (
                                     f"Atom # {mi} ({natoms}) defined as "
-                                    f"a member of a {mring}-membered aromatic ring (not allowed) "
-                                    f"- FULL STOP!"
+                                    f"a member of a {mring}-membered aromatic ring (not allowed)"
                                 )
-                                sys.exit(-12)
-                            # zflip *= -1.0
-                            # ringvecs = self.genRingC6A(iring)  # generate out-of-plane C6 ring of 'chair' type
+                                logger.error(err_msg)
+                                raise ValueError(err_msg)
                             molrings.append(
                                 [iring, ic1, self.genRingC6A(iring)]
-                            )  # generate planar C6 ring of 'aromatic' type
+                            )
                         elif mring == 6:
-                            # zsign = 1.0
-                            # zflip = 1.0
-                            # TODO:
-                            # if what condition?:  self.genRingC6B(iring)  # generate out-of-plane C6 ring of 'boat' type
                             mpring = self.rings[pring][1]
                             if (
                                 len(mpring) < 6
                                 or self.topology[mpring[0]][1]["isaroma"]
                             ):
-                                # the adjacent ring is planar
-                                # ringvecs = self.genRingC6B(iring)  # generate out-of-plane C6 ring of 'boat' type
                                 molrings.append(
                                     [iring, ic1, self.genRingC6B(iring)]
-                                )  # generate C6 ring of 'boat' type
+                                )
                                 pass
                             else:
-                                # ringvecs = self.genRingC6C(iring)  # generate out-of-plane C6 ring of 'chair' type
                                 molrings.append(
                                     [iring, ic1, self.genRingC6C(iring)]
-                                )  # generate C6 ring of 'chair' type
+                                )
                         elif mring == 5:
-                            # zsign = 1.0
-                            # zflip = 1.0
-                            # ringvecs = self.genRingC5P(iring)  # generate planar C5 ring of 'pentagon' type
                             molrings.append(
                                 [iring, ic1, self.genRingC5P(iring)]
-                            )  # generate planar C6 ring of 'aromatic' type
-                        # elif mring < 3 or mring > 6:
-                        #     logger.debug(f"Atom # {mi} ({natoms}) found to be "
-                        #           f"a member of a {mring}-membered ring (not allowed) "
-                        #           f"- FULL STOP!")
-                        #     sys.exit(-12)
-                        else:  # currently, only 6- or 5- membered rings are supported
-                            # ringvecs = self.genMolRing(iring)
-                            logger.error(
-                                f"Atom # {mi} ({natoms}) found to be "
-                                f"a member of a {mring}-membered ring (not supported) "
-                                f"- FULL STOP!"
                             )
-                            sys.exit(-12)
+                        else:
+                            err_msg = (
+                                f"Atom # {mi} ({natoms}) found to be "
+                                f"a member of a {mring}-membered ring (not supported)"
+                            )
+                            logger.error(err_msg)
+                            raise ValueError(err_msg)
 
-                        # mring = len(self.rings[iring][1])  # length of the current ring vector set
-                        # nring = int(len(molrings[iring][2]) / mring)  # number of atoms per ring member (group)
-                        # cring = molrings[iring][1]  # index of 'primary' atom in focus on the current ring
-                        # catom = cring * nring  # index of 'primary' atom vector in the ring vector set
-                        # ralign = molrings[iring][2][1] - molrings[iring][2][0]
-
-                        # if pring < 0:
                         isAlign = True
                         ibond = 0
-                    # -> if iring != rings[0]:
-                    # elif not isAroma and ibond == 1:
-                    #    zflip = -1.0
-                    # else:
-                    # zsign = 1.0
-                    # xsign = 1.0
-                    # zflip = 1.0
 
-                # isAlign = True
                 mring = len(
                     self.rings[iring][1]
-                )  # length of the current ring set
+                )
                 nring = int(
                     len(molrings[iring][2]) / mring
-                )  # number of atoms per ring member (group)
+                )
                 cring = molrings[iring][
                     1
-                ]  # index of 'primary' atom in focus on the current ring
+                ]
                 catom = (
                     cring * nring
-                )  # index of 'primary' atom vector in the ring vector set
-                # ralign = molrings[iring][2][catom+1] - molrings[iring][2][catom]
+                )
                 molrings[iring][1] = (
                     cring + 1
-                )  # index of 'primary' atom to get in focus next (or bond)
+                )
 
                 ibond += 1
                 if mip < ie:
@@ -3824,10 +3737,7 @@ class Smiles(object):
                     f"[{mi}; {iring}, {cring}] : name = {aname}, type = {atype}, ibond = {ibond} rvecO = {rvecO}"
                 )
 
-                self.molrvecs.append(
-                    rvecO
-                )  # first, put in the current 'primary' atom
-                # self.molecule.addItem(Atom(aname, atype, amass=1.0,
+                self.molrvecs.append(rvecO)
                 self.molecule.addItem(
                     Atom(
                         aname,
@@ -3837,33 +3747,28 @@ class Smiles(object):
                         arvec=rvecO,
                     )
                 )
-                # self.molecule.addItem(Atom(aname, atype, aindx=natoms, arvec=rvecO))
 
                 rvecsT = []
                 if cring == 0:
-                    # rvecsT.append(molrings[iring][2][catom+1] - molrings[iring][2][catom])
-                    if mi == 0 or iring > 0:  # pring:
+                    if mi == 0 or iring > 0:
                         ralign = (
                             molrings[iring][2][(mring - 1) * nring]
                             - molrings[iring][2][catom]
                         )
                         rvecsT.append(ralign / ralign.norm())
                     for ib in range(nring):
-                        # rvecsT.append(molrings[iring][2][catom+ib+1] - molrings[iring][2][catom])
                         ralign = (
                             molrings[iring][2][catom + ib + 1]
                             - molrings[iring][2][catom]
                         )
                         rvecsT.append(ralign / ralign.norm())
                 elif cring == mring - 1:
-                    # rvecsT.append(molrings[iring][2][catom] - molrings[iring][2][catom-nring])
                     ralign = (
                         molrings[iring][2][catom]
                         - molrings[iring][2][catom - nring]
                     )
                     rvecsT.append(ralign / ralign.norm())
                     for ib in range(nring - 1):
-                        # rvecsT.append(molrings[iring][2][catom+ib+1] - molrings[iring][2][catom])
                         ralign = (
                             molrings[iring][2][catom + ib + 1]
                             - molrings[iring][2][catom]
@@ -3872,24 +3777,19 @@ class Smiles(object):
                     ralign = molrings[iring][2][0] - molrings[iring][2][catom]
                     rvecsT.append(ralign / ralign.norm())
                 else:
-                    # rvecsT.append(molrings[iring][2][catom] - molrings[iring][2][catom-nring])
                     ralign = (
                         molrings[iring][2][catom]
                         - molrings[iring][2][catom - nring]
                     )
                     rvecsT.append(ralign / ralign.norm())
                     for ib in range(nring):
-                        # rvecsT.append(molrings[iring][2][catom+ib+1] - molrings[iring][2][catom])
                         ralign = (
                             molrings[iring][2][catom + ib + 1]
                             - molrings[iring][2][catom]
                         )
                         rvecsT.append(ralign / ralign.norm())
-                # rvecsT.append(molrings[iring][2][catom+nring] - molrings[iring][2][catom])
 
-            # TODO:
-            # elif iring > -1:  # getting off a previously closed ring
-            else:  # treatment of off-ring atoms
+            else:
                 ic = 0
                 mring = 0
                 iring = -1
@@ -3902,7 +3802,6 @@ class Smiles(object):
                     zflip = -1.0
 
                 if mip < ie:
-                    # atype, btype, brank, adist = self.getBondFeatures(mi, mip, verbose=True)
                     if mip < mi:
                         logger.debug(
                             f"Looking at bond between atoms {mip-1} & {mip} ({mi}) ..."
@@ -3922,7 +3821,7 @@ class Smiles(object):
                             prank == 2
                             and pdatm in dbkinks
                             and element in dbkinks
-                        ):  # make a 'kink' around a double bond
+                        ):
                             zsign *= zflip
                     if brank == 2:
                         pdatm = element
@@ -3936,10 +3835,7 @@ class Smiles(object):
                     f" = {aname}, type = {atype}, ibond = {ibond} rvecO = {rvecO}"
                 )
 
-                self.molrvecs.append(
-                    rvecO
-                )  # first, put in the current 'primary' atom
-                # self.molecule.addItem(Atom(aname, atype, amass=1.0,
+                self.molrvecs.append(rvecO)
                 self.molecule.addItem(
                     Atom(
                         aname,
@@ -3949,69 +3845,47 @@ class Smiles(object):
                         arvec=rvecO,
                     )
                 )
-                # self.molecule.addItem(Atom(aname, atype, aindx=natoms, arvec=rvecO))
 
-                if mbonds == 4:  # tetrahedral bonding
+                if mbonds == 4:
                     rvecsT = self.getTetraT(zsign, xsign, zsign)
-                    # rvecsT = self.getTetraT(zsign)
-                    # xtetra = 1.0 / 3.0
-                    # ytetra = sqrt(2.0 * xtetra)
-                    # ztetra = sqrt(2.0) * xtetra * zsign
-                    # rvecs.append(Vec3(-xtetra, 0.0, ztetra * 2.0))  # the 'primary' bond pointing backwards
-                    # rvecs.append(Vec3(-xtetra, ytetra, -ztetra))
-                    # rvecs.append(Vec3(-xtetra, -ytetra, -ztetra))
-                    # rvecs.append(Vec3(1.0, 0.0, 0.0))  # the 'primary' bond pointing forwards
-                elif mbonds == 3:  # in-plane triplet bonding
+                elif mbonds == 3:
                     rvecsT = self.getTriplet(zsign, xsign)
-                    # Pi2o3 = TwoPi / 3.0  # 120 degrees
-                    # rvecs.append(Vec3(cos(Pi2o3), 0.0, zsign * sin(Pi2o3)))  # the default 'primary' bond pointing backwards
-                    # rvecs.append(Vec3(cos(Pi2o3), 0.0, -zsign * sin(Pi2o3)))
-                    # rvecs.append(Vec3(1.0, 0.0, 0.0))  # the default 'primary' bond pointing forwards
                 elif (
                     mbonds == 2
-                ):  # linear bonding - might be terminal with hydrogens
+                ):
                     rvecsT = [Vec3(-1.0, 0.0, 0.0), Vec3(1.0, 0.0, 0.0)]
-                    # if atype == 'O':  # -O- bonds are 'tetrahedral'
-                    if atype in {"O", "S"}:  # -O- angle is 'tetrahedral'
+                    if atype in {"O", "S"}:
                         rvecsT = [
                             Vec3(
                                 -1.0 / 3.0, 0.0, zsign * 2.0 * sqrt(2.0) / 3.0
                             ),
                             Vec3(1.0, 0.0, 0.0),
                         ]
-                elif mbonds == 1:  # terminal bond without hydrogens
-                    # rvecsT = [Vec3(-1.0, 0.0, 0.0)]
+                elif mbonds == 1:
                     if mi == 0:
                         rvecsT = [Vec3(1.0, 0.0, 0.0)]
                     else:
                         rvecsT = [Vec3(-1.0, 0.0, 0.0)]
-                else:  # no bonds for this atom - ion?
-                    pass
-            # -> if len(rings) > 0: ... else:  # treatment of off-ring atoms
+            # -> if len(rings) > 0: ... else: ...
 
-            rvecB = rvecsT[0]  # the current 'primary' bond pointing backwards
+            rvecB = rvecsT[0]
 
             logger.debug(f"Initial  rvecsT = {rvecsT}")
 
             if mi > 0:
-                # if isAlign and abs(rvecP[0]-1.0) > TINY:
                 if isAlign and (rvecP + rvecB).norm() > TINY:
                     if abs(rvecB[0]) - 1.0 > TINY:
-                        logger.error(
-                            f"Target rvecB = {rvecB} is not X-aligned! "
-                            f"- FULL STOP!"
-                        )
-                        sys.exit(-10)
-                    rotM = rvecP.getMatrixAligningTo(-rvecB)  # rotation matrix to align rvecP || -rvecB
+                        err_msg = f"Target rvecB = {rvecB} is not X-aligned!"
+                        logger.error(err_msg)
+                        raise RuntimeError(err_msg)
+                    rotM = rvecP.getMatrixAligningTo(-rvecB)
                     vec2 = rotM.dot(rvecP)
                     vec1 = rvecP
                     rvecP = Vec3(*vec2)
                     if abs(rvecP[0]) - 1.0 > TINY:
-                        logger.error(
-                            f"Adjusted rvecP = {rvecP} is not X-aligned! "
-                            f"- FULL STOP!"
-                        )
-                        sys.exit(-10)
+                        err_msg = f"Adjusted rvecP = {rvecP} is not X-aligned!"
+                        logger.error(err_msg)
+                        raise RuntimeError(err_msg)
                     logger.debug(
                         f"Adjusting rvecP: {vec1} -> {rvecP} "
                         f"(X-aligned?) ..."
@@ -4024,25 +3898,23 @@ class Smiles(object):
                         self.molecule[ia].setRvec(vec1)
 
                     if iring > pring:
-                        # ica = []
                         irp = pring
                         vorg = molrings[irp][2][0]
                         for ia in range(len(molrings[irp][2])):
                             vec2 = rotM.dot(molrings[irp][2][ia] - vorg)
                             vec1 = Vec3(*vec2) + vorg
                             molrings[irp][2][ia] = vec1
-
                 # -> if isAlign and abs(rvecP[0]-1.0) > TINY:
 
                 ic = 1
                 if iring < 0:
                     rotM = rvecB.getMatrixAligningTo(
                         -rvecP
-                    )  # rotation matrix to align rvecB || -rvecP
+                    )
                     for ir in range(len(rvecsT)):
                         vec2 = rotM.dot(rvecsT[ir])
                         rvecsT[ir] = Vec3(*vec2)
-                        if verbose:  # check the norm of the rotated vector for consistency
+                        if verbose:
                             diff = norm(vec1) - norm(vec2)
                             if diff * diff > TINY:
                                 logger.warning(
@@ -4070,7 +3942,7 @@ class Smiles(object):
                 irc = ir + ic
                 if (
                     ir < hatoms
-                ):  # second, fill in the H-atoms (after the current 'primary' atom)
+                ):
                     if withHatoms:
                         ih += 1
                         natoms += 1
@@ -4081,8 +3953,6 @@ class Smiles(object):
                         blist = list(Chemistry.ebonds.values())
                         bview = blist[ipair]["view"]
                         bdist = blist[ipair]["dist"]
-                        # bview = list(Chemistry.ebonds.values())[ipair]["view"]
-                        # bdist = list(Chemistry.ebonds.values())[ipair]["dist"]
                         logger.info(
                             f"Found bonded atom pair '{bpair}' as "
                             f"{bview} ... dist = {bdist}"
@@ -4093,7 +3963,6 @@ class Smiles(object):
                             f"{rvecsT[irc] * bdist + rvecO}"
                         )
                         self.molrvecs.append(rvecsT[irc] * bdist + rvecO)
-                        # self.molecule.addItem(Atom(bname, btype, amass=1.0,
                         self.molecule.addItem(
                             Atom(
                                 bname,
@@ -4103,7 +3972,6 @@ class Smiles(object):
                                 arvec=self.molrvecs[-1],
                             )
                         )
-                        # self.molecule.addItem(Atom(bname, btype, aindx=natoms, arvec=self.molrvecs[-1]))
                         if len(self.molrvecs) > 1:
                             dist = (
                                 self.molrvecs[-1] - self.molrvecs[-1 - ih]
@@ -4115,13 +3983,12 @@ class Smiles(object):
                             )
                 elif (
                     ir >= hatoms
-                ):  # third, store the position of the next 'primary' atom
-                    rvecO0 = rvecO
-                    rvecP0 = rvecP
+                ):
+                    rvecO0 = rvecO.copy()
+                    rvecP0 = rvecP.copy()
                     rvecO = rvecsT[irc] * adist + rvecO
-                    rvecP = rvecsT[irc]
+                    rvecP = rvecsT[irc].copy()
                     if len(branches) > 0:
-                        # flist = [br[0]-1 for br in branches]
                         flist = [br[0] for br in branches]
                         logger.info(
                             f"Current branches = {branches} - "
@@ -4129,7 +3996,6 @@ class Smiles(object):
                             f"{mbonds - ic} ?.."
                         )
                         indx = -1
-                        # if len(flist) > 0 and mi in flist:
                         if len(flist) > 0 and mi + 1 in flist:
                             indx = flist.index(mi + 1)
                             ibeg = branches[indx][1][0]
@@ -4161,14 +4027,12 @@ class Smiles(object):
                                 f"(natoms = {natoms})"
                             )
                             branches[indx][0] *= -1
-                            # flist = [br[0]-1 for br in branches]
                             flist = [br[0] for br in branches]
                             logger.info(
                                 f"Updated branches = {branches} ({indx}) -> "
                                 f" {mi+1} in {flist} ?.. {mi+1 in flist}; "
                                 f"{ir} < {mbonds - ic} ?.."
                             )
-                            # if len(flist) < 1 or mi not in flist:
                             if len(flist) < 1 or mi + 1 not in flist:
                                 mp = iend - mi
                                 if iring < 0 and mp > 2:
@@ -4180,26 +4044,23 @@ class Smiles(object):
                                     f"(natoms = {natoms})"
                                 )
                                 if iend < ie:
-                                    # if mi < iend:
                                     atype, btype, brank, adist = (
                                         self.getBondFeatures(mi, iend, verbose)
                                     )
                                     if (
                                         withKinks
-                                    ):  # make a 'kink' around a double bond
+                                    ):
                                         pdatm = self.topology[iend][0]
                                         if (
                                             prank == 2
                                             and pdatm in dbkinks
                                             and element in dbkinks
-                                        ):  # make a 'kink' around a double bond
+                                        ):
                                             zsign *= zflip
                                     if brank == 2:
                                         pdatm = element
                                     prank = brank
                                     mip = iend
-                                    # mi = iend-1
-                                    # break
                         elif nbonds > 0 and irc >= nbonds + hatoms - ic:
                             logger.info(
                                 f"No valid branch found for atom # {mi} "
@@ -4216,9 +4077,6 @@ class Smiles(object):
                             f"- bond search done!.."
                         )
                         break
-                    # logger.info(f"Getting bond # {indx} - "
-                    #           f" between ({ibeg}, {iend - 1}), then {iend} -> ")
-
                 if mi > 0 and len(self.molrvecs) > 1:
                     dist = (rvecO - self.molrvecs[-ih - 1]).norm()
                     logger.info(
@@ -4226,555 +4084,12 @@ class Smiles(object):
                         f"'({atype}, {btype})' = {dist} for irc = {irc} < "
                         f"{mbonds - ic} ({mbonds} - {ic}) "
                     )
-
-            # mi += 1
             mi = mip
             zsign *= zflip
         return self.molrvecs
 
     # end of genBranch()
 
-    def genMolBranch(
-        self,
-        ioff: int = 0,
-        ib: int = 0,
-        ie: int = 0,
-        rvecO: Vec3 | None = None,
-        rvecP: Vec3 | None = None,
-        branches: list | None = None,
-        dbkinks: list | None = None,
-        withHatoms: bool = False,
-        verbose: bool = False,
-        zflip: float = -1.0,
-    ) -> list[Vec3]:
-        """
-        Original branch generator that builds rings on the fly.
-
-        This variant attempts to compute ring geometry dynamically while
-        traversing the branch and may be less robust than :meth:`genBranch`.
-        The parameter semantics are identical to :meth:`genBranch`.
-
-        Parameters
-        ----------
-        ioff : int, optional
-            Offset added to atom indices when naming atoms (default ``0``).
-        ib : int, optional
-            Starting atom index in ``self.topology`` (inclusive).
-        ie : int, optional
-            Ending atom index in ``self.topology`` (exclusive).
-        rvecO : Vec3, optional
-            Origin vector for the branch root.
-        rvecP : Vec3, optional
-            Primary bond direction vector at the branch root.
-        branches : list, optional
-            See :meth:`genBranch`.
-        dbkinks : list, optional
-            Atom types used to introduce kinks around double bonds.
-        withHatoms : bool, optional
-            Include hydrogens if ``True``.
-        verbose : bool, optional
-            Enable detailed logging.
-        zflip : float, optional
-            Orientation flip factor about z‑axis.
-
-        Returns
-        -------
-        list of Vec3
-            Updated ``self.molrvecs`` containing generated coordinates.
-        """
-        # AB: this is the original variant of the method, attempting to generate rings 'on the fly' - may fail!
-        # class_method = f"{self.__class__.__name__}.genMolBranch()"
-        # class_method = f"{self.genMolBranch.__qualname__}()"
-
-        rvecO = Vec3() if rvecO is None else rvecO
-        rvecP = Vec3() if rvecP is None else rvecP
-        branches = [] if branches is None else branches
-        dbkinks = [] if dbkinks is None else dbkinks
-
-        withKinks = len(dbkinks) > 0
-        ioffset = ioff
-        natoms = len(self.molrvecs)
-        xsign = 1.0
-        zsign = -zflip  # 1.0
-        # zflip =-1.0
-        adist = 1.0
-        iring = -1
-        ibond = 0
-        prank = 0
-        pdatm = ""
-        isAlter = False
-
-        ipu = -1
-        iru = -1
-        mi = ib
-        while mi < ie:
-            mip = mi + 1
-            mio = mip + ioffset
-
-            me = self.topology[mi]
-            element = me[0]
-            # valency = int(abs(me[1]["valency"]))
-            hatoms = me[1]["hatoms"]
-            mbonds = me[1]["geometry"]
-            cbonds = me[1]["cbonds"]
-            bonds = me[1]["bonds"]
-            nbonds = len(bonds)
-            rings = me[1]["rings"]
-            isAroma = me[1]["isaroma"]
-            isAlign = False
-            mring = 0
-
-            runits = me[1]["runits"]
-            if len(runits) > 0:
-                ipu = iru
-                iru = runits[0] - 1
-                # isAlter = ( ipu != iru )
-                crunit = self.runits[iru][1]
-                nrunit = len(crunit)
-                mreps = self.runits[iru][-2]
-                nreps = self.runits[iru][-1] + 1
-                if (
-                    mi == crunit[-1] and nreps < mreps
-                ):  # this is the last atom in a repeating unit
-                    mip = crunit[0]
-                    ioffset += nrunit
-                    self.runits[iru][-1] += 1
-                    # if iru+1 == len(runits) and hatoms > 0:
-                    if mi == len(self.atoms) - 1 and hatoms > 0:
-                        hatoms -= 1
-                        cbonds += 1
-                    for ibr in range(len(branches)):
-                        br = abs(branches[ibr][0])
-                        if br in crunit:
-                            branches[ibr][0] = br
-
-            if len(rings) > 0:
-                isAlter = False
-                ic = 1
-                if iring != rings[0]:
-                    iring = rings[0]
-                    mring = len(self.rings[iring][1])
-                    zflip *= -1.0
-                    if isAroma:
-                        if mring != 6:
-                            logger.error(
-                                f"Atom # {mi} ({natoms+1}) defined as "
-                                f"a member of a {mring}-membered aromatic ring"
-                                " (not allowed) "
-                                "- FULL STOP!"
-                            )
-                            sys.exit(-12)
-                        # zflip *= -1.0
-                    elif mring == 6:
-                        zsign = 1.0
-                        zflip = 1.0
-                    elif mring < 3 or mring > 6:
-                        logger.error(
-                            f"Atom # {mi} ({natoms + 1}) found to be "
-                            f"a member of a {mring}-membered ring (not allowed) "
-                            f"- FULL STOP!"
-                        )
-                        sys.exit(-12)
-                    isAlign = True
-                    ibond = 0
-                elif not isAroma and ibond == 1:
-                    zflip = -1.0
-                else:
-                    zflip = 1.0
-                    xsign = 1.0
-                ibond += 1
-            else:
-                ic = 0
-                iring = -1
-                mring = 0
-                ibond = 0
-
-                if ipu != iru:
-                    if ipu > -1:
-                        zflip = 1.0
-                else:
-                    zflip = -1.0
-
-            natoms += 1
-            atype = element
-            aname = element + str(mio)  # + str(mi + 1)
-
-            if mip < ie:
-                if mip < mi:
-                    logger.info(
-                        f"Looking at bond between atoms {mip-1} & {mip} "
-                        f"({mi}) ..."
-                    )
-                    atype, btype, brank, adist = self.getBondFeatures(
-                        mip - 1, mip, verbose=True
-                    )
-                else:
-                    logger.info(
-                        f"Looking at bond between atoms {mi} & {mip} ..."
-                    )
-                    atype, btype, brank, adist = self.getBondFeatures(
-                        mi, mip, verbose=True
-                    )
-                if withKinks:
-                    if (
-                        prank == 2 and pdatm in dbkinks and element in dbkinks
-                    ):  # make a 'kink' around a double bond
-                        zsign *= zflip
-                    if brank == 2:
-                        pdatm = element
-                prank = brank
-            if iring < 0 and mi > 0 and not isAlter:
-                isAlter = len(self.topology[mi - 1][1]["branch"]) > 0
-
-            logger.info(
-                f"Setting coords for atom # {natoms}, "
-                f"name = {aname}, type = {atype}, ibond = {ibond} "
-                f"rvecO = {rvecO}"
-            )
-
-            self.molrvecs.append(
-                rvecO
-            )  # first, put in the current 'primary' atom
-            # self.molecule.addItem(Atom(aname, atype, amass=1.0,
-            self.molecule.addItem(
-                Atom(
-                    aname,
-                    atype,
-                    amass=Chemistry.etable[atype]["mau"],
-                    aindx=natoms,
-                    arvec=rvecO,
-                )
-            )
-            # self.molecule.addItem(Atom(aname, atype, aindx=natoms, arvec=rvecO))
-
-            if mbonds == 4:  # tetrahedral bonding
-                rvecsT = self.getTetraT(zsign, 1.0, zsign)
-                # xtetra = 1.0 / 3.0
-                # ytetra = sqrt(2.0 * xtetra)
-                # ztetra = sqrt(2.0) * xtetra * zsign
-                # rvecs.append(Vec3(-xtetra, 0.0, ztetra * 2.0))  # the 'primary' bond pointing backwards
-                # rvecs.append(Vec3(-xtetra, ytetra, -ztetra))
-                # rvecs.append(Vec3(-xtetra, -ytetra, -ztetra))
-                # rvecs.append(Vec3(1.0, 0.0, 0.0))  # the 'primary' bond pointing forwards
-                if iring > -1 and not isAroma:
-                    if ibond == 4:
-                        rvecsT = self.getTetraT(1.0)
-                        rvecs0 = rvecsT[0]
-                        rvecsT[0] = rvecsT[2]
-                        # rvecsT[2] = rvecsT[1]
-                        rvecsT[2] = rvecsT[3]
-                        rvecsT[3] = rvecs0
-                    elif ibond == 5:
-                        rvecsT = self.getTetraT(1.0)
-                        rvecsT[0] *= -1.0
-                        rvecsT[1] *= -1.0
-                        rvecsT[2] *= -1.0
-                        rvecsT[3] *= -1.0
-                    elif ibond == 1:
-                        rvecsT = self.getTetraT(-1.0, -1.0)
-                        if mi == 0:
-                            rvecs0 = rvecsT[0]
-                            rvecsT[0] = rvecsT[1]
-                            rvecsT[1] = rvecsT[2]
-                            rvecsT[2] = rvecsT[3]
-                            rvecsT[3] = rvecs0
-                        else:
-                            rvecs0 = rvecsT[0]
-                            rvecsT[0] = rvecsT[3]
-                            rvecsT[3] = rvecsT[1]
-                            rvecsT[1] = rvecsT[2]
-                            rvecsT[2] = rvecs0
-            elif mbonds == 3:  # in-plane triplet bonding
-                rvecsT = self.getTriplet(zsign, xsign)
-                # Pi2o3 = TwoPi / 3.0  # 120 degrees
-                # rvecs.append(Vec3(cos(Pi2o3), 0.0, zsign * sin(Pi2o3)))  # the default 'primary' bond pointing backwards
-                # rvecs.append(Vec3(cos(Pi2o3), 0.0, -zsign * sin(Pi2o3)))
-                # rvecs.append(Vec3(1.0, 0.0, 0.0))  # the default 'primary' bond pointing forwards
-                if iring > -1 and isAroma and ibond == 1:
-                    rvecsT = self.getTriplet(-zsign, -xsign)
-                    # rvecsT = self.getTriplet(-1.0, -1.0)
-                    if mi == 0:
-                        rvecs0 = rvecsT[0]
-                        rvecsT[0] = rvecsT[1]
-                        rvecsT[1] = rvecsT[2]
-                        rvecsT[2] = rvecs0  # rvecsT[3]
-                        # rvecsT[3] = rvecs0
-                    else:
-                        rvecs0 = rvecsT[0]
-                        rvecsT[0] = rvecsT[2]  # rvecsT[3]
-                        rvecsT[2] = rvecsT[1]
-                        rvecsT[1] = rvecs0  # rvecsT[2]
-                        # rvecsT[2] = rvecs0
-
-            elif (
-                mbonds == 2
-            ):  # linear bonding - might be terminal with hydrogens
-                rvecsT = [Vec3(-1.0, 0.0, 0.0), Vec3(1.0, 0.0, 0.0)]
-                # if atype == 'O' or btype == 'O':  # -O- bonds are 'tetrahedral'
-                if atype in {"O", "S"} or btype in {
-                    "O",
-                    "S",
-                }:  # -O- bonds are 'tetrahedral'
-                    rvecsT = [
-                        Vec3(-1.0 / 3.0, 0.0, zsign * 2.0 * sqrt(2.0) / 3.0),
-                        Vec3(1.0, 0.0, 0.0),
-                    ]
-            elif mbonds == 1:  # terminal bond without hydrogens
-                # rvecsT = [Vec3(-1.0, 0.0, 0.0)]
-                if mi == 0:
-                    rvecsT = [Vec3(1.0, 0.0, 0.0)]
-                else:
-                    rvecsT = [Vec3(-1.0, 0.0, 0.0)]
-            else:  # no bonds for this atom - ion?
-                pass
-
-            # rvecB = rvecsT[0].arr3()  # the current 'primary' bond pointing backwards
-            rvecB = rvecsT[0]
-
-            logger.debug(f"Initial  rvecsT = {rvecsT}")
-
-            if mi > 0:
-                if isAlign and abs(rvecP[0] - 1.0) > TINY:
-                    if abs(rvecB[0]) - 1.0 > TINY:
-                        logger.error(
-                            f"Target rvecB = {rvecB} is not X-aligned! "
-                            f"- FULL STOP!"
-                        )
-                        sys.exit(-10)
-                    rotM = rvecP.getMatrixAligningTo(-rvecB)  # rotation matrix to align rvecP || -rvecB
-                    vec2 = rotM.dot(rvecP)
-                    vec1 = rvecP
-                    rvecP = Vec3(*vec2)
-                    if abs(rvecP[0]) - 1.0 > TINY:
-                        logger.error(
-                            f"Adjusted rvecP = {rvecP} is not X-aligned! "
-                            f"- FULL STOP!"
-                        )
-                        sys.exit(-10)
-                    logger.debug(
-                        f"Adjusted rvecP: {vec1} -> {rvecP} "
-                        f"(X-aligned?) ..."
-                    )
-                    vorg = self.molrvecs[-1]
-                    for ia in range(len(self.molrvecs) - 1):
-                        vec2 = rotM.dot(self.molrvecs[ia] - vorg)
-                        vec1 = Vec3(*vec2) + vorg
-                        self.molrvecs[ia] = vec1
-                        self.molecule[ia].setRvec(vec1)
-                ic = 1
-                rotM = rvecB.getMatrixAligningTo(
-                    -rvecP
-                )  # rotation matrix to align rvecB || -rvecP
-                for ir in range(len(rvecsT)):
-                    vec2 = rotM.dot(rvecsT[ir])
-                    rvecsT[ir] = Vec3(*vec2)
-                    if (
-                        verbose
-                    ):  # check the norm of the rotated vector for consistency
-                        diff = norm(vec1) - norm(vec2)
-                        if diff * diff > TINY:
-                            logger.warning(
-                                f"Vector diff upon rotation ({ir}) = {diff}"
-                            )
-            # if iring > -1:
-            if iring > -1 and element != "O":
-                if isAroma:
-                    if rvecsT[2][0] == -1.0:
-                        rvecsT[0][2] *= -1.0
-                        rvecsT[1][2] *= -1.0
-                else:
-                    if ibond == 3:
-                        rvecs0 = rvecsT[3]
-                        rvecsT[3] = rvecsT[1]
-                        rvecsT[1] = rvecsT[2]
-                        rvecsT[2] = rvecs0
-                    elif ibond == 6:
-                        rvecs0 = rvecsT[3]
-                        rvecsT[3] = rvecsT[2]
-                        # rvecsT[2] = rvecsT[1]
-                        rvecsT[2] = rvecs0
-            elif isAlter:
-                isAlter = False
-                if len(rvecsT) == 4:
-                    rvec1 = rvecsT[2]
-                    rvecsT[2] = rvecsT[1]
-                    rvecsT[1] = rvecsT[3]
-                    rvecsT[3] = rvec1
-                elif len(rvecsT) == 3:
-                    rvec1 = rvecsT[1]
-                    rvecsT[1] = rvecsT[2]
-                    rvecsT[2] = rvec1
-
-            logger.debug(f"Final rvecsT = {rvecsT}")
-
-            ih = 0
-            for ir in range(mbonds - ic):
-                irc = ir + ic
-                if (
-                    ir < hatoms
-                ):  # second, fill in the H-atoms (after the current 'primary' atom)
-                    if withHatoms:
-                        ih += 1
-                        natoms += 1
-                        btype = "H"
-                        bname = (
-                            "H" + str(mio) + str(ir + 1)
-                        )  # + str(mi + 1) + str(ir + 1)
-                        bpair = atype + ", " + btype
-                        ipair = self.idBondPair(atype, btype)
-                        blist = list(Chemistry.ebonds.values())
-                        bview = blist[ipair]["view"]
-                        bdist = blist[ipair]["dist"]
-                        # bview = list(Chemistry.ebonds.values())[ipair]["view"]
-                        # bdist = list(Chemistry.ebonds.values())[ipair]["dist"]
-                        logger.info(
-                            f"Found bonded atom pair '{bpair}' as "
-                            f"{bview} ... dist = {bdist}"
-                        )
-                        logger.info(
-                            f"Setting coords for atom # {natoms}, "
-                            f"name = {bname}, type = {btype}, rvec = {rvecsT[irc] * bdist + rvecO}"
-                        )
-                        self.molrvecs.append(rvecsT[irc] * bdist + rvecO)
-                        # self.molecule.addItem(Atom(bname, btype, amass=1.0,
-                        self.molecule.addItem(
-                            Atom(
-                                bname,
-                                btype,
-                                amass=Chemistry.etable[btype]["mau"],
-                                aindx=natoms,
-                                arvec=self.molrvecs[-1],
-                            )
-                        )
-                        # self.molecule.addItem(Atom(bname, btype, aindx=natoms, arvec=self.molrvecs[-1]))
-                        if len(self.molrvecs) > 1:
-                            dist = (
-                                self.molrvecs[-1] - self.molrvecs[-1 - ih]
-                            ).norm()
-                            logger.info(
-                                f"Distance for atom pair "
-                                f"({len(self.molrvecs)}, {len(self.molrvecs)-ih}) '{bpair}' = {dist}"
-                            )
-                            logger.info(
-                                f"{len(self.molrvecs)}, {len(self.molrvecs) - ih}"
-                            )
-                            #!!!!!!!
-
-                elif (
-                    ir >= hatoms
-                ):  # third, store the position of the next 'primary' atom
-                    rvecO0 = rvecO
-                    rvecP0 = rvecP
-                    rvecO = rvecsT[irc] * adist + rvecO
-                    rvecP = rvecsT[irc]
-                    if len(branches) > 0:
-                        # flist = [br[0]-1 for br in branches]
-                        flist = [br[0] for br in branches]
-                        logger.info(
-                            f"Current branches = {branches} - "
-                            f" {mi+1} in {flist} ?.. {mi+1 in flist}; {ir} < {mbonds - ic} ?.."
-                        )
-                        indx = -1
-                        # if len(flist) > 0 and mi in flist:
-                        if len(flist) > 0 and mi + 1 in flist:
-                            indx = flist.index(mi + 1)
-                            ibeg = branches[indx][1][0]
-                            iend = branches[indx][1][-1] + 1
-                            logger.info(
-                                f"Getting onto branch # {indx} - "
-                                f" between ({ibeg}, {iend-1}), then {iend} -> "
-                            )
-
-                            self.genMolBranch(
-                                ioffset,
-                                ibeg,
-                                iend,
-                                rvecO,
-                                rvecP,
-                                branches,
-                                dbkinks,
-                                withHatoms,
-                                verbose,
-                                -zflip,
-                            )
-
-                            rvecO = rvecO0
-                            rvecP = rvecP0
-                            natoms = len(self.molrvecs)
-                            logger.info(
-                                f"Got back from branch # {indx} - "
-                                f"rooted on atom {mi} -> next {iend} (natoms = {natoms})"
-                            )
-                            branches[indx][0] *= -1
-                            # branches[indx][0] = -mi
-                            # flist = [br[0]-1 for br in branches]
-                            flist = [br[0] for br in branches]
-                            logger.info(
-                                f"Updated branches = {branches} ({indx}) -> "
-                                f" {mi+1} in {flist} ?.. {mi+1 in flist}; {ir} < {mbonds - ic} ?.."
-                            )
-                            # if len(flist) < 1 or mi not in flist:
-                            if len(flist) < 1 or mi + 1 not in flist:
-                                mp = iend - mi
-                                if iring < 0 and mp > 2:
-                                    isAlter = True
-                                natoms = len(self.molrvecs)
-                                logger.info(
-                                    f"Got back from branch # {indx} - "
-                                    f" connecting atoms {mi} -> {mi + mp} (natoms = {natoms})"
-                                )
-                                if iend < ie:
-                                    atype, btype, brank, adist = (
-                                        self.getBondFeatures(mi, iend, verbose)
-                                    )
-                                    if (
-                                        withKinks
-                                    ):  # make a 'kink' around a double bond
-                                        pdatm = self.topology[iend][0]
-                                        if (
-                                            prank == 2
-                                            and pdatm in dbkinks
-                                            and element in dbkinks
-                                        ):  # make a 'kink' around a double bond
-                                            zsign *= zflip
-                                        if brank == 2:
-                                            pdatm = element
-                                    prank = brank
-                                    mip = iend
-                                    # mi = iend-1
-                        elif nbonds > 0 and irc >= nbonds + hatoms - ic:
-                            logger.info(
-                                f"No valid branch found for atom # {mi} "
-                                f"({natoms}), plus irc = {irc} > {nbonds+hatoms-ic} "
-                                f"(hatoms = {hatoms} + nbonds = {nbonds} - ic = {ic}) "
-                                f"- bond search done!.."
-                            )
-                            break
-                    elif nbonds > 0 and irc >= nbonds + hatoms - ic:
-                        logger.info(
-                            f"No branch is rooted on atom # {mi}, "
-                            f"({natoms}), plus irc = {irc} > {nbonds+hatoms-ic} "
-                            f"(hatoms = {hatoms} + nbonds = {nbonds} - ic = {ic}) "
-                            f"- bond search done!.."
-                        )
-                        break
-                    #     logger.info(f"Getting bond # {indx} - "
-                    #           f" between ({ibeg}, {iend - 1}), then {iend} -> ")
-
-                if mi > 0 and len(self.molrvecs) > 1:
-                    dist = (rvecO - self.molrvecs[-ih - 1]).norm()
-                    logger.info(
-                        f"Distance for atom pair "
-                        f"'({atype}, {btype})' = {dist} for irc = {irc} < "
-                        f"{mbonds - ic} ({mbonds} - {ic}) "
-                    )
-            # mi += 1
-            mi = mip
-            zsign *= zflip
-
-        return self.molrvecs
-
-    # end of genMolBranch()
 
     def getMolecule(self,
         smile: str = "",
@@ -4850,13 +4165,12 @@ class Smiles(object):
                     self.genMolRing(iring)
 
         if len(self.rings) > 5:
-            logger.error(
-                "Species with more than 5 rings not supported yet - FULL STOP!"
-            )
-            sys.exit(-1)
+            err_msg = "Species with more than 5 rings not supported yet"
+            logger.error(err_msg)
+            raise ValueError(err_msg)
             # return molrvecs
 
-        # TODO: VERIFY!
+        # TODO:
         # if len(self.bonds) < 1:
         #    logger.error(f"Species without bonds not supported yet "
         #          f"- FULL STOP!")
@@ -4876,62 +4190,21 @@ class Smiles(object):
         self.molecule = Molecule(0, aname=self._mol, atype="smiles")
 
         blist = self.branches
-        # self.genMolBranch(0, 0, len(self.topology), rvecOrg, rvecPrv, blist,
-        self.genBranch(
-            0,
-            0,
-            len(self.topology),
-            rvecOrg,
-            rvecPrv,
-            blist,
-            dbkinks,
-            withHatoms=addHatoms,
-            verbose=False,
+        self.genBranch(0, 0, len(self.topology), rvecOrg, rvecPrv, blist,
+           dbkinks, withHatoms=addHatoms, verbose=verbose, zflip=-1.0
         )
 
         logger.info(f"Obtained molecule '{self._mol}' coords ...")
-
-        # if withTopology:
-        #     ### Mariam's version - START
-        #     # self.molecule.setSmlBonds(self.topology)
-        #     # self.molecule.setSmlAngles(self.topology)
-        #     ### Mariam's version - END
-        #
-        #     # AB's refactor for comprehensive topology setting
-        #     self.molecule.setSmilesTopology(self.topology)  # , verbose=True)
-        #
-        #     # AB: the following is just a test, later should be called from Molecule class
-        #     if self.molecule.getTopology() is not None:
-        #         self.molecule.writeITP()
-        #         self.molecule.writeTop2YAML()
-
-        # logger.debug(f"Final SMILES topology ({len(self.topology)}) = {self.topology}")
 
         if alignZ:
             # Align molecule to OZ axis
             self.molecule.alignBoneToVec(
                     avec=Vec3(0.0, 0.0, 1.0),
                     is_flatxz=is_flatxz,
-                    # is_invert=False,
                     verbose=verbose,
                     )
             self.molecule.refresh()
 
-        # Output the coordinates to stdout (for debugging)
-        # logger.debug(f"# {self.molecule.name} GRO coords from SMILES: {self._spc}")
-        # logger.debug(f"{len(self.molecule.items)}")
-        # resid = self.molecule.indx+1
-        # resnm = self.molecule.name
-        # gbox = Vec3(10.0,10.0,10.0)
-        # for ia in range(len(self.molecule.items)):
-        #     aname = self.molecule.items[ia].name
-        #     rvec  = self.molecule.items[ia].rvec*0.1 + gbox*0.5
-        #     line = '{:>5}{:<5}{:>5}{:>5}'.format(resid, resnm[:5], aname, ia+1) + \
-        #            ''.join('{:>8.3f}{:>8.3f}{:>8.3f}'.format(*rvec))
-        #     logger.info(line)
-        # logger.info('{:>10.5f}{:>10.5f}{:>10.5f}'.format(*gbox))
-
-        # elif len(dbkinks) < 1 and self._mol in {
         elif self._mol in {
             "DLinK",
             "DSPC2",
@@ -5210,20 +4483,9 @@ class Smiles(object):
                 self.molecule.alignBoneToVec(
                         avec=Vec3(0.0, 0.0, 1.0),
                         is_flatxz=is_flatxz,
-                        # is_invert=False,
                         verbose=verbose,
                         )
                 self.molecule.refresh()
-
-            self.molecule.setBoneBeg(123)
-            self.molecule.setBoneEnd(75)
-            self.molecule.alignBoneToVec(
-                    avec=Vec3(0.0, 0.0, 1.0),
-                    is_flatxz=is_flatxz,
-                    is_invert=False,
-                    be_verbose=verbose,
-                    )
-            self.molecule.refresh()
 
         return self.molecule
 

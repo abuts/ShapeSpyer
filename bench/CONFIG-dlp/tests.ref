@@ -112,6 +112,9 @@ removed 'CONFIG_CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i SDS-single2.gro -o CLI_SDS-single2 -x .dlp -r SDS -s ves -l 15 --fxz # > SDS-single2.log
 
+WARNING! options.py.layers::
+    NOTE: Resetting Layers -> [2, 1.0, 1.0] (due to shape type ves)
+
 Looking for pattern: 'CONFIG_CLI_SDS-single2_SDS*' =?= CONFIG_CLI_SDS-single2_SDS* ...
 CONFOUT = CONFIG_CLI_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz
 SUFFIX = SDS_ves_nmr532_lr15_cr11.94A_fxz
@@ -175,6 +178,9 @@ removed 'CONFIG_CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i CONFIG_SO4C12_smiles_az -o CLI_CONFIG_SO4C12_smiles_az -x .dlp -r SDS -s ves -l 16 --fxz --rev # > CONFIG_SO4C12_smiles_az.log
 
+WARNING! options.py.layers::
+    NOTE: Resetting Layers -> [2, 1.0, 1.0] (due to shape type ves)
+
 Looking for pattern: 'CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS*' =?= CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS* ...
 CONFOUT = CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev
 SUFFIX = SDS_ves_nmr644_lr16_cr12.73A_fxz_rev
@@ -223,8 +229,12 @@ removed 'CONFIG_CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i POPC-single.pdb -o CLI_POPC-single -x .dlp -r POPC -s bilayer --nside 10 --origin=cob # > POPC-single.log
 
+WARNING! options.py.layers::
+    NOTE: Resetting Layers -> [2, 1.0, 1.0] (due to shape type bilayer)
+
 WARNING! iopdb.py.readInMols::
-    No CRYST record found in PDB file 'inp/POPC-single.pdb' - cell dimensions will be estimated based on bounding box!
+    No CRYST record found in PDB file 'inp/POPC-single.pdb'
+  - Cell dimensions will be estimated based on bounding box!
 
 Looking for pattern: 'CONFIG_CLI_POPC-single_POPC*' =?= CONFIG_CLI_POPC-single_POPC* ...
 CONFOUT = CONFIG_CLI_POPC-single_POPC_bilayer_ns10_zs0A_cob
@@ -234,7 +244,8 @@ SUFFIX = POPC_bilayer_ns10_zs0A_cob
 > shape -v -y POPC-single_POPC_bilayer_ns10_zs0A_cob.inp.yaml # > CONFIG_YAML_POPC-single_POPC_bilayer_ns10_zs0A_cob.log
 
 WARNING! iopdb.py.readInMols::
-    No CRYST record found in PDB file 'inp/POPC-single.pdb' - cell dimensions will be estimated based on bounding box!
+    No CRYST record found in PDB file 'inp/POPC-single.pdb'
+  - Cell dimensions will be estimated based on bounding box!
 renamed 'POPC-single_POPC_bilayer_ns10_zs0A_cob.inp.yaml' -> 'CONFIG_YAML_POPC-single_POPC_bilayer_ns10_zs0A_cob.inp.yaml'
 
 TEST PASSED
@@ -387,6 +398,9 @@ removed 'CONFIG_YAML_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.7
 removed 'CONFIG_CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i NC15H34_smiles_az.gro -o CLI_NC15H34_smiles_az -x .dlp -r DTA -s ves -l 16 --fxz # > NC15H34_smiles_az.log
+
+WARNING! options.py.layers::
+    NOTE: Resetting Layers -> [2, 1.0, 1.0] (due to shape type ves)
 
 Looking for pattern: 'CONFIG_CLI_NC15H34_smiles_az_DTA*' =?= CONFIG_CLI_NC15H34_smiles_az_DTA* ...
 CONFOUT = CONFIG_CLI_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz

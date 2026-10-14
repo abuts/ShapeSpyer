@@ -1,0 +1,122 @@
+{
+  "analysis_kind": "lipid_tail_order",
+  "artifacts": {
+    "ana-lipid-tail-order.log": {
+      "sha256": "7f797cc97fed5c69d8d0278b13d85ae20e3298f2dd5b4de739d34a036d38987e",
+      "size": 12387
+    },
+    "order_DPPC_inner_tail1_scc_order.dat": {
+      "sha256": "d98fa8c40911b36a4e7e72a8042302bd7c7e78186711eef74bb02621b611660d",
+      "size": 932
+    },
+    "order_DPPC_inner_tail1_sch_order.dat": {
+      "sha256": "6368fd59d5dc45d12a9913d02d7e823b0c3ee23c44dcbe4dd4fb7af47c8bfec5",
+      "size": 1082
+    },
+    "order_DPPC_inner_tail2_scc_order.dat": {
+      "sha256": "97341606764ee13c4b8336e4667342ef4b82bf980519529267cbe7db8dc5fb5b",
+      "size": 932
+    },
+    "order_DPPC_inner_tail2_sch_order.dat": {
+      "sha256": "8eea1ff9f6c1dcdb95448c01d602ad1770f7f2a0b0dfbeac7d4a552733454e3b",
+      "size": 1082
+    },
+    "order_DPPC_outer_tail1_scc_order.dat": {
+      "sha256": "28e144dc3248962a874feaac17fdefa76b95ca03f3e5af5bb1dee6ea0e9ad4bd",
+      "size": 932
+    },
+    "order_DPPC_outer_tail1_sch_order.dat": {
+      "sha256": "40bd9398b36143e578f0ebb5c23f698ea15e86ae01e4c811e6cfb3c3e612d363",
+      "size": 1082
+    },
+    "order_DPPC_outer_tail2_scc_order.dat": {
+      "sha256": "520357495bd29e26ba7f450fe953e783acebe5ef5c84a79a0690edbfc8267f74",
+      "size": 932
+    },
+    "order_DPPC_outer_tail2_sch_order.dat": {
+      "sha256": "c6c7a5126da71b60a344506a3bdb490f21148b966f2b9cfbc8be5e4ac3f8eb38",
+      "size": 1082
+    },
+    "order_ECLI_inner_tail1_scc_order.dat": {
+      "sha256": "1247fa5cbb3393aa4f86762daeef1d60c7f6e35e2061e0c516128e85b206a48b",
+      "size": 756
+    },
+    "order_ECLI_inner_tail1_sch_order.dat": {
+      "sha256": "5158c7222752a50173b2ebc4e6797aff8bd1c9e11b4d1a7c64e47860badb97e2",
+      "size": 906
+    },
+    "order_ECLI_inner_tail2_scc_order.dat": {
+      "sha256": "d69cee94f1da727a8df0163d56100baa90c12b517e6d56057a5a043ec10eff5c",
+      "size": 756
+    },
+    "order_ECLI_inner_tail2_sch_order.dat": {
+      "sha256": "ac889b653546337b606cc608ebd0fec7c82220e8851c0ebea07e9242d0b5e7c1",
+      "size": 906
+    },
+    "order_ECLI_outer_tail1_scc_order.dat": {
+      "sha256": "fe99aee601f17c392c4783516f4138ddc99974af69d00e5a278ae7bb36102193",
+      "size": 756
+    },
+    "order_ECLI_outer_tail1_sch_order.dat": {
+      "sha256": "6cca74c538258ea4c77297f8dc8f18638b8ab7fbfca17849a508118e877ec654",
+      "size": 906
+    },
+    "order_ECLI_outer_tail2_scc_order.dat": {
+      "sha256": "b3ba736f32f9ce2bf55a7520b99d1e1df550e1d1eacb3be902029295013c31bf",
+      "size": 756
+    },
+    "order_ECLI_outer_tail2_sch_order.dat": {
+      "sha256": "03acdff14756f2e33c913d54a372e6f209993ebbec850e4642f335b4d40da394",
+      "size": 906
+    },
+    "order_frm0_centered.pdb": {
+      "sha256": "c7c399a5dd4a7de30c13921ff8f5166544215add3c42341ad85ee402fc16c440",
+      "size": 1789808
+    },
+    "order_frm4_centered.pdb": {
+      "sha256": "a920400251ae87c5be4439a740c28a417ef49e954b42763805aa7fb1879f7156",
+      "size": 1789808
+    },
+    "stderr.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "stdout.txt": {
+      "sha256": "39c8fee42baca475be20e1a1227c61de9d0c88ded607cea4a45ad9dc85ed79b8",
+      "size": 520
+    }
+  },
+  "case": "lipid_tail_order_dppc_lps_bilayer_per_carbon_no_top",
+  "command": [
+    "python",
+    "../../../../scripts/ana_lipid_tails.py",
+    "-i",
+    "input.dcd",
+    "-r",
+    "../inputs/DPPC_LPS_bilayer.pdb",
+    "--rnames",
+    "DPPC,ECLI",
+    "--tail-atoms",
+    "C21:C22-C23:C216,C31:C32-C33:C316;C31:C32-C33:C312,C51:C53-C54:C512",
+    "--bilayer",
+    "-o",
+    "order"
+  ],
+  "git_head": "79a6cfb0834319513ed3481036818c043b8bd79c",
+  "input_files": {
+    "../inputs/DPPC_LPS_apl_sample_5frames.dcd": "775310994ddcdc9d78e3a2e64576045132ea2d5d20a1482840fa1252026c4b35",
+    "../inputs/DPPC_LPS_bilayer.pdb": "8c0045e74388feb6efcaecd80297fe021bfb75ed6bf7a086995b57a75d771088"
+  },
+  "reference_directory": "ref",
+  "returncode": 0,
+  "source_files": {
+    "../../../../scripts/ana_lipid_tails.py": "3b0e93217e796cae7e7d65d6416d1aa31d51746dd3de65a9fff04d2493a70efd",
+    "../../../../shapes/stage/protomolecularsystem.py": "3b20b91c763304d1b59dc8d37f1cf5a8d8ce698999f593fae2a43ab6ba35c1da"
+  },
+  "trajectory_staging": {
+    "method": "temporary hard link",
+    "path": "input.dcd",
+    "source": "../inputs/DPPC_LPS_apl_sample_5frames.dcd"
+  },
+  "working_directory": "."
+}

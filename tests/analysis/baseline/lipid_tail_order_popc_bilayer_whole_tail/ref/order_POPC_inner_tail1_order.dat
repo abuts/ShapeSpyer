@@ -1,0 +1,18 @@
+# Lipid tail order parameter for inner POPC tails # 1
+# Order parameter S = (3/2)cos²θ - 1/2
+# where θ is the angle between tail vector and normal to bilayer
+#
+# frames   mean_order_tail1   std_order_tail1
+#     10          0.674774          0.066110
+#
+# frame   mean_order_tail1   std_order_tail1
+      0          0.538323          0.034692
+      1          0.574900          0.062396
+      2          0.634500          0.082320
+      3          0.675885          0.083006
+      4          0.701049          0.089907
+      5          0.712849          0.095469
+      6          0.717472          0.100886
+      7          0.724622          0.105129
+      8          0.731942          0.106985
+      9          0.736193          0.110264

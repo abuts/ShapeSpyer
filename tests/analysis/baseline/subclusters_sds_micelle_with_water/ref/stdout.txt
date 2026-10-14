@@ -1,0 +1,23 @@
+
+==============
+  DCD header
+--------------
+dcd type     = CORD
+dcd # frames = 3 (351860 bytes each)
+dcd 1st step = 0
+dcd # stride = 1
+dcd fin step = 3
+dcd # steps  = 0 2
+dcd timestep = 1.0 -> 1.0
+--------------
+dcd var cell = 1  (1 = CHARMM unit cell blocks present)
+--------------
+dcd # titles = 2
+dcd title  1 = 'Created by DCD plugin'
+dcd title  2 = 'REMARKS Created 11 May, 2025 at 20:54'
+creator vers = 24 (> 0 for CHARMM 22+ or NAMD 2.5+)
+--------------
+total atoms  = 29315
+fixed atoms  = 0
+==============
+

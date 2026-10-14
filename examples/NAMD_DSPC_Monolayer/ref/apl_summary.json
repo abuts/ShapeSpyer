@@ -1,0 +1,35 @@
+{
+  "geometry": "paired-monolayers",
+  "lipid_count_source": "reference_structure",
+  "total_selected_lipid_count": 200,
+  "lipid_resnames": [
+    "DSPC"
+  ],
+  "lipid_aliases": {},
+  "composition": {
+    "upper": {
+      "DSPC": 100
+    },
+    "lower": {
+      "DSPC": 100
+    }
+  },
+  "regions": {
+    "upper": {
+      "lipid_count": 100,
+      "frame_count": 5,
+      "mean_apl_A2": 49.27656050084461,
+      "std_apl_A2": 0.23582671945161943,
+      "min_apl_A2": 48.993335187584165,
+      "max_apl_A2": 49.56437367161794
+    },
+    "lower": {
+      "lipid_count": 100,
+      "frame_count": 5,
+      "mean_apl_A2": 49.27656050084461,
+      "std_apl_A2": 0.23582671945161943,
+      "min_apl_A2": 48.993335187584165,
+      "max_apl_A2": 49.56437367161794
+    }
+  }
+}

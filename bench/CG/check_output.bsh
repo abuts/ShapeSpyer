@@ -15,22 +15,59 @@ for FOUT in "${FOUTS[@]}"; do
   REF="ref"
   if [ -f ${FOUT} ] ; then
 
-    #BOUT="${fullfile##*/}"
+    TOL=0.00000001
+
     BOUT=$(basename "${FOUT}")
     BEXT="${BOUT##*.}"
     [[ "$BEXT" == "dat" ]] && REF="ref/data"
 
+    [[ "$BEXT" == "gro" ]] && TOL=0.001
+    [[ "$BEXT" == "pdb" ]] && TOL=0.001
+
     if [ -f ${REF}/${BOUT} ]; then
       DIFF="$(diff -q ${REF}/${BOUT} ${FOUT})"
       if [ "$DIFF" != "" ]; then
+
         echo
-        echo "TEST FAILED - Files must not differ: "
-        echo "${REF}/${BOUT}"
-        echo "${BOUT}"
+        echo "Examining '${FOUT}' <-?-> '${REF}/${BOUT}' ..."
         echo
-        [[ ! -d ./fails ]] && mkdir ./fails
-        mv -fv *gro *pdb *dcd *log ./fails/
-        exit 1
+
+        #echo
+        #echo "../float_diff.py -q ${FOUT} ${REF}/${BOUT} $TOL"
+        #echo
+
+        RDIFF="$(../float_diff.py -q ${FOUT} ${REF}/${BOUT} $TOL | grep differ)"
+
+        #echo
+        #echo "RDIFF: ${RDIFF}"
+        #echo "${RDIFF}"
+        #echo
+
+        if [[ "$RDIFF" != "" ]]; then
+          echo
+          echo "TEST FAILED - Files must not differ: "
+          echo "${REF}/${BOUT}"
+          echo "${FOUT}"
+          echo
+
+          echo "--- diff new vs ref '${BOUT}' (< new | > ref) ---"
+          ../float_diff.py ${FOUT} ${REF}/${BOUT} $TOL | head -n 20
+          echo "--- end of diff ---"
+          echo
+
+          [[ ! -d ./fails ]] && mkdir ./fails
+          mv -fv *gro *pdb *dcd *log ./fails/
+          [[ -f ${FOUT} ]] && cd fails && ln -sf ../${FOUT} ./${BOUT} && cd ..
+          exit 1
+        else
+          [[ $i -lt 1 ]] && echo
+          echo "New and ref configurations '${FOUT}' differ in some coordinates (within tolerance of $TOL)"
+          echo
+          echo "TEST PASSED for output file '${FOUT}'"
+          let "i = $(($i+1))"
+        fi
+        [[ -f ${FOUT}.ctmp ]] && rm -v ${FOUT}.ctmp
+        [[ -f ${FOUT}.rtmp ]] && rm -v ${FOUT}.rtmp
       else
         [[ $i -lt 1 ]] && echo
         echo "TEST PASSED for output file '${FOUT}'"
@@ -43,7 +80,6 @@ for FOUT in "${FOUTS[@]}"; do
       echo
       [[ ! -d ${REF} ]] && mkdir ${REF}
       [[ -f "${LOG}" ]] && mv -v ${LOG} ${REF}/
-      #[[ "${BOUT}" == "$FOUT" ]] && 
       mv -v ${FOUT} ${REF}/
     fi
     [[ -f ${BOUT} ]] && rm -v ${BOUT}

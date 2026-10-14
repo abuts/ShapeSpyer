@@ -1,0 +1,13 @@
+# Lipid tail order parameter for outer ECLI tails # 1
+# Order parameter S = (3/2)cos²θ - 1/2
+# where θ is the angle between tail vector and normal to bilayer
+#
+# frames   mean_order_tail1   std_order_tail1
+#      5          0.605183          0.051453
+#
+# frame   mean_order_tail1   std_order_tail1
+      0          0.680969          0.333100
+      1          0.626640          0.311269
+      2          0.597899          0.313064
+      3          0.598502          0.312735
+      4          0.521903          0.326648

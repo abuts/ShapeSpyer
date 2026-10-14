@@ -8,7 +8,6 @@ variables:
   UV_LINK_MODE: copy
   UV_CACHE_DIR: .uv-cache
   BASE_LAYER: trixie
-  VERSION_KEY: patch
   CI_BOT_NAME: CI_bot
   CI_BOT_PATTERN: '/CI_bot/i'
   REPOSITORY_URL: "https://shapes_ci:${ACCESS_TOKEN}@gitlab.com/${CI_PROJECT_PATH}.git"
@@ -31,6 +30,14 @@ stages:
  - release
  - backmerge
 
+# Partial clone that skips bench/, examples/ and docs/ (~1.6 GB):
+# only top-level files are checked out; a job's before_script adds the dirs it needs.
+.sparse-clone:
+  variables:
+    GIT_STRATEGY: clone
+    FF_USE_GIT_NATIVE_CLONE: "true"
+    GIT_CLONE_EXTRA_FLAGS: --filter=blob:none --sparse
+
 # Only develop may be merged into main.
 mr-source-check:
   stage: .pre
@@ -49,6 +56,9 @@ mr-source-check:
 
 shapes:
   stage: heartbeat
+  extends: .sparse-clone
+  before_script:
+    - git sparse-checkout set shapes scripts
   script:
     - uv sync
     - PATH=/root/.local/bin:$PATH
@@ -138,6 +148,9 @@ bench:
 
 pytest:
   stage: test
+  extends: .sparse-clone
+  before_script:
+    - git sparse-checkout set shapes scripts tests assets
   script:
     - uv sync
     - echo "Unit tests (pytest) ..."
@@ -171,22 +184,31 @@ pytest:
 # This pipeline creates a commit in the default branch. 
 # Be careful with rules not to create cyclic pipelines.
 # This job has access to push to main, BE CAREFUL.
-versioning: 
+# The merged develop->main MR picks the bump: label release:major or release:minor
+# (major wins if both), none = patch.
+versioning:
   stage: versioning
+  extends: .sparse-clone
   rules:
     - if: $CI_COMMIT_AUTHOR =~ $CI_BOT_PATTERN
       when: never
-    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_COMMIT_MESSAGE =~ /.*Major release!.*/i
-      variables:
-        VERSION_KEY: 'major'
-    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_COMMIT_MESSAGE =~ /.*Minor release!.*/i
-      variables:
-        VERSION_KEY: 'minor'
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+  before_script:
+    - git sparse-checkout set shapes scripts
   script:
     - apt-get install -y bash
     - apt-get install -y git
 
+    - MR_IID=$(echo "$CI_COMMIT_MESSAGE" | sed -n 's/^See merge request .*!\([0-9][0-9]*\)$/\1/p')
+    - test -n "$MR_IID" || { echo "No 'See merge request' line in the merge commit message"; exit 1; }
+    - |
+      VERSION_KEY=$(curl -sSf --header "PRIVATE-TOKEN: $ACCESS_TOKEN" \
+        "$CI_API_V4_URL/projects/$CI_PROJECT_ID/merge_requests/$MR_IID" \
+        | python3 -c '
+      import json, sys
+      labels = json.load(sys.stdin)["labels"]
+      print("major" if "release:major" in labels else "minor" if "release:minor" in labels else "patch")
+      ')
     - echo "Detected version bump $VERSION_KEY"
 
     - git config user.name "${CI_BOT_NAME}"
@@ -205,10 +227,13 @@ versioning:
     - git push origin HEAD:main
     - git push origin "$TAG"
 
-build: 
+build:
   stage: build
+  extends: .sparse-clone
   rules:
     - if: $CI_COMMIT_TAG
+  before_script:
+    - git sparse-checkout set shapes scripts
   script:
     - uv build
     - uv publish --username "gitlab-ci-token" --password "${CI_JOB_TOKEN}" --publish-url "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/pypi" dist/*.whl 
@@ -217,11 +242,12 @@ build:
 
 release_job:
   stage: release
+  extends: .sparse-clone
   image: registry.gitlab.com/gitlab-org/cli:latest
   rules:
     - if: $CI_COMMIT_TAG
   script:
-    - echo "running release_job for $TAG"
+    - echo "running release_job for $CI_COMMIT_TAG"
   release:
     name: Release $CI_COMMIT_TAG
     tag_name: $CI_COMMIT_TAG
@@ -230,6 +256,7 @@ release_job:
 
 backmerge:
   stage: backmerge
+  extends: .sparse-clone
   rules:
     - if: $CI_COMMIT_TAG
   script:
@@ -237,7 +264,8 @@ backmerge:
     - git config user.name "${CI_BOT_NAME}"
     - git config user.email "ci-pipeline@gitlab.com"
     - git remote set-url --push origin "$REPOSITORY_URL"
-    - git fetch origin
+    # explicit refspec: a clone made from the tag tracks only that tag
+    - git fetch origin '+refs/heads/*:refs/remotes/origin/*'
     - git checkout -B develop origin/develop
     - 'git merge --no-ff origin/main -m "chore: back-merge ${CI_COMMIT_TAG} into develop"'
     - git push origin develop

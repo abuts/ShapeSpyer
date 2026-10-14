@@ -28,7 +28,6 @@ stages:
  - versioning
  - build
  - release
- - backmerge
 
 # Partial clone that skips bench/, examples/ and docs/ (~1.6 GB):
 # only top-level files are checked out; a job's before_script adds the dirs it needs.
@@ -142,7 +141,7 @@ bench:
   rules:
     - if: $CI_MERGE_REQUEST_TITLE =~ /^(\[Draft\]|\(Draft\)|Draft:)/
       when: never
-    - if: $CI_COMMIT_BRANCH == "develop"
+    - if: $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == $CI_DEFAULT_BRANCH
       when: never
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
 
@@ -227,6 +226,13 @@ versioning:
     - git push origin HEAD:main
     - git push origin "$TAG"
 
+    # Back-merge here, not in the tag pipeline: ACCESS_TOKEN is a protected variable,
+    # so only this pipeline (protected main) gets it; v* tags aren't protected.
+    - git fetch origin '+refs/heads/*:refs/remotes/origin/*'
+    - git checkout -B develop origin/develop
+    - 'git merge --no-ff origin/main -m "chore: back-merge $TAG into develop"'
+    - git push origin develop
+
 build:
   stage: build
   extends: .sparse-clone
@@ -253,19 +259,3 @@ release_job:
     tag_name: $CI_COMMIT_TAG
     description: Created with CICD $CI_COMMIT_TAG
     ref: '$CI_COMMIT_SHA'
-
-backmerge:
-  stage: backmerge
-  extends: .sparse-clone
-  rules:
-    - if: $CI_COMMIT_TAG
-  script:
-    - apt-get install -y git
-    - git config user.name "${CI_BOT_NAME}"
-    - git config user.email "ci-pipeline@gitlab.com"
-    - git remote set-url --push origin "$REPOSITORY_URL"
-    # explicit refspec: a clone made from the tag tracks only that tag
-    - git fetch origin '+refs/heads/*:refs/remotes/origin/*'
-    - git checkout -B develop origin/develop
-    - 'git merge --no-ff origin/main -m "chore: back-merge ${CI_COMMIT_TAG} into develop"'
-    - git push origin develop

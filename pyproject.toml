@@ -13,7 +13,7 @@ authors = [
   {name = "Ales Kutsepau", email = "ales.kutsepau@ess.eu"},
 ]
 description = "Python toolkit for generation and equilibration of complex soft matter systems"
-version = "0.2.7"
+version = "0.3.0"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [

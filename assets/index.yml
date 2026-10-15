@@ -35,7 +35,7 @@ Ion:
     hash: 66a15c8ff9c16f90e77fde0b7e06e8e4ff1ad8a3f8af0f79b5741cef4cfeb722
     url: https://gitlab.com/simnavi/shapespyer/-/raw/main/assets/components/ions/BRA/BRA.gro
   - fname: BRA.itp
-    hash: e85d274de5d57eec8be4fad3d5f3e5e3e3b821654e1286789156a439a0581365
+    hash: e6cfe669b32581c89189a696f1ea96bb6553947aba9e9567be72c8b64c622344
     url: https://gitlab.com/simnavi/shapespyer/-/raw/main/assets/components/ions/BRA/BRA.itp
 - name: CLA
   remote:

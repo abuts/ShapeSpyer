@@ -285,7 +285,7 @@ def _artifact_records(directory: Path) -> dict[str, dict[str, int | str]]:
     }
 
 
-def _clear_previous_run(directory: Path) -> None:
+def clear_previous_run(directory: Path) -> None:
     """Remove only artifacts recorded by the preceding run."""
     failure_directory = directory / FAIL_DIRECTORY
     if failure_directory.exists():
@@ -332,12 +332,14 @@ def _comparable_files(directory: Path) -> dict[str, Path]:
     }
 
 
-def compare_outputs(name: str) -> list[dict[str, object]]:
-    """Compare current outputs with references and materialize failures."""
+def compare_outputs(
+    name: str, *, update_failures: bool = True
+) -> list[dict[str, object]]:
+    """Compare outputs, optionally refreshing the materialized failures."""
     directory = case_directory(name)
     reference_directory = directory / REFERENCE_DIRECTORY
     failure_directory = directory / FAIL_DIRECTORY
-    if failure_directory.exists():
+    if update_failures and failure_directory.exists():
         shutil.rmtree(failure_directory)
 
     expected = _comparable_files(reference_directory)
@@ -361,7 +363,7 @@ def compare_outputs(name: str) -> list[dict[str, object]]:
             failure["current_sha256"] = sha256(current_path)
         failures.append(failure)
 
-    if failures:
+    if failures and update_failures:
         failure_directory.mkdir()
         for failure in failures:
             filename = str(failure["file"])
@@ -377,6 +379,7 @@ def compare_outputs(name: str) -> list[dict[str, object]]:
         (failure_directory / "report.json").write_text(
             json.dumps(report, indent=2, sort_keys=True) + "\n"
         )
+    if failures:
         for failure in failures:
             print(f"FAIL {name}: {failure['file']} ({failure['reason']})")
     else:
@@ -397,7 +400,7 @@ def capture(name: str) -> int:
             raise FileNotFoundError(path)
 
     directory.mkdir(parents=True, exist_ok=True)
-    _clear_previous_run(directory)
+    clear_previous_run(directory)
     command = portable_command(name)
     runtime_command = [sys.executable, *command[1:]]
     staged_trajectory = directory / "input.dcd"

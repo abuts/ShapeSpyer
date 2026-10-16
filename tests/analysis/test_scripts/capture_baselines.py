@@ -29,6 +29,7 @@ NONCOMPARABLE_OUTPUTS = {
     "manifest.json",
     "ana-trajectory.log",
     "ana-lipid-tail-order.log",
+    "ana-lipid-tails.log",
 }
 
 
@@ -66,6 +67,7 @@ POPC_PDB = "POPC-NA-CL-TIP3_bilayer.pdb"
 POPC_DCD = "POPC-NA-CL-TIP3_bilayer_min.dcd"
 DPPC_LPS_DCD = "DPPC_LPS_apl_sample_5frames.dcd"
 DPPC_LPS_PDB = "DPPC_LPS_bilayer.pdb"
+DPPC_LPS_ITP = "DPPC_LPS_bilayer.itp"
 DPPC_LPS_PSF = "DPPC_LPS_bilayer.psf"
 
 CASES = {
@@ -224,6 +226,14 @@ CASES = {
          "-p", input_argument(DPPC_LPS_PSF), "--bilayer", "-o", "order"),
         (DPPC_LPS_PSF,),
     ),
+    "lipid_tail_order_dppc_lps_bilayer_per_carbon_itp": Case(
+        "lipid_tail_order", DPPC_LPS_DCD, DPPC_LPS_PDB,
+        "ana_lipid_tails.py",
+        ("--rnames", "DPPC,ECLI", "--tail-atoms",
+         "C22:C216,C32:C316;C32:C312,C52:C512",
+         "-t", input_argument(DPPC_LPS_ITP), "--bilayer", "-o", "order"),
+        (DPPC_LPS_ITP,),
+    ),
     "lipid_tail_order_dppc_lps_bilayer_per_carbon_no_top": Case(
         "lipid_tail_order", DPPC_LPS_DCD, DPPC_LPS_PDB,
         "ana_lipid_tails.py",
@@ -295,7 +305,9 @@ def clear_previous_run(directory: Path) -> None:
         reference_manifest_path = directory / REFERENCE_DIRECTORY / "manifest.json"
         reference_manifest = json.loads(reference_manifest_path.read_text())
         known_outputs = set(reference_manifest.get("artifacts", {}))
-        known_outputs.update({"ana-trajectory.log", "ana-lipid-tail-order.log"})
+        known_outputs.update(
+            {"ana-trajectory.log", "ana-lipid-tail-order.log", "ana-lipid-tails.log"}
+        )
         unexpected = [
             path for path in directory.iterdir()
             if path.name not in {REFERENCE_DIRECTORY, FAIL_DIRECTORY}

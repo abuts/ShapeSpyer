@@ -136,8 +136,13 @@ def verify_lipid_case(
         dist_h_index = manifest["command"].index("--dist_h")
         assert manifest["command"][dist_h_index + 1] == ".12"
     elif name.endswith("_itp"):
-        assert (INPUT_ROOT / "POPC.itp").is_file()
+        expected_itp = (
+            "DPPC_LPS_bilayer.itp" if is_mixed_system else "POPC.itp"
+        )
+        assert (INPUT_ROOT / expected_itp).is_file()
         assert "-t" in manifest["command"]
+        itp = manifest["command"][manifest["command"].index("-t") + 1]
+        assert itp == f"../inputs/{expected_itp}"
     else:
         assert "-p" in manifest["command"]
         psf = manifest["command"][manifest["command"].index("-p") + 1]
@@ -152,6 +157,9 @@ def verify_lipid_case(
         assert command[command.index("--rnames") + 1] == "DPPC,ECLI"
         expected_tail_specs = {
             "lipid_tail_order_dppc_lps_bilayer_per_carbon_psf": (
+                "C22:C216,C32:C316;C32:C312,C52:C512"
+            ),
+            "lipid_tail_order_dppc_lps_bilayer_per_carbon_itp": (
                 "C22:C216,C32:C316;C32:C312,C52:C512"
             ),
             "lipid_tail_order_dppc_lps_bilayer_per_carbon_no_top": (
@@ -183,6 +191,15 @@ def verify_lipid_case(
         )
         for path in directory.glob("order_*_order.dat"):
             reference = itp_directory / path.name
+            assert lipid_profile_content(path) == lipid_profile_content(reference), path
+    if is_mixed_system and name.endswith("_itp"):
+        psf_directory = (
+            BASELINE_ROOT
+            / "lipid_tail_order_dppc_lps_bilayer_per_carbon_psf"
+            / "ref"
+        )
+        for path in directory.glob("order_*_order.dat"):
+            reference = psf_directory / path.name
             assert lipid_profile_content(path) == lipid_profile_content(reference), path
 
 

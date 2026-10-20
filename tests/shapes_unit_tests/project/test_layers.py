@@ -1,6 +1,7 @@
 import pytest
 
-from shapes.project.core import Component, Components
+from shapes.project.species import Component, Components
+from shapes.project.composition import Composition
 from shapes.project.layers import Lamella, Lamellae, Layer, Layers
 
 
@@ -35,148 +36,231 @@ def lamellae(components: Components) -> Lamellae:
 
 
 class TestLayer:
-    def test_add_component(self, component: Component, layer: Layer) -> None:
-        layer.add_component(component)
-
-        assert layer.fractions[component.name]
-
-    def test_add_component_adds_to_components(
-        self, component: Component, layer: Layer, components: Components
+    def test_init_composition_missing_component(
+        self, component: Component, components: Components
     ) -> None:
-        layer.add_component(component)
+        components.append(component)
+        composition = Composition(Components())
 
-        assert component in components
+        with pytest.raises(ValueError):
+            Layer(components, composition=composition)
 
-    def test_remove_component(self, component: Component, layer: Layer) -> None:
-        layer.add_component(component)
-
-        layer.remove_component(component)
-
-        assert layer.fractions.get(component.name) is None
-
-    def test_remove_component_remains_components(
-        self, component: Component, layer: Layer, components: Components
+    def test_init_composition_given(
+        self, component: Component, components: Components
     ) -> None:
-        layer.add_component(component)
+        components.append(component)
+        composition = Composition(components)
 
-        layer.remove_component(component)
+        layer = Layer(components, composition=composition)
 
-        assert component in components
+        assert layer.composition is composition
 
-    def test_remove_name(self, component: Component, layer: Layer) -> None:
-        layer.add_component(component)
+    def test_str(self, component: Component, components: Components) -> None:
+        components.append(component)
+        layer = Layer(components, dmin=0.5, rmin=2.0, name="TestLayer")
 
-        layer.remove_component(component.name)
+        assert str(layer) == (
+            "Layer TestLayer: dmin=0.5, rmin=2.0, composition=Composition(TEST: 1.0)"
+        )
 
-        assert layer.fractions.get(component.name) is None
+    def test_repr(self, layer: Layer) -> None:
+        assert repr(layer) == str(layer)
 
     def test_serialization_roundtrip(self) -> None:
-        obj = Layer(components=Components())
+        obj = Layer(name="TestLayer", components=Components(name="TestComponents"))
         ser = obj.to_dict()
         restored = Layer.from_dict(ser)
 
         # Layer._attr_param_map: name, dmin, rmin (scalars; dmin/rmin None by default);
-        # components, fractions (BaseItems -> compare their scalar attrs).
+        # components, composition (BaseItems -> compare their scalar attrs).
         assert restored.name == obj.name
         assert restored.dmin == obj.dmin
         assert restored.rmin == obj.rmin
         assert restored.components.name == obj.components.name
         assert restored.components.length_limit == obj.components.length_limit
-        assert restored.fractions.name == obj.fractions.name
+        assert len(restored.composition) == len(obj.composition)
 
 
 class TestLamella:
-    def test_add_component_to_symmetric(
-        self, lamella: Lamella, component: Component
+    def test_init_inner_composition_missing_component(
+        self, component: Component, components: Components
     ) -> None:
-        lamella.symmetric = True
+        components.append(component)
+        composition = Composition(Components())
 
-        lamella.inner_leaflet.add_component(component)
+        with pytest.raises(ValueError):
+            Lamella(components, inner_leaflet_composition=composition)
 
-        assert lamella.inner_leaflet.fractions[component.name]
-        assert lamella.outer_leaflet.fractions[component.name]
-
-    def test_remove_component_from_symmetric(
-        self, lamella: Lamella, component: Component
+    def test_init_outer_composition_missing_component(
+        self, component: Component, components: Components
     ) -> None:
-        lamella.symmetric = True
-        lamella.inner_leaflet.add_component(component)
+        components.append(component)
+        composition = Composition(Components())
 
-        lamella.inner_leaflet.remove_component(component)
-
-        assert lamella.inner_leaflet.fractions.get(component.name) is None
-        assert lamella.outer_leaflet.fractions.get(component.name) is None
+        with pytest.raises(ValueError):
+            Lamella(components, outer_leaflet_composition=composition)
 
     def test_change_to_asymmetric(self, lamella: Lamella, component: Component) -> None:
-        lamella.inner_leaflet.add_component(component)
+        lamella.components.append(component)
+        lamella.inner_leaflet_composition.set_mol_ratio(component, 30)
 
         lamella.symmetric = False
 
-        # Asymmetric deep-copies the fractions: equal content, distinct objects.
-        assert (
-            lamella.inner_leaflet.fractions.as_list()
-            == lamella.outer_leaflet.fractions.as_list()
-        )
-        assert lamella.inner_leaflet.fractions is not lamella.outer_leaflet.fractions
+        # Asymmetric copies the composition: equal content, distinct objects.
+        assert lamella.outer_leaflet_composition.items == [(component, True, 30.0)]
+        assert lamella.inner_leaflet_composition is not lamella.outer_leaflet_composition
 
-    def test_add_component_to_asymmetric(
+    def test_structure_component_reaches_asymmetric_outer(
         self, lamella: Lamella, component: Component
     ) -> None:
         lamella.symmetric = False
 
-        lamella.inner_leaflet.add_component(component)
+        lamella.components.append(component)
 
-        assert lamella.inner_leaflet.fractions[component.name]
-        assert lamella.outer_leaflet.fractions.get(component.name) is None
+        assert len(lamella.outer_leaflet_composition.fractions) == len(lamella.components)
 
-    def test_remove_component_from_asymmetric(
-        self, lamella: Lamella, component: Component
+    def test_asymmetric_leaflet_compositions_serialize_with_distinct_ids(
+        self, lamella: Lamella
     ) -> None:
         lamella.symmetric = False
-        lamella.inner_leaflet.add_component(component)
-        lamella.outer_leaflet.add_component(component)
 
-        lamella.outer_leaflet.remove_component(component)
+        ser = lamella.to_dict()
 
-        assert lamella.inner_leaflet.fractions[component.name]
-        assert lamella.outer_leaflet.fractions.get(component.name) is None
+        inner_composition = ser["data"]["inner_leaflet_composition"]
+        outer_composition = ser["data"]["outer_leaflet_composition"]
+        assert inner_composition["id"] != outer_composition["id"]
 
     def test_change_to_symmetric(self, lamella: Lamella, component: Component) -> None:
+        lamella.components.append(component)
         lamella.symmetric = False
-        lamella.inner_leaflet.add_component(component)
+        lamella.inner_leaflet_composition.set_mol_ratio(component, 30)
+        lamella.outer_leaflet_composition.set_mol_ratio(component, 70)
 
         lamella.symmetric = True
 
-        assert lamella.inner_leaflet.fractions[component.name]
-        assert lamella.outer_leaflet.fractions[component.name]
+        # Symmetric shares the inner composition: the outer's own values are dropped.
+        assert lamella.outer_leaflet_composition.items == [(component, True, 30.0)]
+        assert lamella.inner_leaflet_composition is lamella.outer_leaflet_composition
+
+    def test_change_to_symmetric_detaches_outer(
+        self, lamella: Lamella, component: Component
+    ) -> None:
+        lamella.symmetric = False
+        discarded = lamella.outer_leaflet_composition
+        lamella.symmetric = True
+
+        lamella.components.append(component)
+
+        assert discarded.items == []
+
+    def test_init_symmetric_detaches_outer(
+        self, components: Components, component: Component
+    ) -> None:
+        discarded = Composition(components)
+        Lamella(components, outer_leaflet_composition=discarded)
+
+        components.append(component)
+
+        assert discarded.items == []
+
+    def test_symmetric_again_keeps_following(
+        self, lamella: Lamella, component: Component
+    ) -> None:
+        lamella.symmetric = True
+
+        lamella.components.append(component)
+
+        assert lamella.outer_leaflet_composition.items == [
+            (component, True, Composition.DEFAULT_FRACTION)
+        ]
+
+    def test_symmetric_keeps_dmins(self, components: Components) -> None:
+        lamella = Lamella(
+            components,
+            inner_leaflet_dmin=0.5,
+            outer_leaflet_dmin=0.6,
+            symmetric=False,
+        )
+
+        lamella.symmetric = True
+
+        assert lamella.inner_leaflet_dmin == 0.5
+        assert lamella.outer_leaflet_dmin == 0.6
 
     def test_swap(self, lamella: Lamella, component: Component) -> None:
+        lamella.components.append(component)
         lamella.symmetric = False
-        lamella.inner_leaflet.add_component(component)
+        lamella.inner_leaflet_composition.set_mol_ratio(component, 30)
+        lamella.outer_leaflet_composition.set_mol_ratio(component, 70)
 
         lamella.swap()
 
-        assert lamella.outer_leaflet.fractions[component.name]
-        assert lamella.inner_leaflet.fractions.get(component.name) is None
+        assert lamella.inner_leaflet_composition.items == [(component, True, 70.0)]
+        assert lamella.outer_leaflet_composition.items == [(component, True, 30.0)]
+
+    def test_swap_keeps_geometry(self, components: Components) -> None:
+        lamella = Lamella(
+            components,
+            rmin=2.0,
+            shell_thickness=4.3,
+            inner_leaflet_dmin=0.5,
+            outer_leaflet_dmin=0.6,
+            symmetric=False,
+        )
+
+        lamella.swap()
+
+        assert lamella.rmin == 2.0
+        assert lamella.shell_thickness == 4.3
+        assert lamella.inner_leaflet_dmin == 0.5
+        assert lamella.outer_leaflet_dmin == 0.6
+
+    def test_str(self, component: Component, components: Components) -> None:
+        components.append(component)
+        lamella = Lamella(
+            components,
+            rmin=2.0,
+            shell_thickness=4.3,
+            inner_leaflet_dmin=0.5,
+            outer_leaflet_dmin=0.6,
+            name="TestLamella",
+        )
+
+        assert str(lamella) == (
+            "Lamella TestLamella: rmin=2.0, shell_thickness=4.3 (\n"
+            "    inner: dmin=0.5, composition=Composition(TEST: 1.0);\n"
+            "    outer: dmin=0.6, composition=Composition(TEST: 1.0)\n"
+            "  )"
+        )
+
+    def test_repr(self, lamella: Lamella) -> None:
+        assert repr(lamella) == str(lamella)
 
     def test_serialization_roundtrip(self) -> None:
-        obj = Lamella(components=Components())
+        obj = Lamella(
+            name="TestLamella",
+            components=Components(name="TestComponents"),
+            rmin=2.0,
+            shell_thickness=4.3,
+            inner_leaflet_dmin=0.5,
+            outer_leaflet_dmin=0.6,
+        )
         ser = obj.to_dict()
         restored = Lamella.from_dict(ser)
 
-        # Lamella._attr_param_map: name, empty, symmetric (scalars);
-        # components, inner_leaflet, outer_leaflet (BaseItems -> compare their scalar attrs).
+        # Lamella._attr_param_map: name, rmin, shell_thickness, inner_leaflet_dmin,
+        # outer_leaflet_dmin, symmetric (scalars); components, inner_leaflet_composition,
+        # outer_leaflet_composition (BaseItems -> compare their scalar attrs).
         assert restored.name == obj.name
-        assert restored.empty == obj.empty
+        assert restored.rmin == obj.rmin
+        assert restored.shell_thickness == obj.shell_thickness
+        assert restored.inner_leaflet_dmin == obj.inner_leaflet_dmin
+        assert restored.outer_leaflet_dmin == obj.outer_leaflet_dmin
         assert restored.symmetric == obj.symmetric
         assert restored.components.name == obj.components.name
         assert restored.components.length_limit == obj.components.length_limit
-        assert restored.inner_leaflet.name == obj.inner_leaflet.name
-        assert restored.inner_leaflet.dmin == obj.inner_leaflet.dmin
-        assert restored.inner_leaflet.rmin == obj.inner_leaflet.rmin
-        assert restored.outer_leaflet.name == obj.outer_leaflet.name
-        assert restored.outer_leaflet.dmin == obj.outer_leaflet.dmin
-        assert restored.outer_leaflet.rmin == obj.outer_leaflet.rmin
+        assert len(restored.inner_leaflet_composition) == len(obj.inner_leaflet_composition)
+        assert len(restored.outer_leaflet_composition) == len(obj.outer_leaflet_composition)
 
 
 class TestLayers:
@@ -195,21 +279,22 @@ class TestLayers:
 
         assert len(layers) == first_len + multi
 
-    def test_add_non_empty(
+    def test_add_covers_components(
         self, layers: Layers, components: Components, component: Component
     ) -> None:
         components.append(component)
 
-        layers.add(empty=False)
-        a = layers[0]
+        layers.add()
 
-        assert layers[0].fractions.get(component)
+        assert layers[0].composition.items == [(component, True, Composition.DEFAULT_FRACTION)]
 
-    def test_add_non_empty_without_components(self, layers: Layers) -> None:
-        layers.add(empty=False)
+    def test_add_seeds_only_first_layer(self, layers: Layers) -> None:
+        layers.add(2)
 
-        # No components to fill from, so the layer's fractions stay empty.
-        assert len(layers[0].fractions) == 0
+        assert layers[0].dmin == 0.5
+        assert layers[0].rmin == 0.25
+        assert layers[1].dmin is None
+        assert layers[1].rmin is None
 
     def test_iterate(self, layers: Layers) -> None:
         layers.add(2)
@@ -220,29 +305,8 @@ class TestLayers:
         with pytest.raises(StopIteration):
             next(iterator)
 
-    def test_add_component_to_all_monolayers(
-        self, layers: Layers, component: Component
-    ) -> None:
-        layers.add(2)
-
-        layers.add_component_to_all(component)
-
-        assert layers[0].fractions.get(component)
-        assert layers[1].fractions.get(component)
-
-    def test_remove_component_from_all_monolayer(
-        self, layers: Layers, component: Component
-    ) -> None:
-        layers.add(2)
-        layers.add_component_to_all(component)
-
-        layers.remove_component_from_all(component)
-
-        assert layers[0].fractions.get(component) is None
-        assert layers[1].fractions.get(component) is None
-
     def test_serialization_roundtrip(self) -> None:
-        obj = Layers(components=Components())
+        obj = Layers(name="TestLayers", components=Components(name="TestComponents"))
         ser = obj.to_dict()
         restored = Layers.from_dict(ser)
 
@@ -265,46 +329,17 @@ class TestLamellae:
         with pytest.raises(StopIteration):
             next(iterator)
 
-    def test_add_component_to_all_bilayers(
-        self, lamellae: Lamellae, component: Component
-    ) -> None:
+    def test_add_seeds_only_first_lamella(self, lamellae: Lamellae) -> None:
         lamellae.add(2)
 
-        lamellae.add_component_to_all(component)
-
-        assert lamellae[0].inner_leaflet.fractions.get(component)
-        assert lamellae[0].outer_leaflet.fractions.get(component)
-        assert lamellae[1].inner_leaflet.fractions.get(component)
-        assert lamellae[1].outer_leaflet.fractions.get(component)
-
-    def test_add_component_to_all_asymmetric(
-        self, lamellae: Lamellae, component: Component
-    ) -> None:
-        lamellae.add()
-        lamellae[0].symmetric = False
-
-        lamellae.add_component_to_all(component)
-
-        assert lamellae[0].inner_leaflet.fractions.get(component)
-        assert lamellae[0].outer_leaflet.fractions.get(component)
-
-    def test_remove_component_from_all_asymmetric(
-        self, lamellae: Lamellae, component: Component
-    ) -> None:
-        lamellae.add(2)
-        lamellae[0].symmetric = False
-        lamellae[1].symmetric = False
-        lamellae.add_component_to_all(component)
-
-        lamellae.remove_component_from_all(component)
-
-        assert lamellae[0].inner_leaflet.fractions.get(component) is None
-        assert lamellae[0].outer_leaflet.fractions.get(component) is None
-        assert lamellae[1].inner_leaflet.fractions.get(component) is None
-        assert lamellae[1].outer_leaflet.fractions.get(component) is None
+        assert lamellae[0].rmin == 0.25
+        assert lamellae[0].inner_leaflet_dmin == 0.5
+        assert lamellae[0].outer_leaflet_dmin is None
+        assert lamellae[1].rmin is None
+        assert lamellae[1].inner_leaflet_dmin is None
 
     def test_serialization_roundtrip(self) -> None:
-        obj = Lamellae(components=Components())
+        obj = Lamellae(name="TestLamellae", components=Components(name="TestComponents"))
         ser = obj.to_dict()
         restored = Lamellae.from_dict(ser)
 

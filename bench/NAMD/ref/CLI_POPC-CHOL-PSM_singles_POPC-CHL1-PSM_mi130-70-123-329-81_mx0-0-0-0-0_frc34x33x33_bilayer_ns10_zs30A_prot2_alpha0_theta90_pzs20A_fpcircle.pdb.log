@@ -190,12 +190,11 @@ DEBUG: iopdb.py.readInMols::
 INFO: iopdb.py.readInMols::
     Reading PDB file 'inp/peptide.pdb' from line # 0 (file is_open = True)...
 
+DEBUG: iopdb.py.readInMols::
+    PDB title: 'Insertion probe for the NAMD membrane-protein examples. '
+
 INFO: iopdb.py.readInMols::
     PDB CRYST (dims): 'Vec3[10.0, 10.0, 12.0]'
-
-WARNING! iopdb.py.readInMols::
-    No HEADER/TITLE/REMARK record(s) found in PDB file 'inp/peptide.pdb'
-  - The structure is not properly annotated and cannot be included in reproducible workflows!
 
 DEBUG: iopdb.py.readInMols::
     Another molecule 'LEU' with resid 1 @ 0 atom ...
@@ -210,7 +209,7 @@ DEBUG: iopdb.py.readInMols::
     Read-in Mmols = 1, Matms = [134, 74, 127, 330], MolNames = ['POPC', 'CHL1', 'PSM', 'PROT1']
 
 INFO: iopdb.py.readInMols::
-    File 'inp/peptide.pdb' successfully read: lines = 331, natms = 330 -> 665 / 665, frame = 1
+    File 'inp/peptide.pdb' successfully read: lines = 332, natms = 330 -> 665 / 665, frame = 1
 
 DEBUG: functions.py.get_mins::
     get_mins(0): Min(x) = 3.2070000000000003 @ [328]
@@ -378,13 +377,13 @@ INFO: utils.py._calc_mols_num::
     Molecule distribution = [60, 58, 58, 1, 1]
 
 DEBUG: functions.py.wrap::
-    function refresh() took: 0.03082 seconds
+    function refresh() took: 0.03288 seconds
 
 WARNING! utils.py.__init__::
     MolSys failed to reset mass (a.u.) of all 20110 atoms -> 20110.0 (isMassElems = False)
 
 DEBUG: functions.py.wrap::
-    function refreshScaled() took: 0.05130 seconds
+    function refreshScaled() took: 0.05398 seconds
 
 INFO: utils.py.place::
     MolSys initial Rcom = Vec3[27.53566152, 27.65336741, 0.52723652]
@@ -408,34 +407,34 @@ INFO: protomoleculeset.py.updateRvecs::
     Undoing PBC for molecules in set 'POPC': box = [50.         50.         68.10443096] & isMolSetPBC = False & isMolPBC = True
 
 DEBUG: functions.py.wrap::
-    function updateRvecs() took: 0.04585 seconds
+    function updateRvecs() took: 0.04766 seconds
 
 INFO: protomoleculeset.py.updateRvecs::
     Undoing PBC for molecules in set 'CHL1': box = [50.         50.         68.10443096] & isMolSetPBC = False & isMolPBC = True
 
 DEBUG: functions.py.wrap::
-    function updateRvecs() took: 0.02550 seconds
+    function updateRvecs() took: 0.02594 seconds
 
 INFO: protomoleculeset.py.updateRvecs::
     Undoing PBC for molecules in set 'PSM': box = [50.         50.         68.10443096] & isMolSetPBC = False & isMolPBC = True
 
 DEBUG: functions.py.wrap::
-    function updateRvecs() took: 0.04183 seconds
+    function updateRvecs() took: 0.04211 seconds
 
 INFO: protomoleculeset.py.updateRvecs::
     Undoing PBC for molecules in set 'PROT1': box = [50.         50.         68.10443096] & isMolSetPBC = False & isMolPBC = True
 
 DEBUG: functions.py.wrap::
-    function updateRvecs() took: 0.00229 seconds
+    function updateRvecs() took: 0.00202 seconds
 
 INFO: protomoleculeset.py.updateRvecs::
     Undoing PBC for molecules in set 'PROT2': box = [50.         50.         68.10443096] & isMolSetPBC = False & isMolPBC = True
 
 DEBUG: functions.py.wrap::
-    function updateRvecs() took: 0.00066 seconds
+    function updateRvecs() took: 0.00059 seconds
 
 DEBUG: functions.py.wrap::
-    function updateRvecs() took: 0.11638 seconds
+    function updateRvecs() took: 0.11857 seconds
 
 INFO: utils.py._move_structure::
     MolSys *PBC* Rcom = Vec3[0.41199473, 0.19520608, 0.52723652]
@@ -455,34 +454,34 @@ INFO: protomoleculeset.py.updateRvecs::
     Undoing PBC for molecules in set 'POPC': box = [50.         50.         68.10443096] & isMolSetPBC = False & isMolPBC = True
 
 DEBUG: functions.py.wrap::
-    function updateRvecs() took: 0.04645 seconds
+    function updateRvecs() took: 0.06985 seconds
 
 INFO: protomoleculeset.py.updateRvecs::
     Undoing PBC for molecules in set 'CHL1': box = [50.         50.         68.10443096] & isMolSetPBC = False & isMolPBC = True
 
 DEBUG: functions.py.wrap::
-    function updateRvecs() took: 0.02444 seconds
+    function updateRvecs() took: 0.04289 seconds
 
 INFO: protomoleculeset.py.updateRvecs::
     Undoing PBC for molecules in set 'PSM': box = [50.         50.         68.10443096] & isMolSetPBC = False & isMolPBC = True
 
 DEBUG: functions.py.wrap::
-    function updateRvecs() took: 0.04152 seconds
+    function updateRvecs() took: 0.04362 seconds
 
 INFO: protomoleculeset.py.updateRvecs::
     Undoing PBC for molecules in set 'PROT1': box = [50.         50.         68.10443096] & isMolSetPBC = False & isMolPBC = True
 
 DEBUG: functions.py.wrap::
-    function updateRvecs() took: 0.00213 seconds
+    function updateRvecs() took: 0.00212 seconds
 
 INFO: protomoleculeset.py.updateRvecs::
     Undoing PBC for molecules in set 'PROT2': box = [50.         50.         68.10443096] & isMolSetPBC = False & isMolPBC = True
 
 DEBUG: functions.py.wrap::
-    function updateRvecs() took: 0.00071 seconds
+    function updateRvecs() took: 0.00060 seconds
 
 DEBUG: functions.py.wrap::
-    function updateRvecs() took: 0.11553 seconds
+    function updateRvecs() took: 0.15927 seconds
 
 DEBUG: utils.py._move_structure::
     MolSys *PBC* Rcom = Vec3[0.0169717, 0.42366805, -9.55143622]

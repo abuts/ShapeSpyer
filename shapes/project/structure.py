@@ -14,30 +14,27 @@ Classes:
     Bilayer: Two-dimensional bilayer membrane structure.
     Monolayer: Single-layer membrane structure.
     Lattice: Periodic arrangement of structures in a lattice configuration.
-    StructureFactory: Factory class for creating structure instances by type.
 """
 
-import logging
-from abc import abstractmethod
+from abc import ABC, abstractmethod
 from pathlib import Path
 from typing import Any
-
-import nglview
 
 from shapes.basics.defaults import Defaults, Fill
 from shapes.basics.options import InputOptions, Options, ShapeType
 from shapes.basics.utils import Generator
-from shapes.project.core import BaseAsset, Components
-from shapes.project.layers import Fractions, Lamellae, Layers
+from shapes.project.base import BaseAsset
+from shapes.project.composition import Composition
+from shapes.project.files.staging import Job
+from shapes.project.layers import Lamellae, Layers
+from shapes.project.species import Components
 
-logger = logging.getLogger("__main__")
 
-
-class Structure(BaseAsset):
+class Structure(BaseAsset, ABC):
     """Represents a structural asset within the project.
 
     This abstract base class provides the interface and basic initialization
-    for structural assets, requiring subclasses to implement the `assemble` method.
+    for structural assets, requiring subclasses to implement ``recipe``.
     """
 
     def __init__(self, **kwargs: Any) -> None:
@@ -52,14 +49,87 @@ class Structure(BaseAsset):
         self._options = Options()
 
     @abstractmethod
-    def assemble(self) -> None:
-        """This method should be implemented to define how the structure's
-        attributes are built from the configuration options.
+    def recipe(self, output_path: Path) -> dict[str, Any]:
+        """Gather the plain values ``generate`` needs to write the structure.
 
-        Raises
-        ------
-        NotImplementedError
-            If the method is not implemented in a subclass.
+        Parameters
+        ----------
+        output_path : Path
+            The file to generate, in a directory that exists.
+
+        Returns
+        -------
+        dict[str, Any]
+            The keyword arguments of ``generate``.
+        """
+
+    def assemble(self, *, background: bool = False) -> None:
+        """Generate the structure and hold it as ``<name>.gro``.
+
+        The job logs to ``assembly.log`` and works in ``assembly.tmp/``, kept after a
+        failure. In the background, read ``files_locked`` until False, then ``job.error``.
+
+        Parameters
+        ----------
+        background : bool, default=False
+            Generate in a process of its own and return at once, instead of blocking.
+        """
+        self.check_files_unlocked()
+        self._job = Job(self, "assembly")
+        recipe = self.recipe(self._job.scratch / "structure.gro")
+
+        def generate(job: Job) -> dict[str, Path | None]:
+            job.call_in_child(Structure.generate, **recipe)
+            return {".gro": job.scratch / "structure.gro"}
+
+        self._job.start(generate, background=background)
+
+    @staticmethod
+    def generate(
+        options: Options,
+        inputs: list[tuple[Path, tuple[str, ...]]],
+        unit: dict[str, Any] | None = None,
+    ) -> tuple[list[tuple[str, int]], float]:
+        """Run the generator on a recipe, blocking, writing the file it names.
+
+        Takes plain values only, so it runs as well in a process of its own. Each
+        component is written as one block, in the order of the returned molecules.
+
+        Parameters
+        ----------
+        options : Options
+            The generator options, naming the file to write.
+        inputs : list[tuple[Path, tuple[str, ...]]]
+            Each structure file read in, with the molecule names taken from it.
+        unit : dict[str, Any] | None, default=None
+            The recipe of a unit to generate first, whose file is among *inputs*.
+
+        Returns
+        -------
+        tuple[list[tuple[str, int]], float]
+            The molecules written, as name and count in file order, and the box volume
+            in nm³.
+        """
+        if unit is not None:
+            Structure.generate(**unit)
+        generator = Generator(options)
+        for path, names in inputs:
+            generator.read_input(InputOptions(str(path)), names)
+        generator.generate_shape()
+        generator.dump_file()
+        molecules = [(mols.name, len(mols)) for mols in generator.mols_out if len(mols) > 0]
+        cell = generator.cell
+        return molecules, cell.a * cell.b * cell.c
+
+    @property
+    @abstractmethod
+    def components(self) -> Components:
+        """Components the structure is built from.
+
+        Returns
+        -------
+        Components
+            The collection the generator reads the molecules from, not a copy.
         """
 
     @property
@@ -88,69 +158,14 @@ class Structure(BaseAsset):
                 return item
         return None
 
-    def show(self) -> nglview.NGLWidget | None:
-        """Display the structure file in an interactive viewer.
-
-        This method attempts to visualize the molecular structure file using nglview
-        in Jupyter notebook environments. It detects the IPython shell type and
-        provides appropriate visualization or error handling.
-
-        Returns
-        -------
-        view : nglview.NGLWidget | None
-            Returns the nglview interactive widget if successfully displayed in a
-            Jupyter notebook (ZMQInteractiveShell). Returns None if called outside
-            of an IPython environment or if the path is not set or if nglview is not
-            installed.
-
-        Raises
-        ------
-        NotImplementedError
-            If called from a terminal IPython shell (TerminalInteractiveShell) or
-            any other shell type that is not supported.
-
-        Notes
-        -----
-        This method requires nglview to be installed. If not available, install
-        shapespyer with extras.
-        The method is primarily designed for interactive use in Jupyter notebooks.
-        Terminal-based IPython shells and other environments are not currently supported.
-
-        Examples
-        --------
-        >>> structure = Structure(paths=["struct.pdb"])
-        >>> structure.show()  # Display in Jupyter notebook
-        """
-        if self.path is None:
-            logger.warning("Nothing to show")
-            return None
-        try:
-            shell = get_ipython().__class__.__name__
-            if shell == "ZMQInteractiveShell":
-                view = nglview.show_structure_file(str(self.path))
-                view.clear_representations()
-                view.add_representation("ball+stick", radius=0.25)
-                return view
-            if shell == "TerminalInteractiveShell":
-                raise NotImplementedError
-            raise NotImplementedError
-        except NameError:
-            return None
-
 
 class DiscreteStructure(Structure):
     """A Discrete Structure parent for managing molecular components and their
     assembly.
 
     This class extends BaseAsset to handle the organization, configuration, and
-    assembly of molecular components into a complete discrete structure. It manages
-    component properties, generates assembly options, and provides visualization
-    capabilities.
-
-    Notes
-    -----
-    The show() method supports interactive visualization in Jupyter notebooks
-    using nglview. It requires the Shapespyer extras installation.
+    assembly of molecular components into a complete discrete structure. It
+    manages component properties and generates assembly options.
     """
 
     def __init__(
@@ -181,12 +196,39 @@ class DiscreteStructure(Structure):
 
         if components is not None:
             if isinstance(components, Components):
-                self.components = components
+                self._components = components
             else:
                 error_msg = f"Got an unexpected type {type(components).__name__} as Components."
                 raise TypeError(error_msg)
         else:
-            self.components = Components()
+            self._components = Components()
+
+    @property
+    def components(self) -> Components:
+        """Components the structure is built from, followed by its compositions.
+
+        Returns
+        -------
+        Components
+            The structure's own collection, not a copy.
+        """
+        return self._components
+
+    @property
+    def _attr_param_map(self) -> dict[str, str]:
+        """Attribute names mapped to their initializer parameter names.
+
+        Adds ``_components``, going by ``components``, to the inherited mapping.
+
+        Returns
+        -------
+        dict[str, str]
+            Each attribute to serialize mapped to the parameter name it goes by in the
+            serialized output, the repr and the initializer call.
+        """
+        attrs = super()._attr_param_map
+        attrs["_components"] = "components"
+        return attrs
 
     def _to_options(self) -> None:
         """Convert internal structure configuration to CLI options format.
@@ -194,17 +236,10 @@ class DiscreteStructure(Structure):
         This method prepares and configures output and molecule-related options
         by extracting data from the current structure and its components.
         Sets the following options:
-        - output.path: Directory path for output based on class name and structure name
-        - output.base: Base name for output files
         - molecule.resnames: List of residue names from all components
         - molecule.mint: Initial vector point per component (if any component's mint>0)
         - molecule.mext: Terminal vector point per component (if any component's mext>0)
         """
-        self._options.output.path = str(
-            self._manager.prepare_path(self.__class__.__name__, self.name)
-        )
-        self._options.output.base = self.name
-
         self._options.molecule.resnames = [component.name for component in self.components]
         mint = [component.mint for component in self.components]
         if sum(mint) > 0:
@@ -213,34 +248,63 @@ class DiscreteStructure(Structure):
         if sum(mext) > 0:
             self._options.molecule.mext = mext
 
-    def assemble(self) -> None:
-        """Assemble the project structure by generating shapes from components.
+    @property
+    @abstractmethod
+    def fracs(self) -> list[list[float]]:
+        """Fraction sets for the generator, one per layer, in component order.
 
-        This method orchestrates the assembly process by converting internal options,
-        initializing a generator, reading input from each component, and producing
-        the final output file.
+        Each subclass builds them from its compositions, in the form
+        ``MoleculeOptions.fracs`` takes.
 
-        Notes
-        -----
-        The method performs the following steps in sequence:
-        1. Converts internal attributes to the appropriate options format
-        2. Creates a Generator instance with the converted options
-        3. Reads input structure files from each component
-        4. Generates the shape based on the collected inputs
-        5. Writes the generated output to a file
+        Returns
+        -------
+        list[list[float]]
+            One set per layer or leaflet, each with one fraction per component.
         """
+
+    def recipe(self, output_path: Path) -> dict[str, Any]:
+        """Gather the plain values ``generate`` needs to write the structure.
+
+        The generator options are built afresh on every call.
+
+        Parameters
+        ----------
+        output_path : Path
+            The file to generate, in a directory that exists.
+
+        Returns
+        -------
+        dict[str, Any]
+            The keyword arguments of ``generate``.
+
+        Raises
+        ------
+        ValueError
+            If a component is absent from every fraction set, or holds no structure
+            file.
+        """
+        self._options = Options()
         self._to_options()
-        generator = Generator(self._options)
-
+        fracs = self.fracs
+        unused = [
+            component.name
+            for index, component in enumerate(self.components)
+            if not any(fractions[index] for fractions in fracs)
+        ]
+        if unused:
+            err_msg = (
+                f"Components unused by {self.name}: {', '.join(unused)}; "
+                "remove them or mark them present"
+            )
+            raise ValueError(err_msg)
+        inputs: list[tuple[Path, tuple[str, ...]]] = []
         for component in self.components:
-            if not component.structure_file_path:
-                error_msg = f"Component {component} does not have a valid path."
-                raise ValueError(error_msg)
-            input_opts = InputOptions(str(component.structure_file_path))
-            generator.read_input(input_opts, (component.name,))
-
-        generator.generate_shape()
-        generator.dump_file()
+            if component.structure_file_path is None:
+                err_msg = f"Component {component.name} of {self.name} holds no structure file"
+                raise ValueError(err_msg)
+            inputs.append((component.structure_file_path, (component.name,)))
+        self._options.output.full_path = str(output_path)
+        return {"options": self._options, "inputs": inputs}
 
 
 class RingStructure(DiscreteStructure):
@@ -252,7 +316,7 @@ class RingStructure(DiscreteStructure):
         theta: float = Defaults.Angle.THETA,
         dmin: float = Defaults.Shape.DMIN,
         rmin: float = Defaults.Shape.RMIN,
-        fractions: Fractions | None = None,
+        composition: Composition | None = None,
         fxz: bool = Defaults.Flags.FXZ,
         rev: bool = Defaults.Flags.REV,
         **kwargs: Any,
@@ -271,8 +335,9 @@ class RingStructure(DiscreteStructure):
             Minimum distance between 'bone' atoms in the generated structure {0.5 * nm}.
         rmin : float, default=Defaults.Shape.RMIN
             Radius of internal cavity in the centre of the generated structure {0.25* nm}
-        fractions : Fractions | None, default=None, optional
-            Fractions object managing component fractions.
+        composition : Composition | None, default=None
+            How much of each component the ring holds. None takes a new composition
+            over the structure components.
         fxz : bool, default=Defaults.Flags.FXZ
             Use 'XZ-flattened' initial molecule orientation to minimize its 'spread' along
             Y axis.
@@ -288,10 +353,10 @@ class RingStructure(DiscreteStructure):
         self.theta: float = theta
         self.dmin: float = dmin
         self.rmin: float = rmin
-        if fractions is not None:
-            self.fractions = fractions
+        if composition is not None:
+            self.composition = composition
         else:
-            self.fractions = Fractions(self.components, empty=False)
+            self.composition = Composition(self.components)
         self.fxz: bool = fxz
         self.rev: bool = rev
 
@@ -305,9 +370,20 @@ class RingStructure(DiscreteStructure):
         self._options.angle.theta = float(self.theta)
         self._options.shape.dmin = float(self.dmin)
         self._options.shape.rmin = float(self.rmin)
-        self._options.molecule.fracs = [self.fractions.as_list()]
+        self._options.molecule.fracs = self.fracs
         self._options.flags.fxz = self.fxz
         self._options.flags.rev = self.rev
+
+    @property
+    def fracs(self) -> list[list[float]]:
+        """Fraction sets for the generator: the ring's one set.
+
+        Returns
+        -------
+        list[list[float]]
+            The composition's fractions, as the only set.
+        """
+        return [self.composition.fractions]
 
 
 class BallStructure(DiscreteStructure):
@@ -318,8 +394,6 @@ class BallStructure(DiscreteStructure):
 
     def __init__(
         self,
-        dmin: float = Defaults.Shape.DMIN,
-        rmin: float = Defaults.Shape.RMIN,
         fxz: bool = Defaults.Flags.FXZ,
         rev: bool = Defaults.Flags.REV,
         fill: Fill = Defaults.Shape.FILL,
@@ -330,10 +404,6 @@ class BallStructure(DiscreteStructure):
 
         Parameters
         ----------
-        dmin : float, default=Defaults.Shape.DMIN
-            Minimum distance between 'bone' atoms in the generated structure {0.5 * nm}.
-        rmin : float, default=Defaults.Shape.RMIN
-            Radius of internal cavity in the centre of the generated structure {0.25* nm}.
         fxz : bool, default=Defaults.Flags.FXZ
             Use 'XZ-flattened' initial molecule orientation to minimize its 'spread' along
             Y axis.
@@ -342,15 +412,14 @@ class BallStructure(DiscreteStructure):
             molecules.
         fill : Fill, default=Defaults.Shape.FILL
             Type of molecules' placement for filling in the shape {rings*/area/fibo/mesh}.
-        layers : Layers | None, default=None, optional
-            Container managing the concentric layers of the ball structure.
+        layers : Layers | None, default=None
+            Container managing the concentric layers of the ball structure. None takes
+            one layer with the default dmin and rmin.
         **kwargs : Any
             Arbitrary keyword arguments for the parent class and/or Serializer to use.
         """
         super().__init__(**kwargs)
 
-        self.dmin: float = dmin
-        self.rmin: float = rmin
         self.fxz: bool = fxz
         self.rev: bool = rev
         self.fill = fill
@@ -358,7 +427,7 @@ class BallStructure(DiscreteStructure):
             self.layers: Layers = layers
         else:
             self.layers = Layers(self.components)
-            self.layers.add(empty=False)
+            self.layers.add()
 
     @property
     def fill(self) -> Fill:
@@ -388,41 +457,74 @@ class BallStructure(DiscreteStructure):
         self._fill = value
 
     def _to_options(self) -> None:
-        """Convert internal structure configuration to CLI options format."""
+        """Convert internal structure configuration to CLI options format.
+
+        Layer dmins and rmins go to the generator all set, or only the first layer's,
+        for the generator to scale the later layers from.
+
+        Raises
+        ------
+        ValueError
+            If there is no layer, the first layer has no dmin or rmin, or only some of
+            the later layers have one.
+        """
         self._options.shape.stype = ShapeType.BALL
 
         super()._to_options()
 
         self._options.shape.fill = self.fill
 
-        fracs = []
-        dmins = []
-        rmins = []
-        for layer in self.layers.as_list:
-            fracs.append(layer.fractions.as_list())
-            dmins.append(layer.dmin)
-            rmins.append(layer.rmin)
+        if len(self.layers) == 0:
+            err_msg = f"{self.name} has no layers"
+            raise ValueError(err_msg)
+        first_layer, *later_layers = self.layers
+
         # AK: set dmin before rmin (rmin clamps against dmin), and both before
         # AK: layers so the layers setter reconciles against the correct per-layer
         # AK: counts (assign layers as a whole value, not by mutating its fields,
         # AK: as there is no validation cascade anymore)
-        if dmins and None not in dmins:
-            self._options.shape.dmin = dmins
+        if first_layer.dmin is None:
+            err_msg = f"The first layer of {self.name} has no dmin"
+            raise ValueError(err_msg)
+        if all(layer.dmin is None for layer in later_layers):
+            self._options.shape.dmin = [first_layer.dmin]
+        elif all(layer.dmin is not None for layer in later_layers):
+            self._options.shape.dmin = [layer.dmin for layer in self.layers]
         else:
-            self._options.shape.dmin = self.dmin
-        if rmins and None not in rmins:
-            self._options.shape.rmin = rmins
+            err_msg = f"Set dmin on every layer of {self.name} after the first, or on none"
+            raise ValueError(err_msg)
+
+        if first_layer.rmin is None:
+            err_msg = f"The first layer of {self.name} has no rmin"
+            raise ValueError(err_msg)
+        if all(layer.rmin is None for layer in later_layers):
+            self._options.shape.rmin = [first_layer.rmin]
+        elif all(layer.rmin is not None for layer in later_layers):
+            self._options.shape.rmin = [layer.rmin for layer in self.layers]
         else:
-            self._options.shape.rmin = self.rmin
+            err_msg = f"Set rmin on every layer of {self.name} after the first, or on none"
+            raise ValueError(err_msg)
+
         self._options.shape.layers = [
             len(self.layers),
             self.layers.dmin_scaling,
             self.layers.rmin_scaling,
         ]
-        self._options.molecule.fracs = fracs
+        self._options.molecule.fracs = self.fracs
 
         self._options.flags.fxz = self.fxz
         self._options.flags.rev = self.rev
+
+    @property
+    def fracs(self) -> list[list[float]]:
+        """Fraction sets for the generator: one per layer, in layer order.
+
+        Returns
+        -------
+        list[list[float]]
+            Each layer's composition fractions.
+        """
+        return [layer.composition.fractions for layer in self.layers]
 
 
 class VesicleStructure(DiscreteStructure):
@@ -433,8 +535,6 @@ class VesicleStructure(DiscreteStructure):
 
     def __init__(
         self,
-        dmin: float = Defaults.Shape.DMIN,
-        rmin: float = Defaults.Shape.RMIN,
         fxz: bool = Defaults.Flags.FXZ,
         rev: bool = Defaults.Flags.REV,
         fill: Fill = Defaults.Shape.FILL,
@@ -446,10 +546,6 @@ class VesicleStructure(DiscreteStructure):
 
         Parameters
         ----------
-        dmin : float, default=Defaults.Shape.DMIN
-            Minimum distance between 'bone' atoms in the generated structure {0.5 * nm}.
-        rmin : float, default=Defaults.Shape.RMIN
-            Radius of internal cavity in the centre of the generated structure {0.25* nm}.
         fxz : bool, default=Defaults.Flags.FXZ
             Use 'XZ-flattened' initial molecule orientation to minimize its 'spread' along
             Y axis.
@@ -458,16 +554,15 @@ class VesicleStructure(DiscreteStructure):
             molecules.
         fill : Fill, default=Defaults.Shape.FILL
             Type of molecules' placement for filling in the shape {rings*/area/fibo/mesh}.
-        lamellae : Lamellae | None, default=None, optional
-            Container managing the concentric lamellae of the vesicle structure, containing
-            an outer and an inner leaflets.
+        lamellae : Lamellae | None, default=None
+            Container managing the concentric lamellae of the vesicle structure, each with
+            an inner and an outer leaflet. None takes one lamella with the default rmin
+            and inner leaflet dmin.
         **kwargs : Any
             Arbitrary keyword arguments for the parent class and/or Serializer to use.
         """
         super().__init__(**kwargs)
 
-        self.dmin: float = dmin
-        self.rmin: float = rmin
         self.fxz: bool = fxz
         self.rev: bool = rev
         self.fill = fill
@@ -475,7 +570,7 @@ class VesicleStructure(DiscreteStructure):
             self.lamellae = lamellae
         else:
             self.lamellae = Lamellae(self.components)
-            self.lamellae.add(empty=False)
+            self.lamellae.add()
 
     @property
     def fill(self) -> Fill:
@@ -504,41 +599,103 @@ class VesicleStructure(DiscreteStructure):
         self._fill = value
 
     def _to_options(self) -> None:
-        """Convert internal structure configuration to CLI options format."""
+        """Convert internal structure configuration to CLI options format.
+
+        Leaflet dmins and rmins go to the generator all set, or only the first leaflet's
+        to scale from. An outer leaflet's rmin is set only with a shell, as
+        ``rmin + shell_thickness - max_bone_length`` (half the shell with no bone length).
+
+        Raises
+        ------
+        ValueError
+            If there is no lamella, the first lamella has no rmin or inner leaflet dmin,
+            or only some of the later leaflets have one.
+        """
         self._options.shape.stype = ShapeType.VES
 
         super()._to_options()
 
         self._options.shape.fill = self.fill
 
-        fracs = []
-        dmins = []
-        rmins = []
-        for leaflet in self.lamellae.as_list:
-            fracs.append(leaflet.fractions.as_list())
-            dmins.append(leaflet.dmin)
-            rmins.append(leaflet.rmin)
+        if len(self.lamellae) == 0:
+            err_msg = f"{self.name} has no lamellae"
+            raise ValueError(err_msg)
+
+        leaflet_dmins = []
+        leaflet_rmins = []
+        for lamella in self.lamellae:
+            leaflet_dmins.extend((lamella.inner_leaflet_dmin, lamella.outer_leaflet_dmin))
+            outer_leaflet_rmin = None
+            if lamella.rmin is not None and lamella.shell_thickness:
+                bone_length = lamella.outer_leaflet_composition.max_bone_length
+                if bone_length is None:
+                    outer_leaflet_rmin = lamella.rmin + lamella.shell_thickness / 2
+                else:
+                    outer_leaflet_rmin = lamella.rmin + lamella.shell_thickness - bone_length
+            leaflet_rmins.extend((lamella.rmin, outer_leaflet_rmin))
+        first_leaflet_dmin, *later_leaflet_dmins = leaflet_dmins
+        first_leaflet_rmin, *later_leaflet_rmins = leaflet_rmins
+
         # AK: set dmin before rmin (rmin clamps against dmin), and both before
         # AK: layers so the layers setter reconciles against the correct per-layer
         # AK: counts (assign layers as a whole value, not by mutating its fields,
         # AK: as there is no validation cascade anymore)
-        if dmins and None not in dmins:
-            self._options.shape.dmin = dmins
+        if first_leaflet_dmin is None:
+            err_msg = f"The inner leaflet of the first lamella of {self.name} has no dmin"
+            raise ValueError(err_msg)
+        if all(leaflet_dmin is None for leaflet_dmin in later_leaflet_dmins):
+            self._options.shape.dmin = [first_leaflet_dmin]
+        elif all(leaflet_dmin is not None for leaflet_dmin in later_leaflet_dmins):
+            self._options.shape.dmin = leaflet_dmins
         else:
-            self._options.shape.dmin = self.dmin
-        if rmins and None not in rmins:
-            self._options.shape.rmin = rmins
+            err_msg = (
+                f"Set dmin on every leaflet of {self.name} after the first inner one, "
+                "or on none"
+            )
+            raise ValueError(err_msg)
+
+        if first_leaflet_rmin is None:
+            err_msg = f"The first lamella of {self.name} has no rmin"
+            raise ValueError(err_msg)
+        if all(leaflet_rmin is None for leaflet_rmin in later_leaflet_rmins):
+            self._options.shape.rmin = [first_leaflet_rmin]
+        elif all(leaflet_rmin is not None for leaflet_rmin in later_leaflet_rmins):
+            self._options.shape.rmin = leaflet_rmins
         else:
-            self._options.shape.rmin = self.rmin
+            err_msg = (
+                f"Set rmin and shell_thickness on every lamella of {self.name}, or rmin "
+                "on the first lamella only, without a shell"
+            )
+            raise ValueError(err_msg)
+
         self._options.shape.layers = [
             len(self.lamellae) * 2,
             self.lamellae.dmin_scaling,
             self.lamellae.rmin_scaling,
         ]
-        self._options.molecule.fracs = fracs
+        self._options.molecule.fracs = self.fracs
 
         self._options.flags.fxz = self.fxz
         self._options.flags.rev = not self.rev
+
+    @property
+    def fracs(self) -> list[list[float]]:
+        """Fraction sets for the generator: one per leaflet.
+
+        Returns
+        -------
+        list[list[float]]
+            Each leaflet's composition fractions, inner then outer for every lamella. A
+            symmetric lamella gives the same set twice.
+        """
+        return [
+            composition.fractions
+            for lamella in self.lamellae
+            for composition in (
+                lamella.inner_leaflet_composition,
+                lamella.outer_leaflet_composition,
+            )
+        ]
 
 
 class RodStructure(DiscreteStructure):
@@ -549,7 +706,7 @@ class RodStructure(DiscreteStructure):
         turns: int = Defaults.Shape.TURNS,
         dmin: float = Defaults.Shape.DMIN,
         rmin: float = Defaults.Shape.RMIN,
-        fractions: Fractions | None = None,
+        composition: Composition | None = None,
         fxz: bool = Defaults.Flags.FXZ,
         rev: bool = Defaults.Flags.REV,
         **kwargs: Any,
@@ -567,8 +724,9 @@ class RodStructure(DiscreteStructure):
         rmin : float, default=Defaults.Shape.RMIN
             Radius of internal cavity in the centre of the generated structure
             {0.25* nm}.
-        fractions : Fractions | None, default=None, optional
-            Object managing the fractional composition of components in the rod.
+        composition : Composition | None, default=None
+            How much of each component the rod holds. None takes a new composition
+            over the structure components.
         fxz : bool, default=Defaults.Flags.FXZ
             Use 'XZ-flattened' initial molecule orientation to minimize its 'spread'
             along Y axis.
@@ -583,10 +741,10 @@ class RodStructure(DiscreteStructure):
         self.turns: int = turns
         self.dmin: float = dmin
         self.rmin: float = rmin
-        if fractions is not None:
-            self.fractions: Fractions = fractions
+        if composition is not None:
+            self.composition: Composition = composition
         else:
-            self.fractions = Fractions(self.components, empty=False)
+            self.composition = Composition(self.components)
         self.fxz: bool = fxz
         self.rev: bool = rev
 
@@ -599,9 +757,20 @@ class RodStructure(DiscreteStructure):
         self._options.shape.turns = int(self.turns)
         self._options.shape.dmin = float(self.dmin)
         self._options.shape.rmin = float(self.rmin)
-        self._options.molecule.fracs = [self.fractions.as_list()]
+        self._options.molecule.fracs = self.fracs
         self._options.flags.fxz = self.fxz
         self._options.flags.rev = self.rev
+
+    @property
+    def fracs(self) -> list[list[float]]:
+        """Fraction sets for the generator: the rod's one set.
+
+        Returns
+        -------
+        list[list[float]]
+            The composition's fractions, as the only set.
+        """
+        return [self.composition.fractions]
 
 
 class BilayerStructure(DiscreteStructure):
@@ -614,7 +783,7 @@ class BilayerStructure(DiscreteStructure):
         dmin: float = Defaults.Shape.DMIN,
         zsep: float = Defaults.Membrane.ZSEP,
         nside: int = Defaults.Membrane.NSIDE,
-        fractions: Fractions | None = None,
+        composition: Composition | None = None,
         **kwargs: Any,
     ) -> None:
         """Initialize a Bilayer object with components and configuration
@@ -628,8 +797,9 @@ class BilayerStructure(DiscreteStructure):
             XY distance between molecules in a bilayer.
         nside : int, default=Defaults.Membrane.NSIDE
             Number of molecules on the side of a bilayer.
-        fractions : Fractions | None, default=None, optional
-            Object managing the fractional composition of components in the bilayer.
+        composition : Composition | None, default=None
+            How much of each component the bilayer holds. None takes a new composition
+            over the structure components.
         **kwargs : Any
             Arbitrary keyword arguments for the parent class and/or Serializer to use.
         """
@@ -638,10 +808,10 @@ class BilayerStructure(DiscreteStructure):
         self.dmin: float = dmin
         self.zsep: float = zsep
         self.nside: int = nside
-        if fractions is not None:
-            self.fractions = fractions
+        if composition is not None:
+            self.composition = composition
         else:
-            self.fractions = Fractions(self.components, empty=False)
+            self.composition = Composition(self.components)
 
     def _to_options(self) -> None:
         """Convert internal structure configuration to CLI options format."""
@@ -652,7 +822,18 @@ class BilayerStructure(DiscreteStructure):
         self._options.shape.dmin = float(self.dmin)
         self._options.membrane.zsep = float(self.zsep)
         self._options.membrane.nside = int(self.nside)
-        self._options.molecule.fracs = [self.fractions.as_list()]
+        self._options.molecule.fracs = self.fracs
+
+    @property
+    def fracs(self) -> list[list[float]]:
+        """Fraction sets for the generator: the bilayer's one set.
+
+        Returns
+        -------
+        list[list[float]]
+            The composition's fractions, as the only set.
+        """
+        return [self.composition.fractions]
 
 
 class MonolayerStructure(DiscreteStructure):
@@ -665,7 +846,7 @@ class MonolayerStructure(DiscreteStructure):
         dmin: float = Defaults.Shape.DMIN,
         zsep: float = Defaults.Membrane.ZSEP,
         nside: int = Defaults.Membrane.NSIDE,
-        fractions: Fractions | None = None,
+        composition: Composition | None = None,
         **kwargs: Any,
     ) -> None:
         """Initialize a Monolayer object with components and configuration
@@ -679,8 +860,9 @@ class MonolayerStructure(DiscreteStructure):
             XY distance between molecules in a monolayer.
         nside : int, default=Defaults.Membrane.NSIDE
             Number of molecules on the side of a monolayer.
-        fractions : Fractions | None, default=None, optional
-            Object managing the fractional composition of components in the monolayer.
+        composition : Composition | None, default=None
+            How much of each component the monolayer holds. None takes a new
+            composition over the structure components.
         **kwargs : Any
             Arbitrary keyword arguments for the parent class and/or Serializer to use.
         """
@@ -689,10 +871,10 @@ class MonolayerStructure(DiscreteStructure):
         self.dmin: float = dmin
         self.zsep: float = zsep
         self.nside: int = nside
-        if fractions is not None:
-            self.fractions = fractions
+        if composition is not None:
+            self.composition = composition
         else:
-            self.fractions = Fractions(self.components, empty=False)
+            self.composition = Composition(self.components)
 
     def _to_options(self) -> None:
         """Convert internal structure configuration to CLI options format."""
@@ -703,28 +885,36 @@ class MonolayerStructure(DiscreteStructure):
         self._options.shape.dmin = float(self.dmin)
         self._options.membrane.zsep = float(self.zsep)
         self._options.membrane.nside = int(self.nside)
-        self._options.molecule.fracs = [self.fractions.as_list()]
+        self._options.molecule.fracs = self.fracs
+
+    @property
+    def fracs(self) -> list[list[float]]:
+        """Fraction sets for the generator: the monolayer's one set.
+
+        Returns
+        -------
+        list[list[float]]
+            The composition's fractions, as the only set.
+        """
+        return [self.composition.fractions]
 
 
 class LatticeStructure(Structure):
-    """A periodic structure that can be composed of multiple discrete substructure
-    nodes.
-    """
+    """A periodic structure that repeats a discrete unit on its lattice nodes."""
 
     def __init__(
         self,
         alpha: float = Defaults.Angle.ALPHA,
         theta: float = Defaults.Angle.THETA,
-        nlatx: int = Defaults.Lattice.NLATT[0],
-        nlaty: int = Defaults.Lattice.NLATT[1],
-        nlatz: int = Defaults.Lattice.NLATT[2],
+        nlatx: int = 1,
+        nlaty: int = 1,
+        nlatz: int = 1,
         sbuff: float = Defaults.Base.SBUFF,
         lattice_type: ShapeType = ShapeType.LCUB,
-        substructure: DiscreteStructure | None = None,
+        unit: DiscreteStructure | None = None,
         **kwargs: Any,
     ) -> None:
-        """Initialize a Lattice object with a substructure and configuration
-        parameters.
+        """Initialize the lattice with its unit and configuration parameters.
 
         Parameters
         ----------
@@ -734,21 +924,20 @@ class LatticeStructure(Structure):
         theta : float, default=Defaults.Angle.THETA
             Initial altitude angle (w.r.t. OZ axis), for molecules on the 'equator' ring
             (0,...,180) {0.0* degrees}.
-        nlatx : int, default=Defaults.Lattice.NLATT[0]
-            Lattice number in X, i.e. number of nodes in X dimension on a rectangular
-            3D lattice {1*}.
-        nlaty : int, default=Defaults.Lattice.NLATT[1]
-            Lattice number in Y, i.e. number of nodes in Y dimension on a rectangular
-            3D lattice {1*}.
-        nlatz : int, default=Defaults.Lattice.NLATT[2]
-            Lattice number in Z, i.e. number of nodes in Z dimension on a rectangular
-            3D lattice {1*}.
+        nlatx : int, default=1
+            Number of lattice unit cells repeated along X {1*}.
+        nlaty : int, default=1
+            Number of lattice unit cells repeated along Y {1*}.
+        nlatz : int, default=1
+            Number of lattice unit cells repeated along Z {1*}.
         sbuff : float, default=Defaults.Base.SBUFF
             Solvation buffer size around the generated structure {1.0* nm}.
-        lattice_type: ShapeType, default=ShapeType.LCUB
-            Lattice type, the only allowed values are LCUB, LBCC and LFCC.
-        substructure : DiscreteStructure | None, default=None, optional
-            A discrete substructure to use as a node in the lattice.
+        lattice_type : ShapeType, default=ShapeType.LCUB
+            Lattice type: LCUB (simple cubic), LBCC (body-centred cubic), LFCC
+            (face-centred cubic) or LHCP (hexagonal close packing).
+        unit : DiscreteStructure | None, default=None
+            The discrete structure repeated on the lattice nodes. None takes a default
+            ``RingStructure``.
         **kwargs : Any
             Arbitrary keyword arguments for the parent class and/or Serializer to use.
         """
@@ -762,27 +951,38 @@ class LatticeStructure(Structure):
         self.nlatz: int = nlatz
         self.sbuff: float = sbuff
         self.lattice_type = lattice_type
-        if substructure is not None:
-            self.substructure: DiscreteStructure = substructure
+        if unit is not None:
+            self.unit: DiscreteStructure = unit
         else:
-            self.substructure: DiscreteStructure = RingStructure()
+            self.unit: DiscreteStructure = RingStructure()
 
     def __str__(self) -> str:
         """Generate a string representation of the object.
 
         This method constructs a string that includes the class name, the object's
-        name, and its substructure.
+        name, and its unit.
 
         Returns
         -------
         str
-            A string representation of the object, including its name and substructure.
+            A string representation of the object, including its name and unit.
         """
-        return f"{self.__class__.__name__}({self.name}) with substructure {self.substructure}"
+        return f"{self.__class__.__name__}({self.name}) with unit {self.unit}"
 
     def __repr__(self) -> str:
         """Generate a string representation of the object."""
         return str(self)
+
+    @property
+    def components(self) -> Components:
+        """Components of the unit the lattice repeats.
+
+        Returns
+        -------
+        Components
+            The unit's own collection, not a copy.
+        """
+        return self.unit.components
 
     @property
     def lattice_type(self) -> ShapeType:
@@ -791,7 +991,7 @@ class LatticeStructure(Structure):
         Returns
         -------
         ShapeType
-            The LAT, LAT2 or LAT3 type of the Lattice.
+            LCUB, LBCC, LFCC or LHCP.
         """
         return self._type
 
@@ -802,14 +1002,12 @@ class LatticeStructure(Structure):
         Parameters
         ----------
         value : str | ShapeType
-            The value representing the shape type. Can be a string, integer, or a
-            ShapeType enum. Accepted values: 'LCUB' for ShapeType.LCUB, 'LBCC'
-            for ShapeType.LBCC, 'LFCC' for ShapeType.LFCC.
+            A lattice ``ShapeType``, or its name in any case: LCUB, LBCC, LFCC or LHCP.
 
         Raises
         ------
         ValueError
-            If the provided value does not correspond to a valid lattice ShapeType.
+            If the value is a ``ShapeType`` that is not a lattice.
         """
 
         if isinstance(value, str):
@@ -825,170 +1023,32 @@ class LatticeStructure(Structure):
         """Convert internal structure configuration to CLI options format."""
         self._options.shape.stype = self.lattice_type
 
-        self._options.output.path = str(
-            self._manager.prepare_path(self.__class__.__name__, self.name)
-        )
-        self._options.output.base = self.name
-
         self._options.angle.alpha = float(self.alpha)
         self._options.angle.theta = float(self.theta)
 
         self._options.lattice.nlatt = [int(self.nlatx), int(self.nlaty), int(self.nlatz)]
         self._options.base.sbuff = float(self.sbuff)
 
-    def assemble(self) -> None:
-        """Assemble the project lattice structure by generating shapes from nodes.
+    def recipe(self, output_path: Path) -> dict[str, Any]:
+        """Gather the plain values ``generate`` needs to write the lattice.
 
-        This method orchestrates the assembly process by converting internal options,
-        initializing a generator, reading input from each node, and producing
-        the final output file.
+        The unit's recipe is nested in it, writing the unit beside *output_path* under
+        the unit's full name, and the lattice reads that file in.
 
-        Notes
-        -----
-        The method performs the following steps in sequence:
-        1. Converts internal attributes to the appropriate options format
-        2. Creates a Generator instance with the converted options
-        3. Reads input structure files from each node
-        4. Generates the shape based on the collected inputs
-        5. Writes the generated output to a file
+        Parameters
+        ----------
+        output_path : Path
+            The file to generate, in a directory that exists.
+
+        Returns
+        -------
+        dict[str, Any]
+            The keyword arguments of ``generate``.
         """
-        if self.substructure is None:
-            error_msg = "Substructure was not defined, can't assemble."
-            raise ValueError(error_msg)
-        if not self.substructure.path:
-            error_msg = "Substructure was not assembled, can't put in a lattice."
-            raise ValueError(error_msg)
-
+        unit_path = output_path.parent / f"{self.unit.full_name}.gro"
+        unit_recipe = self.unit.recipe(unit_path)
+        self._options = Options()
         self._to_options()
-        generator = Generator(self._options)
-
-        input_opts = InputOptions(str(self.substructure.path))
-        names = tuple(comp.name for comp in self.substructure.components)
-        generator.read_input(input_opts, names)
-
-        generator.generate_shape()
-        generator.dump_file()
-
-
-class StructureFactory:
-    """Factory class for creating structure instances.
-
-    This factory provides a centralized way to create different types of molecular
-    structures (rings, balls, vesicles, etc.) by name or type. It maintains a registry
-    of available structures and supports alias resolution for common structure names.
-
-    Examples
-    --------
-    >>> factory = StructureFactory()
-    >>> factory.create(ShapeType.BALL)
-    <class 'Ball'>
-    >>> factory.create("Micelle")  # alias for BALL
-    <class 'Ball'>
-    >>> factory.available_structures
-    {'Ring', 'Ball', 'Vesicle', 'Rod', 'Bilayer', 'Monolayer', 'Lattice'}
-    """
-
-    def __init__(self) -> None:
-        """Initialize the Structure factory with available structure types.
-
-        This constructor sets up mappings for different shape types and their common
-        aliases, allowing flexible structure instantiation and user-friendly naming.
-
-        Attributes
-        ----------
-        _available_structures : dict[ShapeType, type[Structure]]
-            Mapping of ShapeType enums to their corresponding Structure class types.
-            Includes: RING, BALL, VES, ROD, BILAYER, MONOLAYER, and LAT.
-        _aliases : dict[str, str]
-            Mapping of alternative shape names to their canonical ShapeType names.
-            Supports common abbreviations like "BAL" for "BALL" and "MICELLE" for "BALL".
-        """
-
-        self._available_structures: dict[ShapeType, type[Structure]] = {
-            ShapeType.RING: RingStructure,
-            ShapeType.BALL: BallStructure,
-            ShapeType.VES: VesicleStructure,
-            ShapeType.ROD: RodStructure,
-            ShapeType.BILAYER: BilayerStructure,
-            ShapeType.MONOLAYER: MonolayerStructure,
-            ShapeType.LCUB: LatticeStructure,
-            ShapeType.LBCC: LatticeStructure,
-            ShapeType.LFCC: LatticeStructure,
-            ShapeType.LHCP: LatticeStructure,
-        }
-        self._aliases = {
-            "BAL": "BALL",
-            "MICELLE": "BALL",
-            "BALP": "BALL",
-            "VES": "VESICLE",
-            "VESP": "VESICLE",
-        }
-
-    @property
-    def available_structures(self) -> set:
-        """Get the names of all available structures."""
-        return {key.__name__ for key in self._available_structures.values()}
-
-    def _key_from_alias(self, structure_name: str | ShapeType) -> ShapeType | None:
-        """Resolve a structure name or alias to its corresponding ShapeType key.
-
-        This method converts structure name aliases to their actual ShapeType enums.
-        It handles both ShapeType enum instances and string representations, supporting
-        case-insensitive string lookups.
-
-        Parameters
-        ----------
-        structure_name : str | ShapeType
-            The structure identifier to resolve. Can be either:
-            - A ShapeType enum instance
-            - A string name or alias (case-insensitive)
-
-        Returns
-        -------
-        ShapeType | None
-            The resolved ShapeType key if found in available structures or aliases,
-            None otherwise.
-
-        Examples
-        --------
-        >>> result = self._key_from_alias("ball")
-        >>> result = self._key_from_alias(ShapeType.BALL)
-        """
-        if (
-            isinstance(structure_name, ShapeType)
-            and structure_name in self._available_structures
-        ):
-            return structure_name
-        if isinstance(structure_name, ShapeType):
-            structure_name = structure_name.name
-        if isinstance(structure_name, str):
-            structure_name = structure_name.upper()
-            alias = self._aliases.get(structure_name)
-            if alias is not None:
-                return ShapeType[alias]
-        return None
-
-    def create(self, structure_name: str | ShapeType) -> type[Structure] | None:
-        """Create and retrieve a structure class by name or type alias.
-
-        Parameters
-        ----------
-        structure_name : str | ShapeType
-            The name or alias of the structure to retrieve.
-
-        Returns
-        -------
-        type[Structure] | None
-            The structure class corresponding to the given name or alias,
-            or None if the structure is not found in available structures.
-
-        Examples
-        --------
-        >>> structure_class = factory.create('MyStructure')
-        >>> structure_class = factory.create(ShapeType.CUSTOM)
-        """
-
-        key = self._key_from_alias(structure_name)
-        if key is not None:
-            return self._available_structures[key]
-        return None
+        self._options.output.full_path = str(output_path)
+        names = tuple(component.name for component in self.unit.components)
+        return {"options": self._options, "inputs": [(unit_path, names)], "unit": unit_recipe}

@@ -196,3 +196,71 @@ def test_add_protein_hydrogens_to_bacteriorhodopsin():
                 atol=1e-5,
                 rtol=0,
             )
+
+
+def test_protein_preparation_cli_arguments():
+    """CLI must accept input/output PDB paths and configurable pH."""
+    from scripts.namd_prepare_protein import parse_args
+
+    args = parse_args([
+        "--inp", "protein.pdb",
+        "--out", "prepared.pdb",
+        "--ph", "6.5",
+    ])
+
+    assert args.inp == "protein.pdb"
+    assert args.out == "prepared.pdb"
+    assert args.ph == 6.5
+
+
+def test_prepare_protein_rejects_input_overwrite(tmp_path):
+    """Protein preparation must not overwrite its input PDB."""
+    import pytest
+    from scripts.namd_prepare_protein import prepare_protein
+
+    input_pdb = tmp_path / "protein.pdb"
+    input_pdb.write_text("ORIGINAL CONTENT\n")
+
+    with pytest.raises(ValueError, match="same file"):
+        prepare_protein(
+            input_pdb,
+            tmp_path / "." / "protein.pdb",
+            pH=7.0,
+        )
+
+    assert input_pdb.read_text() == "ORIGINAL CONTENT\n"
+
+
+def test_prepare_protein_end_to_end(tmp_path):
+    """Prepare bacteriorhodopsin and write a valid hydrogenated PDB."""
+    from pathlib import Path
+
+    from openmm.app import PDBFile
+
+    from scripts.namd_prepare_protein import prepare_protein
+
+    source = Path("examples/workshops/bacteriorhodopsin_protein.pdb")
+    original_content = source.read_bytes()
+    output = tmp_path / "prepared_bacteriorhodopsin.pdb"
+
+    report = prepare_protein(source, output, pH=7.0)
+
+    assert output.is_file()
+    assert source.read_bytes() == original_content
+
+    prepared = PDBFile(str(output))
+    atoms = list(prepared.topology.atoms())
+
+    assert len(atoms) == 3503
+    assert sum(atom.element.symbol == "H" for atom in atoms) == 1782
+
+    assert report["missing_residues"] == []
+    assert report["output"] == str(output.resolve())
+
+    lys30 = next(
+        residue for residue in prepared.topology.residues()
+        if residue.name == "LYS" and residue.id == "30"
+    )
+    assert {"HZ1", "HZ2", "HZ3"} <= {
+        atom.name for atom in lys30.atoms()
+    }

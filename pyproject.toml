@@ -58,6 +58,7 @@ Homepage="https://gitlab.com/simnavi/shapespyer"
 Repository="https://gitlab.com/simnavi/shapespyer.git"
 
 [project.scripts]
+namd-prepare-protein = "scripts.namd_prepare_protein:main"
 ana-solution = "scripts.ana_solution:main"
 ana-solvent = "scripts.ana_solvent:main"
 ana-trajectory = "scripts.ana_trajectory:main"

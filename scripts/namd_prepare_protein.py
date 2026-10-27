@@ -70,3 +70,27 @@ def reconstruct_missing_atoms(fixer, seed=42):
     fixer.missingResidues = {}
 
     fixer.addMissingAtoms(seed=seed)
+
+
+def add_protein_hydrogens(fixer, pH=7.0):
+    """Add protein hydrogens using OpenMM's CHARMM36 force field.
+
+    Parameters
+    ----------
+    fixer : pdbfixer.PDBFixer
+        Protein structure after missing-heavy-atom reconstruction.
+    pH : float, optional
+        Target pH for standard amino-acid protonation (default 7.0).
+
+    Notes
+    -----
+    Protonation is based on standard residue pKa values, not a
+    detailed analysis of the local protein environment.
+
+    Compatibility with the NAMD CHARMM36 topology must be verified
+    separately.
+    """
+    from openmm.app import ForceField
+
+    forcefield = ForceField("charmm36.xml")
+    fixer.addMissingHydrogens(pH=pH, forcefield=forcefield)

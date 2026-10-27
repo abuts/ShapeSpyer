@@ -128,3 +128,71 @@ def test_reconstruct_missing_lysine_atom(tmp_path):
         )
 
     assert source.read_text() == original
+
+
+def test_add_protein_hydrogens_uses_charmm36():
+    """Hydrogen preparation must use CHARMM36 and the requested pH."""
+    from unittest.mock import Mock, patch
+    from scripts.namd_prepare_protein import add_protein_hydrogens
+
+    fixer = Mock()
+
+    with patch("openmm.app.ForceField") as forcefield_class:
+        add_protein_hydrogens(fixer, pH=6.5)
+
+    forcefield_class.assert_called_once_with("charmm36.xml")
+    fixer.addMissingHydrogens.assert_called_once_with(
+        pH=6.5,
+        forcefield=forcefield_class.return_value,
+    )
+
+
+def test_add_protein_hydrogens_to_bacteriorhodopsin():
+    """Add CHARMM36 hydrogens without moving existing heavy atoms."""
+    from pathlib import Path
+
+    import numpy as np
+    from openmm import unit
+    from pdbfixer import PDBFixer
+
+    from scripts.namd_prepare_protein import (
+        reconstruct_missing_atoms,
+        add_protein_hydrogens,
+    )
+
+    source = Path("examples/workshops/bacteriorhodopsin_protein.pdb")
+    fixer = PDBFixer(filename=str(source))
+
+    fixer.findMissingResidues()
+    fixer.missingResidues = {}
+    fixer.findMissingAtoms()
+    reconstruct_missing_atoms(fixer, seed=42)
+
+    original_positions = {
+        (atom.residue.chain.id, atom.residue.id, atom.name):
+        np.asarray(fixer.positions.value_in_unit(unit.angstrom)[atom.index])
+        for atom in fixer.topology.atoms()
+    }
+
+    add_protein_hydrogens(fixer, pH=7.0)
+
+    atoms = list(fixer.topology.atoms())
+    assert len(atoms) > len(original_positions)
+
+    lys30 = next(
+        residue for residue in fixer.topology.residues()
+        if residue.name == "LYS" and residue.id == "30"
+    )
+    lys_names = {atom.name for atom in lys30.atoms()}
+    assert {"HZ1", "HZ2", "HZ3"} <= lys_names
+
+    positions = fixer.positions.value_in_unit(unit.angstrom)
+    for atom in atoms:
+        key = (atom.residue.chain.id, atom.residue.id, atom.name)
+        if key in original_positions:
+            np.testing.assert_allclose(
+                positions[atom.index],
+                original_positions[key],
+                atol=1e-5,
+                rtol=0,
+            )

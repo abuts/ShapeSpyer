@@ -53,3 +53,20 @@ def report_missing_atoms(fixer):
             fixer.missingTerminals, atom_objects=False
         ),
     }
+
+
+def reconstruct_missing_atoms(fixer, seed=42):
+    """Reconstruct missing atoms without rebuilding missing residues.
+
+    Requires findMissingAtoms() to have been called first.
+    Existing heavy-atom coordinates are preserved by PDBFixer.
+    """
+    if not hasattr(fixer, "missingAtoms") or not hasattr(fixer, "missingTerminals"):
+        raise ValueError(
+            "Call findMissingAtoms() before reconstruct_missing_atoms()."
+        )
+
+    # Never reconstruct missing residues as part of atom repair.
+    fixer.missingResidues = {}
+
+    fixer.addMissingAtoms(seed=seed)

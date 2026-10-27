@@ -47,6 +47,11 @@ license-files = ["LICENSE"]
 # [project.optional-dependencies]
 # extras = [
 # ]
+[project.optional-dependencies]
+protein = [
+    "pdbfixer",
+]
+
 
 [project.urls]
 Homepage="https://gitlab.com/simnavi/shapespyer"

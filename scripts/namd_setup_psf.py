@@ -95,12 +95,13 @@ def parse_pdb(pdb_file: str) -> List[Dict[str, Any]]:
 # end of parse_pdb()
 
 @timing
-def parse_rtf(rtf_files: List[str]) -> Tuple[Dict[str, Dict], Dict[str, float]]:
+def parse_rtf(rtf_files: List[str], include_patches: bool = False):
     residues = {}
     atom_masses = {}
-
+    patches = {}
     for rtf_file in rtf_files:
         current_residue = None
+        current_patch = None
         with open(rtf_file, "r") as f:
             for line in f:
                 if not line.strip():
@@ -113,14 +114,30 @@ def parse_rtf(rtf_files: List[str]) -> Tuple[Dict[str, Dict], Dict[str, float]]:
                 if parts[0] == "MASS":
                     atom_masses[parts[2]] = float(parts[3])
                 elif parts[0] == "RESI":
+                    current_patch = None
                     current_residue = parts[1]
                     residues[current_residue] = {
+                       "atoms": [], "bonds": [], "impropers": [], "cmaps": [],
+                    }
+
+                elif parts[0] == "PRES":
+                    current_residue = None
+                    current_patch = parts[1]
+                    if include_patches:
+                        patches[current_patch] = {
                         "atoms": [],
                         "bonds": [],
                         "impropers": [],
-                    }
+                        "delete_atoms": [],
+                         }
+
                 elif parts[0] == "ATOM" and current_residue:
                     residues[current_residue]["atoms"].append(
+                        (parts[1], parts[2], float(parts[3]))
+                    )
+
+                elif parts[0] == "ATOM" and current_patch and include_patches:
+                    patches[current_patch]["atoms"].append(
                         (parts[1], parts[2], float(parts[3]))
                     )
                 elif parts[0] in ("BOND", "DOUBLE") and current_residue:
@@ -128,16 +145,47 @@ def parse_rtf(rtf_files: List[str]) -> Tuple[Dict[str, Dict], Dict[str, float]]:
                     residues[current_residue]["bonds"].extend(
                         list(zip(parts[::2], parts[1::2]))
                     )
+                elif parts[0] in ("BOND", "DOUBLE") and current_patch and include_patches:
+                    bond_atoms = parts[1:]
+                    patches[current_patch]["bonds"].extend(
+                        zip(bond_atoms[::2], bond_atoms[1::2])
+                    )
+                elif (
+                    parts[0] == "DELETE"
+                    and len(parts) >= 3
+                    and parts[1] == "ATOM"
+                    and current_patch
+                    and include_patches
+                ):
+                    patches[current_patch]["delete_atoms"].append(parts[2]) 
                 elif parts[0] == "IMPR" and current_residue:
                     parts = parts[1:]
                     residues[current_residue]["impropers"].extend(
-                        list(zip(parts[::4], parts[1::4], parts[2::4], parts[3::4]))
+                        list(zip(parts[::4], parts[1::4], parts[2::4], parts[3::4])))
+                elif parts[0] == "IMPR" and current_patch and include_patches:
+                    patches[current_patch]["impropers"].extend(
+                        tuple(parts[i:i + 4])
+                        for i in range(1, len(parts) - 3, 4)
                     )
+                elif parts[0] == "CMAP" and current_residue:
+                    residues[current_residue]["cmaps"].extend(
+                        tuple(parts[i:i + 8])
+                        for i in range(1, len(parts) - 7, 8)
+                    )
+    if include_patches:
+        return residues, atom_masses, patches
+
     return residues, atom_masses
 # end of parse_rtf()
 
 @timing
-def write_psf(psf_file: str, atoms: List[Dict], residues: Dict, atom_masses: Dict):
+def write_psf(
+    psf_file: str,
+    atoms: List[Dict],
+    residues: Dict,
+    atom_masses: Dict,
+    patches: Dict = None,
+):
     # Using a lookup dictionaries for efficient access
     atom_lookup = {(a["segment"], a["resid"], a["name"]): a["index"] for a in atoms}
     atom_info_lookup = {
@@ -145,6 +193,40 @@ def write_psf(psf_file: str, atoms: List[Dict], residues: Dict, atom_masses: Dic
         for res_name, res in residues.items()
         for atom in res["atoms"]
     }
+    if patches:
+        segment_residues = defaultdict(list)
+        for atom in atoms:
+            resid = atom["resid"]
+            segment = atom["segment"]
+            if resid not in segment_residues[segment]:
+                segment_residues[segment].append(resid)
+
+        for segment, resids in segment_residues.items():
+            first_resid = resids[0]
+            first_resname = next(
+                atom["resname"]
+                for atom in atoms
+                if atom["segment"] == segment
+                and atom["resid"] == first_resid
+            )
+
+            patch_name = {
+                "GLY": "GLYP",
+                "PRO": "PROP",
+            }.get(first_resname, "NTER")
+
+            if patch_name in patches:
+                for name, atom_type, charge in patches[patch_name]["atoms"]:
+                    atom_info_lookup[(segment, first_resid, name)] = (
+                        atom_type, charge
+                    )
+            if "CTER" in patches:
+                last_resid = resids[-1]
+                for name, atom_type, charge in patches["CTER"]["atoms"]:
+                    atom_info_lookup[(segment, last_resid, name)] = (
+                        atom_type, charge
+                    )
+
     resname_lookup = {a["index"]: a["resname"] for a in atoms}
     atom_name_lookup = {a["index"]: a["name"] for a in atoms}
 
@@ -157,7 +239,10 @@ def write_psf(psf_file: str, atoms: List[Dict], residues: Dict, atom_masses: Dic
         # Write atoms section
         f.write(f"{len(atoms):>8} !NATOM\n")
         for atom in atoms:
-            atom_type, charge = atom_info_lookup[(atom["resname"], atom["name"])]
+            atom_type, charge = atom_info_lookup.get(
+                (atom["segment"], atom["resid"], atom["name"]),
+                atom_info_lookup.get((atom["resname"], atom["name"])),
+            )
             mass = atom_masses[atom_type]
             f.write(
                 f'{atom["index"]:>8} {atom["segment"]:<4} {atom["resid"]:>4} '
@@ -182,6 +267,103 @@ def write_psf(psf_file: str, atoms: List[Dict], residues: Dict, atom_masses: Dic
                         bond = tuple(sorted((atom["index"], partner_idx)))
                         all_bonds.add(bond)
                         bond_dict[atom["index"]].append(partner_idx)
+
+        # Resolve CHARMM inter-residue bond references (+/-).
+        segment_residues = defaultdict(list)
+        for atom in atoms:
+            key = (atom["segment"], atom["resid"])
+            if atom["resid"] not in segment_residues[atom["segment"]]:
+                segment_residues[atom["segment"]].append(atom["resid"])
+
+        for segment, resids in segment_residues.items():
+            for position, resid in enumerate(resids):
+                resname = next(
+                    a["resname"] for a in atoms
+                    if a["segment"] == segment and a["resid"] == resid
+                )
+
+                for first, second in residues[resname]["bonds"]:
+                    if not (first.startswith(("+", "-")) or
+                            second.startswith(("+", "-"))):
+                        continue
+
+                    def resolve(name):
+                        target_position = position
+                        if name.startswith("+"):
+                            target_position += 1
+                            name = name[1:]
+                        elif name.startswith("-"):
+                            target_position -= 1
+                            name = name[1:]
+
+                        if not 0 <= target_position < len(resids):
+                            return None
+
+                        if abs(resids[target_position] - resid) != abs(target_position - position):
+                            return None
+                        return atom_lookup.get(
+                            (segment, resids[target_position], name)
+                        )
+
+                    first_idx = resolve(first)
+                    second_idx = resolve(second)
+
+                    if first_idx is None or second_idx is None:
+                        continue
+
+                    bond = tuple(sorted((first_idx, second_idx)))
+                    all_bonds.add(bond)
+                    bond_dict[first_idx].append(second_idx)
+                    bond_dict[second_idx].append(first_idx)
+
+
+        if patches:
+            for segment, resids in segment_residues.items():
+                first_resid = resids[0]
+                first_resname = next(
+                    atom["resname"]
+                    for atom in atoms
+                    if atom["segment"] == segment
+                    and atom["resid"] == first_resid
+                )
+
+                patch_name = {
+                    "GLY": "GLYP",
+                    "PRO": "PROP",
+                }.get(first_resname, "NTER")
+
+                if patch_name not in patches:
+                    continue
+
+                for name1, name2 in patches[patch_name]["bonds"]:
+                    idx1 = atom_lookup.get((segment, first_resid, name1))
+                    idx2 = atom_lookup.get((segment, first_resid, name2))
+
+                    if idx1 is None or idx2 is None:
+                        continue
+
+                    bond = tuple(sorted((idx1, idx2)))
+                    if bond not in all_bonds:
+                        all_bonds.add(bond)
+                        bond_dict[idx1].append(idx2)
+                        bond_dict[idx2].append(idx1)
+
+        if patches and "CTER" in patches:
+            for segment, resids in segment_residues.items():
+                last_resid = resids[-1]
+
+                for name1, name2 in patches["CTER"]["bonds"]:
+                    idx1 = atom_lookup.get((segment, last_resid, name1))
+                    idx2 = atom_lookup.get((segment, last_resid, name2))
+
+                    if idx1 is None or idx2 is None:
+                        continue
+
+                    bond = tuple(sorted((idx1, idx2)))
+                    if bond not in all_bonds:
+                        all_bonds.add(bond)
+                        bond_dict[idx1].append(idx2)
+                        bond_dict[idx2].append(idx1)
 
         # Write bonds
         f.write(f"\n{len(all_bonds):>8} !NBOND: bonds\n")
@@ -235,6 +417,18 @@ def write_psf(psf_file: str, atoms: List[Dict], residues: Dict, atom_masses: Dic
                 except KeyError:
                     continue
 
+        if patches and "CTER" in patches:
+            for segment, resids in segment_residues.items():
+                last_resid = resids[-1]
+
+                for improper in patches["CTER"]["impropers"]:
+                    indices = [
+                        atom_lookup.get((segment, last_resid, name))
+                        for name in improper
+                    ]
+
+                    if all(index is not None for index in indices):
+                        all_impropers.add(tuple(indices))
         # Write impropers
         f.write(f"\n{len(all_impropers):>8} !NIMPHI: impropers\n")
         _write_grouped_items(f, sorted(all_impropers), 2)
@@ -242,6 +436,63 @@ def write_psf(psf_file: str, atoms: List[Dict], residues: Dict, atom_masses: Dic
         # Write empty sections
         for section in ["NDON: donors", "NACC: acceptors", "NNB"]:
             f.write(f'\n{"0":>8} !{section}\n\n')
+        # Generate CHARMM36 CMAP cross-term corrections.
+        all_cmaps = set()
+
+        segment_residues = defaultdict(list)
+        residue_names = {}
+
+        for atom in atoms:
+            segment = atom["segment"]
+            resid = atom["resid"]
+
+            if resid not in segment_residues[segment]:
+                segment_residues[segment].append(resid)
+
+            residue_names[(segment, resid)] = atom["resname"]
+
+        for segment, resids in segment_residues.items():
+            for position in range(1, len(resids) - 1):
+                previous_resid = resids[position - 1]
+                resid = resids[position]
+                next_resid = resids[position + 1]
+
+                # Do not bridge gaps in residue numbering.
+                if previous_resid + 1 != resid or resid + 1 != next_resid:
+                    continue
+
+                resname = residue_names[(segment, resid)]
+
+                for cmap in residues[resname].get("cmaps", []):
+                    indices = []
+
+                    for name in cmap:
+                        target_resid = resid
+                        atom_name = name
+
+                        if name.startswith("-"):
+                            target_resid = previous_resid
+                            atom_name = name[1:]
+                        elif name.startswith("+"):
+                            target_resid = next_resid
+                            atom_name = name[1:]
+
+                        index = atom_lookup.get(
+                            (segment, target_resid, atom_name)
+                        )
+
+                        if index is None:
+                            break
+
+                        indices.append(index)
+
+                    if len(indices) == 8:
+                        all_cmaps.add(tuple(indices))
+
+        f.write(f"\n{len(all_cmaps):>8} !NCRTERM: cross-terms\n")
+        _write_grouped_items(f, sorted(all_cmaps), 1)
+
+
 # end of write_psf()
 
 #@timing  # AB: it doesn't make sense for functions called frequently
@@ -278,12 +529,20 @@ def main():
         logger.error("Cannot open/find PDB file")
         return
 
-    rtf_files = ["toppar/top_all36_lipid.rtf", "toppar/top_all36_water_ions.rtf", "toppar/top_all36_cgenff.rtf"]
+    rtf_files = [
+    "toppar/top_all36_prot.rtf",
+    "toppar/top_all36_lipid.rtf",
+    "toppar/top_all36_water_ions.rtf",
+    "toppar/top_all36_cgenff.rtf",
+    ]
 
     try:
         atoms = parse_pdb(pdb_file)
-        residues, atom_masses = parse_rtf(rtf_files)
-        write_psf(psf_file, atoms, residues, atom_masses)
+        residues, atom_masses, patches = parse_rtf(
+            rtf_files, include_patches=True
+        )
+        write_psf(psf_file, atoms, residues, atom_masses, patches=patches)
+
     except TypeError:
         logger.error("Please provide an output file name")
 # end of main()

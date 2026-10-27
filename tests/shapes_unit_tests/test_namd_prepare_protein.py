@@ -264,3 +264,44 @@ def test_prepare_protein_end_to_end(tmp_path):
     assert {"HZ1", "HZ2", "HZ3"} <= {
         atom.name for atom in lys30.atoms()
     }
+    residues = {}
+    for line in output.read_text().splitlines():
+        if line.startswith(("ATOM  ", "HETATM")):
+            resid = line[22:26].strip()
+            atom_name = line[12:16].strip()
+            residues.setdefault(resid, set()).add(atom_name)
+
+    # N-terminal THR 5
+    assert {"HT1", "HT2", "HT3"} <= residues["5"]
+    assert not {"H", "H2", "H3"} & residues["5"]
+
+    # Internal GLY 6
+    assert {"HN", "HA1", "HA2"} <= residues["6"]
+    assert not {"H", "HA3"} & residues["6"]
+
+    # Internal ARG 7
+    assert "HN" in residues["7"]
+    assert "H" not in residues["7"]
+
+    # C-terminal GLY 231
+    assert {"OT1", "OT2"} <= residues["231"]
+    assert not {"O", "OXT"} & residues["231"]
+
+def test_normalize_charmm36_protein_atom_names():
+    """Map OpenMM protein atom names to CHARMM36 RTF conventions."""
+    from scripts.namd_prepare_protein import charmm36_atom_name
+
+    assert charmm36_atom_name("THR", "H", is_n_terminal=True) == "HT1"
+    assert charmm36_atom_name("THR", "H2", is_n_terminal=True) == "HT2"
+    assert charmm36_atom_name("THR", "H3", is_n_terminal=True) == "HT3"
+
+    assert charmm36_atom_name("ARG", "H") == "HN"
+    assert charmm36_atom_name("GLY", "HA2") == "HA1"
+    assert charmm36_atom_name("GLY", "HA3") == "HA2"
+
+    assert charmm36_atom_name("GLY", "O", is_c_terminal=True) == "OT1"
+    assert charmm36_atom_name("GLY", "OXT", is_c_terminal=True) == "OT2"
+
+    # Unaffected atoms retain their original names.
+    assert charmm36_atom_name("ARG", "NH1") == "NH1"
+    assert charmm36_atom_name("POPC", "H") == "H"

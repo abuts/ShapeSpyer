@@ -170,6 +170,7 @@ def prepare_protein(input_pdb, output_pdb, pH=7.0):
             output,
             keepIds=True,
         )
+    normalize_charmm36_pdb(output_path)
 
     print(f"Prepared protein written to: {output_path}")
     return {
@@ -177,6 +178,92 @@ def prepare_protein(input_pdb, output_pdb, pH=7.0):
         "missing_atoms": missing_atoms,
         "output": str(output_path),
     }
+
+
+def charmm36_atom_name(
+    resname: str,
+    atom_name: str,
+    *,
+    is_n_terminal: bool = False,
+    is_c_terminal: bool = False,
+) -> str:
+    """Translate OpenMM protein atom names to CHARMM36 RTF conventions.
+
+    This changes names only, not coordinates, atom types or charges.
+    """
+    protein_residues = {
+        "ALA", "ARG", "ASN", "ASP", "CYS", "GLN", "GLU",
+        "GLY", "HIS", "ILE", "LEU", "LYS", "MET", "PHE",
+        "PRO", "SER", "THR", "TRP", "TYR", "VAL",
+    }
+
+    if resname not in protein_residues:
+        return atom_name
+
+    if is_n_terminal and atom_name in {"H", "H2", "H3"}:
+        return {"H": "HT1", "H2": "HT2", "H3": "HT3"}[atom_name]
+
+    if is_c_terminal and atom_name in {"O", "OXT"}:
+        return {"O": "OT1", "OXT": "OT2"}[atom_name]
+
+    if resname == "GLY" and atom_name in {"HA2", "HA3"}:
+        return {"HA2": "HA1", "HA3": "HA2"}[atom_name]
+
+    if atom_name == "H":
+        return "HN"
+
+    return atom_name
+
+def normalize_charmm36_pdb(pdb_path):
+    """Normalize protein atom names in a PDB without changing coordinates."""
+    from pathlib import Path
+
+    path = Path(pdb_path)
+    lines = path.read_text().splitlines(keepends=True)
+
+    # Identify terminal residues independently for each chain.
+    chain_residues = {}
+    for line in lines:
+        if not line.startswith(("ATOM  ")):
+            continue
+
+        chain = line[21:22]
+        residue_key = (line[22:26], line[26:27])
+        residues = chain_residues.setdefault(chain, [])
+        if residue_key not in residues:
+            residues.append(residue_key)
+
+    termini = {
+        chain: (residues[0], residues[-1])
+        for chain, residues in chain_residues.items()
+        if residues
+    }
+
+    normalized = []
+    for line in lines:
+        if not line.startswith(("ATOM  ", "HETATM")):
+            normalized.append(line)
+            continue
+
+        chain = line[21:22]
+        residue_key = (line[22:26], line[26:27])
+        resname = line[17:20].strip()
+        atom_name = line[12:16].strip()
+
+        first, last = termini[chain]
+
+        new_name = charmm36_atom_name(
+            resname,
+            atom_name,
+            is_n_terminal=(residue_key == first),
+            is_c_terminal=(residue_key == last),
+        )
+
+        normalized.append(
+            line[:12] + f"{new_name:4s}" + line[16:]
+        )
+
+    path.write_text("".join(normalized))
 
 
 def main():

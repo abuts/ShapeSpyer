@@ -84,7 +84,7 @@ def parse_pdb(pdb_file: str) -> List[Dict[str, Any]]:
                     "name": line[12:16].strip(),
                     "resname": line[17:21].strip(),
                     "resid": int(line[22:26]),
-                    "segment": line[72:76].strip(),
+                    "segment": line[72:76].strip() or "PROT",
                     "x": float(line[30:38]),
                     "y": float(line[38:46]),
                     "z": float(line[46:54]),

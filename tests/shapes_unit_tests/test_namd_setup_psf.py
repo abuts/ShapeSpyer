@@ -395,3 +395,16 @@ def test_write_psf_cmap_does_not_cross_segments(tmp_path):
 
     assert int(psf.split("!NCRTERM:")[0].split()[-1]) == 0
 
+def test_parse_pdb_assigns_default_segment(tmp_path):
+    from scripts.namd_setup_psf import parse_pdb
+
+    pdb_file = tmp_path / "protein.pdb"
+    pdb_file.write_text(
+        "ATOM      1  N   ALA A   1      10.000  11.000  12.000  1.00  0.00           N\n"
+        "END\n"
+    )
+
+    atoms = parse_pdb(str(pdb_file))
+
+    assert len(atoms) == 1
+    assert atoms[0]["segment"] == "PROT"

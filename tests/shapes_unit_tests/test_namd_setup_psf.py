@@ -394,3 +394,4 @@ def test_write_psf_cmap_does_not_cross_segments(tmp_path):
     psf = output.read_text()
 
     assert int(psf.split("!NCRTERM:")[0].split()[-1]) == 0
+

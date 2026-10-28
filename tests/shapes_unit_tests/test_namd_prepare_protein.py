@@ -305,3 +305,62 @@ def test_normalize_charmm36_protein_atom_names():
     # Unaffected atoms retain their original names.
     assert charmm36_atom_name("ARG", "NH1") == "NH1"
     assert charmm36_atom_name("POPC", "H") == "H"
+
+def test_charmm36_arg_methylene_hydrogen_names():
+    from scripts.namd_prepare_protein import charmm36_atom_name
+
+    for group in ("B", "G", "D"):
+        assert charmm36_atom_name("ARG", f"H{group}2") == f"H{group}1"
+        assert charmm36_atom_name("ARG", f"H{group}3") == f"H{group}2"
+
+def test_charmm36_isoleucine_atom_names():
+    from scripts.namd_prepare_protein import charmm36_atom_name
+
+    expected = {
+        "CD1": "CD",
+        "HD11": "HD1",
+        "HD12": "HD2",
+        "HD13": "HD3",
+        "HG12": "HG11",
+        "HG13": "HG12",
+        "HG21": "HG21",
+        "HG22": "HG22",
+        "HG23": "HG23",
+    }
+
+    for original, normalized in expected.items():
+        assert charmm36_atom_name("ILE", original) == normalized
+
+def test_charmm36_methylene_hydrogen_names():
+    from scripts.namd_prepare_protein import charmm36_atom_name
+
+    methylene_groups = {
+        "ASN": ("B",),
+        "ASP": ("B",),
+        "GLN": ("B", "G"),
+        "GLU": ("B", "G"),
+        "LEU": ("B",),
+        "LYS": ("B", "G", "D", "E"),
+        "MET": ("B", "G"),
+        "PHE": ("B",),
+        "PRO": ("B", "G", "D"),
+        "SER": ("B",),
+        "TRP": ("B",),
+        "TYR": ("B",),
+    }
+
+    for residue, groups in methylene_groups.items():
+        for group in groups:
+            assert charmm36_atom_name(residue, f"H{group}2") == f"H{group}1"
+            assert charmm36_atom_name(residue, f"H{group}3") == f"H{group}2"
+
+    # Methyl hydrogens must not be renumbered.
+    for atom_name in ("HB1", "HB2", "HB3"):
+        assert charmm36_atom_name("ALA", atom_name) == atom_name
+
+def test_charmm36_serine_hydroxyl_hydrogen():
+    from scripts.namd_prepare_protein import charmm36_atom_name
+
+    assert charmm36_atom_name("SER", "HG") == "HG1"
+    assert charmm36_atom_name("CYS", "HG1") == "HG1"
+    assert charmm36_atom_name("THR", "HG1") == "HG1"

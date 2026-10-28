@@ -209,6 +209,48 @@ def charmm36_atom_name(
     if resname == "GLY" and atom_name in {"HA2", "HA3"}:
         return {"HA2": "HA1", "HA3": "HA2"}[atom_name]
 
+    # OpenMM numbers methylene hydrogen pairs 2/3;
+    # CHARMM36 numbers these pairs 1/2.
+    methylene_groups = {
+        "ARG": ("B", "G", "D"),
+        "ASN": ("B",),
+        "ASP": ("B",),
+        "GLN": ("B", "G"),
+        "GLU": ("B", "G"),
+        "LEU": ("B",),
+        "LYS": ("B", "G", "D", "E"),
+        "MET": ("B", "G"),
+        "PHE": ("B",),
+        "PRO": ("B", "G", "D"),
+        "SER": ("B",),
+        "TRP": ("B",),
+        "TYR": ("B",),
+    }
+
+    for group in methylene_groups.get(resname, ()):
+        if atom_name in (f"H{group}2", f"H{group}3"):
+            return atom_name[:-1] + str(int(atom_name[-1]) - 1)
+
+
+
+    # OpenMM/PDBFixer and CHARMM36 use different ILE atom names.
+    if resname == "ILE":
+        ile_names = {
+            "CD1": "CD",
+            "HD11": "HD1",
+            "HD12": "HD2",
+            "HD13": "HD3",
+            "HG12": "HG11",
+            "HG13": "HG12",
+        }
+        if atom_name in ile_names:
+            return ile_names[atom_name]
+
+    # CHARMM36 names the serine hydroxyl hydrogen HG1,
+    # whereas OpenMM/PDBFixer uses HG.
+    if resname == "SER" and atom_name == "HG":
+        return "HG1"
+
     if atom_name == "H":
         return "HN"
 

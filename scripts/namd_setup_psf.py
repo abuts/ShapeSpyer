@@ -71,9 +71,28 @@ def parse_args():
     return {"--inp": ns.inp, "--out": ns.out, "-i": ns.inp, "-o": ns.out}
 
 
+from pathlib import Path
+
+
+def get_lipid_residue_names(rtf_file=None):
+    """Return residue names defined in the CHARMM36 lipid topology."""
+    if rtf_file is None:
+        rtf_file = Path("toppar/top_all36_lipid.rtf")
+    names = set()
+    if os.path.isfile(rtf_file):
+        with open(rtf_file) as f:
+            for line in f:
+                parts = line.split()
+                if len(parts) >= 2 and parts[0] == "RESI":
+                    names.add(parts[1])
+    return names
+
+
 @timing
-def parse_pdb(pdb_file: str) -> List[Dict[str, Any]]:
+def parse_pdb(pdb_file: str, lipid_names=None) -> List[Dict[str, Any]]:
     atoms = []
+    if lipid_names is None:
+        lipid_names = get_lipid_residue_names()
     with open(pdb_file, "r") as f:
         for line in f:
             if not (line.startswith("ATOM") or line.startswith("HETATM")):
@@ -84,7 +103,7 @@ def parse_pdb(pdb_file: str) -> List[Dict[str, Any]]:
                     "name": line[12:16].strip(),
                     "resname": line[17:21].strip(),
                     "resid": int(line[22:26]),
-                    "segment": line[72:76].strip() or "PROT",
+                    "segment": line[72:76].strip() or (line[17:21].strip() if line[17:21].strip() in lipid_names else "PROT"),
                     "x": float(line[30:38]),
                     "y": float(line[38:46]),
                     "z": float(line[46:54]),
@@ -193,6 +212,18 @@ def write_psf(
         for res_name, res in residues.items()
         for atom in res["atoms"]
     }
+    protein_resnames = {
+        "ALA", "ARG", "ASN", "ASP", "CYS", "GLN", "GLU",
+        "GLY", "HSD", "HSE", "HSP", "HIS", "ILE", "LEU",
+        "LYS", "MET", "PHE", "PRO", "SER", "THR", "TRP",
+        "TYR", "VAL",
+    }
+    protein_segments = {
+        atom["segment"]
+        for atom in atoms
+        if atom["resname"] in protein_resnames
+    }
+
     if patches:
         segment_residues = defaultdict(list)
         for atom in atoms:
@@ -202,6 +233,8 @@ def write_psf(
                 segment_residues[segment].append(resid)
 
         for segment, resids in segment_residues.items():
+            if segment not in protein_segments:
+                continue
             first_resid = resids[0]
             first_resname = next(
                 atom["resname"]
@@ -330,6 +363,8 @@ def write_psf(
 
         if patches:
             for segment, resids in segment_residues.items():
+                if segment not in protein_segments:
+                    continue
                 first_resid = resids[0]
                 first_resname = next(
                     atom["resname"]
@@ -361,6 +396,8 @@ def write_psf(
 
         if patches and "CTER" in patches:
             for segment, resids in segment_residues.items():
+                if segment not in protein_segments:
+                    continue
                 last_resid = resids[-1]
 
                 for name1, name2 in patches["CTER"]["bonds"]:
@@ -430,6 +467,8 @@ def write_psf(
 
         if patches and "CTER" in patches:
             for segment, resids in segment_residues.items():
+                if segment not in protein_segments:
+                    continue
                 last_resid = resids[-1]
 
                 for improper in patches["CTER"]["impropers"]:
@@ -548,7 +587,8 @@ def main():
     ]
 
     try:
-        atoms = parse_pdb(pdb_file)
+        lipid_names = get_lipid_residue_names(rtf_files[1])
+        atoms = parse_pdb(pdb_file, lipid_names=lipid_names)
         residues, atom_masses, patches = parse_rtf(
             rtf_files, include_patches=True
         )

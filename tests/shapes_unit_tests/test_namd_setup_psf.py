@@ -408,3 +408,74 @@ def test_parse_pdb_assigns_default_segment(tmp_path):
 
     assert len(atoms) == 1
     assert atoms[0]["segment"] == "PROT"
+
+
+
+def test_parse_pdb_infers_lipid_and_protein_segments(tmp_path):
+    from scripts.namd_setup_psf import parse_pdb
+
+    pdb = tmp_path / "mixed.pdb"
+    pdb.write_text(
+        f"{'ATOM':<6}{1:5d} {'N':4s} {'POPC':4s} {1:4d}    "
+        f"{0.0:8.3f}{0.0:8.3f}{0.0:8.3f}\n"
+        f"{'ATOM':<6}{2:5d} {'N':4s} {'ALA':4s} {1:4d}    "
+        f"{1.0:8.3f}{0.0:8.3f}{0.0:8.3f}\n"
+    )
+
+    atoms = parse_pdb(str(pdb))
+
+    assert [atom["segment"] for atom in atoms] == ["POPC", "PROT"]
+
+
+def test_parse_pdb_preserves_explicit_segment(tmp_path):
+    from scripts.namd_setup_psf import parse_pdb
+
+    pdb = tmp_path / "explicit.pdb"
+    line = (
+        f"{'ATOM':<6}{1:5d} {'N':4s} {'POPC':4s} {1:4d}    "
+        f"{0.0:8.3f}{0.0:8.3f}{0.0:8.3f}"
+    )
+    pdb.write_text(line.ljust(72) + "MEMB\n")
+
+    atoms = parse_pdb(str(pdb))
+
+    assert atoms[0]["segment"] == "MEMB"
+
+
+
+def test_terminal_patch_does_not_modify_lipid(tmp_path):
+    atoms = [
+        {"index": 1, "segment": "POPC", "resid": 1,
+         "resname": "POPC", "name": "N"},
+        {"index": 2, "segment": "PROT", "resid": 5,
+         "resname": "ALA", "name": "N"},
+    ]
+    residues = {
+        "POPC": {
+            "atoms": [("N", "NTL", -0.20)],
+            "bonds": [], "impropers": [],
+        },
+        "ALA": {
+            "atoms": [("N", "NH1", -0.47)],
+            "bonds": [], "impropers": [],
+        },
+    }
+    patches = {
+        "NTER": {
+            "atoms": [("N", "NH3", -0.30)],
+            "bonds": [], "impropers": [],
+        },
+    }
+    masses = {"NTL": 14.007, "NH1": 14.007, "NH3": 14.007}
+
+    output = tmp_path / "mixed_terminal.psf"
+    write_psf(str(output), atoms, residues, masses, patches=patches)
+
+    section = output.read_text().split("!NATOM\n", 1)[1].split("!NBOND:", 1)[0]
+    lipid_line = next(line for line in section.splitlines() if "POPC" in line)
+    protein_line = next(line for line in section.splitlines() if "PROT" in line)
+
+    assert "NTL" in lipid_line
+    assert "-0.200000" in lipid_line
+    assert "NH3" in protein_line
+    assert "-0.300000" in protein_line

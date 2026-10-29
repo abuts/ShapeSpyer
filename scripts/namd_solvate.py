@@ -398,6 +398,10 @@ def main(pdb_file=None, topology=None):
     # add ions
     membrane_topology = topology
     charge = get_charge(membrane_topology)
+    if saltconc == 0 and charge == 0:
+        import shutil
+        shutil.copyfile(temp_outfile, outfile)
+
     if saltconc > 0:
         n_cations, n_anions = calculate_n_ions(saltconc, volume)
         if charge == 0:

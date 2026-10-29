@@ -129,7 +129,9 @@ def get_charge(membrane_topology):
     return round(total_charge_membrane)
 
 #@timing  # AB: uncomment for thorough benchmarking only
-def append_water(molecule_added, L, Lx, Ncell, lc, xyz0, outfile, len_pdb):
+def append_water(molecule_added, L, Lx, Ncell, lc, xyz0, outfile, len_pdb, origin=None):
+    if origin is None:
+        origin = np.zeros(3)
     #  Append a water molecule to the input PDB file
     with open ('toppar/singlewat.pdb', 'r') as f:
         lines = f.readlines()
@@ -148,7 +150,7 @@ def append_water(molecule_added, L, Lx, Ncell, lc, xyz0, outfile, len_pdb):
     mol_coord = [atom_data["OH2"][3:6], atom_data["H1"][3:6], atom_data["H2"][3:6]]
     #  Fill the grid with the new water coordinates
     for i in range(len(mol_coord)):
-        num = (mol_coord[i] + 0.5*L) // Lx % Ncell
+        num = (np.asarray(mol_coord[i]) - origin + 0.5*L) // Lx % Ncell
         lc[gridnum2id(num, Ncell)].append(i)
     #  Append water coordinates to the output pdb file
     for atom in atom_data:
@@ -351,6 +353,11 @@ def main(pdb_file=None, topology=None):
     zmax_water_top = max_z + float(zlayer)
     zmin_water_bottom = min_z - float(zlayer)
     L = np.asarray([dimx, dimy, dimz], np.double)
+    origin = np.asarray([
+        (min_x + max_x) / 2,
+        (min_y + max_y) / 2,
+        (min_z + max_z) / 2,
+    ])
     box = L * np.eye(3)
     Ncell = (L // rcut).astype(int)
     lc = {}
@@ -371,29 +378,29 @@ def main(pdb_file=None, topology=None):
     # solvate top layer or monolayer
     molecule_added = 0
     while molecule_added < nmol:
-        xyz0 = np.random.random(3)  * L - 0.5*L
+        xyz0 = (np.random.random(3) - 0.5) * L + origin
         if layer_type == 'bilayer':
             zmax = zmax_water_top
         elif layer_type == 'monolayer':
             zmax = max_z 
         if (xyz0[2] > max_z) and (xyz0[2] < zmax) and (xyz0[0] > min_x) and (xyz0[0] < max_x) and (xyz0[1] < max_y) and( xyz0[1] > min_y):
-            Ncell0 = ((xyz0 + 0.5 * L) // Lx % Ncell).astype(int)
+            Ncell0 = ((xyz0 - origin + 0.5 * L) // Lx % Ncell).astype(int)
             gridnum = gridnum2id(Ncell0, Ncell)
             if len(lc[gridnum])==0:
                 molecule_added = molecule_added + 1
-                append_water(molecule_added, L, Lx, Ncell, lc, xyz0, outfile, len_pdb)
+                append_water(molecule_added, L, Lx, Ncell, lc, xyz0, outfile, len_pdb, origin)
 
     # solvate bilayer's bottom layer
     if layer_type == 'bilayer': 
         molecule_added = nmol
         while molecule_added < 2*nmol:
-            xyz0 = np.random.random(3)  * L - 0.5*L
+            xyz0 = (np.random.random(3) - 0.5) * L + origin
             if (xyz0[2] < min_z) and (xyz0[2] > zmin_water_bottom) and (xyz0[0] > min_x) and (xyz0[0] < max_x) and (xyz0[1] < max_y) and( xyz0[1] > min_y) :
-                Ncell0 = (xyz0 + 0.5*L) // Lx % Ncell
+                Ncell0 = (xyz0 - origin + 0.5*L) // Lx % Ncell
                 gridnum = gridnum2id(Ncell0, Ncell)
                 if len(lc[gridnum])==0:
                     molecule_added = molecule_added + 1
-                    append_water(molecule_added, L, Lx, Ncell, lc, xyz0, outfile, len_pdb)
+                    append_water(molecule_added, L, Lx, Ncell, lc, xyz0, outfile, len_pdb, origin)
 
     # add ions
     membrane_topology = topology

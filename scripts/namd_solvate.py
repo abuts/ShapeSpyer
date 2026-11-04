@@ -65,8 +65,11 @@ import random
 
 # AB: The following import only works upon installing Shapespyer:
 # pip3 install $PATH_TO_shapespyer
+from scipy.spatial import cKDTree
 from shapes.basics.functions import timing
 from shapes.basics.utils import LogConfiguration
+from scripts.namd_setup_psf import get_lipid_residue_names
+
 
 logger = logging.getLogger("__main__")
 
@@ -111,22 +114,41 @@ def gridnum2id(n, Ncell):
 
 #@timing  # AB: uncomment for thorough benchmarking only
 def get_charge(membrane_topology):
-    total_charge_membrane = 0.0
-    try:
-        with open(membrane_topology, 'r') as file:
-            for line in file:
-                if 'NBOND' in line:
-                    break
-                if len(line.split()) > 6 and 'REMARK' not in line:  # Ensure the line has enough columns
-                    columns = line.split()
-                    atom_type = columns[4]
-                    if atom_type != 'TIP3':
-                        partial_charge = float(columns[5])
-                        total_charge_membrane += partial_charge
-                        total_charge_membrane = float("{:.3f}".format(total_charge_membrane))
-    except TypeError:
-        logger.error("Please provide a topology input file")
-    return round(total_charge_membrane)
+    """Calculate net charge from the atom records of a PSF file."""
+    total_charge = 0.0
+
+    with open(membrane_topology, "r") as file:
+        for line in file:
+            if "!NATOM" in line:
+                n_atoms = int(line.split()[0])
+                break
+        else:
+            raise ValueError("PSF file does not contain a !NATOM section")
+
+        for _ in range(n_atoms):
+            columns = next(file).split()
+
+            if len(columns) < 7:
+                raise ValueError("Invalid PSF atom record")
+
+            if len(columns) == 7:
+                # PSF without segment IDs (legacy benchmark format).
+                residue_name = columns[2]
+                partial_charge = float(columns[5])
+            elif len(columns) >= 8:
+                # PSF with segment IDs.
+                residue_name = columns[3]
+                partial_charge = float(columns[6])
+            else:
+                raise ValueError(f"Invalid PSF atom record: {columns}")
+
+            if residue_name != "TIP3":
+                total_charge += partial_charge
+
+    return round(total_charge)
+
+
+
 
 #@timing  # AB: uncomment for thorough benchmarking only
 def append_water(molecule_added, L, Lx, Ncell, lc, xyz0, outfile, len_pdb, origin=None):
@@ -177,6 +199,340 @@ def get_pdb_bounds(pdb_file, layer_type):
                         z_coords.append(float(coords[2])) 
     len_pdb = len(x_coords)
     return min(x_coords), max(x_coords), min(y_coords), max(y_coords), min(z_coords), max(z_coords), x_coords, y_coords, z_coords, len_pdb
+
+def get_lipid_z_bounds(pdb_file, lipid_names):
+    """Return the z-coordinate boundaries of lipid atoms in a PDB."""
+    z_coords = []
+
+    with open(pdb_file, "r") as f:
+        for line in f:
+            if not line.startswith(("ATOM", "HETATM")):
+                continue
+
+            resname = line[17:21].strip()
+
+            if resname in lipid_names:
+                z_coords.append(float(line[46:54]))
+
+    if not z_coords:
+        raise ValueError(
+            f"No recognised lipid residues found in {pdb_file}"
+        )
+
+    return min(z_coords), max(z_coords)
+
+
+def has_protein(pdb_file):
+    """Return True if the PDB contains standard protein residues."""
+    protein_residues = {
+        "ALA", "ARG", "ASN", "ASP", "CYS",
+        "GLN", "GLU", "GLY", "HSD", "HSE",
+        "HSP", "HIS", "ILE", "LEU", "LYS",
+        "MET", "PHE", "PRO", "SER", "THR",
+        "TRP", "TYR", "VAL",
+    }
+
+    with open(pdb_file, "r") as f:
+        for line in f:
+            if line.startswith(("ATOM", "HETATM")):
+                if line[17:21].strip() in protein_residues:
+                    return True
+
+    return False
+
+def get_atom_coordinates(pdb_file):
+    """Return coordinates of all existing atoms for collision detection."""
+    coordinates = []
+
+    with open(pdb_file, "r") as f:
+        for line in f:
+            if not line.startswith(("ATOM", "HETATM")):
+                continue
+
+            coordinates.append([
+                float(line[30:38]),
+                float(line[38:46]),
+                float(line[46:54]),
+            ])
+
+    if not coordinates:
+        raise ValueError(f"No atoms found in {pdb_file}")
+
+    return np.asarray(coordinates, dtype=np.float64)
+
+def append_rotated_water(molecule_added, coordinates, len_pdb):
+    """Append a rotated TIP3 water with numbered water segments."""
+
+    atom_names = ("OH2", "H1", "H2")
+
+    # Maximum 9999 residues per water segment.
+    segment_number = (molecule_added - 1) // 9999 + 1
+    residue_number = (molecule_added - 1) % 9999 + 1
+    segment_id = f"WT{segment_number}"
+
+    if len(segment_id) > 4:
+        raise ValueError("Water segment ID exceeds PDB field width")
+
+    with open("solvated.pdb", "a") as output:
+        for atom_offset, (atom_name, xyz) in enumerate(
+            zip(atom_names, coordinates)
+        ):
+            atom_index = (
+                len_pdb + 3 * (molecule_added - 1) + atom_offset + 1
+            )
+
+            if atom_index > 99999:
+                raise ValueError(
+                    "Atom serial exceeds standard PDB limit of 99999"
+                )
+
+            line = (
+                f"ATOM  {atom_index:5d} "
+                f"{atom_name:4s} "
+                f"{'TIP3':4s} "
+                f"{residue_number:4d}    "
+                f"{xyz[0]:8.3f}{xyz[1]:8.3f}{xyz[2]:8.3f}"
+                f"{0.00:6.2f}{0.00:6.2f}"
+                f"      {segment_id:<4s}"
+            )
+
+            output.write(line + "\n")
+
+
+def get_rotated_water_coordinates(oxygen_position, template_coords, rng):
+    """Place a randomly oriented rigid water molecule at an oxygen position."""
+    rotation = random_water_orientation(rng)
+
+    # Keep the oxygen at the requested position.
+    relative_coords = template_coords - template_coords[0]
+
+    return relative_coords @ rotation.T + np.asarray(oxygen_position)
+
+def random_water_orientation(rng):
+    """Generate a uniformly random 3D rotation matrix."""
+    q = rng.normal(size=4)
+    q /= np.linalg.norm(q)
+
+    w, x, y, z = q
+
+    return np.array([
+        [1 - 2*(y*y + z*z), 2*(x*y - z*w), 2*(x*z + y*w)],
+        [2*(x*y + z*w), 1 - 2*(x*x + z*z), 2*(y*z - x*w)],
+        [2*(x*z - y*w), 2*(y*z + x*w), 1 - 2*(x*x + y*y)],
+    ])
+
+
+def solvate_protein_bilayer(
+    pdb_file, lipid_names, zlayer, outfile, len_pdb,
+    min_x, max_x, min_y, max_y, min_z, max_z,
+    L, Lx, Ncell, lc, origin,
+    exclusion_distance=2.5,
+):
+    """Place water around a protein-containing lipid bilayer."""
+
+    lipid_min_z, lipid_max_z = get_lipid_z_bounds(
+        pdb_file, lipid_names
+    )
+
+ #   atom_tree = cKDTree(get_atom_coordinates(pdb_file))
+    # Build a periodic KD-tree using the simulation box dimensions.
+    box_lower = np.asarray(origin) - np.asarray(L) / 2.0
+    atom_coords = get_atom_coordinates(pdb_file)
+
+    # Periodic in X/Y, nonperiodic in Z during initial hydration.
+    tree_box = np.array([L[0], L[1], 1.0e6])
+
+    wrapped_atoms = atom_coords - box_lower
+    wrapped_atoms[:, :2] %= L[:2]
+    wrapped_atoms[:, 2] += 5.0e5
+
+    atom_tree = cKDTree(wrapped_atoms, boxsize=tree_box)
+
+    def tree_coordinates(coords):
+        """Convert coordinates for the XY-periodic KD-tree."""
+        xyz = np.asarray(coords, dtype=float).copy()
+        xyz -= box_lower
+        xyz[..., :2] %= L[:2]
+        xyz[..., 2] += 5.0e5
+        return xyz
+
+    # Load the TIP3 geometry once for protein-aware water placement.
+    template_atoms = {}
+
+    with open("toppar/singlewat.pdb") as template_file:
+        for line in template_file:
+            if line.startswith(("ATOM", "HETATM")):
+                atom_name = line[12:16].strip()
+                template_atoms[atom_name] = np.array([
+                    float(line[30:38]),
+                    float(line[38:46]),
+                    float(line[46:54]),
+                ])
+
+    template_coords = np.array([
+        template_atoms[name] for name in ("OH2", "H1", "H2")
+    ])
+
+
+
+    # Water can occupy regions beyond the lipid surfaces,
+    # including the space alongside protruding protein atoms.
+    top_start = lipid_max_z
+    bottom_end = lipid_min_z
+
+    top_limit = max_z + float(zlayer)
+    bottom_limit = min_z - float(zlayer)
+
+    area = (max_x - min_x) * (max_y - min_y)
+    rho = 0.0334
+
+    # Estimate solvent-accessible volume using Monte Carlo sampling.
+    # Use a local RNG to avoid affecting the existing solvation random state.
+    rng = np.random.default_rng(42)
+    n_samples = 20000
+
+    def estimate_water_target(lower_z, upper_z):
+        samples = rng.uniform(
+            [min_x, min_y, lower_z],
+            [max_x, max_y, upper_z],
+            size=(n_samples, 3),
+        )
+
+        distances, _ = atom_tree.query(tree_coordinates(samples))
+        accessible_fraction = np.mean(
+            distances >= exclusion_distance
+        )
+
+        geometric_volume = area * (upper_z - lower_z)
+        accessible_volume = geometric_volume * accessible_fraction
+
+        return round(rho * accessible_volume)
+
+    target_top = estimate_water_target(top_start, top_limit)
+    target_bottom = estimate_water_target(bottom_limit, bottom_end)
+
+
+    print(
+        f"Protein-aware solvation: "
+        f"lipid z-bounds=({lipid_min_z:.2f}, {lipid_max_z:.2f}) Å, "
+        f"structure z-bounds=({min_z:.2f}, {max_z:.2f}) Å"
+)
+    print(
+        f"Hydration regions: "
+        f"bottom=({bottom_limit:.2f}, {bottom_end:.2f}) Å, "
+        f"top=({top_start:.2f}, {top_limit:.2f}) Å"
+)
+    print(
+        f"Water targets: bottom={target_bottom}, "
+        f"top={target_top}, total={target_bottom + target_top}"
+    )
+
+    print(
+        f"Box dimensions: L={L}, "
+        f"XY area={area:.2f} Å²"
+    )
+    print(
+        f"Geometric hydration volumes: "
+        f"bottom={area * (bottom_end - bottom_limit):.1f} Å³, "
+        f"top={area * (top_limit - top_start):.1f} Å³"
+    )
+
+    print(f"Box origin: {origin}")
+    print(f"Periodic box lower corner: {box_lower}")
+    print(f"Periodic box upper corner: {box_lower + L}")
+
+    placed_oxygens = []
+    water_tree = None
+    tree_size = 0
+    rebuild_interval = 100
+    molecule_added = 0
+
+    for lower_z, upper_z, target in (
+        (top_start, top_limit, target_top),
+        (bottom_limit, bottom_end, target_bottom),
+    ):
+        placed = 0
+        attempts = 0
+        max_attempts = max(1000, target * 100)
+
+        while placed < target and attempts < max_attempts:
+            attempts += 1
+
+            xyz0 = np.array([
+                np.random.uniform(min_x, max_x),
+                np.random.uniform(min_y, max_y),
+                np.random.uniform(lower_z, upper_z),
+            ])
+
+            # Reject overlap with existing protein/lipid atoms.
+            if atom_tree.query(tree_coordinates(xyz0))[0] < exclusion_distance:
+                continue
+
+            # Generate a random orientation for the candidate TIP3 water.
+            rotated_coords = get_rotated_water_coordinates(
+                xyz0, template_coords, rng
+            )
+
+            # Check all three TIP3 atoms against the existing structure.
+            # Use a separate hydrogen threshold because hydrogen contacts
+            # can be shorter than heavy-atom contacts.
+
+            atom_distances, _ = atom_tree.query(
+                tree_coordinates(rotated_coords)
+            )
+            if atom_distances[0] < exclusion_distance:
+                continue
+
+            if np.any(atom_distances[1:] < 2.0):
+                continue
+
+            # Reject overlap with previously placed waters.
+            # Check oxygen–oxygen distances across periodic boundaries.
+            # Full XYZ periodic coordinates for water-water interactions.
+            wrapped_xyz0 = (xyz0 - box_lower) % L
+
+            if water_tree is not None:
+                if water_tree.query(wrapped_xyz0)[0] < exclusion_distance:
+                   continue
+
+            if tree_size < len(placed_oxygens):
+                recent_waters = np.asarray(placed_oxygens[tree_size:])
+                delta = recent_waters - wrapped_xyz0
+
+                # Minimum-image convention in X/Y only.
+                delta -= L * np.round(delta / L)
+                distances = np.linalg.norm(delta, axis=1)
+
+                if np.any(distances < exclusion_distance):
+                    continue
+
+            molecule_added += 1
+            placed += 1
+
+            # preserve collision checks against all previously placed waters while avoiding a full distance calculation for every candidate
+            placed_oxygens.append(wrapped_xyz0.copy())
+            if len(placed_oxygens) - tree_size >= rebuild_interval:
+                water_tree = cKDTree(
+                    np.asarray(placed_oxygens),
+                    boxsize=L,
+                )
+                tree_size = len(placed_oxygens)
+
+            append_rotated_water(
+                molecule_added,
+                rotated_coords,
+                len_pdb,
+            )
+
+        if placed < target:
+            logger.warning(
+                "Protein-aware solvation placed %d/%d waters "
+                "in z-range %.2f to %.2f Å",
+                placed, target, lower_z, upper_z,
+            )
+
+    return molecule_added
+
 
 #@timing  # AB: uncomment for thorough benchmarking only
 def calculate_n_ions(saltconc, volume):
@@ -334,6 +690,8 @@ def main(pdb_file=None, topology=None):
     pdb_file = file_map.get('pdb')
     topology = file_map.get('psf')
     layer_type = args["--layer_type"]
+    # Activate protein-aware solvation only for protein-containing bilayers.
+    protein_aware = layer_type == "bilayer" and has_protein(pdb_file)
     outfile = args["--out"]
     zlayer = args["--zlayer"]
     saltconc = float(args["--saltconc"])
@@ -369,45 +727,87 @@ def main(pdb_file=None, topology=None):
         lc[i] = []
     Lx = L / Ncell
     # rewrite membrane coordinates to output files
-    with open (pdb_file, 'r') as f:
+    if protein_aware:
+        lipid_names = get_lipid_residue_names(
+           "toppar/top_all36_lipid.rtf"
+        )
+
+    with open(pdb_file, "r") as f, open(temp_outfile, "w") as g:
         for line in f:
-            tmp_line = line.strip('\n')
-            with open (temp_outfile, 'a') as g:
-                g.write(tmp_line + "  0.00  0.00      M   " + "\n" )
+            if protein_aware and line.startswith(("ATOM  ", "HETATM")):
+                resname = line[17:21].strip()
+                segid = "POPC" if resname in lipid_names else "PROT"
 
-    # solvate top layer or monolayer
-    molecule_added = 0
-    while molecule_added < nmol:
-        xyz0 = (np.random.random(3) - 0.5) * L + origin
-        if layer_type == 'bilayer':
-            zmax = zmax_water_top
-        elif layer_type == 'monolayer':
-            zmax = max_z 
-        if (xyz0[2] > max_z) and (xyz0[2] < zmax) and (xyz0[0] > min_x) and (xyz0[0] < max_x) and (xyz0[1] < max_y) and( xyz0[1] > min_y):
-            Ncell0 = ((xyz0 - origin + 0.5 * L) // Lx % Ncell).astype(int)
-            gridnum = gridnum2id(Ncell0, Ncell)
-            if len(lc[gridnum])==0:
-                molecule_added = molecule_added + 1
-                append_water(molecule_added, L, Lx, Ncell, lc, xyz0, outfile, len_pdb, origin)
+                # Preserve atom coordinates and place SEGID in columns 73–76.
+                clean_line = line.rstrip("\n")
 
-    # solvate bilayer's bottom layer
-    if layer_type == 'bilayer': 
-        molecule_added = nmol
-        while molecule_added < 2*nmol:
+                g.write(
+                    f"{clean_line[:66]:66s}"
+                    f"{'':6s}"
+                    f"{segid:<4s}"
+                    f"{clean_line[76:].rstrip()}\n"
+                      )
+            elif protein_aware:
+                g.write(line)
+            else:
+                # Preserve existing lipid-only behaviour.
+                tmp_line = line.rstrip("\n")
+                g.write(tmp_line + "  0.00  0.00      M   \n")
+
+    # Use the independent protein-aware procedure when appropriate.
+    if protein_aware:
+ #       lipid_names = get_lipid_residue_names(
+ #           "toppar/top_all36_lipid.rtf"
+ #       )
+        molecule_added = solvate_protein_bilayer(
+            pdb_file, lipid_names, zlayer, outfile, len_pdb,
+            min_x, max_x, min_y, max_y, min_z, max_z,
+            L, Lx, Ncell, lc, origin,
+        )
+    else:
+        # Original lipid-only and monolayer solvation.
+        molecule_added = 0
+        while molecule_added < nmol:
+
             xyz0 = (np.random.random(3) - 0.5) * L + origin
-            if (xyz0[2] < min_z) and (xyz0[2] > zmin_water_bottom) and (xyz0[0] > min_x) and (xyz0[0] < max_x) and (xyz0[1] < max_y) and( xyz0[1] > min_y) :
-                Ncell0 = (xyz0 - origin + 0.5*L) // Lx % Ncell
+            if layer_type == 'bilayer':
+                zmax = zmax_water_top
+            elif layer_type == 'monolayer':
+                zmax = max_z
+            if (xyz0[2] > max_z) and (xyz0[2] < zmax) and (xyz0[0] > min_x) and (xyz0[0] < max_x) and (xyz0[1] < max_y) and( xyz0[1] > min_y):
+                Ncell0 = ((xyz0 - origin + 0.5 * L) // Lx % Ncell).astype(int)
                 gridnum = gridnum2id(Ncell0, Ncell)
                 if len(lc[gridnum])==0:
                     molecule_added = molecule_added + 1
                     append_water(molecule_added, L, Lx, Ncell, lc, xyz0, outfile, len_pdb, origin)
 
+        # solvate bilayer's bottom layer
+        if layer_type == 'bilayer':
+            molecule_added = nmol
+            while molecule_added < 2*nmol:
+                xyz0 = (np.random.random(3) - 0.5) * L + origin
+                if (xyz0[2] < min_z) and (xyz0[2] > zmin_water_bottom) and (xyz0[0] > min_x) and (xyz0[0] < max_x) and (xyz0[1] < max_y) and( xyz0[1] > min_y) :
+                    Ncell0 = (xyz0 - origin + 0.5*L) // Lx % Ncell
+                    gridnum = gridnum2id(Ncell0, Ncell)
+                    if len(lc[gridnum])==0:
+                        molecule_added = molecule_added + 1
+                        append_water(molecule_added, L, Lx, Ncell, lc, xyz0, outfile, len_pdb, origin)
+
     # add ions
     membrane_topology = topology
     charge = get_charge(membrane_topology)
+
     if saltconc == 0 and charge == 0:
         import shutil
+#        if protein_aware:
+#            shutil.copyfile(temp_outfile, outfile)
+#            with open("solvated.pdb", "r") as waters:
+#                with open(outfile, "a") as output:
+#                    for line in waters:
+#                        output.write(line)
+#        else:
         shutil.copyfile(temp_outfile, outfile)
+
 
     if saltconc > 0:
         n_cations, n_anions = calculate_n_ions(saltconc, volume)

@@ -59,7 +59,7 @@ shapes:
   before_script:
     - git sparse-checkout set shapes scripts
   script:
-    - uv sync
+    - uv sync --extra protein
     - PATH=/root/.local/bin:$PATH
     - uv tool install . --force
     - env 2>&1 > build.log

@@ -422,7 +422,7 @@ def test_parse_pdb_infers_lipid_and_protein_segments(tmp_path):
         f"{1.0:8.3f}{0.0:8.3f}{0.0:8.3f}\n"
     )
 
-    atoms = parse_pdb(str(pdb))
+    atoms = parse_pdb(str(pdb), lipid_names={"POPC"})
 
     assert [atom["segment"] for atom in atoms] == ["POPC", "PROT"]
 

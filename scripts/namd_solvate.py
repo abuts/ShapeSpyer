@@ -70,7 +70,7 @@ from scipy.spatial import cKDTree
 from shapes.basics.functions import timing
 from shapes.basics.utils import LogConfiguration
 from scripts.namd_setup_psf import get_lipid_residue_names
-
+from scripts.namd_resources import find_namd_resource
 
 logger = logging.getLogger("__main__")
 
@@ -156,7 +156,7 @@ def append_water(molecule_added, L, Lx, Ncell, lc, xyz0, outfile, len_pdb, origi
     if origin is None:
         origin = np.zeros(3)
     #  Append a water molecule to the input PDB file
-    with open ('toppar/singlewat.pdb', 'r') as f:
+    with open(find_namd_resource("singlewat.pdb"), "r") as f:
         lines = f.readlines()
         atom_data = {"OH2": None, "H1": None, "H2": None}
     for line in lines:
@@ -359,8 +359,7 @@ def solvate_protein_bilayer(
 
     # Load the TIP3 geometry once for protein-aware water placement.
     template_atoms = {}
-
-    with open("toppar/singlewat.pdb") as template_file:
+    with open(find_namd_resource("singlewat.pdb")) as template_file:
         for line in template_file:
             if line.startswith(("ATOM", "HETATM")):
                 atom_name = line[12:16].strip()
@@ -729,11 +728,8 @@ def main(pdb_file=None, topology=None):
     Lx = L / Ncell
     # rewrite membrane coordinates to output files
     if protein_aware:
-        lipid_topology = (
-            Path(__file__).resolve().parent.parent
-            / "bench/NAMD/toppar/top_all36_lipid.rtf"
-        )
-        lipid_names = get_lipid_residue_names(str(lipid_topology))
+        lipid_topology = find_namd_resource("top_all36_lipid.rtf")
+        lipid_names = get_lipid_residue_names(lipid_topology)
 
     with open(pdb_file, "r") as f, open(temp_outfile, "w") as g:
         for line in f:

@@ -53,6 +53,7 @@ from collections import defaultdict
 # pip3 install $PATH_TO_shapespyer
 from shapes.basics.functions import timing
 from shapes.basics.utils import LogConfiguration
+from scripts.namd_resources import find_namd_resource
 
 logger = logging.getLogger("__main__")
 
@@ -73,19 +74,22 @@ def parse_args():
 
 from pathlib import Path
 
-
 def get_lipid_residue_names(rtf_file=None):
     """Return residue names defined in the CHARMM36 lipid topology."""
+
     if rtf_file is None:
-        rtf_file = Path("toppar/top_all36_lipid.rtf")
+        rtf_file = find_namd_resource("top_all36_lipid.rtf")
+
     names = set()
-    if os.path.isfile(rtf_file):
-        with open(rtf_file) as f:
-            for line in f:
-                parts = line.split()
-                if len(parts) >= 2 and parts[0] == "RESI":
-                    names.add(parts[1])
+
+    with open(rtf_file) as f:
+        for line in f:
+            parts = line.split()
+            if len(parts) >= 2 and parts[0] == "RESI":
+                names.add(parts[1])
+
     return names
+
 
 
 @timing
@@ -579,24 +583,32 @@ def main():
         logger.error("Cannot open/find PDB file")
         return
 
-    rtf_files = [
-    "toppar/top_all36_prot.rtf",
-    "toppar/top_all36_lipid.rtf",
-    "toppar/top_all36_water_ions.rtf",
-    "toppar/top_all36_cgenff.rtf",
-    ]
-
     try:
+        rtf_files = [
+            str(find_namd_resource(name))
+            for name in (
+                "top_all36_prot.rtf",
+                "top_all36_lipid.rtf",
+                "top_all36_water_ions.rtf",
+                "top_all36_cgenff.rtf",
+            )
+        ]
+
         lipid_names = get_lipid_residue_names(rtf_files[1])
         atoms = parse_pdb(pdb_file, lipid_names=lipid_names)
+
         residues, atom_masses, patches = parse_rtf(
             rtf_files, include_patches=True
         )
-        write_psf(psf_file, atoms, residues, atom_masses, patches=patches)
 
-    except TypeError:
+        write_psf(
+            psf_file, atoms, residues, atom_masses, patches=patches
+        )
+
+    except (TypeError, FileNotFoundError):
         logger.exception("PSF generation failed")
         raise
+
 # end of main()
 
 if __name__ == "__main__":

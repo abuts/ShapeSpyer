@@ -58,6 +58,7 @@ __author__ = "Andrey Brukhno"
 __version__ = "0.2.3 (Beta)"
 
 import math, os
+from pathlib import Path
 import logging
 import argparse
 import numpy as np
@@ -728,9 +729,11 @@ def main(pdb_file=None, topology=None):
     Lx = L / Ncell
     # rewrite membrane coordinates to output files
     if protein_aware:
-        lipid_names = get_lipid_residue_names(
-           "toppar/top_all36_lipid.rtf"
+        lipid_topology = (
+            Path(__file__).resolve().parent.parent
+            / "bench/NAMD/toppar/top_all36_lipid.rtf"
         )
+        lipid_names = get_lipid_residue_names(str(lipid_topology))
 
     with open(pdb_file, "r") as f, open(temp_outfile, "w") as g:
         for line in f:

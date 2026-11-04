@@ -72,7 +72,7 @@ def test_reconstruct_missing_lysine_atom(tmp_path):
     from pdbfixer import PDBFixer
     from openmm import unit
 
-    source = Path("examples/workshops/bacteriorhodopsin_protein.pdb")
+    source = Path("tests/fixtures/proteins/bacteriorhodopsin_protein.pdb")
     original = source.read_text()
 
     # Remove NZ from LYS 30 in a temporary copy only.
@@ -160,7 +160,7 @@ def test_add_protein_hydrogens_to_bacteriorhodopsin():
         add_protein_hydrogens,
     )
 
-    source = Path("examples/workshops/bacteriorhodopsin_protein.pdb")
+    source = Path("tests/fixtures/proteins/bacteriorhodopsin_protein.pdb")
     fixer = PDBFixer(filename=str(source))
 
     fixer.findMissingResidues()
@@ -239,7 +239,7 @@ def test_prepare_protein_end_to_end(tmp_path):
 
     from scripts.namd_prepare_protein import prepare_protein
 
-    source = Path("examples/workshops/bacteriorhodopsin_protein.pdb")
+    source = Path("tests/fixtures/proteins/bacteriorhodopsin_protein.pdb")
     original_content = source.read_bytes()
     output = tmp_path / "prepared_bacteriorhodopsin.pdb"
 

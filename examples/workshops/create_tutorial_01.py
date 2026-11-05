@@ -34,6 +34,58 @@ By the end of this tutorial, you will be able to:
 """)
 
 markdown("""
+## Environment setup
+
+This tutorial can run locally or in Google Colab.
+
+**Google Colab:** Run the setup cell below to install Shapespyer
+and download the POPC molecular template.
+
+**Local Jupyter:** Use your existing Shapespyer environment and
+run the notebook from `examples/workshops/`.
+""")
+
+code("""
+import sys
+import subprocess
+from pathlib import Path
+from urllib.request import urlretrieve
+
+IN_COLAB = "google.colab" in sys.modules
+
+if IN_COLAB:
+    print("Google Colab detected. Installing Shapespyer...")
+
+    subprocess.check_call([
+        sys.executable, "-m", "pip", "install",
+        "git+https://gitlab.com/simnavi/shapespyer.git@workshop-tutorials",
+        "nglview", "ipywidgets"
+    ])
+
+    # Enable Colab's custom widget manager for NGLView.
+    from google.colab import output
+    output.enable_custom_widget_manager()
+
+    Path("inputs").mkdir(exist_ok=True)
+
+    popc_url = (
+        "https://gitlab.com/simnavi/shapespyer/-/raw/"
+        "workshop-tutorials/examples/workshops/inputs/POPC.pdb"
+    )
+
+    urlretrieve(popc_url, "inputs/POPC.pdb")
+
+else:
+    print("Local Jupyter environment detected.")
+
+assert Path("inputs/POPC.pdb").is_file(), (
+    "POPC.pdb not found. Check the workshop input directory."
+)
+
+print("Workshop environment ready.")
+""")
+
+markdown("""
 ## 1. Introduction
 
 POPC (1-palmitoyl-2-oleoyl-sn-glycero-3-phosphocholine) is a

@@ -83,30 +83,25 @@ import nglview as nv
 import numpy as np
 import matplotlib.pyplot as plt
 
+# Reuse the POPC bilayer generated in Tutorial 01.
 input_pdb = Path("outputs/tutorial_01/config_POPC_bilayer_ns10_zs0A.pdb")
-output_dir = Path("outputs/tutorial_02")
-output_dir.mkdir(parents=True, exist_ok=True)
-
-# Reuse the CHARMM topology and parameter files from the existing example.
-toppar_source = Path("../NAMD_POPC_Bilayer/toppar").resolve()
-toppar_link = Path("toppar")
-
-assert toppar_source.is_dir(), "CHARMM topology directory not found."
-
-if not toppar_link.exists() and not toppar_link.is_symlink():
-    toppar_link.symlink_to(toppar_source, target_is_directory=True)
-
-assert toppar_link.is_dir(), "The toppar directory is unavailable."
 
 assert input_pdb.is_file(), (
-    "Tutorial 1 bilayer not found. Please complete Tutorial 1 first."
+    "The POPC bilayer from Tutorial 01 was not found. "
+    "Please complete Tutorial 01 in the same Colab runtime "
+    "before starting Tutorial 02."
 )
+
+output_dir = Path("outputs/tutorial_02")
+output_dir.mkdir(parents=True, exist_ok=True)
 
 bilayer_pdb = output_dir / input_pdb.name
 shutil.copy2(input_pdb, bilayer_pdb)
 
-print(f"Input structure: {bilayer_pdb}")
+print("Using the bilayer generated in Tutorial 01:")
+print(bilayer_pdb)
 """)
+
 
 markdown("""
 ### Generate the PSF
@@ -241,21 +236,57 @@ simulation results in the following sections.
 """)
 
 code("""
-from shutil import copy2
+from pathlib import Path
+from urllib.request import urlretrieve
 
-# The configuration generator searches for templates in the working directory.
-template_dir = Path("../NAMD_POPC_Bilayer/inp")
+# Download the CHARMM parameter files required by NAMD.
+toppar_dir = Path("toppar")
+toppar_dir.mkdir(exist_ok=True)
 
-for filename in (
+parameter_base_url = (
+    "https://gitlab.com/simnavi/shapespyer/-/raw/"
+    "workshop-tutorials/examples/workshops/toppar/"
+)
+
+parameter_files = (
+    "par_all36_lipid.prm",
+    "par_all36_prot.prm",
+    "par_all27_prot_na.prm",
+)
+
+for filename in parameter_files:
+    destination = toppar_dir / filename
+
+    if not destination.is_file():
+        urlretrieve(parameter_base_url + filename, destination)
+
+    assert destination.is_file() and destination.stat().st_size > 0, (
+        f"Missing or empty CHARMM parameter file: {destination}"
+    )
+    print(f"Ready: {destination}")
+
+# Download NAMD configuration templates for Colab.
+template_base_url = (
+    "https://gitlab.com/simnavi/shapespyer/-/raw/"
+    "workshop-tutorials/examples/NAMD_POPC_Bilayer/inp/"
+)
+
+template_files = (
     "min_template.conf",
     "equil_template.conf",
     "prod_template.conf",
-):
-    source = template_dir / filename
-    assert source.is_file(), f"Missing NAMD template: {source}"
-    copy2(source, Path(filename))
+)
 
-print("NAMD configuration templates are ready.")
+for filename in template_files:
+    destination = Path(filename)
+
+    if not destination.is_file():
+        urlretrieve(template_base_url + filename, destination)
+
+    assert destination.is_file() and destination.stat().st_size > 0, (
+        f"Missing or empty NAMD template: {destination}"
+    )
+    print(f"Ready: {destination}")
 """)
 
 markdown("""
@@ -277,61 +308,189 @@ for filename in ("POPC_min.conf", "POPC_equil.conf", "POPC_prod.conf"):
     print(f"Generated: {config}")
 """)
 
-
-
 markdown("""
-## 6. Running the NAMD simulation (optional)
+### Prepare the short demonstration minimisation
 
-The three configuration files generated in Section 5 can be used to
-run a complete NAMD simulation workflow.
+We will run **100 minimisation steps** to demonstrate how NAMD works.
 
-**You do not need to install or run NAMD for this workshop.**
-The commands below are provided for reference only.
+This is not sufficient to relax the membrane fully. Longer minimisation,
+equilibration and production results will be provided separately.
 
-If NAMD is installed, open a terminal in the `examples/workshops`
-directory and run the following commands **in sequence**.
-
-### Step 1 — Energy minimisation
-
-```bash
-namd2 +p4 outputs/tutorial_02/POPC_min.conf
-```
-
-This relaxes the initial solvated structure and generates restart files
-containing coordinates, velocities and periodic-cell information.
-
-### Step 2 — Equilibration
-
-```bash
-namd2 +p4 outputs/tutorial_02/POPC_equil.conf
-```
-
-Equilibration reads the minimisation restart files and allows the
-membrane, water and ions to evolve under the specified conditions.
-
-### Step 3 — Production
-
-```bash
-namd2 +p4 outputs/tutorial_02/POPC_prod.conf
-```
-
-Production continues from the equilibration restart files and
-generates a trajectory for subsequent analysis.
-
-### Important considerations
-
-- The commands must be run in the order shown.
-- `+p4` requests four CPU threads; adjust this for your machine.
-- The short simulation lengths used here are for demonstration only.
-- Scientifically meaningful membrane simulations require substantially
-  longer equilibration and production runs, with appropriate validation.
-
-**For the remainder of this workshop, we will use an existing POPC
-simulation supplied with Shapespyer.** This allows everyone to explore
-trajectory visualisation and analysis without waiting for MD simulations.
+We use a different output prefix (`POPC_demo_min`) so the demonstration
+cannot overwrite the reference simulation results.
 """)
 
+code("""
+from pathlib import Path
 
+original_config = output_dir / "POPC_min.conf"
+demo_config = output_dir / "POPC_demo_min.conf"
+
+content = original_config.read_text()
+
+# NAMD needs paths that resolve correctly in the Colab environment.
+content = content.replace(
+    "outputs/tutorial_02/",
+    str(output_dir.resolve()) + "/"
+)
+content = content.replace(
+    "toppar/",
+    str(Path("toppar").resolve()) + "/"
+)
+
+# Give the demonstration its own output files.
+lines = content.splitlines()
+lines = [
+    f"outputName {output_dir.resolve() / 'POPC_demo_min'}"
+    if line.lstrip().startswith("outputName")
+    else line
+    for line in lines
+]
+
+demo_config.write_text("\\n".join(lines) + "\\n")
+
+print(f"Demonstration configuration: {demo_config}")
+print(f"Output prefix: {output_dir.resolve() / 'POPC_demo_min'}")
+""")
+
+markdown("""
+## 6. Optional: Run a short NAMD energy minimisation
+
+This optional exercise demonstrates 100 steps of energy minimisation
+using NAMD 3.
+
+**The default workshop does not require NAMD.** You can run all cells
+and continue to Sections 7 and 8 using the precomputed trajectory.
+
+100 minimisation steps are for demonstration only and are not
+sufficient for production-quality molecular dynamics.
+
+### Download and install your own NAMD copy
+
+To run the optional minimisation in Google Colab:
+
+1. Visit the [official NAMD website](https://www.ks.uiuc.edu/Research/namd/).
+2. Register and follow the official download instructions.
+3. Download **NAMD 3.0.2, Linux x86-64 multicore**.
+4. Save `NAMD_3.0.2_Linux-x86_64-multicore.tar.gz`
+   on your computer.
+5. In Colab, open the **Files** panel on the left.
+6. Right-click the `/content` folder and select **Upload**.
+7. Upload the downloaded `.tar.gz` archive.
+8. Change `RUN_NAMD = False` to `RUN_NAMD = True` below.
+9. Run the installation cell and then the minimisation cell.
+
+The installation cell extracts the archive into `/content`
+and locates the `namd3` executable automatically.
+
+For simulations on your own computer, obtain the appropriate
+NAMD distribution for your operating system and architecture.
+
+NAMD is distributed separately from Shapespyer.
+""")
+
+code("""
+from pathlib import Path
+import tarfile
+
+# Enable only if you have downloaded and uploaded NAMD.
+RUN_NAMD = False
+
+namd_exe = None
+
+if RUN_NAMD:
+    archive = Path(
+        "/content/NAMD_3.0.2_Linux-x86_64-multicore.tar.gz"
+    )
+    namd_exe = Path(
+        "/content/NAMD_3.0.2_Linux-x86_64-multicore/namd3"
+    )
+
+    if not namd_exe.is_file():
+        assert archive.is_file(), (
+            f"Missing NAMD archive: {archive}. "
+            "Download it from the official website and "
+            "upload it to /content."
+        )
+
+        print("Extracting NAMD...")
+        with tarfile.open(archive, "r:gz") as tar:
+            tar.extractall(path="/content", filter="data")
+
+    assert namd_exe.is_file(), (
+        f"NAMD executable not found: {namd_exe}"
+    )
+    print(f"NAMD executable: {namd_exe}")
+else:
+    print("Optional NAMD installation skipped.")
+    print("You can continue directly to Section 7.")
+""")
+
+markdown("""
+### Optional: Run the 100-step minimisation
+
+If `RUN_NAMD = True`, the following cell runs the demonstration
+using `POPC_demo_min.conf`, prepared in Section 5.
+
+The simulation takes approximately two minutes on a typical
+Colab CPU runtime, although execution time may vary.
+
+Its output prefix is `POPC_demo_min`, so it will not overwrite
+the precomputed reference simulation.
+
+If `RUN_NAMD = False`, the cell skips the simulation automatically.
+""")
+
+code("""
+import subprocess
+
+if RUN_NAMD:
+    assert namd_exe is not None and namd_exe.is_file(), (
+        "NAMD is not installed. Run the preceding installation cell."
+    )
+
+    config = output_dir / "POPC_demo_min.conf"
+    log_file = output_dir / "POPC_demo_min.log"
+
+    with log_file.open("w") as log:
+        result = subprocess.run(
+            [str(namd_exe), "+p2", str(config)],
+            stdout=log,
+            stderr=subprocess.STDOUT,
+            text=True,
+            timeout=600,
+        )
+
+    print("NAMD return code:", result.returncode)
+    print("\\nLast 20 lines of the log:")
+    print("\\n".join(
+        log_file.read_text(errors="replace").splitlines()[-20:]
+    ))
+
+    assert result.returncode == 0, (
+        f"NAMD minimisation failed. Inspect {log_file}"
+    )
+else:
+    print("NAMD minimisation skipped (optional exercise).")
+    print("Continue to Section 7 for trajectory analysis.")
+""")
+
+markdown("""
+### What did we obtain?
+
+NAMD writes several files containing the minimised coordinates,
+velocities and simulation-cell information.
+
+These files can be used to restart a simulation, but the structure
+is **not yet sufficiently minimised for production dynamics**.
+
+In a complete simulation workflow, we would continue with longer
+minimisation, equilibration and production runs.
+
+For the remainder of this workshop, we will use a precomputed
+POPC trajectory so that everyone can explore trajectory analysis
+without waiting for a full molecular dynamics simulation.
+""")
 
 markdown("""
 ## 7. Visualise a precomputed POPC trajectory
@@ -356,13 +515,41 @@ We use MDTraj to read the trajectory and NGLView to visualise it.
 """)
 
 code("""
+from pathlib import Path
+from urllib.request import urlretrieve
+
+reference_dir = Path("outputs/tutorial_02/reference")
+reference_dir.mkdir(parents=True, exist_ok=True)
+
+reference_base_url = (
+    "https://gitlab.com/simnavi/shapespyer/-/raw/"
+    "workshop-tutorials/examples/workshops/reference/"
+)
+
+for filename in (
+    "POPC_reference.pdb",
+    "POPC_reference.psf",
+    "POPC_reference_prod.dcd",
+):
+    destination = reference_dir / filename
+
+    if not destination.is_file():
+        print(f"Downloading {filename}...")
+        urlretrieve(reference_base_url + filename, destination)
+
+    assert destination.is_file() and destination.stat().st_size > 0, (
+        f"Missing or empty reference file: {destination}"
+    )
+
+    print(f"Ready: {destination}")
+""")
+
+code("""
 import mdtraj as md
 
-reference_dir = Path("../NAMD_POPC_Bilayer/runs")
-
-reference_pdb = reference_dir / "POPC-NA-CL-TIP3_bilayer.pdb"
-reference_psf = reference_dir / "POPC-NA-CL-TIP3_bilayer.psf"
-reference_dcd = reference_dir / "POPC-NA-CL-TIP3_bilayer_prod.dcd"
+reference_pdb = reference_dir / "POPC_reference.pdb"
+reference_psf = reference_dir / "POPC_reference.psf"
+reference_dcd = reference_dir / "POPC_reference_prod.dcd"
 
 for path in (reference_pdb, reference_psf, reference_dcd):
     assert path.is_file(), f"Missing reference file: {path}"
@@ -373,6 +560,7 @@ print(f"Atoms: {trajectory.n_atoms}")
 print(f"Residues: {trajectory.n_residues}")
 print(f"Frames: {trajectory.n_frames}")
 """)
+
 
 markdown("""
 ### Explore membrane dynamics
@@ -388,6 +576,9 @@ For clarity, water molecules and ions are hidden in this initial view.
 
 code("""
 # Select POPC atoms using MDTraj
+import ipywidgets as widgets
+from IPython.display import display
+
 lipid_atoms = trajectory.topology.select("resname POPC")
 lipid_trajectory = trajectory.atom_slice(lipid_atoms)
 
@@ -398,7 +589,25 @@ trajectory_view = nv.show_mdtraj(lipid_trajectory)
 trajectory_view.clear_representations()
 trajectory_view.add_ball_and_stick()
 trajectory_view.center()
-trajectory_view
+
+# Custom trajectory slider for reliable playback in Google Colab
+frame_slider = widgets.IntSlider(
+    value=0,
+    min=0,
+    max=lipid_trajectory.n_frames - 1,
+    step=1,
+    description="Frame:",
+    continuous_update=True
+)
+
+def update_frame(change):
+    if change["name"] == "value":
+        trajectory_view.frame = change["new"]
+
+frame_slider.observe(update_frame, names="value")
+
+display(trajectory_view)
+display(frame_slider)
 """)
 
 markdown("""
@@ -436,33 +645,34 @@ calculate:
 We will examine the distributions of lipid atoms, water and the total
 neutron SLD profile.
 
-For a quick workshop demonstration, we analyse every twentieth frame
-of the reference trajectory.
+For this workshop, we use a compact reference trajectory containing 20 frames sampled from a longer production simulation. We analyse all 20 frames to demonstrate the calculation of density profiles. These results are illustrative and should not be interpreted as statistically converged.
 """)
-
 code("""
 from pathlib import Path
 
 analysis_dir = Path("outputs/tutorial_02")
 analysis_dir.mkdir(parents=True, exist_ok=True)
 
-reference_dcd = Path("../NAMD_POPC_Bilayer/runs/POPC-NA-CL-TIP3_bilayer_prod.dcd").resolve()
-analysis_dcd = analysis_dir / "POPC_reference_prod.dcd"
+# Use the precomputed reference trajectory downloaded in Section 7.
+reference_pdb = reference_dir / "POPC_reference.pdb"
+reference_dcd = reference_dir / "POPC_reference_prod.dcd"
 
-if not analysis_dcd.exists():
-    analysis_dcd.symlink_to(reference_dcd)
+assert reference_pdb.is_file(), f"Missing reference PDB: {reference_pdb}"
+assert reference_dcd.is_file(), f"Missing reference DCD: {reference_dcd}"
 
 !ana-trajectory \\
-    --inp outputs/tutorial_02/POPC_reference_prod.dcd \\
-    --ref ../NAMD_POPC_Bilayer/runs/POPC-NA-CL-TIP3_bilayer.pdb \\
+    --inp {reference_dcd} \\
+    --ref {reference_pdb} \\
     --rnames POPC \\
     --wname TIP3 \\
     --dtypes nden,nsld \\
     --zbin 0.1 \\
-    --freq 20
+    --freq 1
 
 print("Density analysis completed.")
 """)
+
+
 
 markdown("""
 ### Understanding the output files
@@ -497,7 +707,7 @@ code("""
 import numpy as np
 import matplotlib.pyplot as plt
 
-profile_dir = Path("outputs/tutorial_02")
+profile_dir = Path("outputs/tutorial_02/reference")
 prefix = "POPC_reference_prod"
 
 def load_profile(suffix):

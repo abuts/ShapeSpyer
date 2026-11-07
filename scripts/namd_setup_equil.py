@@ -225,6 +225,11 @@ def write_constraintfile(struc, include_protein=False, output=None):
             target.write(line)
 
 
+def namd_relative_path(path, config_file):
+    """Return a path relative to the directory containing a NAMD config."""
+    config_dir = os.path.dirname(os.path.abspath(config_file))
+    return os.path.relpath(os.path.abspath(path), start=config_dir)
+
 def main():
 
     args = parse_args()
@@ -239,6 +244,23 @@ def main():
     protein_equil = args["--protein-equil"]
     outfile4 = args["--out_equil2"]
     steps4 = args["--steps_equil2"]
+    # Resolve input files and output prefixes relative to each NAMD config.
+    structure_psf = struct + ".psf"
+    structure_pdb = struct + ".pdb"
+    lipid_fix = struct + ".fix"
+    protein_fix = struct + "_lipid_protein.fix"
+    # Force-field files are stored alongside the generated PSF.
+    toppar_dir = os.path.join(os.path.dirname(struct), "toppar")
+
+    min_prefix = os.path.join(os.path.dirname(outfile1), os.path.basename(struct) + "_min")
+    equil_prefix = os.path.join(os.path.dirname(outfile2), os.path.basename(struct) + "_equil")
+    prod_prefix = os.path.join(os.path.dirname(outfile3), os.path.basename(struct) + "_prod")
+
+    if protein_equil:
+        equil2_prefix = os.path.join(
+            os.path.dirname(outfile4),
+            os.path.basename(struct) + "_equil2",
+        )
 
 
     # Generalisation to make the script look into subdirectories in test routines
@@ -269,17 +291,17 @@ def main():
     # writing minimisation file
     for line in fileinput.input(outfile1, inplace=True):
         if line.startswith('structure'):
-            structure = struct + ".psf"
+            structure = namd_relative_path(structure_psf, outfile1)
             print(line.split()[0], 11*" ", structure)
         elif line.startswith('coordinates'):
-            coord = struct + ".pdb"
-            cell_x, cell_y, cell_z, center_x, center_y, center_z = calculate_box(coord)
+            coord = namd_relative_path(structure_pdb, outfile1)
+            cell_x, cell_y, cell_z, center_x, center_y, center_z = calculate_box(structure_pdb)
             print(line.split()[0], 9*" ", coord)
         elif line.startswith('outputName'):
-             outputName = struct + "_min"
+             outputName = namd_relative_path(min_prefix, outfile1)
              print(line.split()[0], 12*" ", outputName)  
         elif line.startswith('set'):
-            coord = struct + ".pdb"
+            coord = namd_relative_path(structure_pdb, outfile1)
             print(line.split()[0], line.split()[1], 5*" ", temp)
         elif line.startswith('cellBasisVector1'):
             print(line.split()[0], 4*" ", str(cell_x), " 0.    0." )
@@ -293,54 +315,79 @@ def main():
             print(line.split()[0], 13*" ", coord)
         elif line.startswith('conskfile'):
             if protein_equil:
-                conskfile = struct + "_lipid_protein.fix"
+                conskfile = namd_relative_path(protein_fix, outfile1)
             else:
-                conskfile = struct + ".fix"
+                conskfile = namd_relative_path(lipid_fix, outfile1)
             print(line.split()[0], 11*" ", conskfile)
         elif line.startswith('minimize'):
             print(line.split()[0], 12*" ", steps1)
+        elif line.lstrip().startswith('parameters'):
+            parameter_file = line.split()[1]
+            parameter_path = os.path.join(
+                toppar_dir, os.path.basename(parameter_file)
+            )
+            print(
+                'parameters',
+                namd_relative_path(parameter_path, outfile1)
+            )
         else:
             print(line.strip('\n'))
 
-    # writing equilibration file
+    # Writing equilibration stage 1
     for line in fileinput.input(outfile2, inplace=True):
         if line.startswith('structure'):
-            structure = struct + ".psf"
-            print(line.split()[0], 11*" ", structure)
+            print(line.split()[0], 11*" ",
+                  namd_relative_path(structure_psf, outfile2))
+
         elif line.startswith('coordinates'):
-            coord = struct + ".pdb"
-            print(line.split()[0], 9*" ", coord)
+            print(line.split()[0], 9*" ",
+                  namd_relative_path(structure_pdb, outfile2))
+
         elif line.startswith('outputName'):
-             outputName = struct + "_equil"
-             print(line.split()[0], 11*" ", outputName) 
+            print(line.split()[0], 11*" ",
+                  namd_relative_path(equil_prefix, outfile2))
+
         elif line.startswith('set inputname'):
-             inputName = struct + "_min"
-             print(line.split()[0], line.split()[1], 11*" ", inputName)
+            print(line.split()[0], line.split()[1], 11*" ",
+                  namd_relative_path(min_prefix, outfile2))
+
         elif line.startswith('bincoordinates'):
-             inputName = struct + "_min"
-             print(line.split()[0], 11*" ", inputName+".coor")
+            print(line.split()[0], 11*" ",
+                  namd_relative_path(min_prefix + ".coor", outfile2))
+
         elif line.startswith('binvelocities'):
-             inputName = struct + "_min"
-             print(line.split()[0], 11*" ", inputName+".vel")
+            print(line.split()[0], 11*" ",
+                  namd_relative_path(min_prefix + ".vel", outfile2))
+
         elif line.startswith('extendedSystem'):
-             inputName = struct + "_min"
-             print(line.split()[0], 11*" ", inputName+".xsc") 
+            print(line.split()[0], 11*" ",
+                  namd_relative_path(min_prefix + ".xsc", outfile2))
+
         elif line.startswith('set temp'):
-            coord = struct + ".pdb"
             print(line.split()[0], line.split()[1], 5*" ", temp)
+
         elif line.startswith('consref'):
-            print(line.split()[0], 13*" ", coord)
+            print(line.split()[0], 13*" ",
+                  namd_relative_path(structure_pdb, outfile2))
+
         elif line.startswith('conskfile'):
-            if protein_equil:
-                conskfile = struct + "_lipid_protein.fix"
-            else:
-                conskfile = struct + ".fix"
-            print(line.split()[0], 11*" ", conskfile)
+            restraint = protein_fix if protein_equil else lipid_fix
+            print(line.split()[0], 11*" ",
+                  namd_relative_path(restraint, outfile2))
+
         elif line.startswith('run'):
             print(line.split()[0], 12*" ", steps2)
+        elif line.lstrip().startswith('parameters'):
+            parameter_file = line.split()[1]
+            parameter_path = os.path.join(
+                toppar_dir, os.path.basename(parameter_file)
+            )
+            print(
+                'parameters',
+                namd_relative_path(parameter_path, outfile2)
+            )
         else:
-            print(line.strip('\n'))
-
+            print(line.rstrip('\n'))
 
     # Writing equilibration stage 2 (protein-aware mode only)
     if protein_equil:
@@ -348,85 +395,110 @@ def main():
 
         for line in fileinput.input(outfile4, inplace=True):
             if line.startswith('structure'):
-                print(line.split()[0], 11 * " ", struct + ".psf")
+                print(line.split()[0], 11 * " ",
+                      namd_relative_path(structure_psf, outfile4))
 
             elif line.startswith('coordinates'):
-                print(line.split()[0], 9 * " ", struct + ".pdb")
+                print(line.split()[0], 9 * " ",
+                      namd_relative_path(structure_pdb, outfile4))
 
             elif line.startswith('outputName'):
-                print(line.split()[0], 11 * " ", struct + "_equil2")
+                print(line.split()[0], 11 * " ",
+                      namd_relative_path(equil2_prefix, outfile4))
 
             elif line.startswith('set inputname'):
-                print(line.split()[0], line.split()[1],
-                      11 * " ", struct + "_equil")
+                print(line.split()[0], line.split()[1], 11 * " ",
+                      namd_relative_path(equil_prefix, outfile4))
 
             elif line.startswith('bincoordinates'):
                 print(line.split()[0], 11 * " ",
-                      struct + "_equil.coor")
+                      namd_relative_path(equil_prefix + ".coor", outfile4))
 
             elif line.startswith('binvelocities'):
                 print(line.split()[0], 11 * " ",
-                      struct + "_equil.vel")
+                      namd_relative_path(equil_prefix + ".vel", outfile4))
 
             elif line.startswith('extendedSystem'):
                 print(line.split()[0], 11 * " ",
-                      struct + "_equil.xsc")
+                      namd_relative_path(equil_prefix + ".xsc", outfile4))
 
             elif line.startswith('set temp'):
-                print(line.split()[0], line.split()[1],
-                      5 * " ", temp)
+                print(line.split()[0], line.split()[1], 5 * " ", temp)
 
             elif line.startswith('consref'):
-                print(line.split()[0], 13 * " ", struct + ".pdb")
+                print(line.split()[0], 13 * " ",
+                      namd_relative_path(structure_pdb, outfile4))
 
             elif line.startswith('conskfile'):
-                print(line.split()[0], 11 * " ", struct + ".fix")
-
+                print(line.split()[0], 11 * " ",
+                      namd_relative_path(lipid_fix, outfile4))
             elif line.startswith('run'):
                 print(line.split()[0], 12 * " ", steps4)
+
+            elif line.lstrip().startswith('parameters'):
+                parameter_file = line.split()[1]
+                parameter_path = os.path.join(
+                    toppar_dir, os.path.basename(parameter_file)
+                )
+                print(
+                    'parameters',
+                    namd_relative_path(parameter_path, outfile4)
+                )
 
             else:
                 print(line.rstrip('\n'))
 
 
+    # Writing production configuration
+    previous_prefix = equil2_prefix if protein_equil else equil_prefix
 
-    # writing production file
     for line in fileinput.input(outfile3, inplace=True):
         if line.startswith('structure'):
-            structure = struct + ".psf"
-            print(line.split()[0], 11*" ", structure)
+            print(line.split()[0], 11 * " ",
+                  namd_relative_path(structure_psf, outfile3))
+
         elif line.startswith('coordinates'):
-            coord = struct + ".pdb"
-            print(line.split()[0], 9*" ", coord)
+            print(line.split()[0], 9 * " ",
+                  namd_relative_path(structure_pdb, outfile3))
+
         elif line.startswith('outputName'):
-             outputName = struct + "_prod"
-             print(line.split()[0], 11*" ", outputName) 
+            print(line.split()[0], 11 * " ",
+                  namd_relative_path(prod_prefix, outfile3))
 
         elif line.startswith('set inputname'):
-            inputName = struct + ("_equil2" if protein_equil else "_equil")
-            print(line.split()[0], line.split()[1], 11*" ", inputName)
+            print(line.split()[0], line.split()[1], 11 * " ",
+                  namd_relative_path(previous_prefix, outfile3))
 
         elif line.startswith('bincoordinates'):
-            inputName = struct + ("_equil2" if protein_equil else "_equil")
-            print(line.split()[0], 11*" ", inputName + ".coor")
+            print(line.split()[0], 11 * " ",
+                  namd_relative_path(previous_prefix + ".coor", outfile3))
 
         elif line.startswith('binvelocities'):
-            inputName = struct + ("_equil2" if protein_equil else "_equil")
-            print(line.split()[0], 11*" ", inputName + ".vel")
+            print(line.split()[0], 11 * " ",
+                  namd_relative_path(previous_prefix + ".vel", outfile3))
 
         elif line.startswith('extendedSystem'):
-            inputName = struct + ("_equil2" if protein_equil else "_equil")
-            print(line.split()[0], 11*" ", inputName + ".xsc")
+            print(line.split()[0], 11 * " ",
+                  namd_relative_path(previous_prefix + ".xsc", outfile3))
 
+        elif line.startswith('set temp'):
+            print(line.split()[0], line.split()[1], 5 * " ", temp)
 
-
-        elif line.startswith('set'):
-            coord = struct + ".pdb"
-            print(line.split()[0], line.split()[1], 5*" ", temp)
         elif line.startswith('run'):
-            print(line.split()[0], 12*" ", steps3)
+            print(line.split()[0], 12 * " ", steps3)
+        elif line.lstrip().startswith('parameters'):
+            parameter_file = line.split()[1]
+            parameter_path = os.path.join(
+                toppar_dir, os.path.basename(parameter_file)
+            )
+            print(
+                'parameters',
+                namd_relative_path(parameter_path, outfile3)
+            )
         else:
-            print(line.strip('\n'))
+            print(line.rstrip('\n'))
+
+
 
 
 if __name__ == "__main__":

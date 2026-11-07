@@ -46,6 +46,8 @@ __version__ = "0.2.3 (Beta)"
 import os
 import logging
 import argparse
+import shutil
+import filecmp
 from typing import Dict, List, Tuple, Any
 from collections import defaultdict
 
@@ -571,6 +573,39 @@ def _write_grouped_items(f, items: List[Tuple], items_per_line: int):
     f.write("\n")
 
 
+def copy_forcefield_files(psf_file, rtf_files):
+    """Copy force-field resources alongside the generated PSF."""
+
+    target_dir = Path(psf_file).resolve().parent / "toppar"
+    target_dir.mkdir(parents=True, exist_ok=True)
+
+    resource_dir = Path(__file__).resolve().parent / "resources" / "toppar"
+
+    prm_names = (
+        "par_all36_lipid.prm",
+        "par_all36_prot.prm",
+        "par_all27_prot_na.prm",
+        "par_all36_cgenff.prm",
+    )
+
+    source_files = [Path(p) for p in rtf_files]
+    source_files.extend(resource_dir / name for name in prm_names)
+
+    for source in source_files:
+        if not source.is_file():
+            raise FileNotFoundError(f"Missing force-field file: {source}")
+
+        target = target_dir / source.name
+
+        if target.exists():
+            if not filecmp.cmp(source, target, shallow=False):
+                raise FileExistsError(
+                    f"Different force-field file already exists: {target}"
+                )
+            continue
+
+        shutil.copy2(source, target)
+
 @timing
 def main():
     LogConfiguration()
@@ -605,6 +640,7 @@ def main():
             psf_file, atoms, residues, atom_masses, patches=patches
         )
 
+        copy_forcefield_files(psf_file, rtf_files)
     except (TypeError, FileNotFoundError):
         logger.exception("PSF generation failed")
         raise

@@ -2,7 +2,7 @@
 
 Status: **initial draft, reconstructed from conversations; verify against repository**  
 Baseline branch: `workshop-tutorials`  
-Last drafted: 2026-11-05
+Last updated: 2026-11-07
 
 ## Purpose
 Shapespyer scientific workflows and workshop tutorials, including NAMD-based membrane and membrane-protein preparation. This document is a navigation aid, **not** a substitute for inspecting source code.
@@ -12,6 +12,12 @@ Shapespyer scientific workflows and workshop tutorials, including NAMD-based mem
 - Recent work included an installed-package NAMD resource resolver and a POPC tutorial; a prior commit was reported as `b7b46bec` (verify ordering and commit contents with Git).
 - A protein-aware POPC solvation test of an installed wheel was reported successful, producing 76,720 atoms. Reproduce before treating as a regression guarantee.
 - Workshop notebook work involves `01`, `02`, and planned `03` for a bacteriorhodopsin–POPC example. Confirm exact filenames.
+
+## NAMD setup status (2026-11-07)
+- Commit `dbba36f0` packages four CHARMM parameter resources and copies four topology plus four parameter files into `toppar/` beside a generated PSF.
+- Commit `cfb2c0e6` updates `scripts/namd_setup_equil.py` to write config-relative PSF/PDB, parameter, restraint, output and restart paths.
+- Optional `--protein-equil` generates a four-stage protein-containing workflow; default three-stage generation is preserved. Both generation modes were exercised, including `.conf` files under a separate `configs/` directory.
+- **Not yet verified:** actual NAMD execution, force-field compatibility, clean installed-package behaviour for this updated workflow, and finished Tutorial 3 notebook.
 
 ## Source-of-truth policy
 1. Check `git status`, branch, recent commits, relevant modules and tests before proposing edits.

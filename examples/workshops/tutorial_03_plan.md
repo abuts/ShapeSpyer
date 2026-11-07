@@ -1,0 +1,55 @@
+# Tutorial 3 — Implementation plan and next actions
+
+**Location in repository:** `examples/workshops/`. **Status:** 2026-11-07 (NAMD setup implemented; notebook and simulation pending). See `tutorial_03_progress.md` for validated results and exact commands.
+
+## Goal
+
+Produce a fully reproducible workshop notebook/tutorial for a POPC bilayer with inserted apo-bacteriorhodopsin, CHARMM36/NAMD preparation, solvation, minimisation, and equilibration. Prefer the **existing Shapespyer CLI** throughout; only extend it where a genuine capability is missing.
+
+## Completed milestones
+
+- [x] Insert bacteriorhodopsin into a 200-POPC bilayer using `shape`.
+- [x] Identify 1C3W sequence deletion relative to UniProt P02945: `TSKAE` at 157–161.
+- [x] Reconstruct missing residues on the inserted protein using PDBFixer.
+- [x] Verify no close loop–POPC heavy-atom contacts (<3 Å).
+- [x] Prepare reconstructed protein using `namd-prepare-protein` (227 residues; 3,575 atoms).
+- [x] Merge with original POPC coordinates (30,375 atoms total).
+- [x] Generate PSF using `namd-setup-psf`.
+- [x] Verify all 226 consecutive protein peptide bonds are present.
+- [x] Inspect `namd-solvate --help` to establish its real interface.
+
+## Completed since initial plan (2026-11-06)
+
+- [x] Correct `namd-solvate` salt-pair counts using initial TIP3 water count and molar concentration (`round(n_waters * saltconc / 55.5)`).
+- [x] Fix distinct ion placement, combined salt/neutralisation, charged zero-salt handling, ion formatting and serial numbering; clarify CLI concentration units.
+- [x] Pass 15 relevant Python tests and full `bench/NAMD/tests.bsh`; update the intentionally changed POPC solvated PDB/PSF benchmark references.
+- [x] Regenerate protein-aware 0.15 M solvated bacteriorhodopsin–POPC PDB and PSF.
+- [x] Validate 64,448 atoms in both PDB/PSF, 11,337 TIP3 waters, 31 SOD, 31 CLA, net PSF charge 0, unique/consecutive serials, and all 226 protein peptide bonds.
+
+The older 64,532-atom / 10-pair output is **superseded**. See `tutorial_03_progress.md` sections 6–8 for exact commands and validation evidence.
+
+## NAMD setup completed (2026-11-07)
+
+- [x] Reuse and extend `namd-setup-equil` rather than creating a separate workflow. The opt-in `--protein-equil` mode generates four stages; default mode still generates three.
+- [x] In protein mode, minimisation and equilibration 1 restrain lipid P atoms and protein backbone; equilibration 2 restrains lipid P atoms only; production has no positional restraints.
+- [x] Copy CHARMM `.rtf` and `.prm` resources into `toppar/` beside generated PSF files (`dbba36f0`).
+- [x] Generate paths relative to each NAMD configuration file (`cfb2c0e6`).
+- [x] Test both three-stage and four-stage configuration generation, including configs in a subdirectory separate from PSF/PDB and `toppar/`. Verify the restart chain and restraint-file references.
+
+## Next tasks (in order)
+
+1. Run a short NAMD minimisation using the generated files; inspect parameter compatibility, initial energies and any runtime errors.
+2. Run/check equilibration stages and restart chaining; examine repaired loop geometry, clashes, membrane properties and stability. **Not yet performed.**
+3. Complete the reproducible Tutorial 3 notebook, replacing remaining inline steps with documented, verified instructions and precomputed longer-stage results as appropriate.
+4. Validate the installed-package workflow and workshop runtime expectations.
+
+## Remaining caveats
+
+- Retinal is absent: this is **apo-bacteriorhodopsin**.
+- Loop geometry is connected but not yet physically relaxed or validated by simulation.
+- Ion concentration uses a water-count bulk-molarity approximation, not an independently measured accessible aqueous volume.
+- Both configuration-generation paths have been tested; actual NAMD execution and broader regression tests remain pending.
+
+## Resume point
+
+**Next:** run the generated minimisation configuration and diagnose any NAMD/force-field issues before proceeding to equilibration. Continue one step at a time; do not treat successful configuration generation as proof of simulation stability.

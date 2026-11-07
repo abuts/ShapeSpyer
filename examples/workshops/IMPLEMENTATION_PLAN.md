@@ -1,7 +1,7 @@
 # Shapespyer — Implementation Plan
 
-Status: **draft; pending review against `workshop-tutorials`**  
-Updated: 2026-11-05
+Status: **in progress; NAMD configuration generation implemented and tested; workshop tutorial incomplete**  
+Updated: 2026-11-07
 
 ## Goal
 Provide reproducible workshop tutorials that run with an installed Shapespyer package, including a membrane-protein workflow, with an appropriately short live demonstration.
@@ -10,7 +10,9 @@ Provide reproducible workshop tutorials that run with an installed Shapespyer pa
 - [ ] Inspect the current `workshop-tutorials` branch and confirm the installed-package fixes are present.
 - [ ] Review notebook `01` and adapt it for the workshop (exact file and scope to verify).
 - [ ] Review notebook `02` and its prerequisites (exact file and scope to verify).
-- [ ] Prepare notebook `03` around bacteriorhodopsin in POPC.
+- [ ] Finish notebook `03` around apo-bacteriorhodopsin in POPC; protein insertion, loop reconstruction, solvation and PSF validation are complete, but simulation and reproducible notebook are not.
+- [x] Extend existing `namd-setup-equil` / `.conf` templates with optional `--protein-equil` four-stage workflow: minimisation (lipid heads + protein backbone restrained); equilibration 1 (same restraints); equilibration 2 (lipid heads only); unrestrained production. Preserve the default three-stage workflow. Configuration generation tested for both modes; actual NAMD execution remains pending.
+- [x] Package CHARMM parameter files alongside generated PSF systems (`dbba36f0`) and resolve paths relative to generated NAMD `.conf` files (`cfb2c0e6`).
 - [ ] Include a short live NAMD minimisation, using precomputed equilibration and production results for longer stages.
 - [ ] Validate all instructions in a clean environment / installed package.
 - [ ] Document exact commands, inputs, outputs and runtime expectations.
@@ -21,6 +23,10 @@ Provide reproducible workshop tutorials that run with an installed Shapespyer pa
 - Bundled NAMD resources resolve from installed code.
 - Membrane-protein example produces expected outputs and passes relevant checks.
 - Workshop instructions distinguish live steps from precomputed data.
+
+## Remaining validation
+- [ ] Run NAMD minimisation/equilibration to check force-field compatibility, restart behaviour and physical stability.
+- [ ] Verify clean installed-package execution and workshop notebook portability.
 
 ## Open design questions
 - Exact notebook locations, workshop target platform(s), input structures and NAMD executable availability.

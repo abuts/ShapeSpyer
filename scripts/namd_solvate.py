@@ -17,7 +17,10 @@ Options:
     --zlayer <float>            Thickness of the z layer [default: 20.0]
     --cation <cation>           Species of salt cations - options: LI, NA, MG, K, CA, RU, CS, BA, ZN, CD. [default: NA]
     --anion <anion>             Species of salt anions  [default: CL]
-    --saltconc <saltconc>       Set concentration of salt in solution to <saltconc>
+    --saltconc <saltconc>       Salt concentration in mol/L (M), estimated from
+                                the number of TIP3 waters (0.15 = 150 mM).
+                                Neutralising ions are added separately.
+                                [default: 0.0]
                                 mM/L (if set to 0.0 and system charge greater or lower than 0, neutralise) [default: 0.0]
 """
 # This software is provided under The Modified BSD-3-Clause License (Consistent with Python 3 licenses).
@@ -94,8 +97,12 @@ def parse_args():
                         help="Species of salt cations")
     parser.add_argument("--anion", dest="anion", default="CL",
                         help="Species of salt anions")
-    parser.add_argument("--saltconc", dest="saltconc", default="0.0",
-                        help="Set concentration of salt in solution to <saltconc> mM/L")
+    parser.add_argument(
+        "--saltconc", dest="saltconc", default="0.0",
+                        help="Salt concentration in mol/L (M); 0.15 = 150 mM. "
+             "Estimated from TIP3 water count; neutralising ions added separately."
+    )
+
     ns = parser.parse_args()
     return {
         "--inp": ns.inp,
@@ -544,9 +551,38 @@ def calculate_n_ions(saltconc, volume):
     n_anions = n_cations
     return n_cations, n_anions
 
+def calculate_n_ions_from_water(saltconc, n_waters):
+    """Estimate monovalent salt pairs from the number of TIP3 waters.
+
+    Assumes a pure-water concentration of approximately 55.5 mol/L.
+    saltconc is expressed in mol/L (M).
+    """
+    if saltconc < 0:
+        raise ValueError("Salt concentration cannot be negative.")
+    if n_waters < 0:
+        raise ValueError("Number of waters cannot be negative.")
+
+    n_pairs = round(n_waters * saltconc / 55.5)
+    return n_pairs, n_pairs
+
+
 @timing
 def replace_water_with_ions(n_cations, n_anions, input, output_filename, neutralise=False, cation='NA', anion='CL'):
+# Accept both chemical symbols and CHARMM36 residue names.
+    ion_aliases = {
+        "SOD": "NA",
+        "CLA": "CL",
+        "POT": "K",
+        "LIT": "LI",
+        "CAL": "CA",
+        }
+
+    cation = ion_aliases.get(cation.upper(), cation.upper())
+    anion = ion_aliases.get(anion.upper(), anion.upper())
+
+
     # Replace water molecules with the required ions, assigning them the water oxygen coordinates
+
     random.seed(127)
     if os.path.exists(output_filename):
         os.remove(output_filename)
@@ -579,99 +615,114 @@ def replace_water_with_ions(n_cations, n_anions, input, output_filename, neutral
     residue_numbers_to_remove = {int(lines[i][22:26].strip()) for i in lines_to_remove}
 
     # Collect the coordinates for the oxygen atoms of the selected water molecules
-    if n_cations != 0:
-       cation_coordinates = [lines[molecule[0]][30:54] for molecule in selected_water_molecules[:n_cations]]
-    if n_anions != 0:
-       if neutralise == False:
-          anion_coordinates = [lines[molecule[1]][30:54] for molecule in selected_water_molecules[n_anions:]]
-       else:
-          anion_coordinates = [lines[molecule[1]][30:54] for molecule in selected_water_molecules[:n_anions]]
+# Use the oxygen position of each selected TIP3 water.
+# The cation and anion selections must not overlap.
+    cation_coordinates = [
+        lines[molecule[0]][30:54]
+        for molecule in selected_water_molecules[:n_cations]
+    ]
 
-    # If there are already ions, read last residue number to continue numbering from there
-    cations_list = list(dict_ion_string.keys())[:-1] # exclude CL from list
+    anion_coordinates = [
+        lines[molecule[0]][30:54]
+        for molecule in selected_water_molecules[
+            n_cations:n_cations + n_anions
+        ]
+    ]
+
+    # Determine the next available residue IDs for each ion species.
+    # Match exact residue names rather than searching arbitrary substrings.
+    cation_resname = dict_ion_string[cation].split()[-1]
+    anion_resname = dict_ion_string[anion].split()[-1]
+
+    last_resid_cation = 0
+    last_resid_anion = 0
+
     for line in lines:
-       list_line = ((line.strip('\n')).split())
-       if any(c in line for c in cations_list):
-          last_resid_cation = int(line[22:26])
-       if 'CL' in line:
-          last_resid_anion = int(line[22:26])
-    # Create new ions lines
+        if not line.startswith(("ATOM  ", "HETATM")):
+            continue
+
+        residue_name = line[17:21].strip()
+        residue_number = int(line[22:26].strip())
+
+        if residue_name == cation_resname:
+            last_resid_cation = max(last_resid_cation, residue_number)
+
+        if residue_name == anion_resname:
+            last_resid_anion = max(last_resid_anion, residue_number)
+
+    # Build ion records at the oxygen coordinates of selected waters.
+    # Preserve all original protein, lipid, and remaining water records.
     ion_lines = []
-    for i in range(n_cations):
-        if n_cations != 0:
-            try:
-                last_resid_cation
-                cation_atom = f"ATOM  {len(lines) + n_anions + 1 + i:5}  {dict_ion_string[cation]}  {i + last_resid_cation + 1:4}    {cation_coordinates[i]}  1.00  0.00      {cation}\n"
-            except NameError:
-                cation_atom = f"ATOM  {len(lines) + n_anions + 1 + i:5}  {dict_ion_string[cation]}  {i + 1:4}    {cation_coordinates[i]}  1.00  0.00      {cation}\n"
-            ion_lines.append(cation_atom)
-    for i in range(n_anions):
-        if n_anions != 0:
-            try:
-                last_resid_anion
-                anion_atom  = f"ATOM  {len(lines) + n_cations - 1  + i:5}  {dict_ion_string[anion]}  {i + last_resid_anion + 1:4}    {anion_coordinates[i]}  1.00  0.00      {anion}\n"
-            except NameError:
-                anion_atom  = f"ATOM  {len(lines) + n_cations - 1 + i:5}  {dict_ion_string[anion]}  {i + 1:4}    {anion_coordinates[i]}  1.00  0.00      {anion}\n"
-            ion_lines.append(anion_atom)
 
-    # Remove selected water molecules
-    lines = [line for i, line in enumerate(lines) if i not in lines_to_remove]
+    # Use separate CHARMM segments for cations and anions.
+    ion_specs = (
+        (n_cations, cation_coordinates, cation, "IONS"),
+        (n_anions, anion_coordinates, anion, "IONS"),
+    )
 
-    # Add the new ions to the lines
-    lines.extend(ion_lines)
+    # Residue IDs must be unique within a segment. Since both ion
+    # species share IONS, assign consecutive IDs across both species.
+    existing_ion_resids = [
+        int(line[22:26])
+        for line in lines
+        if line.startswith(("ATOM  ", "HETATM"))
+        and line[72:76].strip() == "IONS"
+    ]
+    next_ion_resid = max(existing_ion_resids, default=0) + 1
 
-    # Renumber TIP3 residues and atom indexes
-    current_tip3_residue_number = 1
-    atom_index = 1
-    residue_mapping = {}
+    for count, coordinates, ion_type, segid in ion_specs:
+        atom_name, residue_name = dict_ion_string[ion_type].split()
 
-    for line in lines:
-        if line.startswith("ATOM"):
-            residue_name = line[17:21].strip()
-            if residue_name == "TIP3":
-                atom_index = int(line[6:11].strip())
-                residue_number = int(line[22:26].strip())
+        for xyz in coordinates:
+            if next_ion_resid > 9999:
+                raise ValueError(
+                    "Ion residue ID exceeds the four-column PDB limit."
+                )
 
-                if residue_number in residue_numbers_to_remove:
-                    residue_mapping[atom_index] = current_tip3_residue_number
-                    if (atom_index - 1) % 3 == 2:  # Move to next residue every 3 atoms
-                        current_tip3_residue_number += 1
-                else:
-                    residue_mapping[atom_index] = residue_number
+            ion_lines.append(
+                f"ATOM  {1:5d} {atom_name:>4s} {residue_name:>4s}"
+                f" {next_ion_resid:4d}    {xyz}"
+                f"{1.00:6.2f}{0.00:6.2f}      {segid:<4s}\n"
+            )
+            next_ion_resid += 1
 
-            else:
-                residue_number = int(line[22:26].strip())
-                residue_mapping[int(line[6:11].strip())] = residue_number
+    # Remove complete TIP3 molecules selected for ion replacement.
+    remaining_lines = [
+        line for i, line in enumerate(lines)
+        if i not in lines_to_remove
+    ]
 
+    # Append ions before any terminal END record.
+    insert_at = next(
+        (
+            i for i, line in enumerate(remaining_lines)
+            if line.startswith(("END", "ENDMDL"))
+        ),
+        len(remaining_lines),
+    )
+    remaining_lines[insert_at:insert_at] = ion_lines
+
+    # Renumber atom serials, preserving residue IDs and segment IDs.
     new_lines = []
-    new_atom_index = 1
+    atom_serial = 0
 
-    for line in lines:
-        if line.startswith("ATOM"):
-            atom_index = int(line[6:11].strip())
+    for line in remaining_lines:
+        if line.startswith(("ATOM  ", "HETATM")):
+            atom_serial += 1
 
-            # Only process if this atom wasn't removed
-            if atom_index in residue_mapping:
-                new_line = line[:6] + f"{new_atom_index:>5}" + line[11:]
-                new_lines.append(new_line)
-                new_atom_index += 1
-        else:
-            new_lines.append(line)
+            if atom_serial > 99999:
+                raise ValueError(
+                    "Atom serial exceeds the five-column PDB limit."
+                )
 
-    # Write or return new_lines as the updated PDB content
-    # Write updated lines with new numbering
-    with open(output_filename, 'a') as file:
-        for  line in new_lines:
-            if line.startswith("ATOM"):
-                atom_index = int(line[6:11].strip())
-                new_atom_index = atom_index
-                if neutralise == True and ((anion in line) or (cation in line)):
-                    new_residue_number = residue_mapping.get(atom_index, 1)
-                else:
-                    new_residue_number = int(line[22:26].strip())
-                file.write(f"{line[:6]}{new_atom_index:>5} {line[12:16]} {line[17:21]} {new_residue_number:>4}{line[26:]}")
-            else:
-                 file.write(line)
+            line = line[:6] + f"{atom_serial:5d}" + line[11:]
+
+        new_lines.append(line)
+
+    # Write only after the replacement and validation are complete.
+    with open(output_filename, "w") as file:
+        file.writelines(new_lines)
+
 
 # end of replace_water_with_ions()
 
@@ -697,6 +748,22 @@ def main(pdb_file=None, topology=None):
     saltconc = float(args["--saltconc"])
     cation = args["--cation"]
     anion = args["--anion"]
+    # Normalise aliases before validating the ion species.
+    cation = cation.upper()
+    anion = anion.upper()
+
+    cation = {"SOD": "NA", "POT": "K", "LIT": "LI"}.get(cation, cation)
+    anion = {"CLA": "CL"}.get(anion, anion)
+
+    # The current salt-pair and neutralisation calculations assume
+    # monovalent cations and chloride anions.
+    if cation not in {"LI", "NA", "K", "RU", "CS"} or anion != "CL":
+        raise ValueError(
+            "Ionisation currently supports monovalent chloride salts "
+            "(LiCl, NaCl, KCl, RbCl, CsCl). "
+            f"Requested: {cation}/{anion}"
+        )
+
     min_x, max_x, min_y, max_y, min_z, max_z, x_coords, y_coords, z_coords, len_pdb = get_pdb_bounds(pdb_file, layer_type)
     dimx = max_x - min_x
     dimy = max_y - min_y
@@ -793,34 +860,53 @@ def main(pdb_file=None, topology=None):
                         append_water(molecule_added, L, Lx, Ncell, lc, xyz0, outfile, len_pdb, origin)
 
     # add ions
+    # Add salt and neutralising ions.
+    # Estimate aqueous volume from the TIP3 waters actually placed.
     membrane_topology = topology
     charge = get_charge(membrane_topology)
 
-    if saltconc == 0 and charge == 0:
+    if not math.isclose(charge, round(charge), abs_tol=1e-4):
+        raise ValueError(
+            f"Cannot neutralise a non-integer system charge: {charge}"
+        )
+
+    net_charge = int(round(charge))
+
+    n_salt_cations, n_salt_anions = calculate_n_ions_from_water(
+        saltconc, molecule_added
+    )
+
+    # Monovalent ions: add counterions to neutralise the system.
+    n_cations = n_salt_cations + max(0, -net_charge)
+    n_anions = n_salt_anions + max(0, net_charge)
+
+    logger.info(
+        "Ion placement: %d TIP3 waters, %.3f M salt, "
+        "%d salt pairs, net system charge %+d, "
+        "%d cations and %d anions",
+        molecule_added,
+        saltconc,
+        n_salt_cations,
+        net_charge,
+        n_cations,
+        n_anions,
+    )
+
+    if n_cations + n_anions == 0:
         import shutil
-#        if protein_aware:
-#            shutil.copyfile(temp_outfile, outfile)
-#            with open("solvated.pdb", "r") as waters:
-#                with open(outfile, "a") as output:
-#                    for line in waters:
-#                        output.write(line)
-#        else:
         shutil.copyfile(temp_outfile, outfile)
+    else:
+        replace_water_with_ions(
+            n_cations,
+            n_anions,
+            temp_outfile,
+            outfile,
+            neutralise=False,
+            cation=cation,
+            anion=anion,
+        )
 
-
-    if saltconc > 0:
-        n_cations, n_anions = calculate_n_ions(saltconc, volume)
-        if charge == 0:
-            replace_water_with_ions(n_cations, n_anions, temp_outfile, outfile, neutralise=False, cation=cation, anion=anion)
-        elif charge < 0:
-            cations_to_add_first = -charge
-            replace_water_with_ions(cations_to_add_first, 0, temp_outfile, outfile, neutralise=True, cation=cation, anion=anion)
-            replace_water_with_ions(n_cations, n_anions, temp_outfile, outfile, neutralise=False, cation=cation, anion=anion)
-        elif charge > 0:
-            anions_to_add_first = charge
-            replace_water_with_ions(0, anions_to_add_first, temp_outfile, outfile, neutralise=True, cation=cation, anion=anion)
-            replace_water_with_ions(n_cations, n_anions, temp_outfile, outfile, neutralise=False, cation=cation, anion=anion)
-    os.remove(temp_outfile) 
+    os.remove(temp_outfile)
 # end of main()
 
 if __name__ == '__main__':

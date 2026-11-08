@@ -158,3 +158,27 @@ Default three-stage generation was also tested without `--out_equil2` or `--prot
 - Retinal chromophore absent: apo-bacteriorhodopsin demonstration only.
 - `TSKAE` sequence restoration inferred from UniProt comparison, not detected from PDB SEQRES by PDBFixer.
 - Loop geometry needs minimisation and structural checks; connectivity alone is insufficient.
+
+
+### 9. First NAMD minimisation and CHARMM36 water/ion parameter diagnosis — 2026-11-08
+
+**Test workspace:** `/tmp/shapespyer_namd_test/`, with `configs/min.conf`, `configs/min_test.log`, PSF/PDB, and `toppar/`. NAMD 2.14 MacOSX-x86_64-multicore (`namd2`). This was a **local test**, not proof that the packaged CLI workflow is fixed.
+
+The generated templates originally referenced `par_all27_prot_na.prm` with CHARMM36 lipid/protein parameters. A CHARMM36 water/ion stream (`~/Downloads/toppar_water_ions_namd.str`) was converted into NAMD `.prm` format with `ATOMS`, `BONDS`, `ANGLES`, `DIHEDRALS`, `IMPROPER`, `NONBONDED`, `NBFIX`, `END`. An initial load failed with `FATAL ERROR: DIDN'T FIND vdW PARAMETER FOR ATOM TYPE OC2D2`, from an NBFIX reference to an atom type absent in the loaded force-field set. For this specific test system (relevant atom types `SOD`, `CLA`, `OC`), the **test-only** copy of `par_all36_water_ions.prm` removed pairs `POT CLA`, `SOD OCL`, `SOD OC2D2`, `SOD OG2D2`, preserving `SOD CLA` and `SOD OC`. A general repository solution is still pending.
+
+**Result:** 10,000 minimisation steps completed normally in ~1,635 s, writing `configs/bacteriorhodopsin_POPC_solvated_min.coor` (~1.5 MB) and `configs/bacteriorhodopsin_POPC_solvated_min.dcd`. User loaded the PSF, initial PDB and minimisation DCD into VMD; appearance reported reasonable, not a quantitative structural validation.
+
+| Step | Potential (kcal/mol) | Bond | Angle | VDW |
+|---:|---:|---:|---:|---:|
+| 1,000 | 577889.93 | 96988.83 | 258794.07 | 294059.21 |
+| 5,000 | 59983.23 | 30319.98 | 97462.40 | 83539.07 |
+| 9,000 | -6354.84 | 20688.26 | 68887.50 | 62801.87 |
+| 10,000 | -16428.18 | 19358.92 | 64467.85 | 59274.58 |
+
+At step 0, very large steric overlaps caused energy output to be clipped at ~1e11. Energy continues to improve substantially (potential fell ~10,073 kcal/mol from steps 9,000 to 10,000); **minimisation is not demonstrably converged**. NAMD printed line-search brackets and conjugate-gradient restarts, but no fatal errors at completion.
+
+**Continuation:** `configs/min_continue.conf` was created and verified with the original `coordinates` PDB, `bincoordinates bacteriorhodopsin_POPC_solvated_min.coor`, `outputName bacteriorhodopsin_POPC_solvated_min_continue`, and `minimize 10000`. Continuation was launched while these notes were updated; no outcome yet reported. Original run outputs preserved.
+
+**Remaining:** finish/assess continuation; inspect geometry and relaxation; implement robust CHARMM36 water/ion packaging and update `scripts/namd_setup_psf.py` plus NAMD templates/config writer; validate equilibration/restarts and lipid-only regression; finish Tutorial 3 notebook.
+
+**Correction:** Earlier statements that no actual NAMD run had been performed are superseded for *minimisation only*.

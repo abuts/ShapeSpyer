@@ -2,7 +2,7 @@
 
 Status: **initial draft, reconstructed from conversations; verify against repository**  
 Baseline branch: `workshop-tutorials`  
-Last updated: 2026-11-07
+Last updated: 2026-11-08
 
 ## Purpose
 Shapespyer scientific workflows and workshop tutorials, including NAMD-based membrane and membrane-protein preparation. This document is a navigation aid, **not** a substitute for inspecting source code.
@@ -37,3 +37,12 @@ find . -maxdepth 3 -iname '*ipynb' -o -iname '*test*'
 - Exact notebook names and location.
 - Supported Python versions, optional dependencies and CI configuration.
 - Commands for installing wheel and running workshop examples.
+
+
+## Runtime validation update (2026-11-08)
+- Local test environment: `/tmp/shapespyer_namd_test/`, with generated configs in `configs/` and PSF/PDB/toppar in parent directory; NAMD 2.14 MacOSX-x86_64-multicore invoked as `namd2`.
+- Apo-bacteriorhodopsin/POPC test: 64,448 atoms. First 10,000-step minimisation completed and produced `configs/bacteriorhodopsin_POPC_solvated_min.coor` (~1.5 MB) and DCD. User inspected structure in VMD and reported it looks reasonable. This is not proof of convergence or force-field correctness.
+- Parameter issue: original generated configs reference legacy `par_all27_prot_na.prm`. CHARMM36 water/ion stream was converted to `par_all36_water_ions.prm`; NBFIX entries for absent atom types caused a missing-vdW-type error. A **temporary test-only** pruned copy loaded and ran; bundled repository resource still needs a general fix and tests.
+- First minimisation energies (kcal/mol): potential at step 9,000 −6,354.84, at 10,000 −16,428.18; VDW at 10,000 +59,274.58. Energies continue to decrease; convergence and equilibration unverified.
+- `configs/min_continue.conf` verified with `bincoordinates bacteriorhodopsin_POPC_solvated_min.coor`, unique output prefix and `minimize 10000`; continuation started, outcome pending.
+- Preserve Tutorial 3 uncommitted work. Do not mark temporary test changes as committed or installed-package validated.

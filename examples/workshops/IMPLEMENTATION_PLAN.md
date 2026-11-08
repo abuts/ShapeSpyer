@@ -1,7 +1,7 @@
 # Shapespyer — Implementation Plan
 
 Status: **in progress; NAMD configuration generation implemented and tested; workshop tutorial incomplete**  
-Updated: 2026-11-07
+Updated: 2026-11-08
 
 ## Goal
 Provide reproducible workshop tutorials that run with an installed Shapespyer package, including a membrane-protein workflow, with an appropriately short live demonstration.
@@ -31,3 +31,14 @@ Provide reproducible workshop tutorials that run with an installed Shapespyer pa
 ## Open design questions
 - Exact notebook locations, workshop target platform(s), input structures and NAMD executable availability.
 - Which simulation outputs should be shipped or linked, and their provenance.
+
+
+## Update — 2026-11-08: NAMD runtime validation underway
+- [x] Execute first 10,000-step NAMD 2.14 minimisation of the 64,448-atom apo-bacteriorhodopsin/POPC system using a **test-only** CHARMM36 water/ion parameter subset; output `.coor` and DCD generated.
+- [x] Inspect initial/final energy trend and visually inspect trajectory in VMD (user reports geometry looks reasonable).
+- [ ] Finish additional 10,000-step minimisation from final binary coordinates; evaluate energies and structural quality before equilibration.
+- [ ] Establish generally valid CHARMM36 water/ion parameter handling, especially NBFIX entries whose atom types are not otherwise defined; replace legacy `par_all27_prot_na.prm` references where appropriate.
+- [ ] Update `scripts/namd_setup_psf.py` packaged parameter list and all relevant `.conf` templates / writer logic; regression-test both lipid-only and protein-aware modes.
+- [ ] Test actual equilibration and restart chaining; assess loop geometry and membrane stability.
+
+**Correction to earlier status:** NAMD *minimisation* has now run successfully in a temporary test environment. Equilibration, full force-field compatibility, and production have **not** been validated.

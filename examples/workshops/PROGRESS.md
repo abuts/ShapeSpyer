@@ -1,7 +1,7 @@
 # Shapespyer — Progress and Issues
 
 Status: **historical reports, not revalidated against current checkout**  
-Updated: 2026-11-07
+Updated: 2026-11-08
 
 ## Completed / reported
 - **2026-11-04:** `workshop-tutorials` branch pipeline reported fixed.
@@ -41,4 +41,16 @@ Updated: 2026-11-07
 **Implemented:**  
 **Test commands and results:**  
 **Known issues:**  
-**Next action:**  
+**Next action:**
+
+
+## 2026-11-08 — CHARMM36 parameter investigation and first actual NAMD minimisation
+**Environment:** Local NAMD 2.14; test workspace `/tmp/shapespyer_namd_test/`; no repository modifications established by this test.
+
+**Parameter diagnosis:** Extracted NAMD-readable CHARMM36 water/ion `.prm` from `toppar_water_ions_namd.str`. Initial attempt failed with `DIDN'T FIND vdW PARAMETER FOR ATOM TYPE OC2D2` due to an NBFIX pair referencing a type not present in the loaded parameter files. Temporary test copy pruned irrelevant NBFIX pairs (POT CLA, SOD OCL, SOD OC2D2, SOD OG2D2); retained SOD CLA and SOD OC. The repository resource was not equivalently fixed.
+
+**Completed:** NAMD minimisation of 64,448-atom bacteriorhodopsin–POPC system, 10,000 steps, ~1,635 seconds. Binary coordinates (~1.5 MB) and DCD written; normal end of program. VMD visual inspection reported reasonable structure. Initial step contained severe steric overlaps; potential energy fell from ~577,890 at step 1,000 to −16,428 at step 10,000. Final VDW +59,274.58; bond +19,358.92; angle +64,467.85 kcal/mol. Energy fell by ~10,073 kcal/mol in final 1,000 steps; **not converged**. Line-minimiser bracketing and conjugate-gradient restarts observed, without fatal errors.
+
+**In progress:** Verified `configs/min_continue.conf` reads `bacteriorhodopsin_POPC_solvated_min.coor`, uses distinct `_min_continue` output name, and runs another 10,000 steps. NAMD continuation launched; results not yet available.
+
+**Next:** Evaluate continuation energies and structural quality; implement and test general CHARMM36 water/ion parameter handling; update `namd_setup_psf.py` and relevant NAMD config templates/writer; validate actual equilibration/restarts; finish Tutorial 3 notebook.

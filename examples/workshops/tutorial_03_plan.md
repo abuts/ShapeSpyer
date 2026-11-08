@@ -53,3 +53,15 @@ The older 64,532-atom / 10-pair output is **superseded**. See `tutorial_03_progr
 ## Resume point
 
 **Next:** run the generated minimisation configuration and diagnose any NAMD/force-field issues before proceeding to equilibration. Continue one step at a time; do not treat successful configuration generation as proof of simulation stability.
+
+
+## 2026-11-08 — Updated simulation-validation checklist
+- [x] Run first 10,000 NAMD minimisation steps in a temporary test directory with a CHARMM36 water/ion test parameter subset.
+- [x] Confirm binary coordinate output and visually inspect trajectory in VMD (appears reasonable).
+- [ ] Complete second 10,000-step minimisation from first run's final `.coor` (launched; result pending).
+- [ ] Evaluate whether energy/forces have sufficiently relaxed; inspect loop and protein–lipid contacts before equilibration.
+- [ ] Resolve CHARMM36 water/ion NBFIX compatibility generally and integrate with packaged parameters, PSF resource copying and `.conf` templates/writer.
+- [ ] Validate protein-aware equilibration stages and restarts, as well as lipid-only regression.
+- [ ] Finish notebook with verified reproducible steps and workshop-appropriate precomputed data.
+
+**Status correction:** First actual NAMD minimisation completed on 2026-11-08; statements above saying NAMD has not run are historical and superseded for minimisation only.

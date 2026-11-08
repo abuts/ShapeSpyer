@@ -1,7 +1,7 @@
 # Shapespyer — Technical Decisions
 
 Status: **initial draft; verify rationale with repository history**  
-Updated: 2026-11-07
+Updated: 2026-11-08
 
 ## D-001 — Ship NAMD topology resources with workshop installation
 **Observed implementation:** Commit `0d2a988d` added five files under `scripts/resources/toppar/`.  
@@ -38,4 +38,20 @@ Updated: 2026-11-07
 **Decision:**  
 **Alternatives considered:**  
 **Consequences:**  
-**Verification / links:**  
+**Verification / links:**
+
+
+## D-005 — Test CHARMM36 water/ion parameters before replacing legacy parameters
+**Date:** 2026-11-08  
+**Status:** provisional; repository integration pending  
+**Context:** Generated NAMD templates load `par_all27_prot_na.prm` alongside CHARMM36 lipid/protein files. A CHARMM36 water/ion stream was converted to a NAMD-readable `.prm` for local testing.  
+**Observed test:** A test-only copy removed NBFIX entries referencing types unavailable in the loaded parameter set (`POT`, `OCL`, `OC2D2`, `OG2D2`), retaining `SOD CLA` and `SOD OC`. Without this pruning, NAMD reported missing vdW parameters for `OC2D2`. With it, the 10,000-step minimisation completed.  
+**Decision pending:** Determine a robust general-purpose approach for NBFIX and parameter compatibility; do **not** assume the test-only pruning is safe for all future systems. Update the bundled resource, `namd_setup_psf.py` resource list, and NAMD templates/configuration generation only after validation.  
+**Verification:** Local `/tmp/shapespyer_namd_test/` NAMD run; no repository change claimed.
+
+## D-006 — Continue minimisation before equilibration
+**Date:** 2026-11-08  
+**Status:** provisional test workflow  
+**Context:** First 10,000 minimisation steps completed; potential energy was still decreasing by ~10,073 kcal/mol between steps 9,000 and 10,000.  
+**Action:** Create `configs/min_continue.conf` using final `*_min.coor` as `bincoordinates`, retaining original PDB as `coordinates`, setting a distinct `_min_continue` output prefix and `minimize 10000`.  
+**Verification:** Continuation configuration settings checked; continuation launched, result pending.

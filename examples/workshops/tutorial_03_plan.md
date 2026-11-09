@@ -1,6 +1,6 @@
 # Tutorial 3 — Implementation plan and next actions
 
-**Location in repository:** `examples/workshops/`. **Status:** 2026-11-07 (NAMD setup implemented; notebook and simulation pending). See `tutorial_03_progress.md` for validated results and exact commands.
+**Location in repository:** `examples/workshops/`. **Status:** updated 2026-11-09 (reference NAMD runs completed through restrained equilibration 1; notebook in progress). See `tutorial_03_progress.md` for validated results and exact commands.
 
 ## Goal
 
@@ -104,3 +104,28 @@ Longer equilibration and production simulations should be provided as precompute
 The tutorial must distinguish between successful NAMD execution, structural relaxation and evidence of physical equilibration. In particular, low protein RMSD under positional restraints must not be interpreted as evidence of unrestrained protein stability.
 
 **Current status:** The first restrained equilibration stage is complete. The second equilibration stage is running. The reproducible notebook and unrestrained production validation remain unfinished.
+
+
+## 2026-11-09 — Current notebook implementation and next priorities
+**Notebook:** `03_Building_and_Preparing_a_Membrane_Protein_System.ipynb` (51 cells)  
+**Generator:** `create_tutorial_03.py`  
+**Working paths:** `examples/workshops/inputs/` and `examples/workshops/outputs/tutorial_03/`
+
+### Tested in current notebook workflow
+- [x] Insert protein into a POPC bilayer; extract and normalise protein PDB records.
+- [x] Reconstruct `TSKAE` and verify the 227-residue sequence junction.
+- [x] Prepare protein with `namd-prepare-protein` (3,575 atoms).
+- [x] Combine protein and 200 POPC molecules (30,375 atoms).
+- [x] Generate combined PSF; verify PDB and PSF atom counts match.
+
+### Still to implement or verify
+- [ ] Remove MDAnalysis from essential PSF/PDB checks; validate atom order and 226 peptide bonds for the new files.
+- [ ] Complete and test notebook solvation, solvated PSF and NAMD configuration sections.
+- [ ] Write reference trajectory analysis and visualisations.
+- [ ] Reconcile 907 versus 909 restrained backbone atoms against generated `.fix` files.
+- [ ] Check notebook prerequisites, Colab/installed-package portability and workshop runtime.
+- [ ] Validate stage-2 completion, loop geometry, membrane relaxation and unrestrained production separately from notebook development.
+- [ ] Complete final end-to-end notebook test and select precomputed reference assets with provenance.
+- [ ] Commit finished tutorial/documentation without accidentally staging temporary MD files.
+
+**Strategy:** Keep live NAMD execution short and supply documented precomputed longer trajectories. Do not add MDAnalysis as a core Shapespyer dependency solely for validation. Earlier statements that *no* NAMD run has occurred are historical and superseded by the completed reference-system minimisation and restrained equilibration.

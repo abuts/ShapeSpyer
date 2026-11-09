@@ -1,7 +1,7 @@
 # Shapespyer — Progress and Issues
 
 Status: **historical reports, not revalidated against current checkout**  
-Updated: 2026-11-08
+Updated: 2026-11-09
 
 ## Completed / reported
 - **2026-11-04:** `workshop-tutorials` branch pipeline reported fixed.
@@ -91,3 +91,25 @@ Updated: 2026-11-08
 - A separate 100 ps stage-2 continuation was launched from the completed stage-1 restart at step 111,000, targeting step 211,000. Completion remains pending.
 - The local test workspace initially lacked `par_all36_water_ions_workshop.prm`; the packaged resource was copied into its `toppar/` directory before restarting stage 2. This was a test-workspace issue, not a change to the standard generated restart naming.
 - Remaining validation: assess stage-2 stability, reconstructed-loop geometry, membrane relaxation, unrestrained production, and end-to-end Tutorial 3 notebook execution.
+
+
+## 2026-11-09 — Tutorial 3 notebook development (latest)
+- Regenerated `examples/workshops/03_Building_and_Preparing_a_Membrane_Protein_System.ipynb` from `create_tutorial_03.py` (51 cells).
+- Tested insertion of apo-bacteriorhodopsin into a 200-POPC bilayer, protein extraction and record realignment, `TSKAE` reconstruction, protein preparation (227 residues; 3,575 atoms), and combination with 26,800 POPC atoms.
+- Generated the combined PSF and verified 30,375 atoms in both PDB and PSF. This does **not** yet establish atom ordering or peptide connectivity for the current notebook-generated pair.
+- MDAnalysis import failed in the `uv run` environment; agreed not to add it to core dependencies. Essential validation will use standard Python.
+- Existing reference-system solvation, NAMD minimisation and restrained equilibration results remain documented in `tutorial_03_progress.md`; they are separate from execution of the new notebook.
+- Outstanding: notebook topology checks, solvation/configuration sections, reference trajectory analysis, restraint-count discrepancy (907 vs 909), clean-workshop run, stage-2/production scientific validation.
+- Next action: finish notebook content, then perform final end-to-end validation. Do not indiscriminately commit or push MD output files.
+
+## 2026-11-09 — Tutorial 3 checkpoint: equilibration and analysis
+
+- Completed both protein-aware NAMD equilibration stages for the 64,448-atom apo-bacteriorhodopsin–POPC reference system.
+- Completed 20,000 minimisation steps, 111 ps of equilibration stage 1 and 100 ps of equilibration stage 2.
+- Launched a 100 ps unrestrained production test; completion and structural stability remain to be verified.
+- Generated and tested Tutorial 3 Section 10.1, which analyses projected simulation-cell area from NAMD XST files using NumPy and Matplotlib.
+- Observed approximately 3.6% area growth during equilibration 1, followed by smaller fluctuations during equilibration 2. This does not establish thermodynamic equilibrium.
+- Confirmed 909 protein-backbone and 200 POPC phosphorus restraint atoms in the reference stage-1 setup.
+- Deferred protein RMSD and reconstructed-loop analysis until production results are available.
+
+**Next:** Complete Tutorial 3, validate the production trajectory, document reference-data provenance and perform an integrated notebook test before workshop release.

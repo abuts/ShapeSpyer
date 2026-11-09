@@ -1,6 +1,6 @@
 # Tutorial 3 — Bacteriorhodopsin in a POPC bilayer: implementation log
 
-**Status:** 2026-11-07; NAMD setup generation complete, simulation/notebook incomplete. **Working branch:** `workshop-tutorials`. **Repository location for these notes:** `examples/workshops/`.
+**Status:** updated 2026-11-09; reference NAMD minimisation and restrained equilibration completed; notebook under development. **Working branch:** `workshop-tutorials`. **Repository location for these notes:** `examples/workshops/`.
 
 ## Objective and scope
 
@@ -264,3 +264,65 @@ The `_100ps` suffix is specific to the manual validation runs. The standard gene
 **Status:** Stage 2 launched; completion and physical stability not yet verified.
 
 **Next:** Inspect stage-2 energies, box dimensions, protein backbone RMSD and reconstructed-loop geometry. Then assess readiness for unrestrained production and finish the reproducible workshop notebook.
+
+### 12. Tutorial 3 notebook development — 2026-11-09
+
+**Branch:** `workshop-tutorials`
+
+**Notebook:** `03_Building_and_Preparing_a_Membrane_Protein_System.ipynb`
+
+**Generator:** `create_tutorial_03.py`
+
+The notebook has been regenerated successfully with 51 cells.
+
+**Validated in the current notebook workflow:**
+
+- Shapespyer protein insertion produced 200 POPC molecules and an inserted bacteriorhodopsin structure.
+- Corrected extraction of protein atoms from the Shapespyer PDB format.
+- Normalised protein PDB formatting for compatibility with PDBFixer.
+- Reconstructed the five missing residues `TSKAE` at the expected PHE/SER junction.
+- Confirmed 227 residues after reconstruction and verified the restored sequence junction.
+- Ran `namd-prepare-protein --ph 7.0` successfully, with no missing residues or heavy atoms reported.
+- Corrected POPC residue-name detection in the notebook generator.
+- Combined 3,575 prepared protein atoms with 26,800 POPC atoms (200 lipids).
+- Generated the combined PSF successfully.
+- Verified matching PDB and PSF atom counts: 30,375 atoms.
+
+**Dependency decision:**
+
+MDAnalysis was unavailable in the active `uv run` environment. Rather than adding it to Shapespyer's core dependencies, we will use standard Python for essential PDB/PSF validation and consider MDAnalysis an optional workshop analysis dependency.
+
+**Remaining notebook work:**
+
+- Replace the MDAnalysis-dependent essential validation cells where practical.
+- Verify atom ordering and peptide connectivity in the newly generated PDB/PSF.
+- Complete notebook solvation and NAMD configuration checks.
+- Develop the reference trajectory analysis section.
+- Review workshop explanations, visualisations, prerequisites and Colab compatibility.
+- Perform final end-to-end notebook validation.
+
+**Scientific validation still outstanding:**
+
+- Confirm completion and analyse NAMD equilibration stage 2.
+- Assess reconstructed-loop geometry and membrane relaxation.
+- Validate unrestrained production.
+
+**Next priority:** Complete the notebook and reference trajectory analysis before performing the final integrated workshop test.
+
+
+**Documentation reconciliation (2026-11-09):** Earlier sections record independently validated reference-system topology and NAMD runs. Section 12 reports tests of the newly generated notebook workflow; these are distinct validation scopes. The current notebook-generated combined PSF/PDB have matching atom counts, but their atom ordering and peptide connectivity remain to be checked. The 909-versus-907 backbone restraint count requires inspection of generated `.fix` files.
+
+### 2026-11-09 — Equilibration completed; Tutorial 3 analysis started
+
+- Completed 20,000 NAMD minimisation steps.
+- Completed 111 ps of equilibration stage 1 (11 ps initial test plus 100 ps continuation), restraining protein backbone and POPC phosphorus atoms.
+- Completed 100 ps of equilibration stage 2, releasing protein backbone restraints while retaining POPC phosphorus restraints. Final timestep: 211000.
+- Started a separate 100 ps unrestrained NPT production test from the equilibration-2 restart files, with `firsttimestep 0`. Production completion remains unverified.
+- Regenerated Tutorial 3 with 54 cells, including Section 10.1 for analysing NAMD `.xst` periodic-cell trajectories.
+- Tested the membrane-area plot successfully in Jupyter using reference equilibration data.
+- Equilibration 1 showed approximately 3.6% growth in projected cell area; equilibration 2 fluctuated around 8200–8250 Å² without the same pronounced upward trend.
+- Corrected the documented protein-backbone restraint count to 909, giving 1109 restrained atoms including 200 POPC phosphorus atoms.
+- Deferred protein structural-stability analysis until the unrestrained production trajectory is available.
+- Remaining: complete production validation, analyse protein RMSD and reconstructed-loop geometry, finish notebook validation, and select portable reference datasets.
+
+Scientific caution: successful short simulations and reduced area drift do not establish thermodynamic equilibration.

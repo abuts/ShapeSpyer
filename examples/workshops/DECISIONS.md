@@ -1,7 +1,7 @@
 # Shapespyer — Technical Decisions
 
 Status: **initial draft; verify rationale with repository history**  
-Updated: 2026-11-08
+Updated: 2026-11-09
 
 ## D-001 — Ship NAMD topology resources with workshop installation
 **Observed implementation:** Commit `0d2a988d` added five files under `scripts/resources/toppar/`.  
@@ -101,3 +101,40 @@ Updated: 2026-11-08
 **Consequences:** Tutorial 3 will describe the staged protocol and provide precomputed longer simulations rather than requiring participants to complete all stages during the workshop.
 
 **Follow-up:** Validate stage 2, assess protein-loop geometry and membrane relaxation, and test unrestrained production before presenting the workflow as fully validated.
+
+
+## D-009 — Keep MDAnalysis optional for workshop validation
+**Date:** 2026-11-09  
+**Status:** accepted for Tutorial 3 development; notebook implementation pending  
+**Context:** Notebook cell 30 imports MDAnalysis, which is absent from the current `uv run` environment. The package is not required for basic PSF/PDB structural checks.  
+**Decision:** Do not add MDAnalysis to Shapespyer's core dependencies solely for Tutorial 3. Implement essential atom-count, atom-order and PSF peptide-connectivity checks with Python's standard library. Consider MDAnalysis only for optional trajectory analysis, with explicit workshop installation instructions if used.  
+**Verification:** Combined PDB/PSF atom counts match at 30,375. Atom ordering and peptide connectivity have not yet been rerun for the current notebook-generated files.
+
+## D-010 — Defer comprehensive notebook validation until notebook completion
+**Date:** 2026-11-09  
+**Status:** accepted workflow decision  
+**Decision:** Validate new notebook sections incrementally as practical, complete the notebook including reference trajectory analysis, then run an integrated end-to-end workshop test. Do not mistake previously validated reference-system results for a successful current-notebook execution.
+
+## D-011 — Use unrestrained production for protein stability assessment
+
+**Date:** 2026-11-09
+**Status:** Accepted
+
+**Context:** Tutorial 3 includes staged equilibration of apo-bacteriorhodopsin in POPC. Protein backbone restraints during equilibration 1 artificially limit structural fluctuations.
+
+**Decision:** Defer the main protein-backbone RMSD and reconstructed-loop stability analysis until the unrestrained production trajectory is available. Use equilibration trajectories primarily to assess initial relaxation and simulation behaviour.
+
+**Rationale:** Unrestrained dynamics provide a more informative preliminary assessment of protein structural stability than restrained equilibration.
+
+**Limitation:** A 100 ps production test can identify early instability but cannot establish long-term structural stability or thermodynamic convergence.
+
+## D-012 — Provide precomputed reference data for workshop analysis
+
+**Date:** 2026-11-09
+**Status:** Accepted
+
+**Decision:** Use portable reference datasets for Tutorial 3 analysis rather than requiring participants to complete lengthy NAMD simulations during the workshop.
+
+**Implementation:** Section 10.1 reads NAMD XST files using NumPy and Matplotlib. Reference files are stored under `outputs/tutorial_03/reference/` during development.
+
+**Release requirements:** Document simulation provenance, decide which reference files to distribute, and test notebook execution both locally and in Google Colab.

@@ -1,7 +1,7 @@
 # Shapespyer — Implementation Plan
 
 Status: **in progress; NAMD configuration generation implemented and tested; workshop tutorial incomplete**  
-Updated: 2026-11-08
+Updated: 2026-11-09
 
 ## Goal
 Provide reproducible workshop tutorials that run with an installed Shapespyer package, including a membrane-protein workflow, with an appropriately short live demonstration.
@@ -75,3 +75,40 @@ These results establish that the restrained simulation completed successfully, b
 - [ ] Confirm reproducibility of the complete protein–membrane workflow.
 
 **Next development priority:** Finish the executable Tutorial 3 notebook while stage-2 equilibration runs. Avoid introducing new simulation functionality unless notebook validation identifies a genuine missing capability.
+
+
+## 2026-11-09 — Notebook development status (latest; supersedes older pending-runtime wording above)
+- [x] Generate Tutorial 3 notebook from `create_tutorial_03.py` (51 cells).
+- [x] Exercise insertion, protein extraction/formatting, five-residue `TSKAE` reconstruction, protein preparation, POPC merge and combined PSF generation in the notebook workflow.
+- [x] Confirm current combined PDB/PSF atom counts: 30,375 each.
+- [ ] Replace MDAnalysis-dependent essential topology checks with standard Python; verify atom ordering and 226 peptide bonds for current notebook output.
+- [ ] Complete and check notebook solvation and NAMD configuration sections; reference-system success is not proof of notebook execution.
+- [ ] Develop reference trajectory analysis and workshop visualisations; reconcile 907 versus 909 backbone-restraint count.
+- [ ] Confirm stage-2 NAMD completion, inspect loop geometry and membrane relaxation, and test unrestrained production.
+- [ ] Verify notebook prerequisites, Colab support, portable inputs, clean installation, timings and precomputed trajectory provenance.
+- [ ] Run final integrated notebook validation and carefully commit selected files only.
+
+**Dependency policy:** MDAnalysis is optional for analysis; it should not be introduced as a core Shapespyer dependency for essential PDB/PSF validation. **Current priority:** finish notebook development before exhaustive end-to-end checks.
+
+## 2026-11-09 — Tutorial 3 completion checkpoint
+
+### Completed
+- [x] Build and validate the 64,448-atom apo-bacteriorhodopsin–POPC reference system.
+- [x] Implement and test the optional four-stage protein-aware NAMD configuration workflow.
+- [x] Complete 20,000 minimisation steps.
+- [x] Complete 111 ps of restrained equilibration stage 1.
+- [x] Complete 100 ps of equilibration stage 2 with protein backbone restraints released.
+- [x] Implement and test Section 10.1 membrane-area analysis using NAMD XST files.
+- [x] Correct the reference protein-backbone restraint count to 909.
+
+### Remaining
+- [ ] Confirm completion of the 100 ps unrestrained production test.
+- [ ] Analyse production protein-backbone RMSD and reconstructed-loop geometry.
+- [ ] Complete Tutorial 3 analysis and interpretation sections.
+- [ ] Regenerate and validate the complete notebook.
+- [ ] Select and document portable reference datasets for workshop participants.
+- [ ] Verify clean installed-package execution and workshop prerequisites.
+- [ ] Review Git changes and create a focused checkpoint commit.
+- [ ] Test Tutorial 3 end-to-end in Google Colab, verifying Shapespyer installation, dependencies, input/output paths, resource availability, and notebook execution in a clean environment.
+
+**Workshop strategy:** Keep live NAMD execution short and provide precomputed longer simulations. Do not interpret short-term stability as proof of equilibration.

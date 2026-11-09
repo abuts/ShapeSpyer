@@ -2,7 +2,7 @@
 
 Status: **initial draft, reconstructed from conversations; verify against repository**  
 Baseline branch: `workshop-tutorials`  
-Last updated: 2026-11-08
+Last updated: 2026-11-09
 
 ## Purpose
 Shapespyer scientific workflows and workshop tutorials, including NAMD-based membrane and membrane-protein preparation. This document is a navigation aid, **not** a substitute for inspecting source code.
@@ -87,3 +87,16 @@ The workshop-specific water/ion parameter variant has been tested for the curren
 - Tutorial 3 notebook execution and installed-package portability remain to be verified.
 
 **Source-of-truth rule:** Inspect the current repository and generated configurations before changing code. These notes describe the last reported verified state and should not override newer Git history, source code or simulation logs.
+
+
+## 2026-11-09 — Tutorial 3 notebook development context
+- Working directory: `examples/workshops/`; branch reported as `workshop-tutorials`.
+- Notebook generator: `create_tutorial_03.py`; generated notebook: `03_Building_and_Preparing_a_Membrane_Protein_System.ipynb` (51 cells at last regeneration).
+- Workshop input protein: `inputs/bacteriorhodopsin_protein.pdb`; notebook outputs: `outputs/tutorial_03/`. The `--prot` argument is resolved relative to the command's working directory, not the `--dio` input directory.
+- Protein PDB extraction from Shapespyer requires attention to nonstandard residue-name alignment; the notebook generator currently realigns extracted protein records for PDBFixer. Four-character `POPC` is checked using tokenised residue names, not `line[17:20]`.
+- Current notebook workflow tested: insertion of apo-bacteriorhodopsin into 200 POPC; PDBFixer reconstruction of `TSKAE` at `(0, 152)` (227 residues); protein preparation (3,575 atoms); combination with 26,800 POPC atoms; PSF generation; matching PDB/PSF counts (30,375).
+- Existing independently validated **reference** solvated system: 64,448 atoms, 11,337 TIP3 waters, 31 SOD and 31 CLA; do not assume the new notebook's solvation section has reproduced it yet.
+- Notebook cell 30 currently imports MDAnalysis; avoid adding it to core project dependencies. Rewrite essential checks using standard Python, then verify PDB/PSF ordering and peptide connectivity.
+- Previously validated NAMD reference run: 20,000 minimisation steps and 111 ps restrained equilibration. Stage 2 completion, loop geometry and unrestrained production remain unverified.
+- Reconcile reference restraint count (909 protein backbone atoms) with notebook text reportedly stating 907 before workshop release.
+- Git hygiene: do not stage generated simulation outputs indiscriminately; user plans to push MD files only after Tutorial 3 is complete. Inspect checkout and `git status` before any repository edits.

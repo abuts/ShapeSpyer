@@ -76,3 +76,18 @@ Updated: 2026-11-08
 - Kept benchmark reference files unchanged.
 - Validation: `bench/NAMD/tests.bsh` completed with no failures.
 - Remaining: recheck final protein-aware configuration generation after this fix and verify the ongoing 100 ps NAMD equilibration.
+## 2026-11-09 — Tutorial 3: NAMD runtime validation and equilibration
+
+- Commit `e9f7b90e` integrated the CHARMM36 workshop parameters and fixed NAMD configuration backward compatibility.
+- The complete `bench/NAMD/tests.bsh` suite passed with no failures.
+- Protein-aware four-stage NAMD configuration generation was successfully rechecked after the compatibility fix.
+- Completed 20,000 minimisation steps for the 64,448-atom apo-bacteriorhodopsin–POPC system.
+- Completed an initial 11 ps restrained NPT equilibration followed by a further 100 ps at 300 K, using a 1 fs timestep.
+- The 100 ps continuation completed normally at step 111,000. Final temperature was 300.53 K and potential energy was approximately −97,196 kcal/mol.
+- Periodic cell analysis over 101 XST records showed an XY area increase from 7,945.72 to 8,233.50 Å² (+3.62%) and a box-height decrease from 77.18 to 73.50 Å.
+- VMD backbone RMSD analysis over 100 DCD frames, aligned to the first frame, gave a mean of 0.367 Å and final value of 0.387 Å. The protein remained close to its starting conformation under harmonic backbone restraints.
+- Equilibration stage 1 restrained 909 protein backbone atoms and 200 POPC phosphorus atoms, with restraint coefficients of 1.
+- Equilibration stage 2 uses the standard lipid-only `.fix` file, releasing the protein backbone restraints while retaining the 200 POPC phosphorus restraints.
+- A separate 100 ps stage-2 continuation was launched from the completed stage-1 restart at step 111,000, targeting step 211,000. Completion remains pending.
+- The local test workspace initially lacked `par_all36_water_ions_workshop.prm`; the packaged resource was copied into its `toppar/` directory before restarting stage 2. This was a test-workspace issue, not a change to the standard generated restart naming.
+- Remaining validation: assess stage-2 stability, reconstructed-loop geometry, membrane relaxation, unrestrained production, and end-to-end Tutorial 3 notebook execution.

@@ -124,6 +124,261 @@ solvated_view.add_spacefill(selection='SOD or CLA', radius_scale=0.6)
 # solvated_view.add_line(selection='TIP3', opacity=0.15)
 solvated_view.center()
 solvated_view"""))
+
+nb.cells.append(nbf.v4.new_markdown_cell("""## 9. Generate NAMD minimisation and equilibration configurations
+
+Our solvated protein–membrane system is now ready for the next preparation step: generating the NAMD configuration files.
+
+Unlike a lipid-only bilayer, this system contains a membrane protein with a reconstructed loop. We therefore use a **staged equilibration protocol**, progressively releasing positional restraints.
+
+Shapespyer provides this through the existing `namd-setup-equil` command with the optional `--protein-equil` flag.
+
+### 9.1 The four-stage protocol
+
+| Stage | Protein backbone | POPC phosphorus | Purpose |
+|---|---|---|---|
+| Minimisation | Restrained | Restrained | Relax unfavourable atomic contacts |
+| Equilibration 1 | Restrained | Restrained | Relax solvent, side chains and surrounding environment |
+| Equilibration 2 | Unrestrained | Restrained | Allow protein backbone relaxation |
+| Production | Unrestrained | Unrestrained | Sample dynamics without positional restraints |
+
+The positional restraints are harmonic, with `consexp 2` in the NAMD configuration. Their atom-specific coefficients are supplied through the generated `.fix` files.
+
+The default lipid-only Shapespyer workflow remains a three-stage protocol; the additional equilibration stage is enabled only with `--protein-equil`.
+
+**Important:** Successful minimisation and equilibration do not automatically establish physical equilibrium. Structural properties, energies and membrane dimensions must be assessed before interpreting production trajectories.
+
+For this workshop, we will demonstrate configuration generation and a short minimisation. Longer simulations will be illustrated using separately prepared reference trajectories.
+"""))
+
+nb.cells.append(nbf.v4.new_markdown_cell("""### 9.2 Generate the four NAMD configuration files
+
+We use `namd-setup-equil --protein-equil` to generate minimisation, two equilibration stages and production configurations.
+
+The input structure is the solvated PDB/PSF pair created in Section 8. The `--struct` argument takes their common filename prefix, without the `.pdb` or `.psf` extension.
+
+We save the configurations in a separate `configs/` directory. Shapespyer generates paths relative to each configuration file, so the PSF, PDB, CHARMM36 parameter files and restraint files can remain in the parent directory.
+
+For the workshop, we request a short minimisation and retain longer equilibration and production stages for reference simulations.
+
+**Note:** Generating these files does not execute NAMD.
+"""))
+
+nb.cells.append(nbf.v4.new_code_cell("""import subprocess
+from pathlib import Path
+
+config_dir_t3 = output_dir_t3 / 'configs'
+config_dir_t3.mkdir(parents=True, exist_ok=True)
+
+structure_root = solvated_pdb.with_suffix('')
+
+namd_command = [
+    'namd-setup-equil',
+    '--struct', str(structure_root),
+    '--out_min', str(config_dir_t3 / 'min.conf'),
+    '--out_equil', str(config_dir_t3 / 'equil.conf'),
+    '--out_equil2', str(config_dir_t3 / 'equil2.conf'),
+    '--out_prod', str(config_dir_t3 / 'prod_1.conf'),
+    '--protein-equil',
+    '--temp', '300',
+    '--steps_min', '10000',
+    '--steps_equil', '100000',
+    '--steps_equil2', '100000',
+    '--steps_prod', '100000',
+]
+
+print('Generating NAMD configurations...')
+subprocess.run(namd_command, check=True)
+
+for filename in ('min.conf', 'equil.conf', 'equil2.conf', 'prod_1.conf'):
+    path = config_dir_t3 / filename
+    assert path.is_file(), f'Missing configuration: {path}'
+    print('Created:', path)
+"""))
+
+nb.cells.append(nbf.v4.new_markdown_cell("""### 9.3 Validate the generated restraint files
+
+Before running NAMD, we verify that the positional restraints target the intended atoms.
+
+The combined restraint file should contain the protein backbone atoms (`N`, `CA`, `C`, `O`) and one phosphorus atom per POPC molecule. The lipid-only file should contain only the POPC phosphorus atoms.
+
+NAMD reads the restraint coefficients from the PDB B-factor column. Here, `1.00` indicates a restrained atom and `0.00` an unrestrained atom.
+
+The expected counts for our reference system are:
+
+| Restraint file | Protein backbone | POPC phosphorus | Total |
+|---|---:|---:|---:|
+| Combined | 907 | 200 | 1107 |
+| Lipid-only | 0 | 200 | 200 |
+
+These counts are specific to this reference structure; other systems may have different numbers of protein and lipid atoms.
+"""))
+
+nb.cells.append(nbf.v4.new_code_cell("""from collections import Counter
+
+def count_restraints(path):
+    counts = Counter()
+    with path.open() as handle:
+        for line in handle:
+            if not line.startswith(('ATOM  ', 'HETATM')):
+                continue
+            if float(line[60:66]) <= 0:
+                continue
+
+            atom = line[12:16].strip()
+            residue = line[17:21].strip()
+            segment = line[72:76].strip()
+
+            if segment == 'PROT' and atom in {'N', 'CA', 'C', 'O'}:
+                counts['protein_backbone'] += 1
+            elif residue == 'POPC' and atom == 'P':
+                counts['lipid_phosphorus'] += 1
+            else:
+                counts['unexpected'] += 1
+
+    return counts
+
+combined_fix = Path(str(structure_root) + '_lipid_protein.fix')
+lipid_fix = Path(str(structure_root) + '.fix')
+
+combined_counts = count_restraints(combined_fix)
+lipid_counts = count_restraints(lipid_fix)
+
+print('Combined restraints:', dict(combined_counts))
+print('Lipid-only restraints:', dict(lipid_counts))
+
+assert combined_counts['protein_backbone'] > 0
+assert combined_counts['lipid_phosphorus'] == 200
+assert combined_counts['unexpected'] == 0
+
+assert lipid_counts['protein_backbone'] == 0
+assert lipid_counts['lipid_phosphorus'] == 200
+assert lipid_counts['unexpected'] == 0
+
+print('Restraint validation passed.')
+"""))
+
+nb.cells.append(nbf.v4.new_markdown_cell("""### 9.4 Optional: Run a short NAMD minimisation
+
+As in Tutorial 2, running NAMD is optional. The shared workshop
+notebook provides `RUN_NAMD` and `namd_exe`.
+
+For this exercise, we create a separate **100-step minimisation**
+configuration from `min.conf`. This preserves the original
+10,000-step configuration for longer reference simulations.
+
+The demonstration uses the same protein-backbone and POPC-phosphorus
+restraints validated in Section 9.3.
+
+**Important:** 100 minimisation steps demonstrate the workflow;
+they do not produce an equilibrated membrane–protein system.
+
+The demonstration runs only when `RUN_NAMD = True`. Otherwise,
+participants can continue to the reference trajectory analysis.
+"""))
+
+nb.cells.append(nbf.v4.new_code_cell("""import re
+import subprocess
+
+# Create a demonstration configuration without changing min.conf.
+full_min_config = config_dir_t3 / 'min.conf'
+demo_min_config = config_dir_t3 / 'min_demo.conf'
+
+config_text = full_min_config.read_text()
+
+# Replace the minimisation step count, preserving other settings.
+config_text, replacements = re.subn(
+    r'(?m)^(\s*minimize\s+)\d+',
+    r'\g<1>100',
+    config_text,
+)
+assert replacements == 1, (
+    'Expected exactly one minimize directive in min.conf.'
+)
+
+# Use a separate output prefix to protect reference results.
+config_text, output_replacements = re.subn(
+    r'(?m)^(\s*outputName\s+)\S+',
+    r'\g<1>min_demo',
+    config_text,
+)
+assert output_replacements == 1, (
+    'Expected exactly one outputName directive.'
+)
+
+demo_min_config.write_text(config_text)
+print('Created demonstration configuration:', demo_min_config)
+
+if globals().get('RUN_NAMD', False):
+    assert namd_exe is not None and Path(namd_exe).is_file(), (
+        'NAMD is not installed. Run the shared workshop setup first.'
+    )
+
+    log_file = config_dir_t3 / 'min_demo.log'
+    with log_file.open('w') as log:
+        result = subprocess.run(
+            [str(namd_exe), '+p2', demo_min_config.name],
+            cwd=config_dir_t3,
+            stdout=log,
+            stderr=subprocess.STDOUT,
+            text=True,
+            timeout=600,
+        )
+
+    print('NAMD return code:', result.returncode)
+    print('\\\\nLast 20 lines of the log:')
+    print('\\\\n'.join(
+        log_file.read_text(errors='replace').splitlines()[-20:]
+    ))
+    assert result.returncode == 0, (
+        f'NAMD minimisation failed. Inspect {log_file}'
+    )
+else:
+    print('NAMD minimisation skipped (optional exercise).')
+"""))
+
+nb.cells.append(nbf.v4.new_markdown_cell("""### 9.5 Understanding the NAMD restart sequence
+
+The four configuration files form a sequential MD workflow:
+
+| Configuration | Input | Output |
+|---|---|---|
+| `min.conf` | Initial solvated PDB/PSF | `*_min` |
+| `equil.conf` | Minimisation restart | `*_equil` |
+| `equil2.conf` | Equilibration 1 restart | `*_equil2` |
+| `prod_1.conf` | Equilibration 2 restart | `*_prod` |
+
+Each stage reads the preceding stage's restart files:
+
+- `.coor` — atomic coordinates
+- `.vel` — atomic velocities
+- `.xsc` — periodic simulation cell
+
+The configurations must be executed **in order**, from the `configs/`
+directory, so that their relative file paths resolve correctly.
+
+For this example, the two equilibration stages and production each
+request 100,000 steps at a 1 fs timestep, corresponding to **100 ps
+per stage**.
+
+These durations are illustrative, not sufficient to establish
+equilibrium or obtain converged production statistics.
+
+**Workshop execution:** We run only the optional 100-step minimisation
+demonstration. The complete staged workflow is shown for explanation,
+and longer simulation results will be provided separately.
+
+**Important:** `min_demo.conf` produces independent demonstration
+output. It does not replace the full `min.conf` stage in the restart
+sequence.
+
+The generated configurations use `firsttimestep 0` for each stage.
+When combining trajectories, construct a continuous time axis from
+their actual step counts and timesteps rather than treating all
+frames as belonging to one uninterrupted simulation clock.
+"""))
+
+
 nbf.validate(nb)
 nbf.write(nb, notebook_path)
 print(f"Created {notebook_path} ({len(nb.cells)} cells)")

@@ -194,3 +194,73 @@ Created `scripts/resources/toppar/par_all36_water_ions_workshop.prm`, preserving
 **Limitations:** Configuration-generation tests do not establish physical simulation stability. The workshop-specific parameter file is not intended for arbitrary systems. Template discovery is dependent on the working directory; invoke `namd-setup-equil` from `examples/workshops/` for this tutorial.
 
 **Next:** Inspect the 100 ps run, validate newly generated NAMD inputs at runtime, assess structural relaxation, and complete the notebook.
+
+### 11. Completed restrained equilibration and stage-2 continuation — 2026-11-09
+
+**System:** Apo-bacteriorhodopsin (227 residues) embedded in 200 POPC lipids, with 11,337 TIP3 waters, 31 SOD and 31 CLA ions; 64,448 atoms in total.
+
+**NAMD runtime validation**
+
+- Completed 20,000 minimisation steps.
+- Completed an initial 11 ps restrained NPT equilibration and a further 100 ps continuation.
+- The 100 ps continuation started at step 11,000 and finished normally at step 111,000.
+- Simulation conditions: 300 K, 1 fs timestep, Langevin thermostat and piston, flexible periodic cell.
+- Final temperature: 300.53 K.
+- Final potential energy: −97,195.75 kcal/mol.
+- Final periodic cell volume: 605,127.80 Å³.
+- Wall-clock time for the 100 ps continuation: approximately 12.92 hours.
+
+**Membrane dimensions**
+
+The NAMD XST trajectory contained 101 records, sampled every 1,000 steps.
+
+| Quantity | Result |
+|---|---:|
+| Initial XY area | 7,945.72 Å² |
+| Final XY area | 8,233.50 Å² |
+| Mean XY area | 8,142.59 Å² |
+| XY area change | +3.62% |
+| First 20 records, mean area | 8,033.93 Å² |
+| Last 20 records, mean area | 8,212.36 Å² |
+| Initial box height | 77.18 Å |
+| Final box height | 73.50 Å |
+
+The increasing XY area indicates ongoing cell relaxation. These measurements do not establish membrane equilibration.
+
+**Protein backbone RMSD**
+
+The 100-frame DCD trajectory was analysed in VMD, using 909 protein backbone atoms and fitting each frame to the first trajectory frame.
+
+| Quantity | RMSD |
+|---|---:|
+| Mean | 0.367 Å |
+| Final frame | 0.387 Å |
+| First 20 frames, mean | 0.324 Å |
+| Last 20 frames, mean | 0.381 Å |
+
+The protein remained close to its starting structure during restrained equilibration. Because positional restraints were applied, this does not demonstrate unrestrained conformational stability.
+
+**Restraint scheme**
+
+- Equilibration 1: harmonic positional restraints on 909 protein backbone atoms and 200 POPC phosphorus atoms, with coefficient 1 in the PDB B-factor column.
+- Equilibration 2: protein backbone restraints released; the 200 POPC phosphorus atoms remain restrained with coefficient 1.
+- Water, ions, protein side chains and other lipid atoms are unrestrained.
+
+**Equilibration 2**
+
+A separate 100 ps continuation was launched from the completed first-stage restart files:
+
+- Configuration: `/tmp/shapespyer_namd_test/configs/equil2_100ps.conf`
+- Input restart prefix: `bacteriorhodopsin_POPC_solvated_equil_100ps`
+- Output prefix: `bacteriorhodopsin_POPC_solvated_equil2_100ps`
+- Initial timestep: 111,000
+- Requested steps: 100,000
+- Expected final timestep: 211,000
+
+The local test workspace initially lacked `par_all36_water_ions_workshop.prm`, producing a parameter-file startup error. The file was copied from the committed Shapespyer resource directory and the simulation was relaunched.
+
+The `_100ps` suffix is specific to the manual validation runs. The standard generated Shapespyer workflow correctly uses `_equil` → `_equil2` → `_prod` restart naming and does not require modification.
+
+**Status:** Stage 2 launched; completion and physical stability not yet verified.
+
+**Next:** Inspect stage-2 energies, box dimensions, protein backbone RMSD and reconstructed-loop geometry. Then assess readiness for unrestrained production and finish the reproducible workshop notebook.

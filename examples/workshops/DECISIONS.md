@@ -69,3 +69,35 @@ Updated: 2026-11-08
 **Scope:** Validated for the current POPC–apo-bacteriorhodopsin–TIP3–NaCl example; not a general replacement for the complete CHARMM36 water/ion parameter set.
 
 **Verification:** Wheel packaging, resource copying, protein-aware four-stage generation and default three-stage generation passed on 2026-11-09. Further NAMD runtime validation is pending.
+
+## D-008 — Use staged positional restraints for protein–membrane equilibration
+
+**Date:** 2026-11-09
+
+**Status:** Implemented; stage-1 runtime validated, stage-2 validation ongoing.
+
+**Context:** Tutorial 3 introduces apo-bacteriorhodopsin into a POPC bilayer. The initial structure contains a reconstructed five-residue protein loop and newly assembled protein–lipid and solvent interactions. Releasing all positional restraints immediately could introduce large structural changes before the surrounding environment has relaxed.
+
+**Decision:** Use the existing `namd-setup-equil --protein-equil` four-stage workflow:
+
+1. Minimisation: restrain protein backbone and lipid phosphorus atoms.
+2. Equilibration 1: retain protein backbone and lipid phosphorus restraints.
+3. Equilibration 2: release protein backbone restraints while retaining lipid phosphorus restraints.
+4. Production: remove positional restraints.
+
+**Rationale:** This approach allows progressive relaxation of the protein and surrounding membrane while preserving a consistent NAMD restart chain.
+
+**Validation:**
+
+- 20,000 minimisation steps completed.
+- Initial 11 ps restrained equilibration completed.
+- Additional 100 ps restrained NPT equilibration completed at step 111,000.
+- Protein backbone RMSD averaged 0.367 Å during the 100 ps continuation.
+- Periodic cell XY area increased by 3.62%, indicating continued relaxation.
+- A 100 ps second equilibration stage was launched with protein backbone restraints removed; its outcome remains pending.
+
+**Scientific limitations:** Small backbone RMSD under positional restraints does not demonstrate unrestrained protein stability. Successful simulation execution does not establish that the reconstructed loop is physically realistic or that the membrane has reached equilibrium.
+
+**Consequences:** Tutorial 3 will describe the staged protocol and provide precomputed longer simulations rather than requiring participants to complete all stages during the workshop.
+
+**Follow-up:** Validate stage 2, assess protein-loop geometry and membrane relaxation, and test unrestrained production before presenting the workflow as fully validated.

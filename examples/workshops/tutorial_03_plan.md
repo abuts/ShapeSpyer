@@ -65,3 +65,42 @@ The older 64,532-atom / 10-pair output is **superseded**. See `tutorial_03_progr
 - [ ] Finish notebook with verified reproducible steps and workshop-appropriate precomputed data.
 
 **Status correction:** First actual NAMD minimisation completed on 2026-11-08; statements above saying NAMD has not run are historical and superseded for minimisation only.
+
+## 2026-11-09 — Updated milestones and remaining work
+
+### Completed
+
+- [x] Build the apo-bacteriorhodopsin–POPC system and reconstruct the missing `TSKAE` loop.
+- [x] Generate and validate the combined PDB/PSF topology.
+- [x] Solvate and ionise the system at nominal 0.15 M NaCl.
+- [x] Implement the optional four-stage protein-aware NAMD workflow.
+- [x] Integrate the workshop-specific CHARMM36 water/ion parameter file.
+- [x] Validate protein-aware and default lipid-only configuration generation.
+- [x] Pass the NAMD benchmark suite after the backward-compatibility fix.
+- [x] Complete 20,000 minimisation steps.
+- [x] Complete initial 11 ps restrained equilibration.
+- [x] Complete an additional 100 ps restrained NPT equilibration.
+- [x] Analyse the first-stage trajectory using VMD and NAMD XST data.
+- [x] Launch a second 100 ps equilibration with protein backbone restraints released.
+
+### Remaining
+
+- [ ] Verify successful completion of equilibration stage 2.
+- [ ] Analyse stage-2 protein backbone RMSD and membrane dimensions.
+- [ ] Inspect reconstructed-loop geometry and protein–lipid contacts.
+- [ ] Evaluate whether additional equilibration is needed before production.
+- [ ] Validate an unrestrained NAMD production run.
+- [ ] Complete Tutorial 3 notebook sections covering protein preparation, solvation, NAMD configuration and analysis.
+- [ ] Verify notebook commands, paths, dependencies and output files in a clean environment.
+- [ ] Decide which precomputed trajectories and analysis results to distribute for the workshop.
+- [ ] Commit the completed tutorial, documentation and selected workshop assets without accidentally including temporary simulation outputs.
+
+### Workshop delivery strategy
+
+Participants should execute the structure-building and preparation workflow, with a short live minimisation demonstration where practical.
+
+Longer equilibration and production simulations should be provided as precomputed reference results, accompanied by the exact input configuration, simulation conditions and provenance.
+
+The tutorial must distinguish between successful NAMD execution, structural relaxation and evidence of physical equilibration. In particular, low protein RMSD under positional restraints must not be interpreted as evidence of unrestrained protein stability.
+
+**Current status:** The first restrained equilibration stage is complete. The second equilibration stage is running. The reproducible notebook and unrestrained production validation remain unfinished.

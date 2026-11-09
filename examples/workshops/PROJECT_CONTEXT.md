@@ -46,3 +46,44 @@ find . -maxdepth 3 -iname '*ipynb' -o -iname '*test*'
 - First minimisation energies (kcal/mol): potential at step 9,000 −6,354.84, at 10,000 −16,428.18; VDW at 10,000 +59,274.58. Energies continue to decrease; convergence and equilibration unverified.
 - `configs/min_continue.conf` verified with `bincoordinates bacteriorhodopsin_POPC_solvated_min.coor`, unique output prefix and `minimize 10000`; continuation started, outcome pending.
 - Preserve Tutorial 3 uncommitted work. Do not mark temporary test changes as committed or installed-package validated.
+## 2026-11-09 — Verified Tutorial 3 development state
+
+**Branch:** `workshop-tutorials`  
+**Latest confirmed code commit:** `e9f7b90e`
+
+### Implemented functionality
+
+- `namd-setup-equil` supports an optional four-stage protein-aware workflow: minimisation, equilibration 1, equilibration 2 and production.
+- The original three-stage lipid-only workflow remains supported.
+- Protein-aware minimisation and equilibration 1 restrain protein backbone and lipid phosphorus atoms.
+- Equilibration 2 restrains lipid phosphorus atoms only.
+- Production configurations have no positional restraints.
+- The workshop-specific CHARMM36 water/ion parameter file is packaged at `scripts/resources/toppar/par_all36_water_ions_workshop.prm`.
+- The original parameter resources are retained for compatibility.
+- Generated protein-aware configurations use paths relative to their configuration directory.
+
+### Validation evidence
+
+- `bench/NAMD/tests.bsh` passed after the backward-compatibility changes.
+- Protein-aware four-stage and default three-stage configuration generation passed.
+- A 64,448-atom apo-bacteriorhodopsin–POPC system completed 20,000 minimisation steps and 111 ps of restrained equilibration in total.
+- The 100 ps continuation completed at step 111,000 with no fatal NAMD error.
+- VMD backbone RMSD and NAMD periodic cell dimensions were analysed.
+- A second 100 ps equilibration was launched with protein backbone restraints released; completion remains unverified.
+
+### Important implementation details
+
+The standard generated restart chain uses the suffixes `_min`, `_equil`, `_equil2` and `_prod`. The `_100ps` suffixes used in the temporary validation workspace are manual test identifiers, not part of the standard generator.
+
+The local validation workspace is `/tmp/shapespyer_namd_test/`. It is not a packaged workshop resource or a portable input path.
+
+The workshop-specific water/ion parameter variant has been tested for the current POPC–apo-bacteriorhodopsin–TIP3–NaCl example. Its compatibility with arbitrary molecular systems has not been established.
+
+### Current limitations
+
+- The second equilibration stage is not yet validated.
+- The reconstructed protein loop requires further structural assessment.
+- Unrestrained production has not yet been tested.
+- Tutorial 3 notebook execution and installed-package portability remain to be verified.
+
+**Source-of-truth rule:** Inspect the current repository and generated configurations before changing code. These notes describe the last reported verified state and should not override newer Git history, source code or simulation logs.

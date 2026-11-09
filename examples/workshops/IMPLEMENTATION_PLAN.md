@@ -42,3 +42,36 @@ Provide reproducible workshop tutorials that run with an installed Shapespyer pa
 - [ ] Test actual equilibration and restart chaining; assess loop geometry and membrane stability.
 
 **Correction to earlier status:** NAMD *minimisation* has now run successfully in a temporary test environment. Equilibration, full force-field compatibility, and production have **not** been validated.
+
+## 2026-11-09 — Runtime validation and Tutorial 3 status
+
+**Implementation status:** The protein-aware four-stage NAMD workflow is implemented, and configuration-generation tests have passed. CHARMM36 workshop parameter integration and backward compatibility were committed in `e9f7b90e`.
+
+### Runtime validation
+
+- [x] Complete 20,000 minimisation steps for the 64,448-atom apo-bacteriorhodopsin–POPC system.
+- [x] Complete 11 ps initial restrained equilibration.
+- [x] Complete an additional 100 ps restrained NPT equilibration.
+- [x] Analyse protein backbone RMSD and periodic cell dimensions.
+- [x] Launch 100 ps equilibration stage 2 with protein backbone restraints released.
+- [ ] Confirm successful completion and analyse stage 2.
+- [ ] Inspect the reconstructed loop after equilibration.
+- [ ] Validate unrestrained production dynamics.
+
+### Scientific observations
+
+The completed 100 ps restrained equilibration showed a protein backbone RMSD of 0.367 Å on average and 0.387 Å in the final frame, after alignment to the first trajectory frame.
+
+The periodic cell XY area increased by approximately 3.62%, indicating ongoing membrane relaxation.
+
+These results establish that the restrained simulation completed successfully, but they do not establish full physical equilibration.
+
+### Workshop readiness
+
+- [ ] Complete and execute all Tutorial 3 notebook sections.
+- [ ] Validate installation and resource resolution in a clean environment.
+- [ ] Document exact input files, commands and expected outputs.
+- [ ] Provide precomputed results for simulations too long to execute during the workshop.
+- [ ] Confirm reproducibility of the complete protein–membrane workflow.
+
+**Next development priority:** Finish the executable Tutorial 3 notebook while stage-2 equilibration runs. Avoid introducing new simulation functionality unless notebook validation identifies a genuine missing capability.

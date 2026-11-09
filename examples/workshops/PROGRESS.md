@@ -54,3 +54,25 @@ Updated: 2026-11-08
 **In progress:** Verified `configs/min_continue.conf` reads `bacteriorhodopsin_POPC_solvated_min.coor`, uses distinct `_min_continue` output name, and runs another 10,000 steps. NAMD continuation launched; results not yet available.
 
 **Next:** Evaluate continuation energies and structural quality; implement and test general CHARMM36 water/ion parameter handling; update `namd_setup_psf.py` and relevant NAMD config templates/writer; validate actual equilibration/restarts; finish Tutorial 3 notebook.
+
+## 2026-11-09 — CHARMM36 workshop parameter integration
+
+- Added `par_all36_water_ions_workshop.prm`, a system-specific CHARMM36 water/ion parameter variant that omits five unused entries requiring incompatible or unavailable atom types. The original `par_all36_water_ions.prm` is retained.
+- Updated the three workshop NAMD templates to load the workshop water/ion parameters instead of `par_all27_prot_na.prm`. Equilibration `consexp` is now 2.
+- Extended `copy_forcefield_files()` to distribute the new resource without removing legacy CHARMM27 support.
+- Verified Hatchling wheel contents: all four required CHARMM36 parameter resources present.
+- Verified `copy_forcefield_files()` copies the new resource and existing parameter files.
+- Verified protein-aware four-stage configuration generation, including protein + lipid restraints in equilibration 1 and lipid-only restraints in equilibration 2.
+- Verified default three-stage configuration generation and lipid-only restraint-file behaviour.
+- Tests used temporary directories and did not modify benchmark references or original simulation inputs.
+- The NAMD minimisation was extended to 20,000 steps; an initial 11 ps restrained equilibration completed. A further 100 ps equilibration was launched; its result remains to be checked.
+- Workshop template discovery currently depends on running `namd-setup-equil` from `examples/workshops/`.
+- Remaining: verify 100 ps equilibration, test newly generated configurations with NAMD, review physical stability, and finish Tutorial 3.
+## 2026-11-09 — NAMD configuration backward-compatibility fix
+
+- Fixed a regression in `scripts/namd_setup_equil.py` introduced by configuration-relative path handling.
+- Restored legacy output prefixes and original parameter-line formatting for the default three-stage lipid-only workflow.
+- Preserved configuration-relative output and force-field paths for the optional `--protein-equil` four-stage workflow.
+- Kept benchmark reference files unchanged.
+- Validation: `bench/NAMD/tests.bsh` completed with no failures.
+- Remaining: recheck final protein-aware configuration generation after this fix and verify the ongoing 100 ps NAMD equilibration.

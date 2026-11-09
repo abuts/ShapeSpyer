@@ -230,6 +230,7 @@ def namd_relative_path(path, config_file):
     config_dir = os.path.dirname(os.path.abspath(config_file))
     return os.path.relpath(os.path.abspath(path), start=config_dir)
 
+
 def main():
 
     args = parse_args()
@@ -252,9 +253,16 @@ def main():
     # Force-field files are stored alongside the generated PSF.
     toppar_dir = os.path.join(os.path.dirname(struct), "toppar")
 
-    min_prefix = os.path.join(os.path.dirname(outfile1), os.path.basename(struct) + "_min")
-    equil_prefix = os.path.join(os.path.dirname(outfile2), os.path.basename(struct) + "_equil")
-    prod_prefix = os.path.join(os.path.dirname(outfile3), os.path.basename(struct) + "_prod")
+    if protein_equil:
+        # Protein-aware workflow: outputs alongside their configuration files.
+        min_prefix = os.path.join(os.path.dirname(outfile1), os.path.basename(struct) + "_min")
+        equil_prefix = os.path.join(os.path.dirname(outfile2), os.path.basename(struct) + "_equil")
+        prod_prefix = os.path.join(os.path.dirname(outfile3), os.path.basename(struct) + "_prod")
+    else:
+        # Original workflow: outputs alongside the input structure.
+        min_prefix = struct + "_min"
+        equil_prefix = struct + "_equil"
+        prod_prefix = struct + "_prod"
 
     if protein_equil:
         equil2_prefix = os.path.join(
@@ -323,13 +331,16 @@ def main():
             print(line.split()[0], 12*" ", steps1)
         elif line.lstrip().startswith('parameters'):
             parameter_file = line.split()[1]
-            parameter_path = os.path.join(
-                toppar_dir, os.path.basename(parameter_file)
-            )
-            print(
-                'parameters',
-                namd_relative_path(parameter_path, outfile1)
-            )
+            if protein_equil:
+                parameter_path = os.path.join(
+                    toppar_dir, os.path.basename(parameter_file)
+                )
+                print(
+                    'parameters',
+                    namd_relative_path(parameter_path, outfile1)
+                )
+            else:
+                print(line.rstrip('\n'))
         else:
             print(line.strip('\n'))
 
@@ -379,13 +390,16 @@ def main():
             print(line.split()[0], 12*" ", steps2)
         elif line.lstrip().startswith('parameters'):
             parameter_file = line.split()[1]
-            parameter_path = os.path.join(
-                toppar_dir, os.path.basename(parameter_file)
-            )
-            print(
-                'parameters',
-                namd_relative_path(parameter_path, outfile2)
-            )
+            if protein_equil:
+                parameter_path = os.path.join(
+                    toppar_dir, os.path.basename(parameter_file)
+                )
+                print(
+                    'parameters',
+                    namd_relative_path(parameter_path, outfile2)
+                )
+            else:
+                print(line.rstrip('\n'))
         else:
             print(line.rstrip('\n'))
 
@@ -488,13 +502,16 @@ def main():
             print(line.split()[0], 12 * " ", steps3)
         elif line.lstrip().startswith('parameters'):
             parameter_file = line.split()[1]
-            parameter_path = os.path.join(
-                toppar_dir, os.path.basename(parameter_file)
-            )
-            print(
-                'parameters',
-                namd_relative_path(parameter_path, outfile3)
-            )
+            if protein_equil:
+                parameter_path = os.path.join(
+                    toppar_dir, os.path.basename(parameter_file)
+                )
+                print(
+                    'parameters',
+                    namd_relative_path(parameter_path, outfile3)
+                )
+            else:
+                print(line.rstrip('\n'))
         else:
             print(line.rstrip('\n'))
 

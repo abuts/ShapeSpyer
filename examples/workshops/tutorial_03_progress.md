@@ -182,3 +182,15 @@ At step 0, very large steric overlaps caused energy output to be clipped at ~1e1
 **Remaining:** finish/assess continuation; inspect geometry and relaxation; implement robust CHARMM36 water/ion packaging and update `scripts/namd_setup_psf.py` plus NAMD templates/config writer; validate equilibration/restarts and lipid-only regression; finish Tutorial 3 notebook.
 
 **Correction:** Earlier statements that no actual NAMD run had been performed are superseded for *minimisation only*.
+
+### 10. CHARMM36 workshop integration and configuration regression tests — 2026-11-09
+
+Created `scripts/resources/toppar/par_all36_water_ions_workshop.prm`, preserving the original water/ion resource and removing the five unused problematic entries identified in the local NAMD investigation. Updated the workshop minimisation, equilibration and production templates to reference the workshop variant, and changed equilibration `consexp` from 1 to 2. Added the resource to `copy_forcefield_files()` without removing existing parameter resources.
+
+**Verified:** The Hatchling wheel includes the required CHARMM36 parameter resources; the PSF setup copies the new parameter file; the protein-aware four-stage generator produces all configurations and the expected stage-specific restraint files; the default three-stage generator remains operational. Tests ran in temporary directories.
+
+**Simulation progress:** A total of 20,000 minimisation steps and an initial 11 ps restrained equilibration were reported completed successfully. A subsequent 100 ps NPT equilibration was launched; completion and trajectory quality have not yet been verified.
+
+**Limitations:** Configuration-generation tests do not establish physical simulation stability. The workshop-specific parameter file is not intended for arbitrary systems. Template discovery is dependent on the working directory; invoke `namd-setup-equil` from `examples/workshops/` for this tutorial.
+
+**Next:** Inspect the 100 ps run, validate newly generated NAMD inputs at runtime, assess structural relaxation, and complete the notebook.

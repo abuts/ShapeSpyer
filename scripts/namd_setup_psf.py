@@ -585,6 +585,7 @@ def copy_forcefield_files(psf_file, rtf_files):
         "par_all36_lipid.prm",
         "par_all36_prot.prm",
         "par_all27_prot_na.prm",
+        "par_all36_water_ions_workshop.prm",
         "par_all36_cgenff.prm",
     )
 

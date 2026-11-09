@@ -55,3 +55,17 @@ Updated: 2026-11-08
 **Context:** First 10,000 minimisation steps completed; potential energy was still decreasing by ~10,073 kcal/mol between steps 9,000 and 10,000.  
 **Action:** Create `configs/min_continue.conf` using final `*_min.coor` as `bincoordinates`, retaining original PDB as `coordinates`, setting a distinct `_min_continue` output prefix and `minimize 10000`.  
 **Verification:** Continuation configuration settings checked; continuation launched, result pending.
+
+## D-007 — Preserve original CHARMM parameters and introduce a workshop-specific variant
+
+**Date:** 2026-11-09
+
+**Status:** Implemented; configuration tests passed; further runtime validation pending.
+
+**Context:** The original NAMD workshop templates mixed CHARMM36 lipid/protein parameters with CHARMM27 protein/nucleic-acid parameters. The extracted CHARMM36 water/ion resource contained NBFIX entries referencing atom types unavailable in the loaded parameter set, causing a NAMD startup failure.
+
+**Decision:** Retain the original `par_all36_water_ions.prm` and `par_all27_prot_na.prm` resources. Introduce `par_all36_water_ions_workshop.prm`, matching the parameter variant used in successful local NAMD testing. Remove only the five unused entries identified during that investigation. Update workshop templates and the PSF resource-copying function without modifying benchmark templates.
+
+**Scope:** Validated for the current POPC–apo-bacteriorhodopsin–TIP3–NaCl example; not a general replacement for the complete CHARMM36 water/ion parameter set.
+
+**Verification:** Wheel packaging, resource copying, protein-aware four-stage generation and default three-stage generation passed on 2026-11-09. Further NAMD runtime validation is pending.

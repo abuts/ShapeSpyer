@@ -138,3 +138,32 @@ Updated: 2026-11-09
 **Implementation:** Section 10.1 reads NAMD XST files using NumPy and Matplotlib. Reference files are stored under `outputs/tutorial_03/reference/` during development.
 
 **Release requirements:** Document simulation provenance, decide which reference files to distribute, and test notebook execution both locally and in Google Colab.
+
+## D-013 — Keep Tutorial 3 focused on system building
+
+**Date:** 2026-11-09
+
+**Decision:** Tutorial 3 will focus on constructing and preparing an
+apo-bacteriorhodopsin/POPC membrane system, rather than teaching
+extensive molecular dynamics trajectory analysis.
+
+**Implementation:**
+- Demonstrate protein insertion, missing-residue reconstruction,
+  PDB/PSF preparation, solvation, ionisation and NAMD configuration.
+- Include two brief reference analyses: projected simulation-cell area
+  and protein/reconstructed-loop RMSD.
+- Distribute three small NAMD XST files and one RMSD DAT file.
+- Do not distribute the approximately 74 MB production DCD trajectory.
+- Discuss additional analyses and longer simulations orally.
+
+**Rationale:** Workshop time is limited, and participants should
+prioritise learning how to build and prepare molecular systems.
+Precomputed reference data allows basic validation concepts to be
+illustrated without waiting for production simulations.
+
+**Scientific limitation:** Successful completion of 100 ps unrestrained
+production does not establish equilibrium, convergence or accuracy
+of the reconstructed loop.
+
+**Outstanding:** Complete end-to-end testing of the combined notebook
+in Google Colab when runtime access is available.

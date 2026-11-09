@@ -100,3 +100,54 @@ The workshop-specific water/ion parameter variant has been tested for the curren
 - Previously validated NAMD reference run: 20,000 minimisation steps and 111 ps restrained equilibration. Stage 2 completion, loop geometry and unrestrained production remain unverified.
 - Reconcile reference restraint count (909 protein backbone atoms) with notebook text reportedly stating 907 before workshop release.
 - Git hygiene: do not stage generated simulation outputs indiscriminately; user plans to push MD files only after Tutorial 3 is complete. Inspect checkout and `git status` before any repository edits.
+
+## 2026-11-09 — Tutorial 3 production validation and workshop checkpoint
+
+Tutorial 3 builds an apo-bacteriorhodopsin/POPC membrane system using
+existing Shapespyer commands, including protein insertion, reconstruction
+of missing residues 157–161, topology preparation, solvation, ionisation
+and protein-aware NAMD configuration generation.
+
+### Verified simulation workflow
+
+The 64,448-atom reference system completed:
+- 20,000 minimisation steps.
+- 111 ps equilibration with protein backbone and lipid P restraints.
+- 100 ps equilibration with lipid P restraints only.
+- 100 ps unrestrained NPT production.
+
+VMD analysis of 100 production frames, aligned on the protein backbone
+to the first production frame, gave mean RMSDs of 1.051 Å for the
+backbone and 2.137 Å for the reconstructed loop (residues 157–161).
+
+These are short-run validation results, not evidence of equilibrium,
+convergence or correct reconstructed-loop geometry.
+
+### Notebook and reference data
+
+- Generator: examples/workshops/create_tutorial_03.py
+- Tutorial 3: 03_Building_and_Preparing_a_Membrane_Protein_System.ipynb
+  (58 cells).
+- Combined test notebook: Shapespyer_Workshop_Colab_Test.ipynb
+  (114 cells, Tutorials 1–3).
+- Four small reference datasets are stored in
+  outputs/tutorial_03/reference/: three NAMD XST files and one RMSD DAT file.
+- Section 10.1 plots projected simulation-cell area for the three stages.
+- Section 10.2 plots protein backbone and reconstructed-loop RMSD.
+- Colab setup downloads the input structures and reference datasets
+  from the workshop-tutorials GitLab branch.
+
+### Current status and next actions
+
+Notebook structure and Colab setup syntax have been checked, but
+complete notebook execution remains untested. Colab runtime allocation
+was unavailable on 9 November 2026.
+
+The workshop focuses on building and preparing systems. Production
+analysis is deliberately brief and optional.
+
+Next: update remaining progress/planning documentation, review and
+commit the workshop changes, push the required reference files,
+and perform end-to-end Colab testing when a runtime is available.
+
+For detailed implementation history, consult tutorial_03_progress.md.

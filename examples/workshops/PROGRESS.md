@@ -113,3 +113,25 @@ Updated: 2026-11-09
 - Deferred protein RMSD and reconstructed-loop analysis until production results are available.
 
 **Next:** Complete Tutorial 3, validate the production trajectory, document reference-data provenance and perform an integrated notebook test before workshop release.
+
+## 2026-11-09 — Tutorial 3 production and notebook checkpoint
+
+### Completed
+- Validated the 64,448-atom apo-bacteriorhodopsin/POPC reference system through 20,000 minimisation steps, 111 ps first-stage equilibration, 100 ps second-stage equilibration and 100 ps unrestrained NPT production.
+- Analysed 100 production frames in VMD, aligning to the first production frame using the protein backbone.
+- Measured mean backbone RMSD of 1.051 Å and reconstructed-loop (residues 157–161) RMSD of 2.137 Å.
+- Added production XST and RMSD DAT files to the workshop reference directory, alongside the two equilibration XST files.
+- Updated create_tutorial_03.py and regenerated the 58-cell Tutorial 3 notebook.
+- Added membrane-area and protein/loop RMSD reference plots.
+- Rebuilt the 114-cell combined Colab test notebook, preserving its setup cell and four reference-data downloads.
+- Validated notebook structure, setup syntax and local reference-file availability.
+
+### Outstanding
+- Update the remaining Tutorial 3 planning and technical-decision documentation.
+- Review Git status and diff; commit the intended changes without large MD trajectories or unrelated files.
+- Push the workshop branch so Colab can retrieve the new reference data.
+- Execute the combined notebook end-to-end in Colab once runtime allocation is restored.
+- Treat the 100 ps production results as preliminary validation, not evidence of physical equilibration.
+
+The workshop remains focused on system building and preparation.
+Production analysis is a brief optional demonstration.

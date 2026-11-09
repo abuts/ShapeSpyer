@@ -326,3 +326,46 @@ MDAnalysis was unavailable in the active `uv run` environment. Rather than addin
 - Remaining: complete production validation, analyse protein RMSD and reconstructed-loop geometry, finish notebook validation, and select portable reference datasets.
 
 Scientific caution: successful short simulations and reduced area drift do not establish thermodynamic equilibration.
+
+### 2026-11-09 — Completed production test and workshop reference analysis
+
+**Reference system:** apo-bacteriorhodopsin (1C3W-derived, reconstructed
+residues 157–161) embedded in 200 POPC lipids, solvated and ionised.
+The prepared reference system contains 64,448 atoms.
+
+**NAMD validation completed:**
+- Minimisation: 20,000 steps.
+- Equilibration 1: 111 ps, protein backbone and lipid phosphorus restrained.
+- Equilibration 2: 100 ps, lipid phosphorus restrained only.
+- Production: 100 ps, unrestrained NPT; completed successfully.
+
+**Production RMSD analysis (VMD, 100 frames):**
+- Frames aligned to the first production frame using protein backbone atoms.
+- Protein backbone: mean 1.051 Å; maximum 1.328 Å; final 1.083 Å.
+- Reconstructed loop (residues 157–161): mean 2.137 Å;
+  maximum 3.539 Å; final 2.164 Å.
+- These short-run measurements do not establish physical equilibration,
+  validate the reconstructed loop geometry, or demonstrate convergence.
+
+**Workshop reference data:**
+- outputs/tutorial_03/reference/bacteriorhodopsin_POPC_solvated_equil_100ps.xst
+- outputs/tutorial_03/reference/bacteriorhodopsin_POPC_solvated_equil2_100ps.xst
+- outputs/tutorial_03/reference/bacteriorhodopsin_POPC_solvated_prod_100ps.xst
+- outputs/tutorial_03/reference/bacteriorhodopsin_POPC_prod_100ps_rmsd.dat
+
+**Notebook status:**
+- create_tutorial_03.py generates the 58-cell Tutorial 3 notebook.
+- Section 10.1 compares projected simulation-cell area across three stages.
+- Section 10.2 plots backbone and reconstructed-loop RMSD.
+- Shapespyer_Workshop_Colab_Test.ipynb combines Tutorials 1–3
+  (114 cells), with Colab setup downloading all four reference datasets.
+- Notebook structure and setup syntax checked; complete execution pending.
+- Google Colab runtime allocation was unavailable during testing.
+
+**Workshop scope:** Focus on building and preparing molecular systems.
+Production analysis is a brief optional demonstration; further structural
+and membrane analysis will be discussed orally.
+
+**Next:** Update project-level documentation, review Git changes,
+commit and push the reference files and notebook updates, then retest
+the combined notebook in Colab when runtime access is restored.

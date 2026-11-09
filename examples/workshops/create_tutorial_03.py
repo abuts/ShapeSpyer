@@ -82,9 +82,9 @@ nb = nbf.v4.new_notebook()
 nb.metadata = {'kernelspec': {'display_name': 'Python 3', 'language': 'python', 'name': 'python3'}, 'language_info': {'name': 'python'}}
 nb.cells.append(nbf.v4.new_markdown_cell('# Tutorial 3 — Building and Preparing a Membrane–Protein System with Shapespyer\n\n## Learning objectives\n\nBy the end of this tutorial, you will be able to:\n\n1. Insert a membrane protein into a POPC lipid bilayer using Shapespyer.\n2. Identify and reconstruct missing protein residues before simulation.\n3. Prepare a protein–lipid system and generate a CHARMM-compatible PSF topology.\n4. Solvate and ionise the combined system.\n5. Understand the protein-aware minimisation and equilibration workflow in NAMD.\n\n**Requirements:** Shapespyer, Jupyter, and the molecular visualisation tools used in Tutorials 1 and 2. Protein reconstruction requires PDBFixer through the established preparation workflow.\n\n**Working directory:** Run this notebook from `examples/workshops/`.\n\n**Status:** Workshop draft with executable preparation, validation and NAMD configuration cells; the complete notebook has not yet been validated end-to-end.'))
 nb.cells.append(nbf.v4.new_markdown_cell('## 1. Introduction\n\nIn Tutorial 1, we built a POPC lipid bilayer using Shapespyer. In Tutorial 2, we prepared a lipid-only membrane for molecular dynamics (MD), including PSF generation, solvation, ion addition, and NAMD configuration.\n\nReal biological membranes also contain **membrane proteins**, which carry out functions such as transport, signalling, and energy conversion. Simulating a membrane protein requires us to prepare **both** the protein and its surrounding lipid environment. This adds several challenges beyond a lipid-only system: placing the protein correctly, checking its sequence and missing atoms, preventing unfavourable protein–lipid contacts, and choosing a staged equilibration protocol.\n\nIn this tutorial, our example is **apo-bacteriorhodopsin embedded in a POPC bilayer**. Bacteriorhodopsin is a seven-transmembrane-helix protein that, in its native retinal-bound form, uses light energy to pump protons across a membrane. **Our demonstration does not include retinal**: it is a structural preparation and MD-workflow exercise, not a simulation of light-driven proton pumping.\n\nWe will build on the same Shapespyer and NAMD tools introduced earlier, rather than constructing a separate workflow from scratch.'))
-nb.cells.append(nbf.v4.new_markdown_cell('## 2. Overview of the workflow\n\nWe will follow these stages:\n\n1. **Insert the protein.** Place bacteriorhodopsin within a POPC bilayer using the Shapespyer `shape` command.\n2. **Check and repair the protein.** Compare the structural sequence with the reference sequence, reconstruct missing residues, and prepare the protein for the force field.\n3. **Prepare the combined structure.** Generate the protein–lipid PDB and its PSF topology, checking atom order and peptide connectivity.\n4. **Solvate and add ions.** Add water on both sides of the membrane and introduce NaCl at a nominal concentration of 0.15 M.\n5. **Generate protein-aware NAMD configurations.** Use `namd-setup-equil --protein-equil` for staged minimisation, two equilibration stages, and production.\n6. **Inspect the results.** Visualise the prepared structure and, once validated, use precomputed longer simulations to discuss membrane–protein dynamics.\n\n**Why two equilibration stages?** The initial protocol restrains the lipid phosphorus atoms and protein backbone while the surroundings relax. A second equilibration stage releases the protein backbone restraints while retaining the lipid phosphorus restraints. Production is unrestrained. These stages help avoid introducing all degrees of freedom simultaneously; they do not guarantee a physically equilibrated system.'))
+nb.cells.append(nbf.v4.new_markdown_cell('## 2. Overview of the workflow\n\nWe will follow these stages:\n\n1. **Insert the protein.** Place bacteriorhodopsin within a POPC bilayer using the Shapespyer `shape` command.\n2. **Check and repair the protein.** Compare the structural sequence with the reference sequence, reconstruct missing residues, and prepare the protein for the force field.\n3. **Prepare the combined structure.** Generate the protein–lipid PDB and its PSF topology, checking atom order and peptide connectivity.\n4. **Solvate and add ions.** Add water on both sides of the membrane and introduce NaCl at a nominal concentration of 0.15 M.\n5. **Generate protein-aware NAMD configurations.** Use `namd-setup-equil --protein-equil` for staged minimisation, two equilibration stages, and production.\n6. **Inspect the results.** Visualise the prepared structure and use precomputed reference results from a short validated test run to illustrate basic simulation checks.\n\n**Why two equilibration stages?** The initial protocol restrains the lipid phosphorus atoms and protein backbone while the surroundings relax. A second equilibration stage releases the protein backbone restraints while retaining the lipid phosphorus restraints. Production is unrestrained. These stages help avoid introducing all degrees of freedom simultaneously; they do not guarantee a physically equilibrated system.'))
 nb.cells.append(nbf.v4.new_markdown_cell('## 3. Our example system\n\nThe prepared test system contains:\n\n| Component | Quantity |\n|---|---:|\n| POPC lipids | 200 |\n| Protein residues | 227 |\n| TIP3 water molecules | 11,337 |\n| Sodium ions (SOD) | 31 |\n| Chloride ions (CLA) | 31 |\n| Total atoms | 64,448 |\n\nThe protein was prepared from PDB **1C3W** with reference to UniProt **P02945**. Five missing residues (**TSKAE**, positions 157–161) were reconstructed before preparing the solvated system. The resulting PSF was checked for all 226 consecutive peptide bonds.\n\nThese values describe the **current prepared example**, not a guarantee that every fresh build will produce identical coordinates or solvent counts. The missing loop still requires physical assessment after minimisation and equilibration.'))
-nb.cells.append(nbf.v4.new_markdown_cell('## 4. Before we begin\n\nIn the next sections we will introduce the relevant Shapespyer commands, explain their inputs and outputs, and inspect the resulting structures. As in Tutorial 2, workshop participants should not need to wait for a long MD simulation: a short live demonstration can be paired with separately supplied, matching reference results.\n\n**Validation note (9 November 2026):** The reference system completed 20,000 minimisation steps and 111 ps of restrained equilibration using workshop-specific CHARMM36 water/ion parameters. Further equilibration, unrestrained production and the complete notebook execution remain unvalidated; these results do not establish physical equilibrium.\n\n**Next:** Section 5 introduces protein insertion; subsequent sections will cover protein repair and topology preparation.'))
+nb.cells.append(nbf.v4.new_markdown_cell('## 4. Before we begin\n\nIn the next sections we will introduce the relevant Shapespyer commands, explain their inputs and outputs, and inspect the resulting structures. As in Tutorial 2, workshop participants should not need to wait for a long MD simulation: a short live demonstration can be paired with separately supplied, matching reference results.\n\n**Validation note (9 November 2026):** The reference system successfully completed 20,000 minimisation steps, 111 ps of first-stage equilibration, 100 ps of second-stage equilibration and 100 ps of unrestrained NPT production using workshop-specific CHARMM36 water/ion parameters. The complete notebook still requires end-to-end testing; successful simulation execution does not establish physical equilibrium.\n\n**Next:** Section 5 introduces protein insertion; subsequent sections will cover protein repair and topology preparation.'))
 nb.cells.append(nbf.v4.new_markdown_cell('## 5. Insert bacteriorhodopsin into a POPC bilayer\n\nWe will now use the `shape` command introduced in Tutorial 1, but supply a **protein structure** in addition to the POPC molecular template. Shapespyer arranges the lipids into a bilayer and creates space for the protein according to its footprint.\n\nOur input protein is based on **PDB 1C3W**. At this stage it is the *unrepaired* structure: we will identify and reconstruct its missing five-residue segment in the next section. This initial insertion is **not yet a simulation-ready model**.\n\nFor this demonstration we use `--nside 10`, `--zsep 3.0`, and the same protein-orientation and footprint settings used for the validated Tutorial 3 preparation. The exact meaning and suitability of these parameters should be checked for other proteins.\n\n**Inputs:** `inputs/POPC.pdb` and `bacteriorhodopsin_protein.pdb`, both relative to  `examples/workshops/`. The protein input must be provided with the workshop materials; it is not generated by Tutorials 1 or 2.\n\n**Output:** an initial protein–POPC PDB in `outputs/tutorial_03/`.'))
 nb.cells.append(nbf.v4.new_code_cell("from pathlib import Path\n\npopc_input = Path('inputs/POPC.pdb')\nprotein_input = Path('inputs/bacteriorhodopsin_protein.pdb')\noutput_dir_t3 = Path('outputs/tutorial_03')\noutput_dir_t3.mkdir(parents=True, exist_ok=True)\n\nassert popc_input.is_file(), f'Missing POPC template: {popc_input}'\nassert protein_input.is_file(), (\n    f'Missing protein input: {protein_input}. '\n    'Add the workshop bacteriorhodopsin_protein.pdb file before proceeding.'\n)\nprint('POPC template:', popc_input)\nprint('Protein structure:', protein_input)\nprint('Output directory:', output_dir_t3)"))
 nb.cells.append(nbf.v4.new_markdown_cell('### Generate the protein-containing bilayer\n\nThe `--prot` option supplies the protein, while `--prot-footprint circle` defines the shape used to make room for it in the lipid assembly. `--alpha`, `--theta` and `--prot-zshift` control the initial protein placement and orientation. We use the parameters from the development run rather than assuming they are universally appropriate.\n\n**Note:** Protein insertion removes lipids from the protein footprint; the resulting structure must be inspected for steric clashes and correct orientation. We will prepare the protein and repair the missing loop *after* this insertion step.'))
@@ -162,7 +162,7 @@ Display the protein as a cartoon, POPC as sticks and ions as spheres. Water is i
 
 **Discussion:** Why do we regenerate the PSF after solvation? What is the difference between charge neutralisation and specifying a bulk salt concentration?
 
-**Next — Section 9:** Generate NAMD minimisation, two protein-aware equilibration stages and production configuration files. The full equilibration protocol and production simulations still require validation before being treated as production-ready."""))
+**Next — Section 9:** Generate NAMD minimisation, two protein-aware equilibration stages and production configuration files. The reference equilibration and short production runs completed successfully. Longer simulations and additional structural checks are required before interpreting equilibrium properties."""))
 nb.cells.append(nbf.v4.new_code_cell("""import nglview as nv
 solvated_view = nv.show_file(str(solvated_pdb))
 solvated_view.clear_representations()
@@ -475,6 +475,7 @@ reference_dir = Path("outputs/tutorial_03/reference")
 xst_files = {
     "Equilibration 1": reference_dir / "bacteriorhodopsin_POPC_solvated_equil_100ps.xst",
     "Equilibration 2": reference_dir / "bacteriorhodopsin_POPC_solvated_equil2_100ps.xst",
+    "Production": reference_dir / "bacteriorhodopsin_POPC_solvated_prod_100ps.xst",
 }
 
 def read_xst_area(path, timestep_fs=1.0):
@@ -501,7 +502,7 @@ for label, path in xst_files.items():
 
 ax.set_xlabel("Time within stage (ps)")
 ax.set_ylabel("Projected simulation-cell area (Å²)")
-ax.set_title("Membrane–protein system: equilibration")
+ax.set_title("Membrane–protein system: equilibration and production")
 ax.legend()
 ax.grid(alpha=0.3)
 
@@ -533,6 +534,80 @@ properties.
 **Discussion question:** Why is the total projected simulation-cell
 area not equivalent to the area per lipid in a membrane containing
 a protein?
+"""))
+
+
+nb.cells.append(nbf.v4.new_markdown_cell("""
+### 10.2. Protein and reconstructed-loop RMSD
+
+After the restrained equilibration stages, we ran a short **100 ps
+unrestrained NPT production simulation**.
+
+The reference RMSD values were calculated in VMD from 100 trajectory
+frames, aligning each frame to the first production frame using the
+protein backbone.
+
+We compare:
+
+- **Protein backbone RMSD:** overall structural displacement.
+- **Reconstructed loop RMSD:** displacement of residues 157–161
+  after the same backbone alignment.
+
+This is a short validation example, not a converged production analysis.
+"""))
+
+nb.cells.append(nbf.v4.new_code_cell("""
+import numpy as np
+import matplotlib.pyplot as plt
+
+rmsd_file = reference_dir / "bacteriorhodopsin_POPC_prod_100ps_rmsd.dat"
+
+if rmsd_file.is_file():
+    rmsd = np.loadtxt(rmsd_file, comments="#", ndmin=2)
+
+    assert rmsd.shape[1] == 3, "Expected frame, backbone RMSD, loop RMSD"
+
+    frames = rmsd[:, 0]
+    backbone_rmsd = rmsd[:, 1]
+    loop_rmsd = rmsd[:, 2]
+
+    fig, ax = plt.subplots(figsize=(8, 4.5))
+    ax.plot(frames, backbone_rmsd, label="Protein backbone")
+    ax.plot(frames, loop_rmsd, label="Reconstructed loop (157–161)")
+
+    ax.set_xlabel("Production trajectory frame")
+    ax.set_ylabel("RMSD from first production frame (Å)")
+    ax.set_title("Protein RMSD during 100 ps production")
+    ax.legend()
+    ax.grid(alpha=0.3)
+    plt.tight_layout()
+    plt.show()
+
+    print(f"Backbone mean RMSD: {backbone_rmsd.mean():.3f} Å")
+    print(f"Loop mean RMSD: {loop_rmsd.mean():.3f} Å")
+else:
+    print(f"Reference RMSD file not available: {rmsd_file}")
+"""))
+
+nb.cells.append(nbf.v4.new_markdown_cell("""
+#### Interpreting the RMSD
+
+In the 100 ps reference production simulation:
+
+- The mean protein-backbone RMSD was approximately **1.05 Å**.
+- The mean reconstructed-loop RMSD was approximately **2.14 Å**.
+
+The loop is more mobile than the overall backbone, which is
+consistent with its reconstructed geometry and local flexibility.
+
+These results demonstrate that the prepared system completed a short
+unrestrained simulation without an obvious large backbone displacement.
+They do **not** validate the reconstructed loop geometry or establish
+long-term structural stability.
+
+**Workshop takeaway:** Shapespyer prepares the molecular system;
+subsequent minimisation, equilibration and validation remain essential
+before interpreting physical properties.
 """))
 
 nbf.validate(nb)

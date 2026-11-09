@@ -129,3 +129,35 @@ The tutorial must distinguish between successful NAMD execution, structural rela
 - [ ] Commit finished tutorial/documentation without accidentally staging temporary MD files.
 
 **Strategy:** Keep live NAMD execution short and supply documented precomputed longer trajectories. Do not add MDAnalysis as a core Shapespyer dependency solely for validation. Earlier statements that *no* NAMD run has occurred are historical and superseded by the completed reference-system minimisation and restrained equilibration.
+
+## 2026-11-09 — Final workshop preparation checkpoint
+
+### Completed
+- Built and validated the 64,448-atom apo-bacteriorhodopsin/POPC reference system.
+- Completed 20,000 NAMD minimisation steps.
+- Completed 111 ps first-stage equilibration with protein backbone and lipid phosphorus restraints.
+- Completed 100 ps second-stage equilibration with lipid phosphorus restraints only.
+- Completed 100 ps unrestrained NPT production.
+- Calculated protein backbone and reconstructed-loop RMSD from 100 production frames.
+- Added four small reference datasets: three XST files and one RMSD DAT file.
+- Updated the Tutorial 3 generator and regenerated the 58-cell notebook.
+- Rebuilt the 114-cell combined Colab test notebook with reference-data downloads.
+- Verified notebook structure, setup syntax and local reference-file availability.
+
+### Remaining before workshop delivery
+1. Update the project implementation plan and technical decisions.
+2. Review Git changes and commit only intended workshop files.
+3. Push the workshop-tutorials branch so Colab can download the reference data.
+4. Run the combined notebook end-to-end in Colab when runtime access is restored.
+5. Correct any issues discovered during notebook execution.
+
+### Scope and scientific limitations
+The workshop focuses on building and preparing molecular simulation systems.
+Production analysis is an optional, brief demonstration.
+
+The completed 100 ps production run demonstrates successful execution,
+not physical equilibration, convergence or validation of the reconstructed
+protein loop.
+
+Do not add extensive trajectory analysis to the workshop notebook.
+Discuss possible longer-term analyses orally.

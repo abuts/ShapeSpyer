@@ -112,3 +112,33 @@ These results establish that the restrained simulation completed successfully, b
 - [ ] Test Tutorial 3 end-to-end in Google Colab, verifying Shapespyer installation, dependencies, input/output paths, resource availability, and notebook execution in a clean environment.
 
 **Workshop strategy:** Keep live NAMD execution short and provide precomputed longer simulations. Do not interpret short-term stability as proof of equilibration.
+
+## 2026-11-09 — Tutorial 3 implementation checkpoint
+
+### Implementation completed
+- Apo-bacteriorhodopsin insertion into a 200-POPC bilayer.
+- Reconstruction of missing protein residues 157–161.
+- Combined PDB/PSF generation and peptide-connectivity checks.
+- Solvation and ionisation of the 64,448-atom reference system.
+- Protein-aware NAMD configuration generation.
+- Successful execution of minimisation (20,000 steps),
+  equilibration 1 (111 ps), equilibration 2 (100 ps),
+  and unrestrained NPT production (100 ps).
+- Reference membrane-area and protein/loop RMSD analysis.
+- Generation of the 58-cell Tutorial 3 notebook.
+- Assembly of the 114-cell combined Colab test notebook.
+- Preparation of four small reference datasets for distribution.
+
+### Remaining acceptance checks
+- Review generated notebook code and Git changes.
+- Commit and push the intended workshop files.
+- Confirm that Colab downloads all required input and reference files.
+- Execute Tutorials 1–3 end-to-end in Colab.
+- Fix any problems identified during execution.
+
+### Delivery scope
+The workshop teaches molecular-system construction and preparation.
+Reference simulation analysis is intentionally brief.
+
+The 100 ps production test confirms successful execution but does not
+establish equilibrium, convergence or reconstructed-loop accuracy.

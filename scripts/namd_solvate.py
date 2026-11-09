@@ -183,11 +183,7 @@ def append_water(molecule_added, L, Lx, Ncell, lc, xyz0, outfile, len_pdb, origi
         num = (np.asarray(mol_coord[i]) - origin + 0.5*L) // Lx % Ncell
         lc[gridnum2id(num, Ncell)].append(i)
     #  Append water coordinates to the output pdb file
-    for atom in atom_data:
-        with open ('solvated.pdb', 'a') as g:
-            line = "ATOM  " + '{:>5}{:>5}'.format(atom_data[atom][0],  atom) + \
-                    '{:>5} {:>4}'.format(atom_data[atom][1], atom_data[atom][2]) + '{:>12.3f}{:>8.3f}{:>8.3f}'.format(atom_data[atom][3], atom_data[atom][4], atom_data[atom][5]) + "  0.00  0.00      W   " 
-            g.write(line + "\n")
+    append_rotated_water(molecule_added, mol_coord, len_pdb)
 # end of append_water()
 
 #@timing  # AB: uncomment for thorough benchmarking only

@@ -4,6 +4,24 @@ import sys
 from unittest.mock import patch
 
 
+def test_lipid_water_residue_overflow(tmp_path, monkeypatch):
+    import numpy as np
+    from scripts import namd_solvate as module
+    from scripts.namd_setup_psf import parse_pdb
+
+    monkeypatch.chdir(tmp_path)
+    module.append_water(
+        10000, np.full(3, 100.0), np.full(3, 10.0),
+        np.full(3, 10), {i: [] for i in range(1000)},
+        np.zeros(3), "unused.pdb", 17152, np.zeros(3),
+    )
+    atoms = parse_pdb("solvated.pdb", lipid_names={"POPC"})
+    assert len(atoms) == 3
+    assert {a["resid"] for a in atoms} == {1}
+    assert {a["segment"] for a in atoms} == {"WT2"}
+    assert len({a["index"] for a in atoms}) == 3
+
+
 def test_neutral_zero_salt_writes_output(tmp_path, monkeypatch):
     script = Path(__file__).resolve().parents[2] / "scripts" / "namd_solvate.py"
     spec = importlib.util.spec_from_file_location("namd_solvate", script)

@@ -151,7 +151,7 @@ pytest:
   before_script:
     - git sparse-checkout set shapes scripts tests assets
   script:
-    - uv sync
+    - uv sync --extra protein
     - echo "Unit tests (pytest) ..."
     - uv run pytest -v
     - echo "Code style tests (ruff) ..."

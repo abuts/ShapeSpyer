@@ -82,7 +82,12 @@ for FILE in "${OUTFILES[@]}"; do
   fi
 
   if [ -f ./${REFDIR}/${FILE} ]; then
-    DIFF="$(diff -q ${FILE} ${REFDIR}/${FILE} | grep differ)"
+    if [[ "${FILE}" == *.psf ]]; then
+      DIFF="$(python3 ./compare_psf.py "${REFDIR}/${FILE}" "${FILE}" 2>&1)"
+      [[ $? -eq 0 ]] && DIFF=""
+    else
+      DIFF="$(diff -q ${FILE} ${REFDIR}/${FILE} | grep differ)"
+    fi
     if [[ "$DIFF" != "" ]]; then
       echo
       echo "New and old configurations '${FILE}' differ! - TEST FAILED"

@@ -17,6 +17,30 @@ Densities(), and does its own exact-atom-name z-binning.
 Usage:
   namd-dspc-monolayer-groupdens -r <ref.pdb> -d <traj.dcd> [-b <bin_size>] [-o <outdir>]
   namd-dspc-monolayer-groupdens (-h | --help)
+
+Example
+-------
+Produce the nine .dat files from a finished production run, then feed them
+into the existing build_npz_all_apl.py to get the candidate NPZ dspc_rat
+loads (the output directory must be named after the APL value in A^2):
+
+    namd-dspc-monolayer-groupdens \\
+        -r config_DSPC_monolayer_solvated.pdb \\
+        -d config_DSPC_monolayer_solvated_prod.dcd \\
+        -o Sims/51.74
+
+    cd Sims && python build_npz_all_apl.py
+    # -> CREATED Sims/51.74/DSPC_monolayer_51p74_noSalt_resample.npz
+
+Sanity-check the output before trusting it: phosphorus (headgroup) should
+peak closer to the water slab (z near 0) than carbon (tails):
+
+    sort -k2 -g -r Sims/51.74/phosphorus.dat | head -3
+    sort -k2 -g -r Sims/51.74/carbon.dat | head -3
+
+See pythonRAT/docs/trajectory_to_candidate_profiles.md (in the
+MD_Reflectivity repo) for the full procedure, including a worked example
+using the bundled examples/NAMD_DSPC_Monolayer test trajectory.
 """
 
 # This software is provided under The Modified BSD-3-Clause License (Consistent with Python 3 licenses).

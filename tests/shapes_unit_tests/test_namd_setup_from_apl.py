@@ -14,11 +14,10 @@ from scripts.namd_setup_from_apl import (
 )
 
 TEMPLATE_PDB = (
-    Path(__file__).resolve().parents[2]
-    / "examples"
-    / "NAMD_DSPC_Monolayer"
-    / "inp"
-    / "DSPC_monolayer.pdb"
+    Path(__file__).resolve().parents[1]
+    / "fixtures"
+    / "lipids"
+    / "DSPC_single.pdb"
 )
 
 

@@ -13,14 +13,14 @@ Two mutually exclusive transformations are available:
 * ``--rescale-centered FACTOR`` keeps the centre of each profile's radial
   range fixed.
 
-In both cases the factor must satisfy
+For the first two methods, the common range factor must satisfy
 
 .. math::
 
-   0 < s < 2, \qquad s \ne 1.
+   0.5 \le s \le 2.0.
 
-Values below one contract the occupied radial range; values above one expand
-it.
+Values below one contract the occupied radial range, one leaves its extent
+unchanged, and values above one expand it.
 
 Profile-specific occupied ranges
 --------------------------------
@@ -220,8 +220,8 @@ Behaviour summary
      - Preserved
      - Preserved
    * - Additional constraint
-     - None beyond factor bounds
-     - :math:`R'_{\min}\ge0`
+     - :math:`0.5\le s\le2.0`
+     - :math:`0.5\le s\le2.0` and :math:`R'_{\min}\ge0`
 
 The two CLI options are mutually exclusive. Direct callers of ``ana_traj()``
 can select the same modes with the ``scheme`` keys ``rescale`` and

@@ -20,11 +20,12 @@ Analyse and/or coarse-grain trajectory (.dcd) frame by frame.
 ##from __future__ import absolute_import
 
 __author__ = "Andrey Brukhno"
-__version__ = "0.2.6 (Beta)"
+__version__ = "0.2.8 (Beta)"
 
 import sys, os
 import argparse
 import logging
+from math import isfinite
 from pathlib import Path
 from shlex import join as shell_join
 from numpy import zeros, arange, column_stack, sqrt, savetxt
@@ -56,16 +57,35 @@ logger = logging.getLogger("__main__")
 # logger = LogConfiguration(level=logging.INFO, file_name="ana-trajectory.log").logger
 
 
-def _rescale_radial_density(radii, density, dbin: float, scale_factor: float,
-                            scale_centered: bool = False):
+def _bounded_range_factors(range_min: float, range_max: float,
+                           requested_factors) -> tuple[float, float]:
+    """Bound uniform endpoint factors using a reference radial extent."""
+    range_mid = (range_min + range_max) / 2.0
+    min_factor = max(0.8, requested_factors[0])
+    max_factor = min(1.2, requested_factors[1])
+    if range_min > TINY and min_factor * range_min > range_mid:
+        min_factor = range_mid / range_min
+    if max_factor * range_max < range_mid:
+        max_factor = range_mid / range_max
+    if max_factor * range_max - min_factor * range_min <= TINY:
+        raise ValueError(
+            "Endpoint factors collapse the reference radial range to zero width")
+    return min_factor, max_factor
+
+
+def _rescale_radial_density(radii, density, dbin: float,
+                            scale_factor: float = None,
+                            scale_centered: bool = False,
+                            range_factors=None):
     """Rescale one density profile over its own occupied radial interval.
 
     The first and last non-zero bins define this profile's R-range.  The
     returned slice therefore drops exterior zero bins but deliberately keeps
     zero bins between the occupied endpoints.
     """
-    if not 0.0 < scale_factor < 2.0 or abs(scale_factor - 1.0) <= TINY:
-        raise ValueError("Density rescaling requires 0 < factor < 2 and factor != 1")
+    if (range_factors is None and
+        (scale_factor is None or not 0.5 <= scale_factor <= 2.0)):
+        raise ValueError("Density rescaling requires 0.5 <= factor <= 2.0")
 
     # Use the magnitude because an SLD profile can legitimately be negative.
     occupied = [index for index, value in enumerate(density) if abs(value) > TINY]
@@ -83,18 +103,33 @@ def _rescale_radial_density(radii, density, dbin: float, scale_factor: float,
     original_outer = profile_radii + dbin / 2.0
     range_min = original_inner[0]
     range_max = original_outer[-1]
-    if scale_centered:
+    if range_factors is not None:
+        # Apply the same endpoint factors to every profile of this density
+        # type.  They are bounded once from its reference before this call.
+        target_min = range_factors[0] * range_min
+        target_max = range_factors[1] * range_max
+        if target_max - target_min <= TINY:
+            raise ValueError(
+                "Uniform endpoint factors collapse density profile to zero width: "
+                f"{range_min:g}:{range_max:g} nm")
+        radial_scale = (target_max - target_min) / (range_max - range_min)
+        scaled_radii = target_min + radial_scale * (profile_radii - range_min)
+        scaled_inner = target_min + radial_scale * (original_inner - range_min)
+        scaled_outer = target_min + radial_scale * (original_outer - range_min)
+    elif scale_centered:
         # Keep the midpoint of the complete occupied interval fixed:
         # r' = R_center + s(r - R_center).
         fixed_radius = (range_min + range_max) / 2.0
+        scaled_radii = fixed_radius + scale_factor * (profile_radii - fixed_radius)
+        scaled_inner = fixed_radius + scale_factor * (original_inner - fixed_radius)
+        scaled_outer = fixed_radius + scale_factor * (original_outer - fixed_radius)
     else:
         # R_min is the inner boundary, rather than the centre, of the first
         # occupied bin.  Keeping it fixed implements r' = R_min + s(r - R_min).
         fixed_radius = range_min
-
-    scaled_radii = fixed_radius + scale_factor * (profile_radii - fixed_radius)
-    scaled_inner = fixed_radius + scale_factor * (original_inner - fixed_radius)
-    scaled_outer = fixed_radius + scale_factor * (original_outer - fixed_radius)
+        scaled_radii = fixed_radius + scale_factor * (profile_radii - fixed_radius)
+        scaled_inner = fixed_radius + scale_factor * (original_inner - fixed_radius)
+        scaled_outer = fixed_radius + scale_factor * (original_outer - fixed_radius)
     if scaled_inner[0] < -TINY:
         raise ValueError(
             "Centred density rescaling would produce a negative radial boundary: "
@@ -109,10 +144,14 @@ def _rescale_radial_density(radii, density, dbin: float, scale_factor: float,
     return first, last, scaled_radii, profile_density * volume_ratio, volume_ratio
 
 
-def _rescaled_density_key(density_key: str, scale_factor: float,
-                          scale_centered: bool = False) -> str:
+def _rescaled_density_key(density_key: str, scale_factor: float = None,
+                          scale_centered: bool = False,
+                          range_factors=None) -> str:
     """Insert the radial scale factor between density type and profile name."""
     density_type, profile_name = density_key.split("_", 1)
+    if range_factors is not None:
+        return (f"{density_type}_rscale-range-{range_factors[0]:g}-"
+                f"{range_factors[1]:g}_{profile_name}")
     if scale_centered:
         return f"{density_type}_rscale-centered-{scale_factor:g}_{profile_name}"
     return f"{density_type}_rscale-{scale_factor:g}_{profile_name}"
@@ -143,7 +182,8 @@ def ana_traj(
 
     def save_histograms(histograms: list, grid: list, bname_inp: str,
                         is_stderr: bool = False, rescale: float = None,
-                        rescale_centered: float = None) -> None:
+                        rescale_centered: float = None,
+                        rescale_range=None) -> None:
         htotals = {}
         hsquare = {}
         nframes = len(histograms)
@@ -173,6 +213,51 @@ def ana_traj(
         drange = arange(0, nbins, dtype=float) * dbin + dbin2 + rmin
         scale_factor = rescale if rescale is not None else rescale_centered
         scale_about_center = rescale_centered is not None
+        rescale_requested = scale_factor is not None or rescale_range is not None
+        range_factors_by_type = {}
+
+        if rescale_range is not None:
+            for density_type in ('nden', 'mden', 'nsld'):
+                density_keys = [hkey for hkey in htotals
+                                if hkey.startswith(density_type + '_')]
+                atoms_key = density_type + '_ATOMS'
+                has_atoms_reference = atoms_key in density_keys
+                reference_keys = ([atoms_key] if has_atoms_reference
+                                  else density_keys)
+                reference_ranges = []
+                for hkey in reference_keys:
+                    occupied = [index for index, value in enumerate(htotals[hkey])
+                                if abs(value) > TINY]
+                    if occupied:
+                        reference_ranges.append(
+                            (drange[occupied[0]] - dbin2,
+                             drange[occupied[-1]] + dbin2))
+                if not reference_ranges and has_atoms_reference:
+                    # An all-zero ATOMS profile cannot define the reference;
+                    # fall back to this density type's non-empty profiles.
+                    for hkey in density_keys:
+                        occupied = [
+                            index for index, value in enumerate(htotals[hkey])
+                            if abs(value) > TINY
+                        ]
+                        if occupied:
+                            reference_ranges.append(
+                                (drange[occupied[0]] - dbin2,
+                                 drange[occupied[-1]] + dbin2))
+                if reference_ranges:
+                    reference_min = min(bounds[0] for bounds in reference_ranges)
+                    reference_max = max(bounds[1] for bounds in reference_ranges)
+                    range_factors = _bounded_range_factors(
+                        reference_min, reference_max, rescale_range)
+                    range_factors_by_type[density_type] = range_factors
+                    reference_name = (atoms_key if has_atoms_reference
+                                      else density_type + ' envelope')
+                    logger.info(
+                        f"Requested {density_type} R-boundary factors "
+                        f"{rescale_range[0]:g}, {rescale_range[1]:g}; "
+                        f"using {range_factors[0]:g}, {range_factors[1]:g} "
+                        f"based on {reference_name} "
+                        f"{reference_min:g}:{reference_max:g} nm")
 
         if len(htotals.keys()) > 0:
             for hkey in htotals.keys():
@@ -199,20 +284,39 @@ def ana_traj(
                 # Always write the legacy, unscaled file above.  Scaling adds
                 # a second file only for volume-normalised density profiles;
                 # raw histograms and cluster-size distributions are untouched.
-                if (scale_factor is not None and
+                if (rescale_requested and
                     hkey.startswith(('nden_', 'mden_', 'nsld_'))):
+                    density_type = hkey.split('_', 1)[0]
+                    range_factors = range_factors_by_type.get(density_type)
+                    if rescale_range is not None and range_factors is None:
+                        logger.warning(
+                            f"Skipping rescaled output for density type "
+                            f"'{density_type}' without an occupied reference profile")
+                        continue
                     scaled = _rescale_radial_density(
                         drange, htotals[hkey], dbin, scale_factor,
-                        scale_about_center)
+                        scale_about_center, range_factors)
                     if scaled is None:
                         logger.warning(f"Skipping rescaled output for empty density profile '{hkey}'")
                         continue
 
                     first, last, scaled_range, scaled_density, volume_ratio = scaled
                     scaled_key = _rescaled_density_key(
-                        hkey, scale_factor, scale_about_center)
+                        hkey, scale_factor, scale_about_center, range_factors)
                     scaled_path = bname_inp + '_' + scaled_key + '_avr.dat'
-                    scaled_dbin = dbin * scale_factor
+                    if rescale_range is not None:
+                        original_min = drange[first] - dbin2
+                        original_max = drange[last - 1] + dbin2
+                        target_min = range_factors[0] * original_min
+                        target_max = range_factors[1] * original_max
+                        scaled_dbin = (dbin * (target_max - target_min) /
+                                       (original_max - original_min))
+                        logger.info(
+                            f"Profile '{hkey}' R-range {original_min:g}:"
+                            f"{original_max:g} nm -> {target_min:g}:"
+                            f"{target_max:g} nm")
+                    else:
+                        scaled_dbin = dbin * scale_factor
                     logger.info(f"Writing rescaled density '{scaled_path}' "
                                 f"with dbin = {scaled_dbin:g} nm")
                     if is_stderr:
@@ -322,14 +426,22 @@ def ana_traj(
     # accidentally apply spherical-shell scaling to a planar Z-density.
     density_rescale = scheme.get("rescale")
     density_rescale_centered = scheme.get("rescale_centered")
-    if density_rescale is not None and density_rescale_centered is not None:
-        raise ValueError("Choose either minimum-anchored or centred density rescaling")
+    density_rescale_range = scheme.get("rescale_range")
+    rescale_options = (density_rescale, density_rescale_centered,
+                       density_rescale_range)
+    if sum(option is not None for option in rescale_options) > 1:
+        raise ValueError("Choose only one radial-density rescaling method")
     for scale_factor in (density_rescale, density_rescale_centered):
         if (scale_factor is not None and
-            (not 0.0 < scale_factor < 2.0 or
-             abs(scale_factor - 1.0) <= TINY)):
-            raise ValueError("Density rescaling requires 0 < factor < 2 and factor != 1")
-    if density_rescale is not None or density_rescale_centered is not None:
+            not 0.5 <= scale_factor <= 2.0):
+            raise ValueError("Density rescaling requires 0.5 <= factor <= 2.0")
+    if density_rescale_range is not None:
+        if len(density_rescale_range) != 2:
+            raise ValueError("Density range rescaling requires exactly two factors")
+        density_rescale_range = tuple(map(float, density_rescale_range))
+        if not all(isfinite(factor) for factor in density_rescale_range):
+            raise ValueError("Density boundary factors must be finite")
+    if any(option is not None for option in rescale_options):
         if scheme.get("zbin", -1.0) > TINY:
             raise ValueError("Density rescaling applies only to radial densities")
 
@@ -769,7 +881,8 @@ def ana_traj(
 
         if den_names and len(histograms) > 0:
             save_histograms(histograms, grid, bname, den_error,
-                            density_rescale, density_rescale_centered)
+                            density_rescale, density_rescale_centered,
+                            density_rescale_range)
             dcd_inp.save_cell_evolution(bname + '_cell_evol.dat')
 
         dcd_inp.close()
@@ -896,13 +1009,19 @@ def main(argv: list[str]=sys.argv):
     rescale_group.add_argument(
         "--rescale", type=float, default=None,
         help="Rescale each radial density profile over its occupied R-range "
-             "using a common factor (0 < factor < 2, factor != 1)"
+             "using a common factor (0.5 <= factor <= 2.0)"
     )
     rescale_group.add_argument(
         "--rescale-centered", dest="rescale_centered",
         type=float, default=None,
         help="Rescale each occupied radial R-range about its original centre "
-             "using a common factor (0 < factor < 2, factor != 1)"
+             "using a common factor (0.5 <= factor <= 2.0)"
+    )
+    rescale_group.add_argument(
+        "--rescale-range", dest="rescale_range", nargs=2,
+        type=float, default=None, metavar=("F_MIN", "F_MAX"),
+        help="Scale the inner and outer occupied R-range boundaries using "
+             "factors kept uniform within each density type"
     )
     parser.add_argument(
         "--origin", # default="",
@@ -945,14 +1064,18 @@ def main(argv: list[str]=sys.argv):
 
     args = parser.parse_args()
 
-    density_rescale = (args.rescale if args.rescale is not None
-                       else args.rescale_centered)
-    if density_rescale is not None:
-        if (not 0.0 < density_rescale < 2.0 or
-            abs(density_rescale - 1.0) <= TINY):
-            parser.error("density rescaling requires 0 < factor < 2 and factor != 1")
+    density_scale_factor = (args.rescale if args.rescale is not None
+                            else args.rescale_centered)
+    if density_scale_factor is not None:
+        if not 0.5 <= density_scale_factor <= 2.0:
+            parser.error("density rescaling requires 0.5 <= factor <= 2.0")
+    if (density_scale_factor is not None or
+        args.rescale_range is not None):
         if float(args.zbin) > TINY:
             parser.error("density rescaling applies only to radial densities; do not use --zbin")
+    if (args.rescale_range is not None and
+        not all(isfinite(factor) for factor in args.rescale_range)):
+        parser.error("--rescale-range factors must be finite")
 
     log_config = LogConfiguration()
     if args.verbose:
@@ -1122,6 +1245,7 @@ def main(argv: list[str]=sys.argv):
         zbin  = float(args.zbin),
         rescale = args.rescale,
         rescale_centered = args.rescale_centered,
+        rescale_range = args.rescale_range,
         wname = wname[0] if isinstance(wname, list) and len(wname) > 0 else wname,
         cgobj = cg,
         wpars = wpars,

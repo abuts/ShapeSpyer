@@ -114,9 +114,10 @@ class BaseAsset(BaseItem):
         Returns
         -------
         tuple[Path, ...]
-            The registered paths, sorted.
+            The registered paths, in the order they were added; a file replaced in
+            place keeps its place.
         """
-        return tuple(sorted(self._manager.locate_asset_paths(self)))
+        return tuple(self._manager.locate_asset_paths(self))
 
     @paths.setter
     def paths(self, value: Iterable[str | Path]) -> None:
@@ -152,6 +153,31 @@ class BaseAsset(BaseItem):
             Each registered path with its size in bytes and modification time in UTC.
         """
         return self._manager.files_info(self.paths)
+
+    def file_with_suffix(self, suffix: str) -> Path | None:
+        """Find the one held file of a suffix.
+
+        Parameters
+        ----------
+        suffix : str
+            The suffix, such as ``".itp"``.
+
+        Returns
+        -------
+        Path | None
+            The file, or None if the asset holds none of that suffix.
+
+        Raises
+        ------
+        ValueError
+            If the asset holds several, naming them.
+        """
+        found = [path for path in self.paths if path.suffix == suffix]
+        if len(found) > 1:
+            names = ", ".join(path.name for path in found)
+            err_msg = f"{self.name} holds several {suffix} files ({names}); keep one"
+            raise ValueError(err_msg)
+        return found[0] if found else None
 
     @property
     def job(self) -> Job | None:

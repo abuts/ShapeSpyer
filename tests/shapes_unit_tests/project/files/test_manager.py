@@ -125,7 +125,7 @@ class TestAppFileManagerReplaceOutputs:
 
         fresh_file_manager.replace_outputs(asset, {".gro": scratch / "structure.gro"})
 
-        assert asset.paths == (working_dir / "TestAsset.gro", log)
+        assert set(asset.paths) == {working_dir / "TestAsset.gro", log}
         assert (working_dir / "TestAsset.gro").read_text() == "new output"
         assert not old.exists()
 

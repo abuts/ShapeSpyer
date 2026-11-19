@@ -29,6 +29,7 @@ NONCOMPARABLE_OUTPUTS = {
     "manifest.json",
     "ana-trajectory.log",
     "ana-lipid-tail-order.log",
+    "ana-lipid-tails.log",
 }
 
 
@@ -66,6 +67,7 @@ POPC_PDB = "POPC-NA-CL-TIP3_bilayer.pdb"
 POPC_DCD = "POPC-NA-CL-TIP3_bilayer_min.dcd"
 DPPC_LPS_DCD = "DPPC_LPS_apl_sample_5frames.dcd"
 DPPC_LPS_PDB = "DPPC_LPS_bilayer.pdb"
+DPPC_LPS_ITP = "DPPC_LPS_bilayer.itp"
 DPPC_LPS_PSF = "DPPC_LPS_bilayer.psf"
 
 CASES = {
@@ -224,6 +226,14 @@ CASES = {
          "-p", input_argument(DPPC_LPS_PSF), "--bilayer", "-o", "order"),
         (DPPC_LPS_PSF,),
     ),
+    "lipid_tail_order_dppc_lps_bilayer_per_carbon_itp": Case(
+        "lipid_tail_order", DPPC_LPS_DCD, DPPC_LPS_PDB,
+        "ana_lipid_tails.py",
+        ("--rnames", "DPPC,ECLI", "--tail-atoms",
+         "C22:C216,C32:C316;C32:C312,C52:C512",
+         "-t", input_argument(DPPC_LPS_ITP), "--bilayer", "-o", "order"),
+        (DPPC_LPS_ITP,),
+    ),
     "lipid_tail_order_dppc_lps_bilayer_per_carbon_no_top": Case(
         "lipid_tail_order", DPPC_LPS_DCD, DPPC_LPS_PDB,
         "ana_lipid_tails.py",
@@ -285,7 +295,7 @@ def _artifact_records(directory: Path) -> dict[str, dict[str, int | str]]:
     }
 
 
-def _clear_previous_run(directory: Path) -> None:
+def clear_previous_run(directory: Path) -> None:
     """Remove only artifacts recorded by the preceding run."""
     failure_directory = directory / FAIL_DIRECTORY
     if failure_directory.exists():
@@ -295,7 +305,9 @@ def _clear_previous_run(directory: Path) -> None:
         reference_manifest_path = directory / REFERENCE_DIRECTORY / "manifest.json"
         reference_manifest = json.loads(reference_manifest_path.read_text())
         known_outputs = set(reference_manifest.get("artifacts", {}))
-        known_outputs.update({"ana-trajectory.log", "ana-lipid-tail-order.log"})
+        known_outputs.update(
+            {"ana-trajectory.log", "ana-lipid-tail-order.log", "ana-lipid-tails.log"}
+        )
         unexpected = [
             path for path in directory.iterdir()
             if path.name not in {REFERENCE_DIRECTORY, FAIL_DIRECTORY}
@@ -332,12 +344,14 @@ def _comparable_files(directory: Path) -> dict[str, Path]:
     }
 
 
-def compare_outputs(name: str) -> list[dict[str, object]]:
-    """Compare current outputs with references and materialize failures."""
+def compare_outputs(
+    name: str, *, update_failures: bool = True
+) -> list[dict[str, object]]:
+    """Compare outputs, optionally refreshing the materialized failures."""
     directory = case_directory(name)
     reference_directory = directory / REFERENCE_DIRECTORY
     failure_directory = directory / FAIL_DIRECTORY
-    if failure_directory.exists():
+    if update_failures and failure_directory.exists():
         shutil.rmtree(failure_directory)
 
     expected = _comparable_files(reference_directory)
@@ -361,7 +375,7 @@ def compare_outputs(name: str) -> list[dict[str, object]]:
             failure["current_sha256"] = sha256(current_path)
         failures.append(failure)
 
-    if failures:
+    if failures and update_failures:
         failure_directory.mkdir()
         for failure in failures:
             filename = str(failure["file"])
@@ -377,6 +391,7 @@ def compare_outputs(name: str) -> list[dict[str, object]]:
         (failure_directory / "report.json").write_text(
             json.dumps(report, indent=2, sort_keys=True) + "\n"
         )
+    if failures:
         for failure in failures:
             print(f"FAIL {name}: {failure['file']} ({failure['reason']})")
     else:
@@ -397,7 +412,7 @@ def capture(name: str) -> int:
             raise FileNotFoundError(path)
 
     directory.mkdir(parents=True, exist_ok=True)
-    _clear_previous_run(directory)
+    clear_previous_run(directory)
     command = portable_command(name)
     runtime_command = [sys.executable, *command[1:]]
     staged_trajectory = directory / "input.dcd"

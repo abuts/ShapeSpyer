@@ -964,26 +964,32 @@ class ShapeOptions:
             raise ValueError(err_msg)
 
         # AB: Finally, reset the scaling factors if necessary
+        # Warn only when a real scaling is dropped: 1.0 scales nothing, -1.0 is unused
+        dmin_scaled = abs(abs(new_layers.dmin_scaling) - 1.0) > TINY
+        rmin_scaled = abs(abs(new_layers.rmin_scaling) - 1.0) > TINY
 
         if lnmol == new_layers.quantity > 1:
             new_layers.dmin_scaling = -1.0
-            logger.warning(
-                f"NOTE: Resetting Layers -> {new_layers.as_list} "
-                f"(due to Nmols = {self._nmols} given explicitly)"
-            )
+            if dmin_scaled:
+                logger.warning(
+                    f"NOTE: Resetting Layers -> {new_layers.as_list} "
+                    f"(due to Nmols = {self._nmols} given explicitly)"
+                )
         elif ldmin == new_layers.quantity > 1:
             new_layers.dmin_scaling = -1.0
-            logger.warning(
-                f"NOTE: Resetting Layers -> {new_layers.as_list} "
-                f"(due to Dmin = {self._dmin} given explicitly)"
-            )
+            if dmin_scaled:
+                logger.warning(
+                    f"NOTE: Resetting Layers -> {new_layers.as_list} "
+                    f"(due to Dmin = {self._dmin} given explicitly)"
+                )
         
         if lrmin == new_layers.quantity > 1:
             new_layers.rmin_scaling = -1.0
-            logger.warning(
-                f"NOTE: Resetting Layers -> {new_layers.as_list} "
-                f"(due to Rmin = {self._rmin} given explicitly)"
-            )
+            if rmin_scaled:
+                logger.warning(
+                    f"NOTE: Resetting Layers -> {new_layers.as_list} "
+                    f"(due to Rmin = {self._rmin} given explicitly)"
+                )
 
         self._layers = new_layers
 

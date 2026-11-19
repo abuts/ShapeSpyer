@@ -328,6 +328,28 @@ class AppFileManager:
             shutil.copyfile(source, target)
             source.unlink()
 
+    @staticmethod
+    def is_location_taken(path: Path) -> bool:
+        """Tell whether a path already holds something: a file, or a directory with entries.
+
+        Parameters
+        ----------
+        path : Path
+            The path to check.
+
+        Returns
+        -------
+        bool
+            True for a file or a directory that isn't empty; False for an empty
+            directory or a path that doesn't exist.
+
+        Raises
+        ------
+        OSError
+            If the directory can't be read.
+        """
+        return path.is_file() or (path.is_dir() and any(path.iterdir()))
+
     def discard_asset_paths(self, asset: NamedAsset, paths: Iterable[Path]) -> None:
         """Drop stale files from an asset, deleting those nothing else needs.
 

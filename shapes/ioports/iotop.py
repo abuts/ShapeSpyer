@@ -1016,7 +1016,8 @@ class ITPTopology(Topology):
                 TopIndices(
                     indx = tuple(indices[:nids]),
                     func = fparams[0],
-                    fprm = tuple(fparams[1:]),
+                    # CHARMM files write bonds without parameters; the force field has them
+                    fprm = tuple(fparams[1:]) or None,
                     name = "-".join(names),
                     type = "-".join(types),
                     comment = comment,

@@ -416,6 +416,58 @@ def test_multiple_itp_files_are_mapped_by_species_filename(tmp_path):
     assert set(connectivities) == {"LIPA", "LIPB"}
 
 
+def test_single_itp_file_can_supply_multiple_species(tmp_path):
+    first_path = tmp_path / "first.itp"
+    second_path = tmp_path / "second.itp"
+    other_path = tmp_path / "other.itp"
+    system_path = tmp_path / "system.itp"
+    _write_itp(first_path, "LIPA")
+    _write_itp(second_path, "LIPB")
+    _write_itp(other_path, "OTHER")
+    system_path.write_text(
+        first_path.read_text() + "\n" + second_path.read_text()
+        + "\n" + other_path.read_text()
+    )
+
+    connectivities = load_itp_connectivities(
+        [str(system_path)], ["LIPB", "LIPA"]
+    )
+
+    assert tuple(connectivities) == ("LIPB", "LIPA")
+    assert _carbon_path_names(connectivities["LIPA"], ("C11", "C13")) == [
+        "C11", "C12", "C13"
+    ]
+    assert _carbon_path_names(connectivities["LIPB"], ("C21", "C23")) == [
+        "C21", "C22", "C23"
+    ]
+
+
+def test_single_multi_species_itp_requires_every_requested_species(tmp_path):
+    first_path = tmp_path / "first.itp"
+    second_path = tmp_path / "second.itp"
+    system_path = tmp_path / "system.itp"
+    _write_itp(first_path, "LIPA")
+    _write_itp(second_path, "OTHER")
+    system_path.write_text(first_path.read_text() + "\n" + second_path.read_text())
+
+    with pytest.raises(ValueError, match=r"contains no molecule type\(s\): LIPB"):
+        load_itp_connectivities([str(system_path)], ["LIPA", "LIPB"])
+
+
+def test_multi_species_itp_cannot_be_mixed_with_per_species_itps(tmp_path):
+    first_path = tmp_path / "first.itp"
+    second_path = tmp_path / "LIPB.itp"
+    system_path = tmp_path / "system.itp"
+    _write_itp(first_path, "LIPA")
+    _write_itp(second_path, "LIPB")
+    system_path.write_text(first_path.read_text() + "\n" + second_path.read_text())
+
+    with pytest.raises(ValueError, match="every file must define exactly one"):
+        load_itp_connectivities(
+            [str(system_path), str(second_path)], ["LIPA", "LIPB"]
+        )
+
+
 def test_psf_reader_extracts_species_connectivity():
     psf_path = (
         Path(__file__).parents[0] / "baseline" / "inputs" / "POPC_single.psf"

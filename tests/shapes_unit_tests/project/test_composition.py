@@ -253,7 +253,7 @@ class TestComposition:
 
         assert composition.fractions == []
 
-    def test_fractions_all_absent_read_default(
+    def test_fractions_all_absent_read_zero(
         self, component: Component, components: Components
     ) -> None:
         components.append(component)
@@ -261,7 +261,7 @@ class TestComposition:
         composition.set_mol_ratio(component, 3)
         composition.set_presence(component, False)
 
-        assert composition.fractions == [Composition.DEFAULT_FRACTION]
+        assert composition.fractions == [0.0]
 
     def test_fractions_in_order(self, components: Components) -> None:
         first = Component(name="A", paths=[])
@@ -310,7 +310,7 @@ class TestComposition:
 
         assert composition.mol_percents == [100.0, 0.0]
 
-    def test_mol_percents_all_absent_equal_share(self, components: Components) -> None:
+    def test_mol_percents_all_absent_read_zero(self, components: Components) -> None:
         first = Component(name="A", paths=[])
         second = Component(name="B", paths=[])
         components.append(first)
@@ -320,16 +320,9 @@ class TestComposition:
         composition.set_presence(first, False)
         composition.set_presence(second, False)
 
-        assert composition.mol_percents == [50.0, 50.0]
+        assert composition.mol_percents == [0.0, 0.0]
 
-    def test_max_bone_length(self, components: Components, tmp_path: Path) -> None:
-        components.append(_boned_component(tmp_path, "SHORT", 1.0))
-        components.append(_boned_component(tmp_path, "LONG", 2.0))
-        composition = Composition(components)
-
-        assert composition.max_bone_length == pytest.approx(2.0)
-
-    def test_max_bone_length_ignores_absent(
+    def test_max_molecule_length_ignores_absent(
         self, components: Components, tmp_path: Path
     ) -> None:
         short = _boned_component(tmp_path, "SHORT", 1.0)
@@ -338,11 +331,13 @@ class TestComposition:
         components.append(long)
         composition = Composition(components)
 
+        longest = composition.max_molecule_length
         composition.set_presence(long, False)
 
-        assert composition.max_bone_length == pytest.approx(1.0)
+        assert longest == pytest.approx(2.0)
+        assert composition.max_molecule_length == pytest.approx(1.0)
 
-    def test_max_bone_length_all_absent_counts_all(
+    def test_max_molecule_length_all_absent_is_none(
         self, components: Components, tmp_path: Path
     ) -> None:
         short = _boned_component(tmp_path, "SHORT", 1.0)
@@ -354,24 +349,22 @@ class TestComposition:
         composition.set_presence(short, False)
         composition.set_presence(long, False)
 
-        assert composition.max_bone_length == pytest.approx(2.0)
+        assert composition.max_molecule_length is None
 
-    def test_max_bone_length_skips_unknown(
+    def test_max_molecule_length_skips_unknown(
         self, component: Component, components: Components, tmp_path: Path
     ) -> None:
         components.append(component)
         components.append(_boned_component(tmp_path, "BONED", 2.3))
-        composition = Composition(components)
 
-        assert composition.max_bone_length == pytest.approx(2.3)
+        assert Composition(components).max_molecule_length == pytest.approx(2.3)
 
-    def test_max_bone_length_none_known(
+    def test_max_molecule_length_none_known(
         self, component: Component, components: Components
     ) -> None:
         components.append(component)
-        composition = Composition(components)
 
-        assert composition.max_bone_length is None
+        assert Composition(components).max_molecule_length is None
 
     def test_copy_keeps_values(self, component: Component, components: Components) -> None:
         components.append(component)

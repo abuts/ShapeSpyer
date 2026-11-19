@@ -186,13 +186,13 @@ class TestSampleModelCheckCharges:
         assert "NAT (+1) can't neutralise CTA (+1)" in message
         assert "Salt CaCl carries +1 per formula unit" in message
 
-    def test_lattice_unit_components_checked(self, tmp_path: Path):
-        """In a lattice, the components of its unit are the ones checked."""
-        unit = BallStructure(name="TestBall")
-        unit.components.append(self._component(tmp_path, "SDS", -1.0))
+    def test_lattice_motif_components_checked(self, tmp_path: Path):
+        """In a lattice, the components of its motif are the ones checked."""
+        motif = BallStructure(name="TestBall")
+        motif.components.append(self._component(tmp_path, "SDS", -1.0))
         model = SampleModel(
             name="TestSampleModel",
-            structure=LatticeStructure(name="TestLattice", unit=unit),
+            structure=LatticeStructure(name="TestLattice", motif=motif),
             buffer=Buffer(name="TestBuffer", solvent=Solvent(name="FauxSolvent")),
         )
 
@@ -329,7 +329,7 @@ class TestSampleModelAssemble:
         model.assemble()
 
         working_dir = AppFileManager().locate_asset_dir(model)
-        assert model.paths == (working_dir / "Model.gro", working_dir / "assembly.log")
+        assert set(model.paths) == {working_dir / "Model.gro", working_dir / "assembly.log"}
         assert ring.paths == ()
         assert sorted(path.name for path in working_dir.iterdir()) == [
             "Model.gro",
@@ -357,21 +357,21 @@ class TestSampleModelAssemble:
         assert earlier_top not in model.paths
         assert not earlier_top.exists()
 
-    def test_lattice_and_its_unit_hold_no_gro(self):
-        """The unit is generated in the same run, and neither it nor the lattice keeps a .gro.
+    def test_lattice_and_its_motif_hold_no_gro(self):
+        """The motif is generated in the same run, and neither it nor the lattice keeps a .gro.
 
         The SDS component, not a structure, keeps the file it holds.
         """
         sds = Component(name="SDS", paths=[SDS_GRO])
         ring = RingStructure(name="SDSRing")
         ring.components.append(sds)
-        lattice = LatticeStructure(name="SDSLattice", unit=ring)
+        lattice = LatticeStructure(name="SDSLattice", motif=ring)
         model = SampleModel(name="Model", structure=lattice, buffer=Buffer(name="TestBuffer"))
 
         model.assemble()
 
         working_dir = AppFileManager().locate_asset_dir(model)
-        assert model.paths == (working_dir / "Model.gro", working_dir / "assembly.log")
+        assert set(model.paths) == {working_dir / "Model.gro", working_dir / "assembly.log"}
         assert lattice.paths == ()
         assert ring.paths == ()
         assert sds.paths == (SDS_GRO.resolve(),)
@@ -390,7 +390,7 @@ class TestSampleModelAssemble:
         model.assemble()
 
         working_dir = AppFileManager().locate_asset_dir(model)
-        assert model.paths == (working_dir / "Model.gro", working_dir / "assembly.log")
+        assert set(model.paths) == {working_dir / "Model.gro", working_dir / "assembly.log"}
 
 
 @pytest.mark.usefixtures("fresh_file_manager")

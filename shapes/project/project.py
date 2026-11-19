@@ -41,7 +41,10 @@ class Project(BaseItem):
             is_example: bool = False,
             **kwargs: Any,
         ) -> None:
-        """Initialize a Project and register the directory it is to be saved in.
+        """Initialize a new Project and register the directory it is to be saved in.
+
+        The directory is only registered here, and the first save creates it. A project
+        saved earlier is opened with ``load`` instead.
 
         Parameters
         ----------
@@ -50,28 +53,89 @@ class Project(BaseItem):
         description : str, default=""
             Free-form description of the project.
         sample_model : SampleModel | None, default=None
-            Model to work on; taken from *analysis*, or built empty, when omitted.
+            Model to work on; built empty when omitted.
         analysis : Analysis | None, default=None
-            Analysis of that model; a default one is built when omitted.
+            Analysis of that model, which the project links to it; a default one is
+            built when omitted.
         path : str | Path | None, default=None
-            Directory to save into; defaults to ``Projects/<full_name>``.
+            Directory to save into, missing or empty; defaults to
+            ``Projects/<full_name>``.
         is_example : bool, default=False
             True to build an example, which is never written back to.
         **kwargs : Any
             Keyword arguments of the base class, such as the name.
+
+        Raises
+        ------
+        ValueError
+            If *path* is a file or a directory that isn't empty.
         """
         super().__init__(**kwargs)
+        self._manager = AppFileManager()
+        project_dir = Path(path) if path is not None else None
+        if project_dir is not None and self._manager.is_location_taken(project_dir):
+            err_msg = (
+                f"Can't create project {self.name} in {project_dir}, it is a file or a"
+                " directory that isn't empty. Pick a new or empty directory, or open a"
+                " project saved there with Project.load"
+            )
+            raise ValueError(err_msg)
         self.title: str = title
         self.description: str = description
         self.is_example: bool = is_example
 
-        self._manager = AppFileManager()
-        self._manager.register_project(self, Path(path) if path is not None else None)
+        self._manager.register_project(self, project_dir)
 
-        if sample_model is None and analysis is not None:
-            sample_model = analysis.sample_model
-        self.sample_model = sample_model or SampleModel()
-        self.analysis = analysis or Analysis(self.sample_model)
+        self._sample_model = sample_model or SampleModel()
+        self.analysis = analysis or Analysis()
+
+    @property
+    def sample_model(self) -> SampleModel:
+        """The model the project owns and works on.
+
+        Returns
+        -------
+        SampleModel
+            The model, saved with the project.
+        """
+        return self._sample_model
+
+    @sample_model.setter
+    def sample_model(self, value: SampleModel) -> None:
+        """Replace the model, linking it to the analysis and its equilibration.
+
+        Parameters
+        ----------
+        value : SampleModel
+            The new model.
+        """
+        self._sample_model = value
+        self.analysis.set_sample_model(value)
+
+    @property
+    def analysis(self) -> Analysis:
+        """The analysis the project owns, linked to the project's model.
+
+        Returns
+        -------
+        Analysis
+            The analysis, saved with the project.
+        """
+        return self._analysis
+
+    @analysis.setter
+    def analysis(self, value: Analysis) -> None:
+        """Replace the analysis, linking it to the project's model.
+
+        The analysis it replaces keeps its link.
+
+        Parameters
+        ----------
+        value : Analysis
+            The new analysis.
+        """
+        value.set_sample_model(self._sample_model)
+        self._analysis = value
 
     @classmethod
     def load(cls, path: str | Path) -> Self:
@@ -130,33 +194,36 @@ class Project(BaseItem):
         Parameters
         ----------
         path : str | Path
-            Directory to save into; created, with its parents, if missing.
+            Directory to save into, missing or empty unless *overwrite* is set;
+            created, with its parents, if missing.
         overwrite : bool, default=False
-            Replace a project saved in *path* and files in the way, deleting the files
-            that project held and this save doesn't.
+            Save into a directory that isn't empty. A project saved there is replaced,
+            deleting the files it held and this save doesn't; other files stay, except
+            those in the way, which are replaced.
 
         Raises
         ------
         ValueError
-            If *path* already holds a saved project or a taken destination and
-            *overwrite* is False, if it is a file, a held file is missing, or several
+            If *path* is a file or a directory that isn't empty and *overwrite* is
+            False, raised from a ``FileExistsError`` so a caller can offer to
+            overwrite; also if *path* is a file, a held file is missing, or several
             files would be stored under the same path.
         """
         project_dir = Path(path)
         self.sample_model.check_files_unlocked()
         self.analysis.check_files_unlocked()
+        if not overwrite and self._manager.is_location_taken(project_dir):
+            err_msg = (
+                f"Can't save project {self.name} to {project_dir}, it is a file or a"
+                " directory that isn't empty. Pick a new or empty directory, or pass"
+                " overwrite=True to save_as"
+            )
+            raise ValueError(err_msg) from FileExistsError(project_dir)
         nested = self.collect_nested_paths()
         previous = read_manifest(project_dir)
-        try:
-            self._manager.fork_assets(
-                None, nested, project_dir, overwrite=overwrite, bind_to_root=True, manifest=True
-            )
-        except FileExistsError as err:
-            err_msg = (
-                f"Can't save project {self.name} to {project_dir}, it already holds a"
-                " saved project or a file in the way. Use overwrite=True"
-            )
-            raise ValueError(err_msg) from err
+        self._manager.fork_assets(
+            None, nested, project_dir, overwrite=overwrite, bind_to_root=True, manifest=True
+        )
         write_ser_data(project_dir, self.to_dict(root=project_dir))
         self._manager.prune_against_manifest(project_dir, previous)
         old_dir = self._manager.register_project(self, project_dir)

@@ -261,25 +261,22 @@ class Composition(BaseItem):
     def fractions(self) -> list[float]:
         """Molar ratios of the components in their order, for the generator.
 
-        Each is the component's molar ratio, or 0.0 for an absent one. When all of them
-        are 0.0, each reads ``DEFAULT_FRACTION`` instead.
+        Each is the component's molar ratio, or 0.0 for an absent one, so all of them
+        read 0.0 when no component is present.
 
         Returns
         -------
         list[float]
             One molar ratio per component, in the order of the components.
         """
-        fractions = [ratio if present else 0.0 for _, present, ratio in self._items]
-        if not any(fractions):
-            return [self.DEFAULT_FRACTION] * len(fractions)
-        return fractions
+        return [ratio if present else 0.0 for _, present, ratio in self._items]
 
     @property
     def mol_percents(self) -> list[float]:
         """Molar percentages of the components in their order.
 
         Each is the component's share of ``fractions``, so an absent component reads 0.0,
-        and when all of them are absent each gets an equal share.
+        and all of them read 0.0 when no component is present.
 
         Returns
         -------
@@ -287,24 +284,20 @@ class Composition(BaseItem):
             One molar percentage per component, in the order of the components.
         """
         fractions = self.fractions
-        total = sum(fractions)
+        # No component present: every share stays 0.0
+        total = sum(fractions) or 1.0
         return [fraction / total * 100 for fraction in fractions]
 
     @property
-    def max_bone_length(self) -> float | None:
-        """Longest bone among the components the generator places, in nm.
+    def max_molecule_length(self) -> float | None:
+        """Longest molecule among the present components, in nm.
 
-        A component counts when its entry in ``fractions`` is above 0.0, so an absent one
-        is left out unless all are absent. A component without a bone length is skipped.
+        A component without a molecule length is skipped.
 
         Returns
         -------
         float | None
-            The longest ``bone_length``, or None if no counted component has one.
+            The longest ``molecule_length``, or None if no present component has one.
         """
-        lengths = (
-            component.bone_length
-            for (component, _, _), fraction in zip(self._items, self.fractions, strict=True)
-            if fraction > 0
-        )
+        lengths = (component.molecule_length for component, present, _ in self._items if present)
         return max((length for length in lengths if length is not None), default=None)

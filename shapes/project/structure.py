@@ -29,6 +29,10 @@ from shapes.project.files.staging import Job
 from shapes.project.layers import Lamellae, Layers
 from shapes.project.species import Components
 
+# The generator exits on a layer of fewer than 10 molecules (protoshape.py makeRings,
+# makeFibo); an rmin of 1.6 dmin keeps every fill at 10 or more
+_RMIN_PER_DMIN = 1.6
+
 
 class Structure(BaseAsset, ABC):
     """Represents a structural asset within the project.
@@ -88,7 +92,7 @@ class Structure(BaseAsset, ABC):
     def generate(
         options: Options,
         inputs: list[tuple[Path, tuple[str, ...]]],
-        unit: dict[str, Any] | None = None,
+        motif: dict[str, Any] | None = None,
     ) -> tuple[list[tuple[str, int]], float]:
         """Run the generator on a recipe, blocking, writing the file it names.
 
@@ -101,8 +105,8 @@ class Structure(BaseAsset, ABC):
             The generator options, naming the file to write.
         inputs : list[tuple[Path, tuple[str, ...]]]
             Each structure file read in, with the molecule names taken from it.
-        unit : dict[str, Any] | None, default=None
-            The recipe of a unit to generate first, whose file is among *inputs*.
+        motif : dict[str, Any] | None, default=None
+            The recipe of a lattice motif to generate first, whose file is among *inputs*.
 
         Returns
         -------
@@ -110,8 +114,8 @@ class Structure(BaseAsset, ABC):
             The molecules written, as name and count in file order, and the box volume
             in nm³.
         """
-        if unit is not None:
-            Structure.generate(**unit)
+        if motif is not None:
+            Structure.generate(**motif)
         generator = Generator(options)
         for path, names in inputs:
             generator.read_input(InputOptions(str(path)), names)
@@ -131,32 +135,6 @@ class Structure(BaseAsset, ABC):
         Components
             The collection the generator reads the molecules from, not a copy.
         """
-
-    @property
-    def path(self) -> Path | None:
-        """Retrieve the file path associated with this object.
-
-        This method searches through the collection of paths related to the structure
-        to find a match based on the structure name. A path is considered a match if its
-        stem (filename without extension) contains the object's name as a substring.
-
-        Returns
-        -------
-        Path | None
-            The first Path object whose stem matches the name criteria, or None if
-            no matching path is found.
-
-        Examples
-        --------
-        >>> struct.path
-        PosixPath('/home/ales/shapespyer/shapes/project/myfile.gro')
-        >>> struct.path
-        None
-        """
-        for item in self.paths:
-            if item.stem == self.name or self.name in item.stem:
-                return item
-        return None
 
 
 class DiscreteStructure(Structure):
@@ -237,16 +215,14 @@ class DiscreteStructure(Structure):
         by extracting data from the current structure and its components.
         Sets the following options:
         - molecule.resnames: List of residue names from all components
-        - molecule.mint: Initial vector point per component (if any component's mint>0)
-        - molecule.mext: Terminal vector point per component (if any component's mext>0)
+        - molecule.mint, molecule.mext: Each component's ``bone``, if every component has
+          one; otherwise the generator works them out
         """
         self._options.molecule.resnames = [component.name for component in self.components]
-        mint = [component.mint for component in self.components]
-        if sum(mint) > 0:
-            self._options.molecule.mint = mint
-        mext = [component.mext for component in self.components]
-        if sum(mext) > 0:
-            self._options.molecule.mext = mext
+        bones = [component.bone for component in self.components]
+        if None not in bones:
+            self._options.molecule.mint = [mint for mint, _ in bones]
+            self._options.molecule.mext = [mext for _, mext in bones]
 
     @property
     @abstractmethod
@@ -283,8 +259,7 @@ class DiscreteStructure(Structure):
             If a component is absent from every fraction set, or holds no structure
             file.
         """
-        self._options = Options()
-        self._to_options()
+        # Before the options: they divide each fraction set by its sum
         fracs = self.fracs
         unused = [
             component.name
@@ -297,6 +272,8 @@ class DiscreteStructure(Structure):
                 "remove them or mark them present"
             )
             raise ValueError(err_msg)
+        self._options = Options()
+        self._to_options()
         inputs: list[tuple[Path, tuple[str, ...]]] = []
         for component in self.components:
             if component.structure_file_path is None:
@@ -359,6 +336,22 @@ class RingStructure(DiscreteStructure):
             self.composition = Composition(self.components)
         self.fxz: bool = fxz
         self.rev: bool = rev
+
+    @property
+    def outer_radius(self) -> float | None:
+        """Radius the ring's molecules reach: rmin plus the longest molecule, in nm.
+
+        Returns
+        -------
+        float | None
+            The radius, or None if no component has a molecule length.
+        """
+        # shortcut: ignores the alpha/theta tilt, which pulls the molecules in from the
+        # plane; work it in once a caller needs a tilted ring's exact reach
+        molecule_length = self.composition.max_molecule_length
+        if molecule_length is None:
+            return None
+        return self.rmin + molecule_length
 
     def _to_options(self) -> None:
         """Convert internal structure configuration to CLI options format."""
@@ -456,6 +449,25 @@ class BallStructure(DiscreteStructure):
             value = Fill[value.upper()]
         self._fill = value
 
+    @property
+    def outer_radius(self) -> float | None:
+        """Radius of the full sphere: the last layer's rmin plus its thickness, in nm.
+
+        Returns
+        -------
+        float | None
+            The radius, or None if there is no layer, or the last layer's rmin or
+            thickness is unset.
+        """
+        # shortcut: None while the generator scales the later rmins; mirror its rule
+        # ((rmin + longest bone + dmin) * rmin_scaling) once a caller needs that
+        if len(self.layers) == 0:
+            return None
+        last_layer = self.layers[-1]
+        if last_layer.rmin is None or last_layer.thickness is None:
+            return None
+        return last_layer.rmin + last_layer.thickness
+
     def _to_options(self) -> None:
         """Convert internal structure configuration to CLI options format.
 
@@ -465,8 +477,9 @@ class BallStructure(DiscreteStructure):
         Raises
         ------
         ValueError
-            If there is no layer, the first layer has no dmin or rmin, or only some of
-            the later layers have one.
+            If there is no layer, a layer has no component present or an rmin under 1.6
+            times its dmin, the first layer has no dmin or rmin, or only some of the later
+            layers have one.
         """
         self._options.shape.stype = ShapeType.BALL
 
@@ -477,6 +490,18 @@ class BallStructure(DiscreteStructure):
         if len(self.layers) == 0:
             err_msg = f"{self.name} has no layers"
             raise ValueError(err_msg)
+        for number, layer in enumerate(self.layers, 1):
+            if self.components and not any(layer.composition.fractions):
+                err_msg = f"Layer {number} of {self.name} has no component marked present"
+                raise ValueError(err_msg)
+            rmin, dmin = layer.rmin, layer.dmin
+            if rmin is not None and dmin is not None and rmin < _RMIN_PER_DMIN * dmin:
+                err_msg = (
+                    f"Layer {number} of {self.name} needs an rmin of at least "
+                    f"{_RMIN_PER_DMIN * dmin:.2f} nm, {_RMIN_PER_DMIN} times its dmin; "
+                    "raise its rmin or lower its dmin"
+                )
+                raise ValueError(err_msg)
         first_layer, *later_layers = self.layers
 
         # AK: set dmin before rmin (rmin clamps against dmin), and both before
@@ -598,18 +623,38 @@ class VesicleStructure(DiscreteStructure):
             value = Fill[value.upper()]
         self._fill = value
 
+    @property
+    def outer_radius(self) -> float | None:
+        """Radius of the full vesicle: the last lamella's rmin plus its shell, in nm.
+
+        The shell reaches from rmin to the outer end of the outer leaflet.
+
+        Returns
+        -------
+        float | None
+            The radius, or None if there is no lamella, or the last lamella's rmin is
+            unset.
+        """
+        if len(self.lamellae) == 0:
+            return None
+        last_lamella = self.lamellae[-1]
+        if last_lamella.rmin is None:
+            return None
+        return last_lamella.rmin + last_lamella.shell_thickness
+
     def _to_options(self) -> None:
         """Convert internal structure configuration to CLI options format.
 
-        Leaflet dmins and rmins go to the generator all set, or only the first leaflet's
-        to scale from. An outer leaflet's rmin is set only with a shell, as
-        ``rmin + shell_thickness - max_bone_length`` (half the shell with no bone length).
+        Leaflet dmins go to the generator all set, or only the first leaflet's to scale
+        from. Leaflet rmins go as each lamella's rmin and ``outer_leaflet_rmin``, or only
+        the first lamella's rmin, for the generator to scale every later leaflet from.
 
         Raises
         ------
         ValueError
-            If there is no lamella, the first lamella has no rmin or inner leaflet dmin,
-            or only some of the later leaflets have one.
+            If there is no lamella, a leaflet has no component present or an rmin under
+            1.6 times its dmin, the first lamella has no rmin or inner leaflet dmin, or
+            only some of the later leaflets have a dmin or lamellae an rmin.
         """
         self._options.shape.stype = ShapeType.VES
 
@@ -623,18 +668,39 @@ class VesicleStructure(DiscreteStructure):
 
         leaflet_dmins = []
         leaflet_rmins = []
-        for lamella in self.lamellae:
-            leaflet_dmins.extend((lamella.inner_leaflet_dmin, lamella.outer_leaflet_dmin))
-            outer_leaflet_rmin = None
-            if lamella.rmin is not None and lamella.shell_thickness:
-                bone_length = lamella.outer_leaflet_composition.max_bone_length
-                if bone_length is None:
-                    outer_leaflet_rmin = lamella.rmin + lamella.shell_thickness / 2
-                else:
-                    outer_leaflet_rmin = lamella.rmin + lamella.shell_thickness - bone_length
-            leaflet_rmins.extend((lamella.rmin, outer_leaflet_rmin))
+        for number, lamella in enumerate(self.lamellae, 1):
+            leaflets = (
+                (
+                    "inner",
+                    lamella.rmin,
+                    lamella.inner_leaflet_dmin,
+                    lamella.inner_leaflet_composition,
+                ),
+                (
+                    "outer",
+                    lamella.outer_leaflet_rmin,
+                    lamella.outer_leaflet_dmin,
+                    lamella.outer_leaflet_composition,
+                ),
+            )
+            for side, rmin, dmin, composition in leaflets:
+                if self.components and not any(composition.fractions):
+                    err_msg = (
+                        f"The {side} leaflet of lamella {number} of {self.name} has no "
+                        "component marked present"
+                    )
+                    raise ValueError(err_msg)
+                if rmin is not None and dmin is not None and rmin < _RMIN_PER_DMIN * dmin:
+                    err_msg = (
+                        f"The {side} leaflet of lamella {number} of {self.name} needs an "
+                        f"rmin of at least {_RMIN_PER_DMIN * dmin:.2f} nm, {_RMIN_PER_DMIN} "
+                        "times its dmin; raise its rmin or lower its dmin"
+                    )
+                    raise ValueError(err_msg)
+                leaflet_dmins.append(dmin)
+                leaflet_rmins.append(rmin)
         first_leaflet_dmin, *later_leaflet_dmins = leaflet_dmins
-        first_leaflet_rmin, *later_leaflet_rmins = leaflet_rmins
+        first_lamella, *later_lamellae = self.lamellae
 
         # AK: set dmin before rmin (rmin clamps against dmin), and both before
         # AK: layers so the layers setter reconciles against the correct per-layer
@@ -654,18 +720,17 @@ class VesicleStructure(DiscreteStructure):
             )
             raise ValueError(err_msg)
 
-        if first_leaflet_rmin is None:
+        if first_lamella.rmin is None:
             err_msg = f"The first lamella of {self.name} has no rmin"
             raise ValueError(err_msg)
-        if all(leaflet_rmin is None for leaflet_rmin in later_leaflet_rmins):
-            self._options.shape.rmin = [first_leaflet_rmin]
-        elif all(leaflet_rmin is not None for leaflet_rmin in later_leaflet_rmins):
+        if all(lamella.rmin is not None for lamella in later_lamellae):
             self._options.shape.rmin = leaflet_rmins
+        elif all(lamella.rmin is None for lamella in later_lamellae):
+            # The first lamella's shell goes unused: the generator scales its outer
+            # leaflet too
+            self._options.shape.rmin = [first_lamella.rmin]
         else:
-            err_msg = (
-                f"Set rmin and shell_thickness on every lamella of {self.name}, or rmin "
-                "on the first lamella only, without a shell"
-            )
+            err_msg = f"Set rmin on every lamella of {self.name}, or on the first one only"
             raise ValueError(err_msg)
 
         self._options.shape.layers = [
@@ -701,11 +766,14 @@ class VesicleStructure(DiscreteStructure):
 class RodStructure(DiscreteStructure):
     """A rod discrete structure."""
 
+    # The generator takes 0 turns as 1, so a new rod starts at the turns it builds
+    DEFAULT_TURNS: int = 1
+
     def __init__(
         self,
-        turns: int = Defaults.Shape.TURNS,
+        turns: int = DEFAULT_TURNS,
         dmin: float = Defaults.Shape.DMIN,
-        rmin: float = Defaults.Shape.RMIN,
+        rmin: float = 1.2,
         composition: Composition | None = None,
         fxz: bool = Defaults.Flags.FXZ,
         rev: bool = Defaults.Flags.REV,
@@ -715,15 +783,15 @@ class RodStructure(DiscreteStructure):
 
         Parameters
         ----------
-        turns : int, default=Defaults.Shape.TURNS
+        turns : int, default=DEFAULT_TURNS
             Number of full turns in a 'rod', i.e. stack of rings, or a band spiral
-            (>0) {0*}.
+            (>0) {1*}.
         dmin : float, default=Defaults.Shape.DMIN
             Minimum distance between 'bone' atoms in the generated structure
             {0.5 * nm}.
-        rmin : float, default=Defaults.Shape.RMIN
+        rmin : float, default=1.2
             Radius of internal cavity in the centre of the generated structure
-            {0.25* nm}.
+            {1.2* nm}; with the default dmin, each ring holds 15 molecules.
         composition : Composition | None, default=None
             How much of each component the rod holds. None takes a new composition
             over the structure components.
@@ -747,6 +815,37 @@ class RodStructure(DiscreteStructure):
             self.composition = Composition(self.components)
         self.fxz: bool = fxz
         self.rev: bool = rev
+
+    @property
+    def outer_radius(self) -> float | None:
+        """Radius the rod's molecules reach: rmin plus the longest molecule, in nm.
+
+        Returns
+        -------
+        float | None
+            The radius, or None if no component has a molecule length.
+        """
+        molecule_length = self.composition.max_molecule_length
+        if molecule_length is None:
+            return None
+        return self.rmin + molecule_length
+
+    @property
+    def length(self) -> float | None:
+        """Length of the rod from cap tip to cap tip, in nm.
+
+        The generator stacks ``turns`` rings (at least one) ``dmin`` apart and caps each
+        end ring with a half sphere, so each cap adds ``outer_radius``.
+
+        Returns
+        -------
+        float | None
+            The length, or None if ``outer_radius`` is unknown.
+        """
+        outer_radius = self.outer_radius
+        if outer_radius is None:
+            return None
+        return (max(self.turns, 1) - 1) * self.dmin + 2 * outer_radius
 
     def _to_options(self) -> None:
         """Convert internal structure configuration to CLI options format."""
@@ -813,6 +912,49 @@ class BilayerStructure(DiscreteStructure):
         else:
             self.composition = Composition(self.components)
 
+    @property
+    def width(self) -> float:
+        """Side of the square bilayer patch: nside sites dmin apart, in nm.
+
+        Returns
+        -------
+        float
+            The width, as the generator's XY box.
+        """
+        return self.nside * self.dmin
+
+    @property
+    def thickness(self) -> float | None:
+        """Thickness of the bilayer: the span of its molecules, in nm.
+
+        Without ``zsep`` the ``mint`` atoms are ``dmin`` apart and the longest molecule
+        reaches out on each side. A set ``zsep`` puts the ``mext`` atoms that far apart
+        with the tails pointing in: the heads reach out past them by the largest
+        overhang, the molecule past its bone, and a ``zsep`` shorter than the bones lets
+        a tail cross past the other side's heads.
+
+        Returns
+        -------
+        float | None
+            The thickness, or None if no present component has a molecule read.
+        """
+        if self.zsep > 0:
+            # Bone and overhang of each present component read
+            sizes = []
+            for component, present, _ in self.composition.items:
+                bone, length = component.bone_length, component.molecule_length
+                if present and bone is not None and length is not None:
+                    sizes.append((bone, length - bone))
+            if not sizes:
+                return None
+            longest_bone = max(bone for bone, _ in sizes)
+            overhang = max(overhang for _, overhang in sizes)
+            return max(self.zsep + 2 * overhang, 2 * longest_bone - self.zsep)
+        molecule_length = self.composition.max_molecule_length
+        if molecule_length is None:
+            return None
+        return self.dmin + 2 * molecule_length
+
     def _to_options(self) -> None:
         """Convert internal structure configuration to CLI options format."""
         self._options.shape.stype = ShapeType.BILAYER
@@ -876,6 +1018,38 @@ class MonolayerStructure(DiscreteStructure):
         else:
             self.composition = Composition(self.components)
 
+    @property
+    def width(self) -> float:
+        """Side of the square monolayer patch: nside sites dmin apart, in nm.
+
+        Returns
+        -------
+        float
+            The width, as the generator's XY box.
+        """
+        return self.nside * self.dmin
+
+    @property
+    def thickness(self) -> float | None:
+        """Thickness of the two monolayers the generator builds, in nm.
+
+        Their ``mext`` atoms face each other ``zsep`` apart, or ``dmin`` without it, and
+        each reaches out by the longest bone: a head past ``mext`` points into the gap.
+
+        Returns
+        -------
+        float | None
+            The thickness, or None if no present component has a bone length.
+        """
+        bones = (
+            component.bone_length for component, present, _ in self.composition.items if present
+        )
+        longest_bone = max((bone for bone in bones if bone is not None), default=None)
+        if longest_bone is None:
+            return None
+        gap = self.zsep if self.zsep > 0 else self.dmin
+        return gap + 2 * longest_bone
+
     def _to_options(self) -> None:
         """Convert internal structure configuration to CLI options format."""
         self._options.shape.stype = ShapeType.MONOLAYER
@@ -900,7 +1074,7 @@ class MonolayerStructure(DiscreteStructure):
 
 
 class LatticeStructure(Structure):
-    """A periodic structure that repeats a discrete unit on its lattice nodes."""
+    """A periodic structure that repeats a discrete motif on its lattice nodes."""
 
     def __init__(
         self,
@@ -911,10 +1085,10 @@ class LatticeStructure(Structure):
         nlatz: int = 1,
         sbuff: float = Defaults.Base.SBUFF,
         lattice_type: ShapeType = ShapeType.LCUB,
-        unit: DiscreteStructure | None = None,
+        motif: DiscreteStructure | None = None,
         **kwargs: Any,
     ) -> None:
-        """Initialize the lattice with its unit and configuration parameters.
+        """Initialize the lattice with its motif and configuration parameters.
 
         Parameters
         ----------
@@ -935,7 +1109,7 @@ class LatticeStructure(Structure):
         lattice_type : ShapeType, default=ShapeType.LCUB
             Lattice type: LCUB (simple cubic), LBCC (body-centred cubic), LFCC
             (face-centred cubic) or LHCP (hexagonal close packing).
-        unit : DiscreteStructure | None, default=None
+        motif : DiscreteStructure | None, default=None
             The discrete structure repeated on the lattice nodes. None takes a default
             ``RingStructure``.
         **kwargs : Any
@@ -951,23 +1125,23 @@ class LatticeStructure(Structure):
         self.nlatz: int = nlatz
         self.sbuff: float = sbuff
         self.lattice_type = lattice_type
-        if unit is not None:
-            self.unit: DiscreteStructure = unit
+        if motif is not None:
+            self.motif: DiscreteStructure = motif
         else:
-            self.unit: DiscreteStructure = RingStructure()
+            self.motif: DiscreteStructure = RingStructure()
 
     def __str__(self) -> str:
         """Generate a string representation of the object.
 
         This method constructs a string that includes the class name, the object's
-        name, and its unit.
+        name, and its motif.
 
         Returns
         -------
         str
-            A string representation of the object, including its name and unit.
+            A string representation of the object, including its name and motif.
         """
-        return f"{self.__class__.__name__}({self.name}) with unit {self.unit}"
+        return f"{self.__class__.__name__}({self.name}) with motif {self.motif}"
 
     def __repr__(self) -> str:
         """Generate a string representation of the object."""
@@ -975,14 +1149,14 @@ class LatticeStructure(Structure):
 
     @property
     def components(self) -> Components:
-        """Components of the unit the lattice repeats.
+        """Components of the motif the lattice repeats.
 
         Returns
         -------
         Components
-            The unit's own collection, not a copy.
+            The motif's own collection, not a copy.
         """
-        return self.unit.components
+        return self.motif.components
 
     @property
     def lattice_type(self) -> ShapeType:
@@ -1032,8 +1206,8 @@ class LatticeStructure(Structure):
     def recipe(self, output_path: Path) -> dict[str, Any]:
         """Gather the plain values ``generate`` needs to write the lattice.
 
-        The unit's recipe is nested in it, writing the unit beside *output_path* under
-        the unit's full name, and the lattice reads that file in.
+        The motif's recipe is nested in it, writing the motif beside *output_path* under
+        the motif's full name, and the lattice reads that file in.
 
         Parameters
         ----------
@@ -1045,10 +1219,10 @@ class LatticeStructure(Structure):
         dict[str, Any]
             The keyword arguments of ``generate``.
         """
-        unit_path = output_path.parent / f"{self.unit.full_name}.gro"
-        unit_recipe = self.unit.recipe(unit_path)
+        motif_path = output_path.parent / f"{self.motif.full_name}.gro"
+        motif_recipe = self.motif.recipe(motif_path)
         self._options = Options()
         self._to_options()
         self._options.output.full_path = str(output_path)
-        names = tuple(component.name for component in self.unit.components)
-        return {"options": self._options, "inputs": [(unit_path, names)], "unit": unit_recipe}
+        names = tuple(component.name for component in self.motif.components)
+        return {"options": self._options, "inputs": [(motif_path, names)], "motif": motif_recipe}

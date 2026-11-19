@@ -36,7 +36,7 @@ from typing import Any, Self
 import nglview
 from typeguard import typechecked
 
-from shapes.basics.defaults import STRUCTURE_EXTENSIONS
+from shapes.basics.defaults import SDLM, SDLP, SGRO, SPDB, SXYZ
 from shapes.basics.options import InputOptions
 from shapes.basics.utils import ReaderHandler
 from shapes.designs.smiles import Smiles
@@ -50,6 +50,9 @@ from shapes.stage.protovector import Vec3
 
 logger = logging.getLogger("__main__")
 
+# The structure formats the generator reads, in order of preference
+STRUCTURE_SUFFIXES = (SGRO, SPDB, SXYZ, SDLP, SDLM)
+
 
 class Species(BaseAsset):
     """A molecule held as its structure and topology files."""
@@ -58,14 +61,23 @@ class Species(BaseAsset):
     def structure_file_path(self) -> Path | None:
         """The structure file of the species.
 
+        The first suffix of ``STRUCTURE_SUFFIXES`` the species holds is used, so a
+        ``.pdb`` beside a ``.gro`` is ignored.
+
         Returns
         -------
         Path | None
-            The first held path, in sorted order, with a suffix in ``STRUCTURE_EXTENSIONS``,
-            or None if no path has one.
+            The one held file of that suffix, or None if the species holds no structure
+            file.
+
+        Raises
+        ------
+        ValueError
+            If the species holds several files of that suffix.
         """
-        for path in self.paths:
-            if path.suffix in STRUCTURE_EXTENSIONS:
+        for suffix in STRUCTURE_SUFFIXES:
+            path = self.file_with_suffix(suffix)
+            if path is not None:
                 return path
         return None
 
@@ -76,13 +88,14 @@ class Species(BaseAsset):
         Returns
         -------
         Path | None
-            The first held path, in sorted order, with the ``.itp`` suffix, or None if no
-            path has it.
+            The one held ``.itp`` file, or None if the species holds none.
+
+        Raises
+        ------
+        ValueError
+            If the species holds several ``.itp`` files.
         """
-        for path in self.paths:
-            if path.suffix == ".itp":
-                return path
-        return None
+        return self.file_with_suffix(".itp")
 
     @property
     def charge(self) -> float | None:
@@ -102,20 +115,76 @@ class Species(BaseAsset):
             If the topology file holds no molecule type named like the species, and not
             exactly one molecule type either.
         """
+        atoms = self._molecule_atoms("charge")
+        if atoms is None:
+            return None
+        # + 0.0 turns -0.0 into 0.0
+        return round(sum(float(fields[6]) for fields in atoms), 6) + 0.0
+
+    @property
+    def masses(self) -> tuple[float, ...] | None:
+        """Atom masses of one molecule, in u and in the topology file's order.
+
+        The molecule type read is the one ``charge`` reads. The mass column of
+        ``[ atoms ]`` may be left out, the atom types of the force field giving the
+        masses then; those are not read.
+
+        Returns
+        -------
+        tuple[float, ...] | None
+            One mass per atom, or None if the species has no topology file or an atom
+            has no mass column.
+
+        Raises
+        ------
+        ValueError
+            If the topology file holds no molecule type named like the species, and not
+            exactly one molecule type either.
+        """
+        atoms = self._molecule_atoms("masses")
+        if atoms is None or any(len(fields) < 8 for fields in atoms):
+            return None
+        return tuple(float(fields[7]) for fields in atoms)
+
+    def _molecule_atoms(self, quantity: str) -> list[list[str]] | None:
+        """The ``[ atoms ]`` fields of the species' molecule type in its topology file.
+
+        That is the molecule type named like the species, or the only one in the file.
+
+        Parameters
+        ----------
+        quantity : str
+            What is read from them, such as ``"charge"``, for the error message.
+
+        Returns
+        -------
+        list[list[str]] | None
+            The fields of each atom line, in order, or None if the species has no
+            topology file.
+
+        Raises
+        ------
+        ValueError
+            If the topology file holds no molecule type named like the species, and not
+            exactly one molecule type either.
+        """
         path = self.topology_file_path
         if path is None:
             return None
-        charges = self._itp_charges(path)
-        if self.name in charges:
-            return charges[self.name]
-        if len(charges) == 1:
-            return next(iter(charges.values()))
-        err_msg = f"Can't tell the charge of {self.name} from {path}: found {list(charges)}."
+        molecules = self._itp_atoms(path)
+        if self.name in molecules:
+            return molecules[self.name]
+        if len(molecules) == 1:
+            return next(iter(molecules.values()))
+        err_msg = (
+            f"Can't tell the {quantity} of {self.name} from {path}: "
+            f"found {list(molecules)}."
+        )
         raise ValueError(err_msg)
 
     @staticmethod
-    def _itp_charges(path: Path) -> dict[str, float]:
-        """Sum the atom charges of each molecule type in a GROMACS ``.itp`` file.
+    def _itp_atoms(path: Path) -> dict[str, list[list[str]]]:
+        """Read the atom lines of each molecule type in a GROMACS ``.itp`` file.
 
         Conditional blocks are read as ``gmx grompp`` reads them when the run defines
         nothing. Included files are not followed.
@@ -127,16 +196,16 @@ class Species(BaseAsset):
 
         Returns
         -------
-        dict[str, float]
-            The net charge of each molecule type that has atoms, by its name, rounded to 6
-            decimals.
+        dict[str, list[list[str]]]
+            The fields of each ``[ atoms ]`` line, comments removed, in order, by the name
+            of its molecule type; only molecule types that have atoms.
 
         Raises
         ------
         ValueError
             If a line of an ``[ atoms ]`` section has fewer than 7 fields.
         """
-        charges: dict[str, float] = {}
+        molecules: dict[str, list[list[str]]] = {}
         branches: list[bool] = []  # one per open #ifdef or #ifndef, True while it is read
         defined: set[str] = set()
         section = molecule = ""
@@ -168,9 +237,8 @@ class Species(BaseAsset):
                     if len(fields) < 7:
                         err_msg = f"Malformed [ atoms ] line in {path}: {raw.strip()!r}"
                         raise ValueError(err_msg)
-                    charges[molecule] = charges.get(molecule, 0.0) + float(fields[6])
-        # + 0.0 turns -0.0 into 0.0
-        return {name: round(total, 6) + 0.0 for name, total in charges.items()}
+                    molecules.setdefault(molecule, []).append(fields)
+        return molecules
 
 
 class Solvent(Species):
@@ -338,23 +406,60 @@ class Component(Species):
         return len(positions)
 
     @property
+    def bone(self) -> tuple[int, int] | None:
+        """Interior and exterior (back-)bone atom indices the structure is built with.
+
+        While ``mint`` equals ``mext`` (unset), the bone runs from the last atom to the
+        first, as in files that start with the head group.
+
+        Returns
+        -------
+        tuple[int, int] | None
+            ``(mint, mext)``, or None if unset and no molecule of two atoms or more is read.
+        """
+        if self.mint != self.mext:
+            return self.mint, self.mext
+        number_of_atoms = self.number_of_atoms
+        if number_of_atoms is None or number_of_atoms < 2:
+            return None
+        return number_of_atoms - 1, 0
+
+    @property
     def bone_length(self) -> float | None:
         """Distance between the interior and exterior (back-)bone atoms, in nm.
 
         It is measured on the first molecule whose residue name is the component's name,
-        from atom ``mint`` to atom ``mext``, so it is not the length of the whole molecule.
+        between the atoms ``bone`` gives, so it is not the length of the whole molecule.
 
         Returns
         -------
         float | None
-            The distance, or None if ``mint`` equals ``mext`` (unset) or no molecule is read.
+            The distance, or None if there is no bone or no molecule is read.
         """
-        if self.mint == self.mext:
-            return None
+        bone = self.bone
         positions = self._atom_positions()
-        if positions is None:
+        if bone is None or positions is None:
             return None
-        return abs(positions[self.mext] - positions[self.mint])
+        mint, mext = bone
+        return abs(positions[mext] - positions[mint])
+
+    @property
+    def molecule_length(self) -> float | None:
+        """Distance between the first and the last atom of the molecule, in nm.
+
+        It is measured on the first molecule whose residue name is the component's name.
+        Unlike ``bone_length``, it does not depend on ``mint`` and ``mext``: the sizes of a
+        structure take it as the molecule's length.
+
+        Returns
+        -------
+        float | None
+            The distance, or None if no molecule of two atoms or more is read.
+        """
+        positions = self._atom_positions()
+        if positions is None or len(positions) < 2:
+            return None
+        return abs(positions[-1] - positions[0])
 
     def _atom_positions(self) -> tuple[Vec3, ...] | None:
         """Atom positions of the molecule, read once per structure file and name.

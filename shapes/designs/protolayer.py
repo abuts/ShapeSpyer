@@ -463,7 +463,7 @@ class Layer(object):
         total_mols = len(all_sites) # fractions are applied to the actual available sites after footprint exclusion
                                     # So the lipid fractions are respected among placed lipids.
 
-        if frcs is None:
+        if not frcs:
             frcs = [1 / len(mols_inp)] * len(mols_inp)
 
         # If there is more than one molecule type, create a random list of indices based on their proportion

@@ -42,6 +42,58 @@ class TestSpecies:
 
         assert species.topology_file_path == topology
 
+    @pytest.mark.parametrize(
+        ("names", "expected"),
+        [
+            (["MOL.gro"], "MOL.gro"),
+            (["MOL.pdb", "MOL.gro"], "MOL.gro"),
+            (["MOL.pdb"], "MOL.pdb"),
+            (["MOL.xyz"], "MOL.xyz"),
+            (["a.pdb", "MOL.gro", "b.pdb"], "MOL.gro"),
+            (["MOL.itp"], None),
+        ],
+    )
+    def test_structure_file_path_by_preference(
+            self, tmp_path: Path, names: list[str], expected: str | None,
+        ):
+        """The first structure suffix held decides; files of later suffixes are ignored."""
+        paths = [tmp_path / name for name in names]
+        for path in paths:
+            path.write_text("placeholder")
+        species = Species(name="MOL", paths=paths)
+
+        picked = species.structure_file_path
+
+        assert (picked.name if picked else None) == expected
+
+    def test_topology_file_path_none_without_itp(self, tmp_path: Path):
+        structure = tmp_path / "MOL.gro"
+        structure.write_text("placeholder")
+        species = Species(name="MOL", paths=[structure])
+
+        assert species.topology_file_path is None
+
+    @pytest.mark.parametrize(
+        ("names", "attribute"),
+        [
+            (["MOL.gro", "old.gro"], "structure_file_path"),
+            (["MOL.itp", "posre.itp"], "topology_file_path"),
+        ],
+    )
+    def test_several_files_of_the_suffix_are_refused(
+            self, tmp_path: Path, names: list[str], attribute: str,
+        ):
+        """Two files of the suffix that decides are refused, naming both."""
+        paths = [tmp_path / name for name in names]
+        for path in paths:
+            path.write_text("placeholder")
+        species = Species(name="MOL", paths=paths)
+
+        with pytest.raises(ValueError, match="MOL holds several") as error:
+            getattr(species, attribute)
+
+        assert all(name in str(error.value) for name in names)
+
 
 class TestSpeciesCharge:
     """Tests for Species.charge."""
@@ -246,6 +298,119 @@ class TestSpeciesCharge:
         assert species.charge == -1.0
 
 
+class TestSpeciesMasses:
+    """Tests for Species.masses."""
+
+    def test_reads_mass_column_in_order(self, tmp_path: Path):
+        """The masses are the mass column of the atoms section, one per atom, in order."""
+        topology = tmp_path / "MOL.itp"
+        topology.write_text(
+            "[ moleculetype ]\n"
+            "MOL     3\n"
+            "\n"
+            "[ atoms ]\n"
+            "; nr  type  resnr  residue  atom  cgnr  charge  mass\n"
+            "   1    SL      1      MOL    S1     1   1.330  32.060   ; qtot  1.330\n"
+            "   2   O2L      1      MOL    O1     2  -0.650  15.999   ; qtot  0.680\n"
+            "   3    HL      1      MOL    H1     3  -1.680   1.008   ; qtot -1.000\n"
+        )
+        species = Species(name="MOL", paths=[topology])
+
+        assert species.masses == (32.060, 15.999, 1.008)
+
+    def test_without_topology_is_none(self, tmp_path: Path):
+        """A species holding only a structure file has no topology to read masses from."""
+        structure = tmp_path / "MOL.gro"
+        structure.write_text("placeholder")
+        species = Species(name="MOL", paths=[structure])
+
+        assert species.masses is None
+
+    def test_missing_mass_column_is_none(self, tmp_path: Path):
+        """An atom without a mass column takes its mass from the force field, not read here.
+
+        The charge is still known, so only the masses are given up.
+        """
+        topology = tmp_path / "MOL.itp"
+        topology.write_text(
+            "[ moleculetype ]\n"
+            "MOL     3\n"
+            "\n"
+            "[ atoms ]\n"
+            "; nr  type  resnr  residue  atom  cgnr  charge  mass\n"
+            "   1    SL      1      MOL    S1     1   1.330  32.060\n"
+            "   2   O2L      1      MOL    O1     2  -1.330\n"
+        )
+        species = Species(name="MOL", paths=[topology])
+
+        assert species.masses is None
+        assert species.charge == 0.0
+
+    def test_conditional_block_read_as_undefined(self, tmp_path: Path):
+        """Of the two branches of an #ifdef block, only the #else one gives masses.
+
+        Heavy-hydrogen topologies keep their repartitioned masses in such a block.
+        """
+        topology = tmp_path / "MOL.itp"
+        topology.write_text(
+            "[ moleculetype ]\n"
+            "MOL     3\n"
+            "\n"
+            "[ atoms ]\n"
+            "; nr  type  resnr  residue  atom  cgnr  charge  mass\n"
+            "   1     C      1      MOL    C1     1  -0.300  12.011\n"
+            "#ifdef HEAVY_H\n"
+            "   2     H      1      MOL    H1     1   0.300   3.024\n"
+            "#else\n"
+            "   2     H      1      MOL    H1     1   0.300   1.008\n"
+            "#endif\n"
+        )
+        species = Species(name="MOL", paths=[topology])
+
+        assert species.masses == (12.011, 1.008)
+
+    def test_reads_molecule_named_like_species(self, tmp_path: Path):
+        """Of several molecule types in one file, the one named like the species is read."""
+        topology = tmp_path / "ions.itp"
+        topology.write_text(
+            "[ moleculetype ]\n"
+            "CL      1\n"
+            "\n"
+            "[ atoms ]\n"
+            "   1    CL      1       CL    CL     1    -1.0  35.450\n"
+            "\n"
+            "[ moleculetype ]\n"
+            "CA      1\n"
+            "\n"
+            "[ atoms ]\n"
+            "   1    CA      1       CA    CA     1     2.0  40.080\n"
+        )
+        species = Species(name="CA", paths=[topology])
+
+        assert species.masses == (40.080,)
+
+    def test_unmatched_name_among_several_raises(self, tmp_path: Path):
+        """With several molecule types and none named like the species, none is picked."""
+        topology = tmp_path / "ions.itp"
+        topology.write_text(
+            "[ moleculetype ]\n"
+            "NA      1\n"
+            "\n"
+            "[ atoms ]\n"
+            "   1    NA      1       NA    NA     1     1.0  22.990\n"
+            "\n"
+            "[ moleculetype ]\n"
+            "CL      1\n"
+            "\n"
+            "[ atoms ]\n"
+            "   1    CL      1       CL    CL     1    -1.0  35.450\n"
+        )
+        species = Species(name="NAT", paths=[topology])
+
+        with pytest.raises(ValueError, match="Can't tell the masses of NAT"):
+            species.masses
+
+
 class TestComponent:
     def test_serialization_roundtrip(self):
         obj = Component(name="TestComponent")
@@ -415,8 +580,8 @@ class TestComponentNumberOfAtoms:
 class TestComponentBoneLength:
     """Tests for Component.bone_length."""
 
-    def test_unset_bone_is_none(self, tmp_path: Path):
-        """With mint and mext left at 0/0 there is no bone, even with a structure file."""
+    def test_unset_bone_runs_from_the_last_atom_to_the_first(self, tmp_path: Path):
+        """With mint and mext left at 0/0 the bone is (last atom, first atom)."""
         structure = tmp_path / "CTA.gro"
         structure.write_text(
             "one CTA molecule\n"
@@ -428,6 +593,14 @@ class TestComponentBoneLength:
         )
         component = Component(name="CTA", paths=[structure])
 
+        assert component.bone == (2, 0)
+        assert component.bone_length == pytest.approx(0.2)
+
+    def test_unset_bone_without_structure_file_is_none(self):
+        """An unset bone needs a structure file to count the atoms in."""
+        component = Component(name="CTA")
+
+        assert component.bone is None
         assert component.bone_length is None
 
     def test_without_structure_file_is_none(self, tmp_path: Path):
@@ -481,6 +654,40 @@ class TestComponentBoneLength:
         component = Component(name="CTA", paths=[structure], mint=0, mext=2)
 
         assert component.bone_length == pytest.approx(0.5)
+
+
+class TestComponentMoleculeLength:
+    """Tests for Component.molecule_length."""
+
+    def test_first_to_last_atom_whatever_the_bone(self, tmp_path: Path):
+        """The bone covers atoms 0 to 1 only; the length still spans the molecule."""
+        structure = tmp_path / "CTA.gro"
+        structure.write_text(
+            "one CTA molecule\n"
+            "    3\n"
+            "    1CTA     N1    1   0.000   0.000   0.000\n"
+            "    1CTA     C1    2   0.100   0.000   0.000\n"
+            "    1CTA     C2    3   0.300   0.400   0.000\n"
+            "   1.00000   1.00000   1.00000\n"
+        )
+        component = Component(name="CTA", paths=[structure], mint=1, mext=0)
+
+        assert component.bone_length == pytest.approx(0.1)
+        assert component.molecule_length == pytest.approx(0.5)
+
+    def test_without_structure_file_is_none(self):
+        assert Component(name="CTA").molecule_length is None
+
+    def test_one_atom_is_none(self, tmp_path: Path):
+        structure = tmp_path / "CTA.gro"
+        structure.write_text(
+            "one CTA atom\n"
+            "    1\n"
+            "    1CTA     N1    1   0.000   0.000   0.000\n"
+            "   1.00000   1.00000   1.00000\n"
+        )
+
+        assert Component(name="CTA", paths=[structure]).molecule_length is None
 
 
 class TestComponentFromSmiles:

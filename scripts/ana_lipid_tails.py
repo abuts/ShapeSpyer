@@ -26,6 +26,7 @@ __version__ = "0.3.0 (Beta - Tail Order Profiles)"
 import sys, os
 import argparse
 import logging
+import tempfile
 from pathlib import Path
 from numpy import zeros, arange, column_stack, sqrt, savetxt, mean, std, dot
 from time import time
@@ -369,28 +370,106 @@ def _make_connectivity(atom_names: list[str], bond_pairs: list[tuple[int, int]],
     }
 
 
-def load_itp_connectivities(fpaths: list[str], res_names: list[str]) -> dict:
-    """Read one ``<species>.itp`` file for every requested residue species."""
-    connectivities = {}
-    requested = set(res_names)
-    for fpath in fpaths:
-        path = Path(fpath)
-        if path.suffix.lower() != ".itp":
-            raise ValueError(f"ITP topology file must end with '.itp': '{fpath}'")
-        species_name = path.stem
-        if species_name not in requested:
+def _itp_section_name(line: str) -> str | None:
+    """Return a normalized ITP section name, excluding inline comments."""
+    data = line.partition(";")[0].strip()
+    if not data.startswith("[") or "]" not in data:
+        return None
+    return data[1:data.index("]")].strip().lower()
+
+
+def _itp_molecule_blocks(path: Path) -> dict[str, str]:
+    """Split an ITP into independently readable molecule-type definitions."""
+    lines = path.read_text().splitlines(keepends=True)
+    starts = [
+        index for index, line in enumerate(lines)
+        if _itp_section_name(line) == "moleculetype"
+    ]
+    if not starts:
+        raise ValueError(f"ITP file '{path}' contains no [ moleculetype ] section")
+
+    blocks = {}
+    for block_index, start in enumerate(starts):
+        end = starts[block_index + 1] if block_index + 1 < len(starts) else len(lines)
+        species_name = None
+        for line in lines[start + 1:end]:
+            if _itp_section_name(line) is not None:
+                break
+            data = line.partition(";")[0].strip()
+            if data and not data.startswith("#"):
+                species_name = data.split()[0]
+                break
+        if species_name is None:
             raise ValueError(
-                f"ITP filename '{path.name}' does not match any requested residue; "
-                f"expected one of: {', '.join(f'{name}.itp' for name in res_names)}"
+                f"ITP file '{path}' has no molecule name after [ moleculetype ]"
             )
-        if species_name in connectivities:
-            raise ValueError(f"more than one ITP file supplied for {species_name}")
-        topology = Topology.from_file(path)
-        connectivities[species_name] = _make_connectivity(
-            [atom.name for atom in topology.atoms],
-            [tuple(bond.indx) for bond in topology.bonds],
-            species_name,
-        )
+        if species_name in blocks:
+            raise ValueError(
+                f"ITP file '{path}' defines molecule type '{species_name}' more than once"
+            )
+        blocks[species_name] = "".join(lines[start:end])
+    return blocks
+
+
+def _load_itp_block(block: str, species_name: str, directory: Path,
+                    block_index: int) -> dict:
+    """Read one extracted ITP molecule block with the standard topology reader."""
+    block_path = directory / f"molecule_{block_index}.itp"
+    block_path.write_text(block)
+    topology = Topology.from_file(block_path)
+    return _make_connectivity(
+        [atom.name for atom in topology.atoms],
+        [tuple(bond.indx) for bond in topology.bonds],
+        species_name,
+    )
+
+
+def load_itp_connectivities(fpaths: list[str], res_names: list[str]) -> dict:
+    """Read separate per-species ITPs or one multi-species system ITP."""
+    paths = [Path(fpath) for fpath in fpaths]
+    for path in paths:
+        if path.suffix.lower() != ".itp":
+            raise ValueError(f"ITP topology file must end with '.itp': '{path}'")
+
+    requested = set(res_names)
+    connectivities = {}
+    with tempfile.TemporaryDirectory(prefix="ana_lipid_tails_itp_") as tmpdir:
+        directory = Path(tmpdir)
+        if len(paths) == 1:
+            path = paths[0]
+            blocks = _itp_molecule_blocks(path)
+            if len(blocks) > 1:
+                missing = [name for name in res_names if name not in blocks]
+                if missing:
+                    raise ValueError(
+                        f"ITP file '{path}' contains no molecule type(s): "
+                        + ", ".join(missing)
+                    )
+                for block_index, species_name in enumerate(res_names):
+                    connectivities[species_name] = _load_itp_block(
+                        blocks[species_name], species_name, directory, block_index
+                    )
+                return connectivities
+
+        # Preserve the established one-<species>.itp-per-residue convention.
+        for block_index, path in enumerate(paths):
+            blocks = _itp_molecule_blocks(path)
+            if len(blocks) != 1:
+                raise ValueError(
+                    "when more than one ITP file is supplied, every file must "
+                    f"define exactly one molecule type; '{path}' defines {len(blocks)}"
+                )
+            species_name = path.stem
+            if species_name not in requested:
+                raise ValueError(
+                    f"ITP filename '{path.name}' does not match any requested residue; "
+                    f"expected one of: {', '.join(f'{name}.itp' for name in res_names)}"
+                )
+            if species_name in connectivities:
+                raise ValueError(f"more than one ITP file supplied for {species_name}")
+            connectivities[species_name] = _load_itp_block(
+                next(iter(blocks.values())), species_name, directory, block_index
+            )
 
     missing = [name for name in res_names if name not in connectivities]
     if missing:
@@ -1421,7 +1500,7 @@ def ana_lipid_order(fpath_trj: str,
 
 def main(argv: list[str] = sys.argv):
     """Main function to handle command-line arguments."""
-    log_file = "ana-lipid-tail-order.log"
+    log_file = "ana-lipid-tails.log"
     logger = LogConfiguration(file_name=log_file).logger
 
     sname = os.path.basename(argv[0])
@@ -1505,8 +1584,9 @@ CONNECTIVITY AND HYDROGENS IN PER-CARBON MODE
   to that carbon. Hyphen bonds are accepted as asserted by the input.
 
   With ITP or PSF input, carbon paths, hyphen bonds, and C-H connectivity are
-  obtained from explicit bonds. Supply one <residue>.itp file per residue, or one
-  PSF containing all requested residues.
+  obtained from explicit bonds. Supply either one <residue>.itp file per residue,
+  one ITP containing [moleculetype] definitions for all requested residues, or
+  one PSF containing all requested residues. Do not mix the two ITP layouts.
 
   --dist_h [DIST] replaces the atom-order H assignment with the nearest-neigbour 
   cutoff in nanometer (nm); omitting DIST uses {DEFAULT_CH_BOND_CUTOFF_NM} nm. 
@@ -1550,7 +1630,12 @@ EXAMPLES
      --tail-atoms 'C22:C218,C32:C318;C22:C216,C32:C316' \\
      -t DOPC.itp DPPC.itp --bilayer -o mixed_profiles
 
-5. Per-carbon profiles with PSF connectivity:
+5. Two lipid species using one multi-species GROMACS ITP file:
+   {sname} -i traj.dcd -r ref.gro --rnames DOPC,DPPC \\
+     --tail-atoms 'C22:C218,C32:C318;C22:C216,C32:C316' \\
+     -t system.itp --bilayer -o mixed_profiles
+
+6. Per-carbon profiles with PSF connectivity:
    {sname} -i traj.dcd -r ref.pdb --rnames DOPC \\
      --tail-atoms 'C22:C218,C32:C318' -p system.psf
      
@@ -1600,8 +1685,9 @@ End of help (nothing done)
         "-t", "--itp", action="append", nargs="+", default=[], metavar="FILE",
         help=(
             "One or more GROMACS ITP files containing [atoms] and [bonds]. "
-            "Supply one file named <species>.itp for every residue in --rnames; "
-            "-t/--itp may be repeated."
+            "Supply either one <species>.itp file for every residue in --rnames, "
+            "or one multi-species ITP containing every requested [moleculetype]. "
+            "Do not combine these layouts; -t/--itp may be repeated."
         ),
     )
     topology_group.add_argument(

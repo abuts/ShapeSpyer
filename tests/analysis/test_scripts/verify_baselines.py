@@ -4,6 +4,7 @@
 
 from __future__ import annotations
 
+import argparse
 import json
 from itertools import pairwise
 from typing import TYPE_CHECKING
@@ -16,6 +17,7 @@ from capture_baselines import (
     CASES,
     INPUT_ROOT,
     REFERENCE_DIRECTORY,
+    clear_previous_run,
     compare_outputs,
     portable_command,
     sha256,
@@ -134,8 +136,13 @@ def verify_lipid_case(
         dist_h_index = manifest["command"].index("--dist_h")
         assert manifest["command"][dist_h_index + 1] == ".12"
     elif name.endswith("_itp"):
-        assert (INPUT_ROOT / "POPC.itp").is_file()
+        expected_itp = (
+            "DPPC_LPS_bilayer.itp" if is_mixed_system else "POPC.itp"
+        )
+        assert (INPUT_ROOT / expected_itp).is_file()
         assert "-t" in manifest["command"]
+        itp = manifest["command"][manifest["command"].index("-t") + 1]
+        assert itp == f"../inputs/{expected_itp}"
     else:
         assert "-p" in manifest["command"]
         psf = manifest["command"][manifest["command"].index("-p") + 1]
@@ -150,6 +157,9 @@ def verify_lipid_case(
         assert command[command.index("--rnames") + 1] == "DPPC,ECLI"
         expected_tail_specs = {
             "lipid_tail_order_dppc_lps_bilayer_per_carbon_psf": (
+                "C22:C216,C32:C316;C32:C312,C52:C512"
+            ),
+            "lipid_tail_order_dppc_lps_bilayer_per_carbon_itp": (
                 "C22:C216,C32:C316;C32:C312,C52:C512"
             ),
             "lipid_tail_order_dppc_lps_bilayer_per_carbon_no_top": (
@@ -181,6 +191,15 @@ def verify_lipid_case(
         )
         for path in directory.glob("order_*_order.dat"):
             reference = itp_directory / path.name
+            assert lipid_profile_content(path) == lipid_profile_content(reference), path
+    if is_mixed_system and name.endswith("_itp"):
+        psf_directory = (
+            BASELINE_ROOT
+            / "lipid_tail_order_dppc_lps_bilayer_per_carbon_psf"
+            / "ref"
+        )
+        for path in directory.glob("order_*_order.dat"):
+            reference = psf_directory / path.name
             assert lipid_profile_content(path) == lipid_profile_content(reference), path
 
 
@@ -311,15 +330,46 @@ def verify_case(name: str) -> None:
         _verify_manifest_paths(name, case_directory, current_manifest)
         _verify_artifacts(name, case_directory, current_manifest)
         assert current_manifest["returncode"] == 0, name
-        assert not compare_outputs(name), name
+        assert not compare_outputs(name, update_failures=False), name
 
 
-def main() -> None:
-    """Verify all registered cases."""
+def clean_current_run(name: str) -> None:
+    """Remove a case's current-run artifacts and stale failure records."""
+    directory = BASELINE_ROOT / name
+    clear_previous_run(directory)
+
+
+def main() -> int:
+    """Verify all registered cases and optionally clean passing reruns."""
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--clean",
+        action="store_true",
+        help=(
+            "after every case passes, remove current-run artifacts and stale "
+            "fails directories while preserving ref and inputs"
+        ),
+    )
+    args = parser.parse_args()
+    failures: list[str] = []
     for name in CASES:
-        verify_case(name)
+        try:
+            verify_case(name)
+        except (AssertionError, IndexError, KeyError, OSError, TypeError, ValueError) as error:
+            detail = str(error) or type(error).__name__
+            failures.append(name)
+            print(f"FAILED {name}: {detail}")
+            continue
         print(f"OK {name}")
+
+    if args.clean and failures:
+        print("CLEANUP SKIPPED: one or more baseline cases failed verification")
+    elif args.clean:
+        for name in CASES:
+            clean_current_run(name)
+            print(f"CLEANED {name}")
+    return int(bool(failures))
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

@@ -1,3 +1,4 @@
+import logging
 import os
 from typing import Any
 import numpy as np
@@ -662,6 +663,25 @@ class TestShapeOptions:
         #
         # assert options.shape.layers.quantity == expected
         # listener.update.assert_any_call(options.shape, "layers")
+
+    @pytest.mark.parametrize("scaling, warned", [(1.0, False), (1.2, True)])
+    def test_layers_warn_only_when_a_scaling_is_dropped(
+        self,
+        caplog: pytest.LogCaptureFixture,
+        options: Options,
+        scaling: float,
+        warned: bool,
+    ):
+        """Per-layer dmin and rmin leave the scalings unused; dropping 1.0 loses nothing."""
+        options.shape.stype = "BALL"
+        options.shape.dmin = [1.1, 2.0]
+        options.shape.rmin = [3.0, 3.5]
+
+        with caplog.at_level(logging.WARNING, logger="__main__"):
+            options.shape.layers = [2, scaling, scaling]
+
+        assert options.shape.layers.as_list == [2, -1.0, -1.0]
+        assert ("Resetting Layers" in caplog.text) is warned
 
     @pytest.mark.parametrize(
         "is_vesicle, is_ball", [(True, False), (False, True)]

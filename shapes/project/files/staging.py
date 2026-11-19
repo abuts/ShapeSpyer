@@ -1,6 +1,7 @@
 """Jobs and GROMACS commands that write sample-model and equilibration files."""
 
 import atexit
+import codecs
 import contextlib
 import logging
 import multiprocessing
@@ -10,7 +11,7 @@ import shutil
 import subprocess
 import threading
 from collections.abc import Callable, Collection, Iterable, Mapping
-from multiprocessing.connection import Connection
+from multiprocessing.connection import Connection, wait
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
@@ -57,6 +58,8 @@ class Job:
         self._parts: dict[Path, NamedAsset] = {}
         self._published: list[tuple[Path, list[Path]]] = []
         self._step: Any = None
+        self._console: list[str] = []
+        self._console_row = ""
 
     @property
     def scratch(self) -> Path:
@@ -79,6 +82,25 @@ class Job:
             ``<name>.log`` in the asset's working directory, registered on the asset.
         """
         return self._log
+
+    @property
+    def console(self) -> list[str]:
+        """The output of the programs run so far, as a console shows it.
+
+        Each row keeps only its text after its last carriage return, so a progress row
+        that a program rewrites that way, as ``mdrun -v`` does, is one row with its
+        latest update. It fills while a program runs; the log keeps the output as
+        written.
+
+        Returns
+        -------
+        list[str]
+            Each program's command line as ``$ <command>``, then its output; the row
+            still being written comes last.
+        """
+        with self._lock:
+            row = self._console_row.rstrip("\r")
+            return [*self._console, row] if row else list(self._console)
 
     @property
     def error(self) -> str | None:
@@ -176,9 +198,11 @@ class Job:
         cwd: Path | None = None,
         env: Mapping[str, str] | None = None,
     ) -> None:
-        """Run a program, appending its command line and output to the log.
+        """Run a program, appending its command line and output to the log and console.
 
-        The program gets no input. A ``cancel`` kills it, and refuses any program after.
+        The output is read through a pipe as the program writes it, in the thread that
+        runs the work, so ``console`` shows it while the program runs. The program gets
+        no input. A ``cancel`` kills it, and refuses any program after.
 
         Parameters
         ----------
@@ -198,28 +222,43 @@ class Job:
             is killed.
         """
         args = [str(part) for part in command]
-        with self._log.open("a", encoding="utf-8") as stream, self._lock:
+        with self._lock:
             if self._stopping:
                 err_msg = f"Cancelled before {shlex.join(args)}"
                 raise RuntimeError(err_msg)
-            stream.write(f"$ {shlex.join(args)}\n")
-            stream.flush()
             process = subprocess.Popen(
                 args,
                 cwd=self._scratch if cwd is None else cwd,
                 env={**os.environ, **(env or {})},
                 stdin=subprocess.DEVNULL,
-                stdout=stream,
+                stdout=subprocess.PIPE,
                 stderr=subprocess.STDOUT,
             )
             self._process = process
+        decoder = codecs.getincrementaldecoder("utf-8")(errors="replace")
+        data = f"$ {shlex.join(args)}\n".encode()
         try:
+            with self._log.open("ab") as log:
+                while data:
+                    log.write(data)
+                    log.flush()
+                    text = decoder.decode(data)
+                    with self._lock:
+                        *done, row = (self._console_row + text).split("\n")
+                        self._console.extend(
+                            line.rstrip("\r").rpartition("\r")[2] for line in done
+                        )
+                        # A console shows only the text after the last \r; a trailing one
+                        # stays, as it may begin a \r\n
+                        self._console_row = row[row.rfind("\r", 0, len(row) - 1) + 1:]
+                    data = process.stdout.read1(65536)
             code = process.wait()
         except BaseException:
             self._kill_family(process.pid)
             process.wait()
             raise
         finally:
+            process.stdout.close()
             with self._lock:
                 self._process = None
         if code != 0:
@@ -265,7 +304,10 @@ class Job:
             self._process = child
         sender.close()
         try:
-            succeeded, value = receiver.recv()
+            # Windows: a child killed before it unpickled the sender leaves the parent a
+            # copy of its write end, so recv alone would never see EOF
+            wait([receiver, child.sentinel])
+            succeeded, value = receiver.recv() if wait([receiver], 0) else (False, None)
         except EOFError:
             succeeded, value = False, None
         finally:

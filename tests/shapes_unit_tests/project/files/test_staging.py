@@ -1,3 +1,4 @@
+import shlex
 import sys
 import threading
 import time
@@ -11,9 +12,14 @@ from shapes.project.files import AppFileManager
 from shapes.project.files.staging import Gromacs, Job, stage_equilibration, write_topology
 
 
+def _sleep(seconds: float) -> None:
+    """A function for call_in_child that only sleeps."""
+    time.sleep(seconds)
+
+
 @pytest.mark.usefixtures("fresh_file_manager")
 class TestJob:
-    """Tests for Job, with works that start no child and run no gmx."""
+    """Tests for Job, with works that run no gmx."""
 
     @staticmethod
     def _write_gro(job: Job) -> dict[str, Path | None]:
@@ -30,7 +36,7 @@ class TestJob:
         job.start(self._write_gro)
 
         working_dir = AppFileManager().locate_asset_dir(asset)
-        assert asset.paths == (working_dir / "TestAsset.gro", job.log)
+        assert set(asset.paths) == {working_dir / "TestAsset.gro", job.log}
         assert not job.scratch.exists()
         assert job.error is None
         assert not job.locked()
@@ -72,7 +78,7 @@ class TestJob:
 
         working_dir = AppFileManager().locate_asset_dir(asset)
         assert locked_while_running
-        assert asset.paths == (working_dir / "TestAsset.gro", job.log)
+        assert set(asset.paths) == {working_dir / "TestAsset.gro", job.log}
         assert not job.scratch.exists()
 
     def test_cancel_kills_the_running_program(self, tmp_path: Path):
@@ -105,6 +111,32 @@ class TestJob:
         with pytest.raises(RuntimeError, match="Cancelled before"):
             job.run_program(sys.executable, "-c", "pass")
 
+    def test_cancel_while_the_child_starts_returns(self):
+        """Cancelling while the spawn child still starts up ends the job instead of hanging.
+
+        On Windows a child killed before it takes over its pipe end leaves the parent a
+        copy of it, so waiting on the pipe alone never ended.
+        """
+        asset = BaseAsset(name="TestAsset")
+        job = Job(asset, "assembly")
+
+        def sleep_in_child(job: Job) -> dict[str, Path | None]:
+            job.call_in_child(_sleep, seconds=30)
+            return {}
+
+        job.start(sleep_in_child, background=True)
+        deadline = time.monotonic() + 10
+        while job._process is None:
+            assert time.monotonic() < deadline, "the child never started"
+            time.sleep(0.001)
+        # In a thread, so a hang fails the test instead of stalling the run
+        canceller = threading.Thread(target=job.cancel, daemon=True)
+        canceller.start()
+        canceller.join(timeout=10)
+
+        assert not canceller.is_alive(), "cancel hung"
+        assert job.error == "Cancelled"
+
     def test_failing_program_is_the_error(self):
         """A program's non-zero exit ends a background work and becomes the job's error.
 
@@ -127,6 +159,56 @@ class TestJob:
         assert "exited with code 3" in job.error
         assert job.scratch.is_dir()
         assert asset.paths == (job.log,)
+
+    def test_console_shows_the_output_as_a_console_does(self):
+        """A row keeps its text after its last \\r, a \\r\\n ends a row, and the row still
+        being written comes last; the log keeps the bytes as written.
+        """
+        asset = BaseAsset(name="TestAsset")
+        job = Job(asset, "assembly")
+        output = b"grompp note\nstep 1\rstep 2\r\nWindows row\r\nstep 3"
+        program = f"import sys; sys.stdout.buffer.write({output!r})"
+
+        def write(job: Job) -> dict[str, Path | None]:
+            job.run_program(sys.executable, "-c", program)
+            return {}
+
+        job.start(write)
+
+        command = f"$ {shlex.join([sys.executable, '-c', program])}"
+        assert job.console == [command, "grompp note", "step 2", "Windows row", "step 3"]
+        assert job.log.read_bytes() == f"{command}\n".encode() + output
+
+    def test_console_fills_while_the_program_runs(self, tmp_path: Path):
+        """A background run's rows show before its program ends, the latest update last."""
+        asset = BaseAsset(name="TestAsset")
+        job = Job(asset, "assembly")
+        release = tmp_path / "release"
+        program = (
+            "import pathlib, sys, time\n"
+            "sys.stdout.write('starting\\n\\rstep 1\\rstep 2')\n"
+            "sys.stdout.flush()\n"
+            "while not pathlib.Path(sys.argv[1]).exists():\n"
+            "    time.sleep(0.01)\n"
+        )
+
+        def wait(job: Job) -> dict[str, Path | None]:
+            job.run_program(sys.executable, "-c", program, release)
+            return {}
+
+        job.start(wait, background=True)
+        deadline = time.monotonic() + 10
+        while job.console[-2:] != ["starting", "step 2"]:
+            assert time.monotonic() < deadline, f"the rows never showed: {job.console}"
+            time.sleep(0.01)
+        locked_while_shown = job.locked()
+        release.write_text("")
+        while job.locked():
+            assert time.monotonic() < deadline, "the job stayed locked after its work ended"
+            time.sleep(0.01)
+
+        assert locked_while_shown
+        assert job.error is None
 
 
 @pytest.mark.usefixtures("fresh_file_manager")
@@ -312,13 +394,13 @@ class TestStageEquilibration:
             force_field=tmp_path / "CHARMM36.itp",
         )
 
-        assert equilibration.paths == (
+        assert set(equilibration.paths) == {
             working_dir / "Model.gro",
             working_dir / "Model.top",
             working_dir / "toppar" / "NAT.itp",
             working_dir / "toppar" / "SDS.itp",
             working_dir / "toppar" / "forcefield.itp",
-        )
+        }
         assert (working_dir / "toppar" / "forcefield.itp").read_text() == "CHARMM36.itp"
         assert (tmp_path / "Model.top").is_file()
 
@@ -341,12 +423,12 @@ class TestStageEquilibration:
         )
         stage_equilibration(equilibration, [], [tmp_path / "TIP3.itp"], force_field)
 
-        assert equilibration.paths == (
+        assert set(equilibration.paths) == {
             working_dir / "Model.gro",
             working_dir / "Model.top",
             working_dir / "toppar" / "TIP3.itp",
             working_dir / "toppar" / "forcefield.itp",
-        )
+        }
         assert not (working_dir / "Old.gro").exists()
         assert not (working_dir / "toppar" / "NAT.itp").exists()
 

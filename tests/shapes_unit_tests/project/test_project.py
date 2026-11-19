@@ -47,6 +47,42 @@ class TestProject:
         assert restored.is_example is True
         assert restored.sample_model.name == obj.sample_model.name
         assert restored.analysis.name == obj.analysis.name
+        # The links aren't saved: the restored project links its model again
+        assert restored.analysis._sample_model is restored.sample_model
+        assert restored.analysis.equilibration._sample_model is restored.sample_model
+
+    @staticmethod
+    def _project() -> Project:
+        """A project of faux parts, to keep the library out."""
+        return Project(
+            name="TestProject",
+            sample_model=SampleModel(
+                buffer=Buffer(name="FauxBuffer", solvent=Solvent(name="FauxSolvent"))
+            ),
+            analysis=Analysis(
+                equilibration=Equilibration(force_field=ForceField(name="FauxForceField"))
+            ),
+        )
+
+    def test_new_sample_model_reaches_the_analysis_and_equilibration(self):
+        project = self._project()
+        model = SampleModel(buffer=Buffer(name="FauxBuffer", solvent=Solvent(name="FauxSolvent")))
+
+        project.sample_model = model
+
+        assert project.analysis._sample_model is model
+        assert project.analysis.equilibration._sample_model is model
+
+    def test_new_analysis_is_linked_to_the_model(self):
+        project = self._project()
+        analysis = Analysis(
+            equilibration=Equilibration(force_field=ForceField(name="FauxForceField"))
+        )
+
+        project.analysis = analysis
+
+        assert analysis._sample_model is project.sample_model
+        assert analysis.equilibration._sample_model is project.sample_model
 
 
 @pytest.mark.usefixtures("fresh_file_manager")
@@ -197,7 +233,6 @@ class TestProjectSave:
         old_paths = old_model.collect_nested_paths()
         new_model = SampleModel(name="NewSampleModel")
         project.sample_model = new_model
-        project.analysis.sample_model = new_model
 
         project.save()
 
@@ -237,9 +272,18 @@ class TestProjectSave:
         is created by the save, having only been registered until then.
         """
         project_dir = tmp_path / "custom"
-        project = Project(
+        project = self._project_at(project_dir)
+
+        project.save()
+
+        assert project.path == project_dir
+        assert (project_dir / "ser_data.yaml").is_file()
+
+    def _project_at(self, path: Path) -> Project:
+        """A project holding no files, built for a directory, with every part injected."""
+        return Project(
             name="TestProject",
-            path=project_dir,
+            path=path,
             sample_model=SampleModel(
                 name="TestSampleModel",
                 buffer=Buffer(name="TestBuffer", solvent=Solvent(name="TestSolvent")),
@@ -250,9 +294,34 @@ class TestProjectSave:
             ),
         )
 
+    @pytest.mark.parametrize("taken", ["dir_with_a_file", "file"])
+    def test_init_refuses_a_path_that_holds_something(self, tmp_path: Path, taken: str):
+        """A new project is never built over something already on disk.
+
+        A directory holding a file of the user's, or a file in the place of the
+        directory, is refused, and what is there stays as it was.
+        """
+        path = tmp_path / "custom"
+        if taken == "file":
+            kept = path
+        else:
+            path.mkdir()
+            kept = path / "notes.txt"
+        kept.write_text("user notes")
+
+        with pytest.raises(ValueError, match="isn't empty"):
+            self._project_at(path)
+
+        assert kept.read_text() == "user notes"
+
+    def test_init_accepts_an_empty_existing_dir(self, tmp_path: Path):
+        """An empty directory counts as new: the project is built there and saves into it."""
+        project_dir = tmp_path / "custom"
+        project_dir.mkdir()
+        project = self._project_at(project_dir)
+
         project.save()
 
-        assert project.path == project_dir
         assert (project_dir / "ser_data.yaml").is_file()
 
     def test_modified_is_none_until_the_project_is_saved(self, tmp_path: Path):
@@ -378,6 +447,26 @@ class TestProjectSaveAs:
 
         with pytest.raises(ValueError):
             project.save_as(target_dir)
+
+    def test_save_as_refuses_a_dir_holding_foreign_files(self, tmp_path: Path):
+        """A directory holding files of the user's is not saved into without overwrite.
+
+        The refusal comes from a FileExistsError, which tells a caller it may offer to
+        overwrite, and leaves the files there and the project in its directory.
+        """
+        project = self._project_with_files(tmp_path)
+        first_dir = project.path
+        target_dir = tmp_path / "elsewhere"
+        target_dir.mkdir()
+        notes = target_dir / "notes.txt"
+        notes.write_text("user notes")
+
+        with pytest.raises(ValueError, match="isn't empty") as excinfo:
+            project.save_as(target_dir)
+
+        assert isinstance(excinfo.value.__cause__, FileExistsError)
+        assert notes.read_text() == "user notes"
+        assert project.path == first_dir
 
     def test_save_as_refuses_a_locked_sample_model(self, tmp_path: Path):
         """A sample model whose files a run is writing keeps the project from saving.
@@ -578,12 +667,13 @@ class TestProjectLoad:
         assert loaded.sample_model.name == "TestSampleModel"
         assert loaded.analysis.name == "TestAnalysis"
 
-    def test_load_gives_one_sample_model_to_project_and_analysis(self, tmp_path: Path):
-        """The sample model the analysis holds is the project's own, not a copy of it.
+    def test_load_gives_one_sample_model_to_project_analysis_and_equilibration(
+        self, tmp_path: Path
+    ):
+        """The sample model the analysis and its equilibration link is the project's own.
 
-        The two attributes hold one object, and the record ties them together by its
-        identifier, so a load that rebuilt each attribute on its own would leave the
-        analysis working on a sample model the project never sees changed.
+        Only the project saves the model; the load links it again, so the analysis
+        and its equilibration don't work on a copy the project never sees changed.
         """
         project = self._project_with_files(tmp_path)
         target_dir = tmp_path / "saved"
@@ -591,7 +681,8 @@ class TestProjectLoad:
 
         loaded = Project.load(target_dir)
 
-        assert loaded.analysis.sample_model is loaded.sample_model
+        assert loaded.analysis._sample_model is loaded.sample_model
+        assert loaded.analysis.equilibration._sample_model is loaded.sample_model
 
     def test_load_registers_the_directory_it_came_from(self, tmp_path: Path):
         """A loaded project lives in the directory it was loaded from.

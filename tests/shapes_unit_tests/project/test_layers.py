@@ -1,3 +1,5 @@
+from pathlib import Path
+
 import pytest
 
 from shapes.project.species import Component, Components
@@ -8,6 +10,63 @@ from shapes.project.layers import Lamella, Lamellae, Layer, Layers
 @pytest.fixture
 def component() -> Component:
     return Component(name="TEST", paths=[])
+
+
+@pytest.fixture
+def boned(tmp_path: Path) -> Component:
+    """A component whose bone, atom 1 to atom 0, is 2.3 nm long."""
+    structure = tmp_path / "BONED.gro"
+    structure.write_text(
+        "one BONED molecule\n"
+        "    2\n"
+        "    1BONED   N1    1   0.000   0.000   0.000\n"
+        "    1BONED   C1    2   2.300   0.000   0.000\n"
+        "   1.00000   1.00000   1.00000\n"
+    )
+    return Component(name="BONED", paths=[structure], mint=1, mext=0)
+
+
+@pytest.fixture
+def uneven(tmp_path: Path) -> Component:
+    """A component 2.346 nm long, for sums that need rounding."""
+    structure = tmp_path / "ODD.gro"
+    structure.write_text(
+        "one ODD molecule\n"
+        "    2\n"
+        "    1ODD     N1    1   0.000   0.000   0.000\n"
+        "    1ODD     C1    2   2.346   0.000   0.000\n"
+        "   1.00000   1.00000   1.00000\n"
+    )
+    return Component(name="ODD", paths=[structure])
+
+
+@pytest.fixture
+def lipid(tmp_path: Path) -> Component:
+    """A component 2.4 nm long whose bone, atom 1 to atom 0, is 0.8 nm: 1.6 overhang."""
+    structure = tmp_path / "LIP.gro"
+    structure.write_text(
+        "one LIP molecule\n"
+        "    3\n"
+        "    1LIP     N1    1   0.000   0.000   0.000\n"
+        "    1LIP     C1    2   0.800   0.000   0.000\n"
+        "    1LIP     C2    3   2.400   0.000   0.000\n"
+        "   1.00000   1.00000   1.00000\n"
+    )
+    return Component(name="LIP", paths=[structure], mint=1, mext=0)
+
+
+@pytest.fixture
+def sterol(tmp_path: Path) -> Component:
+    """A component whose bone is the whole molecule, 1.5 nm: no overhang."""
+    structure = tmp_path / "STE.gro"
+    structure.write_text(
+        "one STE molecule\n"
+        "    2\n"
+        "    1STE     N1    1   0.000   0.000   0.000\n"
+        "    1STE     C1    2   1.500   0.000   0.000\n"
+        "   1.00000   1.00000   1.00000\n"
+    )
+    return Component(name="STE", paths=[structure])
 
 
 @pytest.fixture
@@ -236,6 +295,81 @@ class TestLamella:
     def test_repr(self, lamella: Lamella) -> None:
         assert repr(lamella) == str(lamella)
 
+    def test_shell_thickness_worked_out_when_made(
+        self, components: Components, boned: Component
+    ) -> None:
+        """Inner molecule, outer dmin, outer molecule: 2.3 + 0.6 + 2.3."""
+        components.append(boned)
+        lamella = Lamella(components, outer_leaflet_dmin=0.6)
+
+        assert lamella.shell_thickness == pytest.approx(5.2)
+
+    def test_worked_out_shell_is_rounded(
+        self, components: Components, uneven: Component
+    ) -> None:
+        """2.346 + 0.5 + 2.346 = 5.192."""
+        components.append(uneven)
+
+        assert Lamella(components, outer_leaflet_dmin=0.5).shell_thickness == 5.19
+
+    def test_shell_thickness_default_without_molecule_lengths(
+        self, components: Components
+    ) -> None:
+        lamella = Lamella(components, outer_leaflet_dmin=0.6)
+
+        assert lamella.shell_thickness == Lamella.DEFAULT_SHELL_THICKNESS
+
+    def test_shell_thickness_stays_as_the_composition_changes(
+        self, components: Components, boned: Component, uneven: Component
+    ) -> None:
+        components.append(boned)
+        lamella = Lamella(components, rmin=2.0, outer_leaflet_dmin=0.6)
+
+        components.append(uneven)
+
+        # The outer leaflet moves in so it still ends at rmin + shell: 2.0 + 5.2 - 2.346
+        assert lamella.shell_thickness == pytest.approx(5.2)
+        assert lamella.outer_leaflet_rmin == pytest.approx(4.854)
+
+    def test_thin_shell_is_kept_and_crowds_the_leaflets(
+        self, components: Components, boned: Component
+    ) -> None:
+        """A 1.0 nm shell under a 2.3 nm molecule: the outer leaflet starts 1.3 nm in."""
+        components.append(boned)
+        lamella = Lamella(components, rmin=2.0, outer_leaflet_dmin=0.6)
+
+        lamella.shell_thickness = 1.0
+
+        assert lamella.shell_thickness == 1.0
+        assert lamella.outer_leaflet_rmin == pytest.approx(0.7)
+
+    def test_outer_leaflet_rmin_ends_the_outer_leaflet_at_the_shell(
+        self, components: Components, boned: Component
+    ) -> None:
+        """2.0 + 4.3 - 2.3."""
+        components.append(boned)
+        lamella = Lamella(components, rmin=2.0, shell_thickness=4.3)
+
+        assert lamella.outer_leaflet_rmin == pytest.approx(4.0)
+
+    def test_outer_leaflet_rmin_without_molecule_lengths_halves_the_shell(
+        self, components: Components
+    ) -> None:
+        lamella = Lamella(components, rmin=2.0, shell_thickness=4.3)
+
+        assert lamella.outer_leaflet_rmin == pytest.approx(4.15)
+
+    def test_outer_leaflet_rmin_unknown_without_rmin(self, lamella: Lamella) -> None:
+        assert lamella.outer_leaflet_rmin is None
+
+    def test_worked_out_shell_is_saved(self, components: Components, boned: Component) -> None:
+        components.append(boned)
+        lamella = Lamella(components, outer_leaflet_dmin=0.6)
+
+        ser = lamella.to_dict()
+
+        assert ser["data"]["shell_thickness"]["data"] == pytest.approx(5.2)
+
     def test_serialization_roundtrip(self) -> None:
         obj = Lamella(
             name="TestLamella",
@@ -288,13 +422,62 @@ class TestLayers:
 
         assert layers[0].composition.items == [(component, True, Composition.DEFAULT_FRACTION)]
 
-    def test_add_seeds_only_first_layer(self, layers: Layers) -> None:
+    def test_add_copies_dmin_and_leaves_unknown_rmin(self, layers: Layers) -> None:
+        """Without bone lengths a later layer's rmin can't be stacked, so stays unset."""
         layers.add(2)
 
-        assert layers[0].dmin == 0.5
-        assert layers[0].rmin == 0.25
-        assert layers[1].dmin is None
+        assert layers[0].dmin == Layers.DEFAULT_DMIN
+        assert layers[0].rmin == Layers.DEFAULT_RMIN
+        assert layers[1].dmin == Layers.DEFAULT_DMIN
         assert layers[1].rmin is None
+
+    def test_add_stacks_rmin_past_the_last_layer(
+        self, layers: Layers, components: Components, boned: Component
+    ) -> None:
+        """rmin + bone + dmin, a 2-atom molecule having no overhang: 1.2 + 2.3 + 0.5, then
+        on."""
+        components.append(boned)
+
+        layers.add(3)
+
+        assert layers[1].rmin == pytest.approx(4.0)
+        assert layers[2].rmin == pytest.approx(6.8)
+
+    def test_add_stacks_past_both_overhangs(
+        self, layers: Layers, components: Components, lipid: Component, sterol: Component
+    ) -> None:
+        """1.2 + 1.5 + 1.6 + 1.6 + 0.5: rmin, the longest bone, the lipid's overhang out of
+        the layer before and back into the new one, dmin."""
+        components.append(lipid)
+        components.append(sterol)
+
+        layers.add(2)
+
+        assert layers[1].rmin == pytest.approx(6.4)
+
+    def test_add_counts_the_ticked_overhangs_of_the_layer_before(
+        self, layers: Layers, components: Components, lipid: Component, sterol: Component
+    ) -> None:
+        """The lipid unticked before, only the new layer's 1.6 overhang counts: 1.2 + 1.5 +
+        0 + 1.6 + 0.5."""
+        components.append(lipid)
+        components.append(sterol)
+        layers.add()
+        layers[0].composition.set_presence("LIP", False)
+
+        layers.add()
+
+        assert layers[1].rmin == pytest.approx(4.8)
+
+    def test_add_rounds_the_stacked_rmin(
+        self, layers: Layers, components: Components, uneven: Component
+    ) -> None:
+        """1.2 + 2.346 + 0.5 = 4.046."""
+        components.append(uneven)
+
+        layers.add(2)
+
+        assert layers[1].rmin == 4.05
 
     def test_iterate(self, layers: Layers) -> None:
         layers.add(2)
@@ -329,14 +512,67 @@ class TestLamellae:
         with pytest.raises(StopIteration):
             next(iterator)
 
-    def test_add_seeds_only_first_lamella(self, lamellae: Lamellae) -> None:
+    def test_add_copies_dmins_and_stacks_past_the_default_shell(
+        self, lamellae: Lamellae
+    ) -> None:
+        """Without molecule lengths: 1.2 + 2.4 + 0.5."""
         lamellae.add(2)
 
-        assert lamellae[0].rmin == 0.25
-        assert lamellae[0].inner_leaflet_dmin == 0.5
-        assert lamellae[0].outer_leaflet_dmin is None
-        assert lamellae[1].rmin is None
-        assert lamellae[1].inner_leaflet_dmin is None
+        assert lamellae[0].rmin == Lamellae.DEFAULT_RMIN
+        assert lamellae[0].inner_leaflet_dmin == Lamellae.DEFAULT_DMIN
+        assert lamellae[0].outer_leaflet_dmin == Lamellae.DEFAULT_DMIN
+        assert lamellae[1].rmin == 4.1
+        assert lamellae[1].inner_leaflet_dmin == Lamellae.DEFAULT_DMIN
+        assert lamellae[1].outer_leaflet_dmin == Lamellae.DEFAULT_DMIN
+
+    def test_add_works_out_each_new_shell_and_rounds(
+        self, lamellae: Lamellae, components: Components, uneven: Component
+    ) -> None:
+        """Shells round(2.346 + 0.5 + 2.346) = 5.19; then 1.2 + 5.19 + 0.5."""
+        components.append(uneven)
+
+        lamellae.add(2)
+
+        assert [lamella.shell_thickness for lamella in lamellae] == [5.19, 5.19]
+        assert lamellae[1].rmin == 6.89
+
+    def test_add_stacks_rmin_past_the_last_shell(
+        self, lamellae: Lamellae, components: Components, boned: Component
+    ) -> None:
+        """Outer leaflet rmin + bone + outer dmin, a 2-atom molecule having no overhang: the
+        shell 2.3 + 0.5 + 2.3 puts the outer leaflet at 4.0, then 4.0 + 2.3 + 0.5."""
+        components.append(boned)
+
+        lamellae.add(2)
+
+        assert lamellae[1].rmin == pytest.approx(6.8)
+
+    def test_add_stacks_past_both_overhangs(
+        self, lamellae: Lamellae, components: Components, lipid: Component, sterol: Component
+    ) -> None:
+        """The shell 2.4 + 0.5 + 2.4 puts the outer leaflet at 4.1, then 4.1 + 1.5 + 1.6 +
+        1.6 + 0.5."""
+        components.append(lipid)
+        components.append(sterol)
+
+        lamellae.add(2)
+
+        assert lamellae[1].rmin == pytest.approx(9.3)
+
+    def test_add_counts_the_ticked_overhangs_of_the_outer_leaflet_before(
+        self, lamellae: Lamellae, components: Components, lipid: Component, sterol: Component
+    ) -> None:
+        """The lipid unticked in the outer leaflet, it starts 1.5 short of the 5.3 shell, at
+        5.0; then 5.0 + 1.5 + 0 + 1.6 + 0.5."""
+        components.append(lipid)
+        components.append(sterol)
+        lamellae.add()
+        lamellae[0].symmetric = False
+        lamellae[0].outer_leaflet_composition.set_presence("LIP", False)
+
+        lamellae.add()
+
+        assert lamellae[1].rmin == pytest.approx(8.6)
 
     def test_serialization_roundtrip(self) -> None:
         obj = Lamellae(name="TestLamellae", components=Components(name="TestComponents"))

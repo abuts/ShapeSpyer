@@ -32,6 +32,7 @@ dependencies = [
     "nglview==4.0",
     "jupyter>=1.1.1",
     "ipywidgets>=8.1.7",
+    "sinccity>=0.2,<0.3",
 ]
 classifiers = [
   "Development Status :: 4 - Beta",
@@ -62,6 +63,7 @@ namd-prepare-protein = "scripts.namd_prepare_protein:main"
 ana-solution = "scripts.ana_solution:main"
 ana-solvent = "scripts.ana_solvent:main"
 ana-trajectory = "scripts.ana_trajectory:main"
+ana-sans = "scripts.ana_sans:main"
 ana-lipid-tails = "scripts.ana_lipid_tails:main"
 convert-aa2cg = "scripts.convert_aa2cg:main"
 dlm-ana-density = "scripts.dlm_ana_density:main"
@@ -135,7 +137,7 @@ max-args = 12
 max-locals = 24
 max-statements = 80
 max-branches = 18
-max-public-methods = 25
+max-public-methods = 26
 allow-magic-value-types = ["int", "str"]
 
 [tool.ruff.lint.pycodestyle]

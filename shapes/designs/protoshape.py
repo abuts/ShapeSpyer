@@ -1507,6 +1507,8 @@ class Rod(Ring):
         """
         self.ntcaps = ntcaps
         self.nturns = nturns
+        # make() and makeBlebs() fall back on it when nlring < 10; 0 resets it to 10
+        self.lnring = 0
         super(Rod, self).__init__(*args, **keys)
 
     def __del__(self) -> None:
@@ -1614,7 +1616,7 @@ class Rod(Ring):
                 ntcaps = int(nlring / 2) + 1
                 if float(ntcaps) % 2.0 < TINY:
                     ntcaps += 1
-                logger.warning(
+                logger.info(
                     f"Number of turns per cap in a rod {self.ntcaps} too small"
                     f" - reset to {ntcaps}"
                 )
@@ -1882,7 +1884,7 @@ class Rod(Ring):
                 ntcaps = int(nlring / 2) + 1
                 if float(ntcaps) % 2.0 < TINY:
                     ntcaps += 1
-                logger.warning(
+                logger.info(
                     f"Number of turns per cap in a rod {self.ntcaps} too small"
                     f" - reset to {ntcaps}"
                 )

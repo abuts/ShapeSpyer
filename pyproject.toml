@@ -47,12 +47,18 @@ license-files = ["LICENSE"]
 # [project.optional-dependencies]
 # extras = [
 # ]
+[project.optional-dependencies]
+protein = [
+    "pdbfixer",
+]
+
 
 [project.urls]
 Homepage="https://gitlab.com/simnavi/shapespyer"
 Repository="https://gitlab.com/simnavi/shapespyer.git"
 
 [project.scripts]
+namd-prepare-protein = "scripts.namd_prepare_protein:main"
 ana-solution = "scripts.ana_solution:main"
 ana-solvent = "scripts.ana_solvent:main"
 ana-trajectory = "scripts.ana_trajectory:main"
@@ -85,7 +91,9 @@ gmx-setup-multi = "scripts.bash_cli:gmx_setup_multi"
 namd-bilayer-calculate-ndens-sld = "scripts.namd_bilayer_calculate_ndens_sld:main"
 namd-calculate-apl = "scripts.namd_calculate_apl:main"
 namd-bilayer-postprocessing = "scripts.namd_bilayer_postprocessing:main"
+namd-dspc-monolayer-groupdens = "scripts.namd_dspc_monolayer_groupdens:main"
 namd-setup-equil = "scripts.namd_setup_equil:main"
+namd-setup-from-apl = "scripts.namd_setup_from_apl:main"
 namd-setup-psf = "scripts.namd_setup_psf:main"
 namd-solvate = "scripts.namd_solvate:main"
 shape = "scripts.shape:main"

@@ -1,0 +1,143 @@
+DIFF in NAMD - checking for failures...
+125,126d124
+< TEST PASSED for output file 'YAML_POPC_single_POPC_bilayer_ns10_zs0A_solvated.pdb'
+< removed 'YAML_POPC_single_POPC_bilayer_ns10_zs0A_solvated.pdb'
+128,129c126,133
+< TEST PASSED
+< removed 'namd-setup-psf.log'
+---
+> New and old configurations 'YAML_POPC_single_POPC_bilayer_ns10_zs0A_solvated.pdb' differ! - TEST FAILED
+> 
+> mkdir: created directory './fails'
+> renamed 'YAML_POPC_single_POPC_bilayer_ns10_zs0A_solvated.pdb' -> './fails/YAML_POPC_single_POPC_bilayer_ns10_zs0A_solvated.pdb'
+> renamed 'namd-setup-psf.log' -> './fails/namd-setup-psf.log'
+> 
+> TEST FAILED for one or more outputs
+> 
+545,548d548
+< WARNING! iopdb.py.readInMols::
+<     No HEADER/TITLE/REMARK record(s) found in PDB file 'inp/peptide.pdb'
+<   - The structure is not properly annotated and cannot be included in reproducible workflows!
+< 
+559,562d558
+< 
+< WARNING! iopdb.py.readInMols::
+<     No HEADER/TITLE/REMARK record(s) found in PDB file 'inp/peptide.pdb'
+<   - The structure is not properly annotated and cannot be included in reproducible workflows!
+586,589d581
+< WARNING! iopdb.py.readInMols::
+<     No HEADER/TITLE/REMARK record(s) found in PDB file 'inp/peptide.pdb'
+<   - The structure is not properly annotated and cannot be included in reproducible workflows!
+< 
+600,603d591
+< 
+< WARNING! iopdb.py.readInMols::
+<     No HEADER/TITLE/REMARK record(s) found in PDB file 'inp/peptide.pdb'
+<   - The structure is not properly annotated and cannot be included in reproducible workflows!
+626,637d613
+< WARNING! iopdb.py.readInMols::
+<     No HEADER/TITLE/REMARK record(s) found in PDB file 'inp/peptide.pdb'
+<   - The structure is not properly annotated and cannot be included in reproducible workflows!
+< 
+< WARNING! iopdb.py.readInMols::
+<     No HEADER/TITLE/REMARK record(s) found in PDB file 'inp/peptide2.pdb'
+<   - The structure is not properly annotated and cannot be included in reproducible workflows!
+< 
+< WARNING! iopdb.py.readInMols::
+<     No CRYST record found in PDB file 'inp/peptide2.pdb'
+<   - Cell dimensions will be estimated based on bounding box!
+< 
+639c615
+<     MolSys failed to reset mass (a.u.) of all 20109 atoms -> 20109.0 (isMassElems = False)
+---
+>     MolSys failed to reset mass (a.u.) of all 20110 atoms -> 20110.0 (isMassElems = False)
+642,644c618,620
+< CONFOUT = CLI_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329-80_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_pzs20A_fpcircle.pdb
+< SUFFIX = POPC-CHL1-PSM_mi130-70-123-329-80_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_pzs20A_fpcircle.pdb
+< 'inp/POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329-80_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_pzs20A_fpcircle.pdb.inp.yaml' -> './POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329-80_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_pzs20A_fpcircle.pdb.inp.yaml'
+---
+> CONFOUT = CLI_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329-81_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_pzs20A_fpcircle.pdb
+> SUFFIX = POPC-CHL1-PSM_mi130-70-123-329-81_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_pzs20A_fpcircle.pdb
+> 'inp/POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329-81_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_pzs20A_fpcircle.pdb.inp.yaml' -> './POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329-81_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_pzs20A_fpcircle.pdb.inp.yaml'
+646c622
+< > shape -v -y POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329-80_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_pzs20A_fpcircle.pdb.inp.yaml # > YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329-80_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_pzs20A_fpcircle.pdb.log
+---
+> > shape -v -y POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329-81_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_pzs20A_fpcircle.pdb.inp.yaml # > YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329-81_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_pzs20A_fpcircle.pdb.log
+652,663d627
+< WARNING! iopdb.py.readInMols::
+<     No HEADER/TITLE/REMARK record(s) found in PDB file 'inp/peptide.pdb'
+<   - The structure is not properly annotated and cannot be included in reproducible workflows!
+< 
+< WARNING! iopdb.py.readInMols::
+<     No HEADER/TITLE/REMARK record(s) found in PDB file 'inp/peptide2.pdb'
+<   - The structure is not properly annotated and cannot be included in reproducible workflows!
+< 
+< WARNING! iopdb.py.readInMols::
+<     No CRYST record found in PDB file 'inp/peptide2.pdb'
+<   - Cell dimensions will be estimated based on bounding box!
+< 
+665,666c629,630
+<     MolSys failed to reset mass (a.u.) of all 20109 atoms -> 20109.0 (isMassElems = False)
+< renamed 'POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329-80_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_pzs20A_fpcircle.pdb.inp.yaml' -> 'YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329-80_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_pzs20A_fpcircle.pdb.inp.yaml'
+---
+>     MolSys failed to reset mass (a.u.) of all 20110 atoms -> 20110.0 (isMassElems = False)
+> renamed 'POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329-81_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_pzs20A_fpcircle.pdb.inp.yaml' -> 'YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329-81_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_pzs20A_fpcircle.pdb.inp.yaml'
+669,676c633,640
+< removed 'CLI_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329-80_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_pzs20A_fpcircle.pdb'
+< removed 'CLI_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329-80_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_pzs20A_fpcircle.pdb.inp.yaml'
+< removed 'CLI_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329-80_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_pzs20A_fpcircle.pdb.log'
+< removed 'CLI_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329-80_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_pzs20A_fpcircle.pdb.yaml'
+< removed 'YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329-80_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_pzs20A_fpcircle.pdb'
+< removed 'YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329-80_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_pzs20A_fpcircle.pdb.inp.yaml'
+< removed 'YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329-80_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_pzs20A_fpcircle.pdb.log'
+< removed 'YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329-80_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_pzs20A_fpcircle.pdb.yaml'
+---
+> removed 'CLI_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329-81_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_pzs20A_fpcircle.pdb'
+> removed 'CLI_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329-81_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_pzs20A_fpcircle.pdb.inp.yaml'
+> removed 'CLI_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329-81_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_pzs20A_fpcircle.pdb.log'
+> removed 'CLI_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329-81_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_pzs20A_fpcircle.pdb.yaml'
+> removed 'YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329-81_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_pzs20A_fpcircle.pdb'
+> removed 'YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329-81_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_pzs20A_fpcircle.pdb.inp.yaml'
+> removed 'YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329-81_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_pzs20A_fpcircle.pdb.log'
+> removed 'YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329-81_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_pzs20A_fpcircle.pdb.yaml'
+726,729d689
+< WARNING! iopdb.py.readInMols::
+<     No HEADER/TITLE/REMARK record(s) found in PDB file 'inp/peptide.pdb'
+<   - The structure is not properly annotated and cannot be included in reproducible workflows!
+< 
+740,743d699
+< 
+< WARNING! iopdb.py.readInMols::
+<     No HEADER/TITLE/REMARK record(s) found in PDB file 'inp/peptide.pdb'
+<   - The structure is not properly annotated and cannot be included in reproducible workflows!
+767,770d722
+< WARNING! iopdb.py.readInMols::
+<     No HEADER/TITLE/REMARK record(s) found in PDB file 'inp/peptide.pdb'
+<   - The structure is not properly annotated and cannot be included in reproducible workflows!
+< 
+781,784d732
+< 
+< WARNING! iopdb.py.readInMols::
+<     No HEADER/TITLE/REMARK record(s) found in PDB file 'inp/peptide.pdb'
+<   - The structure is not properly annotated and cannot be included in reproducible workflows!
+807,810d754
+< WARNING! iopdb.py.readInMols::
+<     No HEADER/TITLE/REMARK record(s) found in PDB file 'inp/peptide.pdb'
+<   - The structure is not properly annotated and cannot be included in reproducible workflows!
+< 
+821,824d764
+< 
+< WARNING! iopdb.py.readInMols::
+<     No HEADER/TITLE/REMARK record(s) found in PDB file 'inp/peptide.pdb'
+<   - The structure is not properly annotated and cannot be included in reproducible workflows!
+847,850d786
+< WARNING! iopdb.py.readInMols::
+<     No HEADER/TITLE/REMARK record(s) found in PDB file 'inp/peptide.pdb'
+<   - The structure is not properly annotated and cannot be included in reproducible workflows!
+< 
+861,864d796
+< 
+< WARNING! iopdb.py.readInMols::
+<     No HEADER/TITLE/REMARK record(s) found in PDB file 'inp/peptide.pdb'
+<   - The structure is not properly annotated and cannot be included in reproducible workflows!
+...

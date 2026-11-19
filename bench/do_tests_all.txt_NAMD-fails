@@ -1,0 +1,954 @@
+
+Working on tests in:
+CG NAMD SDS CTA PDB CONFIG-dlp FIELD-dlm
+
+In CG : running tests...
+> ./tests.bsh  > ./tests.txt 2>&1
+DONE in CG - PASSED...
+
+In NAMD : running tests...
+> ./tests.bsh  > ./tests.txt 2>&1
+DIFF in NAMD - checking for failures...
+
+> shape -v --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -r SDS -s bilayer --nside=10 # > SO4C12_smiles_az.log
+
+WARNING! options.py.layers::
+    NOTE: Resetting Layers -> [2, 1.0, 1.0] (due to shape type bilayer)
+
+Looking for pattern: 'CLI_SO4C12_smiles_az_SDS*.gro' =?= CLI_SO4C12_smiles_az_SDS*.gro ...
+CONFOUT = CLI_SO4C12_smiles_az_SDS_bilayer_ns10_zs0A.gro
+SUFFIX = SDS_bilayer_ns10_zs0A.gro
+'inp/SO4C12_smiles_az_SDS_bilayer_ns10_zs0A.gro.inp.yaml' -> './SO4C12_smiles_az_SDS_bilayer_ns10_zs0A.gro.inp.yaml'
+
+> shape -v -y SO4C12_smiles_az_SDS_bilayer_ns10_zs0A.gro.inp.yaml # > YAML_SO4C12_smiles_az_SDS_bilayer_ns10_zs0A.gro.log
+renamed 'SO4C12_smiles_az_SDS_bilayer_ns10_zs0A.gro.inp.yaml' -> 'YAML_SO4C12_smiles_az_SDS_bilayer_ns10_zs0A.gro.inp.yaml'
+
+TEST PASSED
+removed 'CLI_SO4C12_smiles_az_SDS_bilayer_ns10_zs0A.gro'
+removed 'CLI_SO4C12_smiles_az_SDS_bilayer_ns10_zs0A.gro.inp.yaml'
+removed 'CLI_SO4C12_smiles_az_SDS_bilayer_ns10_zs0A.gro.log'
+removed 'CLI_SO4C12_smiles_az_SDS_bilayer_ns10_zs0A.gro.yaml'
+removed 'YAML_SO4C12_smiles_az_SDS_bilayer_ns10_zs0A.gro'
+removed 'YAML_SO4C12_smiles_az_SDS_bilayer_ns10_zs0A.gro.inp.yaml'
+removed 'YAML_SO4C12_smiles_az_SDS_bilayer_ns10_zs0A.gro.log'
+removed 'YAML_SO4C12_smiles_az_SDS_bilayer_ns10_zs0A.gro.yaml'
+removed 'CLI_YAML.diff'
+
+> shape -v --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .pdb -r SDS -s monolayer --nside=10 # > SO4C12_smiles_az.log
+
+WARNING! options.py.layers::
+    NOTE: Resetting Layers -> [2, 1.0, 1.0] (due to shape type monolayer)
+
+Looking for pattern: 'CLI_SO4C12_smiles_az_SDS*.pdb' =?= CLI_SO4C12_smiles_az_SDS*.pdb ...
+CONFOUT = CLI_SO4C12_smiles_az_SDS_monolayer_ns10_zs0A.pdb
+SUFFIX = SDS_monolayer_ns10_zs0A.pdb
+'inp/SO4C12_smiles_az_SDS_monolayer_ns10_zs0A.pdb.inp.yaml' -> './SO4C12_smiles_az_SDS_monolayer_ns10_zs0A.pdb.inp.yaml'
+
+> shape -v -y SO4C12_smiles_az_SDS_monolayer_ns10_zs0A.pdb.inp.yaml # > YAML_SO4C12_smiles_az_SDS_monolayer_ns10_zs0A.pdb.log
+renamed 'SO4C12_smiles_az_SDS_monolayer_ns10_zs0A.pdb.inp.yaml' -> 'YAML_SO4C12_smiles_az_SDS_monolayer_ns10_zs0A.pdb.inp.yaml'
+
+TEST PASSED
+removed 'CLI_SO4C12_smiles_az_SDS_monolayer_ns10_zs0A.pdb'
+removed 'CLI_SO4C12_smiles_az_SDS_monolayer_ns10_zs0A.pdb.inp.yaml'
+removed 'CLI_SO4C12_smiles_az_SDS_monolayer_ns10_zs0A.pdb.log'
+removed 'CLI_SO4C12_smiles_az_SDS_monolayer_ns10_zs0A.pdb.yaml'
+removed 'YAML_SO4C12_smiles_az_SDS_monolayer_ns10_zs0A.pdb'
+removed 'YAML_SO4C12_smiles_az_SDS_monolayer_ns10_zs0A.pdb.inp.yaml'
+removed 'YAML_SO4C12_smiles_az_SDS_monolayer_ns10_zs0A.pdb.log'
+removed 'YAML_SO4C12_smiles_az_SDS_monolayer_ns10_zs0A.pdb.yaml'
+removed 'CLI_YAML.diff'
+
+> shape -v --dio=inp,. -i POPC_single.pdb -o CLI_POPC_single -x .gro -r POPC -s bilayer --nside=10 --dmin=0.6 --zsep=4.0 # > POPC_single.log
+
+WARNING! options.py.layers::
+    NOTE: Resetting Layers -> [2, 1.0, 1.0] (due to shape type bilayer)
+
+WARNING! iopdb.py.readInMols::
+    No CRYST record found in PDB file 'inp/POPC_single.pdb'
+  - Cell dimensions will be estimated based on bounding box!
+
+Looking for pattern: 'CLI_POPC_single_POPC*.gro' =?= CLI_POPC_single_POPC*.gro ...
+CONFOUT = CLI_POPC_single_POPC_bilayer_ns10_zs40A_dm6A.gro
+SUFFIX = POPC_bilayer_ns10_zs40A_dm6A.gro
+'inp/POPC_single_POPC_bilayer_ns10_zs40A_dm6A.gro.inp.yaml' -> './POPC_single_POPC_bilayer_ns10_zs40A_dm6A.gro.inp.yaml'
+
+> shape -v -y POPC_single_POPC_bilayer_ns10_zs40A_dm6A.gro.inp.yaml # > YAML_POPC_single_POPC_bilayer_ns10_zs40A_dm6A.gro.log
+
+WARNING! iopdb.py.readInMols::
+    No CRYST record found in PDB file 'inp/POPC_single.pdb'
+  - Cell dimensions will be estimated based on bounding box!
+renamed 'POPC_single_POPC_bilayer_ns10_zs40A_dm6A.gro.inp.yaml' -> 'YAML_POPC_single_POPC_bilayer_ns10_zs40A_dm6A.gro.inp.yaml'
+
+TEST PASSED
+removed 'CLI_POPC_single_POPC_bilayer_ns10_zs40A_dm6A.gro'
+removed 'CLI_POPC_single_POPC_bilayer_ns10_zs40A_dm6A.gro.inp.yaml'
+removed 'CLI_POPC_single_POPC_bilayer_ns10_zs40A_dm6A.gro.log'
+removed 'CLI_POPC_single_POPC_bilayer_ns10_zs40A_dm6A.gro.yaml'
+removed 'YAML_POPC_single_POPC_bilayer_ns10_zs40A_dm6A.gro'
+removed 'YAML_POPC_single_POPC_bilayer_ns10_zs40A_dm6A.gro.inp.yaml'
+removed 'YAML_POPC_single_POPC_bilayer_ns10_zs40A_dm6A.gro.log'
+removed 'YAML_POPC_single_POPC_bilayer_ns10_zs40A_dm6A.gro.yaml'
+removed 'CLI_YAML.diff'
+
+> shape -v --dio=inp,. -i POPC_single.pdb -o CLI_POPC_single -x .pdb -r POPC -s bilayer --nside=10 # > POPC_single.log
+
+WARNING! options.py.layers::
+    NOTE: Resetting Layers -> [2, 1.0, 1.0] (due to shape type bilayer)
+
+WARNING! iopdb.py.readInMols::
+    No CRYST record found in PDB file 'inp/POPC_single.pdb'
+  - Cell dimensions will be estimated based on bounding box!
+
+Looking for pattern: 'CLI_POPC_single_POPC*.pdb' =?= CLI_POPC_single_POPC*.pdb ...
+CONFOUT = CLI_POPC_single_POPC_bilayer_ns10_zs0A.pdb
+SUFFIX = POPC_bilayer_ns10_zs0A.pdb
+'inp/POPC_single_POPC_bilayer_ns10_zs0A.pdb.inp.yaml' -> './POPC_single_POPC_bilayer_ns10_zs0A.pdb.inp.yaml'
+
+> shape -v -y POPC_single_POPC_bilayer_ns10_zs0A.pdb.inp.yaml # > YAML_POPC_single_POPC_bilayer_ns10_zs0A.pdb.log
+
+WARNING! iopdb.py.readInMols::
+    No CRYST record found in PDB file 'inp/POPC_single.pdb'
+  - Cell dimensions will be estimated based on bounding box!
+renamed 'POPC_single_POPC_bilayer_ns10_zs0A.pdb.inp.yaml' -> 'YAML_POPC_single_POPC_bilayer_ns10_zs0A.pdb.inp.yaml'
+
+TEST PASSED
+removed 'CLI_POPC_single_POPC_bilayer_ns10_zs0A.pdb'
+removed 'CLI_POPC_single_POPC_bilayer_ns10_zs0A.pdb.inp.yaml'
+removed 'CLI_POPC_single_POPC_bilayer_ns10_zs0A.pdb.log'
+removed 'CLI_POPC_single_POPC_bilayer_ns10_zs0A.pdb.yaml'
+removed 'YAML_POPC_single_POPC_bilayer_ns10_zs0A.pdb'
+removed 'YAML_POPC_single_POPC_bilayer_ns10_zs0A.pdb.inp.yaml'
+removed 'YAML_POPC_single_POPC_bilayer_ns10_zs0A.pdb.log'
+removed 'YAML_POPC_single_POPC_bilayer_ns10_zs0A.pdb.yaml'
+removed 'CLI_YAML.diff'
+
+> namd-setup-psf --inp ref/YAML_POPC_single_POPC_bilayer_ns10_zs0A.pdb --out YAML_POPC_single_POPC_bilayer_ns10_zs0A.psf > namd-setup-psf.log 2>&1
+
+Checking output file 'YAML_POPC_single_POPC_bilayer_ns10_zs0A.psf' ...
+TEST PASSED for output file 'YAML_POPC_single_POPC_bilayer_ns10_zs0A.psf'
+removed 'YAML_POPC_single_POPC_bilayer_ns10_zs0A.psf'
+
+TEST PASSED
+
+> namd-solvate --inp ref/YAML_POPC_single_POPC_bilayer_ns10_zs0A.pdb,ref/YAML_POPC_single_POPC_bilayer_ns10_zs0A.psf --layer_type bilayer --out YAML_POPC_single_POPC_bilayer_ns10_zs0A_solvated.pdb --zlayer 20 --saltconc 0.15 > namd-solvate.log 2>&1
+
+Checking output file 'YAML_POPC_single_POPC_bilayer_ns10_zs0A_solvated.pdb' ...
+
+New and old configurations 'YAML_POPC_single_POPC_bilayer_ns10_zs0A_solvated.pdb' differ! - TEST FAILED
+
+mkdir: created directory './fails'
+renamed 'YAML_POPC_single_POPC_bilayer_ns10_zs0A_solvated.pdb' -> './fails/YAML_POPC_single_POPC_bilayer_ns10_zs0A_solvated.pdb'
+renamed 'namd-setup-psf.log' -> './fails/namd-setup-psf.log'
+
+TEST FAILED for one or more outputs
+
+
+> namd-setup-psf --inp ref/YAML_POPC_single_POPC_bilayer_ns10_zs0A_solvated.pdb --out YAML_POPC_single_POPC_bilayer_ns10_zs0A_solvated.psf >> namd-setup.log 2>&1
+
+Checking output file 'YAML_POPC_single_POPC_bilayer_ns10_zs0A_solvated.psf' ...
+TEST PASSED for output file 'YAML_POPC_single_POPC_bilayer_ns10_zs0A_solvated.psf'
+removed 'YAML_POPC_single_POPC_bilayer_ns10_zs0A_solvated.psf'
+
+TEST PASSED
+removed 'namd-solvate.log'
+
+> namd-setup-equil --struct inp/POPC-NA-CL-TIP3_bilayer --temp 300 --steps_min 10 --steps_equil 10 --steps_prod 10 --out_min POPC-NA-CL-TIP3_bilayer_min.conf --out_equil POPC-NA-CL-TIP3_bilayer_equil.conf --out_prod POPC-NA-CL-TIP3_bilayer_prod.conf > equil_setup.log 2>&1
+
+TEST PASSED
+removed 'namd-setup.log'
+
+Out-files to check: POPC-NA-CL-TIP3_bilayer_min.conf POPC-NA-CL-TIP3_bilayer_equil.conf POPC-NA-CL-TIP3_bilayer_prod.conf
+Log-file  to check: 
+
+TEST PASSED for output file 'POPC-NA-CL-TIP3_bilayer_min.conf'
+removed 'POPC-NA-CL-TIP3_bilayer_min.conf'
+TEST PASSED for output file 'POPC-NA-CL-TIP3_bilayer_equil.conf'
+removed 'POPC-NA-CL-TIP3_bilayer_equil.conf'
+TEST PASSED for output file 'POPC-NA-CL-TIP3_bilayer_prod.conf'
+removed 'POPC-NA-CL-TIP3_bilayer_prod.conf'
+
+Out-files to check: C11_POPC.dat C12_POPC.dat C13_POPC.dat C14_POPC.dat C15_POPC.dat C1_POPC.dat C210_POPC.dat C211_POPC.dat C212_POPC.dat C213_POPC.dat C214_POPC.dat C215_POPC.dat C216_POPC.dat C217_POPC.dat C218_POPC.dat C21_POPC.dat C22_POPC.dat C23_POPC.dat C24_POPC.dat C25_POPC.dat C26_POPC.dat C27_POPC.dat C28_POPC.dat C29_POPC.dat C2_POPC.dat C310_POPC.dat C311_POPC.dat C312_POPC.dat C313_POPC.dat C314_POPC.dat C315_POPC.dat C316_POPC.dat C31_POPC.dat C32_POPC.dat C33_POPC.dat C34_POPC.dat C35_POPC.dat C36_POPC.dat C37_POPC.dat C38_POPC.dat C39_POPC.dat C3_POPC.dat CLA_CLA.dat H101_POPC.dat H10X_POPC.dat H10Y_POPC.dat H11A_POPC.dat H11B_POPC.dat H11R_POPC.dat H11S_POPC.dat H11X_POPC.dat H11Y_POPC.dat H12A_POPC.dat H12B_POPC.dat H12R_POPC.dat H12S_POPC.dat H12X_POPC.dat H12Y_POPC.dat H13A_POPC.dat H13B_POPC.dat H13C_POPC.dat H13R_POPC.dat H13S_POPC.dat H13X_POPC.dat H13Y_POPC.dat H14A_POPC.dat H14B_POPC.dat H14C_POPC.dat H14R_POPC.dat H14S_POPC.dat H14X_POPC.dat H14Y_POPC.dat H15A_POPC.dat H15B_POPC.dat H15C_POPC.dat H15R_POPC.dat H15S_POPC.dat H15X_POPC.dat H15Y_POPC.dat H16R_POPC.dat H16S_POPC.dat H16X_POPC.dat H16Y_POPC.dat H16Z_POPC.dat H17R_POPC.dat H17S_POPC.dat H18R_POPC.dat H18S_POPC.dat H18T_POPC.dat H1_TIP3.dat H2R_POPC.dat H2S_POPC.dat H2_TIP3.dat H2X_POPC.dat H2Y_POPC.dat H3R_POPC.dat H3S_POPC.dat H3X_POPC.dat H3Y_POPC.dat H4R_POPC.dat H4S_POPC.dat H4X_POPC.dat H4Y_POPC.dat H5R_POPC.dat H5S_POPC.dat H5X_POPC.dat H5Y_POPC.dat H6R_POPC.dat H6S_POPC.dat H6X_POPC.dat H6Y_POPC.dat H7R_POPC.dat H7S_POPC.dat H7X_POPC.dat H7Y_POPC.dat H8R_POPC.dat H8S_POPC.dat H8X_POPC.dat H8Y_POPC.dat H91_POPC.dat H9X_POPC.dat H9Y_POPC.dat HA_POPC.dat HB_POPC.dat HS_POPC.dat HX_POPC.dat HY_POPC.dat N_POPC.dat O11_POPC.dat O12_POPC.dat O13_POPC.dat O14_POPC.dat O21_POPC.dat O22_POPC.dat O31_POPC.dat O32_POPC.dat OH2_TIP3.dat P_POPC.dat SLD_C.dat SLD_H.dat SLD_H_water.dat SLD_N.dat SLD_O.dat SLD_O_water.dat SLD_P.dat SLD_S.dat SOD_SOD.dat
+Log-file  to check: namd-bilayer-calculate-ndens-sld_POPC-NA-CL-TIP3_bilayer_equil.log
+
+TEST PASSED for output file 'C11_POPC.dat'
+removed 'C11_POPC.dat'
+TEST PASSED for output file 'C12_POPC.dat'
+removed 'C12_POPC.dat'
+TEST PASSED for output file 'C13_POPC.dat'
+removed 'C13_POPC.dat'
+TEST PASSED for output file 'C14_POPC.dat'
+removed 'C14_POPC.dat'
+TEST PASSED for output file 'C15_POPC.dat'
+removed 'C15_POPC.dat'
+TEST PASSED for output file 'C1_POPC.dat'
+removed 'C1_POPC.dat'
+TEST PASSED for output file 'C210_POPC.dat'
+removed 'C210_POPC.dat'
+TEST PASSED for output file 'C211_POPC.dat'
+removed 'C211_POPC.dat'
+TEST PASSED for output file 'C212_POPC.dat'
+removed 'C212_POPC.dat'
+TEST PASSED for output file 'C213_POPC.dat'
+removed 'C213_POPC.dat'
+TEST PASSED for output file 'C214_POPC.dat'
+removed 'C214_POPC.dat'
+TEST PASSED for output file 'C215_POPC.dat'
+removed 'C215_POPC.dat'
+TEST PASSED for output file 'C216_POPC.dat'
+removed 'C216_POPC.dat'
+TEST PASSED for output file 'C217_POPC.dat'
+removed 'C217_POPC.dat'
+TEST PASSED for output file 'C218_POPC.dat'
+removed 'C218_POPC.dat'
+TEST PASSED for output file 'C21_POPC.dat'
+removed 'C21_POPC.dat'
+TEST PASSED for output file 'C22_POPC.dat'
+removed 'C22_POPC.dat'
+TEST PASSED for output file 'C23_POPC.dat'
+removed 'C23_POPC.dat'
+TEST PASSED for output file 'C24_POPC.dat'
+removed 'C24_POPC.dat'
+TEST PASSED for output file 'C25_POPC.dat'
+removed 'C25_POPC.dat'
+TEST PASSED for output file 'C26_POPC.dat'
+removed 'C26_POPC.dat'
+TEST PASSED for output file 'C27_POPC.dat'
+removed 'C27_POPC.dat'
+TEST PASSED for output file 'C28_POPC.dat'
+removed 'C28_POPC.dat'
+TEST PASSED for output file 'C29_POPC.dat'
+removed 'C29_POPC.dat'
+TEST PASSED for output file 'C2_POPC.dat'
+removed 'C2_POPC.dat'
+TEST PASSED for output file 'C310_POPC.dat'
+removed 'C310_POPC.dat'
+TEST PASSED for output file 'C311_POPC.dat'
+removed 'C311_POPC.dat'
+TEST PASSED for output file 'C312_POPC.dat'
+removed 'C312_POPC.dat'
+TEST PASSED for output file 'C313_POPC.dat'
+removed 'C313_POPC.dat'
+TEST PASSED for output file 'C314_POPC.dat'
+removed 'C314_POPC.dat'
+TEST PASSED for output file 'C315_POPC.dat'
+removed 'C315_POPC.dat'
+TEST PASSED for output file 'C316_POPC.dat'
+removed 'C316_POPC.dat'
+TEST PASSED for output file 'C31_POPC.dat'
+removed 'C31_POPC.dat'
+TEST PASSED for output file 'C32_POPC.dat'
+removed 'C32_POPC.dat'
+TEST PASSED for output file 'C33_POPC.dat'
+removed 'C33_POPC.dat'
+TEST PASSED for output file 'C34_POPC.dat'
+removed 'C34_POPC.dat'
+TEST PASSED for output file 'C35_POPC.dat'
+removed 'C35_POPC.dat'
+TEST PASSED for output file 'C36_POPC.dat'
+removed 'C36_POPC.dat'
+TEST PASSED for output file 'C37_POPC.dat'
+removed 'C37_POPC.dat'
+TEST PASSED for output file 'C38_POPC.dat'
+removed 'C38_POPC.dat'
+TEST PASSED for output file 'C39_POPC.dat'
+removed 'C39_POPC.dat'
+TEST PASSED for output file 'C3_POPC.dat'
+removed 'C3_POPC.dat'
+TEST PASSED for output file 'CLA_CLA.dat'
+removed 'CLA_CLA.dat'
+TEST PASSED for output file 'H101_POPC.dat'
+removed 'H101_POPC.dat'
+TEST PASSED for output file 'H10X_POPC.dat'
+removed 'H10X_POPC.dat'
+TEST PASSED for output file 'H10Y_POPC.dat'
+removed 'H10Y_POPC.dat'
+TEST PASSED for output file 'H11A_POPC.dat'
+removed 'H11A_POPC.dat'
+TEST PASSED for output file 'H11B_POPC.dat'
+removed 'H11B_POPC.dat'
+TEST PASSED for output file 'H11R_POPC.dat'
+removed 'H11R_POPC.dat'
+TEST PASSED for output file 'H11S_POPC.dat'
+removed 'H11S_POPC.dat'
+TEST PASSED for output file 'H11X_POPC.dat'
+removed 'H11X_POPC.dat'
+TEST PASSED for output file 'H11Y_POPC.dat'
+removed 'H11Y_POPC.dat'
+TEST PASSED for output file 'H12A_POPC.dat'
+removed 'H12A_POPC.dat'
+TEST PASSED for output file 'H12B_POPC.dat'
+removed 'H12B_POPC.dat'
+TEST PASSED for output file 'H12R_POPC.dat'
+removed 'H12R_POPC.dat'
+TEST PASSED for output file 'H12S_POPC.dat'
+removed 'H12S_POPC.dat'
+TEST PASSED for output file 'H12X_POPC.dat'
+removed 'H12X_POPC.dat'
+TEST PASSED for output file 'H12Y_POPC.dat'
+removed 'H12Y_POPC.dat'
+TEST PASSED for output file 'H13A_POPC.dat'
+removed 'H13A_POPC.dat'
+TEST PASSED for output file 'H13B_POPC.dat'
+removed 'H13B_POPC.dat'
+TEST PASSED for output file 'H13C_POPC.dat'
+removed 'H13C_POPC.dat'
+TEST PASSED for output file 'H13R_POPC.dat'
+removed 'H13R_POPC.dat'
+TEST PASSED for output file 'H13S_POPC.dat'
+removed 'H13S_POPC.dat'
+TEST PASSED for output file 'H13X_POPC.dat'
+removed 'H13X_POPC.dat'
+TEST PASSED for output file 'H13Y_POPC.dat'
+removed 'H13Y_POPC.dat'
+TEST PASSED for output file 'H14A_POPC.dat'
+removed 'H14A_POPC.dat'
+TEST PASSED for output file 'H14B_POPC.dat'
+removed 'H14B_POPC.dat'
+TEST PASSED for output file 'H14C_POPC.dat'
+removed 'H14C_POPC.dat'
+TEST PASSED for output file 'H14R_POPC.dat'
+removed 'H14R_POPC.dat'
+TEST PASSED for output file 'H14S_POPC.dat'
+removed 'H14S_POPC.dat'
+TEST PASSED for output file 'H14X_POPC.dat'
+removed 'H14X_POPC.dat'
+TEST PASSED for output file 'H14Y_POPC.dat'
+removed 'H14Y_POPC.dat'
+TEST PASSED for output file 'H15A_POPC.dat'
+removed 'H15A_POPC.dat'
+TEST PASSED for output file 'H15B_POPC.dat'
+removed 'H15B_POPC.dat'
+TEST PASSED for output file 'H15C_POPC.dat'
+removed 'H15C_POPC.dat'
+TEST PASSED for output file 'H15R_POPC.dat'
+removed 'H15R_POPC.dat'
+TEST PASSED for output file 'H15S_POPC.dat'
+removed 'H15S_POPC.dat'
+TEST PASSED for output file 'H15X_POPC.dat'
+removed 'H15X_POPC.dat'
+TEST PASSED for output file 'H15Y_POPC.dat'
+removed 'H15Y_POPC.dat'
+TEST PASSED for output file 'H16R_POPC.dat'
+removed 'H16R_POPC.dat'
+TEST PASSED for output file 'H16S_POPC.dat'
+removed 'H16S_POPC.dat'
+TEST PASSED for output file 'H16X_POPC.dat'
+removed 'H16X_POPC.dat'
+TEST PASSED for output file 'H16Y_POPC.dat'
+removed 'H16Y_POPC.dat'
+TEST PASSED for output file 'H16Z_POPC.dat'
+removed 'H16Z_POPC.dat'
+TEST PASSED for output file 'H17R_POPC.dat'
+removed 'H17R_POPC.dat'
+TEST PASSED for output file 'H17S_POPC.dat'
+removed 'H17S_POPC.dat'
+TEST PASSED for output file 'H18R_POPC.dat'
+removed 'H18R_POPC.dat'
+TEST PASSED for output file 'H18S_POPC.dat'
+removed 'H18S_POPC.dat'
+TEST PASSED for output file 'H18T_POPC.dat'
+removed 'H18T_POPC.dat'
+TEST PASSED for output file 'H1_TIP3.dat'
+removed 'H1_TIP3.dat'
+TEST PASSED for output file 'H2R_POPC.dat'
+removed 'H2R_POPC.dat'
+TEST PASSED for output file 'H2S_POPC.dat'
+removed 'H2S_POPC.dat'
+TEST PASSED for output file 'H2_TIP3.dat'
+removed 'H2_TIP3.dat'
+TEST PASSED for output file 'H2X_POPC.dat'
+removed 'H2X_POPC.dat'
+TEST PASSED for output file 'H2Y_POPC.dat'
+removed 'H2Y_POPC.dat'
+TEST PASSED for output file 'H3R_POPC.dat'
+removed 'H3R_POPC.dat'
+TEST PASSED for output file 'H3S_POPC.dat'
+removed 'H3S_POPC.dat'
+TEST PASSED for output file 'H3X_POPC.dat'
+removed 'H3X_POPC.dat'
+TEST PASSED for output file 'H3Y_POPC.dat'
+removed 'H3Y_POPC.dat'
+TEST PASSED for output file 'H4R_POPC.dat'
+removed 'H4R_POPC.dat'
+TEST PASSED for output file 'H4S_POPC.dat'
+removed 'H4S_POPC.dat'
+TEST PASSED for output file 'H4X_POPC.dat'
+removed 'H4X_POPC.dat'
+TEST PASSED for output file 'H4Y_POPC.dat'
+removed 'H4Y_POPC.dat'
+TEST PASSED for output file 'H5R_POPC.dat'
+removed 'H5R_POPC.dat'
+TEST PASSED for output file 'H5S_POPC.dat'
+removed 'H5S_POPC.dat'
+TEST PASSED for output file 'H5X_POPC.dat'
+removed 'H5X_POPC.dat'
+TEST PASSED for output file 'H5Y_POPC.dat'
+removed 'H5Y_POPC.dat'
+TEST PASSED for output file 'H6R_POPC.dat'
+removed 'H6R_POPC.dat'
+TEST PASSED for output file 'H6S_POPC.dat'
+removed 'H6S_POPC.dat'
+TEST PASSED for output file 'H6X_POPC.dat'
+removed 'H6X_POPC.dat'
+TEST PASSED for output file 'H6Y_POPC.dat'
+removed 'H6Y_POPC.dat'
+TEST PASSED for output file 'H7R_POPC.dat'
+removed 'H7R_POPC.dat'
+TEST PASSED for output file 'H7S_POPC.dat'
+removed 'H7S_POPC.dat'
+TEST PASSED for output file 'H7X_POPC.dat'
+removed 'H7X_POPC.dat'
+TEST PASSED for output file 'H7Y_POPC.dat'
+removed 'H7Y_POPC.dat'
+TEST PASSED for output file 'H8R_POPC.dat'
+removed 'H8R_POPC.dat'
+TEST PASSED for output file 'H8S_POPC.dat'
+removed 'H8S_POPC.dat'
+TEST PASSED for output file 'H8X_POPC.dat'
+removed 'H8X_POPC.dat'
+TEST PASSED for output file 'H8Y_POPC.dat'
+removed 'H8Y_POPC.dat'
+TEST PASSED for output file 'H91_POPC.dat'
+removed 'H91_POPC.dat'
+TEST PASSED for output file 'H9X_POPC.dat'
+removed 'H9X_POPC.dat'
+TEST PASSED for output file 'H9Y_POPC.dat'
+removed 'H9Y_POPC.dat'
+TEST PASSED for output file 'HA_POPC.dat'
+removed 'HA_POPC.dat'
+TEST PASSED for output file 'HB_POPC.dat'
+removed 'HB_POPC.dat'
+TEST PASSED for output file 'HS_POPC.dat'
+removed 'HS_POPC.dat'
+TEST PASSED for output file 'HX_POPC.dat'
+removed 'HX_POPC.dat'
+TEST PASSED for output file 'HY_POPC.dat'
+removed 'HY_POPC.dat'
+TEST PASSED for output file 'N_POPC.dat'
+removed 'N_POPC.dat'
+TEST PASSED for output file 'O11_POPC.dat'
+removed 'O11_POPC.dat'
+TEST PASSED for output file 'O12_POPC.dat'
+removed 'O12_POPC.dat'
+TEST PASSED for output file 'O13_POPC.dat'
+removed 'O13_POPC.dat'
+TEST PASSED for output file 'O14_POPC.dat'
+removed 'O14_POPC.dat'
+TEST PASSED for output file 'O21_POPC.dat'
+removed 'O21_POPC.dat'
+TEST PASSED for output file 'O22_POPC.dat'
+removed 'O22_POPC.dat'
+TEST PASSED for output file 'O31_POPC.dat'
+removed 'O31_POPC.dat'
+TEST PASSED for output file 'O32_POPC.dat'
+removed 'O32_POPC.dat'
+TEST PASSED for output file 'OH2_TIP3.dat'
+removed 'OH2_TIP3.dat'
+TEST PASSED for output file 'P_POPC.dat'
+removed 'P_POPC.dat'
+TEST PASSED for output file 'SLD_C.dat'
+removed 'SLD_C.dat'
+TEST PASSED for output file 'SLD_H.dat'
+removed 'SLD_H.dat'
+TEST PASSED for output file 'SLD_H_water.dat'
+removed 'SLD_H_water.dat'
+TEST PASSED for output file 'SLD_N.dat'
+removed 'SLD_N.dat'
+TEST PASSED for output file 'SLD_O.dat'
+removed 'SLD_O.dat'
+TEST PASSED for output file 'SLD_O_water.dat'
+removed 'SLD_O_water.dat'
+TEST PASSED for output file 'SLD_P.dat'
+removed 'SLD_P.dat'
+TEST PASSED for output file 'SLD_S.dat'
+removed 'SLD_S.dat'
+TEST PASSED for output file 'SOD_SOD.dat'
+removed 'SOD_SOD.dat'
+
+> shape -v --dio=inp,. -i POPC_single.pdb -o CLI_POPC_single -x .pdb -r POPC -s monolayer --nside=10 --zsep 2 # > POPC_single.log
+
+WARNING! options.py.layers::
+    NOTE: Resetting Layers -> [2, 1.0, 1.0] (due to shape type monolayer)
+
+WARNING! iopdb.py.readInMols::
+    No CRYST record found in PDB file 'inp/POPC_single.pdb'
+  - Cell dimensions will be estimated based on bounding box!
+
+Looking for pattern: 'CLI_POPC_single_POPC*.pdb' =?= CLI_POPC_single_POPC*.pdb ...
+CONFOUT = CLI_POPC_single_POPC_monolayer_ns10_zs20A.pdb
+SUFFIX = POPC_monolayer_ns10_zs20A.pdb
+'inp/POPC_single_POPC_monolayer_ns10_zs20A.pdb.inp.yaml' -> './POPC_single_POPC_monolayer_ns10_zs20A.pdb.inp.yaml'
+
+> shape -v -y POPC_single_POPC_monolayer_ns10_zs20A.pdb.inp.yaml # > YAML_POPC_single_POPC_monolayer_ns10_zs20A.pdb.log
+
+WARNING! iopdb.py.readInMols::
+    No CRYST record found in PDB file 'inp/POPC_single.pdb'
+  - Cell dimensions will be estimated based on bounding box!
+renamed 'POPC_single_POPC_monolayer_ns10_zs20A.pdb.inp.yaml' -> 'YAML_POPC_single_POPC_monolayer_ns10_zs20A.pdb.inp.yaml'
+
+TEST PASSED
+removed 'CLI_POPC_single_POPC_monolayer_ns10_zs20A.pdb'
+removed 'CLI_POPC_single_POPC_monolayer_ns10_zs20A.pdb.inp.yaml'
+removed 'CLI_POPC_single_POPC_monolayer_ns10_zs20A.pdb.log'
+removed 'CLI_POPC_single_POPC_monolayer_ns10_zs20A.pdb.yaml'
+removed 'YAML_POPC_single_POPC_monolayer_ns10_zs20A.pdb'
+removed 'YAML_POPC_single_POPC_monolayer_ns10_zs20A.pdb.inp.yaml'
+removed 'YAML_POPC_single_POPC_monolayer_ns10_zs20A.pdb.log'
+removed 'YAML_POPC_single_POPC_monolayer_ns10_zs20A.pdb.yaml'
+removed 'equil_setup.log'
+removed 'namd-bilayer-calculate-ndens-sld_POPC-NA-CL-TIP3_bilayer.log'
+removed 'CLI_YAML.diff'
+
+> namd-setup-psf --inp ref/YAML_POPC_single_POPC_monolayer_ns10_zs20A.pdb --out YAML_POPC_single_POPC_monolayer_ns10_zs20A.psf >> namd-setup-psf.log 2>&1
+
+Checking output file 'YAML_POPC_single_POPC_monolayer_ns10_zs20A.psf' ...
+TEST PASSED for output file 'YAML_POPC_single_POPC_monolayer_ns10_zs20A.psf'
+removed 'YAML_POPC_single_POPC_monolayer_ns10_zs20A.psf'
+
+TEST PASSED
+
+> shape -v --dio=inp,. -i POPC-DMPC_singles.pdb -o CLI_POPC-DMPC_singles -x .pdb -r POPC,DMPC -s monolayer --nside 10 --zsep 2 --fracs [0.7,0.3] # > POPC-DMPC_singles.log
+
+WARNING! options.py.layers::
+    NOTE: Resetting Layers -> [2, 1.0, 1.0] (due to shape type monolayer)
+
+WARNING! iopdb.py.readInMols::
+    No CRYST record found in PDB file 'inp/POPC-DMPC_singles.pdb'
+  - Cell dimensions will be estimated based on bounding box!
+
+Looking for pattern: 'CLI_POPC-DMPC_singles_POPC,DMPC*.pdb' =?= CLI_POPC-DMPC_singles_POPC-DMPC*.pdb ...
+CONFOUT = CLI_POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.pdb
+SUFFIX = POPC-DMPC_frc70x30_monolayer_ns10_zs20A.pdb
+'inp/POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.pdb.inp.yaml' -> './POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.pdb.inp.yaml'
+
+> shape -v -y POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.pdb.inp.yaml # > YAML_POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.pdb.log
+
+WARNING! iopdb.py.readInMols::
+    No CRYST record found in PDB file 'inp/POPC-DMPC_singles.pdb'
+  - Cell dimensions will be estimated based on bounding box!
+renamed 'POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.pdb.inp.yaml' -> 'YAML_POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.pdb.inp.yaml'
+
+TEST PASSED
+removed 'CLI_POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.pdb'
+removed 'CLI_POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.pdb.inp.yaml'
+removed 'CLI_POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.pdb.log'
+removed 'CLI_POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.pdb.yaml'
+removed 'YAML_POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.pdb'
+removed 'YAML_POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.pdb.inp.yaml'
+removed 'YAML_POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.pdb.log'
+removed 'YAML_POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.pdb.yaml'
+removed 'namd-setup-psf.log'
+removed 'CLI_YAML.diff'
+
+> namd-setup-psf --inp ref/YAML_POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.pdb --out YAML_POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.psf >> namd-setup-psf.log 2>&1
+
+Checking output file 'YAML_POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.psf' ...
+TEST PASSED for output file 'YAML_POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.psf'
+removed 'YAML_POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.psf'
+
+TEST PASSED
+
+> shape -v --dio=inp,. -i POPC-CHOL-PSM_singles.pdb -o CLI_POPC-CHOL-PSM_singles -x .pdb -r POPC,CHL1,PSM -s bilayer --zsep 3 --fracs [0.34,0.33,0.33] --prot inp/peptide.pdb --alpha 0 --theta 90 --prot-zshift 0.0 # > POPC-CHOL-PSM_singles.log
+
+WARNING! options.py.layers::
+    NOTE: Resetting Layers -> [2, 1.0, 1.0] (due to shape type bilayer)
+
+WARNING! iopdb.py.readInMols::
+    No CRYST record found in PDB file 'inp/POPC-CHOL-PSM_singles.pdb'
+  - Cell dimensions will be estimated based on bounding box!
+
+Looking for pattern: 'CLI_POPC-CHOL-PSM_singles_POPC,CHL1,PSM*.pdb' =?= CLI_POPC-CHOL-PSM_singles_POPC-CHL1-PSM*.pdb ...
+CONFOUT = CLI_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot1_alpha0_theta90_fpcircle.pdb
+SUFFIX = POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot1_alpha0_theta90_fpcircle.pdb
+'inp/POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot1_alpha0_theta90_fpcircle.pdb.inp.yaml' -> './POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot1_alpha0_theta90_fpcircle.pdb.inp.yaml'
+
+> shape -v -y POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot1_alpha0_theta90_fpcircle.pdb.inp.yaml # > YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot1_alpha0_theta90_fpcircle.pdb.log
+
+WARNING! iopdb.py.readInMols::
+    No CRYST record found in PDB file 'inp/POPC-CHOL-PSM_singles.pdb'
+  - Cell dimensions will be estimated based on bounding box!
+renamed 'POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot1_alpha0_theta90_fpcircle.pdb.inp.yaml' -> 'YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot1_alpha0_theta90_fpcircle.pdb.inp.yaml'
+
+TEST PASSED
+removed 'CLI_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot1_alpha0_theta90_fpcircle.pdb'
+removed 'CLI_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot1_alpha0_theta90_fpcircle.pdb.inp.yaml'
+removed 'CLI_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot1_alpha0_theta90_fpcircle.pdb.log'
+removed 'CLI_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot1_alpha0_theta90_fpcircle.pdb.yaml'
+removed 'YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot1_alpha0_theta90_fpcircle.pdb'
+removed 'YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot1_alpha0_theta90_fpcircle.pdb.inp.yaml'
+removed 'YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot1_alpha0_theta90_fpcircle.pdb.log'
+removed 'YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot1_alpha0_theta90_fpcircle.pdb.yaml'
+removed 'namd-setup-psf.log'
+removed 'CLI_YAML.diff'
+
+> shape -v --dio=inp,. -i POPC-CHOL-PSM_singles.pdb -o CLI_POPC-CHOL-PSM_singles -x .pdb -r POPC,CHL1,PSM -s bilayer --zsep 3 --fracs [0.34,0.33,0.33] --prot inp/peptide.pdb --alpha 0 --theta 90 --prot-zshift 2.0 # > POPC-CHOL-PSM_singles.log
+
+WARNING! options.py.layers::
+    NOTE: Resetting Layers -> [2, 1.0, 1.0] (due to shape type bilayer)
+
+WARNING! iopdb.py.readInMols::
+    No CRYST record found in PDB file 'inp/POPC-CHOL-PSM_singles.pdb'
+  - Cell dimensions will be estimated based on bounding box!
+
+Looking for pattern: 'CLI_POPC-CHOL-PSM_singles_POPC,CHL1,PSM*.pdb' =?= CLI_POPC-CHOL-PSM_singles_POPC-CHL1-PSM*.pdb ...
+CONFOUT = CLI_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot1_alpha0_theta90_pzs20A_fpcircle.pdb
+SUFFIX = POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot1_alpha0_theta90_pzs20A_fpcircle.pdb
+'inp/POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot1_alpha0_theta90_pzs20A_fpcircle.pdb.inp.yaml' -> './POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot1_alpha0_theta90_pzs20A_fpcircle.pdb.inp.yaml'
+
+> shape -v -y POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot1_alpha0_theta90_pzs20A_fpcircle.pdb.inp.yaml # > YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot1_alpha0_theta90_pzs20A_fpcircle.pdb.log
+
+WARNING! iopdb.py.readInMols::
+    No CRYST record found in PDB file 'inp/POPC-CHOL-PSM_singles.pdb'
+  - Cell dimensions will be estimated based on bounding box!
+renamed 'POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot1_alpha0_theta90_pzs20A_fpcircle.pdb.inp.yaml' -> 'YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot1_alpha0_theta90_pzs20A_fpcircle.pdb.inp.yaml'
+
+TEST PASSED
+removed 'CLI_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot1_alpha0_theta90_pzs20A_fpcircle.pdb'
+removed 'CLI_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot1_alpha0_theta90_pzs20A_fpcircle.pdb.inp.yaml'
+removed 'CLI_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot1_alpha0_theta90_pzs20A_fpcircle.pdb.log'
+removed 'CLI_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot1_alpha0_theta90_pzs20A_fpcircle.pdb.yaml'
+removed 'YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot1_alpha0_theta90_pzs20A_fpcircle.pdb'
+removed 'YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot1_alpha0_theta90_pzs20A_fpcircle.pdb.inp.yaml'
+removed 'YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot1_alpha0_theta90_pzs20A_fpcircle.pdb.log'
+removed 'YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot1_alpha0_theta90_pzs20A_fpcircle.pdb.yaml'
+removed 'CLI_YAML.diff'
+
+> shape -v --dio=inp,. -i POPC-CHOL-PSM_singles.pdb -o CLI_POPC-CHOL-PSM_singles -x .pdb -r POPC,CHL1,PSM -s bilayer --zsep 3 --fracs [0.34,0.33,0.33] --prot inp/peptide.pdb,inp/peptide2.pdb --alpha 0 --theta 90 --prot-zshift 2.0 # > POPC-CHOL-PSM_singles.log
+
+WARNING! options.py.layers::
+    NOTE: Resetting Layers -> [2, 1.0, 1.0] (due to shape type bilayer)
+
+WARNING! iopdb.py.readInMols::
+    No CRYST record found in PDB file 'inp/POPC-CHOL-PSM_singles.pdb'
+  - Cell dimensions will be estimated based on bounding box!
+
+WARNING! utils.py.__init__::
+    MolSys failed to reset mass (a.u.) of all 20110 atoms -> 20110.0 (isMassElems = False)
+
+Looking for pattern: 'CLI_POPC-CHOL-PSM_singles_POPC,CHL1,PSM*.pdb' =?= CLI_POPC-CHOL-PSM_singles_POPC-CHL1-PSM*.pdb ...
+CONFOUT = CLI_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329-81_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_pzs20A_fpcircle.pdb
+SUFFIX = POPC-CHL1-PSM_mi130-70-123-329-81_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_pzs20A_fpcircle.pdb
+'inp/POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329-81_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_pzs20A_fpcircle.pdb.inp.yaml' -> './POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329-81_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_pzs20A_fpcircle.pdb.inp.yaml'
+
+> shape -v -y POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329-81_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_pzs20A_fpcircle.pdb.inp.yaml # > YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329-81_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_pzs20A_fpcircle.pdb.log
+
+WARNING! iopdb.py.readInMols::
+    No CRYST record found in PDB file 'inp/POPC-CHOL-PSM_singles.pdb'
+  - Cell dimensions will be estimated based on bounding box!
+
+WARNING! utils.py.__init__::
+    MolSys failed to reset mass (a.u.) of all 20110 atoms -> 20110.0 (isMassElems = False)
+renamed 'POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329-81_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_pzs20A_fpcircle.pdb.inp.yaml' -> 'YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329-81_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_pzs20A_fpcircle.pdb.inp.yaml'
+
+TEST PASSED
+removed 'CLI_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329-81_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_pzs20A_fpcircle.pdb'
+removed 'CLI_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329-81_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_pzs20A_fpcircle.pdb.inp.yaml'
+removed 'CLI_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329-81_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_pzs20A_fpcircle.pdb.log'
+removed 'CLI_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329-81_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_pzs20A_fpcircle.pdb.yaml'
+removed 'YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329-81_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_pzs20A_fpcircle.pdb'
+removed 'YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329-81_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_pzs20A_fpcircle.pdb.inp.yaml'
+removed 'YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329-81_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_pzs20A_fpcircle.pdb.log'
+removed 'YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329-81_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_pzs20A_fpcircle.pdb.yaml'
+removed 'CLI_YAML.diff'
+
+> shape -v --dio=inp,. -i POPC-CHOL-PSM_singles.pdb -o CLI_POPC-CHOL-PSM_singles -x .gro -r POPC,CHL1,PSM -s bilayer --zsep 3 --fracs [0.34,0.33,0.33] --prot inp/peptide.gro,inp/peptide2.gro --alpha 0 --theta 90 --prot-zshift 0.0 # > POPC-CHOL-PSM_singles.log
+
+WARNING! options.py.layers::
+    NOTE: Resetting Layers -> [2, 1.0, 1.0] (due to shape type bilayer)
+
+WARNING! iopdb.py.readInMols::
+    No CRYST record found in PDB file 'inp/POPC-CHOL-PSM_singles.pdb'
+  - Cell dimensions will be estimated based on bounding box!
+
+WARNING! utils.py.__init__::
+    MolSys failed to reset mass (a.u.) of all 20110 atoms -> 20110.0 (isMassElems = False)
+
+Looking for pattern: 'CLI_POPC-CHOL-PSM_singles_POPC,CHL1,PSM*.gro' =?= CLI_POPC-CHOL-PSM_singles_POPC-CHL1-PSM*.gro ...
+CONFOUT = CLI_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329-81_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_fpcircle.gro
+SUFFIX = POPC-CHL1-PSM_mi130-70-123-329-81_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_fpcircle.gro
+'inp/POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329-81_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_fpcircle.gro.inp.yaml' -> './POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329-81_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_fpcircle.gro.inp.yaml'
+
+> shape -v -y POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329-81_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_fpcircle.gro.inp.yaml # > YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329-81_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_fpcircle.gro.log
+
+WARNING! iopdb.py.readInMols::
+    No CRYST record found in PDB file 'inp/POPC-CHOL-PSM_singles.pdb'
+  - Cell dimensions will be estimated based on bounding box!
+
+WARNING! utils.py.__init__::
+    MolSys failed to reset mass (a.u.) of all 20110 atoms -> 20110.0 (isMassElems = False)
+renamed 'POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329-81_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_fpcircle.gro.inp.yaml' -> 'YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329-81_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_fpcircle.gro.inp.yaml'
+
+TEST PASSED
+removed 'CLI_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329-81_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_fpcircle.gro'
+removed 'CLI_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329-81_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_fpcircle.gro.inp.yaml'
+removed 'CLI_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329-81_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_fpcircle.gro.log'
+removed 'CLI_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329-81_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_fpcircle.gro.yaml'
+removed 'YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329-81_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_fpcircle.gro'
+removed 'YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329-81_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_fpcircle.gro.inp.yaml'
+removed 'YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329-81_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_fpcircle.gro.log'
+removed 'YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329-81_mx0-0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot2_alpha0_theta90_fpcircle.gro.yaml'
+removed 'CLI_YAML.diff'
+
+> shape -v --dio=inp,. -i POPC-CHOL-PSM_singles.pdb -o CLI_POPC-CHOL-PSM_singles -x .pdb -r POPC,CHL1,PSM -s bilayer --zsep 3 --fracs [0.34,0.33,0.33] --prot inp/peptide.pdb --prot-json inp/protein_placement.json # > POPC-CHOL-PSM_singles.log
+
+WARNING! options.py.layers::
+    NOTE: Resetting Layers -> [2, 1.0, 1.0] (due to shape type bilayer)
+
+WARNING! iopdb.py.readInMols::
+    No CRYST record found in PDB file 'inp/POPC-CHOL-PSM_singles.pdb'
+  - Cell dimensions will be estimated based on bounding box!
+
+Looking for pattern: 'CLI_POPC-CHOL-PSM_singles_POPC,CHL1,PSM*.pdb' =?= CLI_POPC-CHOL-PSM_singles_POPC-CHL1-PSM*.pdb ...
+CONFOUT = CLI_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot1_alpha45_theta45_fpcircle.pdb
+SUFFIX = POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot1_alpha45_theta45_fpcircle.pdb
+'inp/POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot1_alpha45_theta45_fpcircle.pdb.inp.yaml' -> './POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot1_alpha45_theta45_fpcircle.pdb.inp.yaml'
+
+> shape -v -y POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot1_alpha45_theta45_fpcircle.pdb.inp.yaml # > YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot1_alpha45_theta45_fpcircle.pdb.log
+
+WARNING! iopdb.py.readInMols::
+    No CRYST record found in PDB file 'inp/POPC-CHOL-PSM_singles.pdb'
+  - Cell dimensions will be estimated based on bounding box!
+renamed 'POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot1_alpha45_theta45_fpcircle.pdb.inp.yaml' -> 'YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot1_alpha45_theta45_fpcircle.pdb.inp.yaml'
+
+TEST PASSED
+removed 'CLI_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot1_alpha45_theta45_fpcircle.pdb'
+removed 'CLI_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot1_alpha45_theta45_fpcircle.pdb.inp.yaml'
+removed 'CLI_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot1_alpha45_theta45_fpcircle.pdb.log'
+removed 'CLI_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot1_alpha45_theta45_fpcircle.pdb.yaml'
+removed 'YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot1_alpha45_theta45_fpcircle.pdb'
+removed 'YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot1_alpha45_theta45_fpcircle.pdb.inp.yaml'
+removed 'YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot1_alpha45_theta45_fpcircle.pdb.log'
+removed 'YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot1_alpha45_theta45_fpcircle.pdb.yaml'
+removed 'CLI_YAML.diff'
+DOING CIRCLE
+
+> shape -v --dio=inp,. -i POPC-CHOL-PSM_singles.pdb -o CLI_POPC-CHOL-PSM_singles -x .pdb -r POPC,CHL1,PSM -s bilayer --zsep 3 --fracs [0.34,0.33,0.33] --prot inp/peptide.pdb --alpha 0 --theta 0 --prot-zshift 0.0 --prot-footprint circle # > POPC-CHOL-PSM_singles.log
+
+WARNING! options.py.layers::
+    NOTE: Resetting Layers -> [2, 1.0, 1.0] (due to shape type bilayer)
+
+WARNING! iopdb.py.readInMols::
+    No CRYST record found in PDB file 'inp/POPC-CHOL-PSM_singles.pdb'
+  - Cell dimensions will be estimated based on bounding box!
+
+Looking for pattern: 'CLI_POPC-CHOL-PSM_singles_POPC,CHL1,PSM*.pdb' =?= CLI_POPC-CHOL-PSM_singles_POPC-CHL1-PSM*.pdb ...
+CONFOUT = CLI_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot1_alpha0_theta0_fpcircle.pdb
+SUFFIX = POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot1_alpha0_theta0_fpcircle.pdb
+'inp/POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot1_alpha0_theta0_fpcircle.pdb.inp.yaml' -> './POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot1_alpha0_theta0_fpcircle.pdb.inp.yaml'
+
+> shape -v -y POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot1_alpha0_theta0_fpcircle.pdb.inp.yaml # > YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot1_alpha0_theta0_fpcircle.pdb.log
+
+WARNING! iopdb.py.readInMols::
+    No CRYST record found in PDB file 'inp/POPC-CHOL-PSM_singles.pdb'
+  - Cell dimensions will be estimated based on bounding box!
+renamed 'POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot1_alpha0_theta0_fpcircle.pdb.inp.yaml' -> 'YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot1_alpha0_theta0_fpcircle.pdb.inp.yaml'
+
+TEST PASSED
+removed 'CLI_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot1_alpha0_theta0_fpcircle.pdb'
+removed 'CLI_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot1_alpha0_theta0_fpcircle.pdb.inp.yaml'
+removed 'CLI_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot1_alpha0_theta0_fpcircle.pdb.log'
+removed 'CLI_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot1_alpha0_theta0_fpcircle.pdb.yaml'
+removed 'YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot1_alpha0_theta0_fpcircle.pdb'
+removed 'YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot1_alpha0_theta0_fpcircle.pdb.inp.yaml'
+removed 'YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot1_alpha0_theta0_fpcircle.pdb.log'
+removed 'YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot1_alpha0_theta0_fpcircle.pdb.yaml'
+removed 'CLI_YAML.diff'
+
+> shape -v --dio=inp,. -i POPC-CHOL-PSM_singles.pdb -o CLI_POPC-CHOL-PSM_singles -x .pdb -r POPC,CHL1,PSM -s bilayer --zsep 3 --fracs [0.34,0.33,0.33] --prot inp/peptide.pdb --alpha 0 --theta 0 --prot-zshift 0.0 --prot-footprint box # > POPC-CHOL-PSM_singles.log
+
+WARNING! options.py.layers::
+    NOTE: Resetting Layers -> [2, 1.0, 1.0] (due to shape type bilayer)
+
+WARNING! iopdb.py.readInMols::
+    No CRYST record found in PDB file 'inp/POPC-CHOL-PSM_singles.pdb'
+  - Cell dimensions will be estimated based on bounding box!
+
+Looking for pattern: 'CLI_POPC-CHOL-PSM_singles_POPC,CHL1,PSM*.pdb' =?= CLI_POPC-CHOL-PSM_singles_POPC-CHL1-PSM*.pdb ...
+CONFOUT = CLI_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot1_alpha0_theta0_fpbox.pdb
+SUFFIX = POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot1_alpha0_theta0_fpbox.pdb
+'inp/POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot1_alpha0_theta0_fpbox.pdb.inp.yaml' -> './POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot1_alpha0_theta0_fpbox.pdb.inp.yaml'
+
+> shape -v -y POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot1_alpha0_theta0_fpbox.pdb.inp.yaml # > YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot1_alpha0_theta0_fpbox.pdb.log
+
+WARNING! iopdb.py.readInMols::
+    No CRYST record found in PDB file 'inp/POPC-CHOL-PSM_singles.pdb'
+  - Cell dimensions will be estimated based on bounding box!
+renamed 'POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot1_alpha0_theta0_fpbox.pdb.inp.yaml' -> 'YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot1_alpha0_theta0_fpbox.pdb.inp.yaml'
+
+TEST PASSED
+removed 'CLI_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot1_alpha0_theta0_fpbox.pdb'
+removed 'CLI_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot1_alpha0_theta0_fpbox.pdb.inp.yaml'
+removed 'CLI_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot1_alpha0_theta0_fpbox.pdb.log'
+removed 'CLI_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot1_alpha0_theta0_fpbox.pdb.yaml'
+removed 'YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot1_alpha0_theta0_fpbox.pdb'
+removed 'YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot1_alpha0_theta0_fpbox.pdb.inp.yaml'
+removed 'YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot1_alpha0_theta0_fpbox.pdb.log'
+removed 'YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns10_zs30A_prot1_alpha0_theta0_fpbox.pdb.yaml'
+removed 'CLI_YAML.diff'
+
+> shape -v --dio=inp,. -i POPC-CHOL-PSM_singles.pdb -o CLI_POPC-CHOL-PSM_singles -x .pdb -r POPC,CHL1,PSM -s bilayer --zsep 3 --fracs [0.34,0.33,0.33] --nside 2 --prot inp/peptide.pdb --alpha 0 --theta 90 --prot-zshift 0.0 --prot-lipid-ratio 0.01 --prot-footprint circle # > POPC-CHOL-PSM_singles.log
+
+WARNING! options.py.layers::
+    NOTE: Resetting Layers -> [2, 1.0, 1.0] (due to shape type bilayer)
+
+WARNING! iopdb.py.readInMols::
+    No CRYST record found in PDB file 'inp/POPC-CHOL-PSM_singles.pdb'
+  - Cell dimensions will be estimated based on bounding box!
+
+Looking for pattern: 'CLI_POPC-CHOL-PSM_singles_POPC,CHL1,PSM*.pdb' =?= CLI_POPC-CHOL-PSM_singles_POPC-CHL1-PSM*.pdb ...
+CONFOUT = CLI_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns8_zs30A_prot1_alpha0_theta90_fpcircle.pdb
+SUFFIX = POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns8_zs30A_prot1_alpha0_theta90_fpcircle.pdb
+'inp/POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns8_zs30A_prot1_alpha0_theta90_fpcircle.pdb.inp.yaml' -> './POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns8_zs30A_prot1_alpha0_theta90_fpcircle.pdb.inp.yaml'
+
+> shape -v -y POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns8_zs30A_prot1_alpha0_theta90_fpcircle.pdb.inp.yaml # > YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns8_zs30A_prot1_alpha0_theta90_fpcircle.pdb.log
+
+WARNING! iopdb.py.readInMols::
+    No CRYST record found in PDB file 'inp/POPC-CHOL-PSM_singles.pdb'
+  - Cell dimensions will be estimated based on bounding box!
+renamed 'POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns8_zs30A_prot1_alpha0_theta90_fpcircle.pdb.inp.yaml' -> 'YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns8_zs30A_prot1_alpha0_theta90_fpcircle.pdb.inp.yaml'
+
+TEST PASSED
+removed 'CLI_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns8_zs30A_prot1_alpha0_theta90_fpcircle.pdb'
+removed 'CLI_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns8_zs30A_prot1_alpha0_theta90_fpcircle.pdb.inp.yaml'
+removed 'CLI_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns8_zs30A_prot1_alpha0_theta90_fpcircle.pdb.log'
+removed 'CLI_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns8_zs30A_prot1_alpha0_theta90_fpcircle.pdb.yaml'
+removed 'YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns8_zs30A_prot1_alpha0_theta90_fpcircle.pdb'
+removed 'YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns8_zs30A_prot1_alpha0_theta90_fpcircle.pdb.inp.yaml'
+removed 'YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns8_zs30A_prot1_alpha0_theta90_fpcircle.pdb.log'
+removed 'YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_mi130-70-123-329_mx0-0-0-0_frc34x33x33_bilayer_ns8_zs30A_prot1_alpha0_theta90_fpcircle.pdb.yaml'
+removed 'CLI_YAML.diff'
+
+> shape -v --dio=inp,. -i POPC-POPG_singles.pdb -o CLI_POPC-POPG_singles -x .pdb -r [POPC,POPG] -s monolayer --zsep 2 --fracs [0.75,0.25] # > POPC-POPG_singles.log
+
+WARNING! options.py.layers::
+    NOTE: Resetting Layers -> [2, 1.0, 1.0] (due to shape type monolayer)
+
+WARNING! iopdb.py.readInMols::
+    No CRYST record found in PDB file 'inp/POPC-POPG_singles.pdb'
+  - Cell dimensions will be estimated based on bounding box!
+
+Looking for pattern: 'CLI_POPC-POPG_singles_[POPC,POPG]*.pdb' =?= CLI_POPC-POPG_singles_POPC-POPG*.pdb ...
+CONFOUT = CLI_POPC-POPG_singles_POPC-POPG_frc75x25_monolayer_ns10_zs20A.pdb
+SUFFIX = POPC-POPG_frc75x25_monolayer_ns10_zs20A.pdb
+'inp/POPC-POPG_singles_POPC-POPG_frc75x25_monolayer_ns10_zs20A.pdb.inp.yaml' -> './POPC-POPG_singles_POPC-POPG_frc75x25_monolayer_ns10_zs20A.pdb.inp.yaml'
+
+> shape -v -y POPC-POPG_singles_POPC-POPG_frc75x25_monolayer_ns10_zs20A.pdb.inp.yaml # > YAML_POPC-POPG_singles_POPC-POPG_frc75x25_monolayer_ns10_zs20A.pdb.log
+
+WARNING! iopdb.py.readInMols::
+    No CRYST record found in PDB file 'inp/POPC-POPG_singles.pdb'
+  - Cell dimensions will be estimated based on bounding box!
+renamed 'POPC-POPG_singles_POPC-POPG_frc75x25_monolayer_ns10_zs20A.pdb.inp.yaml' -> 'YAML_POPC-POPG_singles_POPC-POPG_frc75x25_monolayer_ns10_zs20A.pdb.inp.yaml'
+
+TEST PASSED
+removed 'CLI_POPC-POPG_singles_POPC-POPG_frc75x25_monolayer_ns10_zs20A.pdb'
+removed 'CLI_POPC-POPG_singles_POPC-POPG_frc75x25_monolayer_ns10_zs20A.pdb.inp.yaml'
+removed 'CLI_POPC-POPG_singles_POPC-POPG_frc75x25_monolayer_ns10_zs20A.pdb.log'
+removed 'CLI_POPC-POPG_singles_POPC-POPG_frc75x25_monolayer_ns10_zs20A.pdb.yaml'
+removed 'YAML_POPC-POPG_singles_POPC-POPG_frc75x25_monolayer_ns10_zs20A.pdb'
+removed 'YAML_POPC-POPG_singles_POPC-POPG_frc75x25_monolayer_ns10_zs20A.pdb.inp.yaml'
+removed 'YAML_POPC-POPG_singles_POPC-POPG_frc75x25_monolayer_ns10_zs20A.pdb.log'
+removed 'YAML_POPC-POPG_singles_POPC-POPG_frc75x25_monolayer_ns10_zs20A.pdb.yaml'
+removed 'CLI_YAML.diff'
+
+> shape -v --dio=inp,. -i POPE-POPG_singles.pdb -o CLI_POPE-POPG_singles -x .pdb -r POPE,POPG -s bilayer --zsep 3 --fracs [0.75,0.25] # > POPE-POPG_singles.log
+
+WARNING! options.py.layers::
+    NOTE: Resetting Layers -> [2, 1.0, 1.0] (due to shape type bilayer)
+
+WARNING! iopdb.py.readInMols::
+    No CRYST record found in PDB file 'inp/POPE-POPG_singles.pdb'
+  - Cell dimensions will be estimated based on bounding box!
+
+Looking for pattern: 'CLI_POPE-POPG_singles_POPE,POPG*.pdb' =?= CLI_POPE-POPG_singles_POPE-POPG*.pdb ...
+CONFOUT = CLI_POPE-POPG_singles_POPE-POPG_frc75x25_bilayer_ns10_zs30A.pdb
+SUFFIX = POPE-POPG_frc75x25_bilayer_ns10_zs30A.pdb
+'inp/POPE-POPG_singles_POPE-POPG_frc75x25_bilayer_ns10_zs30A.pdb.inp.yaml' -> './POPE-POPG_singles_POPE-POPG_frc75x25_bilayer_ns10_zs30A.pdb.inp.yaml'
+
+> shape -v -y POPE-POPG_singles_POPE-POPG_frc75x25_bilayer_ns10_zs30A.pdb.inp.yaml # > YAML_POPE-POPG_singles_POPE-POPG_frc75x25_bilayer_ns10_zs30A.pdb.log
+
+WARNING! iopdb.py.readInMols::
+    No CRYST record found in PDB file 'inp/POPE-POPG_singles.pdb'
+  - Cell dimensions will be estimated based on bounding box!
+renamed 'POPE-POPG_singles_POPE-POPG_frc75x25_bilayer_ns10_zs30A.pdb.inp.yaml' -> 'YAML_POPE-POPG_singles_POPE-POPG_frc75x25_bilayer_ns10_zs30A.pdb.inp.yaml'
+
+TEST PASSED
+removed 'CLI_POPE-POPG_singles_POPE-POPG_frc75x25_bilayer_ns10_zs30A.pdb'
+removed 'CLI_POPE-POPG_singles_POPE-POPG_frc75x25_bilayer_ns10_zs30A.pdb.inp.yaml'
+removed 'CLI_POPE-POPG_singles_POPE-POPG_frc75x25_bilayer_ns10_zs30A.pdb.log'
+removed 'CLI_POPE-POPG_singles_POPE-POPG_frc75x25_bilayer_ns10_zs30A.pdb.yaml'
+removed 'YAML_POPE-POPG_singles_POPE-POPG_frc75x25_bilayer_ns10_zs30A.pdb'
+removed 'YAML_POPE-POPG_singles_POPE-POPG_frc75x25_bilayer_ns10_zs30A.pdb.inp.yaml'
+removed 'YAML_POPE-POPG_singles_POPE-POPG_frc75x25_bilayer_ns10_zs30A.pdb.log'
+removed 'YAML_POPE-POPG_singles_POPE-POPG_frc75x25_bilayer_ns10_zs30A.pdb.yaml'
+removed 'CLI_YAML.diff'
+
+> shape -v --dio=inp,. -i POPC-CHOL-PSM_singles.pdb -o CLI_POPC-CHOL-PSM_singles -x .pdb -r POPC,CHL1,PSM -s bilayer --zsep 3 --fracs [0.34,0.33,0.33] # > POPC-CHOL-PSM_singles.log
+
+WARNING! options.py.layers::
+    NOTE: Resetting Layers -> [2, 1.0, 1.0] (due to shape type bilayer)
+
+WARNING! iopdb.py.readInMols::
+    No CRYST record found in PDB file 'inp/POPC-CHOL-PSM_singles.pdb'
+  - Cell dimensions will be estimated based on bounding box!
+
+Looking for pattern: 'CLI_POPC-CHOL-PSM_singles_POPC,CHL1,PSM*.pdb' =?= CLI_POPC-CHOL-PSM_singles_POPC-CHL1-PSM*.pdb ...
+CONFOUT = CLI_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_frc34x33x33_bilayer_ns10_zs30A.pdb
+SUFFIX = POPC-CHL1-PSM_frc34x33x33_bilayer_ns10_zs30A.pdb
+'inp/POPC-CHOL-PSM_singles_POPC-CHL1-PSM_frc34x33x33_bilayer_ns10_zs30A.pdb.inp.yaml' -> './POPC-CHOL-PSM_singles_POPC-CHL1-PSM_frc34x33x33_bilayer_ns10_zs30A.pdb.inp.yaml'
+
+> shape -v -y POPC-CHOL-PSM_singles_POPC-CHL1-PSM_frc34x33x33_bilayer_ns10_zs30A.pdb.inp.yaml # > YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_frc34x33x33_bilayer_ns10_zs30A.pdb.log
+
+WARNING! iopdb.py.readInMols::
+    No CRYST record found in PDB file 'inp/POPC-CHOL-PSM_singles.pdb'
+  - Cell dimensions will be estimated based on bounding box!
+renamed 'POPC-CHOL-PSM_singles_POPC-CHL1-PSM_frc34x33x33_bilayer_ns10_zs30A.pdb.inp.yaml' -> 'YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_frc34x33x33_bilayer_ns10_zs30A.pdb.inp.yaml'
+
+TEST PASSED
+removed 'CLI_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_frc34x33x33_bilayer_ns10_zs30A.pdb'
+removed 'CLI_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_frc34x33x33_bilayer_ns10_zs30A.pdb.inp.yaml'
+removed 'CLI_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_frc34x33x33_bilayer_ns10_zs30A.pdb.log'
+removed 'CLI_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_frc34x33x33_bilayer_ns10_zs30A.pdb.yaml'
+removed 'YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_frc34x33x33_bilayer_ns10_zs30A.pdb'
+removed 'YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_frc34x33x33_bilayer_ns10_zs30A.pdb.inp.yaml'
+removed 'YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_frc34x33x33_bilayer_ns10_zs30A.pdb.log'
+removed 'YAML_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_frc34x33x33_bilayer_ns10_zs30A.pdb.yaml'
+removed 'CLI_YAML.diff'
+
+> shape -v --dio=inp,. -i POPC-PSM-CHL1-POPE-POPG_singles.pdb -o CLI_POPC-PSM-CHL1-POPE-POPG_singles -x .pdb -r POPC,PSM,CHL1,POPE,POPG -s bilayer --zsep 3 --fracs [[0.34,0.33,0.33,0.0,0.0],[0.0,0.0,0.17,0.66,0.17]] # > POPC-PSM-CHL1-POPE-POPG_singles.log
+
+WARNING! options.py.layers::
+    NOTE: Resetting Layers -> [2, 1.0, 1.0] (due to shape type bilayer)
+
+WARNING! iopdb.py.readInMols::
+    No CRYST record found in PDB file 'inp/POPC-PSM-CHL1-POPE-POPG_singles.pdb'
+  - Cell dimensions will be estimated based on bounding box!
+
+Looking for pattern: 'CLI_POPC-PSM-CHL1-POPE-POPG_singles_POPC,PSM,CHL1,POPE,POPG*.pdb' =?= CLI_POPC-PSM-CHL1-POPE-POPG_singles_POPC-PSM-CHL1-POPE-POPG*.pdb ...
+CONFOUT = CLI_POPC-PSM-CHL1-POPE-POPG_singles_POPC-PSM-CHL1-POPE-POPG_frc34x33x33x0x0-0x0x17x66x17_bilayer_ns10_zs30A.pdb
+SUFFIX = POPC-PSM-CHL1-POPE-POPG_frc34x33x33x0x0-0x0x17x66x17_bilayer_ns10_zs30A.pdb
+'inp/POPC-PSM-CHL1-POPE-POPG_singles_POPC-PSM-CHL1-POPE-POPG_frc34x33x33x0x0-0x0x17x66x17_bilayer_ns10_zs30A.pdb.inp.yaml' -> './POPC-PSM-CHL1-POPE-POPG_singles_POPC-PSM-CHL1-POPE-POPG_frc34x33x33x0x0-0x0x17x66x17_bilayer_ns10_zs30A.pdb.inp.yaml'
+
+> shape -v -y POPC-PSM-CHL1-POPE-POPG_singles_POPC-PSM-CHL1-POPE-POPG_frc34x33x33x0x0-0x0x17x66x17_bilayer_ns10_zs30A.pdb.inp.yaml # > YAML_POPC-PSM-CHL1-POPE-POPG_singles_POPC-PSM-CHL1-POPE-POPG_frc34x33x33x0x0-0x0x17x66x17_bilayer_ns10_zs30A.pdb.log
+
+WARNING! iopdb.py.readInMols::
+    No CRYST record found in PDB file 'inp/POPC-PSM-CHL1-POPE-POPG_singles.pdb'
+  - Cell dimensions will be estimated based on bounding box!
+renamed 'POPC-PSM-CHL1-POPE-POPG_singles_POPC-PSM-CHL1-POPE-POPG_frc34x33x33x0x0-0x0x17x66x17_bilayer_ns10_zs30A.pdb.inp.yaml' -> 'YAML_POPC-PSM-CHL1-POPE-POPG_singles_POPC-PSM-CHL1-POPE-POPG_frc34x33x33x0x0-0x0x17x66x17_bilayer_ns10_zs30A.pdb.inp.yaml'
+
+TEST PASSED
+removed 'CLI_POPC-PSM-CHL1-POPE-POPG_singles_POPC-PSM-CHL1-POPE-POPG_frc34x33x33x0x0-0x0x17x66x17_bilayer_ns10_zs30A.pdb'
+removed 'CLI_POPC-PSM-CHL1-POPE-POPG_singles_POPC-PSM-CHL1-POPE-POPG_frc34x33x33x0x0-0x0x17x66x17_bilayer_ns10_zs30A.pdb.inp.yaml'
+removed 'CLI_POPC-PSM-CHL1-POPE-POPG_singles_POPC-PSM-CHL1-POPE-POPG_frc34x33x33x0x0-0x0x17x66x17_bilayer_ns10_zs30A.pdb.log'
+removed 'CLI_POPC-PSM-CHL1-POPE-POPG_singles_POPC-PSM-CHL1-POPE-POPG_frc34x33x33x0x0-0x0x17x66x17_bilayer_ns10_zs30A.pdb.yaml'
+removed 'YAML_POPC-PSM-CHL1-POPE-POPG_singles_POPC-PSM-CHL1-POPE-POPG_frc34x33x33x0x0-0x0x17x66x17_bilayer_ns10_zs30A.pdb'
+removed 'YAML_POPC-PSM-CHL1-POPE-POPG_singles_POPC-PSM-CHL1-POPE-POPG_frc34x33x33x0x0-0x0x17x66x17_bilayer_ns10_zs30A.pdb.inp.yaml'
+removed 'YAML_POPC-PSM-CHL1-POPE-POPG_singles_POPC-PSM-CHL1-POPE-POPG_frc34x33x33x0x0-0x0x17x66x17_bilayer_ns10_zs30A.pdb.log'
+removed 'YAML_POPC-PSM-CHL1-POPE-POPG_singles_POPC-PSM-CHL1-POPE-POPG_frc34x33x33x0x0-0x0x17x66x17_bilayer_ns10_zs30A.pdb.yaml'
+removed 'CLI_YAML.diff'
+In NAMD : found subdir 'fails' - FAILED...
+In NAMD : contents of './fails' (failed outputs moved here):
+total 3120
+drwxrwxr-x 2 avb7119 avb7119    4096 Oct  8 16:42 .
+drwxr-xr-x 7 avb7119 users      4096 Oct  8 16:43 ..
+-rw-rw-r-- 1 avb7119 avb7119     167 Oct  8 16:42 namd-setup-psf.log
+-rw-rw-r-- 1 avb7119 avb7119 3179614 Oct  8 16:42 YAML_POPC_single_POPC_bilayer_ns10_zs0A_solvated.pdb

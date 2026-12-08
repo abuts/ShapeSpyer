@@ -1,5 +1,6 @@
 import pytest
-#from shapes.cgmap.convert_mapping import MartiniMappingConverter
+
+# from shapes.cgmap.convert_mapping import MartiniMappingConverter
 from shapes.cgmap.martini_converter import MartiniMapConverter
 from shapes.ioports.iotop import ITPTopology
 
@@ -12,7 +13,7 @@ def test_parse_map_str(sample_map_content):
 
 def test_parse_map_str_invalid_content():
     converter = MartiniMapConverter()
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match="empty"):
         converter.parse_map_str("")  # Empty content
 
 
@@ -22,10 +23,6 @@ def test_update_from_itp(sample_map_content, sample_itp_file):
 
     itp_topology = ITPTopology(str(sample_itp_file), "r")
     converter.update_from_itp(itp_topology)
-
-    # Debugging: Print bead information
-    for bead in converter.beads:
-        print(f"Bead: {bead}")
 
     # Assert that the bead types are updated correctly
     assert converter.beads[0]["type"] == "SO4"
@@ -38,7 +35,7 @@ def test_update_from_itp_invalid_topology(sample_map_content):
     converter = MartiniMapConverter()
     converter.parse_map_str(sample_map_content)
 
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match="Topology object"):
         converter.update_from_itp(None)  # Invalid ITPTopology
 
 
@@ -165,23 +162,21 @@ charmm27 charmm36
 
 
 def test_update_from_itp_missing_bead(sample_map_content, sample_itp_file):
-    from pprint import pprint
     converter = MartiniMapConverter()
     converter.parse_map_str(sample_map_content)
 
-    # Modify the ITP topology to remove a bead
+    # Modify the ITP topology to remove bead "C3" (index 3)
     itp_topology = ITPTopology(str(sample_itp_file), "r")
-    #pprint(f"{itp_topology.beads}")
-    #bead_names = {bead["name"]: bead for bead in itp_topology.beads}
     del itp_topology.beads[3]
-    #del itp_topology.beads["OS3"]
 
     converter.update_from_itp(itp_topology)
 
-    # Ensure that the missing bead is handled correctly
-    for bead in converter.beads:
-        if bead["name"] == "OS3":
-            assert bead["type"] == ""  # Type should be empty as it was not found in ITP
+    # Ensure that the missing bead keeps empty type while present beads update
+    beads_by_name = {bead["name"]: bead for bead in converter.beads}
+    assert beads_by_name["C3"]["type"] == ""
+    assert beads_by_name["SO4"]["type"] == "SO4"
+    assert beads_by_name["C1"]["type"] == "CH2"
+    assert beads_by_name["C2"]["type"] == "CH2"
 
 
 def test_to_dict_updated_data(sample_map_content, sample_itp_file):

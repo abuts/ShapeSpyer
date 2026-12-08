@@ -750,6 +750,7 @@ class Molecule(AtomSet):
                     logger.warning(
                         f"Vector diff upon rotation ({i}) = {diff}"
                     )
+            self.items[i].setRvec(list(vec2))
             # find the max deviation from the OX axis
             pox2 = vec2[1] ** 2 + vec2[2] ** 2
             if pox2 - pmax > TINY:
@@ -759,17 +760,19 @@ class Molecule(AtomSet):
         if verbose:
             logger.debug(f"Vmax = {vmax}; Pmax = {sqrt(pmax)}")
         if is_flatxz:
-            # cos & sin of rotation angle towards OZ, to reorient the molecule 
-            # as flat in the XZ plane as possible
-            cmax = dot(vmax, [0.0, 0.0, 1.0]) / norm(vmax)
-            smax = sqrt(1.0 - cmax**2)
+            vnorm = norm(vmax)
+            if vnorm <= TINY:
+                return
+            # proper rotation (det = +1) around OX so vmax aligns with +OZ
+            cmax = vmax[2] / vnorm
+            smax = vmax[1] / vnorm
             rotM = array(
-                [[1.0, 0.0, 0.0], [0.0, cmax, smax], [0.0, smax, -cmax]]
+                [[1.0, 0.0, 0.0], [0.0, cmax, smax], [0.0, -smax, cmax]]
             )
             # rotate molecule so its bone vector is aligned to OX-axis
             # while maximising its 'thickness' in XZ plane
             for i in range(matms):
-                vec1 = self.items[i].getRvec() - vorg
+                vec1 = self.items[i].getRvec()
                 vec2 = dot(rotM, vec1.arr3())
                 if verbose:
                     # check the norm of the rotated vector for consistency
@@ -2449,7 +2452,6 @@ class Molecule(AtomSet):
             bondsB = []
             batoms = []
             banums = []
-            baindx = -1
             if ia > 0:
                 for ib in range(ia):
                     iab = ia - ib - 1
@@ -2467,21 +2469,19 @@ class Molecule(AtomSet):
                             elif atomStyle == 1:
                                 bndAtm += abname + str(iab + 1)
                         if abname in batoms:
-                            banums[baindx] += 1
+                            banums[batoms.index(abname)] += 1
                         else:
                             batoms.append(abname)
                             banums.append(1)
-                            baindx += 1
             if ia < len(self.bonesTop):
                 bondList = [bond[0] for bond in atom["bonds"]]
                 for iab in bondList:
                     abname = self.bonesTop[iab]["element"]
                     if abname in batoms:
-                        banums[baindx] += 1
+                        banums[batoms.index(abname)] += 1
                     else:
                         batoms.append(abname)
                         banums.append(1)
-                        baindx += 1
             for iab in range(len(batoms)):
                 bndEnv += "^" + batoms[iab]
                 if banums[iab] > 1:
@@ -2660,7 +2660,9 @@ class Molecule(AtomSet):
             atype = atom["element"]
             aname = atom["name"]
             if atomStyle == 2:
-                aname = re.match(r"([A-Z]+)\d", aname).group()
+                match = re.match(r"([A-Za-z]+)\d", aname)
+                if match is not None:
+                    aname = match.group()
 
             # mbonds = 1
             angMean = 0.0  # 109.5  # default (tetrahedral geometry)
@@ -2975,11 +2977,15 @@ class Molecule(AtomSet):
             if os.path.isfile(yamlName):
                 logger.info(f"File '{yamlName}' exists - overwriting!..")
 
-            with open(yamlName, "w") as yamlFile:
+            with open(yamlName, "w", encoding="utf-8") as yamlFile:
                 # topol = [ dict(atom=atop['name'], props=atop) for atop in self.topology ]
                 topol = [
                     dict(
-                        atom=re.match(r"([A-Z]+)\d", atop["name"]).group(),
+                        atom=(
+                            m.group()
+                            if (m := re.match(r"([A-Za-z]+)\d", atop["name"])) is not None
+                            else atop["name"]
+                        ),
                         props=atop,
                     )
                     for atop in self.topology

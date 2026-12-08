@@ -111,6 +111,7 @@ class Chemistry(object):
                     Br = dict( name = 'Bromine',    valency = (-1,),   mau=79.904, rvdw = 1.85, r=4, c=7 ),
                     Kr = dict( name = 'Krypton',    valency = (0,),    mau=83.798, rvdw = 2.02, r=4, c=8 ),
                     Ag = dict( name = 'Silver',     valency = (0,),    mau=107.87, rvdw = 1.72, r=5, c=47 ),
+                    I  = dict( name = 'Iodine',     valency = (-1,),   mau=126.90, rvdw = 1.98, r=5, c=7 ),
                     Au = dict( name = 'Gold',       valency = (0,),    mau=196.97, rvdw = 1.66, r=4, c=79 )
                     # = dict( name = '', valency= 0, mau=, rvdw = 1.0, r=4, c=22 ),
                     # = dict( name = '', valency= 0, mau=, rvdw = 1.0, r=4, c=22 ),
@@ -253,20 +254,22 @@ class Chemistry(object):
         # Add other components as needed
     }
 
+    @staticmethod
     def getElement(aname: str = '') -> str | None:
         """
         **Checks** if the input string `aname` corresponds to an element in the periodic table
         based on the first two letters in the atom name (see shapes.basics.mendeleyev.Chemistry)
         """
-        atype = aname
+        atype = aname.strip()
         if len(atype) > 1:
             atype = atype[0:2].capitalize()
             if atype not in Chemistry.etypes:
                 atype = atype[0]
+        elif len(atype) == 1:
+            atype = atype.upper()
         if atype in Chemistry.etypes:
             return atype
-        else:
-            return None
+        return None
     # end of isElement()
 
 # end of class Chemistry(object)

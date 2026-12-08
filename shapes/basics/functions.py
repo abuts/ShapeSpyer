@@ -100,20 +100,15 @@ def pbc_all(dvec, box):
             if len(box) == 3:
                 # logger.debug(f'Box = {box} is a vector => using pbc_rect()')
                 return pbc_rect(dvec, box)
-            else:
-                logger.error(
-                    f"Box = {box} does not qualify as either scalar or 3D vector "
-                    f"- FULL STOP!!!"
-                )
-                sys.exit(1)
+            err_msg = f"Box = {box} does not qualify as either scalar or 3D vector"
+            logger.error(err_msg)
+            raise ValueError(err_msg)
         else:
             # logger.info(f'Box = {box} is a scalar => using pbc_cube()')
             return pbc_cube(dvec, box)
-    else:
-        logger.error(
-            f"dVec = {dvec} does not qualify as 3D vector - FULL STOP!!!"
-        )
-        sys.exit(1)
+    err_msg = f"dVec = {dvec} does not qualify as 3D vector"
+    logger.error(err_msg)
+    raise ValueError(err_msg)
 
 
 def pbc(dvec, box):
@@ -166,7 +161,7 @@ def pbc_dim(crd: float, box: float) -> float:
 def get_mins(axyz):
     vmin = [0.0, 0.0, 0.0]
     imin = [-1, -1, -1]
-    if axyz:
+    if len(axyz) > 0:
         mini = []
         vmin[0] = min(axyz, key=lambda x: x[0])[0]
         mini.append([i for i, xxx in enumerate(axyz) if vmin[0] == xxx[0]])
@@ -195,7 +190,7 @@ def get_mins(axyz):
 def get_maxs(axyz):
     vmax = [0.0, 0.0, 0.0]  # [-HUGE,-HUGE,-HUGE]
     imax = [-1, -1, -1]
-    if axyz:
+    if len(axyz) > 0:
         maxi = []
         vmax[0] = max(axyz, key=lambda x: x[0])[0]
         maxi.append([i for i, xxx in enumerate(axyz) if vmax[0] == xxx[0]])

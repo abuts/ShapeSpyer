@@ -24,26 +24,35 @@ from capture_baselines import (
 )
 
 
-def _assert_portable(value: object, context: str) -> None:
+def assert_portable(value: object, context: str) -> None:
     """Reject serialized paths that expose a developer's environment."""
     if isinstance(value, dict):
         for key, item in value.items():
-            _assert_portable(key, context)
-            _assert_portable(item, context)
+            assert_portable(key, context)
+            assert_portable(item, context)
     elif isinstance(value, list):
         for item in value:
-            _assert_portable(item, context)
+            assert_portable(item, context)
     elif isinstance(value, str):
         assert "/home/" not in value, context
         assert "/Users/" not in value, context
-        assert not (len(value) > 2 and value[1:3] == ":\\\\"), context
+        assert not (
+            len(value) > 2
+            and value[0].isalpha()
+            and value[1] == ":"
+            and value[2] in {"\\", "/"}
+        ), context
 
 
-def _resolve_within(base: Path, relative: str, boundary: Path) -> Path:
+def resolve_within(base: Path, relative: str, boundary: Path) -> Path:
     """Resolve a manifest path and ensure it remains within its boundary."""
     resolved = (base / relative).resolve()
     assert resolved.is_relative_to(boundary.resolve()), relative
     return resolved
+
+
+_assert_portable = assert_portable
+_resolve_within = resolve_within
 
 
 def lipid_profile_content(path: Path) -> list[str]:

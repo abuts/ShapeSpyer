@@ -192,6 +192,15 @@ class Job:
             self._register_published()
         self._take_in()
 
+    def _append_console_text(self, text: str) -> None:
+        """Append decoded program output to console rows under the job lock."""
+        with self._lock:
+            *done, row = (self._console_row + text).split("\n")
+            self._console.extend(line.rstrip("\r").rpartition("\r")[2] for line in done)
+            # A console shows only the text after the last \r; a trailing one
+            # stays, as it may begin a \r\n
+            self._console_row = row[row.rfind("\r", 0, len(row) - 1) + 1:]
+
     def run_program(
         self,
         *command: str | Path,
@@ -242,16 +251,11 @@ class Job:
                 while data:
                     log.write(data)
                     log.flush()
-                    text = decoder.decode(data)
-                    with self._lock:
-                        *done, row = (self._console_row + text).split("\n")
-                        self._console.extend(
-                            line.rstrip("\r").rpartition("\r")[2] for line in done
-                        )
-                        # A console shows only the text after the last \r; a trailing one
-                        # stays, as it may begin a \r\n
-                        self._console_row = row[row.rfind("\r", 0, len(row) - 1) + 1:]
+                    self._append_console_text(decoder.decode(data))
                     data = process.stdout.read1(65536)
+            tail_text = decoder.decode(b"", final=True)
+            if tail_text:
+                self._append_console_text(tail_text)
             code = process.wait()
         except BaseException:
             self._kill_family(process.pid)
@@ -292,15 +296,20 @@ class Job:
         if not self._background:
             return function(**kwargs)
         context = multiprocessing.get_context("spawn")
-        receiver, sender = context.Pipe(duplex=False)
         with self._lock:
             if self._stopping:
                 err_msg = f"Cancelled before {function.__qualname__}"
                 raise RuntimeError(err_msg)
-            child = context.Process(
-                target=Job._child_main, args=(sender, self._log, function, kwargs)
-            )
-            child.start()
+            receiver, sender = context.Pipe(duplex=False)
+            try:
+                child = context.Process(
+                    target=Job._child_main, args=(sender, self._log, function, kwargs)
+                )
+                child.start()
+            except BaseException:
+                sender.close()
+                receiver.close()
+                raise
             self._process = child
         sender.close()
         try:
@@ -368,14 +377,16 @@ class Job:
         self._register_published()
         if alive:
             return True
-        if not self._ended:
+        with self._lock:
+            if self._ended or self._stopping:
+                return False
             self._ended = True
-            atexit.unregister(self.cancel)
-            if self._error is None:
-                try:
-                    self._take_in()
-                except (OSError, ValueError) as err:
-                    self._error = f"The outputs couldn't be taken in: {err}"
+        atexit.unregister(self.cancel)
+        if self._error is None:
+            try:
+                self._take_in()
+            except (OSError, ValueError) as err:
+                self._error = f"The outputs couldn't be taken in: {err}"
         return False
 
     def cancel(self) -> None:
@@ -384,16 +395,19 @@ class Job:
         The scratch goes; the log, the asset's earlier files and what the work has
         published stay. Without a live work, nothing happens.
         """
-        if not self.locked() or self._thread is None:
-            return
         with self._lock:
+            if self._ended or self._thread is None or not self._thread.is_alive():
+                return
             self._stopping = True
             process = self._process
         if process is not None and process.pid is not None:
             self._kill_family(process.pid)
         self._thread.join()
-        self._ended = True
-        self._error = "Cancelled"
+        with self._lock:
+            if self._ended:
+                return
+            self._ended = True
+            self._error = "Cancelled"
         atexit.unregister(self.cancel)
         self._register_published()
         AppFileManager().delete_dir(self._scratch)
@@ -465,7 +479,7 @@ class Job:
         )
         try:
             result = (True, function(**kwargs))
-        except Exception as err:
+        except (Exception, SystemExit) as err:
             logger.exception(f"{function.__qualname__} failed")
             result = (False, str(err) or type(err).__name__)
         sender.send(result)
@@ -668,14 +682,26 @@ class Gromacs:
             The new residue name.
         atom_names : dict[str, str]
             New atom names by old name; atoms not listed keep theirs.
+
+        Raises
+        ------
+        ValueError
+            If *new* or any target atom name exceeds 5 characters.
         """
+        if len(new) > 5:
+            err_msg = f"Residue name {new!r} exceeds 5 characters for .gro format"
+            raise ValueError(err_msg)
         lines = gro.read_text(encoding="utf-8").splitlines(keepends=True)
         for index in range(2, 2 + int(lines[1])):
             line = lines[index]
             if line[5:10].strip() != old:
                 continue
             atom = line[10:15].strip()
-            lines[index] = f"{line[:5]}{new:<5}{atom_names.get(atom, atom):>5}{line[15:]}"
+            new_atom = atom_names.get(atom, atom)
+            if len(new_atom) > 5:
+                err_msg = f"Atom name {new_atom!r} exceeds 5 characters for .gro format"
+                raise ValueError(err_msg)
+            lines[index] = f"{line[:5]}{new:<5}{new_atom:>5}{line[15:]}"
         gro.write_text("".join(lines), encoding="utf-8")
 
     @staticmethod

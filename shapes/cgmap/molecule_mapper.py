@@ -400,7 +400,9 @@ class MoleculeMapper:
         if res_name:
             if res_name not in self.residues:
                 return tuple()
-            return tuple({bead["name"] for bead in self.residues[res_name].get("beads", [])})
+            return tuple(
+                dict.fromkeys(bead["name"] for bead in self.residues[res_name].get("beads", []))
+            )
         else:
             names = []
             for res_data in self.residues.values():

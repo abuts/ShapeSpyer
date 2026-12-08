@@ -81,6 +81,13 @@ class Index:
         downloader : Callable[..., Any] | None, default=None
             Pooch downloader used for the index file and the asset files. None takes
             ``pooch.HTTPDownloader``.
+
+        Raises
+        ------
+        ValueError
+            If the existing index file is not valid YAML.
+        TypeError
+            If the existing index file holds a non-mapping value.
         """
         self._index: dict[str, list[AssetRecord]] = {}
         self._downloader: Callable[..., Any] = (
@@ -109,10 +116,20 @@ class Index:
         try:
             with self.full_path.open("r", encoding="utf-8") as fstream:
                 index = yaml.safe_load(fstream)
-                if index is not None:
-                    self._index = index
         except FileNotFoundError:
             logger.warning(f"Index file {self.full_path} not found, using empty index")
+        except (yaml.YAMLError, UnicodeDecodeError) as err:
+            err_msg = f"Index file {self.full_path} is not valid YAML"
+            raise ValueError(err_msg) from err
+        else:
+            if index is not None:
+                if not isinstance(index, dict):
+                    err_msg = (
+                        f"Index file {self.full_path} holds a {type(index).__name__},"
+                        " a mapping is expected"
+                    )
+                    raise TypeError(err_msg)
+                self._index = index
 
     @staticmethod
     def _is_index_file(path: Path) -> bool:
@@ -240,9 +257,20 @@ class Index:
         -------
         AssetRecord
             A copy of the record, its ``remote`` replaced by the cached ``paths``.
+        Raises
+        ------
+        ValueError
+            If a remote ``fname`` is absolute or escapes *asset_dir*.
         """
         new_paths: list[Path] = []
+        resolved_dir = asset_dir.resolve()
         for path in asset["remote"]:
+            fname = Path(path["fname"])
+            if fname.is_absolute() or not (resolved_dir / fname).resolve().is_relative_to(
+                resolved_dir
+            ):
+                err_msg = f"Remote asset filename {path['fname']!r} escapes {asset_dir}"
+                raise ValueError(err_msg)
             pooch.retrieve(
                 url=path["url"],
                 known_hash=path["hash"],
@@ -250,7 +278,7 @@ class Index:
                 path=asset_dir,
                 downloader=self._downloader,
             )
-            new_paths.append(asset_dir / path["fname"])
+            new_paths.append(asset_dir / fname)
 
         new_local_item = deepcopy(asset)
         del new_local_item["remote"]
@@ -365,7 +393,19 @@ class Library:
         -------
         Path
             ``<asset_type>/<name>/`` in the library directory.
+
+        Raises
+        ------
+        ValueError
+            If *asset_type* or *name* traverses outside the library directory.
         """
+        base = self.path.resolve()
+        target = (base / asset_type / name).resolve()
+        if Path(asset_type).is_absolute() or Path(name).is_absolute() or not target.is_relative_to(
+            base
+        ):
+            err_msg = f"Invalid library entry path for {asset_type!r} / {name!r}"
+            raise ValueError(err_msg)
         return self.path / asset_type / name
 
     def has_entry(self, asset_type: str, name: str) -> bool:
@@ -642,11 +682,14 @@ class Library:
             first. A directory that holds no record is left out, whether it was indexed
             or found in the default projects directory.
         """
-        project_dirs = [Path(item) for item in self._read_project_index()]
+        project_dirs = [Path(item).resolve() for item in self._read_project_index()]
 
-        for item in sorted(AppFileManager().projects_path.iterdir()):
-            if item.resolve() not in project_dirs:
-                project_dirs.append(item.resolve())
+        projects_path = AppFileManager().projects_path
+        if projects_path.is_dir():
+            for item in sorted(projects_path.iterdir()):
+                resolved = item.resolve()
+                if resolved not in project_dirs:
+                    project_dirs.append(resolved)
 
         saved_times = ((item, last_saved(item)) for item in project_dirs)
         projects = [(item, saved) for item, saved in saved_times if saved is not None]
@@ -737,8 +780,13 @@ class Library:
         if not index_path.is_file():
             return []
         with index_path.open("r", encoding="utf-8") as fstream:
-            project_index = list(yaml.safe_load(fstream) or [])
-        return [item for item in project_index if (Path(item) / SER_DATA_FILE_NAME).is_file()]
+            raw_index = yaml.safe_load(fstream)
+        if raw_index is None:
+            return []
+        if not isinstance(raw_index, list):
+            logger.warning(f"Project index {index_path} is not a list; ignoring it")
+            return []
+        return [item for item in raw_index if (Path(item) / SER_DATA_FILE_NAME).is_file()]
 
     @staticmethod
     def _write_project_index(project_index: Iterable[str]) -> None:

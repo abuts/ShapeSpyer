@@ -811,6 +811,9 @@ class MoleculeSet(object):
         from scipy.spatial import cKDTree as KDTree
         # stime = time.time()
         norg = self.nitems
+        if norg == 0:
+            self.neibours = []
+            return []
         vecs = [ mol.getRvec().arr3() for mol in self.items ]
         vecs, vmap = self.imagesVec3(np.array(vecs), box, dmax)
         vecs = np.vstack(vecs)
@@ -825,53 +828,35 @@ class MoleculeSet(object):
         # ssd_dnnb = []
         # kdt_rnnb = []
         # mnbr = []
-        kdt_rnnb = [ [] for i in range(self.nitems) ]
-        mnbr = [ [] for i in range(self.nitems) ]
-        # split the main loop into molecule batches
-        # to be able to report the progress in the terminal.
-        # if redirecting into a log file, remove `\r` at the end of lines
-        # as follows: `sed -i 's/\r/\n/g' log_file`
-        nrep = 100
-        loop = int(norg / nrep) + 1
+        kdt_rnnb = [[] for _ in range(norg)]
+        mnbr = [[] for _ in range(norg)]
+        all_rnnb = tree.query_ball_point(vecs[:norg], dmax, workers=4)
         ltime = time.time()
-        il = 0
-        k  = 0
-        while il < loop:
-            if il == 10:
-                il = 1
-                nrep *= 10
-                loop = int(norg / nrep) + 1
-            jrem = norg - il * nrep
-            if jrem > nrep:
-                jrem = nrep
-            for j in range(jrem):
-                k = il * nrep + j
-                rnnb = tree.query_ball_point(vecs[k], dmax, workers=4)
-                dnnb = distSSD(vecs[k], vecs[rnnb])
-                rnnb = [ int(idx) if idx < norg else vmap[str(int(idx))]
-                         for idx, dst in sorted(zip(rnnb, dnnb),
-                                           key=lambda pair: pair[1])[:nmax] ]
-                kdt_rnnb[k].extend(rnnb)
-                mnbr[k].extend([ int(idx) for idx in rnnb if int(idx) != k ])
-                # kdt_rnnb.append(rnnb)
-                # mnnb = rnnb[:]
-                # mnnb.pop(mnnb.index(k))
-                # mnbr.append(mnnb)
-                # if k < 6:  # or k > norg - 6:
-                #     logger.debug(f"rnnb: {kdt_rnnb[k]}")
-                #     logger.debug(f"mnnb: {mnbr[k]}")
-                #     logger.debug(f"dnnb: {sorted(dnnb)[:nmax]}")
-            secs = time.time() - ltime
-            esec = secs * float(norg) / float(k + 1)
-            logger.debug(f"{k + 1} / {norg} = {100.0 * float(k + 1) / float(norg):.3f} "
-                         f"% done in {sec2hms(secs)} -> total time: {sec2hms(esec)}")
-            il += 1
+        nrep = 100
+        for k in range(norg):
+            rnnb = all_rnnb[k]
+            dnnb = distSSD(vecs[k], vecs[rnnb])
+            rnnb = [
+                int(idx) if idx < norg else vmap[str(int(idx))]
+                for idx, _dst in sorted(zip(rnnb, dnnb), key=lambda pair: pair[1])[:nmax]
+            ]
+            kdt_rnnb[k].extend(rnnb)
+            mnbr[k].extend(int(idx) for idx in rnnb if int(idx) != k)
+            if (k + 1) % nrep == 0 or (k + 1) == norg:
+                if (k + 1) >= nrep * 10:
+                    nrep *= 10
+                secs = time.time() - ltime
+                esec = secs * float(norg) / float(k + 1)
+                logger.debug(
+                    f"{k + 1} / {norg} = {100.0 * float(k + 1) / float(norg):.3f} "
+                    f"% done in {sec2hms(secs)} -> total time: {sec2hms(esec)}"
+                )
         # AB: kdt_rnnb neighbours include self!
         self.neibours = mnbr  # proper neighbour-lists (excluding self!)
         # AB: uncomment the next line to collect pairwise distances
         # self.dnnbs = ssd_dnnb
         # AB: collect stats
-        nnbrs = [len(nbr) for nbr in mnbr]
+        nnbrs = [len(nbr) for nbr in mnbr] or [0]
         # nnbrs0 = [len(nbr) for nbr in mnbr if len(nbr)==0]
         minnbs = min(nnbrs)
         cminnb = nnbrs.count(minnbs)
@@ -937,6 +922,9 @@ class MoleculeSet(object):
         from shapes.basics.functions import rnn, knn
         stime = time.time()
         norg = self.nitems
+        if norg == 0:
+            self.neibours = []
+            return []
         vecs = [ mol.getRvec().arr3() for mol in self.items ]
         vecs, vmap = self.imagesVec3(np.array(vecs), box, dmax)
         vecs = np.vstack(vecs)

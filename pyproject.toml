@@ -87,7 +87,7 @@ gmx-ana-solvation = "scripts.bash_cli:gmx_ana_solvation"
 gmx-center-cluster = "scripts.bash_cli:gmx_center_cluster"
 gmx-equilibrate = "scripts.bash_cli:gmx_equilibrate"
 gmx-posres-gro = "scripts.bash_cli:gmx_posres_gro"
-gmx-run-for = "scripts.bash_cli:gmx_equilibrate"
+gmx-run-for = "scripts.bash_cli:gmx_run_for"
 gmx-setup-equil = "scripts.bash_cli:gmx_setup_equil"
 gmx-setup-multi = "scripts.bash_cli:gmx_setup_multi"
 namd-bilayer-calculate-ndens-sld = "scripts.namd_bilayer_calculate_ndens_sld:main"
@@ -224,16 +224,11 @@ exclude = [
   "shapes/basics/help.py",
   "shapes/basics/input.py",
   "shapes/basics/mendeleyev.py",
-  "shapes/basics/options.py",
   "shapes/basics/utils.py",
-  "shapes/cgmap/**",
   "shapes/designs/**",
   "shapes/ioports/**",
-  "shapes/models/**",
   "shapes/stage/**",
   #"shapes/project/**",
-  "tests/CG/**",
-  "tests/shapes_unit_tests/**",
   "bench/**",
 ]
 
@@ -288,6 +283,29 @@ ignore = [
 "shapes/project/**" = [
   "S404", # https://docs.astral.sh/ruff/rules/suspicious-subprocess-import/
   "S603", # https://docs.astral.sh/ruff/rules/subprocess-without-shell-equals-true/
+]
+# Gradual Ruff adoption: newly uplifted packages enforce core correctness/security/style
+# rules while preserving legacy stylistic exceptions documented per package.
+"shapes/basics/options.py" = [
+  "PLR0915", # https://docs.astral.sh/ruff/rules/too-many-statements/
+]
+"shapes/models/**" = [
+  "A001", "A002", "ANN", "B904", "C408", "C419", "C901", "DOC501", "E201", "E202", "E221", "E225",
+  "E226", "E231", "E251", "E261", "E265", "E271", "E272", "E302", "E501", "E711", "EM101", "EM102",
+  "F401", "F541", "F841", "FBT002", "FIX002", "FURB", "I001", "LOG", "N", "PERF", "PLR", "PLW",
+  "RUF", "SIM", "TD002", "TD003", "TRY", "UP", "W",
+]
+"shapes/cgmap/**" = [
+  "A001", "A002", "ANN", "ARG", "B007", "B904", "B905", "BLE001", "C408", "C419", "C901", "DOC501",
+  "E116", "E201", "E202", "E225", "E226", "E231", "E251", "E261", "E265", "E302", "E303", "E501",
+  "E711", "EM101", "EM102", "ERA", "F401", "F841", "FBT002", "FIX002", "FLY002", "FURB", "I001",
+  "N", "PERF", "PLC", "PLR", "PLW", "PT", "RET", "RUF", "S", "SIM", "SLF", "T201", "TC001", "TD002",
+  "TD003", "TRY", "UP", "W",
+]
+"tests/shapes_unit_tests/**" = [
+  "ARG", "B", "BLE", "C4", "E", "EM", "F401", "F541", "F841", "FBT", "FIX", "FLY002", "FURB",
+  "I001", "ISC", "N", "PERF", "PIE", "PLC", "PLR", "PLW", "PT", "RET", "RUF", "S", "SIM", "T201",
+  "TC001", "TD", "TRY", "UP", "W",
 ]
 
 [tool.pydoclint]

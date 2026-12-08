@@ -501,20 +501,25 @@ def compute_element_slds_from_ndens(
         return
 
     # element inference from atom name using Chemistry.ecsl keys
-    EC_ELEMS = set(Chemistry.ecsl.keys())  # canonical element symbols, e.g., 'H','C','Na','Cl'
-    def infer_element(atom_name):
+    EC_ELEMS = set(Chemistry.ecsl.keys())  # canonical element symbols, e.g., 'H','C','N','O','P','S','D'
+    ETABLE_ELEMS = set(Chemistry.etable.keys())
+    def infer_element(atom_name, resname=""):
         # strip digits and punctuation suffixes
         raw = "".join(ch for ch in atom_name.strip() if ch.isalpha()) # get only letters
         if not raw:
             return atom_name[:1].upper()  # fallback
-        # try 2-letter then 1-letter match against Chemistry.ecsl
         cand2 = raw[:2].capitalize()
         cand1 = raw[:1].upper()
-        if cand2 in EC_ELEMS:
+        # Monoatomic ions (e.g., NA_NA, CL_CL, MG_MG, CA_CA) prefer 2-letter element symbol
+        if (atom_name.upper() == resname.upper() or resname.upper() in {"ION", "IONS"}) and (
+            cand2 in EC_ELEMS or cand2 in ETABLE_ELEMS
+        ):
             return cand2
+        # Biomolecular/lipid atom names (e.g., CA, CD, CE, CG, HG1, OS) prefer 1-letter match
         if cand1 in EC_ELEMS:
             return cand1
-        # final fallback: uppercase first letter
+        if cand2 in EC_ELEMS:
+            return cand2
         return cand1
 
     # Initialise
@@ -548,7 +553,7 @@ def compute_element_slds_from_ndens(
                     f"[SLD] z-grid mismatch in {f.name}: got {z.shape} that doesn't match reference {z_ref.shape}"
                 )
 
-        elem = infer_element(atom_name)
+        elem = infer_element(atom_name, resname)
         b = Chemistry.ecsl.get(elem)
         if b is None:
             # No scattering length for this inferred element; skip

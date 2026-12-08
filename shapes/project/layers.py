@@ -1,3 +1,4 @@
+import contextlib
 import logging
 from typing import Any
 
@@ -9,6 +10,15 @@ from shapes.project.composition import Composition
 from shapes.project.species import Components
 
 logger = logging.getLogger("__main__")
+
+
+def _next_item_name(existing_names: tuple[str, ...], start: int, prefix: str = "lr_") -> str:
+    """Return the first ``<prefix><index>`` name not already in *existing_names*."""
+    taken = set(existing_names)
+    idx = start
+    while (candidate := f"{prefix}{idx}") in taken:
+        idx += 1
+    return candidate
 
 
 class Layer(BaseItem):
@@ -399,7 +409,29 @@ class Layers(BaseCollection[Layer]):
                     rmin = round(
                         previous.rmin + longest_bone + previous_overhang + new_overhang + dmin, 2
                     )
-            self.append(Layer(self._components, dmin=dmin, rmin=rmin, name=f"lr_{len(self)}"))
+            self.append(
+                Layer(
+                    self._components,
+                    dmin=dmin,
+                    rmin=rmin,
+                    name=_next_item_name(self.names, len(self)),
+                )
+            )
+
+    def __delitem__(self, idx: int | str) -> None:
+        """Remove a layer and detach its composition observer."""
+        removed = self[idx]
+        super().__delitem__(idx)
+        with contextlib.suppress(ValueError):
+            removed.composition.detach()
+
+    def __setitem__(self, idx: int | str, value: Layer) -> None:
+        """Replace a layer and detach the replaced layer's composition observer."""
+        replaced = self[idx]
+        super().__setitem__(idx, value)
+        if replaced is not value and replaced.composition is not value.composition:
+            with contextlib.suppress(ValueError):
+                replaced.composition.detach()
 
     @property
     def as_list(self) -> list[Layer]:
@@ -518,9 +550,29 @@ class Lamellae(BaseCollection[Lamella]):
                     rmin=rmin,
                     inner_leaflet_dmin=inner_dmin,
                     outer_leaflet_dmin=outer_dmin,
-                    name=f"lr_{len(self)}",
+                    name=_next_item_name(self.names, len(self)),
                 )
             )
+
+    @staticmethod
+    def _detach_lamella(lamella: Lamella) -> None:
+        """Detach compositions owned by a removed lamella."""
+        for comp in (lamella.inner_leaflet_composition, lamella.outer_leaflet_composition):
+            with contextlib.suppress(ValueError):
+                comp.detach()
+
+    def __delitem__(self, idx: int | str) -> None:
+        """Remove a lamella and detach its composition observers."""
+        removed = self[idx]
+        super().__delitem__(idx)
+        self._detach_lamella(removed)
+
+    def __setitem__(self, idx: int | str, value: Lamella) -> None:
+        """Replace a lamella and detach the replaced lamella's composition observers."""
+        replaced = self[idx]
+        super().__setitem__(idx, value)
+        if replaced is not value:
+            self._detach_lamella(replaced)
 
     @property
     def _attr_param_map(self) -> dict[str, str]:

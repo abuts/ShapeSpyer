@@ -71,9 +71,11 @@ shapes:
     - cat logs/shape-help.log
     # The scripts below should be replaced with a loop on uv tool list
     # when all scripts work properly with --help
-    - uv run ana-solvent --help 2>&1 > logs/ana-solvent-help.log
-    - uv run ana-solution --help 2>&1 > logs/ana-solution-help.log
     - uv run ana-solvent --help 2>&1 > logs/ana-solvent.log
+    - uv run ana-solution --help 2>&1 > logs/ana-solution.log
+    - uv run ana-trajectory --help 2>&1 > logs/ana-trajectory.log
+    - uv run ana-sans --help 2>&1 > logs/ana-sans.log
+    - uv run ana-lipid-tails --help 2>&1 > logs/ana-lipid-tails.log
     - uv run convert-aa2cg --help 2>&1 > logs/convert-aa2cg.log
     - uv run dlm-ana-density --help 2>&1 > logs/dlm-ana-density.log
     - uv run dlm-ana-gyration --help 2>&1 > logs/dlm-ana-gyration.log
@@ -82,13 +84,14 @@ shapes:
     - uv run dlm-equilibrate --help 2>&1 > logs/dlm-equilibrate.log
     - uv run dlm-production-run --help 2>&1 > logs/dlm-production-run.log
     - uv run dlm-solvate --help 2>&1 > logs/dlm-solvate.log
-    - uv run dlm-visualise-dcd --help 2>&1 > logs/lm-visualise-dcd.log
+    - uv run dlm-visualise-dcd --help 2>&1 > logs/dlm-visualise-dcd.log
     - uv run dlm-visualise-vmd --help 2>&1 > logs/dlm-visualise-vmd.log
     - uv run gmx-add-ions-solv --help 2>&1 > logs/gmx-add-ions-solv.log
     - uv run gmx-ana-clusters-for --help 2>&1 > logs/gmx-ana-clusters-for.log
     - uv run gmx-ana-clusters-prl --help 2>&1 > logs/gmx-ana-clusters-prl.log
     - uv run gmx-ana-clusters --help 2>&1 > logs/gmx-ana-clusters.log
     - uv run gmx-ana-gyration-dirs --help 2>&1 > logs/gmx-ana-gyration-dirs.log
+    - uv run gmx-ana-gyration-pieces --help 2>&1 > logs/gmx-ana-gyration-pieces.log
     - uv run gmx-ana-gyration --help 2>&1 > logs/gmx-ana-gyration.log
     - uv run gmx-ana-solvation --help 2>&1 > logs/gmx-ana-solvation.log
     - uv run gmx-center-cluster --help 2>&1 > logs/gmx-center-cluster.log
@@ -99,7 +102,10 @@ shapes:
     - uv run namd-bilayer-calculate-ndens-sld --help 2>&1 > logs/namd-bilayer-calculate-ndens-sld.log
     - uv run namd-calculate-apl --help 2>&1 > logs/namd-calculate-apl.log
     - uv run namd-bilayer-postprocessing --help 2>&1 > logs/namd-bilayer-postprocessing.log
+    - uv run namd-dspc-monolayer-groupdens --help 2>&1 > logs/namd-dspc-monolayer-groupdens.log
+    - uv run namd-prepare-protein --help 2>&1 > logs/namd-prepare-protein.log
     - uv run namd-setup-equil --help 2>&1 > logs/namd-setup-equil.log
+    - uv run namd-setup-from-apl --help 2>&1 > logs/namd-setup-from-apl.log
     - uv run namd-setup-psf --help 2>&1 > logs/namd-setup-psf.log
     - uv run namd-solvate --help 2>&1 > logs/namd-solvate.log
     - uv run smiles --help 2>&1 > logs/smiles.log

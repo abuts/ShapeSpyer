@@ -293,68 +293,67 @@ class InputParser(object):
         if args.inp:
             options.input.file = args.inp.strip()
 
-            # Read placement JSON first 
-            if getattr(args, "prot_json", False):
-                options.input.protein_placement_json = args.prot_json
+        # Read placement JSON first
+        if getattr(args, "prot_json", False):
+            options.input.protein_placement_json = args.prot_json
 
-                with open(args.prot_json, "r", encoding="utf-8") as f:
-                    placement = json.load(f)
+            with open(args.prot_json, "r", encoding="utf-8") as f:
+                placement = json.load(f)
 
-                options.input.protein_files = [placement["structure"]]
-                options.angle.theta = float(placement["theta"])
-                options.angle.alpha = float(placement["phi"])
-                options.input.protein_zshift = float(placement["zshift"]                )
-                if "protein_lipid_ratio" in placement:
-                    options.input.protein_lipid_ratio = float(
-                        placement["protein_lipid_ratio"]
-                    )
-
-                if "footprint" in placement:
-                    options.input.protein_footprint = placement["footprint"]
-
-                logger.info(
-                    f"Loaded protein placement from JSON: {args.prot_json}"
-                )
-
-            # Explicit CLI options override JSON values
-            if getattr(args, "prot", False):
-                options.input.protein_files = [
-                    item.strip()
-                    for item in args.prot.split(",")
-                    if item.strip()
-                ]
-                logger.info(
-                    f"Given protein files = {options.input.protein_files}"
-                )
-
-            if getattr(args, "prot_zshift", False):
-                options.input.protein_zshift = float(
-                    args.prot_zshift.strip()
-                )
-                logger.info(
-                    f"Given protein_zshift = {args.prot_zshift} "
-                    f"({options.input.protein_zshift})"
-                )
-            
-            if getattr(args, "prot_lipid_ratio", False):
+            options.input.protein_files = [placement["structure"]]
+            options.angle.theta = float(placement["theta"])
+            options.angle.alpha = float(placement["phi"])
+            options.input.protein_zshift = float(placement["zshift"])
+            if "protein_lipid_ratio" in placement:
                 options.input.protein_lipid_ratio = float(
-                    args.prot_lipid_ratio.strip()
+                    placement["protein_lipid_ratio"]
                 )
-                logger.info(
-                    f"Given protein_lipid_ratio = {args.prot_lipid_ratio} "
-                    f"({options.input.protein_lipid_ratio})"
+
+            if "footprint" in placement:
+                options.input.protein_footprint = placement["footprint"]
+
+            logger.info(
+                f"Loaded protein placement from JSON: {args.prot_json}"
+            )
+
+        # Explicit CLI options override JSON values
+        if getattr(args, "prot", False):
+            options.input.protein_files = [
+                item.strip()
+                for item in args.prot.split(",")
+                if item.strip()
+            ]
+            logger.info(
+                f"Given protein files = {options.input.protein_files}"
+            )
+
+        if getattr(args, "prot_zshift", False):
+            options.input.protein_zshift = float(
+                args.prot_zshift.strip()
+            )
+            logger.info(
+                f"Given protein_zshift = {args.prot_zshift} "
+                f"({options.input.protein_zshift})"
+            )
+
+        if getattr(args, "prot_lipid_ratio", False):
+            options.input.protein_lipid_ratio = float(
+                args.prot_lipid_ratio.strip()
+            )
+            logger.info(
+                f"Given protein_lipid_ratio = {args.prot_lipid_ratio} "
+                f"({options.input.protein_lipid_ratio})"
+            )
+
+        if getattr(args, "prot_footprint", False):
+            value = args.prot_footprint.strip().lower()
+
+            if value not in ("circle", "box"):
+                raise ValueError(
+                    f"Unknown footprint model '{value}'"
                 )
-                
-            if getattr(args, "prot_footprint", False):
 
-                value = args.prot_footprint.strip().lower()
-
-                if value not in ("circle", "box"):
-                    raise ValueError(
-                        f"Unknown footprint model '{value}'"
-                    )
-
-                options.input.protein_footprint = value
+            options.input.protein_footprint = value
 
         if args.out:
             fout = args.out.strip()
@@ -512,9 +511,9 @@ class InputParser(object):
 
         if getattr(args, "nl", False):
             nl = self.list_of_abs_ints(args.nl)
-            if len(args.nl) == 1:
-                nl = abs(int(nl[0]))
-                nl = [nl,nl,nl]
+            if len(nl) == 1:
+                n_val = abs(int(nl[0]))
+                nl = [n_val, n_val, n_val]
             options.lattice.nlatt = nl
             #logger.warning(f"Nlatt ('{args.nl}' -> {nl}) overrides options nx, ny, nz")
 
@@ -522,7 +521,7 @@ class InputParser(object):
             options.density.names = self.list_of_strings(args.dnames)
 
         if getattr(args, "dbkinks", False):
-            options.base.dbcis = self.list_of_strings(args.dbkinks)
+            options.smiles.dbcis = self.list_of_strings(args.dbkinks)
 
         if getattr(args, "dbcis", False):
             options.smiles.dbcis = self.list_of_strings(args.dbcis)

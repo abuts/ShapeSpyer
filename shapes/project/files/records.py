@@ -63,6 +63,38 @@ def write_manifest(destination_dir: Path, files: Iterable[Path]) -> None:
         yaml.dump(manifest, fstream)
 
 
+def _resolve_within_dir(base_dir: Path, relative: str | Path) -> Path:
+    """Resolve a manifest entry and ensure it does not escape *base_dir*.
+
+    Parameters
+    ----------
+    base_dir : Path
+        Boundary directory the entry must stay within.
+    relative : str | Path
+        Manifest-recorded relative path.
+
+    Returns
+    -------
+    Path
+        The resolved path inside *base_dir*.
+
+    Raises
+    ------
+    ValueError
+        If *relative* is absolute or resolves outside *base_dir*.
+    """
+    rel_path = Path(relative)
+    if rel_path.is_absolute():
+        err_msg = f"Manifest entry {relative!r} must be relative to {base_dir}"
+        raise ValueError(err_msg)
+    resolved_base = base_dir.resolve()
+    resolved_target = (resolved_base / rel_path).resolve()
+    if not resolved_target.is_relative_to(resolved_base):
+        err_msg = f"Manifest entry {relative!r} escapes {base_dir}"
+        raise ValueError(err_msg)
+    return resolved_target
+
+
 def scan_against_manifest(
         destination_dir: Path,
     ) -> tuple[tuple[Path, ...], tuple[Path, ...]]:
@@ -88,8 +120,12 @@ def scan_against_manifest(
         return (), ()
     with manifest_path.open("r", encoding="utf-8") as fstream:
         manifest = yaml.safe_load(fstream) or {}
-    expected_dirs = {destination_dir / item for item in manifest.get("dirs", [])}
-    expected_files = {destination_dir / item for item in manifest.get("files", [])}
+    expected_dirs = {
+        _resolve_within_dir(destination_dir, item) for item in manifest.get("dirs", [])
+    }
+    expected_files = {
+        _resolve_within_dir(destination_dir, item) for item in manifest.get("files", [])
+    }
 
     unexpected_dirs: list[Path] = []
     unexpected_files: list[Path] = []
@@ -130,7 +166,11 @@ def read_manifest(destination_dir: Path) -> frozenset[Path]:
         return frozenset()
     with manifest_path.open("r", encoding="utf-8") as fstream:
         manifest = yaml.safe_load(fstream) or {}
-    return frozenset(Path(item) for item in manifest.get("files", []))
+    resolved_base = destination_dir.resolve()
+    return frozenset(
+        _resolve_within_dir(resolved_base, item).relative_to(resolved_base)
+        for item in manifest.get("files", [])
+    )
 
 
 def last_saved(project_dir: Path) -> datetime | None:

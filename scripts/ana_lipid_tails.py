@@ -1498,16 +1498,20 @@ def ana_lipid_order(fpath_trj: str,
         raise ValueError("Unsupported trajectory format (not a .dcd trajectory)!")
 
 
-def main(argv: list[str] = sys.argv):
+def main(argv: list[str] | None = None):
     """Main function to handle command-line arguments."""
+    if argv is None:
+        argv = sys.argv
+
     log_file = "ana-lipid-tails.log"
-    logger = LogConfiguration(file_name=log_file).logger
+    sname = os.path.basename(argv[0]) if argv else "ana-lipid-tails"
 
-    sname = os.path.basename(argv[0])
-
-    if len(argv) - 1 < 1:
+    raw_args = list(argv[1:])
+    if len(raw_args) < 1:
         # AB: print help page if no arguments are given
-        argv.append('-h')
+        raw_args.append('-h')
+
+    logger = LogConfiguration().logger if ("-h" in raw_args or "--help" in raw_args) else LogConfiguration(file_name=log_file).logger
 
     tb = beauty()
 
@@ -1730,7 +1734,7 @@ End of help (nothing done)
         help="Enable debug logging and warnings about omitted internal CH3 atoms",
     )
 
-    args = parser.parse_args(argv[1:])
+    args = parser.parse_args(raw_args)
 
     log_config = LogConfiguration()
     if args.verbose:

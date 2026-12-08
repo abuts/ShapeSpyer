@@ -242,9 +242,9 @@ def write_constraintfile(struc, include_protein=False, output=None):
 
 
 def namd_relative_path(path, config_file):
-    """Return a path relative to the directory containing a NAMD config."""
+    """Return a POSIX path relative to the directory containing a NAMD config."""
     config_dir = os.path.dirname(os.path.abspath(config_file))
-    return os.path.relpath(os.path.abspath(path), start=config_dir)
+    return os.path.relpath(os.path.abspath(path), start=config_dir).replace(os.sep, "/")
 
 
 def main():
@@ -426,6 +426,7 @@ def main():
         shutil.copy(template_equil, outfile4)
 
         for line in fileinput.input(outfile4, inplace=True):
+            line = update_constant_area(line, constant_area)
             if line.startswith('structure'):
                 print(line.split()[0], 11 * " ",
                       namd_relative_path(structure_psf, outfile4))

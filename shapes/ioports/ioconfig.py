@@ -207,17 +207,17 @@ class CONFIGFile(ioFile):
         matms = 0
         for _ in range(natms):
             line = self._fio.readline().rstrip()
-            if not line or len(line.split()) < 2:
+            words = line.replace(",", " ").replace("\t", " ").split()
+            if len(words) < 2:
                 break
             self._lnum += 1
-            words = line.replace(",", " ").replace("\t", " ").split()
             name = words[0]
             gindex = int(words[1])
             line = self._fio.readline().rstrip()
-            if not line or len(line.split()) < 3:
+            words = line.replace(",", " ").replace("\t", " ").lower().split()
+            if len(words) < 3:
                 break
             self._lnum += 1
-            words = line.replace(',',' ').replace('\t',' ').lower().split()
             min_x = min(min_x, float(words[0])*lenscale)
             max_x = max(max_x, float(words[0])*lenscale) 
             min_y = min(min_y, float(words[1])*lenscale)
@@ -329,8 +329,8 @@ class CONFIGFile(ioFile):
         # resid  = 0
 
         # write simulation title (remark)
-
-        self._fio.write('{0:80s}\n'.format(rems))
+        rem_str = " ".join(map(str, rems)) if isinstance(rems, (list, tuple)) else str(rems or "")
+        self._fio.write('{0:80s}\n'.format(rem_str[:80]))
 
         # write information level (fixed to positions only), boundary condition 
         # (set to orthorhombic dims) and number of particles
@@ -341,9 +341,9 @@ class CONFIGFile(ioFile):
 
         # AB: since CellParameters is passed as an attribute above
         # AB: one can convert CellParameters into a matrix (see its to_matrix method)
-        self._fio.write('{0:16.8f}{1:16.8f}{2:16.8f}\n'.format(round(dims[0], 8), 0.0, 0.0))
-        self._fio.write('{0:16.8f}{1:16.8f}{2:16.8f}\n'.format(0.0, round(dims[1], 8), 0.0))
-        self._fio.write('{0:16.8f}{1:16.8f}{2:16.8f}\n'.format(0.0, 0.0, round(dims[2], 8)))
+        self._fio.write('{0:16.8f}{1:16.8f}{2:16.8f}\n'.format(round(dims[0] * lenscale, 8), 0.0, 0.0))
+        self._fio.write('{0:16.8f}{1:16.8f}{2:16.8f}\n'.format(0.0, round(dims[1] * lenscale, 8), 0.0))
+        self._fio.write('{0:16.8f}{1:16.8f}{2:16.8f}\n'.format(0.0, 0.0, round(dims[2] * lenscale, 8)))
 
         nlines = 5
 
@@ -383,9 +383,9 @@ class CONFIGFile(ioFile):
                     natms += 1
                     # rounds tiny negative coordinates up to zero: avoids printing -0.0
                     rvec = [
-                        0.0 if abs(rc) < TINY else round(rc, 8)
+                        0.0 if abs(rc * lenscale) < TINY else round(rc * lenscale, 8)
                         for rc in mols[m][k][i].rvec
-                    ] 
+                    ]
                     line = "{0:8s}        {1:d}\n".format(mols[m][k][i].name, natms)
                     self._fio.write(line)
                     line = "{0:16.8f}{1:16.8f}{2:16.8f}\n".format(*rvec)
@@ -395,9 +395,11 @@ class CONFIGFile(ioFile):
         if ierr == 0 and is_fin:
             logger.info(
                 f"File '{self._fname}' "
-                f"successfully written: lines = {nlines} : n_mols = {nmols} "
+                f"successfully written: lines = {nlines} : n_mols = {mmols} "
                 f"& n_atms = {natms} / {nout}\n"
             )
+        if self.is_open():
+            self.close()
         return ierr == 0
 
     # end of writeOutMols()

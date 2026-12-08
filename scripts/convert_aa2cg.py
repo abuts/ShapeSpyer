@@ -110,10 +110,13 @@ from shapes.basics.utils import LogConfiguration
 from shapes.cgmap.coarse_grainer import CoarseGrainer
 
 
-def main():
+def main(argv: list[str] | None = None):
     """
     Main function to handle command-line arguments and execute coarse-graining.
     """
+    if argv is None:
+        argv = sys.argv
+
     logger = LogConfiguration().logger
 
     parser = argparse.ArgumentParser(
@@ -162,7 +165,7 @@ def main():
     #     "--nowcl", action="store_true", help="Minimise clashing bead neighbours"
     # )
 
-    args = parser.parse_args()
+    args = parser.parse_args(argv[1:])
 
     if not args.json and not args.map:
         sys.exit(f"\nYou need to provide either .json file or .map file - "

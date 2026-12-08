@@ -272,8 +272,8 @@ class MolecularSystem(object):
         if self.rvec is not None:
             del self.rvec
         if self.vbox:
-            for bl in self.vbox:
-                bl *= rscale
+            for idx in range(len(self.vbox)):
+                self.vbox[idx] *= rscale
         self.mass = 0.0
         self.chrg = 0.0
         self.nitems = len(self.items)
@@ -667,6 +667,29 @@ class MolecularSystem(object):
         return rvmins, rvmaxs
 
     @timing
+    @staticmethod
+    def _extract_density_atom_specs(dlist: list[str]) -> list[str]:
+        """Strip mode keywords from ``dlist`` and return the requested atom/element keys."""
+        alist = list(set(dlist))
+        flist = [name.casefold() for name in alist]
+        mode_logs = (
+            ("all", "Will calculate ALL density contributions ..."),
+            ("hist", "Will output histogram(s) ..."),
+            ("nden", "Will output N-density(ies) ..."),
+            ("mden", "Will output M-density(ies) ..."),
+            ("nsld", "Will output SLD(s) ..."),
+        )
+        for keyword, message in mode_logs:
+            folded = keyword.casefold()
+            if folded in flist:
+                idx = flist.index(folded)
+                if keyword == "nsld":
+                    logger.info(f"Index of {folded} = {idx}")
+                alist.pop(idx)
+                flist.pop(idx)
+                logger.info(message)
+        return alist
+
     def Densities(self,
                   rorg: Vec3 = Vec3(),
                   grid: Vec3 = Vec3(),
@@ -1379,7 +1402,7 @@ class MolecularSystem(object):
                         np.savetxt(bname + '_' + sz + 'nden_' + aname + '.dat',
                                     np.column_stack((drange, histN+0.0)), fmt='%-0.3f %10.7f')
 
-                    histS = histN * elems_csl[ename] * 0.01
+                    histS = histN * elems_csl.get(ename, 0.0) * 0.01
                     if not '_' in hname:
                         histSA += histS
                     if accumS: histALL.update({sz + 'nsld_' + aname : histS })
@@ -1387,7 +1410,7 @@ class MolecularSystem(object):
                         np.savetxt(bname + '_' + sz +'nsld_' + aname + '.dat',
                                 np.column_stack((drange, histS+0.0)), fmt='%-0.3f %10.7f')
 
-                    histM = hist[1] * elem_mass[ename] / dbinM
+                    histM = hist[1] * elem_mass.get(ename, 0.0) / dbinM
                     if not '_' in hname:
                         histMA += histM
                     if accumM: histALL.update({sz + 'mden_' + aname : histM})
@@ -1488,34 +1511,7 @@ class MolecularSystem(object):
         elems_csl = Chemistry.ecsl
         elems_sld = Chemistry.esld
 
-        alist = list(set(dlist))
-        flist = [name.casefold() for name in alist]
-        #logger.debug(f"alist = {alist}")
-        #logger.debug(f"flist = {flist}")
-        if 'all'.casefold() in flist:
-            alist.pop(flist.index('all'.casefold()))
-            flist.pop(flist.index('all'.casefold()))
-            logger.info("Will calculate ALL density contributions ...")
-        if 'hist'.casefold() in flist:
-            alist.pop(flist.index('hist'.casefold()))
-            flist.pop(flist.index('hist'.casefold()))
-            logger.info("Will output histogram(s) ...")
-        if 'nden'.casefold() in flist:
-            alist.pop(flist.index('nden'.casefold()))
-            flist.pop(flist.index('nden'.casefold()))
-            logger.info("Will output N-density(ies) ...")
-        if 'mden'.casefold() in flist:
-            alist.pop(flist.index('mden'.casefold()))
-            flist.pop(flist.index('mden'.casefold()))
-            logger.info("Will output M-density(ies) ...")
-        if 'nsld'.casefold() in flist:
-            logger.info(
-                f"Index of {'nsld'.casefold()} = {flist.index('nsld'.casefold())}"
-            )
-            alist.pop(flist.index('nsld'.casefold()))
-            flist.pop(flist.index('nsld'.casefold()))
-            logger.info("Will output SLD(s) ...")
-        #logger.debug(f"alist' = {alist}")
+        alist = self._extract_density_atom_specs(dlist)
 
         not_found = [ atom[0] for atom in alist if atom[0] not in elem_mass.keys() ]
         if len(not_found) > 0:
@@ -1548,7 +1544,7 @@ class MolecularSystem(object):
             atmlist = [hatm[0][0] for hatm in halst]
             if aname[0] in atmlist:
                 la = atmlist.index(aname[0])
-                ibin = int(norm(axyz[ia])/dbin)
+                ibin = int((norm(axyz[ia]) - rmin) / dbin)
                 #ibin = int(np.linalg.norm(axyz[ia]-rorg)/dbin)
                 if -1 < ibin < nbins:
                     halst[la][0][0]  = aname[0]
@@ -1556,7 +1552,7 @@ class MolecularSystem(object):
                     halst[la][1][ibin] += 1.0
             else:
                 halst.append([[aname[0], 1], np.zeros(nbins)])
-                ibin = int(norm(axyz[ia])/dbin)
+                ibin = int((norm(axyz[ia]) - rmin) / dbin)
                 #ibin = int(np.linalg.norm(axyz[ia]-rorg)/dbin)
                 if -1 < ibin < nbins:
                     halst[-1][1][ibin] = 1.0
@@ -1745,12 +1741,12 @@ class MolecularSystem(object):
                         if printN:
                             np.savetxt(bname+'_nden_' + hist[0][0] + '.dat',
                                         np.column_stack((drange, histN+0.0)), fmt='%-0.3f %10.7f')
-                        histS   = histN * elems_csl[hist[0][0]] * 0.01
+                        histS   = histN * elems_csl.get(hist[0][0], 0.0) * 0.01
                         histSA += histS
                         if printS:
                             np.savetxt(bname + '_nsld_' + hist[0][0] + '.dat',
                                         np.column_stack((drange, histS+0.0)), fmt='%-0.3f %10.7f')
-                        histM   = hist[1] * elem_mass[hist[0][0]] / dbinM
+                        histM   = hist[1] * elem_mass.get(hist[0][0], 0.0) / dbinM
                         histMA += histM
                         if printM:
                             np.savetxt(bname + '_mden_' + hist[0][0] + '.dat',

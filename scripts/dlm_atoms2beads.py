@@ -395,7 +395,8 @@ def main():
             bead_name = bead_list[bead] + ' ' * name_len_max
             bead_name = bead_name[0:name_len_max]
             fout += '{0:s} {1:16.8f} {2:16.8f} {3:16.8f}\n'.format(bead_name, bead_positions[bead][0]/lscale, bead_positions[bead][1]/lscale, bead_positions[bead][2]/lscale)
-        open(output, "w").write(fout)
+        with open(output, "w", encoding="utf-8") as outfile:
+            outfile.write(fout)
         logger.info("Written coarse-grained configuration of {0:s} molecule to {1:s}".format(mole, output))
     
     logger.info("ALL DONE!")

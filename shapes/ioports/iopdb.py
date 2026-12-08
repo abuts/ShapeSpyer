@@ -176,12 +176,14 @@ class pdbFile(ioFile):
         isheader = False
         iscryst  = False
         if self._lnum == 0:
-            line = self._fio.readline().rstrip()
+            raw_line = self._fio.readline()
+            line = raw_line.rstrip()
             """making reader more tolerant of HEADER,CRYST lines wrt spacing, formatting etc"""
             # Skip blank lines, if any
-            while line == "":
+            while raw_line and line == "":
                 self._lnum += 1
-                line = self._fio.readline().rstrip()
+                raw_line = self._fio.readline()
+                line = raw_line.rstrip()
 
             # Read optional PDB header/title/remark records
             while line.startswith(("HEADER", "TITLE", "REMARK")):
@@ -283,11 +285,11 @@ class pdbFile(ioFile):
                 # do not lstrip here - relaying on field widths in PDB files!
                 if isread:
                     line = self._fio.readline().rstrip()
+                isread = True
                 if not line:  # or len(line.split())!=4 :
                     break
                 if not (line[:4] == "ATOM" or line[:6] == "HETATM"):
                     continue
-                isread = True
                 self._lnum += 1
                 matms += 1
 
@@ -396,7 +398,10 @@ class pdbFile(ioFile):
                     aname = line[11:16].strip()
 
                     # AB: atom coordinates in format Real(8:3) [31-54]
-                    latm = line[30:54].split()
+                    coord_slice = line[30:54]
+                    latm = coord_slice.split()
+                    if len(latm) != 3 and len(line) >= 54:
+                        latm = [line[30:38].strip(), line[38:46].strip(), line[46:54].strip()]
                     # logger.debug(f"Read-in resix = "+str(resix)+", resnm = "+resnm+", atnm = "+atms[i]+ \
                     #      ", coords = "+'({:>8.3f},{:>8.3f},{:>8.3f})'.format(*axyz[i]))
 
@@ -648,7 +653,7 @@ class pdbFile(ioFile):
                         elif len(odims) > 6:
                             self._fio.write('{:>9.3f}{:>9.3f}{:>9.3f}'.format(*odims[:3]))
                             self._fio.write('{:>7.2f}{:>7.2f}{:>7.2f}'.format(*odims[3:6]))
-                            lend = ' '.join(odims[6:])
+                            lend = ' '.join(map(str, odims[6:]))
                             self._fio.write(lend + "\n")
                             #print(f"CRYST for {odims} : lend = {lend}")
                         nlines += 1

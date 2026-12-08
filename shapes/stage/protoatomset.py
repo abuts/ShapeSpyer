@@ -299,16 +299,23 @@ class AtomSet(Atom):
         self.items.append(atom)
         self.nitems = len(self.items)
         if isupdate:
-            self.mass += atom.getMass()
+            old_mass = self.mass
+            atom_mass = atom.getMass()
+            self.mass = old_mass + atom_mass
             self.chrg += atom.getCharge()
             if atom.getRvec():
-                if self.rvec:
-                    self.rvec *= self.mass
-                    self.rvec += atom.getRvec() * atom.getMass()
-                    self.rvec /= self.mass
-                    self.rcog *= self.nitems-1
-                    self.rcog += atom.getRvec()
-                    self.rcog /= self.nitems
+                if self.rvec and self.nitems > 1:
+                    if self.mass > 0.0:
+                        self.rvec = (
+                            self.rvec * old_mass + atom.getRvec() * atom_mass
+                        ) / self.mass
+                    else:
+                        self.rvec = (
+                            self.rvec * (self.nitems - 1) + atom.getRvec()
+                        ) / self.nitems
+                    self.rcog = (
+                        self.rcog * (self.nitems - 1) + atom.getRvec()
+                    ) / self.nitems
                 else:
                     self.rvec = atom.getRvec()
                     self.rcog = atom.getRvec()
@@ -335,20 +342,31 @@ class AtomSet(Atom):
             The removed atom instance.
         """
         self.nitems = len(self.items)
+        removed = self.items.pop(indx)
         if isupdate and self.nitems > 0:
-            atom = self.items[indx]
-            self.mass -= atom.getMass()
-            self.chrg -= atom.getCharge()
-            if atom.getRvec():
+            old_mass = self.mass
+            atom_mass = removed.getMass()
+            self.mass = old_mass - atom_mass
+            self.chrg -= removed.getCharge()
+            new_nitems = self.nitems - 1
+            if new_nitems == 0:
+                self.rvec = Vec3()
+                self.rcog = Vec3()
+            elif removed.getRvec():
                 if self.rvec:
-                    self.rvec *= self.mass
-                    self.rvec -= atom.getRvec() * atom.getMass()
-                    self.rvec /= self.mass
-                    self.rcog *= self.nitems
-                    self.rcog -= atom.getRvec()
-                    self.rcog /= self.nitems-1
-        self.nitems -= 1
-        return self.items.pop(indx)
+                    if self.mass > 0.0:
+                        self.rvec = (
+                            self.rvec * old_mass - removed.getRvec() * atom_mass
+                        ) / self.mass
+                    else:
+                        self.rvec = (
+                            self.rvec * self.nitems - removed.getRvec()
+                        ) / new_nitems
+                    self.rcog = (
+                        self.rcog * self.nitems - removed.getRvec()
+                    ) / new_nitems
+        self.nitems = len(self.items)
+        return removed
 
     def setElemCSL(self,
                    sanames: list[list[str] | tuple[str]] | 
@@ -382,6 +400,7 @@ class AtomSet(Atom):
 
         """
         if not self.isElemCSL:
+            isElemCSL = False
             if self.nitems > 0:
                 subatom_names = None
                 if isinstance(sanames, list) or isinstance(sanames, tuple):

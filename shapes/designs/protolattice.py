@@ -61,11 +61,12 @@ class Lattice(object):
 
     def __init__(
         self,
-        nlat: list[int] = [1, 1, 1],
+        nlat: list[int] | None = None,
         mols_inp: list[MoleculeSet] = None,
         mols_out: list[MoleculeSet] = None,
         latt_type: ShapeType = ShapeType.LCUB
     ):
+        nlat = [1, 1, 1] if nlat is None else list(nlat)
         self.nx = 1
         self.ny = 1
         self.nz = 1
@@ -87,14 +88,14 @@ class Lattice(object):
             self.type = latt_type
 
     def __del__(self):
-        if self.mols_inp is not None:
+        if getattr(self, "mols_inp", None) is not None:
             del self.mols_inp
-        if self.mols_out is not None:
+        if getattr(self, "mols_out", None) is not None:
             del self.mols_out
 
     def make(
         self,
-        nlat: list[int] = [1, 1, 1],
+        nlat: list[int] | None = None,
         gbox: list | Vec3 = None,
         mols_inp: list[MoleculeSet] = None,
         mols_out: list[MoleculeSet] = None,
@@ -149,6 +150,14 @@ class Lattice(object):
         is_bcc = (self.type == ShapeType.LBCC)
         is_fcc = (self.type == ShapeType.LFCC)
         is_hcp = (self.type == ShapeType.LHCP)
+
+        nlat = list(self.nlat) if nlat is None else list(nlat)
+        if nlat[0] > 1:
+            self.nx = nlat[0]
+        if nlat[1] > 1:
+            self.ny = nlat[1]
+        if nlat[2] > 1:
+            self.nz = nlat[2]
 
         M = 0
         N = max(self.nx, self.ny, self.nz)  # self.nx
@@ -229,11 +238,10 @@ class Lattice(object):
         # print(f"\nishape = {ishape} ({is_cub,is_bcc,is_fcc,is_hcp}) hbuf = {hbuf}\n")
 
         hbox = 0.0
-        if len(gbox) > 0:
+        if gbox is not None and len(gbox) > 0:
             hbox = array(gbox) * 0.5
         else:
-            logger.error("Missing box dimensions - FULL STOP!")
-            sys.exit(5)
+            raise ValueError("Missing box dimensions - cannot build lattice without 'gbox'")
 
         if mols_inp:
             self.mols_inp = mols_inp
@@ -259,13 +267,6 @@ class Lattice(object):
 
         logger.info(f"Input Box(xyz) = {gbox}")
         logger.info(f"Input Hbx(xyz) = {hbox}")
-
-        if nlat[0] > 1:
-            self.nx = nlat[0]
-        if nlat[1] > 1:
-            self.ny = nlat[1]
-        if nlat[2] > 1:
-            self.nz = nlat[2]
 
         # AB: Get the bounding box dimensions
         vmin, _ = get_mins(atmsR)
@@ -486,7 +487,7 @@ class Lattice(object):
 
     def _place_mols_at_origin(self, 
                               mols: list[MoleculeSet] = None, 
-                              rorg: Vec3 = Vec3(),
+                              rorg: Vec3 | None = None,
                               origin: Origin = Origin.COG,
                               ) -> list[Vec3]:
         """
@@ -506,6 +507,8 @@ class Lattice(object):
         list[Vec3]
             Atom positions around the origin.
         """
+        if rorg is None:
+            rorg = Vec3()
         if origin == Origin.COB:  # "cob":
             logger.debug(f"Placing input molecules' center of bounds at origin ({origin}).")
         elif origin == Origin.COM:  #  "com":
@@ -603,7 +606,7 @@ class Lattice(object):
                 axyz[i][2] = vec3[2]
 
     def _add_mols_at_node(self, 
-                          offset: Vec3 = Vec3(), 
+                          offset: Vec3 | None = None, 
                           mols_inp: list[MoleculeSet] = None, 
                           mols_out: list[MoleculeSet] = None, 
                           ) -> None:
@@ -620,6 +623,8 @@ class Lattice(object):
         mols_out : list[MoleculeSet]
             Output molecules' container.
         """
+        if offset is None:
+            offset = Vec3()
         for m, molset_inp in enumerate(mols_inp):
             # Ensure output container has this species
             while len(mols_out) <= m:

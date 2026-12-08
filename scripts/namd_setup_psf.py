@@ -55,7 +55,7 @@ from collections import defaultdict
 # pip3 install $PATH_TO_shapespyer
 from shapes.basics.functions import timing
 from shapes.basics.utils import LogConfiguration
-from scripts.namd_resources import find_namd_resource
+from scripts.namd_resources import find_namd_resource, find_toppar_dir
 
 logger = logging.getLogger("__main__")
 
@@ -579,7 +579,7 @@ def copy_forcefield_files(psf_file, rtf_files):
     target_dir = Path(psf_file).resolve().parent / "toppar"
     target_dir.mkdir(parents=True, exist_ok=True)
 
-    resource_dir = Path(__file__).resolve().parent / "resources" / "toppar"
+    resource_dir = find_toppar_dir()
 
     prm_names = (
         "par_all36_lipid.prm",

@@ -116,13 +116,12 @@ class Layer(object):
         self.layer_type = layer_type
         self.mols_inp = mols_inp
         self.mols_out = mols_out
-        self.zsep = zsep
-        self.dmin = dmin
+        self.frcs = frcs
 
     def __del__(self):
-        if self.mols_inp is not None:
+        if getattr(self, "mols_inp", None) is not None:
             del self.mols_inp
-        if self.mols_out is not None:
+        if getattr(self, "mols_out", None) is not None:
             del self.mols_out
 
     def make(
@@ -135,7 +134,7 @@ class Layer(object):
         mols_out: list = None,
         frcs: list = None,
         target_total_mols=None,
-        inv_vec: list = [-1.0, -1.0, -1.0],
+        inv_vec: list | None = None,
         # VL: Reserve a circular region in the membrane plane.
         # VL: This will later be used to account for the projected
         # VL: footprint of an oriented membrane protein, avoiding
@@ -271,20 +270,28 @@ class Layer(object):
                 f"Incorrect input for 'dmin' = {dmin} - must be > 0"
             )
 
+        if layer_type is None:
+            layer_type = self.layer_type
+        if layer_type not in {"bilayer", "monolayer"}:
+            raise ValueError(
+                f"{self.__class__.__name__}.make(): "
+                f"Invalid layer_type={layer_type!r}; expected 'bilayer' or 'monolayer'"
+            )
+
         # AB: make sure the inversion list (or array) is suitable
-        if len(inv_vec) == 3 and (
+        if inv_vec is not None and len(inv_vec) == 3 and (
             isinstance(inv_vec, list) or isinstance(inv_vec, ndarray)
         ):
+            normalized_inv = []
             for iv in inv_vec:
                 if iv > TINY:
-                    iv = 1.0
+                    normalized_inv.append(1.0)
                 elif iv < -TINY:
-                    iv = -1.0
+                    normalized_inv.append(-1.0)
                 else:
-                    iv = 0.0
-            inv_vec[2] = -1.0
-            if isinstance(inv_vec, list):
-                inv_vec = array(inv_vec)
+                    normalized_inv.append(0.0)
+            normalized_inv[2] = -1.0
+            inv_vec = array(normalized_inv)
         else:
             inv_vec = array([-1.0, -1.0, -1.0])
 

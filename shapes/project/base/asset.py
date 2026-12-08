@@ -1,4 +1,5 @@
 """The base class of every item that owns a set of files."""
+import logging
 from collections import deque
 from collections.abc import Iterable
 from datetime import datetime
@@ -6,11 +7,13 @@ from pathlib import Path
 from typing import Any, Self
 
 from shapes.project.base.collection import BaseCollection
-from shapes.project.base.item import BaseItem
+from shapes.project.base.item import BaseItem, validate_item_name
 from shapes.project.files import AppFileManager
 from shapes.project.files.library import Library
 from shapes.project.files.records import read_manifest, read_ser_data, write_ser_data
 from shapes.project.files.staging import Job
+
+logger = logging.getLogger("__main__")
 
 
 class BaseAsset(BaseItem):
@@ -89,6 +92,7 @@ class BaseAsset(BaseItem):
             If the new working directory is not empty, or the old one could not be
             moved or copied there; the old name is kept.
         """
+        validate_item_name(value)
         if value == self.name:
             return
         if self.files_locked:
@@ -337,7 +341,12 @@ class BaseAsset(BaseItem):
             raise ValueError(err_msg) from err
         finally:
             for asset, asset_paths in original_paths.items():
-                asset.paths = asset_paths
+                try:
+                    asset.paths = asset_paths
+                except ValueError as restore_err:
+                    logger.warning(
+                        f"Could not restore paths for {asset.name}: {restore_err}"
+                    )
 
     def export_to(self, export_path: Path | str, *, overwrite: bool = False) -> None:
         """Export the asset, nested assets included, to a selected directory.
@@ -380,7 +389,12 @@ class BaseAsset(BaseItem):
             raise ValueError(err_msg) from err
         finally:
             for asset, asset_paths in original_paths.items():
-                asset.paths = asset_paths
+                try:
+                    asset.paths = asset_paths
+                except ValueError as restore_err:
+                    logger.warning(
+                        f"Could not restore paths for {asset.name}: {restore_err}"
+                    )
 
     @classmethod
     def import_from(cls, import_path: Path | str) -> Self:

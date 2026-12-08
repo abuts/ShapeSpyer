@@ -47,16 +47,16 @@ def test_neutral_zero_salt_writes_output(tmp_path, monkeypatch):
         "--anion": "CL",
     }
 
+    def fake_append_water(*_args):
+        with (tmp_path / "solvated.pdb").open("a", encoding="utf-8") as handle:
+            handle.write("ATOM      2  OH2 TIP3    1       0.000   0.000  10.000\n")
+
     with (
         patch.object(module, "parse_args", return_value=options),
         patch.object(module, "get_pdb_bounds", return_value=(
             -10, 10, -10, 10, -5, 5, [], [], [], 1
         )),
-        patch.object(module, "append_water", side_effect=lambda *args: (
-            (tmp_path / "solvated.pdb").open("a").write(
-                "ATOM      2  OH2 TIP3    1       0.000   0.000  10.000\n"
-            )
-        )),
+        patch.object(module, "append_water", side_effect=fake_append_water),
         patch.object(module, "get_charge", return_value=0),
         patch.object(module, "math") as mock_math,
     ):

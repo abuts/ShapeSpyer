@@ -156,6 +156,240 @@ def _rescaled_density_key(density_key: str, scale_factor: float = None,
         return f"{density_type}_rscale-centered-{scale_factor:g}_{profile_name}"
     return f"{density_type}_rscale-{scale_factor:g}_{profile_name}"
 
+def save_histograms(histograms: list, grid: list, bname_inp: str,
+                    is_stderr: bool = False, rescale: float = None,
+                    rescale_centered: float = None,
+                    rescale_range=None) -> None:
+    htotals = {}
+    hsquare = {}
+    nframes = len(histograms)
+    binmax  = 0
+    for ih, hist in enumerate(histograms):
+        if hist:
+            for hkey in hist.keys():
+                if hkey not in htotals.keys():
+                    binmax = max(binmax, len(hist[hkey]))
+                    htotals.update({ hkey: hist[hkey] })
+                    hsquare.update({ hkey: hist[hkey]**2 })
+                else:
+                    htotals[hkey] += hist[hkey]
+                    hsquare[hkey] += hist[hkey]**2
+            # logger.debug(f"Histograms {ih} '{hist.keys()}'")
+        else:
+            logger.info(f"Histogram {ih} (None?) :{hist}")
+
+    rmin = grid[0]
+    rmax = grid[1]
+    dbin = grid[2]
+    dbin2 = dbin / 2.0
+    if rmin < -TINY:
+        nbins = binmax
+    else:
+        nbins = round((rmax - rmin) / dbin)
+    drange = arange(0, nbins, dtype=float) * dbin + dbin2 + rmin
+    scale_factor = rescale if rescale is not None else rescale_centered
+    scale_about_center = rescale_centered is not None
+    rescale_requested = scale_factor is not None or rescale_range is not None
+    range_factors_by_type = {}
+
+    if rescale_range is not None:
+        for density_type in ('nden', 'mden', 'nsld'):
+            density_keys = [hkey for hkey in htotals
+                            if hkey.startswith(density_type + '_')]
+            atoms_key = density_type + '_ATOMS'
+            has_atoms_reference = atoms_key in density_keys
+            reference_keys = ([atoms_key] if has_atoms_reference
+                              else density_keys)
+            reference_ranges = []
+            for hkey in reference_keys:
+                occupied = [index for index, value in enumerate(htotals[hkey])
+                            if abs(value) > TINY]
+                if occupied:
+                    reference_ranges.append(
+                        (drange[occupied[0]] - dbin2,
+                         drange[occupied[-1]] + dbin2))
+            if not reference_ranges and has_atoms_reference:
+                # An all-zero ATOMS profile cannot define the reference;
+                # fall back to this density type's non-empty profiles.
+                for hkey in density_keys:
+                    occupied = [
+                        index for index, value in enumerate(htotals[hkey])
+                        if abs(value) > TINY
+                    ]
+                    if occupied:
+                        reference_ranges.append(
+                            (drange[occupied[0]] - dbin2,
+                             drange[occupied[-1]] + dbin2))
+            if reference_ranges:
+                reference_min = min(bounds[0] for bounds in reference_ranges)
+                reference_max = max(bounds[1] for bounds in reference_ranges)
+                range_factors = _bounded_range_factors(
+                    reference_min, reference_max, rescale_range)
+                range_factors_by_type[density_type] = range_factors
+                reference_name = (atoms_key if has_atoms_reference
+                                  else density_type + ' envelope')
+                logger.info(
+                    f"Requested {density_type} R-boundary factors "
+                    f"{rescale_range[0]:g}, {rescale_range[1]:g}; "
+                    f"using {range_factors[0]:g}, {range_factors[1]:g} "
+                    f"based on {reference_name} "
+                    f"{reference_min:g}:{reference_max:g} nm")
+
+    if len(htotals.keys()) > 0:
+        for hkey in htotals.keys():
+            nframes =  float(nframes)
+            htotals[hkey] /= nframes
+            if is_stderr:
+                hsquare[hkey] /= nframes
+                hsquare[hkey] = sqrt(abs(hsquare[hkey] - htotals[hkey] ** 2))
+                fmtkey = "{:<9}".format(hkey)
+                header = '# bin  ' + fmtkey + '  std.error  std.deviation\n'
+                with open(bname_inp + '_' + hkey + '_avr.dat', 'wb') as fout:
+                    fout.write(bytes(header,"ASCII"))
+                    savetxt(fout,
+                            column_stack((drange,
+                                            htotals[hkey] +0.0,
+                                            hsquare[hkey]/sqrt(nframes) + 0.0,
+                                            hsquare[hkey] +0.0)),
+                            fmt='%-0.3f %10.7f %10.7f %10.7f')
+            else:
+                savetxt(bname_inp + '_' + hkey + '_avr.dat',
+                        column_stack((drange, htotals[hkey] + 0.0)),
+                        fmt='%-0.3f %10.7f')
+
+            # Always write the legacy, unscaled file above.  Scaling adds
+            # a second file only for volume-normalised density profiles;
+            # raw histograms and cluster-size distributions are untouched.
+            if (rescale_requested and
+                hkey.startswith(('nden_', 'mden_', 'nsld_'))):
+                density_type = hkey.split('_', 1)[0]
+                range_factors = range_factors_by_type.get(density_type)
+                if rescale_range is not None and range_factors is None:
+                    logger.warning(
+                        f"Skipping rescaled output for density type "
+                        f"'{density_type}' without an occupied reference profile")
+                    continue
+                scaled = _rescale_radial_density(
+                    drange, htotals[hkey], dbin, scale_factor,
+                    scale_about_center, range_factors)
+                if scaled is None:
+                    logger.warning(f"Skipping rescaled output for empty density profile '{hkey}'")
+                    continue
+
+                first, last, scaled_range, scaled_density, volume_ratio = scaled
+                scaled_key = _rescaled_density_key(
+                    hkey, scale_factor, scale_about_center, range_factors)
+                scaled_path = bname_inp + '_' + scaled_key + '_avr.dat'
+                if rescale_range is not None:
+                    original_min = drange[first] - dbin2
+                    original_max = drange[last - 1] + dbin2
+                    target_min = range_factors[0] * original_min
+                    target_max = range_factors[1] * original_max
+                    scaled_dbin = (dbin * (target_max - target_min) /
+                                   (original_max - original_min))
+                    logger.info(
+                        f"Profile '{hkey}' R-range {original_min:g}:"
+                        f"{original_max:g} nm -> {target_min:g}:"
+                        f"{target_max:g} nm")
+                else:
+                    scaled_dbin = dbin * scale_factor
+                logger.info(f"Writing rescaled density '{scaled_path}' "
+                            f"with dbin = {scaled_dbin:g} nm")
+                if is_stderr:
+                    fmtkey = "{:<9}".format(scaled_key)
+                    header = '# bin  ' + fmtkey + '  std.error  std.deviation\n'
+                    # Standard deviation and standard error have the same
+                    # density units, so both receive the density multiplier.
+                    scaled_deviation = hsquare[hkey][first:last] * volume_ratio
+                    with open(scaled_path, 'wb') as fout:
+                        fout.write(bytes(header, "ASCII"))
+                        savetxt(fout,
+                                column_stack((scaled_range,
+                                              scaled_density + 0.0,
+                                              scaled_deviation/sqrt(nframes) + 0.0,
+                                              scaled_deviation + 0.0)),
+                                fmt='%-0.3f %10.7f %10.7f %10.7f')
+                else:
+                    savetxt(scaled_path,
+                            column_stack((scaled_range, scaled_density + 0.0)),
+                            fmt='%-0.3f %10.7f')
+# end of save_histograms()
+
+def save_cluster_stats(clust_nums: list, 
+                       bname_inp: str,
+                       clust_name: str, 
+                       file_suffix: str, 
+                       nframes: int) -> None:
+    # crange, counts = zip(*[ pcls for ncls in clust_nums for pcls in ncls])
+    crange = [ pcls[0] for ncls in clust_nums for pcls in ncls ]
+    crange = set(crange)
+    totmax = max(crange)+1
+    clust_max = []
+    clust_nmx = []
+    clust_amx = []
+    chist_list = []
+    for ncls in clust_nums:
+        crange, counts = zip(*[ pcls for pcls in ncls])
+        chist = zeros(totmax)
+        chist[list(crange)] = counts
+        chist_dict = { 'hcls_' + file_suffix : chist }
+        chist_list.append(chist_dict)
+        # AB: the largest cluster(s) analysis
+        clust_max.append(crange[-1])
+        clust_nmx.append(counts[-1])
+        if len(crange) > 2:
+            # AB: average size of the largest 3 clusters
+            clust_sum = sum( [ crange[-i-1] * counts[-i-1] for i in range(3) ] )
+            clust_amx.append( clust_sum / sum( counts[-3:] ) )
+
+    fname = bname_inp  # + '_dmax' + str(cls_dmax) + '-' + str(ana_dmax)
+    ngrid = [-0.5, totmax, 1]
+    save_histograms(chist_list, ngrid, bname_inp)
+
+    header = "# frame   cmax   #cmax   avr(max3) for " + clust_name + " clusters \n"
+    with open(fname + '_xcls_' + file_suffix + '_evol.dat', 'wb') as fout:
+        fout.write(bytes(header,"ASCII"))
+        drange = arange(0, nframes, dtype=int)
+        if len(clust_amx) == len(clust_max):
+            savetxt(fout, column_stack((drange, 
+                                        clust_max,
+                                        clust_nmx,
+                                        clust_amx)), 
+                                        fmt='%-5d %7d %7d %10.3f')
+        else:
+            savetxt(fout, column_stack((drange, 
+                                        clust_max, 
+                                        clust_nmx)), 
+                                        fmt='%-5d %7d %7d')
+# end of save_cluster_stats()
+
+def write_config(fname: str, 
+                 molsets: list, 
+                 boxdims: Vec3, 
+                 header: str,
+                 is_gro: bool,
+                 ) -> None:
+    from shapes.ioports import ioframe
+    cell = ioframe.CellParameters()
+    cell.dims_from_vec(boxdims)
+    cell.angs_from_vec(Vec3(90.,90.,90.))
+
+    out_data = dict()
+    out_data.update({"header": header})
+    out_data.update({"molsout": molsets})
+    out_data.update({"simcell": cell})
+    out_data.update({"lscale": 1.0})
+
+    if is_gro:
+        from shapes.ioports import iogro
+        writer = iogro.groFile(fname + ".gro", "w")
+        writer.writeOutMols(out_data)
+    else:
+        from shapes.ioports import iopdb
+        out_data.update({"lscale": 10.0})
+        writer = iopdb.pdbFile(fname + ".pdb", "w")
+        writer.writeOutMols(out_data)
+
 def ana_traj(
         fpath_ref: str,
         fpath_trj: str,
@@ -180,239 +414,6 @@ def ana_traj(
 
     """
 
-    def save_histograms(histograms: list, grid: list, bname_inp: str,
-                        is_stderr: bool = False, rescale: float = None,
-                        rescale_centered: float = None,
-                        rescale_range=None) -> None:
-        htotals = {}
-        hsquare = {}
-        nframes = len(histograms)
-        binmax  = 0
-        for ih, hist in enumerate(histograms):
-            if hist:
-                for hkey in hist.keys():
-                    if hkey not in htotals.keys():
-                        binmax = max(binmax, len(hist[hkey]))
-                        htotals.update({ hkey: hist[hkey] })
-                        hsquare.update({ hkey: hist[hkey]**2 })
-                    else:
-                        htotals[hkey] += hist[hkey]
-                        hsquare[hkey] += hist[hkey]**2
-                # logger.debug(f"Histograms {ih} '{hist.keys()}'")
-            else:
-                logger.info(f"Histogram {ih} (None?) :{hist}")
-
-        rmin = grid[0]
-        rmax = grid[1]
-        dbin = grid[2]
-        dbin2 = dbin / 2.0
-        if rmin < -TINY:
-            nbins = binmax
-        else:
-            nbins = round((rmax - rmin) / dbin)
-        drange = arange(0, nbins, dtype=float) * dbin + dbin2 + rmin
-        scale_factor = rescale if rescale is not None else rescale_centered
-        scale_about_center = rescale_centered is not None
-        rescale_requested = scale_factor is not None or rescale_range is not None
-        range_factors_by_type = {}
-
-        if rescale_range is not None:
-            for density_type in ('nden', 'mden', 'nsld'):
-                density_keys = [hkey for hkey in htotals
-                                if hkey.startswith(density_type + '_')]
-                atoms_key = density_type + '_ATOMS'
-                has_atoms_reference = atoms_key in density_keys
-                reference_keys = ([atoms_key] if has_atoms_reference
-                                  else density_keys)
-                reference_ranges = []
-                for hkey in reference_keys:
-                    occupied = [index for index, value in enumerate(htotals[hkey])
-                                if abs(value) > TINY]
-                    if occupied:
-                        reference_ranges.append(
-                            (drange[occupied[0]] - dbin2,
-                             drange[occupied[-1]] + dbin2))
-                if not reference_ranges and has_atoms_reference:
-                    # An all-zero ATOMS profile cannot define the reference;
-                    # fall back to this density type's non-empty profiles.
-                    for hkey in density_keys:
-                        occupied = [
-                            index for index, value in enumerate(htotals[hkey])
-                            if abs(value) > TINY
-                        ]
-                        if occupied:
-                            reference_ranges.append(
-                                (drange[occupied[0]] - dbin2,
-                                 drange[occupied[-1]] + dbin2))
-                if reference_ranges:
-                    reference_min = min(bounds[0] for bounds in reference_ranges)
-                    reference_max = max(bounds[1] for bounds in reference_ranges)
-                    range_factors = _bounded_range_factors(
-                        reference_min, reference_max, rescale_range)
-                    range_factors_by_type[density_type] = range_factors
-                    reference_name = (atoms_key if has_atoms_reference
-                                      else density_type + ' envelope')
-                    logger.info(
-                        f"Requested {density_type} R-boundary factors "
-                        f"{rescale_range[0]:g}, {rescale_range[1]:g}; "
-                        f"using {range_factors[0]:g}, {range_factors[1]:g} "
-                        f"based on {reference_name} "
-                        f"{reference_min:g}:{reference_max:g} nm")
-
-        if len(htotals.keys()) > 0:
-            for hkey in htotals.keys():
-                nframes =  float(nframes)
-                htotals[hkey] /= nframes
-                if is_stderr:
-                    hsquare[hkey] /= nframes
-                    hsquare[hkey] = sqrt(abs(hsquare[hkey] - htotals[hkey] ** 2))
-                    fmtkey = "{:<9}".format(hkey)
-                    header = '# bin  ' + fmtkey + '  std.error  std.deviation\n'
-                    with open(bname_inp + '_' + hkey + '_avr.dat', 'wb') as fout:
-                        fout.write(bytes(header,"ASCII"))
-                        savetxt(fout,
-                                column_stack((drange,
-                                                htotals[hkey] +0.0,
-                                                hsquare[hkey]/sqrt(nframes) + 0.0,
-                                                hsquare[hkey] +0.0)),
-                                fmt='%-0.3f %10.7f %10.7f %10.7f')
-                else:
-                    savetxt(bname_inp + '_' + hkey + '_avr.dat',
-                            column_stack((drange, htotals[hkey] + 0.0)),
-                            fmt='%-0.3f %10.7f')
-
-                # Always write the legacy, unscaled file above.  Scaling adds
-                # a second file only for volume-normalised density profiles;
-                # raw histograms and cluster-size distributions are untouched.
-                if (rescale_requested and
-                    hkey.startswith(('nden_', 'mden_', 'nsld_'))):
-                    density_type = hkey.split('_', 1)[0]
-                    range_factors = range_factors_by_type.get(density_type)
-                    if rescale_range is not None and range_factors is None:
-                        logger.warning(
-                            f"Skipping rescaled output for density type "
-                            f"'{density_type}' without an occupied reference profile")
-                        continue
-                    scaled = _rescale_radial_density(
-                        drange, htotals[hkey], dbin, scale_factor,
-                        scale_about_center, range_factors)
-                    if scaled is None:
-                        logger.warning(f"Skipping rescaled output for empty density profile '{hkey}'")
-                        continue
-
-                    first, last, scaled_range, scaled_density, volume_ratio = scaled
-                    scaled_key = _rescaled_density_key(
-                        hkey, scale_factor, scale_about_center, range_factors)
-                    scaled_path = bname_inp + '_' + scaled_key + '_avr.dat'
-                    if rescale_range is not None:
-                        original_min = drange[first] - dbin2
-                        original_max = drange[last - 1] + dbin2
-                        target_min = range_factors[0] * original_min
-                        target_max = range_factors[1] * original_max
-                        scaled_dbin = (dbin * (target_max - target_min) /
-                                       (original_max - original_min))
-                        logger.info(
-                            f"Profile '{hkey}' R-range {original_min:g}:"
-                            f"{original_max:g} nm -> {target_min:g}:"
-                            f"{target_max:g} nm")
-                    else:
-                        scaled_dbin = dbin * scale_factor
-                    logger.info(f"Writing rescaled density '{scaled_path}' "
-                                f"with dbin = {scaled_dbin:g} nm")
-                    if is_stderr:
-                        fmtkey = "{:<9}".format(scaled_key)
-                        header = '# bin  ' + fmtkey + '  std.error  std.deviation\n'
-                        # Standard deviation and standard error have the same
-                        # density units, so both receive the density multiplier.
-                        scaled_deviation = hsquare[hkey][first:last] * volume_ratio
-                        with open(scaled_path, 'wb') as fout:
-                            fout.write(bytes(header, "ASCII"))
-                            savetxt(fout,
-                                    column_stack((scaled_range,
-                                                  scaled_density + 0.0,
-                                                  scaled_deviation/sqrt(nframes) + 0.0,
-                                                  scaled_deviation + 0.0)),
-                                    fmt='%-0.3f %10.7f %10.7f %10.7f')
-                    else:
-                        savetxt(scaled_path,
-                                column_stack((scaled_range, scaled_density + 0.0)),
-                                fmt='%-0.3f %10.7f')
-    # end of save_histograms()
-
-    def save_cluster_stats(clust_nums: list, 
-                           bname_inp: str,
-                           clust_name: str, 
-                           file_suffix: str, 
-                           nframes: int) -> None:
-        # crange, counts = zip(*[ pcls for ncls in clust_nums for pcls in ncls])
-        crange = [ pcls[0] for ncls in clust_nums for pcls in ncls ]
-        crange = set(crange)
-        totmax = max(crange)+1
-        clust_max = []
-        clust_nmx = []
-        clust_amx = []
-        chist_list = []
-        for ncls in clust_nums:
-            crange, counts = zip(*[ pcls for pcls in ncls])
-            chist = zeros(totmax)
-            chist[list(crange)] = counts
-            chist_dict = { 'hcls_' + file_suffix : chist }
-            chist_list.append(chist_dict)
-            # AB: the largest cluster(s) analysis
-            clust_max.append(crange[-1])
-            clust_nmx.append(counts[-1])
-            if len(crange) > 2:
-                # AB: average size of the largest 3 clusters
-                clust_sum = sum( [ crange[-i-1] * counts[-i-1] for i in range(3) ] )
-                clust_amx.append( clust_sum / sum( counts[-3:] ) )
-
-        fname = bname_inp  # + '_dmax' + str(cls_dmax) + '-' + str(ana_dmax)
-        ngrid = [-0.5, totmax, 1]
-        save_histograms(chist_list, ngrid, bname_inp)
-
-        header = "# frame   cmax   #cmax   avr(max3) for " + clust_name + " clusters \n"
-        with open(fname + '_xcls_' + file_suffix + '_evol.dat', 'wb') as fout:
-            fout.write(bytes(header,"ASCII"))
-            drange = arange(0, nframes, dtype=int)
-            if len(clust_amx) == len(clust_max):
-                savetxt(fout, column_stack((drange, 
-                                            clust_max,
-                                            clust_nmx,
-                                            clust_amx)), 
-                                            fmt='%-5d %7d %7d %10.3f')
-            else:
-                savetxt(fout, column_stack((drange, 
-                                            clust_max, 
-                                            clust_nmx)), 
-                                            fmt='%-5d %7d %7d')
-    # end of save_cluster_stats()
-    
-    def write_config(fname: str, 
-                     molsets: list, 
-                     boxdims: Vec3, 
-                     header: str,
-                     is_gro: bool,
-                     ) -> None:
-        from shapes.ioports import ioframe
-        cell = ioframe.CellParameters()
-        cell.dims_from_vec(boxdims)
-        cell.angs_from_vec(Vec3(90.,90.,90.))
-
-        out_data = dict()
-        out_data.update({"header": header})
-        out_data.update({"molsout": molsets})
-        out_data.update({"simcell": cell})
-        out_data.update({"lscale": 1.0})
-
-        if is_gro:
-            from shapes.ioports import iogro
-            writer = iogro.groFile(fname + ".gro", "w")
-            writer.writeOutMols(out_data)
-        else:
-            from shapes.ioports import iopdb
-            out_data.update({"lscale": 10.0})
-            writer = iopdb.pdbFile(fname + ".pdb", "w")
-            writer.writeOutMols(out_data)
     # end of write_config()
 
     # ref_is_pdb = fpath_ref.lower().endswith(".pdb")
@@ -904,30 +905,33 @@ def ana_traj(
 # def list_of_floats(arg: str) -> list[float]:
 #     return [float(x) for x in InputParser.list_of_strings(arg)]
 
-def main(argv: list[str]=sys.argv):
+def main(argv: list[str] | None = None):
     """
     Main function to handle command-line arguments and execute coarse-graining.
     """
+    if argv is None:
+        argv = sys.argv
 
     log_file = "ana-trajectory.log"
-    # Start a fresh report for each invocation.  shlex.join() preserves the
-    # argument boundaries in a form that can be pasted back into a POSIX shell.
-    report_argv = [os.path.basename(argv[0]), *argv[1:]]
-    command = shell_join(report_argv)
-    with open(log_file, "w", encoding="utf-8") as log_output:
-        log_output.write(f"Command: {command}\n")
+    sname = os.path.basename(argv[0]) if argv else "ana-trajectory"
 
-    # LogConfiguration uses append-mode handlers, so all subsequent records
-    # follow the command line written above without replacing it.
-    logger = LogConfiguration(file_name=log_file).logger
-
-    #LogConfiguration(level=logging.INFO, logger=logger)
-    #logger = LogConfiguration(level=logging.INFO, file_name="ana-trajectory.log").logger
-
-    sname = os.path.basename(argv[0])
-
-    if len(argv) - 1 < 1:
+    raw_args = list(argv[1:])
+    if len(raw_args) < 1:
         # AB: print help page if no arguments are given
+        raw_args.append('-h')
+
+    if "-h" in raw_args or "--help" in raw_args:
+        logger = LogConfiguration().logger
+    else:
+        # Start a fresh report for each invocation.  shlex.join() preserves the
+        # argument boundaries in a form that can be pasted back into a POSIX shell.
+        report_argv = [sname, *raw_args]
+        command = shell_join(report_argv)
+        with open(log_file, "w", encoding="utf-8") as log_output:
+            log_output.write(f"Command: {command}\n")
+        # LogConfiguration uses append-mode handlers, so all subsequent records
+        # follow the command line written above without replacing it.
+        logger = LogConfiguration(file_name=log_file).logger
         argv.append('-h')
 
     tb = beauty()
@@ -1062,7 +1066,7 @@ def main(argv: list[str]=sys.argv):
         help="Max distance (nm) for water neighbour search {0.47*}"
     )
 
-    args = parser.parse_args()
+    args = parser.parse_args(raw_args)
 
     density_scale_factor = (args.rescale if args.rescale is not None
                             else args.rescale_centered)
@@ -1208,7 +1212,7 @@ def main(argv: list[str]=sys.argv):
         origin = [0.,0.,0.]
 
     grid = None
-    dtypes = None,
+    dtypes = None
     if not args.dtypes:
         logger.info(f"No density types specified: {dtypes} - "
                     f"skipping density calculation ...")

@@ -48,9 +48,16 @@ from shapes.basics.options import Options, OptionsSerDes
 from shapes.basics.utils import Generator, LogConfiguration
 
 ### MAIN ###
-def main(argv: list[str] = sys.argv):
+def main(argv: list[str] | None = None):
+    if argv is None:
+        argv = sys.argv
+
     log_file = "shape.log"
-    logger = LogConfiguration(file_name=log_file).logger
+    raw_args = list(argv[1:])
+    if "-h" in raw_args or "--help" in raw_args:
+        logger = LogConfiguration().logger
+    else:
+        logger = LogConfiguration(file_name=log_file).logger
 
     ##### - COMMAND-LINE / YAML INPUT / HELP - START
 
@@ -154,11 +161,17 @@ def main(argv: list[str] = sys.argv):
         logger.error("FULL STOP!!!")
         sys.exit(2)
 
+    for handler in list(logger.handlers):
+        handler.flush()
+        handler.close()
+        logger.removeHandler(handler)
     try:
-        os.rename(log_file, f"{gen.writer_handler.dfout}.log")
-        os.rename(inp_dump_file, f"{gen.writer_handler.dfout}.inp.yaml")
-    except PermissionError as e:
-        logger.warning("Unable to rename log file, no permission")
+        if os.path.isfile(log_file):
+            os.replace(log_file, f"{gen.writer_handler.dfout}.log")
+        if os.path.isfile(inp_dump_file):
+            os.replace(inp_dump_file, f"{gen.writer_handler.dfout}.inp.yaml")
+    except OSError:
+        logger.warning("Unable to move log or input dump file")
 # end of main(argv)
 
 

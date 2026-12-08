@@ -1,0 +1,237 @@
+name: CI
+
+on:
+  push:
+    branches-ignore:
+      - main
+      - develop
+    tags-ignore:
+      - "**"
+  pull_request:
+    types:
+      - opened
+      - synchronize
+      - reopened
+      - ready_for_review
+      - edited
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  UV_VERSION: "0.12.x"
+  PYTHON_VERSION: "3.13"
+  UV_LINK_MODE: copy
+
+jobs:
+  # Only 'develop' (from the same repository) may be merged into the default branch ('main').
+  pr-source-check:
+    name: PR source branch check
+    runs-on: ubuntu-latest
+    if: >-
+      github.event_name == 'pull_request' &&
+      github.base_ref == github.event.repository.default_branch
+    steps:
+      - name: Enforce develop -> main merge policy
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          HEAD_REF: ${{ github.head_ref }}
+          BASE_REF: ${{ github.base_ref }}
+          HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+          BASE_REPO: ${{ github.repository }}
+        run: |
+          echo "PR #${PR_NUMBER}: ${HEAD_REPO}:${HEAD_REF} -> ${BASE_REPO}:${BASE_REF}"
+          if [ "${HEAD_REF}" != "develop" ] || [ "${HEAD_REPO}" != "${BASE_REPO}" ]; then
+            echo "::error::Pull requests into ${BASE_REF} must come from 'develop' in ${BASE_REPO}."
+            exit 1
+          fi
+
+  # Stage: heartbeat — install CLI entry points and verify --help smoke checks.
+  shapes:
+    name: Heartbeat (CLI smoke checks)
+    needs: [pr-source-check]
+    runs-on: ubuntu-latest
+    if: >-
+      !cancelled() &&
+      (needs.pr-source-check.result == 'success' || needs.pr-source-check.result == 'skipped') &&
+      github.actor != 'CI_bot' &&
+      !contains(github.event.head_commit.author.name, 'CI_bot') &&
+      (
+        github.event_name != 'pull_request' || (
+          !github.event.pull_request.draft &&
+          !startsWith(github.event.pull_request.title, '[Draft]') &&
+          !startsWith(github.event.pull_request.title, '(Draft)') &&
+          !startsWith(github.event.pull_request.title, 'Draft:')
+        )
+      )
+    steps:
+      - name: Sparse checkout (shapes, scripts)
+        uses: actions/checkout@v7
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            shapes
+            scripts
+
+      - name: Set up uv and Python
+        uses: astral-sh/setup-uv@v10.4.1
+        with:
+          version: ${{ env.UV_VERSION }}
+          python-version: ${{ env.PYTHON_VERSION }}
+          enable-cache: true
+          cache-dependency-glob: "uv.lock"
+          prune-cache: true
+
+      - name: Sync dependencies and install CLI tools
+        shell: bash
+        run: |
+          uv sync
+          uv tool install . --force
+          env | grep -Ev '^(ACTIONS_|GITHUB_TOKEN|RUNNER_TRACKING_ID)' | sort > build.log
+          cat build.log
+
+      - name: Verify CLI --help entry points
+        shell: bash
+        run: |
+          time shape -h
+          mkdir -p logs
+          uv run shape -h > logs/shape-help.log 2>&1
+          cat logs/shape-help.log
+          # The scripts below should be replaced with a loop on `uv tool list`
+          # when all scripts work properly with --help
+          uv run ana-solvent --help > logs/ana-solvent-help.log 2>&1
+          uv run ana-solution --help > logs/ana-solution-help.log 2>&1
+          uv run ana-solvent --help > logs/ana-solvent.log 2>&1
+          uv run convert-aa2cg --help > logs/convert-aa2cg.log 2>&1
+          uv run dlm-ana-density --help > logs/dlm-ana-density.log 2>&1
+          uv run dlm-ana-gyration --help > logs/dlm-ana-gyration.log 2>&1
+          uv run dlm-ana-solvation --help > logs/dlm-ana-solvation.log 2>&1
+          uv run dlm-atoms2beads --help > logs/dlm-atoms2beads.log 2>&1
+          uv run dlm-equilibrate --help > logs/dlm-equilibrate.log 2>&1
+          uv run dlm-production-run --help > logs/dlm-production-run.log 2>&1
+          uv run dlm-solvate --help > logs/dlm-solvate.log 2>&1
+          uv run dlm-visualise-dcd --help > logs/lm-visualise-dcd.log 2>&1
+          uv run dlm-visualise-vmd --help > logs/dlm-visualise-vmd.log 2>&1
+          uv run gmx-add-ions-solv --help > logs/gmx-add-ions-solv.log 2>&1
+          uv run gmx-ana-clusters-for --help > logs/gmx-ana-clusters-for.log 2>&1
+          uv run gmx-ana-clusters-prl --help > logs/gmx-ana-clusters-prl.log 2>&1
+          uv run gmx-ana-clusters --help > logs/gmx-ana-clusters.log 2>&1
+          uv run gmx-ana-gyration-dirs --help > logs/gmx-ana-gyration-dirs.log 2>&1
+          uv run gmx-ana-gyration --help > logs/gmx-ana-gyration.log 2>&1
+          uv run gmx-ana-solvation --help > logs/gmx-ana-solvation.log 2>&1
+          uv run gmx-center-cluster --help > logs/gmx-center-cluster.log 2>&1
+          uv run gmx-equilibrate --help > logs/gmx-equilibrate.log 2>&1
+          uv run gmx-run-for --help > logs/gmx-run-for.log 2>&1
+          uv run gmx-setup-equil --help > logs/gmx-setup-equil.log 2>&1
+          uv run gmx-setup-multi --help > logs/gmx-setup-multi.log 2>&1
+          uv run namd-bilayer-calculate-ndens-sld --help > logs/namd-bilayer-calculate-ndens-sld.log 2>&1
+          uv run namd-calculate-apl --help > logs/namd-calculate-apl.log 2>&1
+          uv run namd-bilayer-postprocessing --help > logs/namd-bilayer-postprocessing.log 2>&1
+          uv run namd-setup-equil --help > logs/namd-setup-equil.log 2>&1
+          uv run namd-setup-psf --help > logs/namd-setup-psf.log 2>&1
+          uv run namd-solvate --help > logs/namd-solvate.log 2>&1
+          uv run smiles --help > logs/smiles.log 2>&1
+          uv run densities --help > logs/densities.log 2>&1
+
+      - name: Upload heartbeat logs
+        uses: actions/upload-artifact@v7
+        with:
+          name: shapes-heartbeat-logs
+          path: |
+            build.log
+            logs/
+          retention-days: 1
+
+  # Stage: bench — acceptance tests on non-draft PRs targeting non-default branches (e.g. develop).
+  bench:
+    name: Acceptance tests (bench)
+    needs: [shapes]
+    runs-on: ubuntu-latest
+    if: >-
+      needs.shapes.result == 'success' &&
+      github.event_name == 'pull_request' &&
+      github.base_ref != github.event.repository.default_branch
+    steps:
+      - name: Sparse checkout (shapes, scripts, assets, bench)
+        uses: actions/checkout@v7
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            shapes
+            scripts
+            assets
+            bench
+
+      - name: Set up uv and Python
+        uses: astral-sh/setup-uv@v10.4.1
+        with:
+          version: ${{ env.UV_VERSION }}
+          python-version: ${{ env.PYTHON_VERSION }}
+          enable-cache: true
+          cache-dependency-glob: "uv.lock"
+          prune-cache: true
+
+      - name: Run acceptance tests (bench)
+        shell: bash
+        run: |
+          uv sync
+          uv tool install . --force
+          echo "Acceptance tests (bench) ..."
+          cd bench
+          echo "Now in '$(pwd)' ..."
+          ./do_tests.bsh -d 'CG:NAMD:SDS:CTA:PDB:CONFIG-dlp:FIELD-dlm'
+          cd ../
+
+      - name: Upload failed bench artifacts
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: bench-failure-logs
+          path: |
+            bench/*/*txt
+            bench/*/fail*
+            bench/*/ref/*log
+          if-no-files-found: ignore
+          retention-days: 1
+
+  # Stage: test — unit tests (pytest) and lint checks (ruff).
+  pytest:
+    name: Unit tests & Ruff
+    needs: [shapes, bench]
+    runs-on: ubuntu-latest
+    if: >-
+      !cancelled() &&
+      needs.shapes.result == 'success' &&
+      (needs.bench.result == 'success' || needs.bench.result == 'skipped')
+    steps:
+      - name: Sparse checkout (shapes, scripts, tests, assets)
+        uses: actions/checkout@v7
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            shapes
+            scripts
+            tests
+            assets
+
+      - name: Set up uv and Python
+        uses: astral-sh/setup-uv@v10.4.1
+        with:
+          version: ${{ env.UV_VERSION }}
+          python-version: ${{ env.PYTHON_VERSION }}
+          enable-cache: true
+          cache-dependency-glob: "uv.lock"
+          prune-cache: true
+
+      - name: Run pytest and ruff
+        shell: bash
+        run: |
+          uv sync --extra protein
+          echo "Unit tests (pytest) ..."
+          uv run pytest -v
+          echo "Code style tests (ruff) ..."
+          uv run ruff check .

@@ -1,0 +1,134 @@
+name: Versioning
+
+# Triggered when 'develop' is merged into 'main'.
+# Requires repository secret ACCESS_TOKEN (PAT or GitHub App token with contents:write
+# and pull-requests:read) if 'main'/'develop' have branch protection rules and so that
+# pushing the new v* tag triggers the Release workflow (GitHub's default GITHUB_TOKEN
+# intentionally suppresses downstream tag-push workflows).
+on:
+  push:
+    branches:
+      - main
+
+concurrency:
+  group: versioning-main
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pull-requests: read
+
+env:
+  UV_VERSION: "0.12.x"
+  PYTHON_VERSION: "3.13"
+  UV_LINK_MODE: copy
+  CI_BOT_NAME: CI_bot
+  CI_BOT_EMAIL: "ci-pipeline@users.noreply.github.com"
+
+jobs:
+  # Picks version bump from labels on the merged develop->main PR:
+  # 'release:major' or 'release:minor' (major wins if both), none = 'patch'.
+  versioning:
+    name: Bump version, tag, and back-merge to develop
+    runs-on: ubuntu-latest
+    if: >-
+      github.actor != 'CI_bot' &&
+      !contains(github.event.head_commit.author.name, 'ci_bot') &&
+      github.event.head_commit.author.email != 'ci-pipeline@users.noreply.github.com' &&
+      !startsWith(github.event.head_commit.message, 'Preparing release ')
+    steps:
+      - name: Sparse checkout (shapes, scripts)
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          filter: blob:none
+          token: ${{ secrets.ACCESS_TOKEN || github.token }}
+          sparse-checkout: |
+            shapes
+            scripts
+
+      - name: Set up uv and Python
+        uses: astral-sh/setup-uv@v10.4.1
+        with:
+          version: ${{ env.UV_VERSION }}
+          python-version: ${{ env.PYTHON_VERSION }}
+          enable-cache: true
+          cache-dependency-glob: "uv.lock"
+          prune-cache: true
+
+      - name: Detect version bump from merged pull request labels
+        id: bump
+        env:
+          GH_TOKEN: ${{ secrets.ACCESS_TOKEN || github.token }}
+          HAS_ACCESS_TOKEN: ${{ secrets.ACCESS_TOKEN != '' && 'true' || 'false' }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        shell: bash
+        run: |
+          if [ "${HAS_ACCESS_TOKEN}" != "true" ]; then
+            echo "::warning::Secret ACCESS_TOKEN is not set; falling back to GITHUB_TOKEN. Tags pushed with GITHUB_TOKEN will not automatically trigger release.yml."
+          fi
+
+          PR_JSON=$(gh api \
+            -H "Accept: application/vnd.github+json" \
+            "repos/${GITHUB_REPOSITORY}/commits/${GITHUB_SHA}/pulls")
+
+          VERSION_KEY=$(printf '%s' "${PR_JSON}" | python3 -c '
+          import json, os, sys
+
+          default_branch = os.environ["DEFAULT_BRANCH"]
+          pulls = json.load(sys.stdin)
+          merged_pulls = [
+              pr for pr in pulls
+              if pr.get("merged_at") and pr.get("base", {}).get("ref") == default_branch
+          ]
+          if not merged_pulls:
+              merged_pulls = [pr for pr in pulls if pr.get("merged_at")]
+          if not merged_pulls:
+              sha = os.environ.get("GITHUB_SHA", "")
+              sys.stderr.write(
+                  f"No merged pull request associated with commit {sha}\n"
+              )
+              sys.exit(1)
+
+          labels = {
+              label["name"]
+              for pr in merged_pulls
+              for label in pr.get("labels", [])
+              if isinstance(label, dict) and "name" in label
+          }
+          if "release:major" in labels:
+              print("major")
+          elif "release:minor" in labels:
+              print("minor")
+          else:
+              print("patch")
+          ')
+
+          echo "Detected version bump ${VERSION_KEY}"
+          echo "version_key=${VERSION_KEY}" >> "${GITHUB_OUTPUT}"
+
+      - name: Bump version, tag main, and back-merge into develop
+        env:
+          VERSION_KEY: ${{ steps.bump.outputs.version_key }}
+        shell: bash
+        run: |
+          git config user.name "${CI_BOT_NAME}"
+          git config user.email "${CI_BOT_EMAIL}"
+
+          OLD_VERSION=$(uv version --short)
+          uv version --bump "${VERSION_KEY}"
+          NEW_VERSION=$(uv version --short)
+          uv sync
+
+          git add pyproject.toml uv.lock
+          git commit -m "Preparing release ${OLD_VERSION} → ${NEW_VERSION}"
+          TAG="v${NEW_VERSION}"
+          git tag -a "${TAG}" -m "Version ${NEW_VERSION}"
+          git push origin HEAD:main
+          git push origin "${TAG}"
+
+          # Back-merge into develop while running on protected main with push credentials.
+          git fetch origin '+refs/heads/*:refs/remotes/origin/*'
+          git checkout -B develop origin/develop
+          git merge --no-ff origin/main -m "chore: back-merge ${TAG} into develop"
+          git push origin develop

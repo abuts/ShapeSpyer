@@ -28,7 +28,8 @@ env:
   UV_LINK_MODE: copy
 
 jobs:
-  # Only 'develop' (from the same repository) may be merged into the default branch ('main').
+  # Only 'develop' or a branch originated directly from the default branch ('main')
+  # in the same repository may be merged into the default branch.
   pr-source-check:
     name: PR source branch check
     runs-on: ubuntu-latest
@@ -36,19 +37,67 @@ jobs:
       github.event_name == 'pull_request' &&
       github.base_ref == github.event.repository.default_branch
     steps:
-      - name: Enforce develop -> main merge policy
+      - name: Enforce develop or main-originated -> main merge policy
         env:
+          GH_TOKEN: ${{ github.token }}
+          SERVER_URL: ${{ github.server_url }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
           HEAD_REF: ${{ github.head_ref }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
           BASE_REF: ${{ github.base_ref }}
           HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
           BASE_REPO: ${{ github.repository }}
+        shell: bash
         run: |
-          echo "PR #${PR_NUMBER}: ${HEAD_REPO}:${HEAD_REF} -> ${BASE_REPO}:${BASE_REF}"
-          if [ "${HEAD_REF}" != "develop" ] || [ "${HEAD_REPO}" != "${BASE_REPO}" ]; then
-            echo "::error::Pull requests into ${BASE_REF} must come from 'develop' in ${BASE_REPO}."
+          echo "PR #${PR_NUMBER}: ${HEAD_REPO}:${HEAD_REF} (${HEAD_SHA:0:8}) -> ${BASE_REPO}:${BASE_REF}"
+
+   
+          if [ "${HEAD_REF}" = "develop" ]; then
+            echo "PR source branch is 'develop'; allowed."
+            exit 0
+          fi
+
+          # Fetch commit graph only (--filter=tree:0 downloads no blobs or trees).
+          AUTH_HEADER="AUTHORIZATION: basic $(printf 'x-access-token:%s' "${GH_TOKEN}" | base64 | tr -d '\n')"
+          git init --bare --quiet pr-origin-check.git
+          cd pr-origin-check.git
+          git remote add origin "${SERVER_URL}/${BASE_REPO}.git"
+          git -c "http.${SERVER_URL}/.extraheader=${AUTH_HEADER}" fetch --quiet --filter=tree:0 --no-tags origin \
+            "+refs/heads/${BASE_REF}:refs/remotes/origin/${BASE_REF}" \
+            "+refs/pull/${PR_NUMBER}/head:refs/remotes/origin/pr-head"
+          git -c "http.${SERVER_URL}/.extraheader=${AUTH_HEADER}" fetch --quiet --filter=tree:0 --no-tags origin \
+            "+refs/heads/develop:refs/remotes/origin/develop" || true
+
+          MAIN_SHA=$(git rev-parse "refs/remotes/origin/${BASE_REF}")
+          PR_SHA=$(git rev-parse refs/remotes/origin/pr-head)
+          BRANCH_COMMITS=$(git rev-list --first-parent "${MAIN_SHA}..${PR_SHA}")
+          if [ -z "${BRANCH_COMMITS}" ]; then
+            ORIGIN_SHA="${PR_SHA}"
+          else
+            OLDEST_BRANCH_COMMIT="${BRANCH_COMMITS##*$'\n'}"
+            ORIGIN_SHA=$(git rev-parse --verify --quiet "${OLDEST_BRANCH_COMMIT}^1" || true)
+          fi
+
+          if [ -z "${ORIGIN_SHA}" ]; then
+            echo "::error::Branch '${HEAD_REF}' shares no history with '${BASE_REF}'."
             exit 1
           fi
+
+          MAIN_SPINE=$(git rev-list --first-parent "${MAIN_SHA}")
+          if ! grep -Fxq "${ORIGIN_SHA}" <<< "${MAIN_SPINE}"; then
+            echo "::error::Pull requests into '${BASE_REF}' must come from 'develop' or from a branch originated directly from '${BASE_REF}' (fork point ${ORIGIN_SHA:0:8} is not on '${BASE_REF}')."
+            exit 1
+          fi
+
+          if git rev-parse --verify --quiet refs/remotes/origin/develop >/dev/null; then
+            DEV_MB=$(git merge-base "${PR_SHA}" refs/remotes/origin/develop || true)
+            if [ -n "${DEV_MB}" ] && ! git merge-base --is-ancestor "${DEV_MB}" "${MAIN_SHA}"; then
+              echo "::error::Branch '${HEAD_REF}' contains unmerged commits from 'develop' (${DEV_MB:0:8}); merge via 'develop' instead."
+              exit 1
+            fi
+          fi
+
+          echo "Verified: '${HEAD_REF}' originated directly from '${BASE_REF}' at ${ORIGIN_SHA:0:8}."
 
   # Stage: heartbeat — install CLI entry points and verify --help smoke checks.
   shapes:
@@ -146,15 +195,51 @@ jobs:
             logs/
           retention-days: 1
 
-  # Stage: bench — acceptance tests on non-draft PRs targeting non-default branches (e.g. develop).
+  # Stage: test — unit tests (pytest) and lint checks (ruff).
+  pytest:
+    name: Unit tests & Ruff
+    needs: [shapes]
+    runs-on: ubuntu-latest
+    if: needs.shapes.result == 'success'
+    steps:
+      - name: Sparse checkout (shapes, scripts, tests, assets)
+        uses: actions/checkout@v7
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            shapes
+            scripts
+            tests
+            assets
+
+      - name: Set up uv and Python
+        uses: astral-sh/setup-uv@v10.4.1
+        with:
+          version: ${{ env.UV_VERSION }}
+          python-version: ${{ env.PYTHON_VERSION }}
+          enable-cache: true
+          cache-dependency-glob: "uv.lock"
+          prune-cache: true
+
+      - name: Run pytest and ruff
+        shell: bash
+        run: |
+          uv sync --extra protein
+          echo "Unit tests (pytest) ..."
+          uv run pytest -v
+          echo "Code style tests (ruff) ..."
+          uv run ruff check .
+
+  # Stage: bench — acceptance benchmark tests run on non-draft PRs (including PRs targeting main)
+  # after heartbeat and unit/lint tests complete.
   bench:
     name: Acceptance tests (bench)
-    needs: [shapes]
+    needs: [shapes, pytest]
     runs-on: ubuntu-latest
     if: >-
       needs.shapes.result == 'success' &&
-      github.event_name == 'pull_request' &&
-      github.base_ref != github.event.repository.default_branch
+      needs.pytest.result == 'success' &&
+      github.event_name == 'pull_request'
     steps:
       - name: Sparse checkout (shapes, scripts, assets, bench)
         uses: actions/checkout@v7
@@ -197,41 +282,3 @@ jobs:
             bench/*/ref/*log
           if-no-files-found: ignore
           retention-days: 1
-
-  # Stage: test — unit tests (pytest) and lint checks (ruff).
-  pytest:
-    name: Unit tests & Ruff
-    needs: [shapes, bench]
-    runs-on: ubuntu-latest
-    if: >-
-      !cancelled() &&
-      needs.shapes.result == 'success' &&
-      (needs.bench.result == 'success' || needs.bench.result == 'skipped')
-    steps:
-      - name: Sparse checkout (shapes, scripts, tests, assets)
-        uses: actions/checkout@v7
-        with:
-          filter: blob:none
-          sparse-checkout: |
-            shapes
-            scripts
-            tests
-            assets
-
-      - name: Set up uv and Python
-        uses: astral-sh/setup-uv@v10.4.1
-        with:
-          version: ${{ env.UV_VERSION }}
-          python-version: ${{ env.PYTHON_VERSION }}
-          enable-cache: true
-          cache-dependency-glob: "uv.lock"
-          prune-cache: true
-
-      - name: Run pytest and ruff
-        shell: bash
-        run: |
-          uv sync --extra protein
-          echo "Unit tests (pytest) ..."
-          uv run pytest -v
-          echo "Code style tests (ruff) ..."
-          uv run ruff check .

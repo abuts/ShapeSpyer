@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" type="device" version="24.7.0">
+  <diagram id="07_project_files_classes" name="Project Persistence, Asset Libr">
+    <mxGraphModel dx="1422" dy="820" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="900" pageHeight="898" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="07_project_files_classes_title" value="&lt;b&gt;Project Persistence, Asset Library &amp;amp; Engine Staging (shapes.project.files)&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:11px;color:#475569'&gt;UML class diagram for AppFileManager, Config, Library, Index, records, Job, and Gromacs&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;strokeColor=none;fillColor=none;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="40" y="12" width="820" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="Config" value="&lt;i&gt;&amp;lt;&amp;lt;config.py&amp;gt;&amp;gt;&lt;/i&gt;&lt;br&gt;&lt;b&gt;Config&lt;/b&gt;" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=42;fillColor=#f5f5f5;strokeColor=#666666;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;rounded=1;arcSize=6;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="151.0" y="76.0" width="150.0" height="108.0" as="geometry" />
+        </mxCell>
+        <mxCell id="Config_body" value="+file()&lt;br&gt;+app_path()&lt;br&gt;+projects_path()" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=8;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Courier New;fontSize=11;" vertex="1" parent="Config">
+          <mxGeometry y="42" width="150.0" height="66.0" as="geometry" />
+        </mxCell>
+        <mxCell id="NamedAsset" value="&lt;i&gt;&amp;lt;&amp;lt;Protocol&amp;gt;&amp;gt;&lt;/i&gt;&lt;br&gt;&lt;b&gt;NamedAsset&lt;/b&gt;" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=42;fillColor=#f5f5f5;strokeColor=#666666;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;rounded=1;arcSize=6;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="345.0" y="76.0" width="150.0" height="90.0" as="geometry" />
+        </mxCell>
+        <mxCell id="NamedAsset_body" value="+name()&lt;br&gt;+full_name()" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=8;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Courier New;fontSize=11;" vertex="1" parent="NamedAsset">
+          <mxGeometry y="42" width="150.0" height="48.0" as="geometry" />
+        </mxCell>
+        <mxCell id="Records" value="&lt;i&gt;&amp;lt;&amp;lt;persistence&amp;gt;&amp;gt;&lt;/i&gt;&lt;br&gt;&lt;b&gt;records (module)&lt;/b&gt;" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=42;fillColor=#fff2cc;strokeColor=#d6b656;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;rounded=1;arcSize=6;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="539.0" y="76.0" width="210.0" height="126.0" as="geometry" />
+        </mxCell>
+        <mxCell id="Records_body" value="+write_ser_data()&lt;br&gt;+read_ser_data()&lt;br&gt;+write_manifest()&lt;br&gt;+scan_against_manifest()" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=8;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Courier New;fontSize=11;" vertex="1" parent="Records">
+          <mxGeometry y="42" width="210.0" height="84.0" as="geometry" />
+        </mxCell>
+        <mxCell id="AppFileManager" value="&lt;i&gt;&amp;lt;&amp;lt;manager.py&amp;gt;&amp;gt;&lt;/i&gt;&lt;br&gt;&lt;b&gt;AppFileManager&lt;/b&gt;" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=42;fillColor=#e1d5e7;strokeColor=#9673a6;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;rounded=1;arcSize=6;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="258.0" y="266.0" width="180.0" height="144.0" as="geometry" />
+        </mxCell>
+        <mxCell id="AppFileManager_body" value="+locate_asset_dir()&lt;br&gt;+locate_asset_paths()&lt;br&gt;+config()&lt;br&gt;+app_path()&lt;br&gt;+projects_path()" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=8;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Courier New;fontSize=11;" vertex="1" parent="AppFileManager">
+          <mxGeometry y="42" width="180.0" height="102.0" as="geometry" />
+        </mxCell>
+        <mxCell id="Library" value="&lt;i&gt;&amp;lt;&amp;lt;library.py&amp;gt;&amp;gt;&lt;/i&gt;&lt;br&gt;&lt;b&gt;Library&lt;/b&gt;" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=42;fillColor=#dae8fc;strokeColor=#6c8ebf;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;rounded=1;arcSize=6;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="482.0" y="266.0" width="160.0" height="144.0" as="geometry" />
+        </mxCell>
+        <mxCell id="Library_body" value="+entry_dir()&lt;br&gt;+has_entry()&lt;br&gt;+get_entry()&lt;br&gt;+add_entry()&lt;br&gt;+delete_entry()" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=8;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Courier New;fontSize=11;" vertex="1" parent="Library">
+          <mxGeometry y="42" width="160.0" height="102.0" as="geometry" />
+        </mxCell>
+        <mxCell id="Index" value="&lt;i&gt;&amp;lt;&amp;lt;library.py&amp;gt;&amp;gt;&lt;/i&gt;&lt;br&gt;&lt;b&gt;Index&lt;/b&gt;" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=42;fillColor=#dae8fc;strokeColor=#6c8ebf;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;rounded=1;arcSize=6;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="457.0" y="474.0" width="190.0" height="126.0" as="geometry" />
+        </mxCell>
+        <mxCell id="Index_body" value="+get()&lt;br&gt;+items()&lt;br&gt;+save()&lt;br&gt;+ensure_asset_cached()" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=8;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Courier New;fontSize=11;" vertex="1" parent="Index">
+          <mxGeometry y="42" width="190.0" height="84.0" as="geometry" />
+        </mxCell>
+        <mxCell id="Job" value="&lt;i&gt;&amp;lt;&amp;lt;staging.py&amp;gt;&amp;gt;&lt;/i&gt;&lt;br&gt;&lt;b&gt;Job&lt;/b&gt;" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=42;fillColor=#d5e8d4;strokeColor=#82b366;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;rounded=1;arcSize=6;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="253.0" y="474.0" width="160.0" height="144.0" as="geometry" />
+        </mxCell>
+        <mxCell id="Job_body" value="+scratch()&lt;br&gt;+log()&lt;br&gt;+console()&lt;br&gt;+error()&lt;br&gt;+step()" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=8;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Courier New;fontSize=11;" vertex="1" parent="Job">
+          <mxGeometry y="42" width="160.0" height="102.0" as="geometry" />
+        </mxCell>
+        <mxCell id="Gromacs" value="&lt;i&gt;&amp;lt;&amp;lt;staging.py&amp;gt;&amp;gt;&lt;/i&gt;&lt;br&gt;&lt;b&gt;Gromacs&lt;/b&gt;" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=42;fillColor=#ffe6cc;strokeColor=#d79b00;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;rounded=1;arcSize=6;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="365.0" y="682.0" width="170.0" height="144.0" as="geometry" />
+        </mxCell>
+        <mxCell id="Gromacs_body" value="+insert_molecules()&lt;br&gt;+solvate()&lt;br&gt;+grompp()&lt;br&gt;+mdrun()&lt;br&gt;+rename_residue()" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=8;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Courier New;fontSize=11;" vertex="1" parent="Gromacs">
+          <mxGeometry y="42" width="170.0" height="102.0" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_0" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.2;exitY=0.0;exitDx=0;exitDy=0;entryX=0.5;entryY=1.0;entryDx=0;entryDy=0;strokeWidth=1.4;fontSize=10;startArrow=diamondThin;startFill=1;startSize=12;endArrow=open;endFill=0;strokeColor=#334155;" edge="1" parent="1" source="AppFileManager" target="Config">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_1" value="locates" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0.0;exitDx=0;exitDy=0;entryX=0.5;entryY=1.0;entryDx=0;entryDy=0;strokeWidth=1.4;fontSize=10;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;strokeColor=#475569;" edge="1" parent="1" source="AppFileManager" target="NamedAsset">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_2" value="manifests" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.8;exitY=0.0;exitDx=0;exitDy=0;entryX=0.5;entryY=1.0;entryDx=0;entryDy=0;strokeWidth=1.4;fontSize=10;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;strokeColor=#475569;" edge="1" parent="1" source="AppFileManager" target="Records">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;strokeWidth=1.4;fontSize=10;startArrow=diamondThin;startFill=1;startSize=12;endArrow=open;endFill=0;strokeColor=#334155;" edge="1" parent="1" source="Library" target="Index">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_4" value="stages workdir" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0.0;exitDx=0;exitDy=0;entryX=0.5;entryY=1.0;entryDx=0;entryDy=0;strokeWidth=1.4;fontSize=10;endArrow=block;endFill=1;endSize=8;strokeColor=#475569;" edge="1" parent="1" source="Job" target="AppFileManager">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_5" value="executes steps" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0.0;exitDx=0;exitDy=0;entryX=0.5;entryY=1.0;entryDx=0;entryDy=0;strokeWidth=1.4;fontSize=10;endArrow=block;endFill=1;endSize=8;strokeColor=#475569;" edge="1" parent="1" source="Gromacs" target="Job">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

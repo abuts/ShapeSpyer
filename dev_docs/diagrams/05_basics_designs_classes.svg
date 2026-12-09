@@ -1,0 +1,235 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 1196" width="1140" height="1196" font-family="Segoe UI, Inter, Arial, sans-serif">
+  <defs>
+    <marker id="arrow-assoc" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 1 2 L 11 6 L 1 10 z" fill="#475569" stroke="#475569" stroke-width="1"/>
+    </marker>
+    <marker id="arrow-open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 1 2 L 11 6 L 1 10" fill="none" stroke="#475569" stroke-width="1.5"/>
+    </marker>
+    <marker id="arrow-inherit" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="11" markerHeight="11" orient="auto-start-reverse">
+      <path d="M 1 2 L 13 7 L 1 12 z" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+    </marker>
+    <marker id="diamond-compose" viewBox="0 0 16 12" refX="1" refY="6" markerWidth="12" markerHeight="9" orient="auto">
+      <path d="M 1 6 L 8 1 L 15 6 L 8 11 z" fill="#334155" stroke="#334155" stroke-width="1.2"/>
+    </marker>
+    <marker id="diamond-aggregate" viewBox="0 0 16 12" refX="1" refY="6" markerWidth="12" markerHeight="9" orient="auto">
+      <path d="M 1 6 L 8 1 L 15 6 L 8 11 z" fill="#ffffff" stroke="#334155" stroke-width="1.3"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1140" height="1196" fill="#ffffff"/>
+  <text x="570.0" y="30" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">Options, Orchestration &amp; Geometric Builders (shapes.basics &amp; shapes.designs)</text>
+  <text x="570.0" y="50" text-anchor="middle" font-size="12" fill="#475569">CLI/YAML options configuration, Generator workflow orchestrator, and aggregate shape builders</text>
+  <path d="M 347.0 170.0 L 347.0 201.0 L 498.0 201.0 L 498.0 252.0" fill="none" stroke="#475569" stroke-width="1.4" stroke-dasharray="6,4" marker-end="url(#arrow-open)"/>
+  <rect x="390.6" y="186.0" width="63.8" height="14" rx="3" fill="#ffffff" fill-opacity="0.88"/>
+  <text x="422.5" y="196.0" text-anchor="middle" font-size="10.5" fill="#334155">populates</text>
+  <path d="M 550.0 188.0 L 550.0 215.0 L 642.0 215.0 L 642.0 252.0" fill="none" stroke="#475569" stroke-width="1.4" stroke-dasharray="6,4" marker-end="url(#arrow-open)"/>
+  <rect x="554.8" y="200.0" width="82.4" height="14" rx="3" fill="#ffffff" fill-opacity="0.88"/>
+  <text x="596.0" y="210.0" text-anchor="middle" font-size="10.5" fill="#334155">YAML ser/des</text>
+  <path d="M 498.0 400.0 L 498.0 432.0 L 138.0 432.0 L 138.0 464.0" fill="none" stroke="#334155" stroke-width="1.4" marker-start="url(#diamond-compose)" marker-end="url(#arrow-open)"/>
+  <path d="M 522.0 400.0 L 522.0 437.0 L 331.0 437.0 L 331.0 464.0" fill="none" stroke="#334155" stroke-width="1.4" marker-start="url(#diamond-compose)" marker-end="url(#arrow-open)"/>
+  <path d="M 570.0 400.0 L 570.0 442.0 L 579.0 442.0 L 579.0 464.0" fill="none" stroke="#334155" stroke-width="1.4" marker-start="url(#diamond-compose)" marker-end="url(#arrow-open)"/>
+  <path d="M 642.0 400.0 L 642.0 422.0 L 922.0 422.0 L 922.0 464.0" fill="none" stroke="#334155" stroke-width="1.4" marker-start="url(#diamond-compose)" marker-end="url(#arrow-open)"/>
+  <path d="M 138.0 540.0 L 138.0 574.0 L 184.0 574.0 L 184.0 618.0" fill="none" stroke="#475569" stroke-width="1.4" marker-end="url(#arrow-assoc)"/>
+  <path d="M 595.0 618.0 L 595.0 509.0 L 594.0 509.0 L 594.0 400.0" fill="none" stroke="#475569" stroke-width="1.4" marker-end="url(#arrow-assoc)"/>
+  <path d="M 505.0 690.0 L 496.0 690.0 L 496.0 647.0 L 477.0 647.0" fill="none" stroke="#334155" stroke-width="1.4" marker-start="url(#diamond-compose)" marker-end="url(#arrow-open)"/>
+  <path d="M 685.0 733.2 L 709.0 733.2 L 709.0 665.0 L 713.0 665.0" fill="none" stroke="#334155" stroke-width="1.4" marker-start="url(#diamond-compose)" marker-end="url(#arrow-open)"/>
+  <path d="M 685.0 646.8 L 793.0 646.8 L 793.0 647.0 L 921.0 647.0" fill="none" stroke="#475569" stroke-width="1.4" marker-end="url(#arrow-assoc)"/>
+  <path d="M 402.0 618.0 L 402.0 504.0 L 546.0 504.0 L 546.0 400.0" fill="none" stroke="#475569" stroke-width="1.4" marker-end="url(#arrow-assoc)"/>
+  <path d="M 803.0 618.0 L 803.0 509.0 L 618.0 509.0 L 618.0 400.0" fill="none" stroke="#475569" stroke-width="1.4" marker-end="url(#arrow-assoc)"/>
+  <path d="M 541.0 762.0 L 541.0 799.0 L 243.0 799.0 L 243.0 826.0" fill="none" stroke="#475569" stroke-width="1.4" stroke-dasharray="6,4" marker-end="url(#arrow-open)"/>
+  <rect x="375.6" y="784.0" width="32.8" height="14" rx="3" fill="#ffffff" fill-opacity="0.88"/>
+  <text x="392.0" y="794.0" text-anchor="middle" font-size="10.5" fill="#334155">ring</text>
+  <path d="M 584.2 762.0 L 584.2 890.0 L 534.0 890.0 L 534.0 998.0" fill="none" stroke="#475569" stroke-width="1.4" stroke-dasharray="6,4" marker-end="url(#arrow-open)"/>
+  <rect x="511.7" y="875.0" width="94.8" height="14" rx="3" fill="#ffffff" fill-opacity="0.88"/>
+  <text x="559.1" y="885.0" text-anchor="middle" font-size="10.5" fill="#334155">ball / vesicle</text>
+  <path d="M 627.4 762.0 L 627.4 870.0 L 740.0 870.0 L 740.0 998.0" fill="none" stroke="#475569" stroke-width="1.4" stroke-dasharray="6,4" marker-end="url(#arrow-open)"/>
+  <rect x="670.4" y="855.0" width="26.6" height="14" rx="3" fill="#ffffff" fill-opacity="0.88"/>
+  <text x="683.7" y="865.0" text-anchor="middle" font-size="10.5" fill="#334155">rod</text>
+  <path d="M 562.6 762.0 L 562.6 789.0 L 461.0 789.0 L 461.0 826.0" fill="none" stroke="#475569" stroke-width="1.4" stroke-dasharray="6,4" marker-end="url(#arrow-open)"/>
+  <rect x="464.4" y="774.0" width="94.8" height="14" rx="3" fill="#ffffff" fill-opacity="0.88"/>
+  <text x="511.8" y="784.0" text-anchor="middle" font-size="10.5" fill="#334155">mono / bilayer</text>
+  <path d="M 605.8 762.0 L 605.8 794.0 L 679.0 794.0 L 679.0 826.0" fill="none" stroke="#475569" stroke-width="1.4" stroke-dasharray="6,4" marker-end="url(#arrow-open)"/>
+  <rect x="616.7" y="779.0" width="51.4" height="14" rx="3" fill="#ffffff" fill-opacity="0.88"/>
+  <text x="642.4" y="789.0" text-anchor="middle" font-size="10.5" fill="#334155">lattice</text>
+  <path d="M 649.0 762.0 L 649.0 799.0 L 897.0 799.0 L 897.0 826.0" fill="none" stroke="#475569" stroke-width="1.4" stroke-dasharray="6,4" marker-end="url(#arrow-open)"/>
+  <rect x="750.4" y="784.0" width="45.2" height="14" rx="3" fill="#ffffff" fill-opacity="0.88"/>
+  <text x="773.0" y="794.0" text-anchor="middle" font-size="10.5" fill="#334155">SMILES</text>
+  <path d="M 408.0 998.0 L 408.0 976.0 L 186.0 976.0 L 186.0 934.0" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#arrow-inherit)"/>
+  <path d="M 638.0 998.0 L 638.0 956.0 L 300.0 956.0 L 300.0 934.0" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#arrow-inherit)"/>
+  <g transform="translate(267.0,76.0)">
+    <rect x="0" y="0" width="160.0" height="94.0" rx="5" ry="5" fill="#ffffff" stroke="#6c8ebf" stroke-width="1.5"/>
+    <rect x="0" y="0" width="160.0" height="28.0" rx="5" ry="5" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2"/>
+    <line x1="0" y1="28.0" x2="160.0" y2="28.0" stroke="#6c8ebf" stroke-width="1.2"/>
+    <text x="80.0" y="20.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1a365d">InputParser</text>
+    <text x="10" y="44.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#1e293b">+parseCLI()</text>
+    <text x="10" y="62.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#1e293b">+list_of_strings()</text>
+    <text x="10" y="80.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#1e293b">+list_of_floats()</text>
+  </g>
+  <g transform="translate(455.0,76.0)">
+    <rect x="0" y="0" width="190.0" height="112.0" rx="5" ry="5" fill="#ffffff" stroke="#6c8ebf" stroke-width="1.5"/>
+    <rect x="0" y="0" width="190.0" height="28.0" rx="5" ry="5" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2"/>
+    <line x1="0" y1="28.0" x2="190.0" y2="28.0" stroke="#6c8ebf" stroke-width="1.2"/>
+    <text x="95.0" y="20.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1a365d">OptionsSerDes</text>
+    <text x="10" y="44.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#1e293b">+serialize()</text>
+    <text x="10" y="62.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#1e293b">+deserialize()</text>
+    <text x="10" y="80.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#1e293b">+dump_validated_yaml()</text>
+    <text x="10" y="98.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#1e293b">+read_validated_yaml()</text>
+  </g>
+  <g transform="translate(673.0,76.0)">
+    <rect x="0" y="0" width="200.0" height="76.0" rx="5" ry="5" fill="#ffffff" stroke="#666666" stroke-width="1.5"/>
+    <rect x="0" y="0" width="200.0" height="28.0" rx="5" ry="5" fill="#f5f5f5" stroke="#666666" stroke-width="1.2"/>
+    <line x1="0" y1="28.0" x2="200.0" y2="28.0" stroke="#666666" stroke-width="1.2"/>
+    <text x="100.0" y="20.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1f2937">LogConfiguration</text>
+    <text x="10" y="44.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#1e293b">+set_console_handlers()</text>
+    <text x="10" y="62.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#1e293b">+set_file_handlers()</text>
+  </g>
+  <g transform="translate(450.0,252.0)">
+    <rect x="0" y="0" width="240.0" height="148.0" rx="5" ry="5" fill="#ffffff" stroke="#6c8ebf" stroke-width="1.5"/>
+    <rect x="0" y="0" width="240.0" height="28.0" rx="5" ry="5" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2"/>
+    <line x1="0" y1="28.0" x2="240.0" y2="28.0" stroke="#6c8ebf" stroke-width="1.2"/>
+    <text x="120.0" y="20.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1a365d">Options</text>
+    <text x="10" y="44.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#1e293b">+shape : ShapeOptions</text>
+    <text x="10" y="62.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#1e293b">+molecule : MoleculeOptions</text>
+    <text x="10" y="80.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#1e293b">+lattice : LatticeOptions</text>
+    <text x="10" y="98.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#1e293b">+membrane : MembraneOptions</text>
+    <text x="10" y="116.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#1e293b">+flags, angles, input, output</text>
+    <text x="10" y="134.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#1e293b">+density, smiles, base</text>
+  </g>
+  <g transform="translate(48.0,464.0)">
+    <rect x="0" y="0" width="180.0" height="76.0" rx="5" ry="5" fill="#ffffff" stroke="#6c8ebf" stroke-width="1.5"/>
+    <rect x="0" y="0" width="180.0" height="28.0" rx="5" ry="5" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2"/>
+    <line x1="0" y1="28.0" x2="180.0" y2="28.0" stroke="#6c8ebf" stroke-width="1.2"/>
+    <text x="90.0" y="20.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1a365d">ShapeOptions</text>
+    <text x="10" y="44.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#1e293b">+stype, dmin, rmin</text>
+    <text x="10" y="62.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#1e293b">+fill, nmols, layers</text>
+  </g>
+  <g transform="translate(256.0,464.0)">
+    <rect x="0" y="0" width="150.0" height="76.0" rx="5" ry="5" fill="#ffffff" stroke="#6c8ebf" stroke-width="1.5"/>
+    <rect x="0" y="0" width="150.0" height="28.0" rx="5" ry="5" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2"/>
+    <line x1="0" y1="28.0" x2="150.0" y2="28.0" stroke="#6c8ebf" stroke-width="1.2"/>
+    <text x="75.0" y="20.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1a365d">MoleculeOptions</text>
+    <text x="10" y="44.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#1e293b">+molids, resnames</text>
+    <text x="10" y="62.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#1e293b">+fracs, dbkinks</text>
+  </g>
+  <g transform="translate(434.0,464.0)">
+    <rect x="0" y="0" width="290.0" height="90.0" rx="5" ry="5" fill="#ffffff" stroke="#6c8ebf" stroke-width="1.5"/>
+    <rect x="0" y="0" width="290.0" height="42.0" rx="5" ry="5" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2"/>
+    <line x1="0" y1="42.0" x2="290.0" y2="42.0" stroke="#6c8ebf" stroke-width="1.2"/>
+    <text x="145.0" y="15" text-anchor="middle" font-size="10.5" font-style="italic" fill="#475569">&lt;&lt;option groups&gt;&gt;</text>
+    <text x="145.0" y="33" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1a365d">Lattice / Membrane / Angle / Flags</text>
+    <text x="10" y="58.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#1e293b">LatticeOptions, MembraneOptions</text>
+    <text x="10" y="76.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#1e293b">AngleOptions, FlagsOptions</text>
+  </g>
+  <g transform="translate(752.0,464.0)">
+    <rect x="0" y="0" width="340.0" height="90.0" rx="5" ry="5" fill="#ffffff" stroke="#6c8ebf" stroke-width="1.5"/>
+    <rect x="0" y="0" width="340.0" height="42.0" rx="5" ry="5" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2"/>
+    <line x1="0" y1="42.0" x2="340.0" y2="42.0" stroke="#6c8ebf" stroke-width="1.2"/>
+    <text x="170.0" y="15" text-anchor="middle" font-size="10.5" font-style="italic" fill="#475569">&lt;&lt;option groups&gt;&gt;</text>
+    <text x="170.0" y="33" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1a365d">Input / Output / Density / Smiles / Base</text>
+    <text x="10" y="58.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#1e293b">InputOptions, OutputOptions</text>
+    <text x="10" y="76.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#1e293b">DensityOptions, SmilesOptions, BaseOptions</text>
+  </g>
+  <g transform="translate(69.0,618.0)">
+    <rect x="0" y="0" width="230.0" height="108.0" rx="5" ry="5" fill="#ffffff" stroke="#666666" stroke-width="1.5"/>
+    <rect x="0" y="0" width="230.0" height="42.0" rx="5" ry="5" fill="#f5f5f5" stroke="#666666" stroke-width="1.2"/>
+    <line x1="0" y1="42.0" x2="230.0" y2="42.0" stroke="#666666" stroke-width="1.2"/>
+    <text x="115.0" y="15" text-anchor="middle" font-size="10.5" font-style="italic" fill="#475569">&lt;&lt;enums &amp; defaults&gt;&gt;</text>
+    <text x="115.0" y="33" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1f2937">ShapeType / Fill / Origin</text>
+    <text x="10" y="58.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#1e293b">ShapeType (enum)</text>
+    <text x="10" y="76.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#1e293b">Fill (enum), Origin (enum)</text>
+    <text x="10" y="94.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#1e293b">Layers, Defaults, Chemistry</text>
+  </g>
+  <g transform="translate(327.0,618.0)">
+    <rect x="0" y="0" width="150.0" height="58.0" rx="5" ry="5" fill="#ffffff" stroke="#d6b656" stroke-width="1.5"/>
+    <rect x="0" y="0" width="150.0" height="28.0" rx="5" ry="5" fill="#fff2cc" stroke="#d6b656" stroke-width="1.2"/>
+    <line x1="0" y1="28.0" x2="150.0" y2="28.0" stroke="#d6b656" stroke-width="1.2"/>
+    <text x="75.0" y="20.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#5f370e">ReaderHandler</text>
+    <text x="10" y="44.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#1e293b">+read_input()</text>
+  </g>
+  <g transform="translate(505.0,618.0)">
+    <rect x="0" y="0" width="180.0" height="144.0" rx="5" ry="5" fill="#ffffff" stroke="#d6b656" stroke-width="1.5"/>
+    <rect x="0" y="0" width="180.0" height="42.0" rx="5" ry="5" fill="#fff2cc" stroke="#d6b656" stroke-width="1.2"/>
+    <line x1="0" y1="42.0" x2="180.0" y2="42.0" stroke="#d6b656" stroke-width="1.2"/>
+    <text x="90.0" y="15" text-anchor="middle" font-size="10.5" font-style="italic" fill="#475569">&lt;&lt;orchestrator&gt;&gt;</text>
+    <text x="90.0" y="33" text-anchor="middle" font-size="12.5" font-weight="700" fill="#5f370e">Generator</text>
+    <text x="10" y="58.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#1e293b">+order_species()</text>
+    <text x="10" y="76.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#1e293b">+read_input()</text>
+    <text x="10" y="94.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#1e293b">+generate_smiles()</text>
+    <text x="10" y="112.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#1e293b">+generate_shape()</text>
+    <text x="10" y="130.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#1e293b">+generate_densities()</text>
+  </g>
+  <g transform="translate(713.0,618.0)">
+    <rect x="0" y="0" width="180.0" height="94.0" rx="5" ry="5" fill="#ffffff" stroke="#d6b656" stroke-width="1.5"/>
+    <rect x="0" y="0" width="180.0" height="28.0" rx="5" ry="5" fill="#fff2cc" stroke="#d6b656" stroke-width="1.2"/>
+    <line x1="0" y1="28.0" x2="180.0" y2="28.0" stroke="#d6b656" stroke-width="1.2"/>
+    <text x="90.0" y="20.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#5f370e">WriterHandler</text>
+    <text x="10" y="44.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#1e293b">+write_output()</text>
+    <text x="10" y="62.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#1e293b">+update_nmr_suffix()</text>
+    <text x="10" y="80.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#1e293b">+update_rmin_suffix()</text>
+  </g>
+  <g transform="translate(921.0,618.0)">
+    <rect x="0" y="0" width="150.0" height="58.0" rx="5" ry="5" fill="#ffffff" stroke="#d6b656" stroke-width="1.5"/>
+    <rect x="0" y="0" width="150.0" height="28.0" rx="5" ry="5" fill="#fff2cc" stroke="#d6b656" stroke-width="1.2"/>
+    <line x1="0" y1="28.0" x2="150.0" y2="28.0" stroke="#d6b656" stroke-width="1.2"/>
+    <text x="75.0" y="20.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#5f370e">StructurePlacer</text>
+    <text x="10" y="44.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#1e293b">+place()</text>
+  </g>
+  <g transform="translate(148.0,826.0)">
+    <rect x="0" y="0" width="190.0" height="108.0" rx="5" ry="5" fill="#ffffff" stroke="#82b366" stroke-width="1.5"/>
+    <rect x="0" y="0" width="190.0" height="42.0" rx="5" ry="5" fill="#d5e8d4" stroke="#82b366" stroke-width="1.2"/>
+    <line x1="0" y1="42.0" x2="190.0" y2="42.0" stroke="#82b366" stroke-width="1.2"/>
+    <text x="95.0" y="15" text-anchor="middle" font-size="10.5" font-style="italic" fill="#475569">&lt;&lt;shapes.designs&gt;&gt;</text>
+    <text x="95.0" y="33" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1c4532">Ring</text>
+    <text x="10" y="58.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#1e293b">+sortMolsInserts()</text>
+    <text x="10" y="76.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#1e293b">+alignMolTo()</text>
+    <text x="10" y="94.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#1e293b">+make()</text>
+  </g>
+  <g transform="translate(366.0,826.0)">
+    <rect x="0" y="0" width="190.0" height="108.0" rx="5" ry="5" fill="#ffffff" stroke="#82b366" stroke-width="1.5"/>
+    <rect x="0" y="0" width="190.0" height="42.0" rx="5" ry="5" fill="#d5e8d4" stroke="#82b366" stroke-width="1.2"/>
+    <line x1="0" y1="42.0" x2="190.0" y2="42.0" stroke="#82b366" stroke-width="1.2"/>
+    <text x="95.0" y="15" text-anchor="middle" font-size="10.5" font-style="italic" fill="#475569">&lt;&lt;shapes.designs&gt;&gt;</text>
+    <text x="95.0" y="33" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1c4532">Layer</text>
+    <text x="10" y="58.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#1e293b">+make()</text>
+    <text x="10" y="76.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#1e293b">+create_monolayer()</text>
+    <text x="10" y="94.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#1e293b">+add_protein()</text>
+  </g>
+  <g transform="translate(584.0,826.0)">
+    <rect x="0" y="0" width="190.0" height="72.0" rx="5" ry="5" fill="#ffffff" stroke="#82b366" stroke-width="1.5"/>
+    <rect x="0" y="0" width="190.0" height="42.0" rx="5" ry="5" fill="#d5e8d4" stroke="#82b366" stroke-width="1.2"/>
+    <line x1="0" y1="42.0" x2="190.0" y2="42.0" stroke="#82b366" stroke-width="1.2"/>
+    <text x="95.0" y="15" text-anchor="middle" font-size="10.5" font-style="italic" fill="#475569">&lt;&lt;shapes.designs&gt;&gt;</text>
+    <text x="95.0" y="33" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1c4532">Lattice</text>
+    <text x="10" y="58.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#1e293b">+make()</text>
+  </g>
+  <g transform="translate(802.0,826.0)">
+    <rect x="0" y="0" width="190.0" height="90.0" rx="5" ry="5" fill="#ffffff" stroke="#82b366" stroke-width="1.5"/>
+    <rect x="0" y="0" width="190.0" height="42.0" rx="5" ry="5" fill="#d5e8d4" stroke="#82b366" stroke-width="1.2"/>
+    <line x1="0" y1="42.0" x2="190.0" y2="42.0" stroke="#82b366" stroke-width="1.2"/>
+    <text x="95.0" y="15" text-anchor="middle" font-size="10.5" font-style="italic" fill="#475569">&lt;&lt;shapes.designs&gt;&gt;</text>
+    <text x="95.0" y="33" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1c4532">Smiles</text>
+    <text x="10" y="58.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#1e293b">+getTopology()</text>
+    <text x="10" y="76.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#1e293b">+getTetraC()</text>
+  </g>
+  <g transform="translate(366.0,998.0)">
+    <rect x="0" y="0" width="210.0" height="126.0" rx="5" ry="5" fill="#ffffff" stroke="#82b366" stroke-width="1.5"/>
+    <rect x="0" y="0" width="210.0" height="42.0" rx="5" ry="5" fill="#d5e8d4" stroke="#82b366" stroke-width="1.2"/>
+    <line x1="0" y1="42.0" x2="210.0" y2="42.0" stroke="#82b366" stroke-width="1.2"/>
+    <text x="105.0" y="15" text-anchor="middle" font-size="10.5" font-style="italic" fill="#475569">&lt;&lt;micelle / vesicle&gt;&gt;</text>
+    <text x="105.0" y="33" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1c4532">Ball</text>
+    <text x="10" y="58.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#1e293b">+isVesicle()</text>
+    <text x="10" y="76.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#1e293b">+getRint()</text>
+    <text x="10" y="94.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#1e293b">+getLayers()</text>
+    <text x="10" y="112.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#1e293b">+make()</text>
+  </g>
+  <g transform="translate(604.0,998.0)">
+    <rect x="0" y="0" width="170.0" height="90.0" rx="5" ry="5" fill="#ffffff" stroke="#82b366" stroke-width="1.5"/>
+    <rect x="0" y="0" width="170.0" height="42.0" rx="5" ry="5" fill="#d5e8d4" stroke="#82b366" stroke-width="1.2"/>
+    <line x1="0" y1="42.0" x2="170.0" y2="42.0" stroke="#82b366" stroke-width="1.2"/>
+    <text x="85.0" y="15" text-anchor="middle" font-size="10.5" font-style="italic" fill="#475569">&lt;&lt;rod / blebs&gt;&gt;</text>
+    <text x="85.0" y="33" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1c4532">Rod</text>
+    <text x="10" y="58.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#1e293b">+make()</text>
+    <text x="10" y="76.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#1e293b">+makeBlebs()</text>
+  </g>
+  <text x="570.0" y="1178" text-anchor="middle" font-size="11" fill="#64748b">Legend:  Hollow triangle = Inheritance   |   Filled/Hollow diamond = Composition/Aggregation   |   Solid arrow = Association/Import   |   Dashed arrow = Dependency</text>
+</svg>

@@ -14,6 +14,8 @@ on:
       - reopened
       - ready_for_review
       - edited
+      - labeled
+      - unlabeled
 
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
@@ -35,7 +37,10 @@ jobs:
     runs-on: ubuntu-latest
     if: >-
       github.event_name == 'pull_request' &&
-      github.base_ref == github.event.repository.default_branch
+      github.base_ref == github.event.repository.default_branch &&
+      github.base_ref == github.event.repository.default_branch &&
+      !contains(github.event.pull_request.labels.*.name, 'Documentation') &&
+      !contains(github.event.pull_request.labels.*.name, 'Do not CI')
     steps:
       - name: Enforce develop or main-originated -> main merge policy
         env:
@@ -114,7 +119,9 @@ jobs:
           !github.event.pull_request.draft &&
           !startsWith(github.event.pull_request.title, '[Draft]') &&
           !startsWith(github.event.pull_request.title, '(Draft)') &&
-          !startsWith(github.event.pull_request.title, 'Draft:')
+          !startsWith(github.event.pull_request.title, 'Draft:') &&
+          !contains(github.event.pull_request.labels.*.name, 'Documentation') &&
+          !contains(github.event.pull_request.labels.*.name, 'Do not CI')
         )
       )
     steps:

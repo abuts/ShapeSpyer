@@ -157,41 +157,51 @@ jobs:
           mkdir -p logs
           uv run shape -h > logs/shape-help.log 2>&1
           cat logs/shape-help.log
-          # The scripts below should be replaced with a loop on `uv tool list`
-          # when all scripts work properly with --help
-          uv run ana-solvent --help > logs/ana-solvent-help.log 2>&1
-          uv run ana-solution --help > logs/ana-solution-help.log 2>&1
-          uv run ana-solvent --help > logs/ana-solvent.log 2>&1
-          uv run convert-aa2cg --help > logs/convert-aa2cg.log 2>&1
-          uv run dlm-ana-density --help > logs/dlm-ana-density.log 2>&1
-          uv run dlm-ana-gyration --help > logs/dlm-ana-gyration.log 2>&1
-          uv run dlm-ana-solvation --help > logs/dlm-ana-solvation.log 2>&1
-          uv run dlm-atoms2beads --help > logs/dlm-atoms2beads.log 2>&1
-          uv run dlm-equilibrate --help > logs/dlm-equilibrate.log 2>&1
-          uv run dlm-production-run --help > logs/dlm-production-run.log 2>&1
-          uv run dlm-solvate --help > logs/dlm-solvate.log 2>&1
-          uv run dlm-visualise-dcd --help > logs/lm-visualise-dcd.log 2>&1
-          uv run dlm-visualise-vmd --help > logs/dlm-visualise-vmd.log 2>&1
-          uv run gmx-add-ions-solv --help > logs/gmx-add-ions-solv.log 2>&1
-          uv run gmx-ana-clusters-for --help > logs/gmx-ana-clusters-for.log 2>&1
-          uv run gmx-ana-clusters-prl --help > logs/gmx-ana-clusters-prl.log 2>&1
-          uv run gmx-ana-clusters --help > logs/gmx-ana-clusters.log 2>&1
-          uv run gmx-ana-gyration-dirs --help > logs/gmx-ana-gyration-dirs.log 2>&1
-          uv run gmx-ana-gyration --help > logs/gmx-ana-gyration.log 2>&1
-          uv run gmx-ana-solvation --help > logs/gmx-ana-solvation.log 2>&1
-          uv run gmx-center-cluster --help > logs/gmx-center-cluster.log 2>&1
-          uv run gmx-equilibrate --help > logs/gmx-equilibrate.log 2>&1
-          uv run gmx-run-for --help > logs/gmx-run-for.log 2>&1
-          uv run gmx-setup-equil --help > logs/gmx-setup-equil.log 2>&1
-          uv run gmx-setup-multi --help > logs/gmx-setup-multi.log 2>&1
-          uv run namd-bilayer-calculate-ndens-sld --help > logs/namd-bilayer-calculate-ndens-sld.log 2>&1
-          uv run namd-calculate-apl --help > logs/namd-calculate-apl.log 2>&1
-          uv run namd-bilayer-postprocessing --help > logs/namd-bilayer-postprocessing.log 2>&1
-          uv run namd-setup-equil --help > logs/namd-setup-equil.log 2>&1
-          uv run namd-setup-psf --help > logs/namd-setup-psf.log 2>&1
-          uv run namd-solvate --help > logs/namd-solvate.log 2>&1
-          uv run smiles --help > logs/smiles.log 2>&1
-          uv run densities --help > logs/densities.log 2>&1
+          CLI_TOOLS=(
+            ana-solution
+            ana-solvent
+            convert-aa2cg
+            dlm-ana-density
+            dlm-ana-gyration
+            dlm-ana-solvation
+            dlm-atoms2beads
+            dlm-equilibrate
+            dlm-production-run
+            dlm-solvate
+            dlm-visualise-dcd
+            dlm-visualise-vmd
+            gmx-add-ions-solv
+            gmx-ana-clusters-for
+            gmx-ana-clusters-prl
+            gmx-ana-clusters
+            gmx-ana-gyration-dirs
+            gmx-ana-gyration
+            gmx-ana-solvation
+            gmx-center-cluster
+            gmx-equilibrate
+            gmx-run-for
+            gmx-setup-equil
+            gmx-setup-multi
+            namd-bilayer-calculate-ndens-sld
+            namd-calculate-apl
+            namd-bilayer-postprocessing
+            namd-setup-equil
+            namd-setup-psf
+            namd-solvate
+            smiles
+            densities
+          )
+
+          FAILED=0
+          for cmd in "${CLI_TOOLS[@]}"; do
+            echo "Checking ${cmd} --help ..."
+            if ! uv run "${cmd}" --help > "logs/${cmd}.log" 2>&1; then
+              echo "::error::CLI smoke check failed for '${cmd} --help'"
+              cat "logs/${cmd}.log"
+              FAILED=1
+            fi
+          done
+          exit "${FAILED}"
 
       - name: Upload heartbeat logs
         uses: actions/upload-artifact@v7

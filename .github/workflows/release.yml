@@ -1,0 +1,98 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Existing v* tag to build and release (e.g. v0.3.2)"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+env:
+  UV_VERSION: "0.12.x"
+  PYTHON_VERSION: "3.13"
+  UV_LINK_MODE: copy
+
+jobs:
+  # Stage: build — build distributions and publish wheel to PyPI.
+  build:
+    name: Build & publish to PyPI
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Sparse checkout (shapes, scripts)
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event_name == 'workflow_dispatch' && format('refs/tags/{0}', inputs.tag) || github.ref }}
+          filter: blob:none
+          sparse-checkout: |
+            shapes
+            scripts
+
+      - name: Set up uv and Python
+        uses: astral-sh/setup-uv@v10.4.1
+        with:
+          version: ${{ env.UV_VERSION }}
+          python-version: ${{ env.PYTHON_VERSION }}
+          enable-cache: true
+          cache-dependency-glob: "uv.lock"
+          prune-cache: true
+
+      - name: Build package distributions
+        shell: bash
+        run: |
+          uv build
+
+      - name: Upload built distributions
+        uses: actions/upload-artifact@v7
+        with:
+          name: python-package-distributions
+          path: dist/*
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Publish wheel to PyPI
+        env:
+          PYPI_TOKEN: ${{ secrets.PYPI_TOKEN }}
+        shell: bash
+        run: |
+          if [ -n "${PYPI_TOKEN}" ]; then
+            uv publish --token "${PYPI_TOKEN}" dist/*.whl
+          else
+            uv publish dist/*.whl
+          fi
+
+  # Stage: release — create GitHub Release with built distributions attached.
+  release:
+    name: Create GitHub Release
+    needs: [build]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download built distributions
+        uses: actions/download-artifact@v8
+        with:
+          name: python-package-distributions
+          path: dist
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+        shell: bash
+        run: |
+          echo "Running release job for ${RELEASE_TAG}"
+          gh release create "${RELEASE_TAG}" dist/* \
+            --repo "${GITHUB_REPOSITORY}" \
+            --title "Release ${RELEASE_TAG}" \
+            --notes "Created with CICD ${RELEASE_TAG}" \
+            --verify-tag

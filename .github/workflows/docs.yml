@@ -1,0 +1,23 @@
+name: docs
+on:
+  push:
+    branches: [main, develop]
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+    if: contains(github.event.pull_request.labels.*.name, 'Documentation')
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          enable-cache: true
+      - run: uv run --locked --group docs sphinx-build -b html docs _site
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - uses: actions/deploy-pages@v4

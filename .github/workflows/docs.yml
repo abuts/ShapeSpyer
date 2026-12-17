@@ -1,23 +1,57 @@
 name: docs
+
 on:
-  push:
-    branches: [main, develop]
+  pull_request:
+    branches:
+      - main
+      - develop
+    types:
+      - opened
+      - synchronize
+      - reopened
+      - ready_for_review
+      - labeled
+      - unlabeled
+
+concurrency:
+  group: docs-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
-  pages: write
-  id-token: write
+
+env:
+  UV_VERSION: "0.12.x"
+  PYTHON_VERSION: "3.13"
+  UV_LINK_MODE: copy
+
 jobs:
-  deploy:
+  build:
+    name: Build Sphinx documentation
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-    if: contains(github.event.pull_request.labels.*.name, 'Documentation')
+    if: >-
+      contains(github.event.pull_request.labels.*.name, 'Documentation') &&
+      !contains(github.event.pull_request.labels.*.name, 'Do not CI')
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up uv and Python
+        uses: astral-sh/setup-uv@v10.4.1
         with:
+          version: ${{ env.UV_VERSION }}
+          python-version: ${{ env.PYTHON_VERSION }}
           enable-cache: true
-      - run: uv run --locked --group docs sphinx-build -b html docs _site
-      - uses: actions/upload-pages-artifact@v3
+          cache-dependency-glob: "uv.lock"
+          prune-cache: true
+
+      - name: Build Sphinx documentation
+        shell: bash
+        run: uv run --locked --group doc sphinx-build -b html documentation/user_doc _site
+
+      - name: Upload built documentation artifact
+        uses: actions/upload-artifact@v7
         with:
+          name: sphinx-docs-html
           path: _site
-      - uses: actions/deploy-pages@v4
+          retention-days: 3

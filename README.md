@@ -1,7 +1,7 @@
 This package includes Python tools and Bash shell scripts for preparation,
 running and analyses of soft matter simulations.
 
-### [**Shapespyer documentation with examples and tutorials**](https://simnavi.gitlab.io/shapespyer.io/)
+### [**Shapespyer documentation with examples and tutorials**](https://abuts.github.io/ShapeSpyer)
 
 Key functionality:
 ==================

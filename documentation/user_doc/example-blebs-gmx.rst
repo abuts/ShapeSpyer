@@ -11,10 +11,13 @@
 .. note::
   **Interactive Jupyter notebooks** for this example can be found in 
   ``shapespyer/examples/GMX_Blebs/``.
-  In case the user alters and/or breaks the code in iPython code blocks, **reference HTML page**
-  can be found in the same folder or here: GMX_BLEBS_TUT_
+  In case the user alters and/or breaks the code in iPython code blocks, **reference tutorial page**
+  can be found in the same folder or here: :doc:`GMX_BLEBS_TUT <GMX_Blebs_clean>`
   
-.. _GMX_BLEBS_TUT: ./GMX_Blebs_clean.html
+.. toctree::
+   :hidden:
+
+   GMX_Blebs_clean
 
 .. note::
   If necessary, follow the Shapespyer installation instructions:

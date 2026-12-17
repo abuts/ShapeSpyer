@@ -11,10 +11,13 @@
 .. note::
   **Interactive Jupyter notebooks** for this example can be found in 
   ``shapespyer/examples/GMX_DOPC_ETOH/``.
-  In case the user alters and/or breaks the code in iPython code blocks, **reference HTML page**
-  can be found in the same folder or here: GMX_DOPC_ETOH_TUT_
+  In case the user alters and/or breaks the code in iPython code blocks, **reference tutorial page**
+  can be found in the same folder or here: :doc:`GMX_DOPC_ETOH_TUT <GMX_DOPC_ETOH_Tutorial>`
   
-.. _GMX_DOPC_ETOH_TUT: ./GMX_DOPC_ETOH_Tutorial.html
+.. toctree::
+   :hidden:
+
+   GMX_DOPC_ETOH_Tutorial
 
 .. note::
   If necessary, follow the Shapespyer installation instructions:

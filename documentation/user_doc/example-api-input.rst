@@ -7,10 +7,13 @@
 
 .. note::
   **The Interactive Jupyter notebook** for this example can be found in ``shapespyer/examples/API_INPUT``.
-  In case the user alters and/or breaks the code in iPython code blocks, the **reference HTML page**
-  can be found in the same folder or here: API_INPUT_TUT_
+  In case the user alters and/or breaks the code in iPython code blocks, the **reference tutorial page**
+  can be found in the same folder or here: :doc:`API_INPUT_TUT <API_INPUT_multiple_files>`
 
-.. _API_INPUT_TUT: ./API_INPUT_multiple_files.html
+.. toctree::
+   :hidden:
+
+   API_INPUT_multiple_files
 
 
 If necessary, follow the Shapespyer installation instructions:

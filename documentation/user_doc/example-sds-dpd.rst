@@ -10,10 +10,12 @@
 
 .. note::
   **Interactive Jupyter notebooks** for this example can be found in ``shapespyer/examples/DPD_SDS_Ball``.
-  In case the user alters and/or breaks the code in iPython code blocks, **reference HTML pages**
-  can be found in the same folder or here: Part1_ and Part2_
+  In case the user alters and/or breaks the code in iPython code blocks, **reference tutorial pages**
+  can be found in the same folder or here: :doc:`Part1 <DPD_SDS_Ball_Tutorial_1w>` and :doc:`Part2 <DPD_SDS_Ball_Tutorial_2w>`
   
-.. _Part1: ./DPD_SDS_Ball_Tutorial_1w.html
+.. toctree::
+   :hidden:
 
-.. _Part2: ./DPD_SDS_Ball_Tutorial_2w.html
+   DPD_SDS_Ball_Tutorial_1w
+   DPD_SDS_Ball_Tutorial_2w
 

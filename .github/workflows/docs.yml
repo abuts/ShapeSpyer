@@ -14,11 +14,13 @@ on:
       - unlabeled
 
 concurrency:
-  group: docs-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
+  group: "pages"
+  cancel-in-progress: false
 
 permissions:
   contents: read
+  pages: write
+  id-token: write
 
 env:
   UV_VERSION: "0.12.x"
@@ -26,12 +28,15 @@ env:
   UV_LINK_MODE: copy
 
 jobs:
-  build:
-    name: Build Sphinx documentation
+  deploy:
+    name: Build and deploy Sphinx docs
     runs-on: ubuntu-latest
     if: >-
       contains(github.event.pull_request.labels.*.name, 'Documentation') &&
       !contains(github.event.pull_request.labels.*.name, 'Do not CI')
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
@@ -49,9 +54,11 @@ jobs:
         shell: bash
         run: uv run --locked --group doc sphinx-build -b html documentation/user_doc _site
 
-      - name: Upload built documentation artifact
-        uses: actions/upload-artifact@v7
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
         with:
-          name: sphinx-docs-html
           path: _site
-          retention-days: 3
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

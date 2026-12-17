@@ -5,10 +5,10 @@
 - Treat `shapespyer` as the application and workflow layer for constructing,
   preparing, running, and analysing soft-matter and biomolecular simulations.
 - Preserve support for the established external simulation engines and their
-  file formats. Do not change command-line behavior, file naming, topology
-  conventions, units, or generated workflow layout as incidental cleanup.
+  file formats. Do not change command-line behaviour, file naming, topology
+  conventions, units, or generated workflow layout as incidental clean-up.
   Keep Shapespyer-specific aggregate design, workflow orchestration, and external-engine strictly integration within the shapespyer repository.
-- When transferring established chemistry data or behavior to another package,
+- When transferring established chemistry data or behaviour to another package,
   record provenance and retain compatibility tests, but avoid creating a
   reverse runtime dependency from the lower-level external package to `shapespyer`.
 
@@ -19,8 +19,8 @@
   reformat, relocate, or delete them outside the requested scope.
 - Edit documentation sources rather than files under `docs/_build/` unless the
   task explicitly requests regenerated published documentation.
-- Treat benchmark reference files as behavioral baselines. Update them only
-  after explaining the behavioral difference and verifying that it is intended.
+- Treat benchmark reference files as behavioural baselines. Update them only
+  after explaining the behavioural difference and verifying that it is intended.
 - Do not run external MD engines or overwrite example simulation artifacts
   unless the task explicitly requires it and the exact target is known.
 - Do not remove a self-consistent historical algorithmic path merely because it

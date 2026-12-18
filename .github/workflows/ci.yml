@@ -118,6 +118,7 @@ jobs:
           !startsWith(github.event.pull_request.title, '(Draft)') &&
           !startsWith(github.event.pull_request.title, 'Draft:') &&
           !contains(github.event.pull_request.labels.*.name, 'Documentation') &&
+          !contains(github.event.pull_request.labels.*.name, 'dev_documentation') &&          
           !contains(github.event.pull_request.labels.*.name, 'Do not CI')
         )
       )

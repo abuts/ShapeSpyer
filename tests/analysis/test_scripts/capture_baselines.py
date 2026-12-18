@@ -47,7 +47,7 @@ class Case:
 
 def input_argument(filename: str) -> str:
     """Return an input path relative to a case working directory."""
-    return (Path("..") / "inputs" / filename).as_posix()
+    return str(Path("..") / "inputs" / filename)
 
 
 SDS_DCD = "SDS80-NAT80-wTIP3_3frames.dcd"
@@ -271,7 +271,7 @@ def portable_command(name: str) -> list[str]:
     """Build the persisted command using only portable relative paths."""
     case = CASES[name]
     directory = case_directory(name)
-    script = Path(os.path.relpath(ROOT / "scripts" / case.script, directory)).as_posix()
+    script = os.path.relpath(ROOT / "scripts" / case.script, directory)
     return [
         "python",
         script,

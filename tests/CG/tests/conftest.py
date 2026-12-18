@@ -1,6 +1,5 @@
-import json
-
 import pytest
+import json
 
 
 @pytest.fixture
@@ -61,7 +60,6 @@ charmm27 charmm36
    41  H122    C3
    42  H123    C3
 """
-
 
 @pytest.fixture
 def sample_itp_content():
@@ -149,7 +147,7 @@ def sample_json_content():
                 1.0,
                 1.0
               ],
-              "type": "CH",  # "C1",
+              "type": "CH", # "C1",
               "charge": 0.0,
               "mass": 15.9994
             },
@@ -184,7 +182,7 @@ def sample_json_content():
                 1.0,
                 1.0
               ],
-              "type": "CH",  # "C2",
+              "type": "CH", # "C2",
               "charge": 0.0,
               "mass": 15.9994
             },
@@ -221,7 +219,7 @@ def sample_json_content():
                 1.0,
                 1.0
               ],
-              "type": "CH",  # "C3",
+              "type": "CH", # "C3",
               "charge": 0.0,
               "mass": 15.9994
             }
@@ -300,7 +298,6 @@ def sample_json_content():
         }
       }
 
-
 @pytest.fixture
 def sample_map_file(tmp_path, sample_map_content):
     file_path = tmp_path / "sample.map"
@@ -318,6 +315,6 @@ def sample_itp_file(tmp_path, sample_itp_content):
 @pytest.fixture
 def sample_json_file(tmp_path, sample_json_content):
     file_path = tmp_path / "sample.json"
-    with open(file_path, "w", encoding="utf-8") as f:
+    with open(file_path, "w") as f:
         json.dump(sample_json_content, f)
     return file_path

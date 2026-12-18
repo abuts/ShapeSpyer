@@ -476,7 +476,7 @@ def read_field(filename):
                         # check if entry already exists in thermostat properties list
                         therm = -1
                         for k in range(len(thermprop)):
-                            if (thermprop[k][0]==namspe1 and thermprop[k][1]==namspe2) or (thermprop[k][0]==namspe2 and thermprop[k][1]==namspe1):
+                            if (thermprop[i][0]==namspe1 and thermprop[i][1]==namspe2) or (thermprop[i][0]==namspe2 and thermprop[i][1]==namspe1):
                                 therm = k
                         if thermtype.startswith('quad'):
                             if therm>=0:
@@ -913,8 +913,8 @@ def main():
 
     # write all particle data to CONFIG file
     
-    with open(out+"/CONFIG", "w", encoding="utf-8") as fw:
-        config_write(fw, calcname, 0, dimx, dimy, dimz, allbeads, 1.0, 1.0, 1.0)
+    fw = open(out+"/CONFIG", "w")
+    config_write(fw, calcname, 0, dimx, dimy, dimz, allbeads, 1.0, 1.0, 1.0)
     logger.info("Created configuration of solvated system in {0:s}".format(out+"/CONFIG"))
     
     # put together and write FIELD file
@@ -974,8 +974,7 @@ def main():
         sf += " {0:f}\n".format(thermprop[i][3])
     sf += "\nCLOSE\n"
     
-    with open(out+"/FIELD", "w", encoding="utf-8") as ffield:
-        ffield.write(sf)
+    open(out+"/FIELD", "w").write(sf)
     logger.info("Created interaction data for solvated system in {0:s}".format(out+"/FIELD"))
     
     logger.info("ALL DONE!")

@@ -20,17 +20,15 @@ import numpy as np
 
 from shapes.basics.utils import LogConfiguration
 
-BANNER = """
-##################################################
-#                                                #
-#  Shapespyer - soft matter structure generator  #
-#  Solvation analysis for a cluster of solute(s) #
-#                                                #
-#  Author: Andrey Brukhno (c) 2020-25            #
-#          Daresbury Laboratory, SCD, STFC/UKRI  #
-#                                                #
-##################################################
-"""
+print("\n##################################################")
+print("#                                                #")
+print("#  Shapespyer - soft matter structure generator  #")
+print("#  Solvation analysis for a cluster of solute(s) #")
+print("#                                                #")
+print("#  Author: Andrey Brukhno (c) 2020-25            #")
+print("#          Daresbury Laboratory, SCD, STFC/UKRI  #")
+print("#                                                #")
+print("##################################################\n")
 
 logger = logging.getLogger("__main__")
 
@@ -40,6 +38,13 @@ TwoPi= 2.0*Pi
 TINY = 1.0e-8
 DMIN = 0.4 # nm - rescale for Angstroems!
 BUFF = 1.2 # nm - rescale for Angstroems!
+
+sname = sys.argv[0]
+nargs = len(sys.argv)-1
+
+if nargs < 1:
+   logger.error(f"{sys.argv[0]}: at least one argument is expected - FULL STOP!")
+   sys.exit(1)
 
 
 def write_mol_gro(fname: str, remark, atms, axyz, box=None, resname='MOL', resid=1, start=0, ntot=0) :
@@ -471,15 +476,8 @@ def write_out_gro(dfout, rem, gbox, atms, axyz, nmols, matms, res='MOL') :
 
 ### MAIN ###
 
-def main(argv=None) :
-   if argv is None:
-      argv = sys.argv
+def main(argv=sys.argv) :
    LogConfiguration()
-   print(BANNER)
-
-   if len(argv) - 1 < 1:
-      logger.error(f"{argv[0]}: at least one argument is expected - FULL STOP!")
-      sys.exit(1)
 
    dinp = '.'
    dout = '.'
@@ -495,14 +493,13 @@ def main(argv=None) :
    #fhst = 'HISTORY'
    #ftrj = 'TRAJOUT'
 
-   fbox = name+sbox
    finp = name+sgro
    fout = name
 
    script = os.path.basename(argv[0])
 
    try :
-      opts, args = getopt.getopt(argv[1:],"hd:b:i:o:x:s:c:a:n:r:", \
+      opts, args = getopt.getopt(argv[1:],"h:d:b:i:o:x:s:c:a:n:r:", \
                    ["help","box=","dio=","inp=","out=","ext=","solvent=","nsatm=","cluster=","atoms=","rs="])
    except getopt.GetoptError :
       logger.error("Try: "+script+" --help")

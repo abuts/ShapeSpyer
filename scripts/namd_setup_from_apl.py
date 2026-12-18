@@ -102,18 +102,6 @@ DEFAULT_TOPPAR = REPO_ROOT / "bench" / "NAMD" / "toppar"
 DEFAULT_NAMD_TEMPLATES = REPO_ROOT / "bench" / "NAMD" / "inp"
 
 
-def _portable_path(path: Path, root_dir: Path) -> str:
-    """Return a repository- or setup-relative POSIX path without leaking host roots."""
-    resolved = path.resolve()
-    resolved_repo = REPO_ROOT.resolve()
-    if resolved.is_relative_to(resolved_repo):
-        return f"${{REPO_ROOT}}/{resolved.relative_to(resolved_repo).as_posix()}"
-    try:
-        return Path(os.path.relpath(resolved, start=root_dir.resolve())).as_posix()
-    except ValueError:
-        return resolved.name
-
-
 def parse_args() -> argparse.Namespace:
     """
     Parse the command-line arguments.
@@ -170,10 +158,10 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument("--toppar", dest="toppar", default="",
                         help="CHARMM 'toppar' directory to link into each setup "
-                             "[default: bench/NAMD/toppar]")
+                             f"[default: {DEFAULT_TOPPAR}]")
     parser.add_argument("--namd_templates", dest="namd_templates", default="",
                         help="Directory with min/equil/prod_template.conf to link in "
-                             "[default: bench/NAMD/inp]")
+                             f"[default: {DEFAULT_NAMD_TEMPLATES}]")
     parser.add_argument("--force", dest="force", action="store_true",
                         help="Overwrite existing setup directories")
 
@@ -442,10 +430,8 @@ def run_script_lines(
     # so that a setup can be re-pointed at a different CHARMM distribution without
     # being regenerated:  TOPPAR=/path/to/toppar ./run_setup.sh
     # Anything already linked in by --toppar / --namd_templates is left alone.
-    toppar_src = args.toppar or "${SHAPESPYER_ROOT:-${REPO_ROOT:-bench/NAMD}}/toppar"
-    templates_src = (
-        args.namd_templates or "${SHAPESPYER_ROOT:-${REPO_ROOT:-bench/NAMD}}/inp"
-    )
+    toppar_src = args.toppar or DEFAULT_TOPPAR
+    templates_src = args.namd_templates or DEFAULT_NAMD_TEMPLATES
 
     header = [
         "#!/bin/bash",
@@ -537,8 +523,7 @@ def write_executable(script_file: Path, lines: list[str]) -> None:
     lines : list[str]
         The script content, one line per element
     """
-    with script_file.open("w", encoding="utf-8", newline="\n") as handle:
-        handle.write("\n".join(lines))
+    script_file.write_text("\n".join(lines), encoding="utf-8")
     script_file.chmod(0o755)
 # end of write_executable()
 
@@ -731,9 +716,9 @@ def main() -> None:
 
     manifest = {
         "schema_version": SCHEMA_VERSION,
-        "source_recommendations": _portable_path(rec_file, root_dir),
+        "source_recommendations": str(rec_file.resolve()),
         "source_summary": payload.get("source_summary"),
-        "template": _portable_path(template_file, root_dir),
+        "template": str(template_file.resolve()),
         "resname": args.resname,
         "setups": setups,
     }

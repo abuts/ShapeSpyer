@@ -139,8 +139,7 @@ class HISTORYFile(ioFile):
             logger.error(err_msg)
             raise ValueError(err_msg)
 
-        if self._fmode == "r":
-            self.read_trajectory()
+        self.read_trajectory()
     # end of __init__()
 
     def get_frame_volume(self, frame_idx: int) -> float:
@@ -302,16 +301,12 @@ class HISTORYFile(ioFile):
     def is_binary(self) -> bool:
         """Determine if file is binary (DL_MESO_DPD) or text (DL_POLY)."""
         if self._is_binary is None:
-            with open(self._fname, "rb") as check_file:
-                sample = check_file.read(4096)
-            if b"\x00" in sample:
-                self._is_binary = True
-            else:
-                try:
-                    sample.decode("utf-8")
+            try:
+                with open(self._fname, "tr") as check_file:
+                    check_file.read()
                     self._is_binary = False
-                except UnicodeDecodeError:
-                    self._is_binary = True
+            except:
+                self._is_binary = True
         return self._is_binary
     
     @property
@@ -341,7 +336,7 @@ class HISTORYFile(ioFile):
             f"from line # {str(self._lnum)} (file is_open = {self.is_open()})..."
         )
 
-        if self.is_binary:
+        if self._is_binary:
             with open(self._fname, "rb") as self.input_file:
                 self._read_header()
                 self._read_frames()
@@ -525,7 +520,7 @@ class HISTORYFile(ioFile):
             zdim = 2.0*max(abs(zmax), abs(zmin))
             cell_params.a = xdim
             cell_params.b = ydim
-            cell_params.c = zdim
+            cell_params.x = zdim
         return cell_params, coordinates
     # end of _read_frame()
 
@@ -581,9 +576,9 @@ class HISTORYFile(ioFile):
                 a = np.sqrt(ax*ax+ay*ay+az*az)
                 b = np.sqrt(bx*bx+by*by+bz*bz)
                 c = np.sqrt(cx*cx+cy*cy+cz*cz)
-                alpha = np.degrees(np.arccos(np.clip((bx*cx + by*cy + bz*cz)/(b*c), -1.0, 1.0))) if b*c > 0 else 90.0
-                beta = np.degrees(np.arccos(np.clip((ax*cx + ay*cy + az*cz)/(a*c), -1.0, 1.0))) if a*c > 0 else 90.0
-                gamma = np.degrees(np.arccos(np.clip((ax*bx + ay*by + az*bz)/(a*b), -1.0, 1.0))) if a*b > 0 else 90.0
+                alpha = np.degrees(np.arccos((bx*cx + by*cy + bz*cz)/(b*c)))
+                beta = np.degrees(np.arccos((ax*cx + ay*cy + az*cz)/(a*c)))
+                gamma = np.degrees(np.arccos((ax*bx + ay*by + az*bz)/(a*b)))
             else:
                 a = b = c = 0.0
                 alpha = beta = gamma = 90.0

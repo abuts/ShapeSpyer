@@ -64,9 +64,9 @@ def calc_density_split(mylist, molecule, outfile, split=None):
                 list_z.append(linesplit[0])
         lists = [[] for _ in range(len(list_atoms))]
         list_final = []
-        for i in range(0, len(list_atoms)):
-             filename = str(list_atoms[i]) + "_" + molecule + '.dat'
-             with open(filename, 'r', encoding='utf-8') as f:
+        for i in range (0, len(list_atoms)):
+             filename = str(list_atoms[0]) + "_" + molecule + '.dat' 
+             with open(filename, 'r') as f:
                 for line in f:
                    linesplit = line.split(' ')
                    lists[i].append(linesplit[1])
@@ -78,35 +78,38 @@ def calc_density_split(mylist, molecule, outfile, split=None):
             list_final.append(ssum)
             ssum = 0
         c = [list_z, list_final]
-        with open(outfile, 'w', encoding='utf-8') as file:
+        with open(outfile, 'a') as file:
             for x in zip(*c):
                 file.write("{0} {1}\n".format(*x))
         # in many groups, we take the average across all atoms
         if split == 'yes':
-             with open(outfile, 'r', encoding='utf-8') as f, open('tmp', 'w', encoding='utf-8') as g:
+             with open(outfile, 'r') as f:
                  for line in f:
                      linesplit = line.split(' ')
                      val = float(linesplit[1])
                      newval = val/len(list_atoms)
-                     g.write(str(linesplit[0]) + " " + str(newval) + "\n")
+                     with open ('tmp', 'a') as g:
+                         g.write(str(linesplit[0]) + " " + str(newval) + "\n")
              shutil.move('tmp', outfile)
         elif split == 'CH3':
         # for the methyl group, we average between the methyls of the two tails
-             with open(outfile, 'r', encoding='utf-8') as f, open('tmp', 'w', encoding='utf-8') as g:
+             with open(outfile, 'r') as f:
                  for line in f:
                      linesplit = line.split(' ')
                      val = float(linesplit[1])
                      newval = val/(len(list_atoms)/2)
-                     g.write(str(linesplit[0]) + " " + str(newval) + "\n")
+                     with open ('tmp', 'a') as g:
+                         g.write(str(linesplit[0]) + " " + str(newval) + "\n")
              shutil.move('tmp', outfile)
         # for the alkyl group, we average across the 3 atoms composing a single CH2
         elif split == 'alk':
-            with open(outfile, 'r', encoding='utf-8') as f, open('tmp', 'w', encoding='utf-8') as g:
+            with open(outfile, 'r') as f:
                 for line in f:
                     linesplit = line.split(' ')
                     val = float(linesplit[1])
                     newval = val/3
-                    g.write(str(linesplit[0]) + " " + str(newval) + "\n")
+                    with open ('tmp', 'a') as g:
+                        g.write(str(linesplit[0]) + " " + str(newval) + "\n")
             shutil.move('tmp', outfile)
 # end of calc_density_split()
 
@@ -114,10 +117,10 @@ def calc_density_split(mylist, molecule, outfile, split=None):
 def group_by_atom_type_and_moieties(molecule):
     # create groups
     total_atom_list = []
-    suffix = f"_{molecule}.dat"
-    for file in sorted(os.listdir('.')):
-        if file.endswith(suffix) and 'TIP3' not in file: # we don't count water H and O into general H and O
-            atom = file[: -len(suffix)]
+    for file in os.listdir('.'):
+        if not 'TIP3' in file: # we don't count water H and O into general H and O
+            filesplit = file.split('_')
+            atom = filesplit[0]
             total_atom_list.append(atom)
     current_list = []
     # density hydrogen

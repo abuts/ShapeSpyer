@@ -23,7 +23,7 @@ from typeguard import typechecked
 
 from shapes.project.base import BaseAsset
 from shapes.project.files.staging import Gromacs, Job, write_topology
-from shapes.project.species import Buffer, BufferComponent, Salt
+from shapes.project.species import Buffer, BufferComponent
 from shapes.project.structure import RingStructure, Structure
 
 
@@ -108,21 +108,16 @@ class SampleModel(BaseAsset):
                     f" {ion.name}, and the number of {component.name} molecules the generator"
                     " places varies, so whole ions may leave the system charged"
                 )
-        for item in self.buffer.components:
-            if not isinstance(item, Salt):
-                problems.append(
-                    f"Buffer component {item.name} ({type(item).__name__}) is not a Salt"
-                )
-                continue
+        for salt in self.buffer.components:
             try:
-                charge = item.charge
+                charge = salt.charge
             except ValueError as err:
                 problems.append(str(err))
                 continue
             if charge is None:
-                problems.append(f"Salt {item.name} lacks an ion or an ion's topology file")
+                problems.append(f"Salt {salt.name} lacks an ion or an ion's topology file")
             elif abs(charge) > self.CHARGE_TOLERANCE:
-                problems.append(f"Salt {item.name} carries {charge:+g} per formula unit")
+                problems.append(f"Salt {salt.name} carries {charge:+g} per formula unit")
         if problems:
             err_msg = "The charges of the sample model don't balance: " + "; ".join(problems)
             raise ValueError(err_msg)
@@ -146,12 +141,7 @@ class SampleModel(BaseAsset):
         species = [
             *(item for component in self.structure.components
               for item in (component, component.counter_ion)),
-            *(
-                ion
-                for salt in self.buffer.components
-                if isinstance(salt, Salt)
-                for ion in (salt.cation, salt.anion)
-            ),
+            *(ion for salt in self.buffer.components for ion in (salt.cation, salt.anion)),
             self.buffer.solvent,
         ]
         files: dict[str, Path] = {}
@@ -377,14 +367,6 @@ class SampleModel(BaseAsset):
         """
         self.check_files_unlocked()
         arguments = self._build_arguments()
-        previous_paths = self.paths
-        job = Job(self, "assembly")
-        try:
-            arguments["recipe"] = self.structure.recipe(job.scratch / "structure.gro")
-        except BaseException:
-            self._manager.delete_dir(job.scratch)
-            self.paths = previous_paths
-            job.log.unlink(missing_ok=True)
-            raise
-        self._job = job
+        self._job = Job(self, "assembly")
+        arguments["recipe"] = self.structure.recipe(self._job.scratch / "structure.gro")
         self._job.start(partial(SampleModel._build, **arguments), background=background)

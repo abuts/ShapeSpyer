@@ -335,7 +335,9 @@ class Equilibration(BaseAsset):
         if model_gro is None or model_top is None:
             err_msg = f"{name} holds no assembled .gro and .top; assemble it with a buffer first"
             raise ValueError(err_msg)
-        force_field = self.force_field.file_with_suffix(".itp")
+        force_field = next(
+            (path for path in self.force_field.paths if path.suffix == ".itp"), None
+        )
         if force_field is None:
             err_msg = f"Force field {self.force_field.name} holds no .itp"
             raise ValueError(err_msg)
@@ -352,7 +354,6 @@ class Equilibration(BaseAsset):
         )
         self._job = Job(self, "equilibration")
         runs = []
-        initial_stage_count = len(self._stages)
         for k, mdp in parameters.items():
             if k == len(self._stages):
                 self._stages.append(Stage(name=f"eq{k}"))
@@ -370,11 +371,7 @@ class Equilibration(BaseAsset):
             center=components if self.restrain_to_box_center else [],
             threads=self.threads,
         )
-        try:
-            self._job.start(work, background=background or monitor_progress)
-        except BaseException:
-            del self._stages[initial_stage_count:]
-            raise
+        self._job.start(work, background=background or monitor_progress)
         if monitor_progress:
             self._monitor_progress(max(parameters))
 
@@ -676,8 +673,8 @@ class SansCurve(BaseAsset):
         dat = self._output(".dat")
         if dat is None:
             return None
-        loaded = np.loadtxt(dat, delimiter=",", ndmin=2)
-        return DataSet1D(self.name, loaded[:, 0], loaded[:, 1])
+        q, intensity = np.loadtxt(dat, delimiter=",", unpack=True)
+        return DataSet1D(self.name, q, intensity)
 
     @property
     def notes(self) -> tuple[str, ...]:

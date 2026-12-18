@@ -1,7 +1,6 @@
 """How much of each structure component a layer or a structure holds."""
 
 import logging
-import math
 from typing import Any, Self
 
 from typeguard import typechecked
@@ -52,7 +51,7 @@ class Composition(BaseItem):
         Raises
         ------
         ValueError
-            If a ratio in *items* is negative or non-finite.
+            If a ratio in *items* is negative.
         """
         super().__init__(**kwargs)
         self._components: Components = components
@@ -64,11 +63,8 @@ class Composition(BaseItem):
                     f"the component is not in {components.name}"
                 )
                 continue
-            if not math.isfinite(ratio) or ratio < 0:
-                err_msg = (
-                    f"A molar ratio must be finite and non-negative, got {ratio} "
-                    f"for {component.name}"
-                )
+            if ratio < 0:
+                err_msg = f"A molar ratio can't be negative, got {ratio} for {component.name}"
                 raise ValueError(err_msg)
             stored = float(ratio) if ratio > 0 else self.DEFAULT_FRACTION
             self._items.append((component, present, stored))
@@ -176,10 +172,10 @@ class Composition(BaseItem):
         Raises
         ------
         ValueError
-            If *value* is negative or non-finite.
+            If *value* is negative.
         """
-        if not math.isfinite(value) or value < 0:
-            err_msg = f"A molar ratio must be finite and non-negative, got {value}"
+        if value < 0:
+            err_msg = f"A molar ratio can't be negative, got {value}"
             raise ValueError(err_msg)
         idx = self._find(key)
         component, _, ratio = self._items[idx]

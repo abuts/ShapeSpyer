@@ -99,8 +99,6 @@ class Ring(object):
         mols_out: list[MoleculeSet] = None,
         frcs: list[float] = None,
     ):
-        self.mols_inp = mols_inp
-        self.mols_out = mols_out
         self.nmols = nmols
         if isinstance(rint,float):
             self.rint  = rint
@@ -109,7 +107,8 @@ class Ring(object):
             self.rint  = rint[0]
             self.rints = rint
         else:
-            raise TypeError(f"Input Rint must be float or list, got {type(rint).__name__}")
+            logger.error("Input Rint is not float nor list - FULL STOP!!!")
+            sys.exit(1)
 
         if isinstance(dmin,float):
             self.dmin  = dmin
@@ -118,7 +117,8 @@ class Ring(object):
             self.dmin  = dmin[0]
             self.dmins = dmin
         else:
-            raise TypeError(f"Input Dmin must be float or list, got {type(dmin).__name__}")
+            logger.error("Input Dmin is not float nor list - FULL STOP!!!")
+            sys.exit(1)
 
         self.rvorg = ovec
         self.mols_inp = mols_inp
@@ -127,9 +127,9 @@ class Ring(object):
         self.rblen = []
 
     def __del__(self):
-        if getattr(self, "mols_inp", None) is not None:
+        if self.mols_inp is not None:
             del self.mols_inp
-        if getattr(self, "mols_out", None) is not None:
+        if self.mols_out is not None:
             del self.mols_out
 
     def sortMolsInserts(self, mols_order: list = None, frcs: list = None) -> None:
@@ -247,9 +247,7 @@ class Ring(object):
                 f"mols_order = {mols_order} ({mtot}){NL_INDENT}"
                 f"mols_ins   = {mols_ins} ({mspc})"
             )
-            raise RuntimeError(
-                f"Inserted molecule count mismatch: placed {mins} != expected {ntot}"
-            )
+            sys.exit(1)
         # else:
         #     logger.debug(f"Molecule counts = "
         #           f"{mols_ins} ({len(mols_ins)})")
@@ -923,7 +921,8 @@ class Ball(Ring):
                 rmin = self.rints[0]
                 self.lradii[0] = rmin
             else:
-                raise TypeError(f"(0): Rmin must be float or list, got {type(rmin).__name__}")
+                logger.error("(0): Rmin not float nor list - FULL STOP!!!")
+                sys.exit(1)
             if nlring < 1:
                 nlring = self.lnring[0]
             else:
@@ -945,9 +944,11 @@ class Ball(Ring):
             #       f"{nring0} -> {nlring} based on Rmin = {rmin}")
             # f"{self.lnring} -> {nlring}; Rmin -> {rmin} (adjusted)")
         if nlring < 10:
-            raise ValueError(
-                f"Requested number of molecules on 'equator' {nlring} < 10 (unsupported)"
+            logger.error(
+                f"Requested number of molecules on 'equator' {nlring} < 10 "
+                f"(unsupported) - FULL STOP!!!"
             )
+            sys.exit(1)
         elif (self.dmin - rmin) > TINY:
             rmin0 = rmin
             rmin = float(nlring) * self.dmin / TwoPi
@@ -1221,7 +1222,8 @@ class Ball(Ring):
                 rmin = self.rints[0]
                 self.lradii[0] = rmin
             else:
-                raise TypeError(f"(0): Rmin must be float or list, got {type(rmin).__name__}")
+                logger.error("(0): Rmin not float nor list - FULL STOP!!!")
+                sys.exit(1)
 
         if len(self.dmins) > 1:
             self.dmin = self.dmins[self.ilayer]
@@ -1239,9 +1241,11 @@ class Ball(Ring):
                 f"{nmols0} -> {nmols}"
             )
         if nmols < 10:
-            raise ValueError(
-                f"Requested number of molecules for 'ball' {nmols} < 10 (unsupported)"
+            logger.error(
+                f"Requested number of molecules for 'ball' {nmols} < 10 "
+                f"(unsupported) - FULL STOP!!!"
             )
+            sys.exit(1)
         elif (self.dmin - rmin) > TINY:
             rmin0 = rmin
             rmin = sqrt(self.dmin**2 * float(nmols) / (3.05 * Pi))
@@ -1581,9 +1585,9 @@ class Rod(Ring):
             )
 
         if isinstance(frcl, list):
-            self.frcs = frcl
-        elif isinstance(self.frcs, list):
-            frcl = self.frcs
+            self.frcl = frcl
+        elif isinstance(self.frcl, list):
+            frcl = self.frcl
         # else:
         #     raise ValueError(
         #         "ERROR: Incorrect input"
@@ -1661,9 +1665,9 @@ class Rod(Ring):
             )
             self.nmols += nmols
 
-            if len(fracs) > 0:
-                mols_order = [-1 for m in range(nmols)]
-                self.sortMolsInserts(mols_order=mols_order, frcs=fracs)
+        if len(fracs) > 0:
+            mols_order = [ -1 for m in range(nmols)]
+            self.sortMolsInserts(mols_order=mols_order, frcs=fracs)
 
         # create a bottom semi-sphere cap
         # initial rotation angles (azimuth/altitude)
@@ -1849,9 +1853,9 @@ class Rod(Ring):
             )
 
         if isinstance(frcl, list):
-            self.frcs = frcl
-        elif isinstance(self.frcs, list):
-            frcl = self.frcs
+            self.frcl = frcl
+        elif isinstance(self.frcl, list):
+            frcl = self.frcl
         # else:
         #     raise ValueError(
         #         "ERROR: Incorrect input"
@@ -1975,9 +1979,9 @@ class Rod(Ring):
                 )
             self.nmols += nmols
 
-            if len(fracs) > 0:
-                mols_order = [-1 for m in range(nmols)]
-                self.sortMolsInserts(mols_order=mols_order, frcs=fracs)
+        if len(fracs) > 0:
+            mols_order = [ -1 for m in range(nmols)]
+            self.sortMolsInserts(mols_order=mols_order, frcs=fracs)
 
         zorg0 = -self.dmin * 0.5
         zsorg = zorg0
@@ -2047,7 +2051,7 @@ class Rod(Ring):
                      mols_inp=mols_inp, mols_out=mols_out).make(
                      alpha=alpha, theta=theta, nmols=mmols, frcs=fracs,
                      is_flatxz=is_flatxz, is_invert=is_invert, mols_order=mols_order)
-                zsorg = zsorg + self.dmin
+                zsorg = zsorg + self.dminis_blebs
 
         if is_capped :
         # create a top hemisphere

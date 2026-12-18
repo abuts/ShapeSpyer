@@ -104,9 +104,7 @@ class MartiniMapConverter:
             else:
                 raise ValueError(f"Unsupported file format: {fpath.suffix}")
 
-        converter = cls()
-        converter.parse_map_str(map_content)
-        return converter
+        return cls(MartiniMapConverter().parse_map_str(map_content))
 
     def parse_map_str(self, map_content: str) -> None:
         """

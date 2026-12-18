@@ -75,16 +75,29 @@ def parse_itp_file(itp_content: str): # AB: based on Saul's parser for CG .itp
     is_dihedrals = False
 
     for line in itp_content.split('\n'):
-        line = line.split(';', 1)[0].strip()
-        if not line:
+        line = line.strip()
+        if not line or line.startswith(';'):
             continue
 
         if line.startswith('['):
             section = line.strip('[]').strip()
-            is_atoms = section == "atoms"
-            is_bonds = section == "bonds"
-            is_angles = section == "angles"
-            is_dihedrals = section == "dihedrals"
+            if section == "atoms":
+                is_atoms = True
+                continue
+            elif section == "bonds":
+                is_atoms = False
+                is_bonds = True
+                continue
+            elif section == "angles":
+                is_bonds = False
+                is_angles = True
+                continue
+            elif section == "dihedrals":
+                is_angles = False
+                is_dihedrals = True
+                continue
+            else:
+                is_dihedrals = False
             continue
 
         if is_atoms:
@@ -99,7 +112,7 @@ def parse_itp_file(itp_content: str): # AB: based on Saul's parser for CG .itp
 
         elif is_bonds:
             parts = line.split()
-            if len(parts) >= 3:
+            if len(parts) >= 4:
                 if len(anames) * len(atypes) == 0:
                     anames = [atom["name"] for atom in atoms]
                     atypes = [atom["type"] for atom in atoms]
@@ -108,9 +121,9 @@ def parse_itp_file(itp_content: str): # AB: based on Saul's parser for CG .itp
                     break
                 idx1, idx2 = int(parts[0]) - 1, int(parts[1]) - 1
                 bfunc = int(parts[2])    # function to restrain the bond
-                bmean = float(parts[3]) if len(parts) > 3 else None  # target bond length / nm
-                force = float(parts[4]) if len(parts) > 4 else None  # target bond length / nm
-                if 0 <= idx1 < len(anames) and 0 <= idx2 < len(anames):
+                bmean = float(parts[3])  # target bond length / nm
+                force = float(parts[4])  # target bond length / nm
+                if idx1 < len(anames) and idx2 < len(anames):
                     bonds.append({"indx": (idx1, idx2),
                                   "func": (bfunc, bmean, force),
                                   "name": anames[idx1] + "-" + anames[idx2],
@@ -119,7 +132,7 @@ def parse_itp_file(itp_content: str): # AB: based on Saul's parser for CG .itp
 
         elif is_angles:
             parts = line.split()
-            if len(parts) >= 4:
+            if len(parts) >= 5:
                 if len(anames) * len(atypes) == 0:
                     anames = [atom["name"] for atom in atoms]
                     atypes = [atom["type"] for atom in atoms]
@@ -128,9 +141,9 @@ def parse_itp_file(itp_content: str): # AB: based on Saul's parser for CG .itp
                     break
                 idx1, idx2, idx3 = int(parts[0]) - 1, int(parts[1]) - 1, int(parts[2]) - 1
                 afunc = int(parts[3])     # function topar_all36_prot.prm restrain the angle
-                amean = float(parts[4]) if len(parts) > 4 else None   # target angle / degrees
-                force = float(parts[5]) if len(parts) > 5 else None   # target bond length / nm
-                if all(0 <= idx < len(anames) for idx in (idx1, idx2, idx3)):
+                amean = float(parts[4])   # target angle / degrees
+                force = float(parts[5])   # target bond length / nm
+                if all(idx < len(anames) for idx in [idx1, idx2, idx3]):
                     angles.append({"indx": (idx1, idx2, idx3),
                                    "func": (afunc, amean, force),
                                    "name": anames[idx1] + "-" +
@@ -155,10 +168,10 @@ def parse_itp_file(itp_content: str): # AB: based on Saul's parser for CG .itp
                                          int(parts[2]) - 1, \
                                          int(parts[3]) - 1
                 afunc = int(parts[4])    # function to restrain the angle
-                amean = float(parts[5]) if len(parts) > 5 else None  # target angle / degrees
-                fpar1 = float(parts[6]) if len(parts) > 6 else None  # target parameter 1
+                amean = float(parts[5])  # target angle / degrees
+                fpar1 = float(parts[6])  # target parameter 1
                 fpar2 = float(parts[7]) if len(parts) > 7 else 0.0  # target parameter 2
-                if all(0 <= idx < len(anames) for idx in (idx1, idx2, idx3, idx4)):
+                if all(idx < len(anames) for idx in [idx1, idx2, idx3, idx4]):
                     diheds.append({"indx": (idx1, idx2, idx3, idx4),
                                    "func": (afunc, amean, fpar1, fpar2),
                                    "name": anames[idx1] + "-" +
@@ -219,25 +232,38 @@ def parse_psf_file(psf_content: str):
             continue
 
         if "!" in parts[1]:
-            is_atoms = is_bonds = is_angles = False
-            is_torsions = is_dihedrals = is_impropers = False
             if "NATOM" in parts[1]:
+                #natoms  = parts[0]
                 is_atoms = True
                 continue
             elif "NBOND" in parts[1]:
+                #nbonds  = parts[0]
+                is_atoms = False
                 is_bonds = True
                 continue
             elif "NTHETA" in parts[1]:
+                #nangles = parts[0]
+                is_bonds = False
                 is_angles = True
                 continue
             elif "NPHI" in parts[1]:
+                #ndiheds = parts[0]
+                is_angles = False
                 is_torsions = True
                 is_dihedrals = True
+                is_impropers = False
                 continue
             elif "NIMPHI" in parts[1]:
+                #nimprops = parts[0]
+                is_angles = False
                 is_torsions = True
+                is_dihedrals = False
                 is_impropers = True
                 continue
+            else:
+                is_torsions  = False
+                is_dihedrals = False
+                is_impropers = False
 
         if is_atoms:
             if len(parts) >= 7:
@@ -291,10 +317,10 @@ def parse_psf_file(psf_content: str):
                     break
                 for it in range(int(len(parts)/3)):
                     ip = it*3
-                    idx1, idx2, idx3 = int(parts[ip]) - 1, \
-                                       int(parts[ip+1]) - 1, \
-                                       int(parts[ip+2]) - 1
-                    if all(0 <= idx < len(anames) for idx in (idx1, idx2, idx3)):
+                    idx1, idx2, idx3 = int(parts[it]) - 1, \
+                                       int(parts[it+1]) - 1, \
+                                       int(parts[it+2]) - 1
+                    if all(idx < len(anames) for idx in [idx1, idx2, idx3]):
                         afunc = -1    # int(parts[3])     # function topar_all36_prot.prm restrain the angle
                         amean = None  # float(parts[4])   # target angle / degrees
                         force = None  # float(parts[5])   # target bond length / nm

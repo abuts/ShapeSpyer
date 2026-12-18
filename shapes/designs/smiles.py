@@ -190,8 +190,6 @@ class smlFile(ioFile):
         chemp = "none"
         chemf = "none"
 
-        if not smlnames:
-            raise ValueError("No SMILES molecule names provided in 'smlnames'")
         smlname = smlnames[0]
         # smlid = smlids[0]
 
@@ -342,10 +340,9 @@ class smlFile(ioFile):
 
             line = self._fio.readline().rstrip()
             lbox = line.split()
-            if len(lbox) >= 3:
-                box[0] = float(lbox[0])
-                box[1] = float(lbox[1])
-                box[2] = float(lbox[2])
+            box[0] = float(lbox[0])
+            box[1] = float(lbox[1])
+            box[2] = float(lbox[2])
 
             # arrange for abnormal EOF handling
             # if self._lnum != nrems + matms + 1:
@@ -970,10 +967,7 @@ class Smiles(object):
                     bondT = self.bonds[ib]
                     self.bonds[ib] = self.bonds[ic]
                     self.bonds[ic] = bondT
-                elif (
-                    self.bonds[ic][1][0] == self.bonds[ib][1][0]
-                    and self.bonds[ic][1][1] < self.bonds[ib][1][1]
-                ):
+                elif self.bonds[ic][1][1] < self.bonds[ib][1][1]:
                     bondT = self.bonds[ib]
                     self.bonds[ib] = self.bonds[ic]
                     self.bonds[ic] = bondT
@@ -1937,7 +1931,7 @@ class Smiles(object):
         if len(name) > 0:
             if len(self._mol) > 0:
                 logger.debug(f"SMILES molecule name (re)set to '{name}'")
-            self._mol = name
+                self._mol = name
         elif len(self._mol) < 1:
             err_msg = "No SMILES molecule name given nor set in the object specs!.."
             logger.error(err_msg)
@@ -1947,7 +1941,7 @@ class Smiles(object):
                 logger.info(
                     f"SMILES specs for molecule '{name}' (re)set to '{smile}'"
                 )
-            self._spc = smile
+                self._spc = smile
         elif len(self._spc) < 1:
             err_msg = "No SMILES string given nor set in the object specs!.."
             logger.error(err_msg)
@@ -2073,7 +2067,7 @@ class Smiles(object):
         if len(self.bonds) > 0:
             meL = [me[0] for me in self.bonds]
             meS = {me[0] for me in self.bonds}
-            str_bonds = f"{NL_INDENT}".join(map(str, self.bonds))
+            str_bonds = "{NL_INDENT}".join(map(str, self.bonds))
             logger.debug(
                 f"Initial list of bonds for SMILES '{self._spc}' ={NL_INDENT}"
                 f"{str_bonds}"
@@ -2117,7 +2111,7 @@ class Smiles(object):
 
                     if cbonds > 0:
                         mbonds = cbonds + hatoms
-                    vals = [abs(v) for v in Chemistry.etable[me[0]]["valency"]]
+                    vals = [abs(v) for v in Chemistry.etable[se]["valency"]]
 
                     if round(tbonds) + hatoms != valency:  # or hatoms < 0:
                         # if (round(tbonds)+hatoms != valency and valency not in vals ) or hatoms < 0:
@@ -3918,8 +3912,7 @@ class Smiles(object):
                         -rvecP
                     )
                     for ir in range(len(rvecsT)):
-                        vec1 = rvecsT[ir].arr3()
-                        vec2 = rotM.dot(vec1)
+                        vec2 = rotM.dot(rvecsT[ir])
                         rvecsT[ir] = Vec3(*vec2)
                         if verbose:
                             diff = norm(vec1) - norm(vec2)

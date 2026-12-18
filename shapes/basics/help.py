@@ -155,7 +155,7 @@ class help:
     DNAMES     = "list of density names to calculate {NONE*} (using '--shape=dens'); example: '[CH2,C,H,O]'"
     opt_layers = "    n/a     | --layers=<LAYERS> : "
     LAYERS     = "number of (mono-)layers in the output 'ves' structure and scaling factors for 'dmin' and 'rmin' {1*, [1,1,1]}"
-    opt_nside  = "    n/a     | --nside=NSIDE>    : "
+    opt_nside  = "    n/a     | --nside=<NSIDE>   : "
     NSIDE      = "number of molecules on the side of a bilayer"
     opt_zsep   = "    n/a     | --zsep=<ZSEP>     : "
     ZSEP       = "minimum z-separation between molecules in different leaflets of a bilayer"
@@ -219,7 +219,6 @@ class help:
         print("------------")
         print(self.opt_help + self.HELP)
         print(self.opt_yaml + self.YAML)
-        print(self.opt_gopt + self.GETOPT)
         print(self.opt_verb + self.VERBOSE)
         print(self.opt_dir + self.DIRIO)
         print(self.opt_boxi + self.BOXINP)

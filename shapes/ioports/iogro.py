@@ -283,6 +283,8 @@ class groFile(ioFile):
             # logger.debug(f"Read-in resix = {resix}, resnm = {resnm}, atnm = {atms[i]}, atmid = {atmix}")
 
             latm = line[20:].split()
+            if len(latm) < 3 and len(line) >= 44:
+                latm = [line[20:28].strip(), line[28:36].strip(), line[36:44].strip()]
             # logger.debug(f"{self.__class__.__name__}.readInMolsTot(): Read-in resix = "+str(resix)+", resnm = "+resnm+", atnm = "+atms[i]+ \
             #       ", coords = "+'({:>8.3f},{:>8.3f},{:>8.3f})'.format(*axyz[i]))
 
@@ -668,6 +670,8 @@ class groFile(ioFile):
                     #      ", atmid = "+str(atmix))
 
                     latm = line[20:].split()
+                    if len(latm) < 3 and len(line) >= 44:
+                        latm = [line[20:28].strip(), line[28:36].strip(), line[36:44].strip()]
                     # logger.debug(f"Read-in resix = "+str(resix)+", resnm = "+resnm+", atnm = "+atms[i]+ \
                     #      ", coords = "+'({:>8.3f},{:>8.3f},{:>8.3f})'.format(*axyz[i])")
 

@@ -6,9 +6,16 @@ from shapes.basics.options import Options
 from shapes.basics.utils import Generator, LogConfiguration
 
 
-def main(argv: list[str] = sys.argv):
+def main(argv: list[str] | None = None):
+    if argv is None:
+        argv = sys.argv
+
     log_file = "densities.log"
-    logger = LogConfiguration(file_name=log_file).logger
+    raw_args = list(argv[1:])
+    if "-h" in raw_args or "--help" in raw_args:
+        logger = LogConfiguration().logger
+    else:
+        logger = LogConfiguration(file_name=log_file).logger
     #logger = LogConfiguration().logger
 
     options = Options()
@@ -33,10 +40,15 @@ def main(argv: list[str] = sys.argv):
         logger.exception(e)
         sys.exit(2)
 
+    for handler in list(logger.handlers):
+        handler.flush()
+        handler.close()
+        logger.removeHandler(handler)
     try:
-        os.rename(log_file, f"{gen.writer_handler.dfout}.log")
-    except PermissionError as e:
-        logger.warning("Unable to rename log file, no permission")
+        if os.path.isfile(log_file):
+            os.replace(log_file, f"{gen.writer_handler.dfout}.log")
+    except OSError:
+        logger.warning("Unable to move log file")
 
 
 if __name__ == "__main__":

@@ -429,8 +429,9 @@ class AppFileManager:
             The empty scratch directory.
         """
         scratch = self.locate_asset_dir(asset) / name
-        shutil.rmtree(scratch, ignore_errors=True)
-        scratch.mkdir(exist_ok=True)
+        if scratch.exists():
+            shutil.rmtree(scratch)
+        scratch.mkdir()
         return scratch
 
     def make_log_file(self, asset: NamedAsset, name: str) -> Path:
@@ -659,6 +660,11 @@ class AppFileManager:
             Directory holding the current manifest.
         previous : frozenset[Path]
             The files the earlier manifest listed, as ``read_manifest`` gave them.
+
+        Raises
+        ------
+        ValueError
+            If a manifest entry escapes *destination_dir*.
         """
         destination_dir = destination_dir.resolve()
         if not (destination_dir / MANIFEST_FILE_NAME).is_file():
@@ -673,14 +679,20 @@ class AppFileManager:
             )
         deleted = [relative for relative in dropped if relative not in kept]
         for relative in deleted:
-            path = destination_dir / relative
+            path = (destination_dir / relative).resolve()
+            if not path.is_relative_to(destination_dir):
+                err_msg = f"Manifest entry {relative!r} escapes {destination_dir}"
+                raise ValueError(err_msg)
             try:
                 path.unlink(missing_ok=True)
             except OSError as err:
                 logger.warning(f"Could not delete {path}, which the last save dropped: {err}")
         for relative in deleted:
             for parent in relative.parents[:-1]:
-                directory = destination_dir / parent
+                directory = (destination_dir / parent).resolve()
+                if not directory.is_relative_to(destination_dir):
+                    err_msg = f"Manifest entry {relative!r} escapes {destination_dir}"
+                    raise ValueError(err_msg)
                 if not directory.is_dir() or any(directory.iterdir()):
                     break
                 directory.rmdir()
@@ -797,6 +809,7 @@ class AppFileManager:
             If this session uses the directory and *force* is False. Nothing is
             deleted then.
         """
+        directory = directory.resolve()
         if not force:
             assets = sorted(asset.name for asset in self._assets_holding_under(directory))
             projects = sorted(

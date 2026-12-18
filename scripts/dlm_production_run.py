@@ -110,129 +110,18 @@ from statistics import mode
 from shapes.basics.defaults import NL_INDENT
 from shapes.basics.functions import timing
 from shapes.basics.utils import LogConfiguration
+from scripts import _dlm_io
 
 logger = logging.getLogger("__main__")
 
 
-@timing
-def read_export_prepare(filename,byteswap):
-    """Reads first few values in DL_MESO_DPD export file to find essential information for reading further"""
-    
-    # inputs:
-    #   filename        name of export file to start reading
-    #   byteswap        flag indicating need to swap bytes (for use when endianness of machine creating export file differs)
-    # outputs:
-    #   bo              byte order for reading export file
-    #   ri              binary reader for integers
-    #   rd              binary reader for double precision real numbers
-    #   intsize         size of integer in export file (in bytes)
-    #   realsize        size of real numbers in export file (in bytes)
-    #   text            name of simulation as given in export file
-    #   nsyst           total number of particles in simulation box
-    #   nusyst          number of particles not involved in molecules in simulation box
+def read_export_prepare(filename, byteswap):
+    return _dlm_io.read_export_prepare(filename, byteswap, include_text=True)
 
-
-    # check current endianness and prepare binary readers accordingly,
-    # applying endianness swap if requested
-
-    bo = sys.byteorder
-    if(bo == 'big'):
-        ri = "<i" if byteswap else ">i"
-        rd = "<d" if byteswap else ">d"
-        if byteswap:
-            bo = 'little'
-    else:
-        ri = ">i" if byteswap else "<i"
-        rd = ">d" if byteswap else "<d"
-        if byteswap:
-            bo = 'big'
-
-    intsize = 4
-    realsize = 8
-
-    # try to open export file
-
-    text = ''
-    nsyst = nusyst = 0
-    
-    try:
-        fr = open(filename, "rb")
-        
-    # read simulation name and numbers of particles (total and unbonded),
-    
-        text = fr.read(80).decode('ascii')
-        nsyst, nusyst = np.fromfile(fr, dtype = np.dtype(ri), count = 2)
-
-    # close export file
-    
-        fr.close()
-    
-    except OSError:
-        logger.error("Cannot open export file")
-
-    return bo, ri, rd, intsize, realsize, text, nsyst, nusyst
-
-@timing
 def read_export_configuration(filename, bo, ri, rd, intsize, realsize):
-    """Reads DL_MESO_DPD export file to find information about simulation and obtain configuration"""
-    
-    # inputs:
-    #   filename        name of export file to start reading
-    #   bo              byte order for reading export file
-    #   ri              binary reader for integers
-    #   rd              binary reader for double precision real numbers
-    #   intsize         size of integer in export file (in bytes)
-    #   realsize        size of real numbers in export file (in bytes)
-    # outputs:
-    #   time            time at current configuration in export file
-    #   temp            temperature of current configuration
-    #   dimx            length of simulation box in x-direction
-    #   dimy            length of simulation box in y-direction
-    #   dimz            length of simulation box in z-direction
-    #   shrdx           shear-based displacement of periodic boundary in x-direction
-    #   shrdy           shear-based displacement of periodic boundary in y-direction
-    #   shrdz           shear-based displacement of periodic boundary in z-direction
-    #   particledata    particle data read from current configuration in export file:
-    #                   global particle ID, species type number, molecule type number,
-    #                   position (x, y, z), velocity (vx, vy, vz), force (fx, fy, fz)
-    #                   for each particle (sorted by global ID)
-
-    # open DL_MESO_DPD export file and skip past simulation name
-    
-    fr = open(filename, "rb")
-    fr.seek(80, 0)
-    
-    # (re-)read numbers of particles in configuration (both total and those not involved in molecules)
-    
-    nbeads, nubeads = np.fromfile(fr, dtype = np.dtype(ri), count = 2)
-    
-    # read time, temperature, box dimensions and lees-edwards
-    # shearing displacement for configuration
-    
-    time, temp, dimx, dimy, dimz, shrdx, shrdy, shrdz = np.fromfile(fr, dtype = np.dtype(rd), count = 8)
-    
-    # now read global indices, species and molecule type numbers
-    # of particles in trajectory frame to prepare for sorting data
-    # based on global ID numbers
-
-    gloindex = np.fromfile(fr, dtype = np.dtype(ri), count = 3*nbeads)
-    
-    # read data for each particle, put into arrays and sort by global ID
-
-    particledata = []
-    for i in range(nbeads):
-        partdata = gloindex[3*i:3*(i+1)].tolist()
-        framedata = np.fromfile(fr, dtype = np.dtype(rd), count = 9)
-        partdata += tuple(framedata)
-        particledata.append(partdata)
-        
-    particledata = sorted(particledata, key = lambda x: x[0])
-
-    # close export file
-    
-    fr.close()
-    
-    return time, temp, dimx, dimy, dimz, shrdx, shrdy, shrdz, particledata
+    return _dlm_io.read_export_configuration(
+        filename, bo, ri, rd, intsize, realsize, return_mode='full'
+    )
 
 @timing
 def read_field(filename):
@@ -413,455 +302,25 @@ def read_field(filename):
 
     return speciesprop, moleculeprop
 
-@timing
 def read_history_prepare(filename):
-    """Reads first few values in DL_MESO_DPD HISTORY file to find essential information for reading further"""
-    
-    # inputs:
-    #   filename        name of HISTORY file to start reading
-    # outputs:
-    #   bo              byte order for reading HISTORY file
-    #   ri              binary reader for integers
-    #   rd              binary reader for (single or double precision) real numbers
-    #   intsize         size of integer in HISTORY file (in bytes)
-    #   longintsize     size of long integer in HISTORY file (in bytes)
-    #   realsize        size of real numbers in HISTORY file (in bytes)
-    #   filesize        size of HISTORY file in bytes
-    #   numframe        number of trajectory frames in HISTORY file
-    #   nsteplast       timestep for last trajectory frame in HISTORY file
+    return _dlm_io.read_history_prepare(filename)
 
-    # check current endianness and prepare binary readers accordingly
-
-    bo = sys.byteorder
-    if(bo == 'big'):
-        ri = ">i"
-        rd = ">"
-    else:
-        ri = "<i"
-        rd = "<"
-
-    intsize = 4
-    longintsize = 8
-
-    filesize = 0
-    numframe = 0
-    nsteplast = 0
-
-    # open DL_MESO_DPD HISTORY file and check endianness (swap if necessary)
-
-    try:
-        fr = open(filename, "rb")
-        endcheck = (int.from_bytes(fr.read(intsize), byteorder=bo) == 1)
-
-        if(endcheck==False):
-            if bo=='big':
-                bo = 'little'
-                ri = "<i"
-                rd = "<"
-            else:
-                bo = 'big'
-                ri = ">i"
-                rd = ">"
-            fr.seek(0, 0)
-            endcheck = (int.from_bytes(fr.read(intsize), byteorder=bo) == 1)
-            if endcheck==False: 
-                sys.exit("ERROR: Cannot read HISTORY file")
-
-    # obtain information on real number sizes, projected size of HISTORY file,
-    # number of available trajectory frames and timestep number for last frame
-
-        realsize = int.from_bytes(fr.read(intsize), byteorder = bo)
-        filesize = int.from_bytes(fr.read(longintsize), byteorder = bo)
-        numframe = int.from_bytes(fr.read(intsize), byteorder = bo)
-        nsteplast = int.from_bytes(fr.read(intsize), byteorder = bo)
-    
-    # check size of real numbers and set up binary reader accordingly
-    
-        if realsize==4:
-            rd += "f"
-        else:
-            rd += "d"
-    
-    # close HISTORY file
-    
-        fr.close()
-    
-    except OSError:
-        logger.error("Cannot open HISTORY file")
-    
-    return bo, ri, rd, intsize, longintsize, realsize, filesize, numframe, nsteplast
-
-@timing
 def read_history_header(filename, bo, ri, rd, intsize, longintsize, realsize, numframe):
-    """Reads DL_MESO_DPD HISTORY file header to find information about simulation"""
-    
-    # inputs:
-    #   filename        name of HISTORY file to start reading
-    #   bo              byte order for reading HISTORY file
-    #   ri              binary reader for integers
-    #   rd              binary reader for real numbers (single or double precision)
-    #   intsize         size of integer in HISTORY file (in bytes)
-    #   longintsize     size of long integer in HISTORY file (in bytes)
-    #   realsize        size of real numbers in HISTORY file (in bytes)
-    #   numframe        number of trajectory frames in HISTORY file
-    # outputs:
-    #   nsyst           total number of particles in simulation box
-    #   nusyst          number of particles not involved in molecules in simulation box
-    #   timefirst       time at first available trajectory frame in HISTORY file
-    #   timelast        time at last available trajectory frame in HISTORY file
-    #   text            name of simulation as given in HISTORY file
-    #   keytrj          trajectory key: level of information available per particle (0 = positions,
-    #                   1 = positions and velocities, 2 = positions, velocities and forces)
-    #   surfaceprop     information about boundary conditions at box boundaries, given orthogonally
-    #                   to x-, y- and z-axes (0 = periodic, 1 = shear, 2 = specular reflection, 
-    #                   3 = bounceback reflection)
-    #   speciesprop     information about all available species: name, mass, radius, charge,
-    #                   frozen property for each species
-    #   moleculeprop    information about all available molecule types: name for each molecule type
-    #   particleprop    information about all available particles: global particle ID,
-    #                   species number, molecule type, molecule number for each particle
-    #   bondtable       bond connectivity table: each entry consists of global particle IDs for
-    #                   pair of particles bonded together
-    #   framesize       total size of a single trajectory frame in bytes
-    #   headerpos       position in HISTORY file (in bytes) where trajectory data starts
-
-    # open DL_MESO_DPD HISTORY file and skip past first few values
-    
-    fr = open(filename, "rb")
-    fr.seek(4*intsize+longintsize, 0)
-    
-    # read simulation name
-
-    text = fr.read(80).decode('ascii')
-
-    # read numbers of species, molecule types, particles not in molecules,
-    # total number of particles, number of bonds, trajectory key and
-    # surface indicators in x, y and z
-
-    numspe, nmoldef, nusyst, nsyst, numbonds, keytrj, srfx, srfy, srfz = np.fromfile(fr, dtype = np.dtype(ri), count = 9)
-
-    # read particle species properties: name, mass, radius, charge and
-    # frozen property for each species
-
-    speciesprop = []
-    for i in range(numspe):
-        namspe = fr.read(8).decode('ascii').strip()
-        mass, rc, qi = np.fromfile(fr, dtype = np.dtype(rd), count = 3)
-        lfrzn = (int.from_bytes(fr.read(intsize), byteorder = bo) > 0)
-        speciesprop.append([namspe, mass, rc, qi, lfrzn])
-
-    # read molecule property: names of molecule types
-
-    moleculeprop = []
-    for i in range(nmoldef):
-        moleculeprop.append(fr.read(8).decode('ascii').strip())
-
-    # now read properties of individual particles, identifying global ID
-    # numbers, species types, molecule types and molecule numbers
-
-    particleprop = []
-    for i in range(nsyst):
-        glob, spec, mole, chain = np.fromfile(fr, dtype = np.dtype(ri), count = 4)
-        particleprop.append([glob, spec, mole, chain])
-
-    # sort particle properties based on global ID numbers
-
-    particleprop = sorted(particleprop, key = lambda x: x[0])
-
-    # read table of bonds
-
-    bondtable = []
-    for i in range(numbonds):
-        bond1, bond2 = np.fromfile(fr, dtype = np.dtype(ri), count = 2)
-        bondtable.append([min(bond1, bond2), max(bond1, bond2)])
-
-    # put together surface indicators as a surface property
-
-    surfaceprop = [srfx, srfy, srfz]
-
-    # note current location in HISTORY file: used to skip past header when
-    # reading trajectory frames
-    
-    headerpos = fr.tell()
-
-    # find times for first and last timeframes (can be used to work
-    # out timestep of first frame)
-
-    framesize = 7*realsize+intsize+nsyst*intsize+nsyst*3*(keytrj+1)*realsize
-    timefirst = np.fromfile(fr, dtype = np.dtype(rd), count = 1)[0]
-    fr.seek(headerpos+(numframe-1)*framesize, 0)
-    timelast = np.fromfile(fr, dtype = np.dtype(rd), count = 1)[0]
-    
-    fr.close()
-    
-    return nsyst, nusyst, timefirst, timelast, text, keytrj, surfaceprop, speciesprop, moleculeprop, particleprop, bondtable, framesize, headerpos
+    return _dlm_io.read_history_header(
+        filename, bo, ri, rd, intsize, longintsize, realsize, numframe, extended=True
+    )
 
 # @timing
 def read_history_frame(filename, ri, rd, framenum, framesize, headerpos, keytrj):
-    """Reads trajectory frame from DL_MESO_DPD HISTORY file"""
-    
-    # inputs:
-    #   filename        name of HISTORY file to start reading
-    #   ri              binary reader for integers
-    #   rd              binary reader for real numbers
-    #   framenum        frame number to read in HISTORY file (first frame is 0)
-    #   framesize       total size of a single trajectory frame in bytes
-    #   headerpos       position in HISTORY file (in bytes) where trajectory data starts
-    #   keytrj          trajectory key: level of information available per particle (0 = positions,
-    #                   1 = positions and velocities, 2 = positions, velocities and forces)
-    # outputs:
-    #   time            time at current trajectory frame in HISTORY file
-    #   dimx            length of simulation box in x-direction
-    #   dimy            length of simulation box in y-direction
-    #   dimz            length of simulation box in z-direction
-    #   shrdx           shear-based displacement of periodic boundary in x-direction
-    #   shrdy           shear-based displacement of periodic boundary in y-direction
-    #   shrdz           shear-based displacement of periodic boundary in z-direction
-    #   particledata    particle data read from current trajectory frame in HISTORY file:
-    #                   global particle ID, position (x, y, z), velocity (vx, vy, vz) if available,
-    #                   force (fx, fy, fz) if available for each particle (sorted by global ID)
-    
-    # open HISTORY file and find location of required frame
-    
-    fr = open(filename, "rb")
-    fr.seek(headerpos+framenum*framesize, 0)
-    
-    # read in trajectory frame, starting with header with time, number of
-    # particles, box dimensions and lees-edwards shearing displacement
+    return _dlm_io.read_history_frame(
+        filename, ri, rd, framenum, framesize, headerpos, keytrj, include_shear=True
+    )
 
-    time = float(np.fromfile(fr, dtype = np.dtype(rd), count = 1))
-    nbeads = int(np.fromfile(fr, dtype = np.dtype(ri), count = 1))
-    dimx, dimy, dimz, shrdx, shrdy, shrdz = np.fromfile(fr, dtype = np.dtype(rd), count = 6)
-
-    # now read global indices of particles in trajectory frame
-    # to prepare for sorting data based on global ID numbers
-
-    gloindex = np.fromfile(fr, dtype = np.dtype(ri), count = nbeads)
-    
-    # read data for each particle, put into arrays and sort by global ID
-
-    particledata = []
-    for i in range(nbeads):
-        partdata = gloindex[i:i+1].tolist()
-        framedata = np.fromfile(fr, dtype = np.dtype(rd), count = (keytrj+1)*3)
-        partdata += tuple(framedata)
-        particledata.append(partdata)
-        
-    particledata = sorted(particledata, key = lambda x: x[0])
-    
-    fr.close()
-    
-    return time, dimx, dimy, dimz, shrdx, shrdy, shrdz, particledata
-
-@timing
 def read_output_prepare(filename):
-    """Scans DL_MESO_DPD OUTPUT file to find essential information for reading further"""
-    
-    # inputs:
-    #   filename        name of OUTPUT file to start reading
-    # outputs:
-    #   numlines        total number of lines in OUTPUT file
-    #   startrun        line number where first timestep in run is recorded (return -1 if does not exist)
-    #   startstep       number of first timestep in run (return -1 if does not exist)
-    #   numstep         number of available timesteps in run (return 0 if cannot find any)
-    #   terminate       flag indicating if calculation has terminated properly
-    #   datanames       names of columns for data for each timestep
+    return _dlm_io.read_output_prepare(filename)
 
-    # open OUTPUT file and split into lines
-
-    try:
-        with open(filename) as file:
-            content = file.read().splitlines()
-
-        numlines = len(content)
-        startrun = -1
-        startstep = -1
-        numstep = 0
-        termstep = 0
-        datanames = []
-        terminate = False
-
-    # scan through lines to find first line with run results
-    # (indicated as a series of dashes)
-
-        if numlines>0:
-            for line in range(numlines):
-                if "---" in content[line]:
-                    startrun = line
-                    break
-
-    # look at next line to find column names - all but first one
-    # are names of properties being printed - and data line afterwards
-    # to find number of first timestep in run
-
-        if startrun>-1:
-            names = content[startrun+1].split()
-            datanames = names[1:]
-            words = content[startrun+3].split()
-            if len(words)>0:
-                startstep = int(words[0])
-
-    # now scan through available data lines to see how many timesteps
-    # are available in file - checks for lines with dashes and sees 
-    # if third line after also contains dashes, which should skip
-    # over any blank lines and column headers - and stop if 
-    # "run terminating" is indicated (to avoid reading in averaged
-    # properties afterwards)
-
-        if startstep>-1:
-            for line in range(startrun, numlines):
-                if "---" in content[line] and line+3<numlines:
-                    if "---" in content[line+3]:
-                        numstep += 1
-                elif "run terminating" in content[line]:
-                    terminate = True
-                    if line+3<=numlines:
-                        words = content[line+3].split()
-                        termstep = int(words[4])
-                    break
-
-    except FileNotFoundError:
-        numlines = 0
-        startrun = -1
-        startstep = -1
-        termstep = 0 
-        numstep = 0
-        datanames = []
-        terminate = False
-    
-    return numlines, startrun, startstep, termstep, numstep, terminate, datanames
-
-@timing
-def read_output_run(filename,startrun,terminate):
-    """Reads statistical properties written to OUTPUT file during DL_MESO_DPD calculation, including any averaged values"""
-
-    # inputs:
-    #   filename        name of OUTPUT file to read
-    #   startrun        line number where simulation run starts in OUTPUT file
-    #   terminate       flag indicating if simulation terminated properly (and averaged values are available)
-    # outputs:
-    #   rundata         statistical properties read from OUTPUT file during DL_MESO_DPD calculation:
-    #                   each entry includes timestep number, calculation walltime, instantaneous
-    #                   values for each property, rolling average values for each property
-    #   averages        averaged values for each property, including pressure tensors (conservative, dissipative, 
-    #                   random and kinetic contributions, plus overall values)
-    #   fluctuations    fluctuations (standard deviations) for each property, including pressure tensors
-    #                   (conservative, dissipative, random and kinetic contributions, plus overall values)
-    #   datanames       names of data for averaged values and fluctuations (including pressure tensors)
-    #   finished        flag indicating if calculation has actually finished (detected by looking for
-    #                   citation message)
-
-    with open(filename) as file:
-        content = file.read().splitlines()
-
-    numlines = len(content)
-    rundata = []
-    avelines = 0
-
-    # go through all lines in OUTPUT file where data is available,
-    # and find all available timesteps - indicated by two lines of
-    # dashes separated by two lines of numbers - then read in data
-    # and add to list (also work out where data ends and any averages
-    # can be found)
- 
-    for line in range(startrun,numlines):
-        if "---" in content[line] and line+3<numlines:
-            if "---" in content[line+3]:
-                words = content[line+1].split()
-                timestep = int(words[0])
-                instantdata = list(map(float, words[1:]))
-                words = content[line+2].split()
-                walltime = float(words[0])
-                runningdata = list(map(float, words[1:]))
-                data = [timestep, walltime]
-                data += instantdata
-                data += runningdata
-                rundata.append(data)
-        elif "run terminating" in content[line]:
-            avelines = line
-            break
-
-    rundata = np.array(rundata)
-    
-    # if available, look for final averages and fluctuations for
-    # properties and pressure tensors and read these into lists,
-    # and see if citation message has been printed (indicating
-    # calculation has finished properly)
-
-    averages = []
-    fluctuations = []
-    datanames = []
-    totaltensor = False
-    numtensor = 0
-    finished = False
-
-    if avelines>0:
-        for line in range(avelines,numlines):
-            if "---" in content[line] and line+2<numlines:
-                if "---" in content[line+2]:
-                    names = content[startrun+1].split()
-                    datanames = names[1:]
-                    words = content[line+3].split()
-                    data = list(map(float, words))
-                    averages.extend(data)
-                    words = content[line+4].split()
-                    data = list(map(float, words))
-                    fluctuations.extend(data)
-            elif "average conservative" in content[line] or "average dissipative" in content[line] or "average random" in content[line] or "average kinetic" in content[line]:
-                words = content[line+2].split()
-                data = list(map(float, words))
-                averages.extend(data[0:3])
-                fluctuations.extend(data[3:6])
-                words = content[line+3].split()
-                data = list(map(float, words))
-                averages.extend(data[0:3])
-                fluctuations.extend(data[3:6])
-                words = content[line+4].split()
-                data = list(map(float, words))
-                averages.extend(data[0:3])
-                fluctuations.extend(data[3:6])
-                numtensor += 1
-                if "conservative" in content[line]:
-                    datanames += ['p_xx^c','p_xy^c','p_xz^c','p_yx^c','p_yy^c','p_yz^c','p_zx^c','p_zy^c','p_zz^c']
-                elif "dissipative" in content[line]:
-                    datanames += ['p_xx^d','p_xy^d','p_xz^d','p_yx^d','p_yy^d','p_yz^d','p_zx^d','p_zy^d','p_zz^d']
-                elif "random" in content[line]:
-                    datanames += ['p_xx^r','p_xy^r','p_xz^r','p_yx^r','p_yy^r','p_yz^r','p_zx^r','p_zy^r','p_zz^r']
-                elif "kinetic" in content[line]:
-                    datanames += ['p_xx^k','p_xy^k','p_xz^k','p_yx^k','p_yy^k','p_yz^k','p_zx^k','p_zy^k','p_zz^k']
-            elif "average overall" in content[line]:
-                totaltensor = True
-                words = content[line+2].split()
-                data = list(map(float, words))
-                averages.extend(data[0:3])
-                fluctuations.extend(data[3:6])
-                words = content[line+3].split()
-                data = list(map(float, words))
-                averages.extend(data[0:3])
-                fluctuations.extend(data[3:6])
-                words = content[line+4].split()
-                data = list(map(float, words))
-                averages.extend(data[0:3])
-                fluctuations.extend(data[3:6])
-                datanames += ['p_xx','p_xy','p_xz','p_yx','p_yy','p_yz','p_zx','p_zy','p_zz']
-            elif "Many thanks for using DL_MESO_DPD for your work" in content[line]:
-                finished = True
-
-    # if no overall pressure tensor is included, work out average
-    # and fluctuations from conservative, dissipative, random and 
-    # kinetic contributions (if available)
-
-    if not totaltensor and numtensor==4:
-        avetottensor = [0.0] * 9
-        flutottensor = [0.0] * 9
-        for i in range(9):
-            avetottensor[i] += (averages[-36+i]+averages[-27+i]+averages[-18+i]+averages[-9+i])
-            flutottensor[i] += math.sqrt(fluctuations[-36+i]*fluctuations[-36+i] + fluctuations[-27+i]*fluctuations[-27+i] + fluctuations[-18+i]*fluctuations[-18+i] + fluctuations[-9+i]*fluctuations[-9+i])
-        averages.extend(avetottensor)
-        fluctuations.extend(flutottensor)
-        datanames += ['p_xx','p_xy','p_xz','p_yx','p_yy','p_yz','p_zx','p_zy','p_zz']
-
-    return rundata,averages,fluctuations,datanames,finished
+def read_output_run(filename, startrun, terminate):
+    return _dlm_io.read_output_run(filename, startrun, terminate)
 
 @timing
 def config_write(fw, text, levcfg, dimx, dimy, dimz, particledata, speciesprop, lscale, vscale, fscale):
@@ -926,14 +385,14 @@ def main():
         if not os.path.isdir(prod) or not os.path.isfile(prod+"/CONFIG") or not os.path.isfile(prod+"/FIELD") or not os.path.isfile(prod+"/CONTROL"):
             logger.warning("No simulation run directory ({0:s}) or input files found!".format(prod))
             logger.info("         Will continue as though running a new calculation")
-        elif not os.path.isfile(prod+"/OUTPUT") or not not os.path.isfile(prod+"/HISTORY") or not os.path.isfile(prod+"/export") or not os.path.isfile(prod+"/REVIVE"):
+        elif not os.path.isfile(prod+"/OUTPUT") or not os.path.isfile(prod+"/HISTORY") or not os.path.isfile(prod+"/export") or not os.path.isfile(prod+"/REVIVE"):
             logger.warning("Missing simulation run output files required for restart in directory ({0:s})!".format(prod))
             logger.info("         Will continue as though running a new calculation")
         else:
         # get information about previous calculation from OUTPUT file
         # before renaming to avoid overwriting
             _, startrun, startstep, termstep, numstep, terminate, datanames = read_output_prepare(prod+"/OUTPUT")
-            rundata, _, _, _ = read_output_run(prod+"/OUTPUT", startrun, terminate)
+            rundata, _, _, _, _ = read_output_run(prod+"/OUTPUT", startrun, terminate)
             if startrun<0 or len(rundata)<1:
                 logger.warning("Previously attempted simulation in directory {0:s} did not start!".format(prod))
                 logger.info("         Will continue as though running a new calculation")
@@ -1116,7 +575,7 @@ def main():
         logger.error("No DL_MESO_DPD (dpd.exe) executable given - need to compile code first!")
         logger.info("(Run DL_MESO_DPD in {0:s} directory for production run.)".format(currentdir+"/"+prod))
     elif not os.path.isfile(command):
-        logger.error("No DL_MESO_DPD (dpd.exe) executable found at {0:s}}!".format(command))
+        logger.error("No DL_MESO_DPD (dpd.exe) executable found at {0:s}!".format(command))
         logger.info("(Run DL_MESO_DPD in {0:s} directory for production run.)".format(currentdir+"/"+prod))
     else:
         logger.info("DL_MESO_DPD executable provided: {0:s}".format(command))
@@ -1130,15 +589,15 @@ def main():
         elif numcore>maxcores:
         # number of requested cores exceeds number of physical cores but not number of threads:
         # will attempt to hyperthread (use threads as cores) using Open-MPI command-line options
-            rundlmeso = "mpirun -np {0:d} --use-hwthread-cpus ".format(numcore)+command
+            rundlmeso = ["mpirun", "-np", str(numcore), "--use-hwthread-cpus", command]
         elif numcore>1:
         # use MPI to launch calculation on multiple cores
-            rundlmeso = "mpirun -np {0:d} ".format(numcore)+command
+            rundlmeso = ["mpirun", "-np", str(numcore), command]
         else:
         # use command on its own to launch calculation on a single core 
         # (but possibly multiple threads if DL_MESO_DPD compiled with OpenMP)
-            rundlmeso = command
-        dlmesorun = subprocess.Popen(rundlmeso, shell=True, cwd=prod)
+            rundlmeso = [command]
+        dlmesorun = subprocess.Popen(rundlmeso, shell=False, cwd=prod)
         if numcore==1:
             logger.info("Running DL_MESO_DPD simulation on one core ... starting at {0:s}".format(datetime.now().strftime("%d/%m/%Y %H:%M:%S")))
         else:

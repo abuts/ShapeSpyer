@@ -29,3 +29,14 @@ def test_other_namd_directives_are_unchanged():
     line = "useFlexibleCell       yes\n"
 
     assert update_constant_area(line, "yes") == line
+
+
+def test_namd_relative_path_uses_posix_separators(tmp_path):
+    """Generated relative paths use forward slashes even on Windows."""
+    from scripts.namd_setup_equil import namd_relative_path
+
+    cfg = tmp_path / "run" / "equil.conf"
+    target = tmp_path / "toppar" / "par_all36_lipid.prm"
+    rel = namd_relative_path(str(target), str(cfg))
+    assert "\\" not in rel
+    assert rel == "../toppar/par_all36_lipid.prm"

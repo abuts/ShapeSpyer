@@ -514,12 +514,12 @@ class ShapeOptions:
         """Hashing method override."""
         return hash((
             self.stype,
-            self.dmin_list,
+            tuple(self.dmin_list) if isinstance(self.dmin_list, list) else self.dmin_list,
             self.fill,
-            self.layers,
-            self.rmin_list,
+            tuple(self.layers) if isinstance(self.layers, list) else self.layers,
+            tuple(self.rmin_list) if isinstance(self.rmin_list, list) else self.rmin_list,
             self.turns,
-            self.nmols,
+            tuple(self.nmols) if isinstance(self.nmols, list) else self.nmols,
         ))
 
     @property
@@ -750,6 +750,11 @@ class ShapeOptions:
         ----------
         value : int | list[int] | tuple[int, ...]
             Number of molecules in each layer.
+
+        Raises
+        ------
+        ValueError
+            If fill mode, shape type, or per-layer molecule count is invalid.
         """
 
         if self.fill is not Fill.FIBO:
@@ -947,10 +952,11 @@ class ShapeOptions:
 
         if llnum != lnmol > 1:
             err_msg = (
-                f"Number of Nmols values {self._nmols} does not match layers = {new_layers.as_list}"
+                f"Number of Nmols values {self._nmols} does not match "
+                f"layers = {new_layers.as_list}"
             )
             raise ValueError(err_msg)
-        
+
         if llnum != ldmin > 1:
             err_msg = (
                 f"Number of Dmin values {self._dmin} does not match layers = {new_layers.as_list}"
@@ -982,7 +988,7 @@ class ShapeOptions:
                     f"NOTE: Resetting Layers -> {new_layers.as_list} "
                     f"(due to Dmin = {self._dmin} given explicitly)"
                 )
-        
+
         if lrmin == new_layers.quantity > 1:
             new_layers.rmin_scaling = -1.0
             if rmin_scaled:
@@ -1095,66 +1101,75 @@ class MoleculeOptions:
         # print(f"Initial fracs -> {value} ({len(value)} sets) "
         #       f"& # layers = {self._shape.layers.quantity} "
         #       f"& # resnames = {len(self.resnames)}")
-        
-        # AB: check if the fractions list is not empty 
-        # AB: if the list is empty then molecules are placed cyclically, so it's acceptable
-        if len(value) > 0:
 
-            # AB: the number of fraction sets cannot be more than 1 for a monolayer
-            if self._shape.stype.is_monolayer: 
-                if len(value) > 1:
-                    err_msg = (
-                        f"Number of fraction sets {len(value)} > 1 for monolayer "
-                    )
-                    raise ValueError(err_msg)
-            else:
-
-                # AB: make sure the input fractions list has the same number of sets as the number of layers
-                # AB: if only one set is provided, repeat it for all layers
-                if len(value) == 1 and self._shape.layers.quantity > 1:
-                    for i in range(1, self._shape.layers.quantity):
-                        value.append(value[0])
-
-                # AB: check if the number of fraction sets matches the number of layers
-                if len(value) != self._shape.layers.quantity > 1:
-                    err_msg = (
-                        f"Number of fraction sets {len(value)} =/= {self._shape.layers.quantity} "
-                        f"number of layers (leaflets): {value}"
-                    )
-                    raise ValueError(err_msg)
-
-                # AB: check if the number of fractions in each layer matches the total number of resnames
-                fails = []
-                for layer in value:
-                    if len(layer) != len(self.resnames):
-                        fails.append(len(layer))
-
-                if len(fails) > 0:
-                    err_msg = (
-                        f"Number of fractions {fails} =/= {len(self.resnames)} number of resnames "
-                        f"in {len(fails)} layer set(s)!"
-                    )
-                    raise ValueError(err_msg)
-        
-            logger.info(f"Species' fractions from input = {value}")
-            self._fracs = value
-
+        # AB: check if the fractions list is not empty
+        # AB: if the list is empty then molecules are placed cyclically, so clear stored fractions
+        fracs_copy = [list(layer) for layer in value]
+        if len(fracs_copy) == 0:
+            self._fracs = []
             self._norm_fracs = []
             self._cumulative_fracs = []
-            for layer in self.fracs:
-                layer_norm_fracs: list[float] = [frac / sum(layer) for frac in layer]
-                # AB: 'normalised' implies summing up to 1.0 rather than 100%
-                self._norm_fracs.append(layer_norm_fracs)
-                self._cumulative_fracs.append(list(np.cumsum(layer_norm_fracs)))
+            return
 
-            logger.info(f"Species' normalised fractions = {self._norm_fracs}")
-            logger.info(f"Species' cumulative fractions = {self._cumulative_fracs}")
+        # AB: the number of fraction sets cannot be more than 1 for a monolayer
+        if self._shape.stype.is_monolayer:
+            if len(fracs_copy) > 1:
+                err_msg = (
+                    f"Number of fraction sets {len(fracs_copy)} > 1 for monolayer "
+                )
+                raise ValueError(err_msg)
+        else:
 
-            # AB: do not report it here, as it is  reported in utils.Generator._gen_waves()
-            # logger.debug(
-            #     f"Number of layers to generate mol_msurf = {self.msurf} "
-            #     f"{len(self.fracs)} -> {self.fracs} ..."
-            # )
+            # AB: ensure fraction sets match the number of layers;
+            # AB: if only one set is provided, repeat it for all layers
+            if len(fracs_copy) == 1 and self._shape.layers.quantity > 1:
+                fracs_copy = [list(fracs_copy[0]) for _ in range(self._shape.layers.quantity)]
+
+            # AB: check if the number of fraction sets matches the number of layers
+            if len(fracs_copy) != self._shape.layers.quantity:
+                err_msg = (
+                    f"Number of fraction sets {len(fracs_copy)} =/= {self._shape.layers.quantity} "
+                    f"number of layers (leaflets): {fracs_copy}"
+                )
+                raise ValueError(err_msg)
+
+        # AB: check if the number of fractions in each layer matches total resnames
+        fails = [len(layer) for layer in fracs_copy if len(layer) != len(self.resnames)]
+
+        if len(fails) > 0:
+            err_msg = (
+                f"Number of fractions {fails} =/= {len(self.resnames)} number of resnames "
+                f"in {len(fails)} layer set(s)!"
+            )
+            raise ValueError(err_msg)
+
+        logger.info(f"Species' fractions from input = {fracs_copy}")
+        self._fracs = fracs_copy
+
+        self._norm_fracs = []
+        self._cumulative_fracs = []
+        for layer in self._fracs:
+            if not layer:
+                self._norm_fracs.append([])
+                self._cumulative_fracs.append([])
+                continue
+            total = sum(layer)
+            if total <= 0:
+                err_msg = f"Layer fractions must sum to a positive value, got {layer}"
+                raise ValueError(err_msg)
+            layer_norm_fracs: list[float] = [frac / total for frac in layer]
+            # AB: 'normalised' implies summing up to 1.0 rather than 100%
+            self._norm_fracs.append(layer_norm_fracs)
+            self._cumulative_fracs.append(list(np.cumsum(layer_norm_fracs)))
+
+        logger.info(f"Species' normalised fractions = {self._norm_fracs}")
+        logger.info(f"Species' cumulative fractions = {self._cumulative_fracs}")
+
+        # AB: do not report it here, as it is reported in utils.Generator._gen_waves()
+        # logger.debug(
+        #     f"Number of layers to generate mol_msurf = {self.msurf} "
+        #     f"{len(self.fracs)} -> {self.fracs} ..."
+        # )
 
     @property
     def norm_fracs(self) -> list[list[float]]:
@@ -1310,7 +1325,7 @@ class InputOptions:
         self.is_waves = Defaults.Input.IS_WAVES
         self.protein_files: list[str] = []
         self.protein_zshift: float = 0.0
-        # add storage for json  
+        # add storage for json
         self.protein_placement_json: str = ""
         self.protein_lipid_ratio: float = 0.0
         self.protein_footprint: str = "circle"
@@ -1574,7 +1589,7 @@ class OutputOptions:
 class DensityOptions:
     def __init__(self) -> None:
         """Constructor method"""
-        self._names = Defaults.Density.NAMES
+        self._names = Defaults.Density.NAMES.copy()
 
     @property
     def names(self) -> list[str]:
@@ -1606,7 +1621,7 @@ class DensityOptions:
 class SmilesOptions:
     def __init__(self) -> None:
         # AB: option dbcis/dbkinks belong to 'smiles'
-        self.dbcis: list[str] = Defaults.Smiles.DBCIS
+        self.dbcis: list[str] = Defaults.Smiles.DBCIS.copy()
 
 
 class BaseOptions:
@@ -1614,7 +1629,7 @@ class BaseOptions:
         self.ldpd = Defaults.Base.LDPD
         self.sbuff = Defaults.Base.SBUFF
         self.origin = Defaults.Base.ORIGIN
-        self._offset = Defaults.Base.OFFSET
+        self._offset = Defaults.Base.OFFSET.copy()
 
     @property
     def offset(self) -> list[float]:
@@ -1622,10 +1637,11 @@ class BaseOptions:
 
     @offset.setter
     def offset(self, value: list[float]) -> None:
-        if value:
-            while len(value) < 3:
-                value.append(0.0)
-        self._offset: list[float] = value[:3]
+        coords = list(value)
+        if coords:
+            while len(coords) < 3:
+                coords.append(0.0)
+        self._offset: list[float] = coords[:3]
 
     @property
     def abs_slv_buff(self) -> float:
@@ -1830,7 +1846,7 @@ class OptionsSerDes:
         opts.input.protein_footprint = input_data.get(
             Keys.Input.PROTEIN_FOOTPRINT,
             "circle",
-        )   
+        )
 
         output = options.get(Keys.OUTPUT, {})
         output_path = output.get(Keys.Output.PATH, Defaults.Output.PATH)
@@ -1887,7 +1903,7 @@ class OptionsSerDes:
         # else:
         #     opts.shape.nmols = [Defaults.Shape.NMOLS]
 
-        layers = shape.get(Keys.Shape.LAYERS, Defaults.Shape.LAYERS)
+        layers = list(shape.get(Keys.Shape.LAYERS, Defaults.Shape.LAYERS))
         layers[1] = float(layers[1])
         layers[2] = float(layers[2])
         # logger.debug(f"Yaml read options.shape.layers = {layers} ...")
@@ -1905,7 +1921,7 @@ class OptionsSerDes:
         opts.membrane.zsep = float(membrane.get(Keys.Membrane.ZSEP, Defaults.Membrane.ZSEP))
 
         lattice = options.get(Keys.LATTICE, {})
-        opts.lattice.nlatt = lattice.get(Keys.Lattice.NLATT, Defaults.Lattice.NLATT)
+        opts.lattice.nlatt = lattice.get(Keys.Lattice.NLATT, Defaults.Lattice.NLATT.copy())
 
         base = options.get(Keys.BASE, {})
         opts.base.ldpd = base.get(Keys.Base.LDPD, Defaults.Base.LDPD)
@@ -1913,7 +1929,7 @@ class OptionsSerDes:
         if base.get(Keys.Base.ORIGIN):
             opts.base.origin = Origin[base.get(Keys.Base.ORIGIN).upper()]
         if base.get(Keys.Base.OFFSET):
-            opts.base.offset = base.get(Keys.Base.OFFSET, Defaults.Base.OFFSET)
+            opts.base.offset = base.get(Keys.Base.OFFSET, Defaults.Base.OFFSET.copy())
 
         flags = options.get(Keys.FLAGS, {})
         opts.flags.fxz = flags.get(Keys.Flags.FXZ, Defaults.Flags.FXZ)
@@ -1921,10 +1937,10 @@ class OptionsSerDes:
         opts.flags.alignz = flags.get(Keys.Flags.ALIGNZ, Defaults.Flags.ALIGNZ)
 
         density = options.get(Keys.DENSITY, {})
-        opts.density.names = density.get(Keys.Density.NAMES, Defaults.Density.NAMES)
+        opts.density.names = density.get(Keys.Density.NAMES, Defaults.Density.NAMES.copy())
 
         smiles = options.get(Keys.SMILES, {})
-        opts.smiles.dbcis = smiles.get(Keys.Smiles.DBCIS, Defaults.Smiles.DBCIS)
+        opts.smiles.dbcis = smiles.get(Keys.Smiles.DBCIS, Defaults.Smiles.DBCIS.copy())
 
         return opts
 
@@ -1943,5 +1959,5 @@ class OptionsSerDes:
             A container for options objects
         """
         with open(file_name, "r", encoding="utf-8") as fstream:
-            saved_options = yaml.safe_load(fstream)
+            saved_options = yaml.safe_load(fstream) or {}
         return cls.deserialize(saved_options)

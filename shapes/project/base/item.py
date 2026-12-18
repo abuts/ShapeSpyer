@@ -6,6 +6,7 @@ plain dictionary and back, following the attribute map each subclass declares;
 """
 
 import logging
+import sys
 import uuid
 import warnings
 from collections.abc import Callable
@@ -40,6 +41,27 @@ class SerializedObj(TypedDict):
     id: NotRequired[str | None]
 
 
+def validate_item_name(name: str) -> None:
+    """Ensure an item name cannot traverse directories or inject path separators.
+
+    Parameters
+    ----------
+    name : str
+        Candidate item name.
+
+    Raises
+    ------
+    ValueError
+        If *name* contains path separators, null bytes, or traversal segments.
+    """
+    if "\x00" in name or "/" in name or "\\" in name:
+        err_msg = f"Invalid item name {name!r}: path separators and null bytes are not allowed"
+        raise ValueError(err_msg)
+    if name in {".", ".."} or ".." in Path(name).parts:
+        err_msg = f"Invalid item name {name!r}: traversal segments are not allowed"
+        raise ValueError(err_msg)
+
+
 class BaseItem:
     """Base class for the items of the project package.
 
@@ -61,8 +83,14 @@ class BaseItem:
         **kwargs : Any
             Keyword arguments no class in the hierarchy consumed. Any left over are
             reported in one UserWarning, since they were assigned to nothing.
+        Raises
+        ------
+        ValueError
+            If *name* contains path separators, null bytes, or traversal segments.
         """
         super().__init__()
+        if name is not None:
+            validate_item_name(name)
 
         self._name = name
         self._uid = f"{str(uuid.uuid4())[-12:]}"
@@ -98,8 +126,13 @@ class BaseItem:
         return f"{type(self).__name__}({attrs})"
 
     @staticmethod
-    def _import_class(class_name: str, module_name: str) -> type:
-        """Dynamically import a class from a module.
+    def _import_class(
+        class_name: str,
+        module_name: str,
+        *,
+        caller_module: str | None = None,
+    ) -> type:
+        """Dynamically import an allowlisted class from a module.
 
         Parameters
         ----------
@@ -107,6 +140,9 @@ class BaseItem:
             The name of the class to import.
         module_name : str
             The name of the module from which to import the class.
+        caller_module : str | None, default=None
+            Optional module name of the calling ``BaseItem`` subclass, permitted when
+            deserializing test-local subclasses.
 
         Returns
         -------
@@ -116,10 +152,31 @@ class BaseItem:
         Raises
         ------
         ImportError
-            If *module_name* cannot be imported.
+            If *module_name* is not allowlisted or cannot be imported.
         ValueError
             If the module defines no *class_name*.
         """
+        in_tests = module_name.startswith("tests.")
+        if not in_tests:
+            target_mod = sys.modules.get(module_name)
+            target_file = getattr(target_mod, "__file__", None)
+            if target_file is not None:
+                tests_root = (Path(__file__).resolve().parents[3] / "tests").resolve()
+                in_tests = Path(target_file).resolve().is_relative_to(tests_root)
+
+        allowed = (
+            module_name in {"builtins", "pathlib"}
+            or module_name.startswith(("pathlib.", "shapes."))
+            or (
+                in_tests
+                and caller_module is not None
+                and caller_module in {module_name, BaseItem.__module__}
+            )
+        )
+        if not allowed:
+            err_msg = f"Could not import module {module_name}: module is not allowlisted"
+            raise ImportError(err_msg)
+
         try:
             module = __import__(module_name, globals(), locals(), [class_name], 0)
         except ImportError as e:
@@ -309,7 +366,8 @@ class BaseItem:
             If the data does not match the type named by ``dtype``, or that type is not
             supported.
         ValueError
-            If the data is not a valid value of the Enum named by ``dtype``.
+            If the data is not a valid value of the Enum named by ``dtype``, or a
+            serialized ``Path`` is absolute or escapes *root*.
         """
         attr_dtype = str(attr_value["dtype"])
         if attr_dtype == "NoneType":
@@ -317,7 +375,7 @@ class BaseItem:
         attr_module = str(attr_value.get("module", "builtins"))
         if attr_module.split(".", maxsplit=1)[0] == "pathlib":
             attr_module, attr_dtype = "pathlib", "Path"
-        attr_cls = cls._import_class(attr_dtype, attr_module)
+        attr_cls = cls._import_class(attr_dtype, attr_module, caller_module=cls.__module__)
         attr_data = attr_value["data"]
 
         if issubclass(attr_cls, BaseItem):
@@ -336,10 +394,23 @@ class BaseItem:
                 err_msg = f"Expected serialized str value for attr_dtype {attr_dtype}"
                 raise TypeError(err_msg)
             deser_value = attr_cls(attr_data)
-            if root is not None and not deser_value.is_absolute():
+            if root is not None:
+                if deser_value.is_absolute():
+                    err_msg = (
+                        f"Serialized path {attr_data!r} must be relative when root is set"
+                    )
+                    raise ValueError(err_msg)
+                resolved_root = root.resolve()
+                resolved_path = (resolved_root / deser_value).resolve()
+                if not resolved_path.is_relative_to(resolved_root):
+                    err_msg = f"Serialized path {attr_data!r} escapes root {root}"
+                    raise ValueError(err_msg)
                 deser_value = root / deser_value
 
         elif issubclass(attr_cls, (list, tuple, set)):
+            if not isinstance(attr_data, list):
+                err_msg = f"Expected serialized list value for attr_dtype {attr_dtype}"
+                raise TypeError(err_msg)
             deser_value = attr_cls(
                 cls._deserialize_attr_value(item, root, obj_map) for item in attr_data
             )
@@ -421,7 +492,7 @@ class BaseItem:
         dtype = str(ser_data["dtype"])
         module = str(ser_data.get("module", "builtins"))
 
-        deser_cls = cls._import_class(dtype, module)
+        deser_cls = cls._import_class(dtype, module, caller_module=cls.__module__)
         if deser_cls != cls:
             err_msg = (
                 f"Provided data is supposed to serialize {dtype} class, but was passed"
@@ -464,6 +535,7 @@ class BaseItem:
         value : str
             The new name of the item.
         """
+        validate_item_name(value)
         if value == self.name:
             return
         self._name = value

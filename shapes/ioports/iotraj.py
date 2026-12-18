@@ -182,12 +182,16 @@ class Trajectory(ioFile, ABC):
         # a file extension
 
         if 'HISTORY' in fpath.name:
-            try:
-                with open(fpath, "tr") as check_file:
-                    check_file.read()
-                    extension = '.dlp'
-            except:
+            with open(fpath, "rb") as check_file:
+                sample = check_file.read(4096)
+            if b"\x00" in sample:
                 extension = '.dlm'
+            else:
+                try:
+                    sample.decode("utf-8")
+                    extension = '.dlp'
+                except UnicodeDecodeError:
+                    extension = '.dlm'
         else:
             fpath = Path(fpath)
             extension = fpath.suffix.lower()
@@ -200,6 +204,8 @@ class Trajectory(ioFile, ABC):
                 f"Supported types are: {supported}"
             )
 
+        if extension == ".dcd":
+            return trajectory_class(fpath, mode=mode)
         return trajectory_class(fpath, mode)
 
     # @property
@@ -583,17 +589,17 @@ class DCDTrajectory(Trajectory):
     @property
     def fixed_coords_size(self) -> int:
         """Returns size of a single frame (excluding fixed atoms)."""
-        return len(self._fixed_coords_size)
+        return self._fixed_coords_size
 
     @property
     def single_frame_size(self) -> int:
         """Returns size of a single frame (excluding fixed atoms)."""
-        return len(self._single_frame_size)
+        return self._single_frame_size
 
     @property
     def total_frames_size(self) -> int:
         """Returns total size of all frames (excluding header and fixed atoms)."""
-        return len(self._total_frames_size)
+        return self._total_frames_size
 
     @property
     def number_of_frames(self) -> int:
@@ -1754,8 +1760,8 @@ class DLMHISTORYTrajectory(Trajectory):
         if any(len(frame.coordinates) != self._number_of_atoms for frame in frames):
             raise ValueError("All frames must have the same number of atoms")
 
-        # Set trajectory key based on available contents for each atom
-        self._trajectory_key = frames[0].coordinates.shape[1] % 3 - 1
+        # Set trajectory key based on available contents for each atom (0=pos, 1=pos+vel, 2=pos+vel+force)
+        self._trajectory_key = frames[0].coordinates.shape[1] // 3 - 1
 
         # Verify atoms have defined properties (names, molecule names/numbers,
         # masses, charges, sizes, frozen property)
@@ -1765,8 +1771,9 @@ class DLMHISTORYTrajectory(Trajectory):
         )
 
         # Open file and write data
+        last_step = (len(frames) - 1) if self._last_step in (None, 0) else self._last_step
         with open(self._fpath, 'wb') as fout:
-            self._write_dlm_header(fout, len(frames))
+            self._write_dlm_header(fout, len(frames), last_step)
             for frame in frames:
                 self._write_frame(fout, frame)
 
@@ -1815,7 +1822,7 @@ class DLMHISTORYTrajectory(Trajectory):
             sizes[spec] = self._atom_sizes[specnum]
             lfrzn[spec] = 1 if self._atom_frozen[specnum] else 0
 
-        file_size = self.INITIAL_HEADER_SIZE + specnum * (8 + 3 * real_size + self.BYTES_PER_INT) + \
+        file_size = self.INITIAL_HEADER_SIZE + numspe * (8 + 3 * real_size + self.BYTES_PER_INT) + \
                     (nmoldef * 8 + self._number_of_atoms * 4 + numbonds * 2) * self.BYTES_PER_INT + \
                     num_frames * (7 * real_size + self.BYTES_PER_INT) + \
                     num_frames * self._number_of_atoms * (self.BYTES_PER_INT + 3*(self._trajectory_key+1)*real_size)
@@ -1838,7 +1845,8 @@ class DLMHISTORYTrajectory(Trajectory):
 
         # Write simulation name
 
-        fout.write(struct.pack("80s", self._name.encode("ascii")))
+        sim_name = (self._name or self._title or "").ljust(80)[:80]
+        fout.write(struct.pack("80s", sim_name.encode("ascii", errors="replace")))
 
         # write data about each atom type (species): name, mass, size, charge, frozen property
 
@@ -2127,7 +2135,7 @@ class DLMHISTORYTrajectory(Trajectory):
                     frame_type='.dlm'
                 ))
             except struct.error as e:
-                print(f"Error reading frame: {e}")
+                logger.error(f"Error reading frame: {e}")
                 break
 
     def _read_cell_parameters(self) -> CellParameters:
@@ -2165,18 +2173,22 @@ class DLMHISTORYTrajectory(Trajectory):
             or Nx9 array of atomic coordinates, velocities and forces
         """
         endian_prefix = self.BIG_ENDIAN_PREFIX if self._is_big_endian else self.LITTLE_ENDIAN_PREFIX
-        real_read = endian_prefix+"f" if self._is_single_prec else endian_prefix+"d"
-
-        coords = np.zeros((self._number_of_atoms, 3*(self._trajectory_key+1)))
+        real_read = endian_prefix + ("f" if self._is_single_prec else "d")
+        ncols = 3 * (self._trajectory_key + 1)
+        coords = np.zeros((self._number_of_atoms, ncols))
 
         # Read atom numbers to determine ordering of coordinates in file
-        gloindex = np.fromfile(self._fio, dtype = np.dtype(f"{endian_prefix}i"), count = self._number_of_atoms)
-
-        # Read in data for each atom and assign to coordinates
-        for i in range(self._number_of_atoms):
-            framedata = np.fromfile(self._fio, dtype = np.dtype(real_read), count = (self._trajectory_key+1)*3)
-            part = gloindex[i]-1
-            coords[part, 0:3*(self._trajectory_key+1)] = framedata[0:3*(self._trajectory_key+1)]
+        gloindex = np.fromfile(
+            self._fio, dtype=np.dtype(f"{endian_prefix}i"), count=self._number_of_atoms
+        )
+        raw_data = np.fromfile(
+            self._fio, dtype=np.dtype(real_read), count=self._number_of_atoms * ncols
+        )
+        if len(raw_data) < self._number_of_atoms * ncols:
+            raise struct.error(
+                f"Expected {self._number_of_atoms * ncols} coordinate values, got {len(raw_data)}"
+            )
+        coords[gloindex - 1, :] = raw_data.reshape(self._number_of_atoms, ncols)
 
         return coords
 
@@ -2341,7 +2353,7 @@ class DLPHISTORYTrajectory(Trajectory):
             raise ValueError("All frames must have the same number of atoms")
 
         # Set trajectory key based on available contents for each atom
-        self._trajectory_key = frames[0].coordinates.shape[1] % 3 - 1
+        self._trajectory_key = frames[0].coordinates.shape[1] // 3 - 1
 
         # Work out periodic boundary key based on cell shapes
 
@@ -2358,10 +2370,10 @@ class DLPHISTORYTrajectory(Trajectory):
         # Verify atoms have defined properties (names, molecule names/numbers,
         # masses, charges, sizes, frozen property)
 
-        print(f"Writing {len(frames)} frames with {self._number_of_atoms} atoms each")
+        logger.info(f"Writing {len(frames)} frames with {self._number_of_atoms} atoms each")
 
         # Open file and write data
-        with open(self._fiopath, 'wt') as fout:
+        with open(self._fpath, 'wt', encoding='utf-8') as fout:
             self._write_dlp_header(fout, len(frames))
             for frame in range(len(frames)):
                 if frame==0:
@@ -2390,11 +2402,12 @@ class DLPHISTORYTrajectory(Trajectory):
 
         # First record: simulation name
 
-        fout.write(self._name.ljust(self.TITLE_LINE_LENGTH)+"\n")
+        sim_name = self._name or self._title or ""
+        fout.write(sim_name.ljust(self.TITLE_LINE_LENGTH) + "\n")
 
         # Second record: trajectory key, periodic boundary key, number of atoms, number of frames, number of records
 
-        fout.write("{0:10d}{1:10d}{2:10d}{3:21d}{4:21d}".format(self._trajectory_key, self._periodic_key, self._number_of_atoms, num_frames, num_records))
+        fout.write("{0:10d}{1:10d}{2:10d}{3:21d}{4:21d}\n".format(self._trajectory_key, self._periodic_key, self._number_of_atoms, num_frames, num_records))
 
     def _write_frame(self, fout, frame: Frame, frame0: Frame) -> None:
         """
@@ -2420,21 +2433,22 @@ class DLPHISTORYTrajectory(Trajectory):
         gamm_rad = np.radians(cp.gamma)
         a_cell = [cp.a, 0.0, 0.0]
         b_cell = [cp.b*np.cos(gamm_rad), cp.b*np.sin(gamm_rad), 0.0]
-        c_cell = [cp.c*np.cos(gamm_rad),
+        c_cell = [cp.c*np.cos(beta_rad),
                               cp.c*(np.cos(alph_rad)-np.cos(beta_rad)*np.cos(gamm_rad))/np.sin(gamm_rad),
-                              cp.c*np.sqrt(1-np.cos(alph_rad)**2-np.cos(beta_rad)**2-np.cos(gamm_rad)**2+2.0*np.cos(alph_rad)*np.cos(beta_rad)*np.cos(gamm_rad))/np.sin(gamm_rad)]
+                              cp.c*np.sqrt(max(0.0, 1-np.cos(alph_rad)**2-np.cos(beta_rad)**2-np.cos(gamm_rad)**2+2.0*np.cos(alph_rad)*np.cos(beta_rad)*np.cos(gamm_rad)))/np.sin(gamm_rad)]
 
         # Work out timestep number from current and first times and first timestep number
         # (assign first frame time if not already done so and timestep to 1ps if not known)
 
-        if self._first_time == None:
+        if self._first_time is None:
             self._first_time = cp.stime
-            self._atom_disp = np.zeros(self._number_of_atoms, 3)
+            self._atom_disp = np.zeros((self._number_of_atoms, 3))
 
-        if self._time_step == None:
+        if self._time_step is None:
             self._time_step = 1.0
 
-        nstep = self._first_step + (cp.stime - self._first_time) // self._time_step
+        first_step = 0 if self._first_step is None else self._first_step
+        nstep = int(first_step + (cp.stime - self._first_time) // self._time_step)
 
         fout.write('timestep{0:10d}{1:10d}{2:2d}{3:2d}{4:20.6f}{5:20.6f}\n'.format(nstep, self._number_of_atoms, self._trajectory_key, self._periodic_key, self._time_step, cp.stime))
         fout.write('{0:20.10f}{1:20.10f}{2:20.10f}            \n'.format(*a_cell))

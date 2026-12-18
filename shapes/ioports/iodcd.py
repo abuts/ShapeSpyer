@@ -51,6 +51,8 @@ from dataclasses import dataclass
 from shapes.basics.globals import *
 from shapes.ioports.iofiles import ioFile
 
+logger = logging.getLogger("__main__")
+
 
 @dataclass
 class CellParameters:
@@ -135,7 +137,8 @@ class DCDFile(ioFile):
             logger.error(err_msg)
             raise ValueError(err_msg)
 
-        self.read_trajectory()
+        if self._fmode == "r":
+            self.read_trajectory()
     # end of __init__()
 
     def get_frame_volume(self, frame_idx: int) -> float:
@@ -320,7 +323,8 @@ class DCDFile(ioFile):
 
         with open(self._fname, "rb") as self.input_file:
             self._read_header()
-            self._read_frames()
+            header_size = self.input_file.tell()
+            self._read_frames(header_size=header_size)
     # end of read_trajectory()
 
     def _read_header(self) -> None:
@@ -347,13 +351,14 @@ class DCDFile(ioFile):
         )
     # end of _read_header()
 
-    def _read_frames(self) -> None:
+    def _read_frames(self, header_size: int | None = None) -> None:
         """Read all trajectory frames."""
         file_size = os.path.getsize(self._fname)
         frame_size = self._calculate_frame_size()
-        header_size = self._calculate_header_size()
+        if header_size is None:
+            header_size = self._calculate_header_size()
 
-        num_frames = (file_size - header_size) // frame_size
+        num_frames = max(0, (file_size - header_size) // frame_size)
 
         self._frames = []
         for _ in range(num_frames):
@@ -371,21 +376,24 @@ class DCDFile(ioFile):
     def _read_cell_parameters(self) -> CellParameters:
         """Read and process cell parameters."""
         raw_params, _, _ = self._fort_read_bin(self.input_file, "6d")
-        params = list(raw_params)
+        # CHARMM/NAMD DCD stores [a, cos(gamma), b, cos(beta), cos(alpha), c]
+        a, raw_gamma, b, raw_beta, raw_alpha, c = raw_params
 
-        alpha_beta_gamma_locations = [1,3,4]
-        # Handle zero angles
-        for i in alpha_beta_gamma_locations:
-            if params[i] == 0.0:
-                params[i] = 90.0
+        def _decode_angle(val: float) -> float:
+            if val == 0.0:
                 warnings.warn(
                     "Zero angle detected in frame data. Setting to 90 degrees.",
                     RuntimeWarning,
+                    stacklevel=2,
                 )
+                return 90.0
+            if -1.0 <= val <= 1.0:
+                return float(np.degrees(np.arccos(val)))
+            return float(val)
 
-        # Reorder from [a, α, b, β, γ, c] to [a, b, c, α, β, γ]
-        a, alpha, b, beta, gamma, c = params
-        return CellParameters(a, b, c, alpha, beta, gamma)
+        return CellParameters(
+            a, b, c, _decode_angle(raw_alpha), _decode_angle(raw_beta), _decode_angle(raw_gamma)
+        )
 
     # end of _read_cell_parameters()
 

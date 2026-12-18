@@ -79,8 +79,16 @@ class Structure(BaseAsset, ABC):
             Generate in a process of its own and return at once, instead of blocking.
         """
         self.check_files_unlocked()
-        self._job = Job(self, "assembly")
-        recipe = self.recipe(self._job.scratch / "structure.gro")
+        previous_paths = self.paths
+        job = Job(self, "assembly")
+        try:
+            recipe = self.recipe(job.scratch / "structure.gro")
+        except BaseException:
+            self._manager.delete_dir(job.scratch)
+            self.paths = previous_paths
+            job.log.unlink(missing_ok=True)
+            raise
+        self._job = job
 
         def generate(job: Job) -> dict[str, Path | None]:
             job.call_in_child(Structure.generate, **recipe)

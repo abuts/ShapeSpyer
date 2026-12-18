@@ -46,6 +46,7 @@ __version__ = "0.2.0 (Beta)"
 #import struct
 #import math
 import logging
+import numpy as np
 
 from shapes.basics.globals import *
 from shapes.ioports.iofiles import ioFile
@@ -154,7 +155,7 @@ class FIELDFile(ioFile):
         # and otherwise just use particle species as effective
         # single-particle molecules 
 
-        endline = 0
+        endline = self._lnum
         dlmeso = False
         molecules = False
         for i in range(1, self._lnum):
@@ -216,6 +217,8 @@ class FIELDFile(ioFile):
         mspec = len(mols)
 
         is_molin = False
+        moldef = 0
+        startmol = 0
         for i in range(len(content)):
             words = content[i].replace(',',' ').replace('\t',' ').lower().split()
             if len(words)>0:
@@ -238,8 +241,14 @@ class FIELDFile(ioFile):
             line += 1
             while line<len(content):
                 words = content[line].replace(',',' ').replace('\t',' ').split()
+                if not words:
+                    line += 1
+                    continue
                 if words[0].lower().startswith('bead'):
                     numbead = int(words[1])
+                    if numbead <= 0:
+                        line += 1
+                        continue
                     # find centre-of-mass for molecule (to subtract from positions of particles on assignment)
                     x0 = y0 = z0 = 0.0
                     for k in range(numbead):
@@ -340,6 +349,8 @@ class FIELDFile(ioFile):
         if ierr == 0:
             logger.info(f"File '{self._fname}' successfully read: "
                         f"lines = {str(self._lnum)} & mspec = {str(mspec)}")
+        if is_close and self.is_open():
+            self.close()
 
         return (ierr == 0)
 #   end of readInMols(...)

@@ -327,7 +327,7 @@ class Vec3(list):
         """
         x1, y1, z1 = self
         x2, y2, z2 = other
-        return Vec3(y1*z2 - z1*y2, z1*x2 - x1*z2, x1*y2 - y1*x1)
+        return Vec3(y1*z2 - z1*y2, z1*x2 - x1*z2, x1*y2 - y1*x2)
 
     def dotProd(self, other):
         """
@@ -341,7 +341,11 @@ class Vec3(list):
         """
         **Returns** cos(phi) where `phi` is the angle between `self` and another vector
         """
-        return self.dotProd(other) / (self.norm()*other.norm())
+        denom = self.norm() * other.norm()
+        if denom <= TINY:
+            raise ValueError("Cannot compute angle with zero-length vector")
+        cos_val = self.dotProd(other) / denom
+        return max(-1.0, min(1.0, cos_val))
 
     def angleFrom(self, other, isRad=True):
         """
@@ -392,26 +396,36 @@ class Vec3(list):
 
     def getMatrixAligningTo(self, avec):
         """
-        **Returns** numpy.array(rotM) where `rotM` is the matrix
+        **Returns** numpy.array(rotM) where `rotM` is the proper rotation matrix
         aligning `self` parallel to another vector
         """
         a3 = self.arr3(double)
-        b3 = avec
-        if isinstance(avec, Vec3):
-            b3 = avec.arr3(double)
-        f = a3 / norm(a3)
-        t = b3 / norm(b3)
-        c = dot(f, t)
-        c0 = c
-        if (1.0 - c0) < 2.0 * TINY:
-            c = 1.0 - TINY
-            #return array(UnitM)
-        if (1.0 + c0) < 2.0 * TINY:
-            c = TINY - 1.0
-            #return array(InvM)
-        h = (1.0 - c) / (1.0 - c**2)
+        b3 = avec.arr3(double) if isinstance(avec, Vec3) else array(avec, dtype=double)
+        na = norm(a3)
+        nb = norm(b3)
+        if na <= TINY or nb <= TINY:
+            raise ValueError("Cannot align with a zero-length vector")
+        f = a3 / na
+        t = b3 / nb
+        c = float(dot(f, t))
+        if (1.0 - c) < 2.0 * TINY:
+            return array(UnitM, dtype=double)
+        if (1.0 + c) < 2.0 * TINY:
+            # 180-degree proper rotation (det = +1) around any unit axis orthogonal to f
+            basis = array([1.0, 0.0, 0.0]) if abs(f[0]) < 0.9 else array([0.0, 1.0, 0.0])
+            axis = cross(f, basis)
+            axis = axis / norm(axis)
+            ux, uy, uz = axis
+            return array(
+                [
+                    [2.0 * ux * ux - 1.0, 2.0 * ux * uy, 2.0 * ux * uz],
+                    [2.0 * uy * ux, 2.0 * uy * uy - 1.0, 2.0 * uy * uz],
+                    [2.0 * uz * ux, 2.0 * uz * uy, 2.0 * uz * uz - 1.0],
+                ],
+                dtype=double,
+            )
+        h = 1.0 / (1.0 + c)
         v = cross(f, t)
-        #u = v / norm(v)
         vx, vy, vz = v
         rotM = [[c + h * vx ** 2, h * vx * vy - vz, h * vx * vz + vy],
                 [h * vx * vy + vz, c + h * vy ** 2, h * vy * vz - vx],

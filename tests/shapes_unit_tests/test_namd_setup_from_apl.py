@@ -191,4 +191,11 @@ def test_existing_setup_is_protected(tmp_path, monkeypatch):
     monkeypatch.setattr("sys.argv", [*argv, "--force"])
     main()
 
+    manifest = json.loads((outdir / "setup_manifest.json").read_text(encoding="utf-8"))
+    assert not Path(manifest["source_recommendations"]).is_absolute()
+    assert not Path(manifest["template"]).is_absolute()
+    setup = manifest["setups"][0]
+    run_script = (outdir / setup["directory"] / setup["run_script"]).read_bytes()
+    assert b"\r\n" not in run_script
+
     shutil.rmtree(outdir)

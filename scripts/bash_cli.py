@@ -8,39 +8,36 @@ from pathlib import Path
 from shapes.basics.utils import LogConfiguration
 
 
-def call_script(script_name: str, *args, cwd: str | Path | None = None):
+def call_script(script_name: str, *args, cwd: str | Path | None = None) -> int | None:
+    """Invoke a bundled bash helper script without mutating ``sys.argv``."""
     logger = LogConfiguration().logger
 
     if sys.platform.startswith("win"):
         logger.error("The script is not available on Windows")
-        return
-    
-    script_with_args = script_name + ' ' +  ' '.join(sys.argv[1:])
-    scripts_dir = os.path.dirname(os.path.realpath(__file__))
-    sys.argv[0] = os.path.join(scripts_dir, script_name)
+        return None
 
-    all_args = sys.argv.copy()
-    if len(all_args) > 1 and "jupyter/runtime/kernel" in all_args[1]:
-        all_args.pop(1)
-    all_args.extend(args)
-    all_str_args = list(map(str, all_args))
+    forwarded_args = list(sys.argv[1:])
+    if forwarded_args and "jupyter/runtime/kernel" in forwarded_args[0]:
+        forwarded_args.pop(0)
+    forwarded_args.extend(str(a) for a in args)
 
-    logger.debug(f"Starting script {all_str_args}")
+    script_path = str(Path(__file__).resolve().parent / script_name)
+    cmd = ["bash", script_path, *forwarded_args]
+    script_with_args = " ".join([script_name, *forwarded_args])
 
-    with Popen(all_str_args, stdout=PIPE, stderr=STDOUT, text=True, cwd=cwd) as process:
-        while process.poll() is None:
-            stdout = process.stdout
-            if stdout is not None:
-                logger.info(stdout.readline().strip())
+    logger.debug(f"Starting script {cmd}")
+
+    with Popen(cmd, stdout=PIPE, stderr=STDOUT, text=True, cwd=cwd) as process:
         stdout = process.stdout
         if stdout is not None:
-            logger.info("".join(stdout.readlines()))
+            for line in stdout:
+                logger.info(line.rstrip())
 
         # AB: when used in Jupiter-notebooks this log-message spits the full pwd which
         # (1) may differ from the target `shapespyer/examples/<UseCase>` 
         # (2) should not be seen in public repository!
-        #logger.debug(f"Process {all_str_args} terminated with code {process.returncode}")
         logger.debug(f"Command '{script_with_args}' terminated with code {process.returncode}")
+        return process.returncode
         
 
 def gmx_add_ions_solv(*args):

@@ -21,15 +21,17 @@ import numpy as np
 from shapes.basics.defaults import NL_INDENT
 from shapes.basics.utils import LogConfiguration
 
-print("\n##################################################")
-print("#                                                #")
-print("#  Shapespyer - soft matter structure generator  #")
-print("#  Solvation analysis for a cluster of solute(s) #")
-print("#                                                #")
-print("#  Author: Andrey Brukhno (c) 2020-23            #")
-print("#          Daresbury Laboratory, SCD, STFC/UKRI  #")
-print("#                                                #")
-print("##################################################\n")
+BANNER = """
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#  Solvation analysis for a cluster of solute(s) #
+#                                                #
+#  Author: Andrey Brukhno (c) 2020-23            #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+"""
 
 logger = logging.getLogger("__main__")
 
@@ -50,13 +52,6 @@ elems_sld = dict(D=2.823, H=-1.582, C=7.000, N=3.252, O=2.491, P=1.815, S=1.107)
 # logger.debug(LogConfiguration.formatted_iterable(elems_csl))
 # logger.debug(f"SLD data for {elems}:")
 # logger.debug(LogConfiguration.formatted_iterable(elems_sld))
-
-sname = sys.argv[0]
-nargs = len(sys.argv)-1
-
-if nargs < 1:
-   logger.error(f"{sys.argv[0]}: at least one argument is expected - FULL STOP!")
-   sys.exit(1)
 
 
 def write_mol_gro(fname: str, remark, atms, axyz, box=None, resname='MOL', resid=1, start=0, ntot=0) :
@@ -800,8 +795,15 @@ def write_out_gro(dfout, rem, gbox, atms, axyz, nmols, matms, res='MOL') :
 
 ### MAIN ###
 
-def main(argv=sys.argv) :
+def main(argv=None) :
+   if argv is None:
+      argv = sys.argv
    LogConfiguration()
+   print(BANNER)
+
+   if len(argv) - 1 < 1:
+      logger.error(f"{argv[0]}: at least one argument is expected - FULL STOP!")
+      sys.exit(1)
 
    dinp = '.'
    dout = '.'
@@ -824,7 +826,7 @@ def main(argv=sys.argv) :
    script = os.path.basename(argv[0])
 
    try :
-      opts, args = getopt.getopt(argv[1:],"h:d:b:i:o:x:s:c:a:n:r:", \
+      opts, args = getopt.getopt(argv[1:],"hd:b:i:o:x:s:c:a:n:r:", \
                    ["help","box=","dio=","inp=","out=","ext=",
                     "solvent=","nsatm=","cluster=","atoms=","dens=","rs="])
    except getopt.GetoptError :
@@ -1003,26 +1005,26 @@ def main(argv=sys.argv) :
          if finp[-4:]==sgro :
 
             if not is_box :
-               import subprocess
-               #subprocess.run(["ls -l", ""], shell=True)
-               #subprocess.run([f"ls -l {dfinp[:-4]+sbox}", ], shell=True)
-               #print(f"> ls {dfinp[:-4]+sbox}\n")
-               xcode = subprocess.call("ls "+dfinp[:-4]+sbox, shell=True)
-               if xcode == 0:
-                  logger.info(f"Found & will use {dfinp[:-4] + sbox} as box input ...")
-                  dfbox = str(dinp+'/'+dfinp[:-4]+sbox)
+               dfbox = dfinp[:-4] + sbox
+               if os.path.isfile(dfbox):
+                  logger.info(f"Found & will use {dfbox} as box input ...")
                   is_box = True
                else:
-                  logger.info(f"Creating {dfinp[:-4] + sbox} ...")
-                  rcode = subprocess.call(f"tail -n 1 {dfinp} > {dfinp[:-4]+sbox}", shell=True)
-                  if rcode == 0:
-                     logger.info(f"Created & will use {dfinp[:-4] + sbox} as box input "
-                                 "...\n")
-                     dfbox = str(dinp + '/' + dfinp[:-4] + sbox)
+                  logger.info(f"Creating {dfbox} ...")
+                  try:
+                     with open(dfinp, "r", encoding="utf-8") as fin:
+                        last_line = ""
+                        for line in fin:
+                           if line.strip():
+                              last_line = line
+                     if not last_line:
+                        raise ValueError(f"Empty coordinate file '{dfinp}'")
+                     with open(dfbox, "w", encoding="utf-8") as fbox_out:
+                        fbox_out.write(last_line)
+                     logger.info(f"Created & will use {dfbox} as box input ...\n")
                      is_box = True
-                  else:
-                     logger.error(f"Could not create {dfinp[:-4] + sbox} as box input "
-                                  "...\n")
+                  except (OSError, ValueError) as err:
+                     logger.error(f"Could not create {dfbox} as box input: {err}\n")
                      sys.exit(1)
 
             if is_box :
